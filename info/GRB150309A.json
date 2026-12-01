@@ -4,7 +4,7 @@
   "ra": 277.004,
   "dec": 86.417,
   "T0": "2015-03-09T23:03:06Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 17553",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +16,19 @@
   "pos_ref": "GCN 17555",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "T0=2015-03-09T23:03:06Z 为 Swift/BAT 触发时刻（GCN 17553 原文 At 23:03:06 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 150309A, trigger=634200）；swift_bat 快照 trigger_time=23:03:06.711860（同日亚秒差，按 §3.2 以触发仪器 GCN 值 06 s 为准）；同源第二 episode 由 Fermi/GBM 于 22:59:50.66 先行触发（GCN 17561，trigger 447634793/150309958），Konus-Wind 触发 22:59:52.708（GCN 17566），均早于 BAT 触发约 195 s，本源 T0 仍取 BAT 触发（Swift 优先规则），GBM/Konus 自有零点备查。坐标 ra/dec=277.004/86.417 为 BAT 地面位（GCN 17562：uncertainty 1.9 arcmin, 90% containment）；pos_error=1.5 arcsec 取自 GCN 17555 enhanced XRT 位（RA,Dec=277.10213,+86.42875，radius 90% confidence）；该 enhanced 位与现字段 ra/dec（BAT 地面位 277.004,86.417，GCN 17562）不一致（相距约 0.11 deg），pos_ref 保留为 GCN 17555（pos_error 数值出处），BAT refined 位与 enhanced XRT 位均备查于本 comment。Castro-Tirado+2024（A&A 683 A55）在 XRT 误差圈内探测到 NIR 对应体（RA=18:28:25.00, Dec=+86:25:45.10, +-0.4 arcsec，GTC/CIRCE KS 探测，114 d 后衰减 >2 mag 证实为余辉），并给出可能宿主星系（RA=18:28:24.67, Dec=+86:25:44.16；g=25.56, r=25.26, i=24.80, z>=24.4 AB，未做银消改正；E(B-V)=0.1206 Schlafly+Finkbeiner 2011），宿主未定论故 host_galaxy 保持 null。无红移（全部 14 篇 GCN 与 Castro-Tirado+2024 均未测得红移；论文 SED 分析设 z=2.0 仅为建模假设）。分类：长暴（BAT T90=242+-6 s 15-350 keV，GCN 17562；GBM T90~52 s 50-300 keV，GCN 17561；Konus 判 long-duration，GCN 17566；Castro-Tirado+2024 判 long burst）。两 episode 结构：GBM 触发的主 episode（T0_GBM+0 至 +52.6 s）+ Swift 触发的软弱第二 episode（GBM 曲线 T0+200 s 起，约 60 s）；Castro-Tirado+2024 表 2 分解两 episode。提示：GBM/Konus 触发的第一 episode 早于 BAT T0 约 195 s，按本库 T0 口径（BAT 触发为 T0）光变表 time 均为正值；如需研究完整两 episode 时序请用各自触发零点。测光检索（2026-12-02）：仓内 gcn/archive 无本地存档（本 worktree 未含 gcn/archive）；GCN 站逐篇核对 17553-17580 区间，GRB150309A 相关 14 篇（17553/17554/17555/17556/17557/17558/17559/17560/17561/17562/17564/17565/17566/17570），其中含光学上限的 7 篇（17554 BOOTES、17558 MASTER、17559 UVOT、17560 Crni Vrh、17564 ISON、17565 CrAO、17570 AAO）已全部入库或核对；SciX 站内检索（2026-12-02）命中 14 篇 = 13 篇 GCN Circular + Castro-Tirado+2024（A&A 683 A55，唯一研究论文），无其他独立发表测光；SciX API（api.scixplorer.org）本日返回 AWS WAF challenge（HTTP 202，带 token 亦同），检索经 SciX 网页 UI 完成；TNS API 返回 401 Unauthorized（无 API key），TDECat 站点不可达（404）；本次补入 17 行（BOOTES 5、MASTER 4、Crni Vrh 1、ISON 1、AAO 1、GTC/CIRCE 5），原 12 行修正曝光中点与 time_err。Castro-Tirado+2024 VoR（A&A 出版社页）因 DataDome 反爬不可达（HTTP 403），数值取自 arXiv:2310.08503v2 全文表 1（未通读 VoR，三方交叉仅元数据层面不适用——本表逐行数值取自 arXiv PDF 实际打开核对）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "AJST-data-audit@Sage",
+      "date": "2026-12-02"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2024A&A...683A..55C,\n       author = {{Castro-Tirado}, A.~J. and {Gupta}, R. and {Pandey}, S.~B. and {Nicuesa Guelbenzu}, A. and {Eikenberry}, S. and {Ackley}, K. and {Gerarts}, A. and {Valeev}, A.~F. and {Jeong}, S. and {Park}, I.~H. and {Oates}, S.~R. and {Zhang}, B.-B. and {S{\\'a}nchez-Ram{\\'\\i}rez}, R. and {Mart{\\'\\i}n-Carrillo}, A. and {Tello}, J.~C. and {Jel{\\'\\i}nek}, M. and {Hu}, Y.-D. and {Cunniffe}, R. and {Sokolov}, V.~V. and {Guziy}, S. and {Ferrero}, P. and {Caballero-Garc{\\'\\i}a}, M.~D. and {Ror}, A.~K. and {Aryan}, A. and {Castro Tirado}, M.~A. and {Fern{\\'a}ndez-Garc{\\'\\i}a}, E. and {Gritsevich}, M. and {Olivares}, I. and {P{\\'e}rez-Garc{\\'\\i}a}, I. and {Castro Cer{\\'o}n}, J.~M. and {Cepa}, J.},\n        title = \"{Revealing the characteristics of the dark GRB 150309A: Dust extinguished or high-z?}\",\n      journal = {\\aap},\n     keywords = {techniques: photometric, gamma-ray burst: general, gamma-ray burst: individual: GRB 150309a, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2024,\n        month = mar,\n       volume = {683},\n          eid = {A55},\n        pages = {A55},\n          doi = {10.1051/0004-6361/202346042},\narchivePrefix = {arXiv},\n       eprint = {2310.08503},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024A&A...683A..55C},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
