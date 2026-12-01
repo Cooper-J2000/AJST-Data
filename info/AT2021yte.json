@@ -5,8 +5,8 @@
   ],
   "ra": 103.769692,
   "dec": 12.634156,
-  "T0": "2021-09-12T11:25:19Z",
-  "T0_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）Discovery date（发现时刻）",
+  "T0": "2021-09-12T11:25:19.998Z",
+  "T0_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）Discovery date（发现时刻）2021-09-12 11:25:19.998＝TNS 对象页 Discovery Date 与发现报告 #123252（ALeRCE，2021TNSTR3154....1F）同值",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": null,
@@ -16,16 +16,21 @@
   ],
   "pos_error": null,
   "pos_ref": "TDECat（Langis+2026）坐标（J2000）",
-  "redshift_type": "value",
-  "redshift_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）",
-  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；仅基础元数据，光变待补",
+  "redshift_type": "spec-host",
+  "redshift_ref": "TNS 分类报告 #11136（Yao+2021, 2021TNSCR3611....1Y）：宿主星系谱线 z=0.053",
+  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；2026-12-01 AJST-data-audit@Sage 完成单源审核并补光变 1537 行。\n\n【身份核验（2026-12-01，TNS 对象页 2021yte＋TDECat 目录行＋SciX 互证一致）】ra/dec 取 TDECat 目录行 06:55:04.726 +12:38:02.96（=103.769692/+12.382156，TNS 发现报告 #123252 同值）；TNS 系统坐标 06:55:04.729 +12:38:03.0 量级（页面展示同精度）；ALeRCE API meanra/meandec=103.76973672916665/12.634156745833332（与本库值互差约 0.003″/0.0007″）；各来源坐标互差远小于 1″，身份成立。alias ZTF21acafvhf＝TNS 发现证书 Discoverer internal name（报告 #123252，ALeRCE，F. Forster, F.E. Bauer, G. Pignata et al.，2021-09-12 20:34:21 提交，发现时刻 2021-09-12 11:25:19.998，r-ZTF 19.3385，PSN，宿主 SDSS J065504.74+123802.8，bibcode 2021TNSTR3154....1F）＋TDECat ZTF name/Discovery internal name 列＋ALeRCE API oid。Trigger_Instrument 留空（TDE 无高能触发；发现设备 ZTF/P48）。TNS 对象页 Classification Reports：#11136（Yuhan Yao et al.，2021-10-22 03:04:03 提交，ZTF 组）——We classify ZTF21acafvhf (AT2021yte) as a TDE with broad hydrogen and He II emission lines at the redshift of z=0.053；光谱 1 条（2021-10-14 P200/DBSP 900s，谱文件 tns_2021yte_2459501.96875_P200_DBSP_ZTF.dat，与 TDECat Section 3 收录同一文件）。TDECat spectral_classes.csv 本源分类与 TNS 一致（TDE-H+He）。tags.json 无 TDE 子类受控词，sub_tag 留空（先例 PR #888/#890/#1113/#1118/#1122/#1134 同判）。\n\n【T0 口径】TDE 按现行口径取发现时刻：TDECat 目录行 Discovery date=2021-09-12 11:25:19.998＝TNS 对象页 Discovery Date 与发现报告 #123252 同值（MJD 59469.47592590，ZTF r 首告警探测 19.3385 ABMag，Palomar 1.2m Oschin；Last non-detection 2021-08-30 12:05:25 限 19.7396 r-ZTF）；ALeRCE API firstmjd=59469.47592590004 同一瞬（差 <0.1 s 显示精度级）；首探测即发现图像。毫秒位 .998 为来源给到的精度，按 SCHEMA「T0 只写来源给到的精度」记全（原 bot 值截断到 11:25:19，本次审核补回毫秒——TNS/TDECat/ALeRCE 三方一致）。发现时刻为约定锚点、非设备自动触发，T0_offset 不用。lc 全表 time=(mjd−T0)×86400 s 换算（mjd 原样取自来源），mjd=time+T0 全表自洽（构建脚本校验 1537 行残差全 0；本源 PR 前无 lc 文件，X 射线行对齐问题不存在）。\n\n【红移】z=0.053：TNS 分类报告 #11136 原文 at the redshift of z=0.053（分类谱宿主星系线）＝TDECat 目录行 Redshift 0.053 同值；redshift_type 由 value 改判 spec-host（分类光谱宿主窄线，同 AT2020opy 先例）。\n\n【宿主（不建 host_galaxy）】TDECat 目录 Host name=SDSS J065504.74+123802.8，但 TNS 对象页 Host Name 字段为空（无独立宿主光谱红移登记），「三方一致」条件不成立，host_galaxy 留 null（同 AT2020opy 先例）。文献宿主指认：ATel 15160 原文 an optical flare from the host galaxy SDSS J065504.74+123802.8。TDECat 编译的宿主档案测光（SDSS 2006-2009、PS1 2011-2012、NEOWISE 2014 起、耀发前 ZTF/ATLAS 2018 起）已随逐源光度文件入库并在行 comment 注明档案段属性。\n\n【测光入库 1537 行】＝①TDECat 官方补充仓库 target_AT2021yte_photometry.csv（github.com/dlangis/TDECat Section 2，2026-12-01 经 GitHub API git/blobs 端点 base64 完整下载，115843 字节，git blob sha1=1cb08feffe2ebe85dcae3c1f1d5b1428d13d1243 与远端树一致，2228 数据行）1461 行：2228→同历元同值重复行（同 MJD 字符串＋设备＋波段＋星等，仅误差实现不同，§3.4 保留首现）766 行（全部在 ZTF 族）→1462 行；其中 1 行 ATLAS(H)（MJD 58594.239362，16.944±0.534）波段名无法唯一判读，未入库（PR 待决①）→1461 行。族构成（去重后）：ZTF 820（zg 279/zr 482/zi 59）、ATLAS 588（o 512/c 76）、NEOWISE W1/W2 24/15、SDSS u/g/r/i/z 各 2、PS1 g/r/i/z 各 1。历元覆盖 2006-08～2026-08：档案段（耀发前，<MJD 59469）宿主基线（SDSS 2006-2009、PS1 2011-2012、NEOWISE 2014 起、ZTF 2018-04 起、ATLAS 2015 起）；爆发段（59469 起）逐行注明。ZTF 同历元双管道组 22 组（长精度行＝ALeRCE magpsf_corr 口径，24 行已与 ALeRCE API detections 24/24 精确核对吻合；短精度行＝BHTOM 编译，与长精度行值差 0.0006-0.10 mag），均保留并逐行注明（§3.4 不同管线非重复）。星等系统按 Langis+2026 VoR §3.1 实读原文（arXiv:2506.05476 LaTeX 源与 VoR 同文）：ZTF（g−r=0 校准）/ATLAS/Pan-STARRS/SDSS=AB；Swift/NEOWISE=Vega；SDSS 原生 AB；PS1 原生 AB。口径实证：TDECat 编译行为总流量含宿（非差分）——本源耀发前 ZTF 行 ~19-20 mag 与宿主星系水平一致，而 ALeRCE 差分管道同期无探测。②TDECat UVOT 机读表 AT2021yte_uvot_lightcurve.csv（blob sha1=758f6d87776702c9814c5a250137a1f6b64575e4 校验一致）49 行＝11 历元×W2/M2/W1/U/B/V（MJD 59517.77-60597.26，2021-09-26～2022-01 爆发段 7 历元；2024-05/2024-07/2024-09 后段 4 历元），Vega（§3.1 原文 Swift=Vega）；已银消光改正且未扣宿主（§3.3 原文 All magnitudes were corrected for Galactic extinction ... not host subtracted）→Gext_corr=y。③TNS 对象页 photometry 表 2 行（2021-09-12 发现 r 19.3385±0.1008、2021-08-30 Last non-detection r 限 19.7396，均 30s 曝光 ABMag，带 JD 锚点→time_err=半曝光 15s）；发现行与 TDECat/ALeRCE 首探测同瞬（TNS 差分 magpsf 口径 vs TDECat 总流量口径，值差 ~1.5 mag，并存不互删 §3.4）；非探测行与 ALeRCE non_detection 59456.5037616（19.7396 同值）为同一 ZTF 告警限值，删 ALeRCE 行保留 TNS 行（§3.4）。④ALeRCE API（api.alerce.online/ztf/v1，2026-12-01 实取）non_detections 25 行中 24 行入库（fid 1→g/2→r，diffmaglim 差分上限 upperlimit=y）：1 行与 TNS Last non-detection 同值删去（见③）；其余 24 行同历元多有 TDECat 总流量行（互注并存，差分 vs 总流量口径不同非重复）。ALeRCE detections 24 行与 TDECat 长精度行精确重复，不另入库。⑤ATel 15160（Goodwin+2022，2022-01-12，VLA 20B-377 计划）射电 1 行：2021-12-21 UT 15 GHz 探测 184±4 μJy；原文仅给观测日期无时刻，time 取当日 12:00 UT、time_err=±0.5 d 约定口径（§3.8）。未入库：ATel 15164（Liu+2022，eRASS4 2021-10-13 0.2-2.3 keV 3σ 上限 1.0e-13 erg/s/cm²）为 X 射线数据，按规则不入库（发现 X 射线数据，暂不处理）；TDECat 官方 X 射线机读文件 AT2021yte_xray_lightcurve.csv 同理不入库；TDECat ATLAS(H) 1 行波段名无法唯一判读（PR 待决①）；Yao+2023（ApJL 955, L6）表 1/2/3 为目录级参数（t_peak 拟合值等），按 §3.9 不作为 lc 行、亦无数值抄录（该文光变只有图，图上不得读数）。\n\n【测光检索留证（2026-12-01）】①仓内：gcn/archive 不在本 worktree（未随仓库分发），以 GCN 站在线检索替代（见②）；external/rssgrbag/lightcurve.jsonl（射电余辉 140 行/74 源）与 external/grbsn_webtool/SourceData（63 事件）无本源记录，且与本 TDE 无关（GRB 余辉/GRB-SN 样本），跳过并在此说明；②GCN 站（gcn.nasa.gov/circulars 服务端渲染搜索，2026-12-01 实查）：query=2021yte／ZTF21acafvhf／acafvhf 各命中 0 篇（页面明示 0 result）——本源无 GCN Circular（TDE 无触发仪器，通告体系外），③SciX API（token 可用）：AT2021yte OR \"AT 2021yte\" OR ZTF21acafvhf 命中 4 条（去重后）＝2021TNSTR3154....1F（ALeRCE/ZTF 发现报告，已入库 TNS 2 行的同源记录）＋2021TNSCR3611....1Y（ZTF 分类报告 #11136，红移与分类出处）＋2022ATel15160....1G（射电探测，1 行已入库）＋2022ATel15164....1L（eROSITA 非探测，X 射线不入库）；按宿主名 065504.74/123802.8 补查无新增命中；无其他期刊论文报道本源专属测光（SciX 全库 4 条即全部文献痕迹）；④TNS 对象页 2021yte（2026-12-01 实开，UA 路线）：photometry 表 2 行＋发现报告 #123252＋分类报告 #11136＋光谱 1 条，已实际打开核对；⑤ALeRCE API detections 24＋non_detections 25 已实取逐行核对；⑥TDECat GitHub 全部机读文件（光度/UVOT/X-ray/主目录/spectral_classes）已下载逐行核对；Langis+2026 VoR（A&A 707 A171）aanda.org 有 DataDome 反爬 curl 403，按 §3.3 渠道分级改用 arXiv:2506.05476 LaTeX 源实读 §3.1/§3.3（星等系统与 UVOT 消光口径的原文依据，VoR 与 arXiv 同文），尝试路径与失败原因留痕于此；CDS J/A+A/707/A171 未单独重查（线索卡 2026-11-05 记 CDS 全站不可达已登记 audit/unverified.tsv 通道级行，TDECat GitHub 与 CDS 主表经前批审核确认同值）。结论：非零测光，补 1537 行。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "discovery_filter": "r-ZTF",
     "discovery_mag": "19.3385",
-    "ingest_source": "scix_tdecat_20261104"
+    "ingest_source": "scix_tdecat_20261104",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "AJST-data-audit@Sage",
+      "date": "2026-12-01"
+    }
   },
   "articles": [
     {
@@ -33,6 +38,18 @@
       "source": "bot",
       "title": "Repeating flares, X-ray outbursts and delayed infrared emission: A comprehensive compilation of optical tidal disruption events: TDECat",
       "url": "https://ui.adsabs.harvard.edu/abs/2026A&A...707A.171L"
+    },
+    {
+      "name": "Yao+2021",
+      "source": "AJST-data-audit@Sage",
+      "title": "ZTF Transient Classification Report for 2021-10-22",
+      "url": "https://ui.adsabs.harvard.edu/abs/2021TNSCR3611....1Y"
+    },
+    {
+      "name": "Goodwin+2022",
+      "source": "AJST-data-audit@Sage",
+      "title": "Radio detection of the tidal disruption event AT2021yte",
+      "url": "https://ui.adsabs.harvard.edu/abs/2022ATel15160....1G"
     }
   ],
   "host_galaxy": null
