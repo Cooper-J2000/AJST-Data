@@ -7,8 +7,8 @@
   ],
   "ra": 148.6885,
   "dec": 55.440381,
-  "T0": "2022-04-19T06:43:17Z",
-  "T0_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）Discovery date（发现时刻）",
+  "T0": "2022-04-19T06:43:17.003Z",
+  "T0_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）Discovery date 2022-04-19 06:43:17.003；TNS 对象页 Discovery Date 同值（JD 2459688.7800579 = MJD 59688.2800579）；ALeRCE firstmjd 59688.28005790012 同瞬（<1 ms，显示精度级）——三方一致到毫秒",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": null,
@@ -18,16 +18,21 @@
   ],
   "pos_error": null,
   "pos_ref": "TDECat（Langis+2026）坐标（J2000）",
-  "redshift_type": "value",
-  "redshift_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）",
-  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；仅基础元数据，光变待补",
+  "redshift_type": "spec",
+  "redshift_ref": "TNS 分类报告 #12399（Fulton/QUB，2022-05-07，SNID 模板匹配 z=0.12）与 AstroNote 2022-106（bibcode 2022TNSAN.106....1F）；与宿主 photoZ 0.124±0.0114 一致（TDECat 目录值同 0.12）",
+  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源。2026-12-01 审核（AJST-data-audit@Sage）：身份确认 AT2022hvp = ZTF22aagyuao = Gaia22clk = ATLAS22mlo（TDECat 主目录行 + TNS 对象页 + AstroNote 2022-106 三方一致；坐标 148.6885,+55.440381 = TNS 值）。T0 补毫秒 .003（TDECat/TNS/ALeRCE 三方一致，TDE 无触发仪器，发现时刻为约定锚点）。lc 补 5802 行：TDECat 逐源光度 CSV 5719（7437 去重 1713 同历元同值重复行、ATLAS(H) 5 行标签无法判读未入库见待决）、UVOT 57（14 历元×W2/M2/W1/U/B/V，Gext_corr=y：论文 §3.3 原文已银消光改正且未扣宿主）、TNS 7（2 探测+2 非探测+3 探测，含 Gaia/ATLAS 告警口径行）、ALeRCE non_detections 19 上限（1 行与 TNS 277717 同告警限值 19.303 删去留 TNS）。X 射线：TDECat X 射线机读文件 16 行（Swift/XRT 上限为主）不入库（X 射线暂不审核规则）。分类：TDE-He 最可能（AstroNote 2022-106），tags.json 无 TDE-He 受控词，sub_tag 留空待维护者扩表。‖测光检索（2026-12-01）：①仓内快照 gcn/archive 不在本 worktree（未随仓库分发），以 GCN 站在线检索替代：query=2022hvp/ZTF22aagyuao/ATLAS22mlo/Gaia22clk 各 0 篇；external/rssgrbag 140 行（GRB 余辉）与 external/grbsn_webtool（GRB-SN）与本 TDE 无关，跳过并留痕；②SciX API：\"2022hvp\" 3 条+未加引号 4 条（TNS 发现报告 2022TNSTR1012、分类报告 2022TNSCR1214、AstroNote 2022TNSAN.106、样本论文 2025ApJ...993.198Y），别名 OR 检索 2 条，无期刊论文报道本源专属测光；③TNS 对象页实开（photometry 7 行+2 报告+1 光谱）；④ALeRCE API 22 探测+20 非探测实取；⑤TDECat GitHub 机读文件（光度 7437 行/UVOT 14 历元/X-ray 16 行/主目录）实下逐行核对；⑥Langis+2026 口径条款实读（arXiv:2506.05476 LaTeX 源；VoR aanda.org DataDome 反爬未达）。结论：非零测光，补 5802 行。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "discovery_filter": "g-ZTF",
     "discovery_mag": "17.9606",
-    "ingest_source": "scix_tdecat_20261104"
+    "ingest_source": "scix_tdecat_20261104",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "AJST-data-audit@Sage",
+      "date": "2026-12-01"
+    }
   },
   "articles": [
     {
@@ -35,6 +40,12 @@
       "source": "bot",
       "title": "Repeating flares, X-ray outbursts and delayed infrared emission: A comprehensive compilation of optical tidal disruption events: TDECat",
       "url": "https://ui.adsabs.harvard.edu/abs/2026A&A...707A.171L"
+    },
+    {
+      "name": "Fulton+2022",
+      "source": "AJST-data-audit@Sage",
+      "title": "Classification of AT2022hvp as a luminous Tidal Disruption Event at z=0.12",
+      "url": "https://www.wis-tns.org/astronotes/astronote/2022-106"
     }
   ],
   "host_galaxy": null
