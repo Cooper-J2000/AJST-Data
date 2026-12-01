@@ -3,30 +3,35 @@
   "alias": [],
   "ra": 193.2909,
   "dec": 19.1898,
-  "T0": "2021-07-26T17:27:31Z",
-  "T0_ref": null,
+  "T0": "2021-07-26T19:19:03Z",
+  "T0_ref": "GCN 30523",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift",
-  "redshift": 0.35,
+  "redshift": 2.38,
   "tag": [
     "grb"
   ],
   "pos_error": 1.9,
   "pos_ref": "GCN 30523",
-  "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
+  "redshift_type": "phot",
+  "redshift_ref": "Schroeder+2024",
+  "comment": "身份：GRB 210726A = Swift/BAT trigger 1061687，2021-07-26 19:19:03 UT 触发（GCN 30523 原文「At 19:19:03 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 210726A (trigger=1061687)」）。原库 T0=17:27:31 在任何来源中都不是本源时刻（导入偏差，疑为快照 meta_trigger 误取），已改为 BAT 触发时刻 19:19:03 UT；swift_bat 快照亚秒值 19:19:03.697060 与 GCN 整秒一致（亚秒差按触发仪器 GCN 整秒值）。坐标：ra/dec=193.2909,19.1898 为 Swift-XRT 增强位（GCN 30523 promptly enhanced，1.9″ 90% 包含半径）；GCN 30524 复测增强位 193.29093,+19.19030 ±2.4″；GCN 30558 Chandra 位 12h53m09.7s,+19d11m24.6s ±0.81″；GCN 30658 VLA 射电位 12:53:09.8,+19:11:25.1 ±0.6″/坐标，均与现值一致，不换用（无更高优先级的已发表光学对应体坐标，光学只探测到宿主星系）。pos_error_confidence=90（GCN 30523 原文「1.9 arcseconds (radius, 90% containment)」）。分类：短暴——BAT T90=0.39±0.11 s（GCN 30536，15-350 keV），swift_bat 快照 t90=0.384±0.111 s；GCN 30535「T90 estimate derived from the full downlinked Swift/BAT event data is less than 0.5 seconds」；按目录 t90 判 sgrb。红移：原库 0.35 是 GCN 30534 中 SDSS 候选宿主 J125309.63+191127.2 的测光红移（z=0.35±0.15，3% 偶然对齐概率），非本暴红移测定；Schroeder+2024（ApJ 970, 139，VoR）用 Gemini/Keck/MMT 宿主测光 + Prospector SED 拟合得 z=2.38(+0.39/−0.75)（z>2 概率高，Keck/LRIS 与 VLT/MUSE 谱无数线、不能定光谱红移），按 VoR 优先改为 2.38，redshift_type=phot；GCN 30534 的 0.35 与 Fong+2022 宿主表的 0.37 备查。宿主：S1（SDSS J125309.63+191127.2），Schroeder+2024 §3.1 证认（Pcc=5e-4，与 X 射线/射电余辉位置一致）。VLA 射电余辉探测（GCN 30658；Schroeder+2024）。lc 中 9 行光学为余辉位置上限/宿主候选测光（GCN 30525/30534/30543/30545），49 行射电为 Schroeder+2024 表 2 全部 VLA/MeerKAT/e-MERLIN/AMI-LA 测光（VoR 优先，取代 GCN 30542/30658 的初步值；<16 µJy 上限取代 GCN 30542 的 <15 µJy，原文明确 supersede）。测光检索（2026-12-01/02）：GCN 站精确短语「GRB 210726A」命中 13 篇（30523/30524/30525/30534/30535/30536/30537/30540/30542/30543/30545/30558/30658），逐篇打开，含测光/上限的 5 篇（30525/30534/30542/30543/30545/30658）全部核对入库；GCN 30558 为 Chandra X 射线（不入库）；仓内 gcn/archive 不在本地、external/swift_bat、swiftgrbba、swift_xrt_live、mpe_greiner、fermi_gbm 快照均有条目（仅参数与 X 射线，无新测光）；rssgrbag/grbsn_webtool 无本源；SciX/ADS API（api.scixplorer.org）本日返回 AWS WAF 202 challenge 无法检索（凭据 SCIX_API_TOKEN 有效仍被拦），Schroeder+2024 VoR 经出版社 IOP 页面直接取得（DOI 10.3847/1538-4357/ad49ab），arXiv 2308.10936 v2 交叉核对一致；TNS 返回 403、TDECat（tde.space）连接失败，本源为 GRB 非 AT/SN 类，不影响结论。结论：研究论文测光以 Schroeder+2024 表 2 为全集，无其他独立发表测光；本次共补 49 行射电，改 11 行（T0 重锚 + time_err 补全 + VoR 值取代）。",
   "sub_tag": [
     "sgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "原 t0_note「t0 为 meta trigger-time（真实触发时刻）」有误：原 T0=17:27:31 非触发时刻。审核改为 BAT 触发时刻 19:19:03 UT（GCN 30523），t0_basis 相应失效，见 comment。",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "AJST-data-audit@Sage",
+      "date": "2026-12-02"
+    }
   },
   "articles": [
     {
@@ -38,7 +43,7 @@
     }
   ],
   "host_galaxy": {
-    "comment": "Fong+2022: Fong+2022 Table 2 Gold host association; Silver, Bronze, and Inconclusive associations were not imported. Host J2000 coordinates are from Table 2; Table A1 supplies the photometry. All magnitudes are AB and explicitly uncorrected for Galactic extinction in the burst direction. Table 2 asymmetric redshift uncertainty: -0.17/+0.32; AJST redshift_err is null because it cannot represent asymmetric errors. The table does not unambiguously identify the redshift method; redshift_type is null unless explicitly marked D. Host upper limits have no single uniformly stated confidence level; no 3-sigma label was invented.\nMerged-field decision: host coordinates taken from Fong+2022 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Fong+2022 according to the recency/method priority rule.",
+    "comment": "宿主 = S1 = SDSS J125309.63+191127.2（Schroeder+2024 §3.1 证认：Pcc=5e-4，与 XRT/VLA 余辉位置一致）。坐标：GCN 30534 原报 3.1″ 从 XRT 增强位；本表坐标取 GCN 30534 的 SDSS 星系坐标（J125309.63+191127.2 = 193.2901,19.1909）。红移：Fong+2022 表 2 曾给 0.37(+0.32/−0.17)（测光，方法未明）；Schroeder+2024（VoR）Prospector SED 拟合 z=2.38(+0.39/−0.75)，Keck/LRIS 与 VLT/MUSE 谱无发射线、无法定光谱红移，按 VoR 优先采用 2.38（phot）。原表 photometry（Fong+2022 Table A1，AB，未做银河系消光改正）与 Schroeder+2024 表 3（Keck/Gemini/MMT，AB，已做银河系消光改正）为两组独立测光，并存备查：Schroeder+2024 表 3 为 B>26.1、g=25.8±0.3、R=25.4±0.2、r=25.1±0.1、i=25.1±0.2、z=24.8±0.2、J>22.9、K=23.3±0.1。原 Fong+2022 注记：Table 2 Gold host association；Table 2 asymmetric redshift uncertainty: -0.17/+0.32; AJST redshift_err is null because it cannot represent asymmetric errors. The table does not unambiguously identify the redshift method; redshift_type is null unless explicitly marked D. Host upper limits have no single uniformly stated confidence level; no 3-sigma label was invented.",
     "dec": 19.190286666666665,
     "photometry": [
       {
@@ -105,8 +110,9 @@
         "upperlimit": true
       }
     ],
-    "ra": 193.29091666666667,
-    "redshift": 0.37,
-    "source": "Fong+2022"
+    "ra": 193.2901,
+    "redshift": 2.38,
+    "redshift_type": "phot",
+    "source": "Schroeder+2024; Fong+2022"
   }
 }
