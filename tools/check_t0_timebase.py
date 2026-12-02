@@ -9,7 +9,8 @@
 
 判据（与 `validate.py` 同口径，容差默认 1.0 s）：
   * 只看**本 PR 改过的** `info/<id>.json`：`base` 与 `head` 的 `T0` 不同（含 null↔值）；
-  * 该源 `lc/<id>.csv` 的每一行都必须满足 `|mjd − (T0 + time/86400)| ≤ 1 s`；
+  * 该源 `lc/<id>.csv` 的每一行都必须满足 `|mjd − (T0 + time)| ≤ 1 s`
+    （`time` 按 `time_unit` 换算为秒）；
   * **不规定修法**：`mjd` 重算（时间不变）或 `time` 随 T0 平移（mjd 不变）都通过——
     两条路线各自对应不同的来源口径（见《数据审核提示词》§3.8）：
       - XRT/BA 的 `time` 本身就是新 T0 的 T−T0 → 重算 `mjd`（2026-10-31 维护者裁定的「只动 mjd」）；
@@ -37,6 +38,8 @@ import urllib.parse
 import urllib.request
 
 DEFAULT_TOL_S = 1.0          # 与 validate.py 的「mjd 与 T0+time 不自洽（差 > 1 s）」同口径
+TIME_UNIT_FACTOR = {'s': 1.0, 'sec': 1.0, 'm': 60.0, 'min': 60.0,
+                    'h': 3600.0, 'hour': 3600.0, 'd': 86400.0, 'day': 86400.0}
 T0_RE = re.compile(r'(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2}):(\d{2}(?:\.\d+)?)')
 
 
@@ -82,7 +85,8 @@ def evaluate(sid, t0_base, t0_head, rows, tol=DEFAULT_TOL_S, base_exists=True):
     bad = []
     for i, r in enumerate(rows, start=2):
         try:
-            delta = (float(r['mjd']) - (t0m + float(r['time']) / 86400.0)) * 86400.0
+            factor = TIME_UNIT_FACTOR.get((r.get('time_unit') or 's').strip(), 1.0)
+            delta = (float(r['mjd']) - (t0m + float(r['time']) * factor / 86400.0)) * 86400.0
         except (KeyError, TypeError, ValueError):
             continue                            # 空 mjd / time 交给 validate.py
         if abs(delta) > tol:
@@ -219,6 +223,14 @@ SELFTEST = [
      [{'band': '10keV', 'time': '100', 'mjd': '1.0'}], 0),
     ('T0 改成不可解析 → 违规', '2026-01-01T00:00:00Z', 'not-a-date',
      [{'band': '10keV', 'time': '100', 'mjd': '1.0'}], 1),
+    ('time_unit=min → 按分钟换算', '2026-01-01T00:00:00Z', '2026-01-02T00:00:00Z',
+     [{'band': 'R', 'time': '2', 'time_unit': 'min', 'mjd': _mjd('2026-01-02T00:00:00Z', 120)}], 0),
+    ('time_unit=h → 按小时换算', '2026-01-01T00:00:00Z', '2026-01-02T00:00:00Z',
+     [{'band': 'R', 'time': '2', 'time_unit': 'h', 'mjd': _mjd('2026-01-02T00:00:00Z', 7200)}], 0),
+    ('time_unit=d → 按天换算', '2026-01-01T00:00:00Z', '2026-01-02T00:00:00Z',
+     [{'band': 'R', 'time': '2', 'time_unit': 'd', 'mjd': _mjd('2026-01-02T00:00:00Z', 172800)}], 0),
+    ('time_unit=d 的错配仍应报错', '2026-01-01T00:00:00Z', '2026-01-02T00:00:00Z',
+     [{'band': 'R', 'time': '2', 'time_unit': 'd', 'mjd': _mjd('2026-01-02T00:00:00Z', 2)}], 1),
 ]
 
 
