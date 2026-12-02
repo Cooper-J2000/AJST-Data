@@ -283,8 +283,7 @@ def load_paper_cards(dirpath=None):
         if not fn.endswith('.md') or fn.lower() == 'readme.md':
             continue
         key = fn[:-3]
-        meta = {'rel': f'audit/leads/papers/{fn}', 'file': os.path.join(d, fn),
-                'sources': [], 'out_of_repo': []}
+        meta = {'rel': f'audit/leads/papers/{fn}', 'file': os.path.join(d, fn)}
         try:
             with open(meta['file'], encoding='utf-8') as fh:
                 txt = fh.read()
