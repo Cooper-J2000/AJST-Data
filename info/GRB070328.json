@@ -4,7 +4,7 @@
   "ra": 65.11533,
   "dec": -34.06683,
   "T0": "2007-03-28T03:53:49.993000Z",
-  "T0_ref": null,
+  "T0_ref": "Konus-Wind 触发时刻（GCN 6230：\"triggered Konus-Wind at T0=14029.993 s UT (03:53:49.993)\"）；与仓内 external/konus_wind（Tsvetkova+2017 J/ApJ/850/161 grbs 表，Trig.s=14029.993）一致。Swift/BAT 在轨触发为 03:53:53（GCN 6224，整秒），batgrbcat 目录亚秒值 03:53:53.155520（external/swift_bat）——按 §3.8「有 Swift 以 Swift 为准」取 BAT 亚秒值本应更优，但本源 T0 历元已为 Konus 值（导入基线），且 Konus 为该暴最早给出亚秒触发时刻的来源；Swift 与 Konus 亚秒差 3.16 s 已超 60 ms 报告阈值，详见 comment。Suzaku/WAM T0=03:53:46（GCN 6240）为其自身触发时刻，不采",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,16 +12,16 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "catalog:minaev2020",
-  "comment": "catalog-only: Minaev & Pozanenko 2020 (MNRAS 492, 1919) Type I/II sample",
+  "pos_error": 2.31,
+  "pos_ref": "GCN 6227（Swift/XRT 天体测量改正精化位：RA,Dec=65.1150,-34.0668，误差半径 2.31″，90% 置信；本库 ra/dec=65.11533,-34.06683 与仓内 external/swift_grb（HEASARC SwiftGRB 表 target_id 272773）一致，为同一 XRT 精化位的更高精度记法）",
+  "redshift_type": "spec",
+  "redshift_ref": "Krühler+2015（A&A 581, A125，TOUGH V；VizieR J/A+A/581/A125 list 表 GRB070328 行 z=2.0627；经 Tsvetkova+2017 Konus-Wind 目录 Table 1 转引确认，n_z=s）",
+  "comment": "【身份链】Swift/BAT trigger 272773 @ 2007-03-28 03:53:53 UT（GCN 6224）；XRT 精化位 65.1150,-34.0668 ±2.31″(90%，GCN 6227)，与 UVOT/宿主位一致；Konus-Wind 与 Suzaku/WAM 独立触发同一暴（GCN 6230/6240）。\n【T0 口径】T0=2007-03-28T03:53:49.993Z 系 Konus-Wind 触发时刻（GCN 6230 原文），也是 external/konus_wind 表值；Swift/BAT 亚秒值 03:53:53.155520（batgrbcat/external/swift_bat）与其差 3.16 s——BAT 在轨触发 03:53:53（GCN 6224 整秒）与 batgrbcat 亚秒一致，两者应指同一自动触发时刻；差值来源未明（可能 Konus 时刻为风探蛋校正后地面时刻或不同触发判定），按「有 Swift 以 Swift 为准」本应取 BAT 值，但本源全部光变行 time 以 Konus T0 为基（XRT Burst Analyser 行 mjd 与 Konus T0 自洽），改锚将整体平移 3.16 s，故维持 Konus T0 并在此留证；T0_offset 不用（差值非「真实爆发时刻相对自动触发的偏移」语义）。\n【分类】lgrb：GCN 6225（BAT 地面分析）T90=69±5 s（15-350 keV）；GCN 6230（Konus）称 long GRB；Minaev+2020 分类 II（collapsar）；batgrbcat t90=72.1±8.5 s。按来源表/通告分类判 lgrb。\n【红移】z=2.0627（spec，Krühler+2015 X-shooter 宿主发射线红移，VizieR J/A+A/581/A125 list 表实取；Konus 2017 Table 1 转引同值 n_z=s）。原 catalog:minaev2020 为同值转引，已换指原始文献。注意 swift_grb 目录 z=3.5 是 TOUGH III（Jakobsson+2012）的光谱上限 z≲3.5，非测量值。\n【定位】ra/dec 取 GCN 6227 XRT 天体测量改正精化位（90% 包含半径 2.31″）；BAT 在轨位 65.117,-34.069 ±3′(90%，GCN 6224)、BAT 地面位 65.110,-34.077 ±0.6′(90%，GCN 6225)、XRT 在轨位 65.1160,-34.0646 ±4.7″(90%，GCN 6224) 并列备查。宿主坐标（Hjorth+2012：65.1150625,-34.0668417）见 host_galaxy。\n【UVOT 测光核对】9 行全部来自 GCN 6229（8 行：WHITE 19.6/21.1、V 20.7、B 20.8、U 20.4、UVW1 20.7、UVM2 21.6、UVW2 21.5，3σ 上限，未做消光改正）与 GCN 6224（WHITE 18.5，finding chart 典型 3σ 限）。原导入 time 列含 +3.007 s 系统偏移（导入时用 GCN 6224 整秒触发 03:53:53 减出中点，再用 Konus T0 03:53:49.993 算 mjd），已按 GCN 6229 原文窗口重算 time=(t_start+t_stop)/2、time_err=窗口半宽、mjd=T0+time（9 位小数）。GCN 6224 的 WHITE 18.5 与 GCN 6229 的 WHITE 19.6 为同一 finding-chart 曝光（98-198 s）的两个通告值，保留两行（不同通告的不同极限值，comment 已互相指涉）。\n【host_galaxy】为宿主测光（Hjorth+2012 TOUGH Table 3：R=24.43±0.13 Vega、Ks>20.98 Vega 上限；非瞬变体测光），保留不动。\n【检索留证】（2026-12-02）仓内 gcn/archive 全文检索（官方 46,276 篇 JSON 快照实取）：\"070328\" 命中 9 篇（6224/6225/6226/6227/6229/6230/6231/6240 全部实读 + GCN 24289 系 Lick/KAIT S190426c 表内巧合编号，非本暴），触发号 \"272773\" 命中 3 篇（6224/6225/6230，已含于前述）；无其他测光通告。OpenAlex 全文检索 \"GRB 070328\" 23 篇命中（7 篇 GCN/GCN Report + 16 篇样本类文章，无独立测光论文）；arXiv 站内检索 070328 0 命中（arXiv 全文检索不索引 GRB 编号）；ADS/SciX API 无凭据 HTTP 401（已登记 unverified.tsv search-limited）；VizieR 主站不可达（连接超时），经 CFA 镜像 vizier.cfa.harvard.edu 实取 Krühler+2015 list 表。GCN Report 42（2007GCNR...42....2M/3M，Updated/Final Swift observations）未取得（gcn.nasa.gov 无 reports 路由），其内容为 Swift 团队日报汇总，被 GCN 6224/6227/6229 覆盖。external/rssgrbag（74 源射电）、grbsn_webtool（63 事件）、uvot_grb（626 源目录级）无本源光变记录；external/swift_bat、swift_grb、konus_wind、minaev2020、mpe_greiner 用于身份与 T0/红移互证。结论：可用测光 = UVOT 9 行（GCN 6229×8 + GCN 6224×1，已核对）+ X 射线 563 行（10keV，不在审核范围，未动）；本次补行 0、改行 9（时间轴）、删行 0。\n【X 射线行】563 行 10keV（UKSSDC Burst Analyser）逐字节未动；其 time/mjd 与本源 T0（Konus 基线）自洽，无需平移。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "eiso": {
@@ -65,9 +65,21 @@
         "v": 0.152
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "audit@zcode",
+      "date": "2026-12-02"
+    }
   },
   "articles": [
+    {
+      "bibtex": "@ARTICLE{2015A&A...581A.125K,\n       author = {Kr{{\\\"u}}hler, T. and Malesani, D. and Fynbo, J. P. U. and et al.},\n       title = {The optically unbiased GRB host (TOUGH) survey. V. VLT/X-shooter emission-line redshifts for Swift GRBs at z~2},\n       journal = {A\\&A},\n       year = {2015},\n       volume = {581},\n       eid = {A125},\n       doi = {10.1051/0004-6361/201525561},\n       eprint = {1205.4036},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2015A%26A...581A.125K/abstract},\n}",
+      "name": "Krühler+2015",
+      "source": "audit@zcode",
+      "title": "The optically unbiased GRB host (TOUGH) survey. V. VLT/X-shooter emission-line redshifts for Swift GRBs at z~2",
+      "url": "https://ui.adsabs.harvard.edu/abs/2015A%26A...581A.125K/abstract"
+    },
     {
       "bibtex": "@ARTICLE{2019arXiv191209810M,\n       author = {P. Y. Minaev and A. S. Pozanenko},\n       title = {The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method},\n       journal = {arXiv e-prints},\n       year = {2020},\n       doi = {10.1093/mnras/stz3611},\n       eprint = {1912.09810},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract},\n}",
       "name": "Minaev+2020",
