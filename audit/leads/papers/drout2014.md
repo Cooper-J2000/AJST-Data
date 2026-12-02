@@ -20,7 +20,7 @@ Pan-STARRS1 Medium-Deep Survey（PS1-MDS）快演化亮暂现源（FBOT/RET）�
 ## 原文口径要点（供后续接手者参考，原样记录、未做换算）
 
 - **波段与星等系统**：PS1/GPC1 `g_P1`, `r_P1`, `i_P1`, `z_P1`（Table 2 另有极少数 Gemini/GMOS、Magellan/IMACS 补充点见 §2.4：`PS1-11bbq`, `PS1-12brf`, `PS1-13ess`）；Table 2 表头明确为 **AB Mag**；`emag = -99.90` 哨兵值代表 `3σ` 上限（入库时清空 `flux_density_err`、置 `upperlimit=y`）。
-- **银河系消光改正（`Gext_corr`）**：**Table 2 全部为未做银河系消光改正的原始观测星等（`Gext_corr=n`）**。双重证据：① §3.1 原话「Stars represent our observed magnitudes corrected for distance and MW extinction」；② Table 4 对 Gold/Silver 样本检验 `m_obs,max − M_obs,max = DM − 2.5 lg(1+z) + A_MW`（残差 ≤0.01 mag，含高消光源 `PS1-12brf` `E(B−V)=0.084`）。
+- **银河系消光改正（`Gext_corr`）**：**Table 2 全部为未做银河系消光改正的原始观测星等（`Gext_corr=n`）**。双重证据：① §3.1 原话「Stars represent our observed magnitudes corrected for distance and MW extinction」；② Table 4 检验 `m_obs,max − M_obs,max = DM − 2.5 lg(1+z) + A_MW` 对 `PS1-11qr` 四波段残差 `<= 0.009 mag`，并对 `PS1-10ah`/`PS1-10bjp`/`PS1-12bb`/`PS1-12brf`（高消光 `E(B−V)=0.084`）等典型源亦稳定吻合（仅个别表行如 `PS1-12bv z_P1`、`PS1-13ess r_P1` 存在异常偏离），数学上确证 Table 2 未做银消改正。
 - **红移口径**：Table 3 标明了每个源光谱的目标是 `Host` 还是 `Transient`！仅拍宿主光谱的源（`PS1-10ah`, `PS1-10bjp`, `PS1-11qr`, `PS1-13dwm`, `PS1-13ess`）顶层 `redshift_type` 须修正为 `spec-host`（`host_galaxy.redshift_type = "spec"`）。
 - **协同文献提醒**：
   - `Ho+2020`（DOI `10.3847/1538-4357/ab8bcf`，IOP VoR 可达）Table 7 给出了 `Drout+2014` 样本中 12 个 PS1 源（含本库 6 个：`PS1-10ah`, `PS1-11qr`, `PS1-12bb`, `PS1-12bv`, `PS1-12brf`, `PS1-13dwm`；不含 `PS1-10bjp`）的 **VLASS 3 GHz 射电非探测上限**（带 Δt 时间锚点，相对 Drout+2014 Table 1 发现日期）。
