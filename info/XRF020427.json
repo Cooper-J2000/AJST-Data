@@ -1,10 +1,15 @@
 {
   "transient_id": "XRF020427",
-  "alias": [],
-  "ra": 332.323875,
-  "dec": -65.326611,
-  "T0": "2002-04-27T00:00:00Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 020427",
+    "XRF 020427",
+    "1SAX J2209.3-6519",
+    "CXOU J220928.2-651932"
+  ],
+  "ra": 332.367596,
+  "dec": -65.325564,
+  "T0": "2002-04-27T03:48:40Z",
+  "T0_ref": "GCN 1383; Amati+2004 (2004A&A...426..415A)",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "BeppoSAX/WFC",
@@ -12,21 +17,27 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 1390",
+  "pos_error": 0.28,
+  "pos_ref": "Bloom+2003 (2003ApJ...599..957B)",
   "redshift_type": "upperlimit",
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
+  "redshift_ref": "GCN 2380",
+  "comment": "坐标修正为 Bloom+2003 (2003ApJ...599..957B) Chandra-HST/LCO 配准 ICRF 位置 RA=22h09m28.2230s, Dec=-65°19′32.031″（误差 0.28″，2σ，不在 pos_error_confidence 受控词表内故留空）；原库坐标 RA=332.323875, Dec=-65.326611 (GCN 1390) 实为距余辉约 66″ 的无关背景射电源。T0 修正为 BeppoSAX/WFC 2 号单元触发时刻 2002-04-27T03:48:40Z（GCN 1383; Amati+2004），取代原库日期占位符 00:00:00Z。sub_tag 补 lgrb：t90=66.0 s（external/rssgrbag，与 GCN 1383 1.1 min 及 Amati+2004 ~60 s 一致，按目录 t90 判 lgrb）。别名依据：GCN 1383 原文用名 XRF 020427；GCN 1386 原文用名 GRB(XRF) 020427 与 1SAX J2209.3-6519；GCN 1387/1392 原文用名 CXOU J220928.2-651932。检索留证（2026-12-03）：仓内 gcn/archive（46198 篇）命中 17 篇（其中 10 篇属本源：GCN 1383/1384/1386/1387/1390/1392/1394/1439/1440/2380）；external/heasarc_grbcat、mpe_greiner、rssgrbag 各 1 条；SciX 全文检索已发表文献 26 篇（核心 3 篇：Bloom+2003、Amati+2004、Levan+2005）。结论：将原库 1 条无关背景射电源与 3 条宿主星系测光标为 discard=y，保留 GCN 1390 射电上限并新增 Levan+2005 Danish 1.54m I 波段上限 1 行。",
   "sub_tag": [
-    "XRF"
+    "XRF",
+    "lgrb"
   ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "bepposax_wfc_trigger",
+    "t0_note": "T0 修正为 BeppoSAX/WFC 触发时刻 2002-04-27T03:48:40Z（GCN 1383; Amati+2004）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-03"
+    }
   },
   "articles": [
     {
@@ -42,7 +53,21 @@
       "source": "bot",
       "title": "A Deep Search with the Hubble Space Telescope for Late-Time Supernova Signatures in the Hosts of XRF 011030 and XRF 020427",
       "url": "https://ui.adsabs.harvard.edu/abs/2005ApJ...622..977L"
+    },
+    {
+      "bibtex": "@ARTICLE{2004A&A...426..415A,\n       author = {{Amati}, L. and {Frontera}, F. and {in't Zand}, J.~J.~M. and {Capalbi}, M. and {Landi}, R. and {Soffitta}, P. and {Vetere}, L. and {Antonelli}, L.~A. and {Costa}, E. and {Del Sordo}, S. and {Feroci}, M. and {Guidorzi}, C. and {Heise}, J. and {Masetti}, N. and {Montanari}, E. and {Nicastro}, L. and {Palazzi}, E. and {Piro}, L.},\n        title = \"{Prompt and afterglow X-ray emission from the X-Ray Flash of 2002 April 27}\",\n      journal = {\\aap},\n     keywords = {gamma-rays: bursts, X-rays: general, Astrophysics},\n         year = 2004,\n        month = nov,\n       volume = {426},\n        pages = {415-423},\n          doi = {10.1051/0004-6361:20047146},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0407166},\n primaryClass = {astro-ph},\n       adsurl = {https://scixplorer.org/abs/2004A&A...426..415A},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Amati+2004",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Prompt and afterglow X-ray emission from the X-Ray Flash of 2002 April 27",
+      "url": "https://ui.adsabs.harvard.edu/abs/2004A%26A...426..415A"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "ra": 332.36764,
+    "dec": -65.32555,
+    "redshift": 2.3,
+    "redshift_type": "upperlimit",
+    "redshift_ref": "GCN 2380",
+    "comment": "Bloom+2003 (2003ApJ...599..957B) HST/STIS 探测到蓝色不规则宿主星系，XRF 020427 相对宿主中心偏移 79±144 mas West, 42±142 mas South（与宿主中心一致）；STIS Clear=24.38±0.05（未改消光），Rc=24.23±0.07、B-Rc=0.50±0.15（已改消光），Ks>21.70 (2σ)。Levan+2005 (2005ApJ...622..977L) STIS/50CCD=24.44±0.05（已改消光 A_50CCD=0.06）。GCN 2380 Gemini-South/GMOS 光谱连续谱至 3800 Å 给出 z<2.3 上限。"
+  }
 }
