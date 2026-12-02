@@ -43,7 +43,7 @@ jobs:
           git fetch --no-tags --depth=1 origin "${{ github.base_ref }}" || true
           python3 tools/audit_queue.py --check-leads --base "origin/${{ github.base_ref }}" || true
       # 阻断级守卫：同一个源被多个 open PR 同时占用（认领挤占）。
-      # 判据是**实时** open PR 状态（含 `claim: <源ID>` 标题），不是每日生成的 audit/state.tsv 快照。
+      # 判据是**实时** open PR 状态（含 `claim: <源ID>` 标题），不是每小时生成的 audit/state.tsv 快照。
       # 只让**后开者**失败（先开者仍绿）；PR 上另有一条由 collision-comment.yml 发出的可见评论与 `collision` label。
       - name: Duplicate claim guard (later PR fails)
         if: github.event_name == 'pull_request'

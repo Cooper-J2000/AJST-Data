@@ -5,7 +5,7 @@
   1) 从仓库文件（`info/*.json` 的 `extra_data.audit`、`lc/*.csv` 行数）与认领快照
      （`audit/state.tsv`）派生每个源的审核状态；
   2) 给出**确定性**的可认领队列 —— 同一份仓库，任何人、任何机器算出同一结果；
-  3) 生成认领快照（唯一写入方；由 `.github/workflows/audit-snapshot.yml` 每日调用）。
+  3) 生成认领快照（唯一写入方；由 `.github/workflows/audit-snapshot.yml` 每小时调用）。
 
 状态机（与 README / 提示词一致）：
   reviewed    info 里 `extra_data.audit.status == "reviewed"`（已合并）
@@ -61,9 +61,8 @@ DENIED_COLS = ('source_id', 'reason_code', 'evidence', 'decided_by', 'date', 're
 DENIED_REASONS = ('retracted', 'duplicate', 'noise', 'other')
 
 SNAPSHOT_STALE_DAYS = 3     # 快照超过这个天数即视为过期（工具会告警）
-# 快照「可以用来断言空闲」的时限。快照是每日（现为每小时）生成的，滞后几个小时是常态：
-# 它只能**排除已占用**，不能证明空闲。超过这个时限，"free" 一律降级为 "free?"，
-# 免得 agent 把 10 小时前的快照当成"这个源没人做"（2026-10-25 两次撞车的根因）。
+# 快照新鲜度提示阈值。任何快照都只能**排除已占用**，不能证明空闲；
+# 无论是否超过这个时限，快照路径都返回 free? / check-live，只有 --live 能给确定 free。
 SNAPSHOT_FREE_STALE_HOURS = 2
 CLAIM_TTL_DAYS = 14         # 普通源的认领软过期
 GIANT_ROWS = 1000           # 超过这么多行的源算"巨源"
@@ -348,7 +347,7 @@ def load_snapshot(path=SNAPSHOT):
         meta['stale_days'] = age
         meta['stale_hours'] = age * 24
         meta['fresh'] = age <= SNAPSHOT_STALE_DAYS
-        # 「可用来断言空闲」比「可用作占用证据」严格得多
+        # 仅记录新鲜度供提示使用，不再据此直接给 free / claimable=yes
         meta['free_confident'] = age * 24 <= SNAPSHOT_FREE_STALE_HOURS
     return meta
 
@@ -579,7 +578,7 @@ def claims_from_prs(prs, sources):
 
 # ─── 状态合成 ────────────────────────────────────────────────────────────────
 def resolve(sources, claims, snap, reserved=None):
-    """→ {id: {state, basis, claim, claimable, rows}}；claimable ∈ {yes, takeover, no}
+    """→ {id: {state, basis, claim, claimable, rows}}；claimable ∈ {yes, takeover, check-live, no}
 
     优先级：`reviewed`（已完成）> `reserved`（维护者自留）> 认领（PR/快照）> `free`。
     claims 非 None 时（--live 成功）**以实时查询为唯一判据**，完全不看快照。
@@ -641,20 +640,17 @@ def resolve(sources, claims, snap, reserved=None):
             out[sid] = {'state': state, 'basis': basis, 'claim': claim,
                         'claimable': claimable, 'rows': rows}
             continue
-        # 空闲判定：实时查询（--live）才有资格下结论；只读快照时，快照必须足够新（≤2 h），
-        # 否则降级为 `free?`——陈旧快照只能排除已占用，不能证明空闲。
+        # 空闲判定：只有 --live 实时查询才有资格给 free / claimable=yes。
+        # 任何快照都只能排除已占用；即使 ≤2 h，也只能给 free? / check-live。
         if claims is not None:
-            conf_free, basis_free = True, '无 audit 标记、无认领记录（--live 实时核对）'
-        elif snap.get('free_confident'):
-            conf_free = True
-            basis_free = (f'无 audit 标记、无认领记录（快照 '
-                          f'{(snap.get("stale_hours") or 0):.1f} h 前，足够新）')
+            conf_free, basis_free, claimable = True, '无 audit 标记、无认领记录（--live 实时核对）', 'yes'
         else:
-            conf_free = False
-            basis_free = (f'快照 {(snap.get("stale_hours") or 0):.1f} h 前，**不能**用它断言空闲——'
-                          f'认领前先 `--live` 或 `gh pr list --search <源ID>` 核对')
+            conf_free, claimable = False, 'check-live'
+            freshness = '不超过 2 小时，仍' if snap.get('free_confident') else '已超过 2 小时，'
+            basis_free = (f'快照 {(snap.get("stale_hours") or 0):.1f} h 前（{freshness}只能排除已占用，'
+                          f'不能证明空闲）——认领前先 `--live` 或 `gh pr list --search <源ID>` 核对')
         out[sid] = {'state': FREE if conf_free else FREE + '?', 'basis': basis_free,
-                    'claim': None, 'claimable': 'yes', 'rows': rows}
+                    'claim': None, 'claimable': claimable, 'rows': rows}
     return out
 
 
@@ -1061,7 +1057,7 @@ def render_snapshot(sources, claims, repo, reserved=None):
     reviewed = sum(1 for s in sources.values() if s['audit_status'] == REVIEWED)
     lines = [
         '# audit/state.tsv — AJST-Data 认领快照（机器生成，**勿手改**）',
-        '# 由 .github/workflows/audit-snapshot.yml 每日生成；本地重建：',
+        '# 由 .github/workflows/audit-snapshot.yml 每小时生成；本地重建：',
         '#   python3 tools/audit_queue.py --emit-snapshot',
         '# 契约与读取规则见 audit/README.md',
         f'# snapshot_at={ts}',

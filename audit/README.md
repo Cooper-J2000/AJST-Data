@@ -6,11 +6,9 @@
 
 ## `state.tsv` 是什么
 
-- **谁生成**：`.github/workflows/audit-snapshot.yml` 每日 04:20 UTC（12:20 CST）自动运行
-  `python3 tools/audit_queue.py --emit-snapshot`；本地也可随时重建。正常情况下
-  **每天会产生一条 1 行的小提交**（`snapshot_at` 每天都变）——这是刻意保留的"心跳"：
-  文件停更就说明 Action 挂了，工具对超过 3 天的快照告警正是据此判定。工作流里那步
-  "内容有变化才提交"只用于防同一分钟内重复运行。
+- **谁生成**：`.github/workflows/audit-snapshot.yml` **每小时第 20 分钟**自动运行
+  `python3 tools/audit_queue.py --emit-snapshot`；本地也可随时重建。**只有内容变化才提交**，
+  空跑不产生 commit；文件长期停更才按异常排查，工具对超过 3 天的快照告警并把所有占用判断降级。
 - **为什么需要**：`reviewed` 状态在 `info/*.json` 的 `extra_data.audit` 里，`free` 是默认态，
   但 `claimed` / `in-review` 只活在 GitHub 的 open PR 上。没有 `gh`/API 访问的协作者
   （或没登录）看到的将是"全部未审核"，于是重复挑同一个源。
@@ -31,8 +29,8 @@
 
 ## 怎么读（重要）
 
-**快照只能用来"排除已占用"，不能用来"确认空闲"。** 它最长滞后 24 小时：两个人都读到旧快照，
-就会双双开工，碰撞原样回来。判据永远是实时查询：
+**快照只能用来"排除已占用"，不能用来"确认空闲"。** 即使刚生成，也不能排除另一个 agent
+随后开出新 PR 的竞态；任何快照新鲜度下都只能得到 `free?` / `check-live`。判据永远是实时查询：
 
 ```bash
 python3 tools/audit_queue.py --live        # 工具内部走 gh，以实时为准
@@ -202,5 +200,6 @@ python3 tools/<脚本>.py [--tsv /tmp/out.tsv]     # 只读；脚本随 Issue �
   `gh pr list --label collision` 就是"当前所有撞车"的清单。
 - **分支别删**：被关掉的那个 PR 往往带着对方没有的东西（2026-10-25 两例：#171 的文献级卡、#219 的字段判断
   都被维护者吸收并记名）。做完就把增量写在 PR 里。
-- **快照不是空闲证据**：`audit/state.tsv` 每小时刷新，但 `audit_queue.py` 只在快照 ≤2 小时时才敢把源判成
-  `free`，否则显示 `free?`——认领前必须 `--live` 或 `gh pr list` 实时核对一次。
+- **快照不是空闲证据**：`audit/state.tsv` 每小时刷新，但任何新鲜度下快照路径都显示
+  `free?` / `claimable=check-live`；≤2 小时只表示新鲜度较好，不会升级成确定 `free`。
+  超过 3 天为硬过期，所有快照占用判断都不可用。认领前必须 `--live` 或 `gh pr list` 实时核对一次。
