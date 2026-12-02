@@ -39,8 +39,7 @@
    `through to 04:55:50 UT`、`starting at 13:40 UT`）**不得**写进 `T0`；通告只给「窗口 + 相对触发时长」时，
    用该时长反算触发时刻并在 `T0_ref` 写明依据。见 Issue #84。
 4. **X 射线行（`band` 为能量串，如 `10keV`）不改、不删、不新增、不参与去重**（§3.3 / §3.4 / §7）。
-5. **一源一 PR**（CI 的 `check_pr_scope.py` 会拦：一个 PR 只能碰一个 `info/lc` 源；§3.7 的源级处置也要拆两个 PR，
-   除非维护者在本 PR 下裁定接受）；不动别人的源、不动 `spectra/` `tmplibrary/` `external/` `tools/`；不手改 `audit/state.tsv`；
+5. **一源一 PR**（CI 的 `check_pr_scope.py` 会拦：一个 PR 只能碰一个 `info/lc` 源）。**唯一放行形态是跨源迁行**（提示词 §3.6）：一个源带 `info/<id>.json` 承载审核结论，其余源只出现 `lc/<id>.csv`；两个源都改 `info` 仍违规。旧的「§3.7 源级处置也要拆成两个 PR」说法已作废，迁行本身跨源、无法拆开。不动别人的源、不动 `spectra/` `tmplibrary/` `external/` `tools/`；不手改 `audit/state.tsv`；
    库外新源用 `new-source` Issue，不擅自新建 `info/<id>.json`。
 6. **提交前 `python3 tools/validate.py` 必须 0 错误**（含新增的「每行 `flux_density` 非空」ERROR）；`--strict` 的告警看「相对基线是否新增」，
    不要用退出码当唯一判据（main 上本来就有历史告警）。

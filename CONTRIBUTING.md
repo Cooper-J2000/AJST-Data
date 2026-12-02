@@ -17,7 +17,7 @@
 
 **并行查重（多个合作方同时审核时必做）**：`python3 tools/audit_queue.py --limit 20` 挑源、`--bucket 1/4` 分片；`--live` 的实时查询是判据，离线读 [`audit/state.tsv`](audit/state.tsv)（只能**排除已占用**、不能**确认空闲**；契约见 [`audit/README.md`](audit/README.md)）。开工用**空提交**开 `claim: <源ID>` draft PR，不得改 `info/lc` 或写入 `extra_data.audit.status="in_progress"`；认领只由 open PR 派生——一个源同时只应有一个未过期认领（普通源 14 天 / 巨源 30 天）。
 
-**PR 上的四道 CI 守卫（红=必须改）**：`validate`（结构 + 逐行；任一行 `flux_density` 为空即 ERROR）、`check_pr_scope.py`（**一源一 PR** + 改动路径白名单，越界改 `filters.json`/`tools/` 会红）、`check_duplicate_claim.py`（同源多 PR 时**后开者**红）、`check_branch_freshness.py`（落后多少提交，仅警告）。另外：**维护者在你自己 open PR 下的评论就是审核意见**，处置完（改数据 + 回复 `commit sha`，或写明未采纳理由）才领下一个源（提示词 §2 第 2 条 / §5 第 8 项）。
+**PR 上的 CI 守卫（红=必须改）**：`validate.py`（结构 + 逐行，含 `flux_density` 非空等 ERROR）、`check_pr_scope.py --strict`（**一源一 PR** + 改动路径白名单，越界改 `filters.json`/`tools/` 会红）、`check_duplicate_claim.py --strict`（同源多 PR 时**后开者**红）、`check_branch_freshness.py --strict --max-behind 400`（契约基线过期或落后 >400 会红，**不是仅警告**）、`check_t0_timebase.py --strict`（改 T0 后全表时间轴必须自洽）、`check_jd_mjd.py --selftest` 与 `--strict`（JD→MJD 换算错误会红）。reserved 源与线索卡检查是警告级，不得当成阻断项；完整级别以 `.github/workflows/validate.yml` 和 `jd-mjd.yml` 为准。另外：**维护者在你自己 open PR 下的评论就是审核意见**，处置完（改数据 + 回复 `commit sha`，或写明未采纳理由）才领下一个源（提示词 §2 第 2 条 / §5 第 8 项）。
 
 **维护者自留的源不得认领**：`--id <源ID>` 显示 `reserved`（台账 [`audit/reserved.tsv`](audit/reserved.tsv)，`--reserved` 可列全部）时，不要开工、不要开 `claim:` PR；到期变 `reserved-expired` 后按 48 小时沟通协议处理。自留是维护者的授权性预留，不是排队，也不进 `state.tsv`。
 
