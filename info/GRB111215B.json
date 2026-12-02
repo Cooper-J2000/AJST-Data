@@ -1,10 +1,10 @@
 {
   "transient_id": "GRB111215B",
   "alias": [],
-  "ra": 222.403,
-  "dec": 16.439,
+  "ra": 222.3994,
+  "dec": 16.45412,
   "T0": "2011-12-15T20:28:06Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 12698",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +16,19 @@
   "pos_ref": "GCN 12700",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。身份：GRB 111215B = IPN 三角定位长暴（GCN 12698，Konus-Wind/Suzaku-WAM/MESSENGER/Mars-Odyssey 联测，中心 222.403,+16.439），Swift XRT 复测定位 222.3994,+16.45412 ±3.7″ (90%)（GCN 12700，距 IPN 位 55″）——ra/dec 采用 XRT 精化位（§3.1：IPN 误差框 282 平方角分 ≫ XRT ±3.7″/90%），pos_error/pos_error_confidence 按原文 90% 口径，pos_ref=GCN 12700；IPN 中心 222.403,+16.439 记为旧值备查（原库即存此值）。Swift target 20193（swift_grb/swiftgrbba 快照 name_alt/trigger_obs 互证）；GCN 12700 原文自述 XRT 自动分析页 swift.ac.uk/xrt_products/00020193。T0=2011-12-15T20:28:06Z：IPN 通告原文「observed ... at about 73686 s UT (20:28:06)」，swift_grb 快照 trigger_time 同值；Konus-Wind 自身触发 T0=20:28:02.720（GCN 12701，早 3.28 s）、Suzaku-WAM T0=20:28:05.704（GCN 12705，早 0.296 s），均亚秒–秒级仪器间差，按 §3.2 以 IPN/Konus 联合通告整秒值定案，备查。注意：本暴为 IPN 触发，非 Swift/BAT 触发（swift_grb 快照 det_flag=O 仅 XRT 观测、bat_detection=U；Trigger_Instrument 保留 Swift/BAT 为导入原值，实际触发方为 IPN，见 PR 待决事项）。T90：Konus ~75 s（GCN 12701）、Suzaku WAM ~61 s（GCN 12705）、IPN 通告判「long/intense」——按来源分类判 lgrb。红移：全部 5 篇 GCN 无红移测量，SciX 无研究论文给出红移，保持 null。测光检索（2026-12-01）：GCN 站「GRB 111215B」命中 5 篇（12698/12700/12701/12702/12705）逐篇打开，仅 GCN 12702 含光学数值（UVOT u 波段 1 行上限，已入库核对），无射电测光；SciX API（full:检索）命中 6 篇 = 同 5 篇 GCN + F Zheng 2012 arXiv:1205.0518（时序统计文，无本源测光表）；TNS 检索「111215」无结果（web 检索页打开成功，0 条）；TDECat（dlangis/TDECat 官方仓库）目录 135 行无本源（grep 111215 无命中）；仓内 gcn/archive 无此源（worktree 不含 gcn/archive，以 GCN 站检索替代）、rssgrbag 无记录、grbsn_webtool 无 111215 事件、uvot_grb 快照止于 2010 年无本源、swift_bat/swift_grb/swiftgrbba/mpe_greiner 快照仅参数互证无测光表。结论：IPN 触发且无光学/射电余辉证认的源，测光由 GCN 全覆盖（1 行 UVOT 上限），补 0 行。X 射线 6 行（band=10keV，Burst Analyser）保持原样未动，其 mjd=T0+time 自洽已验证。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "AJST-data-audit@Sage",
+      "date": "2026-12-02"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
