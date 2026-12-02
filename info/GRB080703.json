@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB080703",
-  "alias": [],
-  "ra": 101.8027114868164,
-  "dec": -63.21916580200195,
-  "T0": "2008-07-03T19:00:13Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 080703A",
+    "BAT 315819",
+    "Swift 315819"
+  ],
+  "ra": 101.8027,
+  "dec": -63.2192,
+  "T0": "2008-07-03T19:00:13.598700Z",
+  "T0_ref": "Swift/BAT trigger 315819 (GCN 7936: 19:00:13 UT; Swift-BAT catalog: 19:00:13.598700 UT; GCN Report 149.1: 19:00:13.6 UT)",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -13,14 +17,33 @@
     "grb"
   ],
   "pos_error": 0.5,
-  "pos_ref": "SGA (UVOTGRB)",
-  "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)",
-  "sub_tag": [],
+  "pos_ref": "GCN 7941 (Swift/UVOT afterglow position, 1-sigma 0.5 arcsec)",
+  "redshift_type": "upperlimit",
+  "redshift_ref": "Fynbo+2009, ApJS, 185, 526 (Table 73: z < 5.5, UVOT limit from GCN 7941)",
+  "comment": "身份核验：Swift/BAT trigger 315819，GRB 080703（GCN 7935/7936/7938/7939/7940/7941/7942/7944）。T0=19:00:13.598700Z（Swift-BAT 目录 trigger 315819；GCN 7936 给 19:00:13 UT，GCN Report 149.1 给 19:00:13.6 UT，仅亚秒差异）。定位：UVOT 光学对应体 RA,Dec=101.8027,-63.2192，1σ 0.5″（GCN 7941）；旧 SGA/UVOTGRB 导入值（101.80271,-63.21917,0.5″）即同一位。XRT enhanced 位（GCN 7939：101.80180,-63.21893，1.4″ 90%）为备查。红移：Fynbo+2009（ApJS 185, 526）Table 73 记 z<5.5（上限，z class a，引 Ward & Ziaeepour 2008=GCN 7941 的 UVOT 探测无 Lyman break 抑制）；GCN Report 149.1 另记 B 波段非探测给出 z≳2.5 下限（原文笔误方向，应为下限）。MPE Greiner 目录 z_flag=ul 与上限口径一致。t90=3.4±0.8 s（GCN 7938，15-350 keV），按来源 t90 判 lgrb。测光：41 行 Roming+2017 NOC 数据库逐值核对一致（MAST HLSP uvotgrb noc-db FITS 逐行比对：time/mag/err 全同）；GCN 7936/7941 行按「曝光中点」重算 time/time_err 并补 mag_system=Vega（UVOT 光度系统，Poole+2008）；GCN 7940 VLT R 行补 time_err=7.5 s（15 s 曝光）；GCN 7944 GROND 8 行 time 改曝光中点并补 time_err；新增 ROTSE-IIIa 未滤光 14.7 mag 一行（GCN 7935，31.5 s，USNO A2.0 定标）。X 射线行（10keV，66 行）按约定跳过未动；T0 亚秒改正 0.5987 s < 1 s 容差，mjd 全表自洽。测光检索（2026-12-02）：gcn.nasa.gov 全库检索「080703」命中 8 篇（7935/7936/7938/7939/7940/7941/7942/7944，已逐篇打开），测光已全部入库（ROTSE 1 点、UVOT 14 行、VLT 1 点、GROND 7 上限）；触发号 315819 检索命中同 8 篇；external 快照 rssgrbag 无记录、grbsn_webtool 63 事件无 080703、uvot_grb/heasarc_grbcat/mpe_greiner 仅目录级参数；ADS/SciX 网页遇 WAF challenge 且无 API token（search-limited），arXiv 站内检索命中 Roming+2017 与 Fynbo+2009 并已取全文核对。结论：无遗漏的可用测光。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "1sigma",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon",
+      "date": "2026-12-02"
+    }
+  },
+  "articles": [
+    {
+      "name": "Roming+2017",
+      "url": "https://arxiv.org/abs/1701.03713",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution"
+    },
+    {
+      "name": "Fynbo+2009",
+      "url": "https://arxiv.org/abs/0907.3449",
+      "title": "Low-Resolution Spectroscopy of Gamma-ray Burst Optical Afterglows: Biases in the Swift Sample and Characterization of the Absorbers"
+    }
+  ],
   "host_galaxy": null
 }
