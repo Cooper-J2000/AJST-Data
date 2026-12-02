@@ -1,10 +1,12 @@
 {
   "transient_id": "GRB090831C",
-  "alias": [],
-  "ra": 108.294,
-  "dec": -25.112,
-  "T0": "2009-08-31T21:30:25Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 090831C"
+  ],
+  "ra": 108.29438,
+  "dec": -25.11864,
+  "T0": "2009-08-31T21:30:25.929900Z",
+  "T0_ref": "Swift/BAT BA trigger 361489 (https://gcn.gsfc.nasa.gov/notices_s/361489/BA/, MET 273447030.976, UTC 2009-08-31T21:30:25.929900); external/swift_bat & external/swift_grb (Lien+2016, ApJ 829, 7) 同值; GCN 9854 整秒 21:30:25 UT 与 GCN Report 239.1 图1 21:30:25.9 UT 互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +14,36 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.8,
-  "pos_ref": "GCN 9855",
+  "pos_error": 1.4,
+  "pos_ref": "UKSSDC Swift-XRT Enhanced Position 00361489 (https://www.swift.ac.uk/xrt_positions/00361489/; external/swift_xrt_live, Evans+2009)",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "身份核验（2026-12-03，Rusty-Harpoon@Zcode(A)）：Swift/BAT trigger 361489（GCN 9854：2009-08-31 21:30:25 UT 触发，5.504 s 计数率触发，25–100 keV），对应 6 篇 GCN Circular（9854/9855/9857/9859/9862/9863）与 Swift 团队终版报告 GCN Report 239.1（2009-09-08）。同日他源已排除串源：GRB 090831/090831A 为 Fermi/GBM 090831317（07:36:36.583 UT，RA≈145.1° Dec≈+50.97°，GCN 9850/9852/9861/9864/9900；另 AGILE/MCAL 13:59:24 UT）；GRB 090831B 为 Swift/BAT trigger 361477（GCN 9851/9853/9858，已在 GCN 9860 判为可能非真实事件）。原文笔误留证：GCN 9863 正文写作 BAT GRB 090831 (trigger #361489) 漏写后缀 C（标题正确为 GRB 090831C，trigger #361489 明确指向本源），故不收录 GRB 090831 别名。alias 收录「GRB 090831C」（SIMBAD 主名、GCN 9854/9855/9857/9862/9863、GCN Report 239.1、Swift 官方目录用名）；external/swift_bat 与 swift_grb 的 BAT 361489 / Swift 361489 为仓内 parse.py 拼接，不录。\nT0 核验：原库 T0=2009-08-31T21:30:25Z（T0_ref 空）为 GCN 9854 整秒值；按触发仪器官方 BA 分析页（gcn.gsfc.nasa.gov/notices_s/361489/BA/，MET 273447030.976，含 UTCF 改正）及 Lien+2016（ApJ 829, 7，external/swift_bat 与 external/swift_grb 两路快照）统一补亚秒为 2009-08-31T21:30:25.929900Z（ΔT0=+0.9299 s；GCN Swift-BAT Position Notice 21:30:25.92 UT、GCN Report 239.1 图1 21:30:25.9 UT、GCN 9854 XRT 起点 21:32:23.5 UT = T+117.5 s → 21:30:26.0 UT 互证；MAST uvotgrb image-event-3db 逐帧曝光起止减 MET 273447030.976 与 GCN 9859 8 个窗口均吻合至 <0.5 s）。亚秒更新不写 T0_offset。既有 25 行 UKSSDC Burst Analyser X 射线行（10keV）保持零改动且 source 留空，其 mjd 与新 T0+time 偏差 0.9299 s ≤ 1.0 s 容差。\n定位更正：无光学/NIR/射电对应体探测（UVOT 与 GROND 均给上限），优先采用最终 XRT 增强位。原库 ra=108.294、dec=-25.112 与 pos_ref=GCN 9855 错配——该坐标实为 GCN 9863 的 BAT 地面位（±2.1′，90%），偏离真实 XRT 增强位 23.9″（13× 原误差半径）。现改用 UKSSDC 最终 Swift-XRT 增强位（7872 s 曝光、5 个重叠帧，https://www.swift.ac.uk/xrt_positions/00361489/ 及仓内 external/swift_xrt_live 第 1300 行同值）：RA=108.29438°（07h13m10.65s）、Dec=-25.11864°（-25°07′07.1″），误差 1.4″（90% 置信半径）。旧值与并列位置备查：原库错配值 108.294,-25.112（=GCN 9863 BAT 地面位 ±2.1′，90%）；GCN 9855 初始 XRT 增强位（3607 s）108.29453,-25.11859 ±1.8″（90%，与最终位角距 0.52″）；external/swiftgrbba 与 external/uvot_grb 中间位 108.29429,-25.11867 ±1.5″；GCN 9854 XRT 初始位 108.29307,-25.11934 ±3.8″（90%）；GCN 9854 BAT 星上位 108.278,-25.100 ±3′（90%）。\n分类与物理量：tag=[grb]，sub_tag=[lgrb]（GCN Report 239.1 明确分类「a long, single-peaked burst, with T90 = 3.3 ± 1.0 sec」；按目录 t90 判 lgrb：t90=77.952±14.800 s（15–350 keV，external/swift_bat / Lien+2016）、t90=3.3±1.0 s（15–350 keV，GCN 9863））。注：Lien+2016（ApJ 829, 7）表4 将本源列为「possible short GRB with extended emission（注释 1：短脉冲略长于 2 s；注释 3：延展辐射较弱且视场存在亮源 Crab/背景涨落）」，未入确认表3，故不加 EE 或 sgrb 标签。其余通告/目录量值备查：BAT 15–150 keV fluence=(1.5±0.3)×10^-7 erg cm^-2、1 s peak_flux=0.5±0.1 ph cm^-2 s^-1、PL Γ=1.33±0.29（90%，GCN 9863）；BAT3 15–150 keV fluence=3.80×10^-7 (+1.11/-1.14)×10^-7 erg cm^-2、Γ=1.31 (+0.52/-0.50)（90%，external/swift_bat）；XRT PC 谱 Γ=1.84 (+0.21/-0.15)、NH=3.254 (+1.001/-0.014)×10^21 cm^-2（银道 NH=3.2×10^21 cm^-2）、衰减指数 α=0.83 (+0.17/-0.11)（GCN 9857；GCN Report 239.1 更新 α=0.89 (+0.08/-0.10)）、早发 X 射线耀斑位于 T+186 s 与 T+440/482 s（GCN 9857/Report 239.1；亦见 Margutti+2011、Troja+2015）。红移与宿主：SIMBAD（Harvard TAP 仅 GRB 090831C，otype=gB，z=null）及全部文献/通告均无红移与确认宿主（UKSSDC 场信息附近 2MASX J07132025-2505516 距约 150″ 非宿主），redshift/host_galaxy 保持 null。\n测光检索与核验（2026-12-03）：① 仓内 gcn/archive（46,198 篇）命中本源 6 篇（9854/9855/9857/9859/9862/9863，其中 9859 含 UVOT 8 条 3σ 上限、9862 含 GROND 7 条 AB 上限），external/rssgrbag（射电）与 external/grbsn_webtool 无记录；② 外部检索：GCN 站（gcn.gsfc.nasa.gov/other/090831C.gcn3）同为 6 篇 Circular + GCN Report 239.1（表1 与 GCN 9859 逐值一致）；SciX 命中 9 条（6 GCN + GCNR 239.1 + Margutti+2011 + Tiwari+2026）及 OpenAlex 补充 Lien+2016/Akerlof+2013/Troja+2015/Shi+2022（均仅含 X 射线耀斑或 γ 射线/LAT 上限，无光学/NIR/射电测光）；Greiner+2011（GROND 样本）与 Nicuesa Guelbenzu+2012 不含本源；MAST HLSP uvotgrb（Roming+2017 ApJS 228, 13）noc-db 0 行，image-event-3db 104 帧全为 NSIGMA<3（最高 2.82σ）且 MAG_LIM_SIG=2（2σ 单帧原始限值，103 帧 QUALITY_FLAG=F 覆盖 T+121 s–150.7 ks，列待决未入库）；TNS 403 反爬拦截。结论：修正原库 GCN 9862 GROND 7 行（起始时刻改为曝光中点并补半曝光 time_err、统一 telescope/instrument/comment/source，K 按原文记 K），补录 GCN 9859 Swift/UVOT 8 行 3σ 共加上限；lc 由 32 行（25 X 射线 + 7 光学/NIR）增至 40 行（25 X 射线不动 + 15 光学/UV/NIR）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-03"
+    }
+  },
+  "articles": [
+    {
+      "name": "Lien+2016",
+      "url": "https://doi.org/10.3847/0004-637X/829/1/7",
+      "title": "The Third Swift Burst Alert Telescope Gamma-Ray Burst Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
