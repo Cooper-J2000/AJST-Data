@@ -1,33 +1,51 @@
 {
   "transient_id": "GRB020625",
-  "alias": [],
+  "alias": [
+    "GRB 020625",
+    "H2081",
+    "HETE 2081",
+    "GRB 020625B",
+    "GRB 020625BX"
+  ],
   "ra": 311.0583,
   "dec": 7.17,
-  "T0": "2002-06-25T00:00:00Z",
-  "T0_ref": null,
+  "T0": "2002-06-25T11:25:49.32Z",
+  "T0_ref": "GCN 1442",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": null,
+  "Trigger_Instrument": "HETE-2/FREGATE",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 1102,
+  "pos_error_confidence": "90",
+  "pos_error_unit": "arcsec",
+  "pos_ref": "GCN 1442",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "身份与触发：HETE-2 FREGATE 于 2002-06-25T11:25:49.32 UT 触发事件 H2081（Band C 30-400 keV，触发时标 5.2 s）；86 s 后的第二次事件（软，WXM 2-25 keV 可见）与首峰判为同一长暴，duration>125 s（GCN 1442；HETE 官方 burst 页 https://space.mit.edu/HETE/Bursts/GRB020625 亦记 trigger UTC=20020625_112549、Triggering instrument=Fregate）。T0 取触发仪器 FREGATE 首峰触发时刻（GCN 1442/HETE 官方 burst 页），HETE GCN position notice 的 GRB_TIME=41149.32 SOD（MPE Greiner 目录页存档 https://www.mpe.mpg.de/~jcg/grb020625.html）与之一致；HETE 官方 Fregate 档案表（https://space.mit.edu/HETE/Bursts/Data）以第二次事件（GRB020625B，11:27:09）另列，t90=2.00 s（30-400 keV，该表口径为第二峰单独计时）与 GCN 1442 的 duration>125 s（双峰合计）口径不同，按 GCN 1442 长暴判 lgrb。原 T0=2002-06-25T00:00:00Z 为占位日期值（无时刻），已按触发时刻改正；原 4 行 lc 的 time 系以旧占位 T0 为锚，全部随新 T0 平移（mjd 不动，均为来源给出的观测窗口绝对时刻）。定位：GCN 1442 精化 WXM 地面分析位（90% 置信矩形 18'×32'，中心 RA=20h44m14s Dec=+07d10m12s = 311.0583,+7.1700，即本库 ra/dec；角半径 pos_error=1102 arcsec 为 90% 置信矩形的半对角线（sqrt((18'/2)^2+(32'/2)^2)=18.36'≈1102\"，库内 GRB021104 先例同口径），矩形长轴 32'），来源未给置信水平字样但 GCN 1442 明言 90% confidence rectangle，故 pos_error_confidence=90。同日另有 IPN 事件 GRB 020625A（HEASARC GRBCAT，04:53:47 ECT，无定位）与 H2081 无关，未合入。GCN 1441（MSO 50-inch，MACHO R，2002 Jun 25.65 UT，R>19.5 全误差圈覆盖）与 GCN 1444（CrAO 0.70m，R>18.2，25.9138-25.9861 UT）、GCN 1445（INT 2.5m WFC，Sloan i'，三夜窗口）均为非探测上限通告；GCN 1444 的 R~18.2 与 GCN 1445 的 i' 20.5/21.0/21.0 为 limiting mag，原文均未声明星等系统（mag_system 留空）。测光检索（2026-12-02）：GCN 站 circulars 检索 GRB020625/H2081/020625 命中 4 篇（GCN 1441/1442/1444/1445，全部为上限或定位通告，无探测）；GCN 编号区间 1380-1560 逐篇扫描无其他 020625 通告；仓内 gcn/archive 快照在本工作区不可用（目录为空），以 GCN 站逐篇抓取替代；arXiv 全文检索（searchtype=full_text）GRB 020625/GRB020625/H2081/HETE 2081 仅命中 Ciolfi & Siegel 2016（ApJ 829, 72; arXiv:1606.01743，XRF 样本表 1 给 020625 的 duration=41.94 s、Ep=8.52+5.44-2.91 keV、S_X/S_gamma=20.49、F_pN=2.86±0.97、无 z、T_BB 与 S_X/S_gamma(BB) 栏空——为 X 射线能谱量，非测光，且该文以 XRF 020625 称之、正文注明其未由 WXM 首触）；Crossref 题录检索无 GRB 020625 测光论文；HETE 官方 burst 档案页与 Fregate 数据表无光学位；外部目录（heasarc_grbcat/mpe_greiner）仅目录级条目。全库未见任何 GRB 020625 的余辉探测，4 行上限即全部已知测光。ADS/SciX API 无凭据（HTTP 401/202 空响应），ADS 侧检索未覆盖，已登记 audit/unverified.tsv（status=search-limited）。",
   "sub_tag": [
     "lgrb"
   ],
-  "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）；审核（2026-12-02）改正为 GCN 1442 触发时刻 2002-06-25T11:25:49.32Z，原占位值 2002-06-25T00:00:00Z 留此备查",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon",
+      "date": "2026-12-02"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Ciolfi+2016",
+      "url": "https://doi.org/10.3847/0004-637X/829/2/72",
+      "title": "X-ray flashes powered by the spindown of long-lived neutron stars",
+      "source": "Rusty-Harpoon"
+    }
+  ],
   "host_galaxy": null
 }
