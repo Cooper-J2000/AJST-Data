@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB130816A",
-  "alias": [],
-  "ra": 197.093,
-  "dec": -58.996,
-  "T0": "2013-08-16T01:46:55Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 130816A",
+    "BAT 566545"
+  ],
+  "ra": 197.14081,
+  "dec": -58.94476,
+  "T0": "2013-08-16T01:46:55.708120Z",
+  "T0_ref": "Swift/BAT 触发（trigger=566545，GCN 15097：At 01:46:55 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 130816A (trigger=566545)）；亚秒取触发仪器官方目录：external/swift_bat 快照 trigger_time=2013-08-16T01:46:55.708120Z；external/swiftgrbba 快照 01:46:55.000Z 为 BA 整秒显示口径（备查）；Fermi/GBM 于 T0-27.2 s 探测到前兆（precursor，trigger 398310391/130816074，01:46:28.52 UT，GCN 15104），非主触发，T0 仍取 Swift/BAT 主触发",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -13,14 +16,22 @@
     "grb"
   ],
   "pos_error": 1.8,
-  "pos_ref": "GCN 15100",
+  "pos_ref": "GCN 15100（enhanced Swift-XRT position：RA,Dec = 197.14081,-58.94476，1.8 arcsec radius，90% confidence，XRT-UVOT 对准 + USNO-B1 匹配天体测量改正）；互证：REM 光学对应体 RA=13:08:33.80 Dec=-58:56:41.2（±0.5″，GCN 15098，与 XRT 增强位差 ~0.4″）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 AJST-data-audit@Sage（2026-12-01）。[身份] Swift/BAT trigger 566545（GCN 15097：01:46:55 UT 触发，BAT on-board 197.167/-58.948，3′ 90%）；同日 GRB130816B（trigger 566561，04:53:38 UT，另一事件）已区分，逐篇核对无串源。仓内 swift_bat/swiftgrbba/mpe_greiner/fermi_gbm 快照均含本源条目互证；mpe_greiner 标记 IPN=y（IPN 环带，无单独 GCN Circular）。[坐标] 原 ra/dec=197.093/-58.996 系 GCN 15105 BAT 地面位（2.6′），与 pos_ref=GCN 15100（1.8″）不自谐，本 PR 纠正为 GCN 15100 原值 197.14081/-58.94476（90%）；REM 光学对应体（GCN 15098，±0.5″）与 GROND 证认（GCN 15101）均在误差圆内印证；按 §3.1 光学对应体优先原则，REM 位（0.5″）更精但系初报单历元，XRT 增强位（1.8″，1820 s PC 数据）为官方定位产品，取 GCN 15100，REM 位备查。pos_error_confidence=90（GCN 15100 原文「90% confidence」）。[T0] 见 T0_ref；X 射线行（14 行 10keV，UKSSDC Burst Analyser）时间轴按 T0 精化重算 mjd=T0+time（time 为触发相对时刻不动）。[sub_tag] t90=29.97±1.36 s（15-350 keV，GCN 15105 BAT refined）与 ~32 s（50-300 keV，GCN 15104 GBM）均 >2 s，按目录/通告 t90 判 lgrb；BAT 光变双峰结构（前兆 T-28 s 起 5 s + 主峰 T-3 至 T+3 s），GCN 15097 初报单峰 ~10 s 系未含前兆的粗报。[红移] 全部 8 篇 GCN 均无红移测量，无宿主星系证认（E(B-V)=0.70 高消光方向），保持 null。[测光检索（2026-12-01）] GCN 站精确检索「130816A」命中 8 篇（15097/15098/15100/15101/15104/15105/15106/15111）逐篇通读，含光学数值/上限的 3 篇（15097/15098/15101/15111）全部核对入库；GCN 15097 UVOT white FC 初报泛估 19.6 已被 GCN 15111 精化 >20.8 取代；仓内 gcn/archive 快照未覆盖该日期段（external 快照 rssgrbag/grbsn_webtool/uvot_grb 均无本源记录）；arXiv API 检索「130816A」「GRB 130816A」0 命中（无该暴专门研究文章）；SciX API 与网页 UI 均被 AWS WAF challenge 拦截（HTTP 202 x-amzn-waf-action: challenge，多参数重试无果），按 search-limited 处理、不据此下「无文献」结论；TNS 站内检索 130816 无 AT/SN 条目（对象页 404）；TDECat（tde.srv.ltz.de）DNS 解析失败。结论：本源测光由 4 篇 Swift 系 GCN（15097/15098/15101/15111）+ REM/GROND 地面跟踪全覆盖，共 17 行光学/NIR + 14 行 X 射线。[lc 修订] 原 9 行 UVOT（GCN 15111）全部为 TSTART-27 s 系统性错锚（疑误用 GBM 前兆触发 01:46:28.52 代替 BAT 触发 01:46:55，27.2 s），且取曝光起点非中点——全部重算为窗口中点、补 time_err=半宽；white FC 两行（time=64/91）合并为一行（GCN 15111 >20.8 精化值取代 GCN 15097 初报泛估 19.6）；GROND 7 行 time 由曝光起点 125 s 改为窗口中点（光学 195 s/NIR 245 s）并补 time_err；REM H 行 time=100 s 系作者自述「about 100 s after the burst」保留；UVOT 行 mag_system 补 Vega（UVOT 惯例，Breeveld+2011，原文声明「UVOT photometric system」）；GROND 行 AB 为原文声明；所有光学/NIR 行均未做银消改正（原文声明），Gext_corr=n、派生列全空。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "AJST-data-audit@Sage",
+      "date": "2026-12-01"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
