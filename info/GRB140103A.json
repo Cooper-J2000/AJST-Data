@@ -1,10 +1,12 @@
 {
   "transient_id": "GRB140103A",
-  "alias": [],
-  "ra": 232.114,
-  "dec": 37.752,
-  "T0": "2014-01-03T00:30:43Z",
-  "T0_ref": null,
+  "alias": [
+    "BAT 582773"
+  ],
+  "ra": 232.086375,
+  "dec": 37.758,
+  "T0": "2014-01-03T00:30:43.312640Z",
+  "T0_ref": "GCN 15656（BAT 触发 00:30:43 UT，trigger 582773）；亚秒取触发仪器官方目录 Swift/BAT GRB Catalog trigger_time=2014-01-03T00:30:43.312640Z（仓内 external/swift_bat 快照）；BAT 通告 GRB_TIME=1843.31 SOD （00:30:43.31）与之差 2.6 ms（<60 ms 不立案）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +14,38 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 3.6,
-  "pos_ref": "GCN 15666",
+  "pos_error": 0.3,
+  "pos_ref": "GCN 15735",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-03）。T0 口径：BAT 触发 00:30:43 UT（GCN 15656，trigger 582773）；亚秒取触发仪器 Swift/BAT GRB Catalog trigger_time=00:30:43.312640Z（仓内 external/swift_bat 快照），BAT 通告 GRB_TIME=1843.31 SOD 一致（差 2.6 ms）；原库整秒 00:30:43 按触发仪器亚秒值修订，X 射线行 mjd 与新 T0+time 差 0.313 s，在 1 s 容差内未平移（§3.3/§3.8）。定位：改采已发表光学候选体位置（2026-11-30 优先级①）RA,Dec=15:28:20.73,+37:45:28.8（232.086375,37.758，GCN 15735，误差每坐标 0.3″，来源未标注置信水平），距 UKSSDC XRT 增强位（232.08681,+37.75755，2.5″ 90%）约 2.0″，相容；该候选体呈衰减（GCN 15735：0.04 d 21.14 → 1.08 d >22.3）且 MASTER 独立检出（GCN 15746）。旧值链备查：原库 ra/dec=232.114,37.752 实为 BAT 地面位（GCN 15664，1.7′ 90%）但原 pos_error=3.6/pos_ref=GCN 15666 误挂 XRT 值；XRT 精化位 232.08747,+37.75917（3.6″ 90%，GCN 15666）；XRT 增强位 232.08681,+37.75755（2.5″ 90%，UKSSDC xrt_positions/00582773，2026-12-03 取）。sub_tag=lgrb：t90=17.3±1.9 s（15-350 keV，GCN 15664 Swift/BAT refined），按目录 t90 判 lgrb；Swift/BAT 目录快照 t90=17.344±1.909304 s 同向。alias「BAT 582773」出自 Swift/BAT GRB Catalog（external/swift_bat 快照 name_alt）。GCN 15746 引「Volnova et al. GCN 15744 位置」为原文笔误：GCN 15744 实为 GRB 140108A 的 Mondy 精化通告，所指应为 GCN 15735。测光检索（2026-12-03）：仓内 gcn/archive 全文按「140103」命中 11 篇（15656/15660/15664/15666/15671/15675/15682/15693/15735/15745/15746，其中 8 篇含光学/UVOT 数值），按触发号 582773 复查无额外命中；external/rssgrbag、grbsn_webtool、uvot_grb、fermi_gbm 无该源记录（MAST HLSP uvotgrb 亦无该源条目）；swiftgrbba/swift_xrt_live 快照与已入库 Burst Analyser X 射线行同源；SciX 全文检索命中 13 条 = 11 GCN + GCN Report 459.1（全文不可达，已登记 audit/unverified.tsv）+ Ershova+2020；扩展命中 Chrimes+2018（样本位置表，无测光）、Zhang+2021（radio-quiet 参数表 f_p,radio=50±70 μJy 系 AMI 派生值、无独立历元，不入库）、Volnova+2021（表 II 21.1(A)@0.9h 系 GCN 15735 首点转引）；Ershova+2020 表 20 本暴行（ΔT_notice=22、ΔT_trigger=303、m_OT=20.1、首帧限 W 21.2(3600)）为 GCN 15660/15746 同源转引，m_OT=20.1 无法对应 GCN 15746 任一行（无独立历元/误差），不采纳。本 PR 新增 21 行：UVOT（GCN 15671）7 行、MASTER II（GCN 15660）2 行、MASTER II（GCN 15746）7 行、LOT（GCN 15682）1 行、AMI-LA 15.7GHz（Anderson+2018 表 2）4 行；另按原文 mid 修正既有 7 行非 X 射线行（含 uvot-white 行更新为 GCN 15671 white_FC >20.8）。X 射线 9 行（10keV，Burst Analyser）原样未动。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-03"
+    }
+  },
+  "articles": [
+    {
+      "name": "Ershova+2020",
+      "url": "https://doi.org/10.1134/S1063772920020018",
+      "title": "Early Optical Observations of Gamma-Ray Bursts Compared with Their Gamma- and X-Ray Characteristics Using a MASTER Global Network of Robotic Telescopes from Lomonosov Moscow State University",
+      "bibtex": "@ARTICLE{2020ARep...64..126E,\n       author = {{Ershova}, O.~A. and {Lipunov}, V.~M. and {Gorbovskoy}, E.~S. and {Tyurina}, N.~V. and {Kornilov}, V.~G. and {Zimnukhov}, D.~S. and {Gabovich}, A. and {Gress}, O.~A. and {Budnev}, N.~M. and {Yurkov}, V.~V. and {Vladimirov}, V.~V. and {Kuznetsov}, A.~S. and {Balanutsa}, P.~V. and {Rebolo}, R. and {Serra-Ricart}, M. and {Buckley}, D. and {Podesta}, R. and {Levato}, H. and {Lopez}, C. and {Podesta}, F. and {Francile}, C. and {Mallamaci}, C. and {Yazev}, S.~A. and {Vlasenko}, D.~M. and {Tlatov}, A. and {Senik}, V. and {Grinshpun}, V. and {Chasovnikov}, A. and {Topolev}, V. and {Pozdnyakov}, A. and {Zhirkov}, K. and {Kuvshinov}, D. and {Balakin}, F.},\n        title = \"{Early Optical Observations of Gamma-Ray Bursts Compared with Their Gamma- and X-Ray Characteristics Using a MASTER Global Network of Robotic Telescopes from Lomonosov Moscow State University}\",\n      journal = {Astronomy Reports},\n         year = 2020,\n        month = feb,\n       volume = {64},\n       number = {2},\n        pages = {126-158},\n          doi = {10.1134/S1063772920020018},\n       adsurl = {https://scixplorer.org/abs/2020ARep...64..126E},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Anderson+2018",
+      "url": "https://doi.org/10.1093/mnras/stx2407",
+      "title": "The Arcminute Microkelvin Imager catalogue of gamma-ray burst afterglows at 15.7 GHz",
+      "bibtex": "@ARTICLE{2018MNRAS.473.1512A,\n       author = {{Anderson}, G.~E. and {Staley}, T.~D. and {van der Horst}, A.~J. and {Fender}, R.~P. and {Rowlinson}, A. and {Mooley}, K.~P. and {Broderick}, J.~W. and {Wijers}, R.~A.~M.~J. and {Rumsey}, C. and {Titterington}, D.~J.},\n        title = \"{The Arcminute Microkelvin Imager catalogue of gamma-ray burst afterglows at 15.7 GHz}\",\n      journal = {\\mnras},\n     keywords = {gamma-ray burst: general, radio continuum: transients, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2018,\n        month = jan,\n       volume = {473},\n       number = {2},\n        pages = {1512-1536},\n          doi = {10.1093/mnras/stx2407},\narchivePrefix = {arXiv},\n       eprint = {1709.06232},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2018MNRAS.473.1512A},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
