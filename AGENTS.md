@@ -12,7 +12,7 @@
 1. 通读 `数据审核提示词.md`（尤其 §2 开始之前、§3 单源审核流程、§7 禁止事项、§8 自检清单）；
 2. 契约补充：`SCHEMA.md`、`CONTRIBUTING.md`、`audit/README.md`、`audit/leads/README.md`、`filters.json`、`tags.json`；
 3. `python3 tools/audit_queue.py --id <源ID>` 查状态：`reserved` = 维护者自留，**不得认领、不得开 claim PR**；
-4. 开工第一件事开 `claim: <源ID>` **draft** PR；审核与子代理核查通过后转正式，标题改 `data: 审核 <源ID>（一句话摘要）`；
+4. 开工第一件事用**空提交**开 `claim: <源ID>` **draft** PR；不得改 `info/lc` 或写入 `extra_data.audit.status="in_progress"`，认领只由 open PR 派生。审核与子代理核查通过后转正式，标题改 `data: 审核 <源ID>（一句话摘要）`；
 5. PR 正文按 `.github/PULL_REQUEST_TEMPLATE.md` 填（对应提示词 §5 七要素）；
 6. **[硬要求] 开 PR 之前必须 `git fetch origin main && git pull --rebase origin main`**：本 PR 的 head
    必须包含当前 base，且**必须包含 base 上最近一次改动契约文件（`SCHEMA.md` / `数据审核提示词.md` /

@@ -15,7 +15,7 @@
 
 挑源 + 认领 → 身份核验 → T0 口径统一 → 逐行溯源核对与补充（**零测光源须检索仓内快照与 GCN/ADS 并留证**） → 去重 → 元数据与 `extra_data.audit` 标记 → `tools/validate.py` → **独立子代理真实性核查** → 单源 Pull Request。
 
-**并行查重（多个合作方同时审核时必做）**：`python3 tools/audit_queue.py --limit 20` 挑源、`--bucket 1/4` 分片；`--live` 的实时查询是判据，离线读 [`audit/state.tsv`](audit/state.tsv)（只能**排除已占用**、不能**确认空闲**；契约见 [`audit/README.md`](audit/README.md)）。开工即开 `claim: <源ID>` draft PR —— 一个源同时只应有一个未过期认领（普通源 14 天 / 巨源 30 天）。
+**并行查重（多个合作方同时审核时必做）**：`python3 tools/audit_queue.py --limit 20` 挑源、`--bucket 1/4` 分片；`--live` 的实时查询是判据，离线读 [`audit/state.tsv`](audit/state.tsv)（只能**排除已占用**、不能**确认空闲**；契约见 [`audit/README.md`](audit/README.md)）。开工用**空提交**开 `claim: <源ID>` draft PR，不得改 `info/lc` 或写入 `extra_data.audit.status="in_progress"`；认领只由 open PR 派生——一个源同时只应有一个未过期认领（普通源 14 天 / 巨源 30 天）。
 
 **PR 上的四道 CI 守卫（红=必须改）**：`validate`（结构 + 逐行；任一行 `flux_density` 为空即 ERROR）、`check_pr_scope.py`（**一源一 PR** + 改动路径白名单，越界改 `filters.json`/`tools/` 会红）、`check_duplicate_claim.py`（同源多 PR 时**后开者**红）、`check_branch_freshness.py`（落后多少提交，仅警告）。另外：**维护者在你自己 open PR 下的评论就是审核意见**，处置完（改数据 + 回复 `commit sha`，或写明未采纳理由）才领下一个源（提示词 §2 第 2 条 / §5 第 8 项）。
 
