@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB161117A",
-  "alias": [],
-  "ra": 322.070833,
-  "dec": -29.633333,
+  "alias": [
+    "GRB161117066",
+    "GRB 161117.066",
+    "BAT 722604"
+  ],
+  "ra": 322.0523,
+  "dec": -29.61365,
   "T0": "2016-11-17T01:35:31.360000Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 20192",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -12,16 +16,16 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.4,
-  "pos_ref": "GCN 20184",
-  "redshift_type": null,
+  "pos_error": 0.44,
+  "pos_ref": "GCN 20190",
+  "redshift_type": "spec",
   "redshift_ref": "GCN 20180",
-  "comment": null,
+  "comment": "定位：原导入 322.070833,-29.633333 为 MPE 目录 GBM 类地面位（角分级，误差角分级），但 pos_error=1.4\" 与 pos_ref=GCN 20184 （XRT enhanced 322.05243,-29.61401，1.4\"，90%）不匹配——坐标与引用错配。现改用光学对应体 UVOT 精化位 322.05230,-29.61365（GCN 20190，0.44\"，radius, 90% confidence；Ershova+2020 ARep 64,126 Table 20 发表同一位 21:28:12.53,-29:36:48.9 = GCN 20179 UVOT FC 位 0.62\"，取更精的 GCN 20190 终值）。与 XRT enhanced 位相距 1.36\"（相容）。T0：Fermi/GBM 触发 2016-11-17T01:35:31.36 UT（GCN 20192，trigger 501039335/161117066；FERMIGBRST 目录 31.357，差 3 ms）。Swift/BAT 触发 01:35:36 UT（GCN 20179），比 GBM 晚 4.64 s——GCN 20190 的 6 行 UVOT 原按 BAT 历元中点入库，已 +4.64 s 重锚定（各行 comment 注明）。红移 z=1.549（VLT/X-shooter Mg I/Mg II/Fe II 吸收线，GCN 20180，spec）。测光：46 行 UVOT BurstAnalyser（经 grbLC 机读表 161117A_mag.txt 逐行交叉核对，46/46 数值一致，mjd=T0+time 全部自洽）；GCN 20179/20190/20181/20180/20193/20194/20195/20196/20202 共 9 篇通告逐行打开核对。修正：MASTER 17.0（GCN 20195）为探测非上限、无滤光片记 band=G、time=曝光中点 36 s；VLT R~19（GCN 20180）原文 clearly detected，upperlimit 改 n；iTelescope（GCN 20196）叠加窗口 1644.64-4217.64 s 改中点 2931.14 s、time_err=1286.5；去重：VLT（Dainotti time=2628.0 与 GCN 20180 同一次采集图像）、SMARTS 第一历元（Dainotti 3720.0 与 GCN 20202 同一 02:38 UT 中点）、GMG（Dainotti 34200.0 与 GCN 20193 同一次非探测）各删 Dainotti 转引行、保留原始出处行。SMARTS 第二历元 4 行上限（GCN 20202 epoch2）保留 Dainotti 行并补 mag_system=Vega（Landolt V/I、2MASS J/K）。Ershova+2020 Table 20 本暴行逐值提取核对（ΔTnotice=22 s、ΔTtrigger=31 s、m_OT=17.0、OAFA 首帧 W 17.5(10 s)），其 m_OT 出自 GCN 20195，该通告未被撤回（已查 gcn.nasa.gov，无 OPS NOTE 勘误）。测光检索（2026-12-02）：GCN 站按 GRB 161117A 检索命中 14 篇（20179-20202，全部打开；9 篇含本源测光，已入库或已在上表）；仓内 gcn/archive 本地无快照，external/uvot_grb、rssgrbag、grbsn_webtool 均无本源记录；ADS/SciX 未备 token，改用 arXiv 全文检索：Chang+2026 (arXiv:2512.24563, ApJ 998, 24) 为本源专门论文但仅 GBM 谱分析无新测光；Dainotti+2024 (arXiv:2405.02263) 数据经 grbLC GitHub 机读表核对；未发现其他文献新增测光。本源测光已较丰富（68 行），无需额外补行。别名：GRB161117066 / GRB 161117.066 为 FERMIGBRST 目录 trigger_name 形（name_alt），GCN 20192 原文用名「trigger 501039335/161117066」；BAT 722604 为 Swift 目录名（GCN 20179 原文 trigger=722604）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -88,7 +92,12 @@
         "v": 0.4
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@zcode",
+      "date": "2026-12-02"
+    }
   },
   "articles": [
     {
