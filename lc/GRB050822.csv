@@ -1,6 +1,6 @@
 time,time_err,time_unit,mjd,band,flux_density,flux_density_err,flux_density_unit,mag_system,Gext_corr,upperlimit,Gext_Alambda,mag_Gextcor,mag_Gextcor_err,flux_density_Gextcor,flux_density_Gextcor_err,flux_density_Gextcor_unit,weights,discard,telescope,instrument,reference,comment,source
-34.0,,s,53604.15975694444,G,15.1,,magnitude,,n,y,,,,,,,1.0,n,,ROTSE-IIIc,GCN3850,,
-74.0,,s,53604.160219907404,G,16.6,,magnitude,,n,y,,,,,,,1.0,n,,ROTSE-IIIc,GCN3850,,
+34.2,2.5,s,53604.1597609,G,15.1,,magnitude,,n,y,,,,,,,1.0,n,,ROTSE-IIIc,GCN3850,ROTSE-IIIc 无滤光片，原文定标 USNO A2.0(R)；GCN 3850 表行 start 03:50:00.8 UT（t_start−tGRB=31.7 s）、t_exp=5 s 单帧 → 中点=31.7+2.5=34.2 s、time_err=半曝光 2.5 s（原导入 34.0 s 口径偏差，已按中点修正）；原文只给观测起点+曝光，中点为约定口径；3σ 上限；星等系统原文未声明 → mag_system 留空；全文无消光改正声明 → Gext_corr=n,Rusty-Harpoon@Zcode(A)
+73.7,42.0,s,53604.1602181,G,16.6,,magnitude,,n,y,,,,,,,1.0,n,,ROTSE-IIIc,GCN3850,coadd 03:50:00.8–03:51:24.8 UT（84 s，t_start−tGRB=31.7 s）→ 窗口中点 31.7+84/2=73.7 s、time_err=半跨度 42 s；Godet+2007 §2.3 同口径（84 s at T0+31.7 s，上限 16.6）；原文只给观测窗口，中点/半宽为约定口径，真实曝光中点不可恢复；3σ 上限；星等系统原文未声明 → mag_system 留空；USNO A2.0(R) 定标、无消光改正声明 → Gext_corr=n,Rusty-Harpoon@Zcode(A)
 111.827,0.648,s,53604.160657719905,10keV,0.000176868128175781,2.26552129048937e-05,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 112.993,0.577,s,53604.16067121528,10keV,0.000129941940046346,1.90536577862865e-05,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 114.117,0.63,s,53604.16068422454,10keV,0.000144148677563845,1.79717867334106e-05,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
@@ -58,7 +58,7 @@ time,time_err,time_unit,mjd,band,flux_density,flux_density_err,flux_density_unit
 178.715,1.521,s,53604.161431886576,10keV,7.18526187110545e-06,1.15908250845302e-06,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 181.986,1.946,s,53604.16146974537,10keV,5.43307948732388e-06,8.99181114374666e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 185.332,1.869,s,53604.16150847222,10keV,4.98027019249893e-06,8.36589811693112e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
-188.0,,s,53604.16153935185,uvot-v,18.4,,magnitude,,n,y,,,,,,,1.0,n,,Swift/UVOT,GCN3849,,
+188.0,50.0,s,53604.1615410,uvot-v,18.4,,magnitude,,n,y,,,,,,,1.0,n,,Swift/UVOT,GCN3849,UVOT 起测 03:51:47 UT（T0+138 s）后 100 s V 曝光 → 中点 138+50=188 s、time_err=半曝光 50 s（原行缺 time_err，时间不变）；与 GCN 3859 V 行（T_range 138–1090 s、278 s 共加、19.5）为不同深度测量、非转引重复；3σ 上限；UVOT 星等原文未声明系统 → mag_system 留空；GCN 3849 全文无消光改正声明 → Gext_corr=n,Rusty-Harpoon@Zcode(A)
 188.753,2.235,s,53604.16154806713,10keV,4.08422915964395e-06,6.87539585004027e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 193.086,2.539,s,53604.16159821759,10keV,3.21071009732895e-06,5.5985505268831e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 198.45,3.206,s,53604.161660300924,10keV,2.38249058776638e-06,4.20924898854809e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
@@ -76,23 +76,23 @@ time,time_err,time_unit,mjd,band,flux_density,flux_density_err,flux_density_unit
 248.954,2.09,s,53604.162244837964,10keV,4.41928227135628e-06,7.32807941989707e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 253.328,2.883,s,53604.162295462964,10keV,2.41100309358189e-06,3.96033285602512e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 259.817,3.606,s,53604.16237056713,10keV,1.2488281861588e-06,2.17065815164537e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
-260.0,,s,53604.16237268518,G,17.5,,magnitude,,n,y,,,,,,,1.0,n,,ROTSE-IIIc,GCN3850,,
+259.6,143.25,s,53604.1623697,G,17.5,,magnitude,,n,y,,,,,,,1.0,n,,ROTSE-IIIc,GCN3850,coadd 窗口 03:51:25.5–03:56:12.0 UT（跨度 286.5 s，表行 t_exp=286 s）→ 中点 259.6 s、time_err=半跨度 143.25 s；该行 t_start−tGRB=412.6 s 与同表起止 UT 不自洽（按 412.6 s 起点已晚于打印终点 03:56:12.0），Godet+2007 §2.3 转述 246 s (T0+412.6 s) 亦矛盾（曝光 246 vs GCN 的 286 s），故按同表自洽 UT 窗口取中点；原文只给观测窗口，中点/半宽为约定口径，真实曝光中点不可恢复；3σ 上限；星等系统原文未声明 → mag_system 留空；无消光改正声明 → Gext_corr=n,Rusty-Harpoon@Zcode(A)
 266.896,4.025,s,53604.1624525,10keV,7.04711045308553e-07,1.25353280317387e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 274.471,3.744,s,53604.16254017361,10keV,5.75772029042479e-07,1.05712681311898e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
-276.0,,s,53604.16255787037,uvot-v,19.5,,magnitude,,n,y,,,,,,,1.0,n,,Swift/UVOT,GCN3859,,
+614.0,476.0,s,53604.1664716,uvot-v,19.5,,magnitude,,n,y,,,,,,,1.0,n,,Swift/UVOT,GCN3859,GCN 3859：原文只给共加窗口 T_range 138–1090 s、总曝光 278 s → time=窗口中点 614 s、time_err=半跨度 476 s（原导入 276.0 s 口径错误，已改）；3σ 上限；星等系统原文未声明 → mag_system 留空；GCN 3859 明言 magnitudes have not been corrected for extinction → Gext_corr=n,Rusty-Harpoon@Zcode(A)
 283.214,4.999,s,53604.16264136574,10keV,4.33467255794042e-07,8.58248297746462e-08,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 291.424,4.456,s,53604.16273638889,10keV,5.28301616990849e-07,1.05744216852942e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 300.786,5.229,s,53604.16284474537,10keV,4.85932843903691e-07,9.54136172351774e-08,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 310.506,5.049,s,53604.16295724537,10keV,5.75939716868622e-07,1.10837944800945e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 321.648,6.094,s,53604.163086203705,10keV,4.50445387997277e-07,1.00194299711638e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 334.595,8.419,s,53604.16323605324,10keV,3.14083462622548e-07,6.56288965871552e-08,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
-380.0,,s,53604.16376157408,uvot-uvm2,20.6,,magnitude,,n,y,,,,,,,1.0,n,,Swift/UVOT,GCN3859,,
+718.0,476.0,s,53604.1676753,uvot-uvm2,20.6,,magnitude,,n,y,,,,,,,1.0,n,,Swift/UVOT,GCN3859,GCN 3859：原文只给共加窗口 T_range 242–1194 s、总曝光 188 s → time=窗口中点 718 s、time_err=半跨度 476 s（原导入 380.0 s 口径错误，已改）；3σ 上限；星等系统原文未声明 → mag_system 留空；GCN 3859 明言 magnitudes have not been corrected for extinction → Gext_corr=n,Rusty-Harpoon@Zcode(A)
 391.454,36.885,s,53604.163894143516,10keV,6.7983835876276e-07,1.08950009126564e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
-395.0,,s,53604.163935185185,uvot-uvw1,20.0,,magnitude,,n,y,,,,,,,1.0,n,,Swift/UVOT,GCN3859,,
-408.0,,s,53604.164085648146,uvot-u,19.4,,magnitude,,n,y,,,,,,,1.0,n,,Swift/UVOT,GCN3859,,
+777.5,520.5,s,53604.1683639,uvot-uvw1,20.0,,magnitude,,n,y,,,,,,,1.0,n,,Swift/UVOT,GCN3859,GCN 3859：原文只给共加窗口 T_range 257–1298 s、总曝光 188 s → time=窗口中点 777.5 s、time_err=半跨度 520.5 s（原导入 395.0 s 口径错误，已改）；3σ 上限；星等系统原文未声明 → mag_system 留空；GCN 3859 明言 magnitudes have not been corrected for extinction → Gext_corr=n,Rusty-Harpoon@Zcode(A)
+836.0,566.0,s,53604.1690410,uvot-u,19.4,,magnitude,,n,y,,,,,,,1.0,n,,Swift/UVOT,GCN3859,GCN 3859：原文只给共加窗口 T_range 270–1402 s、总曝光 188 s → time=窗口中点 836 s、time_err=半跨度 566 s（原导入 408.0 s 口径错误，已改）；3σ 上限；星等系统原文未声明 → mag_system 留空；GCN 3859 明言 magnitudes have not been corrected for extinction → Gext_corr=n,Rusty-Harpoon@Zcode(A)
 418.774,1.46,s,53604.164210347226,10keV,2.41829572976137e-06,3.98817150971987e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 420.901,0.868,s,53604.164234965276,10keV,3.75386862923816e-06,6.41110684259002e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
-422.0,,s,53604.164247685185,uvot-b,19.7,,magnitude,,n,y,,,,,,,1.0,n,,Swift/UVOT,GCN3859,,
+868.5,584.5,s,53604.1694172,uvot-b,19.7,,magnitude,,n,y,,,,,,,1.0,n,,Swift/UVOT,GCN3859,GCN 3859：原文只给共加窗口 T_range 284–1453 s、总曝光 135 s → time=窗口中点 868.5 s、time_err=半跨度 584.5 s（原导入 422.0 s 口径错误，已改）；3σ 上限；星等系统原文未声明 → mag_system 留空；GCN 3859 明言 magnitudes have not been corrected for extinction → Gext_corr=n,Rusty-Harpoon@Zcode(A)
 422.494,0.85,s,53604.16425340278,10keV,3.58173073733949e-06,6.30222413337827e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 424.094,0.819,s,53604.1642719213,10keV,3.61468031548255e-06,6.16279341982441e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 426.048,1.231,s,53604.16429453704,10keV,2.21403691403037e-06,3.69482829933343e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
@@ -102,7 +102,7 @@ time,time_err,time_unit,mjd,band,flux_density,flux_density_err,flux_density_unit
 433.898,0.776,s,53604.16438539352,10keV,2.25108700210094e-06,3.83756914878167e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 435.618,0.956,s,53604.16440530093,10keV,1.72169168971542e-06,2.9750060389169e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 437.518,1.073,s,53604.16442729167,10keV,1.45631680017939e-06,2.46950683620242e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
-438.0,,s,53604.16443287037,uvot-uvw2,20.0,,magnitude,,n,y,,,,,,,1.0,n,,Swift/UVOT,GCN3859,,
+643.0,343.0,s,53604.1668072,uvot-uvw2,20.0,,magnitude,,n,y,,,,,,,1.0,n,,Swift/UVOT,GCN3859,GCN 3859：原文只给共加窗口 T_range 300–986 s、总曝光 88 s → time=窗口中点 643 s、time_err=半跨度 343 s（原导入 438.0 s 口径错误，已改）；3σ 上限；星等系统原文未声明 → mag_system 留空；GCN 3859 明言 magnitudes have not been corrected for extinction → Gext_corr=n,Rusty-Harpoon@Zcode(A)
 439.264,1.017,s,53604.1644475,10keV,1.24714572330152e-06,2.18046414169421e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 441.12,0.839,s,53604.16446898148,10keV,1.42168547671246e-06,2.4001475460144e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 442.671,0.854,s,53604.164486932874,10keV,1.21317592472362e-06,2.11271729301667e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
