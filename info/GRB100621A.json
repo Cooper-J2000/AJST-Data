@@ -1,22 +1,25 @@
 {
   "transient_id": "GRB100621A",
-  "alias": [],
-  "ra": 315.308333,
-  "dec": -51.083333,
-  "T0": "2010-06-21T03:03:33.352000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 100621A",
+    "BAT 425151"
+  ],
+  "ra": 315.3045,
+  "dec": -51.1061667,
+  "T0": "2010-06-21T03:03:32.840140Z",
+  "T0_ref": "GCN 10870（Swift/BAT 触发通告：At 03:03:32 UT the Swift BAT triggered and located GRB 100621A, trigger=425151）＋Swift-BAT 官方目录亚秒值 2010-06-21T03:03:32.840140Z（MET 298782218.752）：external/swift_bat 快照与在线版（swift.gsfc.nasa.gov summary_general.txt，2026-12-04 取）同值，HEASARC SWIFTGRB（external/swift_grb）同值双路互证，swiftgrbba 快照整秒 03:03:32 一致；UKSSDC Burst Analyser 页（00425151）在线可达（2026-12-04）。bot 原值 03:03:33.352000Z 系 Konus-Wind 触发时刻（GCN 10882：T0=11013.352 s UT），非触发仪器值；差 0.512 s（<1 s）→ 只精化 T0，不写 T0_offset。",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 0.54,
+  "redshift": 0.5426,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 10876",
-  "comment": null,
+  "pos_error": 0.3,
+  "pos_ref": "Krühler+2011b（A&A 534, A108, arXiv:1108.0674，Table ″Host galaxy properties″）：宿主天体测量位 RA 21:01:13.08 Dec −51:06:22.2（J2000）＝315.3045/−51.1061667，GROND 深 combined 图像 astrometry 系于 USNO-B1（原文脚注 a：typical absolute uncertainties ≈0.3″；置信水平未标注）。并列备查：GCN 10874 GROND 余辉位 21:01:13.08/−51:06:22.5（±0.3″，同一 GROND 天测系统）；余辉-宿主偏移 0.12″±0.08″（Krühler+2011b，宿主成协概率 0.0006）；Swift-XRT 增强位 315.30466/−51.10624（1.7″ radius, 90%，GCN 10873）；BAT 地面位 315.309/−51.102（1.0′, 90%，GCN 10875）；bot 原值 315.308333/−51.083333 系 mpe_greiner 快照的触发仪器位（21h01m14s −51°05′，约 3′）。",
+  "redshift_type": "spec",
+  "redshift_ref": "Krühler+2015（A&A 581, A125，arXiv:1505.06743）：VLT/X-Shooter 宿主发射线谱（[O II]/Hβ/[O III]/Hα/[Ne III]），表 grb_prop/balmer/forbidden 三处一致 z=0.5426。备查：GCN 10876 初值 z=0.542（VLT/X-shooter，bot 原值 0.54 即其舍入）；Krühler+2011b/Greiner+2013 亦引 0.542。",
+  "comment": "身份：Swift/BAT trigger 425151（GCN 10870，03:03:32 UT 触发，bat 数率触发）；长暴（T90=63.55±1.71 s（15–350 keV，Swift-BAT 官方目录/在线版），GCN 10875 63.6±1.7 s；按目录 t90 判 lgrb）；Konus-Wind 亦触发（GCN 10882），UVOT/GROND/XRT/IRSF/ROTSE/MOA/APEX/ATCA/H.E.S.S. 多站跟进。\nT0：bot 值 03:03:33.352000Z 系 Konus-Wind T0（GCN 10882），改取触发仪器 Swift/BAT 官方目录亚秒值 03:03:32.840140Z（双路互证＋在线核实，见 T0_ref）。差 0.512 s（<1 s，整秒级取自 GCN 与亚秒目录之差），不写 T0_offset。lc 全表（非 X 射线 573 行）time 按 source 各自历元重锚、mjd=T0+time 重算：GROND/SIRIUS/MOA/Dainotti 转引块原历元 03:03:32Z（−0.84014 s）、GCN 号行 bot 原历元 Konus 03:03:33.352Z（−0.51186 s）、uvotgrb 块 TRIGTIME MET 298782212.0（−6.752 s）。XRT 10keV 365 行逐字节未动；其 mjd 隐含历元 03:03:33.344，与新 T0 差 0.504 s（<1 s 容差）；按提示词 §3.3，X 射线行随 T0 对齐时间轴（保 mjd 平移 time≈−0.504 s）由维护者合入前统一执行。\nlc 分块（933→938 行：删 4 重值行、增 9 行 APEX/ATCA）：\n① XRT 10keV 365 行（UKSSDC Burst Analyser）：逐字节未动，source 恒空。\n② GROND 460 行（Dainotti2024;arXiv1304.5852→Dainotti2024;Greiner2013）：值经 Dainotti+2024 grbLC 机读数据双文件逐行核对（mag_files 408 行＋magAB_extcorr 独有 52 行 K）。Gext_corr n→y：Greiner+2013 §2.2 明示 Galactic foreground extinction (E(B−V)=0.03) corrected GROND data，且 grbLC extcorr=y；数值佐证：IRSF Ks 12.23（Vega）→AB 14.08 与 GROND Ks 14.09@5.2 ks 吻合（J/H 同法验证）。band K→Ks 100 行（原文 g′r′i′z′JHK_s）；J@14 ks 四点改标 ESO-NTT/SOFI（原文 §2.3 四帧 60 s J）；K/H@29342 s 注明晨昏蒙影观测；time_err=0.0 假值清空（曝光时长未给）。\n③ UVOT 60 行（→Roming et al. 2017, ApJS 228 13, MAST HLSP uvotgrb noc-db）：值与 MAST uvotgrb NOC FITS（2026-12-04 下载）逐行全等核对。时间列系 HLSP TRIGTIME 历元，偏早 6.752 s（>1 s）→ 按官方 T0 重锚并留证（对拍：NOC uvw2 首窗 5669.58−6.752=5662.83≈GCN 10878 uvw2 起曝 5663）；补 time_err=合成窗半宽。注意：NOC MAG 为归一化到 V 标度的星等（SCALE_FACT uvw2=1.334/white=0.206/V=1，论文 Table 定义），非原生波段星等——逐行 comment 注明，是否保留/换算列 PR 待决。\n④ GCN 10878 UVOT 9 行（4+5 合并为一 reference）：9 值逐一对原文核对；FC/summed 曝窗 → time=窗中点、time_err=半宽；上限 3 行 err 清空；mag_system=Vega（UVOT 系统 Poole+2008，原文声明）；未做银消改正（原文声明）→ n；u/b/uvw1/uvm2 5 行 reference 改 GCN10878（值即原文，经 Dainotti 转引）。\n⑤ IRSF/SIRIUS 25 行→24：全部 discard y→n——grbLC flag 列 yes/X/Y 系颜色演化标记被误映射为弃点，数据经 GCN 10881 逐值核对成立（Greiner+2013 §3 引 SIRIUS/IRSF 4–5 ks K_s 1.9 mag 跳变佐证）；Ks@5928.6 12.36→12.34、Ks@4808.4 库行 12.63 系 Dainotti 转录误（GCN 原值 12.40），保留 GCN10881 行删重值行；mag_system=Vega（2MASS 定标）；未改正（原文声明）→ n；time_err=150 s。\n⑥ ROTSE 4 行→2：保留 GCN10871 两限（5 s 曝光 16.1；03:05:30–03:09:13 coadd 18.4），Dainotti2024;10871 两行系同测量转引 → 删；band R→G（unfiltered，§3.3）；time 改曝光中点±半宽；bot 原值系 Konus 历元曝光起点，重锚。mag_system 留空（原文未声明系统）。\n⑦ MOA 2 行→1：GCN 10880 单帧 300 s（09:02 UT 起）I>22.23（3σ）保留 GCN 行，Dainotti;10880 重值行删；time=中点 09:04:30 UT±150 s；USNO-B1 定标未声明系统 → mag_system 留空。\n⑧ GCN 10874 GROND 初步值 7 行：03:45 UT 中心 stack，曝光未给 → time_err 留空；原文声明 AB、未改正 → n；与 Greiner+2013 表（改正值）口径不同并存，非重复。\n⑨ GCN 10870 white FC 上限 1 行：150 s 自 84 s 起 → 中点 159.0 s±75 s；Vega；n。\n⑩ 新增 9 行（Greiner+2013 Table 2/3 直接录入，reference=Greiner+2013 A&A 560 A70）：APEX/LABOCA 345GHz（870μm）三点 35.5±3.3/23.6±3.8 mJy（探测）＋4.2184 d 上限（表 2 原值 5.2±3.4「upper limit only」，取 §5.4 2σ 限 6.8 mJy）；ATCA 5.5/9.0GHz 各三点：4.0910 d 137±17/150±28 μJy、4.9451 d 129±24/127±45 μJy（探测）、26.2083 d 上限（表 3 原值 −43±85/49±100 μJy，取 §5.4 2σ 限 170/200 μJy）；time=论文 Time after GRB（天）×86400（核为窗口中点）、time_err=半窗宽。发现 X 射线数据（Burst Analyser，已在库，不属审核范围）；H.E.S.S. TeV 差分上限（A&A 565 A16）非光学/射电测光，不入库。\n测光检索（2026-12-03/04）：仓内 gcn/archive 46198 篇——本暴全部通告 GCN 10870/10871/10872/10873/10874/10875/10876/10877/10878/10880/10881/10882 全文读取并逐值对入库数据；SciX 检索并核对 Greiner+2013、Krühler+2011b、Krühler+2015、Roming+2017、H.E.S.S.+2014、Geng+2013、Stanway+2014 等；external/ 快照（swift_bat/swift_grb/swiftgrbba/uvot_grb/mpe_greiner/rssgrbag/grbsn_webtool/konus_wind/wang2022/liang2023/guidorzi2025）无遗漏测光；MAST uvotgrb NOC＋3″0 库、SLAC grbLC 实际下载核对。无其他可用测光遗漏。\narticles[]：改名 Collaboration+2014→HESS Collaboration+2014；Dainotti+2024、Minaev+2020 升级为正式发表版（2024MNRAS.533.4023D、2020MNRAS.492.1919M）；全部 title/bibtex 经 SciX /v1/export/bibtex 导出核实（2026-12-04）；新增 Roming+2017、Krühler+2011、Krühler+2015。\n「三方交叉，未通读 VoR」：Greiner+2013 A&A VoR 之在线附录 GROND 多波段测光表不可达（aanda.org 403 DataDome 整站反爬；CDS/VizieR J/A+A/560/A70 及 CFA/日本/中国/印度镜像全部网络不可达；arXiv v1 全文与源码均不含该附表；INSPIRE 无 OA 副本）——GROND 460 行数值仅经Dainotti+2024（2024MNRAS.533.4023D）grbLC 公开机读数据替代核对，未通读 VoR 附表，已登记 audit/unverified.tsv（status=substituted）。Roming+2017 数据经 MAST HLSP 官方产品直接核对，不属此列。",
   "sub_tag": [
     "lgrb"
   ],
@@ -83,7 +86,12 @@
         "v": 0.185
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-03"
+    }
   },
   "articles": [
     {
@@ -102,8 +110,8 @@
     },
     {
       "bibtex": "@ARTICLE{2014A&A...565A..16H,\n       author = {{H.~E.~S.~S. Collaboration} and {Abramowski}, A. and {Aharonian}, F. and {Ait Benkhali}, F. and {Akhperjanian}, A.~G. and {Ang{\\\"u}ner}, E. and {Anton}, G. and {Balenderan}, S. and {Balzer}, A. and {Barnacka}, A. and {Becherini}, Y. and {Becker Tjus}, J. and {Bernl{\\\"o}hr}, K. and {Birsin}, E. and {Bissaldi}, E. and {Biteau}, J. and {B{\\\"o}ttcher}, M. and {Boisson}, C. and {Bolmont}, J. and {Bordas}, P. and {Brucker}, J. and {Brun}, F. and {Brun}, P. and {Bulik}, T. and {Carrigan}, S. and {Casanova}, S. and {Cerruti}, M. and {Chadwick}, P.~M. and {Chalme-Calvet}, R. and {Chaves}, R.~C.~G. and {Cheesebrough}, A. and {Chr{\\'e}tien}, M. and {Colafrancesco}, S. and {Cologna}, G. and {Conrad}, J. and {Couturier}, C. and {Dalton}, M. and {Daniel}, M.~K. and {Davids}, I.~D. and {Degrange}, B. and {Deil}, C. and {deWilt}, P. and {Dickinson}, H.~J. and {Djannati-Ata{\\\"\\i}}, A. and {Domainko}, W. and {O'C. Drury}, L. and {Dubus}, G. and {Dutson}, K. and {Dyks}, J. and {Dyrda}, M. and {Edwards}, T. and {Egberts}, K. and {Eger}, P. and {Espigat}, P. and {Farnier}, C. and {Fegan}, S. and {Feinstein}, F. and {Fernandes}, M.~V. and {Fernandez}, D. and {Fiasson}, A. and {Fontaine}, G. and {F{\\\"o}rster}, A. and {F{\\\"u}{\\ss}ling}, M. and {Gajdus}, M. and {Gallant}, Y.~A. and {Garrigoux}, T. and {Giebels}, B. and {Glicenstein}, J.~F. and {Grondin}, M.-H. and {Grudzi{\\'n}ska}, M. and {H{\\\"a}ffner}, S. and {Hahn}, J. and {Harris}, J. and {Heinzelmann}, G. and {Henri}, G. and {Hermann}, G. and {Hervet}, O. and {Hillert}, A. and {Hinton}, J.~A. and {Hofmann}, W. and {Hofverberg}, P. and {Holler}, M. and {Horns}, D. and {Jacholkowska}, A. and {Jahn}, C. and {Jamrozy}, M. and {Janiak}, M. and {Jankowsky}, F. and {Jung}, I. and {Kastendieck}, M.~A. and {Katarzy{\\'n}ski}, K. and {Katz}, U. and {Kaufmann}, S. and {Kh{\\'e}lifi}, B. and {Kieffer}, M. and {Klepser}, S. and {Klochkov}, D. and {Klu{\\'z}niak}, W. and {Kneiske}, T. and {Kolitzus}, D. and {Komin}, Nu. and {Kosack}, K. and {Krakau}, S. and {Krayzel}, F. and {Kr{\\\"u}ger}, P.~P. and {Laffon}, H. and {Lamanna}, G. and {Lefaucheur}, J. and {Lemi{\\`e}re}, A. and {Lemoine-Goumard}, M. and {Lenain}, J.-P. and {Lennarz}, D. and {Lohse}, T. and {Lopatin}, A. and {Lu}, C.-C. and {Marandon}, V. and {Marcowith}, A. and {Marx}, R. and {Maurin}, G. and {Maxted}, N. and {Mayer}, M. and {McComb}, T.~J.~L. and {M{\\'e}hault}, J. and {Menzler}, U. and {Meyer}, M. and {Moderski}, R. and {Mohamed}, M. and {Moulin}, E. and {Murach}, T. and {Naumann}, C.~L. and {de Naurois}, M. and {Niemiec}, J. and {Nolan}, S.~J. and {Oakes}, L. and {O'Brien}, P.~T. and {Ohm}, S. and {de O{\\~n}a Wilhelmi}, E. and {Opitz}, B. and {Ostrowski}, M. and {Oya}, I. and {Panter}, M. and {Parsons}, R.~D. and {Paz Arribas}, M. and {Pekeur}, N.~W. and {Pelletier}, G. and {Perez}, J. and {Petrucci}, P.-O. and {Peyaud}, B. and {Pita}, S. and {Poon}, H. and {P{\\\"u}hlhofer}, G. and {Punch}, M. and {Quirrenbach}, A. and {Raab}, S. and {Raue}, M. and {Reimer}, A. and {Reimer}, O. and {Renaud}, M. and {de los Reyes}, R. and {Rieger}, F. and {Rob}, L. and {Romoli}, C. and {Rosier-Lees}, S. and {Rowell}, G. and {Rudak}, B. and {Rulten}, C.~B. and {Sahakian}, V. and {Sanchez}, D.~A. and {Santangelo}, A. and {Schlickeiser}, R. and {Sch{\\\"u}ssler}, F. and {Schulz}, A. and {Schwanke}, U. and {Schwarzburg}, S. and {Schwemmer}, S. and {Sol}, H. and {Spengler}, G. and {Spies}, F. and {Stawarz}, {\\L}. and {Steenkamp}, R. and {Stegmann}, C. and {Stinzing}, F. and {Stycz}, K. and {Sushch}, I. and {Szostek}, A. and {Tam}, P.~H.~T. and {Tavernet}, J.-P. and {Tavernier}, T. and {Taylor}, A.~M. and {Terrier}, R. and {Tluczykont}, M. and {Trichard}, C. and {Valerius}, K. and {van Eldik}, C. and {Vasileiadis}, G. and {Venter}, C. and {Viana}, A. and {Vincent}, P. and {V{\\\"o}lk}, H.~J. and {Volpe}, F.},\n        title = \"{Search for TeV Gamma-ray Emission from GRB 100621A, an extremely bright GRB in X-rays, with H.E.S.S.}\",\n      journal = {\\aap},\n     keywords = {gamma rays: general, gamma-ray burst: individual: GRB 100621A, gamma rays: stars, X-rays: stars, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2014,\n        month = may,\n       volume = {565},\n          eid = {A16},\n        pages = {A16},\n          doi = {10.1051/0004-6361/201322984},\narchivePrefix = {arXiv},\n       eprint = {1405.0488},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2014A&A...565A..16H},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Collaboration+2014",
-      "source": "bot",
+      "name": "HESS Collaboration+2014",
+      "source": "Rusty-Harpoon@Zcode(A)",
       "title": "Search for TeV Gamma-ray Emission from GRB 100621A, an extremely bright GRB in X-rays, with H.E.S.S.",
       "url": "https://ui.adsabs.harvard.edu/abs/2014A&A...565A..16H"
     },
@@ -129,18 +137,18 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2022JCAP...06..034G"
     },
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {{Dainotti}, M.~G. and {De Simone}, B. and {Mohideen Malik}, R.~F. and {Pasumarti}, V. and {Levine}, D. and {Saha}, N. and {Gendre}, B. and {Kido}, D. and {Watson}, A.~M. and {Becerra}, R.~L. and {Belkin}, S. and {Desai}, S. and {Pedreira do E.~S.}, A.~C.~C. and {Das}, U. and {Li}, L. and {Oates}, S.~R. and {Cenko}, S.~B. and {Pozanenko}, A. and {Volnova}, A. and {Hu}, Y.-D. and {Castro-Tirado}, A.~J. and {Orange}, N.~B. and {Moriya}, T.~J. and {Fraija}, N. and {Niino}, Y. and {Rinaldi}, E. and {Butler}, N.~R. and {Gonz{\\'a}lez}, J. d. J.~G. and {Kutyrev}, A.~S. and {Lee}, W.~H. and {Prochaska}, X. and {Ramirez-Ruiz}, E. and {Richer}, M. and {Siegel}, M.~H. and {Misra}, K. and {Rossi}, A. and {Lopresti}, C. and {Quadri}, U. and {Strabla}, L. and {Ruocco}, N. and {Leonini}, S. and {Conti}, M. and {Rosi}, P. and {Ramirez}, L.~M.~T. and {Zola}, S. and {Jindal}, I. and {Kumar}, R. and {Chan}, L. and {Fuentes}, M. and {Lambiase}, G. and {Kalinowski}, K.~K. and {Jamal}, W.},\n        title = \"{An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution}\",\n      journal = {\\mnras},\n     keywords = {Astrophysics - High Energy Astrophysical Phenomena, Astrophysics - Cosmology and Nongalactic Astrophysics},\n         year = 2024,\n        month = oct,\n       volume = {533},\n       number = {4},\n        pages = {4023-4043},\n          doi = {10.1093/mnras/stae1484},\narchivePrefix = {arXiv},\n       eprint = {2405.02263},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2024MNRAS.533.4023D},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Dainotti+2024",
-      "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D"
     },
     {
-      "bibtex": "@ARTICLE{2019arXiv191209810M,\n       author = {P. Y. Minaev and A. S. Pozanenko},\n       title = {The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method},\n       journal = {arXiv e-prints},\n       year = {2020},\n       doi = {10.1093/mnras/stz3611},\n       eprint = {1912.09810},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract},\n}",
+      "bibtex": "@ARTICLE{2020MNRAS.492.1919M,\n       author = {{Minaev}, P.~Y. and {Pozanenko}, A.~S.},\n        title = \"{The E$_{p,I}$-E$_{iso}$ correlation: type I gamma-ray bursts and the new classification method}\",\n      journal = {\\mnras},\n     keywords = {methods: data analysis, methods: statistical, catalogues, gamma-ray bursts, neutron star mergers, transients: supernovae, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2020,\n        month = feb,\n       volume = {492},\n       number = {2},\n        pages = {1919-1936},\n          doi = {10.1093/mnras/stz3611},\narchivePrefix = {arXiv},\n       eprint = {1912.09810},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2020MNRAS.492.1919M},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Minaev+2020",
-      "source": "bot",
+      "source": "Rusty-Harpoon@Zcode(A)",
       "title": "The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method",
-      "url": "https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract"
+      "url": "https://ui.adsabs.harvard.edu/abs/2020MNRAS.492.1919M"
     },
     {
       "bibtex": "@ARTICLE{2021ApJ...908...83T,\n       author = {A. Tsvetkova and D. Frederiks and D. Svinkin and R. Aptekar and T. L. Cline and S. Golenetskii and K. Hurley and A. Lysenko and A. Ridnaia and M. Ulanov},\n       title = {The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT},\n       journal = {ApJ 908 83 (2021)},\n       year = {2021},\n       doi = {10.3847/1538-4357/abd569},\n       eprint = {2012.14849},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract},\n}",
@@ -155,12 +163,33 @@
       "source": "bot",
       "title": "New results on the gamma-ray burst variability-luminosity relation",
       "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://ui.adsabs.harvard.edu/abs/2017ApJS..228...13R",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {{Roming}, Peter W.~A. and {Koch}, T. Scott and {Oates}, Samantha R. and {Porterfield}, Blair L. and {Bayless}, Amanda J. and {Breeveld}, Alice A. and {Gronwall}, Caryl and {Kuin}, N.~P.~M. and {Page}, Mat J. and {de Pasquale}, Massimiliano and {Siegel}, Michael H. and {Swenson}, Craig A. and {Tobler}, Jennifer M.},\n        title = \"{A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution}\",\n      journal = {\\apjs},\n     keywords = {catalogs, gamma-ray burst: general, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2017,\n        month = feb,\n       volume = {228},\n       number = {2},\n          eid = {13},\n        pages = {13},\n          doi = {10.3847/1538-4365/228/2/13},\narchivePrefix = {arXiv},\n       eprint = {1701.03713},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2017ApJS..228...13R},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Krühler+2011",
+      "url": "https://ui.adsabs.harvard.edu/abs/2011A&A...534A.108K",
+      "title": "The SEDs and host galaxies of the dustiest GRB afterglows",
+      "bibtex": "@ARTICLE{2011A&A...534A.108K,\n       author = {{Kr{\\\"u}hler}, T. and {Greiner}, J. and {Schady}, P. and {Savaglio}, S. and {Afonso}, P.~M.~J. and {Clemens}, C. and {Elliott}, J. and {Filgas}, R. and {Gruber}, D. and {Kann}, D.~A. and {Klose}, S. and {K{\\\"u}pc{\\\"u}-Yolda{\\textcommabelow s}}, A. and {McBreen}, S. and {Olivares}, F. and {Pierini}, D. and {Rau}, A. and {Rossi}, A. and {Nardini}, M. and {Nicuesa Guelbenzu}, A. and {Sudilovsky}, V. and {Updike}, A.~C.},\n        title = \"{The SEDs and host galaxies of the dustiest GRB afterglows}\",\n      journal = {\\aap},\n     keywords = {gamma-ray burst: general, dust, extinction, galaxies: star formation, Astrophysics - Cosmology and Extragalactic Astrophysics},\n         year = 2011,\n        month = oct,\n       volume = {534},\n          eid = {A108},\n        pages = {A108},\n          doi = {10.1051/0004-6361/201117428},\narchivePrefix = {arXiv},\n       eprint = {1108.0674},\n primaryClass = {astro-ph.CO},\n       adsurl = {https://scixplorer.org/abs/2011A&A...534A.108K},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Krühler+2015",
+      "url": "https://ui.adsabs.harvard.edu/abs/2015A&A...581A.125K",
+      "title": "GRB hosts through cosmic time. VLT/X-Shooter emission-line spectroscopy of 96 gamma-ray-burst-selected galaxies at 0.1 < z < 3.6",
+      "bibtex": "@ARTICLE{2015A&A...581A.125K,\n       author = {{Kr{\\\"u}hler}, T. and {Malesani}, D. and {Fynbo}, J.~P.~U. and {Hartoog}, O.~E. and {Hjorth}, J. and {Jakobsson}, P. and {Perley}, D.~A. and {Rossi}, A. and {Schady}, P. and {Schulze}, S. and {Tanvir}, N.~R. and {Vergani}, S.~D. and {Wiersema}, K. and {Afonso}, P.~M.~J. and {Bolmer}, J. and {Cano}, Z. and {Covino}, S. and {D'Elia}, V. and {de Ugarte Postigo}, A. and {Filgas}, R. and {Friis}, M. and {Graham}, J.~F. and {Greiner}, J. and {Goldoni}, P. and {Gomboc}, A. and {Hammer}, F. and {Japelj}, J. and {Kann}, D.~A. and {Kaper}, L. and {Klose}, S. and {Levan}, A.~J. and {Leloudas}, G. and {Milvang-Jensen}, B. and {Nicuesa Guelbenzu}, A. and {Palazzi}, E. and {Pian}, E. and {Piranomonte}, S. and {S{\\'a}nchez-Ram{\\'\\i}rez}, R. and {Savaglio}, S. and {Selsing}, J. and {Tagliaferri}, G. and {Vreeswijk}, P.~M. and {Watson}, D.~J. and {Xu}, D.},\n        title = \"{GRB hosts through cosmic time. VLT/X-Shooter emission-line spectroscopy of 96 {\\ensuremath{\\gamma}}-ray-burst-selected galaxies at 0.1 <z < 3.6}\",\n      journal = {\\aap},\n     keywords = {gamma-ray burst: general, galaxies: high-redshift, galaxies: star formation, galaxies: evolution, Astrophysics - Astrophysics of Galaxies, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2015,\n        month = sep,\n       volume = {581},\n          eid = {A125},\n        pages = {A125},\n          doi = {10.1051/0004-6361/201425561},\narchivePrefix = {arXiv},\n       eprint = {1505.06743},\n primaryClass = {astro-ph.GA},\n       adsurl = {https://scixplorer.org/abs/2015A&A...581A.125K},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
-    "comment": "Krühler+2015: Host emission-line spectroscopy from the X-shooter sample; no per-source redshift uncertainty is stated in the CDS table. Coordinates are J2000 eq_FK5 positions from Simbad via the CDS/VizieR table, not new astrometry measured by this paper. The paper states that fluxes, spectra, and photometry are corrected for Galactic foreground reddening; incidental AB magnitudes therefore have gext_corr=true.\nKrühler+2015: Source access: CDS/VizieR J/A+A/581/A125 plus arXiv HTML for paper-only values and appendices; the A&A full-text route returned 403.\nMerged-field decision: host coordinates taken from Krühler+2015 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Krühler+2015 according to the recency/method priority rule.",
-    "dec": -51.10625,
-    "ra": 315.30467,
+    "comment": "Krühler+2015: Host emission-line spectroscopy from the X-shooter sample; no per-source redshift uncertainty is stated in the CDS table. Coordinates are J2000 eq_FK5 positions from Simbad via the CDS/VizieR table, not new astrometry measured by this paper. The paper states that fluxes, spectra, and photometry are corrected for Galactic foreground reddening; incidental AB magnitudes therefore have gext_corr=true.\nKrühler+2015: Source access: CDS/VizieR J/A+A/581/A125 plus arXiv HTML for paper-only values and appendices; the A&A full-text route returned 403.\nMerged-field decision: host coordinates taken from Krühler+2015 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Krühler+2015 according to the recency/method priority rule.\n2026-12-03 审核（Rusty-Harpoon@Zcode(A)）：宿主坐标由 Krühler+2015-CDS/Simbad 值（315.30467/−51.10625，即 XRT 增强位量级）改取 Krühler+2011b（A&A 534, A108）GROND USNO-B1 系天测量 21:01:13.08/−51:06:22.2（≈0.3″，info ra/dec 同源）；z=0.5426 与 info.redshift 一致维持；余辉-宿主偏移 0.12″±0.08″（Krühler+2011b）。",
+    "dec": -51.1061667,
+    "ra": 315.3045,
     "redshift": 0.5426,
     "redshift_type": "spec",
     "source": "Krühler+2015"
