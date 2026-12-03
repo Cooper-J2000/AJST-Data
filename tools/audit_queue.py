@@ -22,12 +22,17 @@
 线索卡（`audit/leads/<源ID>.md`，人工维护）**只读取、只展示**：它记录别人审别的文献时
 顺带发现的同一目标的资料，**不参与上面的状态机**——有线索卡不等于被认领，更不等于已审核。
 
+临时优先（`audit/priority.tsv`，维护者维护）**只改排序、不改状态**：列在表里的源在默认
+乱序队列里排到最前（组内仍按 salt 哈希序）；源一旦 `reviewed` 或过了 `until` 该行自动失效，
+队列恢复原排列——适合「释放一批自留源、希望协作者先挑它们」这类一次性调度，不留永久顺序改动。
+
 用法 / Usage:
   python3 tools/audit_queue.py --limit 20              # 可认领队列（代价升序）
   python3 tools/audit_queue.py --bucket 1/4 --limit 50 # 确定性分片，多人互不重叠
   python3 tools/audit_queue.py --id GRB130427A         # 单源状态与依据（含线索卡）
   python3 tools/audit_queue.py --leads                 # 列出全部线索卡（多目标文献交接）
   python3 tools/audit_queue.py --reserved              # 列出维护者预留（自留源，外部不得认领）
+  python3 tools/audit_queue.py --priority              # 列出临时优先台账（只影响排序）
   python3 tools/audit_queue.py --check-reserved        # PR 守卫：改动文件是否触及自留源（警告级）
   python3 tools/audit_queue.py --pack 3 --limit 9      # 按批打包（3 源/批）
   python3 tools/audit_queue.py --live                  # 实时查 gh（判据）
@@ -56,6 +61,7 @@ PAPER_DIR = os.path.join(LEADS_DIR, 'papers')   # 文献级索引卡：一篇多
 RCARD_MIN_WARN = 5          # 同一 PR 新增源级卡 ≥ 此数且无文献级卡 → 提示改用文献级卡（§3.11）
 PAPER_KEYS = ('paper_key', 'paper', 'date', 'helper', 'sources', 'out_of_repo')
 RESERVED_TSV = os.path.join(ROOT, 'audit', 'reserved.tsv')
+PRIORITY_TSV = os.path.join(ROOT, 'audit', 'priority.tsv')   # 临时优先顺序（只影响排序，人写）
 DENIED_TSV = os.path.join(ROOT, 'audit', 'denied.tsv')   # 已否证源清单（人写、工具只读）
 DENIED_COLS = ('source_id', 'reason_code', 'evidence', 'decided_by', 'date', 'ref')
 DENIED_REASONS = ('retracted', 'duplicate', 'noise', 'other')
@@ -478,8 +484,127 @@ def load_reserved(path=None):
     return meta
 
 
+# ─── 临时优先顺序（audit/priority.tsv，人工维护，只影响排序）──────────────────
+PRIORITY_COLS = ('source_id', 'since', 'until', 'reason', 'ref')
 
-# ─── GitHub 侧认领信息 ───────────────────────────────────────────────────────
+
+def load_priority(path=None):
+    """→ {'path','exists','rows':{sid:rec},'errors':[...],'unreadable':str}
+
+    临时优先台账（audit/priority.tsv）：把一批源在**默认乱序队列**里排到最前，
+    但**不改变任何状态**（`claimable`、认领、预留全不受影响），也不进 `info/*.json`。
+    这是给「维护者释放一批源、希望协作者先挑」用的一次性调度：源一旦 reviewed
+    或过了 `until`，该行自动失效，队列回到 `queue_salt` 的原始排列。
+    容错优先：坏行只记 errors，绝不抛异常；until 缺失/非法的行**不生效**（避免误变永久优先）。
+    """
+    path = path or PRIORITY_TSV
+    meta = {'path': path, 'exists': os.path.exists(path), 'rows': {}, 'errors': []}
+    if not meta['exists']:
+        return meta
+    try:
+        with open(path, encoding='utf-8') as fh:
+            lines = fh.read().splitlines()
+    except OSError as e:
+        meta['unreadable'] = str(e)
+        return meta
+    seen_cols = False
+    for n, ln in enumerate(lines, 1):
+        if not ln.strip() or ln.lstrip().startswith('#'):
+            continue
+        parts = [p.strip() for p in ln.split('\t')]
+        if not seen_cols and parts[0] == 'source_id':
+            seen_cols = True
+            continue
+        seen_cols = True
+        sid = parts[0]
+        if not sid:
+            meta['errors'].append(f'第 {n} 行：首列为空，已忽略')
+            continue
+        rec: dict = dict(zip(PRIORITY_COLS, parts + [''] * max(0, len(PRIORITY_COLS) - len(parts))))
+        rec['line'] = n
+        if sid in meta['rows']:
+            meta['errors'].append(f'第 {n} 行：{sid} 重复，保留先出现的一行')
+            continue
+        until = parse_iso(rec.get('until'))
+        rec['until_dt'] = until
+        rec['expired'] = bool(until and days_since(until) > 0)
+        rec['days_left'] = (round((until - now_utc()).total_seconds() / 86400.0, 1)
+                            if until else None)
+        if not until:
+            meta['errors'].append(f'第 {n} 行：{sid} 的 until={rec.get("until")!r} 缺失/非法'
+                                  f' → 该行不生效（临时优先必须有截止日）')
+        meta['rows'][sid] = rec
+    return meta
+
+
+def active_priority(priority, resolved=None):
+    """→ {sid: rec}：当前真正生效的优先行（未过期、且源不是 reviewed）。
+
+    reviewed 后该行自动失效，不需要先删文件——队列随即回到原始 hash 序；
+    台账里残留的行由 `--priority` 标成「已失效」，维护者清理即可。
+    """
+    out = {}
+    for sid, rec in ((priority or {}).get('rows') or {}).items():
+        if rec.get('expired') or not rec.get('until_dt'):
+            continue
+        if resolved is not None and (resolved.get(sid) or {}).get('state') == REVIEWED:
+            continue
+        out[sid] = rec
+    return out
+
+
+def priority_note(priority, sources=None, resolved=None):
+    """一行摘要（进队列头部）。台账不存在/为空时返回 ''。"""
+    if not priority or not priority.get('exists'):
+        return ''
+    rows = priority.get('rows') or {}
+    if not rows:
+        return ''
+    act = active_priority(priority, resolved)
+    stale = len(rows) - len(act)
+    txt = (f'临时优先：{len(act)} 个源排在本队列最前（audit/priority.tsv，只影响排序、'
+           f'不改变可认领性）'
+           + (f'；另有 {stale} 行已失效（已 reviewed 或过期，应删除）' if stale else ''))
+    if priority.get('errors'):
+        txt += f'；⚠ 台账有 {len(priority["errors"])} 处问题（--priority 查看）'
+    if priority.get('unreadable'):
+        txt += f'；⚠ 台账读取失败：{priority["unreadable"]}'
+    return txt
+
+
+def cmd_priority(args, priority, sources=None, resolved=None):
+    """列出临时优先台账（维护者维护；只读，不影响源状态）。"""
+    if not priority.get('exists'):
+        print('# 无临时优先台账（audit/priority.tsv 不存在）→ 队列按 salt 哈希序')
+        return 0
+    rows = priority.get('rows') or {}
+    print(f'# 临时优先 {len(rows)} 个源（只影响默认乱序队列的排序；'
+          f'reviewed 或过期后自动失效）')
+    if not rows:
+        print('# 台账为空')
+    print('# 列：源ID / 状态 / 起始 / 截止 / 剩余 / 原因')
+    for sid in sorted(rows, key=lambda s_: (bool(rows[s_].get('expired')),
+                                            str(rows[s_].get('until') or ''), s_)):
+        r = rows[sid]
+        left = r.get('days_left')
+        reviewed = resolved is not None and (resolved.get(sid) or {}).get('state') == REVIEWED
+        state = 'reviewed→失效' if reviewed else ('expired' if r.get('expired') else 'active')
+        left_txt = ('—' if reviewed else
+                    ('已过期' if r.get('expired') else
+                     (f'{left:.1f} 天' if left is not None else '无效')))
+        print(f'{sid:<24} {state:<13} {(r.get("since") or "-"):<11} '
+              f'{(r.get("until") or "-"):<11} {left_txt:<10} {r.get("reason") or ""}')
+        if sources is not None and sid not in sources:
+            print('  ⚠ 该源尚未入库（该行不生效）')
+        if reviewed or r.get('expired'):
+            print('  → 该行已失效，从 audit/priority.tsv 删除即可（不影响任何状态）')
+    for e in priority.get('errors') or []:
+        print(f'  ⚠ {e}')
+    return 0
+
+
+
+# ─── GitHub 侧认领信息 ────────────────────────────────────────────────────────
 def gh_open_prs(repo=None, timeout=GH_TIMEOUT):
     """取 open PR 列表（含改动文件）。失败一律抛 RuntimeError。"""
     def _run(fields):
@@ -680,11 +805,18 @@ def source_note(snap, claims, live, live_err, extra=()):
     return lines
 
 
-def cmd_list(args, sources, resolved, snap, claims, live_err, leads=None):
+def cmd_list(args, sources, resolved, snap, claims, live_err, leads=None, priority=None):
     leads = leads or {}
     free = [s for s, r in resolved.items() if r['claimable'] == 'yes']
     takeover = [s for s, r in resolved.items() if r['claimable'] == 'takeover']
-    key = sort_key(args, resolved)
+    base_key = sort_key(args, resolved)
+    prio = {s for s, r in resolved.items() if r.get('priority')}
+    if prio and getattr(args, 'sort', 'shuffle') == 'shuffle':
+        # 临时优先只在默认乱序生效：先按「是否优先」分层，层内仍用 salt 哈希序，
+        # 这样多个协作者同时取 --limit N 仍拿到同一批优先源，不会挤在同一个源上。
+        key = lambda s: (0 if s in prio else 1, base_key(s))
+    else:
+        key = base_key
     free.sort(key=key)
     takeover.sort(key=key)
     if args.bucket:
@@ -718,9 +850,12 @@ def cmd_list(args, sources, resolved, snap, claims, live_err, leads=None):
     extra = [f'源范围：{args.pub_note}'] if getattr(args, 'pub_note', None) else []
     if getattr(args, 'reserved_note', None):
         extra.append(args.reserved_note)
+    if getattr(args, 'priority_note', None):
+        extra.append(args.priority_note)
     for ln in source_note(snap, claims, args.live and not live_err, live_err, extra=extra):
         print(f'# {ln}')
-    print('# 列：源ID / lc行数 / 状态 / 认领人 / 起始 / PR / 依据（`+lead` = 有线索卡，务必先读）')
+    print('# 列：源ID / lc行数 / 状态 / 认领人 / 起始 / PR / 依据（`+lead` = 有线索卡，务必先读；'
+          '`+prio` = 临时优先，只影响排序）')
     print(f'# 可认领合计 {total_free} 个源'
           + (f'（分片 {args.bucket[0]}/{args.bucket[1]}）' if args.bucket else '')
           + (f'；本页显示 {len(free)} 个' if args.limit else ''))
@@ -749,17 +884,22 @@ def render_row(sid, resolved, leads=None):
     lead = ''
     if leads and sid in leads:
         lead = f' +lead({leads[sid].get("status") or "?"})'
+    if r.get('priority'):
+        lead += ' +prio'
     return (f'{sid:<28} {r["rows"]:>7} {r["state"]:<17} '
             f'{(c.get("holder") or "-"):<20} {(c.get("since") or "-"):<11} '
             f'{(c.get("pr") or "-"):<10} {r["basis"]}{lead}')
 
 
-def cmd_id(args, sources, resolved, snap, claims, live, live_err, leads=None, denied=None):
+def cmd_id(args, sources, resolved, snap, claims, live, live_err, leads=None, denied=None,
+           priority=None):
     leads = leads or {}
     denied = denied or {}
     extra = [f'源范围：{args.pub_note}'] if getattr(args, 'pub_note', None) else []
     if getattr(args, 'reserved_note', None):
         extra.append(args.reserved_note)
+    if getattr(args, 'priority_note', None):
+        extra.append(args.priority_note)
     if getattr(args, 'denied_note', None):
         extra.append(args.denied_note)
     sid = args.id
@@ -802,6 +942,13 @@ def cmd_id(args, sources, resolved, snap, claims, live, live_err, leads=None, de
                  else (f'（还剩 {left:.1f} 天）' if left is not None else '（无截止日，硬锁）')))
         print('  → 该源由维护者自留：**不要认领、不要开 claim PR**；'
               '确需推进请在 Issue 里说明理由并等维护者答复（公平性靠这条，不靠自觉）')
+    prow = ((priority or {}).get('rows') or {}).get(sid)
+    if prow:
+        active = bool(r.get('priority'))
+        print(f'  临时优先        : {"生效中" if active else "已失效（reviewed 或过期）"}'
+              f'（{prow.get("reason") or "未写原因"}，至 {prow.get("until") or "?"}）')
+        print('  → 只把该源排到默认队列最前，不改变可认领性；失效后从 '
+              'audit/priority.tsv 删行即可（队列回到原哈希序）')
     c = r.get('claim')
     if c:
         ttl = c.get('ttl') or ttl_days(r['rows'])
@@ -1122,7 +1269,8 @@ def main(argv=None):
     ap.add_argument('--id', metavar='SOURCE_ID', help='查单个源的状态与依据')
     ap.add_argument('--pack', type=int, metavar='M', help='按 M 个源一批打包输出')
     ap.add_argument('--sort', choices=['shuffle', 'rows', 'id'], default='shuffle',
-                    help='队列顺序：shuffle=稳定乱序（默认，盐见 audit/queue_salt.txt）、'
+                    help='队列顺序：shuffle=稳定乱序（默认，盐见 audit/queue_salt.txt；'
+                         'audit/priority.tsv 里的源排最前）、'
                          'rows=按代价升序（小源在前）、id=按源名')
     ap.add_argument('--include-all', action='store_true', help='列出所有源（含已审核/被占用）')
     ap.add_argument('--leads', action='store_true',
@@ -1133,6 +1281,8 @@ def main(argv=None):
                     help='PR 守卫：本 PR 新增线索卡的规模/形态（警告级，永不失败）')
     ap.add_argument('--reserved', action='store_true',
                     help='列出维护者预留 audit/reserved.tsv（自留源；外部协作者不得认领）')
+    ap.add_argument('--priority', action='store_true',
+                    help='列出临时优先台账 audit/priority.tsv（只影响队列排序，不改变状态）')
     ap.add_argument('--denied', action='store_true',
                     help='列出已否证源 audit/denied.tsv（已删除的源；不得重建，见 Issue #183）')
     ap.add_argument('--check-reserved', action='store_true',
@@ -1194,11 +1344,16 @@ def main(argv=None):
 
     reserved = load_reserved()
     denied = load_denied()
+    priority = load_priority()
     resolved = resolve(sources, claims, snap, reserved)
+    for _sid, _rec in active_priority(priority, resolved).items():
+        if _sid in resolved:
+            resolved[_sid]['priority'] = _rec
     leads = load_leads()
     papers = load_paper_cards()
     args.reserved_note = reserved_note(reserved, sources)
     args.denied_note = denied_note(denied)
+    args.priority_note = priority_note(priority, sources, resolved)
     if args.include_all:
         _k = sort_key(args, resolved)
         order = sorted(resolved, key=lambda s: (resolved[s]['state'], _k(s)))
@@ -1213,6 +1368,8 @@ def main(argv=None):
         return cmd_check_leads(args, sources, resolved, leads, papers)
     if args.reserved:
         return cmd_reserved(args, reserved, sources)
+    if args.priority:
+        return cmd_priority(args, priority, sources, resolved)
     if args.denied:
         return cmd_denied(args, denied)
     if args.check_reserved:
@@ -1222,8 +1379,9 @@ def main(argv=None):
             print(f'源 {args.id} 存在但未发布（.gitignore 排除）→ 不在审核队列范围'
                   f'（如需纳入请加 --include-unpublished）', file=sys.stderr)
             return 5
-        return cmd_id(args, sources, resolved, snap, claims, args.live, live_err, leads, denied)
-    return cmd_list(args, sources, resolved, snap, claims, live_err, leads)
+        return cmd_id(args, sources, resolved, snap, claims, args.live, live_err, leads, denied,
+                      priority)
+    return cmd_list(args, sources, resolved, snap, claims, live_err, leads, priority)
 
 
 if __name__ == '__main__':
