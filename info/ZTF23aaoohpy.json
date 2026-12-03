@@ -1,29 +1,51 @@
 {
   "transient_id": "ZTF23aaoohpy",
-  "alias": [],
-  "ra": 247.9058524,
-  "dec": 26.3662079,
-  "T0": "2023-06-17T09:39:58Z",
-  "T0_ref": null,
+  "alias": [
+    "AT2023lcr",
+    "SN 2023lcr",
+    "ATLAS23msn"
+  ],
+  "ra": 247.9059125,
+  "dec": 26.366190556,
+  "T0": "2023-06-18T01:27:41Z",
+  "T0_ref": "GCN 34023（GOTO 首次探测 2023-06-18 01:27:41 UT＝MJD 60113.06089）；该历元被 GCN 34030/34040/34047/34053/34078 用作 T_GOTO、GCN 34370/34385 称 likely explosion epoch；Li+2025 MCMC 拟合 t0=MJD 60113.02965（模型依赖，备查不写入 T0）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/UVOT",
-  "redshift": 1.027,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": "GCN 34022",
-  "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta; GCN 34041",
-  "comment": null,
-  "sub_tag": [],
+  "Trigger_Instrument": null,
+  "redshift": 1.0272,
+  "tag": [
+    "grb",
+    "orphan-afterglow"
+  ],
+  "pos_error": 0.01,
+  "pos_ref": "GCN 34053（VLA X band 16:31:37.419 +26:21:58.286，RMS statistical accuracy ±0.01″）",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 34041（Keck/LRIS MgII 2796,2803 双线 z=1.0272，FeII 2344/2383/2600 佐证）；Li+2025 采同一值；GCN 34385 JWST/NIRSpec SN 谱同 z 佐证",
+  "comment": "审核 2026-12-03（Rusty-Harpoon@Zcode(A)）。①身份：ZTF23aaoohpy＝AT2023lcr＝ATLAS23msn（TNS 分类 SN 2023lcr，Type Ic-BL，z=1.027）＝无高能触发的光学发现 GRB 余辉（orphan afterglow），伴生 Ic-BL 超新星（JWST/NIRSpec 光谱匹配 SN 1998bw/2017iuk 同相光谱，GCN 34385；Li+2025 一致）；本库先例 PTF11agg/iPTF14yb/ZTF20aajnksq/ZTF21aaeyldq 同型（tag=[grb, orphan-afterglow]）。②无高能触发证据：Konus-Wind 在 GOTO 窗口（T1=2023-06-17 23:50:30 → T2=06-18 01:27:41 UT）无触发、20-1500 keV fluence 上限 6.5e-7 erg/cm2（GCN 34051）；INTEGRAL 无 IBAS 触发、75-2000 keV fluence<1.7e-7 erg/cm2（GCN 34079）；Li+2025：Fermi/GBM 可见窗 00:23:05-01:22:27 亚阈值搜索无探测、Swift/BAT 可见约 00:38-01:20 → Trigger_Instrument=null。γ 射线积分通量上限不满足光学/射电 Fν 口径，不入 lc。③T0 更正链：原库 T0=2023-06-17T09:39:58Z 系 GCN 34022 的 ZTF 非探测图像时刻（观测窗口时刻当 T0，Issue #84 同型错误；原 extra_data：t0_basis=meta_trigger、t0_note=t0 为 meta trigger-time（真实触发时刻）——按 §3.10 改写并将原值留证于此）→ 改为 GOTO 首次探测 2023-06-18T01:27:41Z（③见 T0_ref）；全表 260 行按「保 mjd、平移 time」重锚（§3.8 优先路径），band 含 keV 的 X 射线行 0 行；6 行原库 mjd 用错观测起点（GCN 34043 两行、34077 两行、34078 两行）已按原文印刷 MJD(mid) 更正。④定位链：原值 ra=247.9058524 dec=+26.3662079（GCN 34022 ZTF 光学发现位，无误差）→ 改用已发表射电对应体位 GCN 34053：RA 16:31:37.419 Dec +26:21:58.286（RMS ±0.01″）；Li+2025 ALMA 质心 16:31:37.419 +26:21:58.27 一致；Montarrenti 光学位（GCN 34052，16:31:37.42 ±0.17s +26:21:58.00 ±0.16″）与 TNS 位（16:31:37.416 +26:21:58.31）备查；原文仅给 RMS statistical accuracy、未明示置信口径 → pos_error_confidence 留空（不沿用 XRT 90% 口径）。⑤红移：原库 1.027 → 1.0272（spec；Keck/LRIS 吸收线，GCN 34041；Li+2025 采同一值并给 D_L=7.0196 Gpc；z<1.6 为 Lyman-alpha 缺失上限；JWST SN 谱同 z 佐证）。⑥宿主：GCN 34370 于瞬变体位置 0.5″ SW 见延展源为候选宿主（未定论）→ host_galaxy=null，候选记录于此（§3.10）。⑦测光检索留证（2026-12-03）：仓内 gcn/archive 46198 篇 grep ZTF23aaoohpy/AT2023lcr/ATLAS23msn 命中 27 篇、全部逐篇通读（含测光/流量密度 22 篇：34022/34023/34025/34030/34031/34040/34042/34043/34047/34049/34052/34053/34060/34077/34078/34098/34102/34121/34125/34145/34158/34370；其中 34053 VLA 单值与 34125 ALMA 单值被 Li+2025 按频段细分/更新，见行 comment；34041 红移、34044 X 射线、34051/34079 γ 上限、34385 JWST 光谱不含可入库测光）；external/grbsn_webtool SN2023lcr 为空占位（processed=false）、rssgrbag 0 命中、uvot_grb 无记录；SciX 检索 AT2023lcr 命中 36 条（26 GCN＋TNS/AstroNote/发现报告＋Li+2025 VoR＋EAS 2024 会议摘要＋Chandra/HST/JWST 观测提案，无其他已发表测光论文）；TNS 对象页 HTTP 200（发现 ATLAS 2023-06-18 09:31:46.848 UT、g=19.258、SN Ic-BL、z=1.027）。结论：光学/NIR/UV/射电测光来源＝22 篇 GCN＋Li+2025 VoR（其表 15 光学 51 行、表 16 射电 176 行均自 IOP VoR HTML 实际解析，并与 arXiv:2411.07973 TeX 逐行比对一致），共补 222 行、修正 38 行；GOTO L 两行按 filters.json 既有 GOTO-L 键入库。⑧X 射线：本源 lc 原无 X 射线行；Li+2025 表 2（Swift/XRT 3 历元＋Chandra 1 历元 0.3-10 keV 积分流量与 1 keV 处 Fν）属 X 射线数据，暂不入库（§3.3，发现 X 射线数据暂不处理）。⑨Gext_corr：全部 260 行=n——GCN 34030/34043/34049/34052/34031（LT 与 Li+2025 表 15 表注 a）/34102/34121/34158 明示未做银消改正；34022/34025/34040/34047/34053/34060/34077/34078/34098/34125/34145/34370 通读全文无改正声明；射电/亚毫米行不适用 → 全表 n，逐篇依据已核（依据录于 PR 说明）。⑩星等系统：34022 ZTF/34025 GIT/34043 Lulin/34121 LBT/34158 HCT 原文明示 AB；34102 TNG 明示 Vega（2MASS 定标）；34049 UVOT 按 Breeveld+2011 光度系统推定 Vega（GCN 所引校准文献）；34030 OHP/34052 Montarrenti/34040 Xinglong/GCN 34042 PS1 按 PS1 星表 AB 惯例推定 AB（comment 注明）；34031 LT 与 34047/34077/34060/34078（SDSS-DR12 R(Lupton) 定标）原文未声明 → mag_system 留空并在行 comment 注明。⑪alias 证据串：AT2023lcr（GCN 34022 原文用名）；SN 2023lcr（TNS 分类名，Li+2025 与 EAS 2024 摘要用名）；ATLAS23msn（GCN 34042/34043 原文用名，Tonry et al. TNS Astronomical Transient Report No. 180429）。⑫Li+2025 光学表列名 Start Date 但与各 GCN 中点历元一致（如 60114.73413＝GCN 34025 JD(mid)），新增行按原文 MJD 录入；其射电表列名 Start MJD 为历元起点、未给逐行曝光 → time_err 留空（§3.3 上限行口径）。⑬15.5GHz AMI-LA 行原文仅给观测日期与 4 h 历时，mjd 锚取当日 00:00 UT（原库约定）+time_err=半窗，行 comment 已注明。",
+  "sub_tag": [
+    "Ic-BL"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "first_detection",
+    "t0_note": "2026-12-03 审核（Rusty-Harpoon@Zcode(A)）改写：T0＝GOTO 首次探测（first_detection，GCN 34023）。原 bot 值 t0_basis=meta_trigger、t0_note=t0 为 meta trigger-time（真实触发时刻），原库 T0=2023-06-17T09:39:58Z 系 GCN 34022 ZTF 非探测图像时刻（错值更正，完整链条见 info comment ③）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-03"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Li+2025",
+      "url": "https://doi.org/10.3847/1538-4357/adc800",
+      "title": "The Nature of Optical Afterglows without Gamma-Ray Bursts: Identification of AT2023lcr and Multiwavelength Modeling",
+      "bibtex": "@ARTICLE{2025ApJ...985..124L,\n       author = {{Li}, Maggie L. and {Ho}, Anna Y.~Q. and {Ryan}, Geoffrey and {Perley}, Daniel A. and {Lamb}, Gavin P. and {Nayana}, A.~J. and {Andreoni}, Igor and {Anupama}, G.~C. and {Bellm}, Eric C. and {Berger}, Edo and {Bloom}, Joshua S. and {Burns}, Eric and {Caiazzo}, Ilaria and {Chandra}, Poonam and {Coughlin}, Michael W. and {El-Badry}, Kareem and {Graham}, Matthew J. and {Kasliwal}, Mansi and {Keating}, Garrett K. and {Kulkarni}, S.~R. and {Kumar}, Harsh and {Masci}, Frank J. and {Perley}, Richard A. and {Purdum}, Josiah and {Rao}, Ramprasad and {Rodriguez}, Antonio C. and {Rusholme}, Ben and {Sarin}, Nikhil and {Sollerman}, Jesper and {Srinivasaragavan}, Gokul P. and {Swain}, Vishwajeet and {Vanderbosch}, Zachary},\n        title = \"{The Nature of Optical Afterglows without Gamma-Ray Bursts: Identification of AT2023lcr and Multiwavelength Modeling}\",\n      journal = {\\apj},\n     keywords = {Gamma-ray bursts, Transient sources, Surveys, Sky surveys, Radio transient sources, X-ray transient sources, High Energy Astrophysical Phenomena},\n         year = 2025,\n        month = may,\n       volume = {985},\n       number = {1},\n          eid = {124},\n        pages = {124},\n          doi = {10.3847/1538-4357/adc800},\narchivePrefix = {arXiv},\n       eprint = {2411.07973},\n primaryClass = {astro-ph.HE},\n   adsurl = {https://scixplorer.org/abs/2025ApJ...985..124L},\n  adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
