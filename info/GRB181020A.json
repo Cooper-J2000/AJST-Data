@@ -1,10 +1,16 @@
 {
   "transient_id": "GRB181020A",
-  "alias": [],
-  "ra": 13.966667,
-  "dec": -47.383333,
+  "alias": [
+    "GRB 181020A",
+    "GRB181020792",
+    "GRB 181020.792",
+    "bn181020792",
+    "BAT 867987"
+  ],
+  "ra": 13.98251,
+  "dec": -47.38033,
   "T0": "2018-10-20T19:00:33.300000Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 23352",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -14,15 +20,15 @@
   ],
   "pos_error": 1.7,
   "pos_ref": "GCN 23351",
-  "redshift_type": null,
-  "redshift_ref": "GCN 23356",
-  "comment": null,
+  "redshift_type": "spec",
+  "redshift_ref": "Heintz+2019",
+  "comment": "定位：改用 Swift-XRT 增强位 RA,Dec=13.98251,-47.38033（GCN 23351，1.7 arcsec 半径、90% 包含，pos_error_confidence=90 按原文）；旧值 (13.966667,-47.383333) 为 BAT 触发位量级（GCN 23349 机读导入），与原 pos_ref 的 1.7 arcsec 增强位不符，判为导入错位；备查：UVOT 对应体 13.98239,-47.38108（±0.45 arcsec 90%，GCN 23360）、13.98240,-47.38105（±0.76 arcsec 90%，GCN 23349 快速定位图）；已发表文献（Heintz+2019 VoR）未给对应体天体测量位置，按第②级取 XRT 增强位。T0=2018-10-20T19:00:33.30 UT 为 Fermi/GBM 官方触发时刻（GCN 23352；GCN 23350 LAT 同值；FERMIGBRST 目录 19:00:33.297 交叉验证）；Swift/BAT 亦触发（trigger 867987，GCN 23349，19:00:33 UT），整数秒一致，维持 GBM 值，T0_offset 无依据不填。红移 z=2.938（宿主吸收系统，精细结构线证认；VLT/X-shooter，GCN 23356，分量范围 2.9360-2.9407、最强分量 2.938；Heintz+2019 VoR 同值）。t90：GBM 15.10±0.57 s（50-300 keV，FERMIGBRST）与 BAT 238.0±11.6 s（15-350 keV，GCN 23357），按目录 t90 判 lgrb；Konus-Wind 触发 19:00:37.284 UT、fluence 4.17e-5 erg/cm2（20 keV-10 MeV）、Eiso 8.28e53 erg（GCN 23363）；AstroSat CZTI 亦探测（GCN 23436）；Fermi-LAT 探测（GCN 23350）。Heintz+2019：logN(HI)=22.20±0.05、logN(H2)=20.40±0.04、AV=0.27±0.02 mag（SMC 型）、[Zn/H]=-1.57±0.06；Heintz+2021：ALMA CO(3-2) 宿主非探测，Mmol<8.9e11 太阳质量；两文均未提供新的对应体测量位置。测光检索（2026-12-04）：仓内 gcn/archive 全文命中 13 篇（23349-23353、23356-23360、23362-23363、23436），光学数值已逐条核对入库；external/rssgrbag 与 grbsn_webtool 无本源记录，uvot_grb 快照不含本源；SciX 检索（GRB 181020A / 181020A）命中 16 条，研究论文仅 Heintz+2019（A&A 629 A131，VoR 已通读）、Heintz+2021（MNRAS 507 1434，VoR 确认）及 VizieR J/A+A/629/A131（仅含 GRB 190114A 光谱），无新增可入库测光 → 补 0 行；删除 5 行 Dainotti2024 对 GCN 23356/23358/23362 的同值转引；改正 14 行口径（UVOT 窗口行 time_err=半窗宽、REM 时间锚 294 min=17640 s、LCO/VLT/MASTER 行 mag_system 与波段口径、MASTER 中点 7842 s）；X 射线行（10keV，114 行）因 T0 未变零改动。alias 依据：GRB 181020A（Swift 原文用名，GCN 23349）；GRB181020792、GRB 181020.792、bn181020792（GCN 23352 通告原文用名 trigger 561754838 / 181020792，FERMIGBRST 目录同载 bn181020792）；BAT 867987（Swift-BAT 触发号，官方目录名）。",
   "sub_tag": [
     "lgrb",
     "Fermi-LAT"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -89,14 +95,19 @@
         "v": 0.392
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
   },
   "articles": [
     {
       "bibtex": "@ARTICLE{2019A&A...629A.131H,\n       author = {{Heintz}, K.~E. and {Bolmer}, J. and {Ledoux}, C. and {Noterdaeme}, P. and {Krogager}, J.-K. and {Fynbo}, J.~P.~U. and {Jakobsson}, P. and {Covino}, S. and {D'Elia}, V. and {De Pasquale}, M. and {Hartmann}, D.~H. and {Izzo}, L. and {Japelj}, J. and {Kann}, D.~A. and {Kaper}, L. and {Petitjean}, P. and {Rossi}, A. and {Salvaterra}, R. and {Schady}, P. and {Selsing}, J. and {Starling}, R. and {Tanvir}, N.~R. and {Th{\\\"o}ne}, C.~C. and {de Ugarte Postigo}, A. and {Vergani}, S.~D. and {Watson}, D. and {Wiersema}, K. and {Zafar}, T.},\n        title = \"{New constraints on the physical conditions in H$_{2}$-bearing GRB-host damped Lyman-{\\ensuremath{\\alpha}} absorbers}\",\n      journal = {\\aap},\n     keywords = {galaxies: ISM, galaxies: high-redshift, ISM: molecules, dust, extinction, gamma-ray burst: general, gamma-ray burst: individual: 181020A and 190114A, Astrophysics - Astrophysics of Galaxies},\n         year = 2019,\n        month = sep,\n       volume = {629},\n          eid = {A131},\n        pages = {A131},\n          doi = {10.1051/0004-6361/201936250},\narchivePrefix = {arXiv},\n       eprint = {1908.02309},\n primaryClass = {astro-ph.GA},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019A&A...629A.131H},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Heintz+2019",
       "source": "bot",
-      "title": "New constraints on the physical conditions in H$_2$-bearing GRB-host damped Lyman-ensuremathalpha absorbers",
+      "title": "New constraints on the physical conditions in H2-bearing GRB-host damped Lyman-alpha absorbers",
       "url": "https://ui.adsabs.harvard.edu/abs/2019A&A...629A.131H"
     },
     {
@@ -107,18 +118,18 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2021MNRAS.507.1434H"
     },
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {{Dainotti}, M.~G. and {De Simone}, B. and {Mohideen Malik}, R.~F. and {Pasumarti}, V. and {Levine}, D. and {Saha}, N. and {Gendre}, B. and {Kido}, D. and {Watson}, A.~M. and {Becerra}, R.~L. and {Belkin}, S. and {Desai}, S. and {Pedreira do E.~S.}, A.~C.~C. and {Das}, U. and {Li}, L. and {Oates}, S.~R. and {Cenko}, S.~B. and {Pozanenko}, A. and {Volnova}, A. and {Hu}, Y.-D. and {Castro-Tirado}, A.~J. and {Orange}, N.~B. and {Moriya}, T.~J. and {Fraija}, N. and {Niino}, Y. and {Rinaldi}, E. and {Butler}, N.~R. and {Gonz{\\'a}lez}, J. d. J.~G. and {Kutyrev}, A.~S. and {Lee}, W.~H. and {Prochaska}, X. and {Ramirez-Ruiz}, E. and {Richer}, M. and {Siegel}, M.~H. and {Misra}, K. and {Rossi}, A. and {Lopresti}, C. and {Quadri}, U. and {Strabla}, L. and {Ruocco}, N. and {Leonini}, S. and {Conti}, M. and {Rosi}, P. and {Ramirez}, L.~M.~T. and {Zola}, S. and {Jindal}, I. and {Kumar}, R. and {Chan}, L. and {Fuentes}, M. and {Lambiase}, G. and {Kalinowski}, K.~K. and {Jamal}, W.},\n        title = \"{An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution}\",\n      journal = {\\mnras},\n     keywords = {Astrophysics - High Energy Astrophysical Phenomena, Astrophysics - Cosmology and Nongalactic Astrophysics},\n         year = 2024,\n        month = oct,\n       volume = {533},\n       number = {4},\n        pages = {4023-4043},\n          doi = {10.1093/mnras/stae1484},\narchivePrefix = {arXiv},\n       eprint = {2405.02263},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2024MNRAS.533.4023D},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}\n",
       "name": "Dainotti+2024",
       "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "title": "An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D"
     },
     {
-      "bibtex": "@ARTICLE{2019arXiv191209810M,\n       author = {P. Y. Minaev and A. S. Pozanenko},\n       title = {The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method},\n       journal = {arXiv e-prints},\n       year = {2020},\n       doi = {10.1093/mnras/stz3611},\n       eprint = {1912.09810},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract},\n}",
+      "bibtex": "@ARTICLE{2020MNRAS.492.1919M,\n       author = {{Minaev}, P.~Y. and {Pozanenko}, A.~S.},\n        title = \"{The E$_{p,I}$-E$_{iso}$ correlation: type I gamma-ray bursts and the new classification method}\",\n      journal = {\\mnras},\n     keywords = {methods: data analysis, methods: statistical, catalogues, gamma-ray bursts, neutron star mergers, transients: supernovae, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2020,\n        month = feb,\n       volume = {492},\n       number = {2},\n        pages = {1919-1936},\n          doi = {10.1093/mnras/stz3611},\narchivePrefix = {arXiv},\n       eprint = {1912.09810},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2020MNRAS.492.1919M},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}\n",
       "name": "Minaev+2020",
       "source": "bot",
-      "title": "The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method",
-      "url": "https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract"
+      "title": "The E$_{p,I}$-E$_{iso}$ correlation: type I gamma-ray bursts and the new classification method",
+      "url": "https://ui.adsabs.harvard.edu/abs/2020MNRAS.492.1919M"
     },
     {
       "bibtex": "@ARTICLE{2024A&A...690A.261G,\n       author = {C. Guidorzi and R. Maccary and A. Tsvetkova and S. Kobayashi and L. Amati and L. Bazzanini and M. Bulla and A. E. Camisasca and L. Ferro and D. Frederiks and F. Frontera and A. Lysenko and M. Maistrello and A. Ridnaia and D. Svinkin and M. Ulanov},\n       title = {New results on the gamma-ray burst variability-luminosity relation},\n       journal = {A&A, 690, A261 (2024)},\n       year = {2024},\n       doi = {10.1051/0004-6361/202451401},\n       eprint = {2409.01644},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract},\n}",
@@ -128,11 +139,11 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
     },
     {
-      "bibtex": "@ARTICLE{2022arXiv221112187L,\n       author = {Liang Li},\n       title = {Revisiting the Spectral-Energy Correlations of GRBs with \\it Fermi Data I: Model-wise Properties},\n       journal = {arXiv e-prints},\n       year = {2023},\n       doi = {10.3847/1538-4365/acc867},\n       eprint = {2211.12187},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract},\n}",
+      "bibtex": "@ARTICLE{2023ApJS..266...31L,\n       author = {{Li}, Liang},\n        title = \"{Revisiting the Spectral Energy Correlations of GRBs with Fermi Data. I. Model-wise Properties}\",\n      journal = {\\apjs},\n     keywords = {Gamma-ray bursts, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2023,\n        month = jun,\n       volume = {266},\n       number = {2},\n          eid = {31},\n        pages = {31},\n          doi = {10.3847/1538-4365/acc867},\narchivePrefix = {arXiv},\n       eprint = {2211.12187},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2023ApJS..266...31L},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}\n",
       "name": "Li+2023",
       "source": "bot",
-      "title": "Revisiting the Spectral-Energy Correlations of GRBs with {\\it Fermi} Data I: Model-wise Properties",
-      "url": "https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract"
+      "title": "Revisiting the Spectral Energy Correlations of GRBs with Fermi Data. I. Model-wise Properties",
+      "url": "https://ui.adsabs.harvard.edu/abs/2023ApJS..266...31L"
     }
   ],
   "host_galaxy": null
