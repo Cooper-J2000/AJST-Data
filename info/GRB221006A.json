@@ -1,28 +1,37 @@
 {
   "transient_id": "GRB221006A",
   "alias": [],
-  "ra": 337.328,
-  "dec": 15.703,
+  "ra": 337.24578,
+  "dec": 15.71379,
   "T0": "2022-10-06T00:57:09Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 32626",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "MAXI/GSC",
   "redshift": 0.731,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 3.2,
   "pos_ref": "GCN 32731",
-  "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
-  "sub_tag": [],
+  "redshift_type": "spec-host",
+  "redshift_ref": "GCN 32742",
+  "comment": "【身份与分类（2026-12-03 审核）】MAXI/GSC 触发长暴（GCN 32626：4–10 keV 扫描平均流量 909±81 mCrab，1σ；前次扫过 2022-10-05 23:24 UT 上限 20 mCrab；MAXI GRBs 官网 2–20 keV 流量 3.67±0.21×10^-8 erg cm^-2 s^-1，硬度比 8–20/2–8 keV=0.17±0.03），经 CALET/CGBM 地面分析边际探测（GCN 32674，trigger 1349052973，仅 HXM，7–10 keV 峰值 4.6σ @ T0+15.8 s；t90=24.0±2.0 s、t50=14.0±2.0 s，7–100 keV，GCN 32674 原文称 long GRB，按通告 t90 判 lgrb）与 Swift-XRT 衰变余辉确认（GCN 32628/32731：Source 2 衰变显著性 >3σ、UKSSDC TILED_GRB00108 达 5.0σ，幂律衰减指数 α=1.01 +0.34/-0.25；UKSSDC XRT live cat：0.3–10 keV 观测流量 1.78 +1.32/-0.71×10^-12 erg cm^-2 s^-1，Γ=2.3 +1.4/-1.1，NH,intr=9.0 +12.5/-7.9×10^21 cm^-2）。【T0】维持 2022-10-06T00:57:09Z，补 T0_ref=GCN 32626（触发仪器 MAXI/GSC nova alert 触发时刻，整秒；external/swiftgrbba、UKSSDC TILED_GRB00108、IceCube GRBweb 与 CALET/CGBM 地面页 00:57:09.0 UT 互证一致）；备查：MAXI GRBs 官网表列扫过时刻 00:57:15 UT（晚 6 s）；CALET/CGBM 地面分析信号起于 T0+0.8 s、峰于 T0+9.8 s、止于 T0+26.8 s（|0.8 s|≤1 s，按 §3.2/§3.8 不填 T0_offset）。【定位修正（§3.1 ②级）】原库 ra/dec=337.328,+15.703 为 GCN 32626 的 MAXI/GSC 扫描位（统计 90% 椭圆半轴 0.11°×0.09°、方位角 26.0° 逆时针，另加 0.1° 系统误差 90% 包含半径），与原 pos_error=3.2″ / pos_ref=GCN 32731 错配（两者相距 287.57″=4.79′，约 90 倍所标误差半径）。本源无光学/NIR/射电余辉探测，按 §3.1 优先级 ② 改采 GCN 32731 确认衰变余辉 Source 2 的 Swift-XRT 增强位：ra=337.24578、dec=15.71379（22h28m58.99s +15°42′49.6″ J2000，1256 s PC + 2 张 UVOT 图像对准 USNO-B1，误差 3.2″ radius 90% confidence），补 pos_error_confidence=90。备查：UKSSDC xrt_positions/00021521（2025-07-28 更新，HEASOFT 6.35.2；同 external/swift_xrt_live 快照）给 337.24580,+15.71371（22h28m58.99s +15°42′49.3″，3.7″ 90%，与 GCN 32731 差 0.30″）；UKSSDC TILED_GRB00108 给 337.24578,+15.71379（3.1″ 90%）；GCN 32628 初报 Source 2 为 337.2458,+15.7138（3.2″ 90%）。【红移与候选宿主】redshift=0.731 取自 GCN 32742（GTC 10.4m/OSIRIS，R1000R 3×600 s，2022-10-10 20:10 UT）对 XRT 误差圆内两颗候选宿主星系的光谱观测：G1（距 XRT 增强位 0.5″）z=0.731，G2（距 3.5″）z=0.464（均由 [O II]、[O III]、Hβ、Hα 发射线测定）。原文因 G1 更近而暂定为可能宿主（likely/possible host），故 redshift_type=spec-host、redshift_ref=GCN 32742；但因无光学余辉精确定位且存在两颗候选星系、无正式文献确证，按 §3.10 不建 host_galaxy 对象（维持 null），G1+G2 在 OHP 1.2m R 波段混合星等 R=21.2±0.4（GCN 32710，明确无超额辐射）留作备查（对应 lc 第 2 行置 discard=y）。【测光检索（2026-12-03）】仓内 gcn/archive（46,198 篇）命中本源 8 篇（GCN 32626/32627/32628/32674/32682/32710/32731/32742，仅 GCN 32710 含光学测光：OHP 1.2m R 3σ 上限 22 mag 及 G1+G2 混合星等 21.2±0.4；其余为高能/X 射线/光谱通告）；仓内 external/rssgrbag 与 external/grbsn_webtool 无记录（external/swiftgrbba、swift_xrt_live、mpe_greiner 仅目录元数据）。外部入口：GCN 官网及 gcn.gsfc.nasa.gov/other/221006A.gcn3 同为上述 8 篇；MPE Greiner 页同为上述 8 篇且无研究论文；SciX/ADS API 全文与引用检索命中 8 篇均为上述 GCN 通告、研究论文/预印本 0 篇（articles 保持空）；arXiv API 命中 0 篇；OpenAlex 命中 0 篇；Dainotti+2024 grbLC 无记录；Swift GSFC GRB 表 UVOT 栏全为 n/a（HEASARC swiftmastr 虽存 ObsID 00021521001/00021524002 原始曝光，无公开 UVOT 测光表）；TNS 与 ALeRCE（ZTF，XRT 位 30″ 锥搜）均 0 命中；另网络检索见一则日本 J-GLOBAL 记录（JGLOBAL_ID=202302237110494048，Sugita 等，疑为学会会议摘要），访问返回 HTTP 503 不可达且不在 SciX/arXiv/Crossref 中，未引用未入库。结论：仅 GCN 32710 含可用光学测光，本 PR 新增 0 行（保留并修正既有 2 行：第 1 行 OHP R 3σ 上限 22 mag 修正为曝光中点 T0+72811 s / time_err=1300 s / mjd=59858.8824074，第 2 行 G1+G2 宿主混合星等 R=21.2±0.4 置 discard=y）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-03"
+    }
   },
   "articles": [],
   "host_galaxy": null
