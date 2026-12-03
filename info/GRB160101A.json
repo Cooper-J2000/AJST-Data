@@ -1,26 +1,55 @@
 {
   "transient_id": "GRB160101A",
-  "alias": [],
-  "ra": 219.733,
-  "dec": -13.823,
+  "alias": [
+    "bn160101030"
+  ],
+  "ra": 219.65075,
+  "dec": -13.81492,
   "T0": "2016-01-01T00:43:52Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 18793（MAXI/GSC nova alert 触发时刻 00:43:52 UT）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/BAT",
+  "Trigger_Instrument": "MAXI/GSC",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": 3.7,
-  "pos_ref": "GCN 18795",
+  "pos_error": 2.3,
+  "pos_ref": "HEASARC swiftgrbba（2026-03-16 导出）XRT 位置",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建（Evans+2007,2009）。审核（Rusty-Harpoon@Zcode(A)，2026-12-04）：①触发与 T0——本源由 MAXI/GSC nova alert 系统于 2016-01-01 00:43:52 UT 触发（GCN 18793），Swift 仅做 tiled 后随观测、从未自身触发（GCN 18794；HEASARC swiftgrbba 表该行 target_id 缺失），原 Trigger_Instrument=Swift/BAT 系误植，改为 MAXI/GSC；T0 维持 2016-01-01T00:43:52Z，其他仪器触发时刻备查：Fermi/GBM 00:43:53.610（bn160101030，GCN 18796；HEASARC FERMIGBRST）、CALET/CGBM 00:43:54.04（GCN 18814）、Konus-Wind 00:43:51.931（GCN 18838）；MAXI 官方 GRB 列表页（maxi.riken.jp/grbs，2026-12-04 取数）记 00:43:59（与通告差 7 s），取通告值。②定位——原库 ra/dec=(219.733, -13.823) 实为 MAXI 扫描位（GCN 18793：误差长/短半径 0.10/0.09 deg，90%，另有 0.1 deg 系统差）却配了 XRT 的 3.7″ 误差（口径混用）；现改用 HEASARC swiftgrbba（2026-03-16 导出）XRT 位置 219.65075, -13.81492（2.3″，90% 置信），该目录晚于并取代 GCN 18795 的 219.6506, -13.8154（3.7″，90%）；GCN 18797 UVOT 光学位 219.6505, -13.81539（0.58″，90%）备查（光学对应体检测但为 preliminary 位，未见已发表对应体坐标文献）。③分类——t90=4.669±0.602 s（50-300 keV，HEASARC FERMIGBRST），CALET HXM t90=7.2±1.3 s（7-100 keV，GCN 18814）；按 GBM 目录 t90 判 lgrb，GCN 18814/18838 原文亦称 long-duration。④红移——无任何文献红移报道，保持 null。⑤测光——UVOT u 两行（GCN 18797）：窗口 13195-13397 s（曝光 198 s）、19592-19652 s（曝光 59 s），time 取窗口中点、time_err 补窗口半宽 101/30 s；UVOT photometric system（Breeveld+2011），Vega 系；原文声明未做银消改正（E(B-V)=0.09）。MITSuME g',Rc,Ic 三行（GCN 18805）：3σ 上限，T-EXP 780 s，time_err 补半曝光 390 s；MID-UT 20:18:08 UT 锚定（=T0+19.571 h），原文表内 T0+[hour]=18.9839 与之相差 2114 s（该列疑按 01:19:06.5 UT 的通告时刻计），取 MID-UT 时钟读数；GSC2.3 定标，原文未声明星等系统、未声明银消改正；原文 g' 按 filters 键 g 记录。⑥检索留证（2026-12-04）：仓内 gcn/archive 全文命中 8 篇通告（已全读）；external/rssgrbag 无记录、grbsn_webtool 无此事件、swiftgrbba/fermi_gbm/fermi_lat/mpe_greiner 快照已核；SciX 元数据检索命中 8 篇（全为 GCN 通告），SciX 全文检索 160101A 命中 2025arXiv2510.18207（FRED 脉冲轮廓分析，仅提及、无测光）；GBM 触发号 160101030 另命中 Burgess+2019（A&A 629 A69）与 Shao+2017（ApJ 844 126）样本类谱分析论文（无测光表，未取值）；MAXI 官方 GRB 列表页收录本源（仅 X 射线参数）→ 未发现含该源光学/NIR/射电测光或对应体坐标的已发表文献；补 0 行，修订 5 行光学行（UVOT u 2 行、MITSuME 3 行）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2007",
+      "title": "An online repository of Swift/XRT light curves of gamma-ray bursts",
+      "url": "https://doi.org/10.1051/0004-6361:20077530",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Breeveld+2011",
+      "title": "An Updated Ultraviolet Calibration for the Swift/UVOT",
+      "url": "https://doi.org/10.1063/1.3621807",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
