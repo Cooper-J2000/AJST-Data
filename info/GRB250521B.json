@@ -3,26 +3,33 @@
   "alias": [],
   "ra": 200.822,
   "dec": 1.766,
-  "T0": "2025-05-21T20:11:45Z",
-  "T0_ref": null,
+  "T0": "2025-05-21T04:19:17.8Z",
+  "T0_ref": "GCN 40513（SVOM/ECLAIRs 触发通告：starting at 2025-05-21T04:19:17.8 UTC (Tb)）；GCN 40521/40532/40536 的相对时刻（23.2–23.8 h / 约 22.5 h / 15.87 h）与 UKSSDC Swift ToO 页（target 00021830）均与该 Tb 自洽",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "SVOM",
+  "Trigger_Instrument": "SVOM/ECLAIRs",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 732.0,
   "pos_ref": "GCN 40513",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "审核链（Rusty-Harpoon@Zcode(A) 2026-12-04）：[身份] SVOM/ECLAIRs 经 X 波段地面站数据离线搜索检出（GCN 40513：image trigger 8–50 keV、5.12 s 窗口自 Tb 起、SNR=7.2，光变单脉冲约 5 s）；Swift ToO target 00021830（GCN 40517；UKSSDC ToO 页 mission=SVOM/ECLAIRs）同认此源。[同日划界] 同日 GRB 250521A（Fermi bn250521242，T0=05:48:18.8 UTC）、250521D（bn250521563，13:31:01 UTC）、250521C（bn250521932，22:21:56 UTC）及另一无命名 GBM 触发 bn250521185（04:27:02 UTC，RA=213.01/Dec=+30.07）的位置均远离本案 ECLAIRs 位置（200.822/+1.766），非同一事件（external/fermi_gbm/normalized.jsonl，2026-12-04 核对）。[T0] bot 原 T0=2025-05-21T20:11:45Z 系 GCN 40536 的 SVOM/VT 观测起始时刻（原文自述 i.e. 15.87 hour after trigger time），属导入管线把观测窗口起止写进 T0 的已知残留（Issue #84），非触发时刻；改取触发仪器官方通告 GCN 40513 的 Tb=2025-05-21T04:19:17.8 UTC（按通告精度保留 0.1 s）。互证：GCN 40521 观测窗口 2025-05-22 03:29–04:08 UTC 自述为触发后 23.2–23.8 h、GCN 40532 EP-FXT 观测起点 02:46:16 UTC 自述约 22.5 h、GCN 40536 自述 15.87 h，反算均与该 Tb 自洽（15.87/23.16–23.81/22.45 h）；UKSSDC Swift ToO 页 T0=2025-05-21 04:19:17 UT 同值（2026-12-04 取数）。原 extra_data t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」与实际不符（Issue #68），原值留此备查。[定位] ra/dec=200.822/+1.766（J2000，GCN 40513 ECLAIRs 地面位）；补 pos_error=12.2′=732″、pos_error_confidence=90（原文 90% C.L. radius，含 6′ 系统差以平方和并入）。无更高优先级定位可用：Swift/XRT ToO（ObsID 00021830001，2.8 ks）仅检出 1 个源且与 SIMBAD 已编目源 SDSSCGB 35718.1 匹配（UKSSDC ToO 页，2026-12-04）；EP-FXT 3 个未编目源（GCN 40532）无一被 SVOM/VT 探测（GCN 40536），亦无后续 GCN Circular 确认任一候选为余辉，故维持触发地面位。[分类] tag 补 grb；sub_tag 留空——GCN 40513 仅述单脉冲约 5 s，未给 T90 或长短分类；external 各目录均无本源 t90 判据（mpe_greiner 有条目但 trigger_time 为空；fermi_gbm 4 个同日触发均非本源），不自算（§3.9）。[红移] 无任何来源给出红移，维持 null。[测光检索（2026-12-04）] 仓内 gcn/archive 46198 篇全文检索「250521」命中 25 篇，其中本源 5 篇（40513/40517/40521/40532/40536，逐篇全文核对：40517 仅 Swift ToO 计划、40532 为 EP-FXT X 射线候选（flux (1.3–7.8)e-13 erg/s/cm²，不入库）、40521/40536 为光学上限）；其余 20 篇属同日 250521A/C/D，与本案无关。external：rssgrbag 0 命中、grbsn_webtool 无该事件、uvot_grb 0 命中、mpe_greiner 有条目（无 trigger_time）。外部：SciX（api.scixplorer.org）元数据检索 GRB 250521B 与全文检索「250521B」各命中 5 条（即上述 5 篇 GCN，无研究论文）；arXiv API 检索「250521B」无命中。结论：无已发表研究论文、无新增可用测光；lc 既有 2 行（GCN 40536 与 GCN 40521 光学上限）逐值核对并按新 T0 重算时间轴，补 0 行。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "GCN 40513（SVOM/ECLAIRs 触发通告 Tb）；GCN 40521/40532/40536 相对时刻与 UKSSDC ToO 页互证",
+    "t0_note": "2026-12-04 审核：bot 原 T0=2025-05-21T20:11:45Z 系 GCN 40536 的 SVOM/VT 观测起始时刻（原文自述触发后 15.87 h），非触发时刻，已改正为 GCN 40513 的 Tb=2025-05-21T04:19:17.8 UTC；原 t0_basis=meta_trigger、原 t0_note=「t0 为 meta trigger-time（真实触发时刻）」保留于 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
   },
   "articles": [],
   "host_galaxy": null
