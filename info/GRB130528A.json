@@ -1,25 +1,30 @@
 {
   "transient_id": "GRB130528A",
-  "alias": [],
-  "ra": 139.5005,
+  "alias": [
+    "BAT 556870",
+    "GRB130528695"
+  ],
+  "ra": 139.50051,
   "dec": 87.30103,
-  "T0": "2013-05-28T16:41:25.301000Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Konus-Wind",
+  "T0": "2013-05-28T16:41:23.919600Z",
+  "T0_ref": "Swift/BAT batgrbproduct trigger 556870：MET 391452094.528 s → UTC 2013-05-28T16:41:23.919600（含 UTCF 改正）；仓内 external/swift_bat 快照 summary_general.txt 与在线 gcn.gsfc.nasa.gov/notices_s/556870/BA/（2026-12-03 实取）双路一致；GCN 14711 = 16:41:23 UT（整秒）；swiftgrbba 快照 = 16:41:23.000。旧库 T0=16:41:25.301 取自 Konus-Wind 自有触发（GCN 14722，T0=60085.301 s UT，备查）；Fermi/GBM GCN 14729 = 16:41:21.41、GBM 目录 bn130528695 = 16:41:24.409（备查）。多触发仪器不一致按 §3.2 有 Swift 以 Swift 为准，亚秒以触发仪器目录为准",
+  "T0_offset": -9.528,
+  "T0_offset_ref": "Swift/BAT 官方目录 external/swift_bat 快照 summary_burst_durations.txt：T100_start=-9.528 s（相对 BAT trigger 556870，触发前已有辐射，按 §3.2 取负）；纯元数据，不改写光变时间轴",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 1.25,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "catalog:guidorzi2025",
-  "comment": "catalog-only: Guidorzi+2024 variability-luminosity sample (A&A 690, A261)",
-  "sub_tag": [],
+  "pos_error": 1.8,
+  "pos_ref": "GCN 14714（Swift-XRT enhanced position，RA,Dec = 139.50051, +87.30103，1.8 arcsec radius）",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Jeong+2014, A&A, 569, A93（宿主星系 GTC/OSIRIS 光谱单一发射线 8500 Å 认证为 [OII] 3727，z=1.250±0.001；DOI 10.1051/0004-6361/201423979）",
+  "comment": "身份：Swift/BAT trigger 556870（北极附近 dark GRB），亦被 Konus-Wind 触发（GCN 14722，触发 16:41:25.301 UT，旧库 T0 来源）与 Fermi/GBM 触发（GCN 14729，trigger 391452087 / 130528695，16:41:21.41 UT）。T0 改锚（2026-12-03）：原库 T0=2013-05-28T16:41:25.301000Z 为 Konus-Wind 自有触发，按「有 Swift 以 Swift 为准」改取 batgrbproduct 目录值 16:41:23.919600Z，ΔT0=-1.3814 s（>1 s，真改锚而非亚秒精化）。X 射线 445 行（band=10keV，UKSSDC Swift Burst Analyser, Evans+2007,2009）：flux/band/upperlimit/comment/discard/source 逐字节零改动，其 time 本为 BAT 触发历元（BA 发布口径），按 §3.8「保 time、重算 mjd」只动 mjd 列（mjd=T0+time）。T0_offset=-9.528 s：BAT 目录 T100_start<0，触发前已有辐射（纯元数据）。定位：GCN 14714 XRT enhanced 139.50051, +87.30103（1.8 arcsec radius，原文明示 90% confidence → pos_error_confidence=90；原库 ra=139.5005 为 4 位截断，按 GCN 原值精化，dec 不变）；本源为 dark burst 无已发表光学/NIR 对应体天体测量位置，Jeong+2014 的 mm 相位中心（09h18m02.22s +87°18′05.7″）是 PdBI 相位跟踪中心而非源位置，不作定位。红移：宿主 GTC/OSIRIS 光谱 z=1.250±0.001 → spec-host；原库 redshift_ref=catalog:guidorzi2025 改指 Jeong+2014 实测原文。分类：sub_tag=lgrb，依 Jeong+2014 原文 long duration 与 GCN 14718 T90=59.4±3.6 s（15-350 keV，人工核实 refined analysis）；batgrbproduct 目录 T90=640±560 s 亦为长暴（自动流水线值，备查）。测光复核（2026-12-03）：UVOT 9 行（GCN 14721）逐值核对一致，原导入取曝光起点，已按窗口中点/半宽重排（white_FC/u_FC 取 FC 窗中点，其余为多次指向拼接 coadd 的约定中点口径），mag_system=Vega（GCN 14721 声明 UVOT photometric system, Breeveld+2011），银消未改正（GCN 14721 原文）→Gext_corr=n；GCN 14711 的 UVOT white FC 典型上限 about 19.6 mag 与 GCN 14721 white_FC >20.3 为同一 FC 曝光，取更正后的 GCN 14721 计算值并删除 19.6 行（reference 指向含该值的通告）；ISON-Kitab 1 行（GCN 14712，3σ 上限 17.3，USNO-B1.0 定标、原文未声明系统 → mag_system 留空），Jeong+2014 正文转引同一观测为 >19.1 mag 与 GCN 原值 17.3 不一致，取原始 GCN 值。新增 Jeong+2014（A&A 569, A93 VoR，2026-12-03 实取出版社 PDF 核对表 1/表 2，与 arXiv:1404.0939 v17 一致）：BOOTES-4/MET clear×2 + Sloan r×1 上限与 1.5 m OSN I 上限（表 1，AB 系统、未做银消改正→Gext_corr=n），IRAM PdBI 86.7 GHz mm 余辉 1 探测（0.38±0.10 mJy）+ 1 上限（表 2）共 6 行；宿主星系测光 7 点（GTC r/i×3、WHT J/Ks、BTA B、LT z，AB）按 §3.10 记入 host_galaxy.photometry，不入 lc。测光检索留证（2026-12-03）：仓内 gcn/archive 全文检索 130528A/556870/130528 命中 8 篇（14711/14712/14714/14716/14718/14721/14722/14729）全部通读，光学数值仅 14711/14712/14721 三篇；external/rssgrbag、external/grbsn_webtool、external/uvot_grb、external/konus_wind 无该源记录，external/fermi_gbm、swiftgrbba、swift_bat、mpe_greiner 仅目录级参数；SciX 检索（GRB 130528A、130528A、GRB130528A、bn130528695）命中 10 条 = 8 GCN + 1 GCN Report 431（自动报告，非研究论文，无新数据）+ 唯一研究论文 Jeong2014A&A...569A..93J → 补 6 行。alias 出处：BAT 556870（external/swift_bat name_alt 官方目录别名）；GRB130528695（Fermi GBM 目录名，external/fermi_gbm name_alt + GCN 14729 trigger 130528695）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "lp_iso": {
@@ -36,23 +41,85 @@
         "v": 0.339
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-03"
+    }
   },
   "articles": [
-    {
-      "bibtex": "@ARTICLE{2024A&A...690A.261G,\n       author = {C. Guidorzi and R. Maccary and A. Tsvetkova and S. Kobayashi and L. Amati and L. Bazzanini and M. Bulla and A. E. Camisasca and L. Ferro and D. Frederiks and F. Frontera and A. Lysenko and M. Maistrello and A. Ridnaia and D. Svinkin and M. Ulanov},\n       title = {New results on the gamma-ray burst variability-luminosity relation},\n       journal = {A&A, 690, A261 (2024)},\n       year = {2024},\n       doi = {10.1051/0004-6361/202451401},\n       eprint = {2409.01644},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract},\n}",
-      "name": "Guidorzi+2024",
-      "source": "bot",
-      "title": "New results on the gamma-ray burst variability-luminosity relation",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
-    },
     {
       "bibtex": "@ARTICLE{2014A&A...569A..93J,\n       author = {S. Jeong and A. J. Castro-Tirado and M. Bremer and J. M. Winters and J. Gorosabel and S. Guziy and S. B. Pandey and M. Jelínek and R. Sánchez-Ramírez and Ilya V. Sokolov and N. V. Orekhova and A. S. Moskvitin and J. C. Tello and R. Cunniffe and O. Lara-Gil and S. R. Oates and D. Pérez-Ramírez and J. Bai and Y. Fan and C. Wang and I. H. Park},\n       title = {The dark nature of GRB 130528A and its host galaxy},\n       journal = {A&A 569, A93 (2014)},\n       year = {2014},\n       doi = {10.1051/0004-6361/201423979},\n       eprint = {1404.0939},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2014A&A...569A..93J/abstract},\n}",
       "name": "Jeong+2014",
       "source": "bot",
       "title": "The dark nature of GRB 130528A and its host galaxy",
       "url": "https://ui.adsabs.harvard.edu/abs/2014A&A...569A..93J/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2024A&A...690A.261G,\n       author = {C. Guidorzi and R. Maccary and A. Tsvetkova and S. Kobayashi and L. Amati and L. Bazzanini and M. Bulla and A. E. Camisasca and L. Ferro and D. Frederiks and F. Frontera and A. Lysenko and M. Maistrello and A. Ridnaia and D. Svinkin and M. Ulanov},\n       title = {New results on the gamma-ray burst variability-luminosity relation},\n       journal = {A&A, 690, A261 (2024)},\n       year = {2024},\n       doi = {10.1051/0004-6361/202451401},\n       eprint = {2409.01644},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract},\n}",
+      "name": "Guidorzi+2024",
+      "source": "bot",
+      "title": "New results on the gamma-ray burst variability-luminosity relation",
+      "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "redshift": 1.25,
+    "redshift_err": 0.001,
+    "redshift_type": "spec",
+    "photometry": [
+      {
+        "band": "i",
+        "mag": 22.87,
+        "mag_err": 0.08,
+        "mag_sys": "AB",
+        "source": "Jeong+2014 表 1（10.4m GTC/OSIRIS, 2013-06-01）"
+      },
+      {
+        "band": "r",
+        "mag": 23.28,
+        "mag_err": 0.01,
+        "mag_sys": "AB",
+        "source": "Jeong+2014 表 1（10.4m GTC, 2013-06-01）"
+      },
+      {
+        "band": "i",
+        "mag": 22.74,
+        "mag_err": 0.15,
+        "mag_sys": "AB",
+        "source": "Jeong+2014 表 1（10.4m GTC, 2013-06-02）"
+      },
+      {
+        "band": "J",
+        "mag": 21.63,
+        "mag_err": 0.35,
+        "mag_sys": "AB",
+        "source": "Jeong+2014 表 1（4.2m WHT/LIRIS, 2013-12-23）"
+      },
+      {
+        "band": "Ks",
+        "mag": 21.43,
+        "mag_err": 0.25,
+        "mag_sys": "AB",
+        "source": "Jeong+2014 表 1（4.2m WHT/LIRIS, 2013-12-23）"
+      },
+      {
+        "band": "B",
+        "mag": 23.41,
+        "mag_err": 0.1,
+        "mag_sys": "AB",
+        "source": "Jeong+2014 表 1（6m BTA/SCORPIO, 2013-12-31）"
+      },
+      {
+        "band": "z",
+        "mag": 22.41,
+        "mag_err": 0.15,
+        "mag_sys": "AB",
+        "source": "Jeong+2014 表 1（2.0m LT/IO:O, 2014-04-05）"
+      }
+    ],
+    "comment": "确定宿主（Jeong+2014）：PdBI 86.7 GHz mm 余辉在宿主星系位置检出且二次观测衰减，与 XRT enhanced 位置成协；GTC/OSIRIS 光谱单一发射线 8500 Å 认证为 [OII] 3727，z=1.250±0.001（spec-host），SED 最佳拟合 AV≈0、年龄 2.6 Gyr、MB=-21.16。文献未发表宿主天体测量坐标（表 1 无坐标列；PdBI 相位中心 09h18m02.22s +87°18′05.7″ 为相位跟踪中心非源位置），故不填 ra/dec。测光为表 1 原始值（AB 系统，未做银消改正；E(B-V)=0.144 改正仅用于该文 SED 拟合图）。原库 host_galaxy=null，按 §3.10 以文献支持的确定宿主建立。",
+    "source": "Jeong+2014, A&A, 569, A93 (DOI 10.1051/0004-6361/201423979)"
+  }
 }
