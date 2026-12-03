@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB110319A",
-  "alias": [],
-  "ra": 356.51,
-  "dec": -66.008,
-  "T0": "2011-03-19T02:16:41Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 110319A",
+    "Swift 449578",
+    "BAT 449578"
+  ],
+  "ra": 356.50287,
+  "dec": -66.01122,
+  "T0": "2011-03-19T02:16:41.615380Z",
+  "T0_ref": "GCN 11807（Swift/BAT 触发通告：At 02:16:41 UT，trigger=449578）＋触发仪器官方目录亚秒值：batgrbproduct 官方页 UTC 2011-03-19T02:16:41.615380（MET 322193808.384 s，含 UTCF 改正；gcn.gsfc.nasa.gov/notices_s/449578/BA，2026-12-03 实取）；external/swift_bat 快照（MET 322193808.384＝UTC 02:16:41.615380）与 external/swift_grb 快照（trigger_time 2011-03-19T02:16:41.615380Z）双路互证；亚秒差 0.615 s<1 s → 只精化 T0，不设 T0_offset（§3.2／§3.8）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,31 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.8,
-  "pos_ref": "GCN 11808",
+  "pos_error": 0.44,
+  "pos_ref": "GCN 11812（Swift/UVOT 光学余辉位：RA(J2000) 23:46:00.69＝356.50287 deg，Dec −66:00:40.4＝−66.01122 deg；0.44 arcsec radius，90% confidence，statistical+systematic——置信口径为原文声明）。备查：Swift-XRT enhanced 356.50181／−66.01113 ±1.8″（radius，90% containment，GCN 11808）；UKSSDC xrt_positions 现值 356.50258／−66.01116 ±1.5″ 90%（2026-12-03 实取）；bot 原值 356.51／−66.008 为 BAT 地面位（GCN 11811，1.0′ radius，90% 包含），其原 pos_ref 误系 GCN 11808",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "Swift/BAT 触发 GRB 110319A（trigger=449578，GCN 11807：At 02:16:41 UT the Swift BAT triggered and located GRB 110319A）—— 与同日 GRB110319B（trigger 00449578001，2011-03-19T19:33:59.597 UT，GCN 11813）及 GRB110318B 无关；Fermi GBM bn110319815／bn110319628 亦为无关事件。T0 精化至触发仪器官方目录亚秒值 2011-03-19T02:16:41.615380Z（batgrbproduct 官方页 UTC 行 2011-03-19T02:16:41.615380 含 UTCF 改正、MET 322193808.384 s，gcn.gsfc.nasa.gov/notices_s/449578/BA，2026-12-03 实取；external/swift_bat 快照 MET 322193808.384＝UTC 02:16:41.615380 与 external/swift_grb 快照 2011-03-19T02:16:41.615380Z 双路互证；GCN 11807 只给整秒 02:16:41；亚秒差 0.615 s<1 s → 只精化 T0，不写 T0_offset）。X 射线 68 行（10keV，UKSSDC Burst Analyser）逐字节零改动，其 mjd 仍按旧整秒 T0 计算、与新 T0 残差 −0.615 s<1 s 容差（GRB120219A／GRB100724A 已合并先例同款处理）；UVOT 14 行 time 改曝光窗中点、time_err 改半窗、mjd 按新 T0 重算（各行 comment 有 GCN 11812 表起点／终点逐行记录）。定位沿革：bot 原值 ra=356.51／dec=−66.008 实为 BAT 地面位（GCN 11811，1.0′ radius，90% 包含）而原 pos_ref 误系 GCN 11808（字段不一致）→ 本版按 §3.1 ①改采 GCN 11812 UVOT 光学余辉位 356.50287／−66.01122（0.44″ radius，90% confidence，statistical+systematic，置信口径为原文声明）；备查：Swift-XRT enhanced 356.50181／−66.01113 ±1.8″（radius，90% containment，GCN 11808）；UKSSDC xrt_positions 现值 356.50258／−66.01116 ±1.5″ 90%（2026-12-03 实取）；UKSSDC Burst Analyser 快照 uvot 位 356.50287／−66.01122 ±0.44″ 与 GCN 11812 同值。t90=19.3±1.6 s（15-350 keV，GCN 11811 BAT refined analysis）；BAT 官方目录 t90=20.68±1.60 s（swift_bat 快照）—— 按通告／目录 t90 判 lgrb。另 Bi+2018（ApJ 866, 97，arXiv:1810.03079）按 Sakamoto+2008 流量比判据 S(25−50)/S(50−100)=1.46>1.32 将本源归为 XRF（其表 2 行：XRF 110319A，z=−，T90=20.68 s，Epeak,obs=21.0(+2.7/−5.0) keV）；tags.json 无 xrf 受控词 → 暂不落 sub_tag，见 PR 待决事项。红移：全链路（GCN 5 篇／SIMBAD／BAT3 目录／Wang+2020 表 1／Bi+2018 表 2／Deng+2023）均无 z 测量 → null。银消：GCN 11807／11812 原文声明未做银消改正（E(B−V)=0.03，Schlegel+1998）→ UVOT 行 Gext_corr=n 留证；GCN 11812 13 行 mag_system=Vega（原文声明 UVOT photometric system，Poole+2008 定标）；GCN 11807 fc 上限行原文未声明系统 → mag_system 留空并在行 comment 注明。测光检索留证（2026-12-03）：仓内 gcn/archive 46,198 篇全文检索 110319A／449578 命中 5 篇（11807／11808／11810／11811／11812）逐篇打开；external/rssgrbag 140 行无本源；external/grbsn_webtool 无本源目录；external/uvot_grb 无本源（其目录仅覆盖 2005-2010）；SciX API（full:110319A）命中 10 条＝6 条 GCN 族＋4 篇研究论文；另按 SIMBAD 引文表逐篇核查 20 篇研究论文（Ror+2025／Zhao+2019／Guidorzi+2012／Gorbovskoy+2013／Zhang+2014／Golkhou+2014／Swenson+2014／Bi+2018／Wang+2020 等）——均无逐点测光表：GCN 11812 的 13 行 UVOT 已全部在库，XRT 为 Burst Analyser 编译行，Deng+2023 仅平台期样本参数（其 Target Sample 无本源伪红移值行），Gorbovskoy+2013 表 3 为纯汇总转引（首光学观测＝UVOT T+65 s，与 GCN 11812 一致，不另入库）；VizieR（BAT3 Lien+2016／Wang+2020）仅目录参数；TNS 无结果；Greiner MPE 页（2026-12-03 实取）无任何地面观测记录。结论：无新增测光可补，本源＝GCN 11807 fc 上限 1 行＋GCN 11812 UVOT 13 行＋UKSSDC BA XRT 68 行（X 射线行未审核）。Ror+2025 VoR（OUP）被 Cloudflare 拦截未通读，经 arXiv v1 全文核（无数值入库），已登记 audit/unverified.tsv。源由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-03"
+    }
+  },
+  "articles": [
+    {
+      "name": "Ror+2025",
+      "url": "https://doi.org/10.1093/mnras/staf1514",
+      "title": "Investigating temporal features in Swift GRB afterglows: a comparative study of UVOT and XRT data",
+      "bibtex": "@ARTICLE{2025MNRAS.543.2404R,\n       author = {{Ror}, Amit K. and {Pandey}, S.~B. and {Oates}, S.~R. and {Gupta}, R. and {Aryan}, A. and {Castro-Tirado}, A.~J. and {Kumar}, Sudhir},\n        title = \"{Investigating temporal features in Swift GRB afterglows: a comparative study of UVOT and XRT data}\",\n      journal = {\\mnras},\n     keywords = {radiation mechanisms: non-thermal, stars: black holes, gamma-ray burst: general, stars: magnetars, High Energy Astrophysical Phenomena},\n         year = 2025,\n        month = nov,\n       volume = {543},\n     number = {3},\n        pages = {2404-2441},\n          doi = {10.1093/mnras/staf1514},\narchivePrefix = {arXiv},\n       eprint = {2509.07560},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2025MNRAS.543.2404R},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
