@@ -1,13 +1,13 @@
 {
   "transient_id": "GRB140320B",
   "alias": [],
-  "ra": 145.5409,
-  "dec": 60.2794,
+  "ra": 145.55932,
+  "dec": 60.26822,
   "T0": "2014-03-20T09:26:00Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 16004",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/BAT",
+  "Trigger_Instrument": "INTEGRAL/IBAS (IBIS/ISGRI)",
   "redshift": null,
   "tag": [
     "grb"
@@ -16,11 +16,41 @@
   "pos_ref": "GCN 16013",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "身份与触发：INTEGRAL/IBAS 于 2014-03-20 09:26:00 UT 在 IBIS/ISGRI 数据中探测到约 100 s 长暴（GCN 16004）；Swift/BAT 未触发本源（external/swift_bat 无此源；BAT 触发 592544 是同日另一事件 GRB140320A，T0=02:12:45.95 UT，RA 281.84/Dec −11.19，与本源无关），原库 Trigger_Instrument=Swift/BAT 系误标，本审改为 INTEGRAL/IBAS (IBIS/ISGRI)；t90=100 s（IBAS，Higgins+2017 Table A1；GCN 16004 亦称持续约 100 s），按目录 t90 判 lgrb。T0 保持 2014-03-20T09:26:00Z（GCN 16004 只给整秒，不自行补亚秒；external/swiftgrbba trigger_time=2014-03-20T09:26:00.000Z、trigger_obs=INTEGRAL 互证；无 >1 s 偏差证据，T0_offset 不适用）。定位（2026-11-30 优先级裁定）：改用 Swift-XRT enhanced 位 RA=145.55932、Dec=+60.26822（半径 1.7″、90% 包含半径，GCN 16013，Swift-XRT 团队官方产物）；旧值 RA=145.5409、Dec=+60.2794 实为 INTEGRAL/IBAS 地面位（2′、90%，GCN 16004），原库把该坐标配 1.7″ 误差属跨来源错配，旧值留此备查；无已发表文献光学位（见检索留证），故不采用更高优先级；GCN 光学位供比对：FTN 09:42:14.17 +60:16:05.7（±1.0″，GCN 16003）、ISON-NM 09:42:13.96 +60:16:05.9（±1″，GCN 16005），与 XRT enhanced 位偏差约 0.5″–0.9″；UKSSDC enhanced 位在线页（2026-12-03 查询）显示 NO POSITION DETERMINED（0 overlaps），GCN 16013 仍是官方已发布 enhanced 位；UKSSDC XRT 目录现列 unenhanced refined 位 145.5611/+60.2690（3.7″ 90%，GCN 29371）与 GCN 16013 enhanced 位差约 4″，一并备查。测光：8 个光学/UV 行逐行对 GCN 16003/16005/16006/16019/16024 核对并修正（FTN 16 min→960 s；TNT 3.22 h→11592 s；UVOT 白光按曝光窗中点/半宽 14907±2932 s，旧值 11889 s 无出处；ISON 两行补 time_err=150 s；P60 三行 mid≈09:46 UT 维持 1200 s）；11 行 XRT 10keV 行为 UKSSDC Burst Analyser 数据（时间列与官方 ba_xrt_obs qdp 逐值一致），按契约零改动；T0 未变，全表 mjd=T0+time 自洽。射电裁定：Anderson+2018（MNRAS 473,1512）表 2 报告 AMI 15.7 GHz 对本源 5 历元检出（0.39–0.51 mJy/beam，concat 0.47±0.03），但其附录 D2 明确判定该源位于 XRT/光学位东南 11″（09:42:15.00 +60:15:56.04）、超出 3σp 且无变化，为稳恒场源而非余辉对应体，故 6 行 AMI 值不入库；Zhang+2021（MNRAS 503,3262）表 1 转引该 AMI 值（470 μJy），同样不入库。红移：无任何红移测量（GCN 16024 曾推测 z~2.5 或 z~5，仅据 i-z 颜色的猜想，未证实，不写入 redshift）。测光检索留证（2026-12-03）：SciX 检索 GRB 140320B 与 140320B 命中 8 条（全为 GCN 通告，无专门研究论文）；OpenAlex 命中 11 条（上述 8 条另加 4 篇多目标文献）；逐一核对 4 篇——Higgins+2017（IBAS 样本表 A1，元数据无测光）、Anderson+2018（AMI 表 2 六行，附录 D2 判稳恒场源，不入库）、Zhang+2021（转引 AMI，不入库）、Volnova+2021（An.Acad.Bras.Ciênc. 93(Suppl.1) e20200883 表 II 仅转引 GCN16005 的 19.1，delay 列 12.6h 系 12.6m 笔误，无增量）；仓内 gcn/archive 全文检索命中 8 篇（16003/16004/16005/16006/16013/16019/16024/29371）；external/rssgrbag、external/grbsn_webtool、external/uvot_grb 均无此源；TNS 不适用（无 AT/SN 命名，站点查询 403 无 API key）；版本口径：三篇 MNRAS（Higgins/Anderson/Zhang）的 VoR 未通读（OUP 整站 Radware 反爬，文章页/摘要页/站内检索均 403，2026-12-03），按三方交叉核对（arXiv 全文＋SciX 题录/摘要＋OUP 403 记录），已在 audit/unverified.tsv 各登记一行；Volnova+2021 为 SciELO 开放获取 VoR PDF 直接实读，无 VoR 问题；GCN 16024 正文暴名误写 GRB 130420B、GCN 16005 表内 T0+ 列笔误，均已在对应行 comment 记录。本审新增测光行 0 行，修正 8 行。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-03"
+    }
+  },
+  "articles": [
+    {
+      "name": "Higgins+2017",
+      "url": "https://doi.org/10.1093/mnras/stx1163",
+      "title": "Investigating the nature of the INTEGRAL gamma-ray bursts and sub-threshold triggers with Swift follow-up",
+      "bibtex": "@ARTICLE{2017MNRAS.470..314H,\n       author = {{Higgins}, A.~B. and {Starling}, R.~L.~C. and {G{\\\"o}tz}, D. and {Mereghetti}, S. and {Wiersema}, K. and {Maccarone}, T. and {Osborne}, J.~P. and {Tanvir}, N.~R. and {O'Brien}, P.~T. and {Bird}, A.~J. and {Rowlinson}, A. and {Gehrels}, N.},\n        title = \"{Investigating the nature of the INTEGRAL gamma-ray bursts and sub-threshold triggers with Swift follow-up}\",\n      journal = {\\mnras},\n     keywords = {gamma-ray burst: general, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2017,\n        month = sep,\n       volume = {470},\n       number = {1},\n        pages = {314-323},\n          doi = {10.1093/mnras/stx1163},\narchivePrefix = {arXiv},\n       eprint = {1705.06744},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2017MNRAS.470..314H},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}\n\n",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Anderson+2018",
+      "url": "https://doi.org/10.1093/mnras/stx2407",
+      "title": "The Arcminute Microkelvin Imager catalogue of gamma-ray burst afterglows at 15.7 GHz",
+      "bibtex": "@ARTICLE{2018MNRAS.473.1512A,\n       author = {{Anderson}, G.~E. and {Staley}, T.~D. and {van der Horst}, A.~J. and {Fender}, R.~P. and {Rowlinson}, A. and {Mooley}, K.~P. and {Broderick}, J.~W. and {Wijers}, R.~A.~M.~J. and {Rumsey}, C. and {Titterington}, D.~J.},\n        title = \"{The Arcminute Microkelvin Imager catalogue of gamma-ray burst afterglows at 15.7 GHz}\",\n      journal = {\\mnras},\n     keywords = {gamma-ray burst: general, radio continuum: transients, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2018,\n        month = jan,\n       volume = {473},\n       number = {2},\n        pages = {1512-1536},\n          doi = {10.1093/mnras/stx2407},\narchivePrefix = {arXiv},\n       eprint = {1709.06232},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2018MNRAS.473.1512A},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}\n\n",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Zhang+2021",
+      "url": "https://doi.org/10.1093/mnras/stab465",
+      "title": "How are gamma-ray burst radio afterglows populated?",
+      "bibtex": "@ARTICLE{2021MNRAS.503.3262Z,\n       author = {{Zhang}, K. and {Zhang}, Z.~B. and {Huang}, Y.~F. and {Song}, L.~M. and {Zheng}, S.~J. and {Li}, X.~J. and {Li}, D. and {Su}, F.~F.},\n        title = \"{How are gamma-ray burst radio afterglows populated?}\",\n      journal = {\\mnras},\n     keywords = {methods: data analysis, galaxies: general, radio continuum: ISM, radio continuum: transients, gamma-ray bursts, transients: supernovae, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2021,\n        month = may,\n       volume = {503},\n       number = {3},\n        pages = {3262-3278},\n          doi = {10.1093/mnras/stab465},\narchivePrefix = {arXiv},\n       eprint = {2010.12749},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2021MNRAS.503.3262Z},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}\n\n",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
