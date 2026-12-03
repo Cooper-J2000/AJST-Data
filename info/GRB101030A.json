@@ -1,26 +1,53 @@
 {
   "transient_id": "GRB101030A",
-  "alias": [],
-  "ra": 166.39,
-  "dec": -16.389,
-  "T0": "2010-10-30T15:56:29Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "alias": [
+    "GRB 101030A",
+    "BAT 437408",
+    "Swift 437408"
+  ],
+  "ra": 166.38183,
+  "dec": -16.37828,
+  "T0": "2010-10-30T15:56:29.902620Z",
+  "T0_ref": "Swift/BAT 官方目录 trigger 437408（MET 310146996.224=2010-10-30T15:56:29.902620Z，external/swift_bat/summary_general_info/summary_general.txt）；GCN 11386 整秒 15:56:29 UT 一致",
+  "T0_offset": -70.0,
+  "T0_offset_ref": "GCN 11386（burst began with a bright peak starting at around -70 sec from the trigger；触发前已辐射取负，近似值）",
   "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.9,
-  "pos_ref": "GCN 11387",
+  "pos_error": 1.6,
+  "pos_ref": "UKSSDC Swift-XRT UVOT-enhanced position（2026-12-03 实测 https://www.swift.ac.uk/xrt_positions/00437408/）；GCN 11387（1.9″/90%）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-03；bot 原由 UKSSDC Burst Analyser XRT 光变导入新建 Evans+2007,2009）。【身份/同日消歧】Swift/BAT 触发 437408（GCN 11386，15:56:29 UT）；2010-10-30 无第二个暴——同日 Fermi/GBM 触发 GRB101030664/bn101030664（15:56:30.716 UT，目录位 166.39,-16.389、t90=95.7±4.4 s，external/fermi_gbm 快照）与本暴定位/时标一致，系同一事件的独立触发而非「GRB 101030B」（该名含官方目录拼接形、按 §3.10 不入 alias，仅此备查）；swift_bat/swift_grb/uvot_grb/swiftgrbba/mpe_greiner 各快照均以 GRB 101030A 收录本暴。【T0】bot 原值 2010-10-30T15:56:29Z（GCN 11386 整秒）→ 改亚秒 15:56:29.902620Z：触发仪器官方目录亚秒值（swift_bat summary_general MET 310146996.224，§3.2/§3.8 整秒一致），BAT 通告 SOD 57389.90 s（MPE Greiner 页转载）互证；|ΔT0|=0.902620 s<1 s，88 行 X 射线（band=10keV，UKSSDC Burst Analyser，Evans+2007,2009）字节级零改动、source 恒空，|mjd−(T0+time)|≤0.90 s 在 1 s 容差内自洽（BA 行 time 零点＝旧整秒 T0，经实测 UKSSDC swiftgrbba trigger_time=…29.000Z 佐证）；其余非 X 射线行 mjd 均按新 T0 重算（7 位小数）。【T0_offset=-70 s】GCN 11386「the burst began with a bright peak starting at around -70 sec from the trigger」——自动触发前已辐射取负（先例 GRB070129A/GRB181110A/GRB191031C）；GCN 11388 补充 T−60 s 进 BAT 视场时已在辐射中、更早起始不可排除（近似值；纯元数据不改光变时间轴）。【定位】bot 原 ra/dec=166.39,-16.389 实为 BAT 地面位（GCN 11388，1.1′/90% containment）却错配了 XRT 增强位误差 1.9″（GCN 11387）；已按 §3.1 改采 UKSSDC Swift-XRT UVOT-enhanced 现值 166.38183,-16.37828（1.6″，90%，2026-12-03 实测 https://www.swift.ac.uk/xrt_positions/00437408/，7 次重叠加权；GCN 11387 初值 166.38198,-16.37812、1.9″/90% 备查）；本暴无任何研究论文（SciX/OpenAlex 检索 0 篇专文），故 §3.1 优先级①（已发表光学对应体坐标）不可用；GROND 光学候选（GCN 11391：11:05:31.68,-16:22:41.1，各 0.3″，距现位 1.4″ 圈内）为通告级坐标、备查不采用。【分类】sub_tag=lgrb：按目录 t90 判——Swift/BAT 目录 t90=98.672±7.122 s（15-350 keV，external/swift_bat 快照）；并列 GCN 11388 T90=92±50 s（15-350 keV）、swift_grb 目录 t90=101.67 s（15-150 keV）、Greiner+2024 allgrbs L/S=L。【测光修订】GCN 11389 UVOT 8 行：u/white/b/v/uvw1 五行中点原库截断 0.5 s 已正（mid=(start+stop)/2）、全部补 time_err=窗口半宽、mag_system=Vega（GCN 11389 原文「All photometry is on the UVOT photometric system described in Poole et al. 2008」）、未银消改正（GCN 11389 原文声明 E(B−V)=0.04 未改）→Gext_corr=n；GCN 11386 white(fc)「typical 3σ≈19.6」行与 GCN 11389 white(fc) 实测 >20.32 行并存（值不同非转引、前者原文自述 typical 估计）；GROND 7 行（GCN 11391）：AB（原文 Preliminary AB magnitudes、SDSS/2MASS 定标）、中点 08:46 UT=T0+60571 s、补 time_err=半曝光（g′r′i′z′ 各 15 min/JHK 各 20 min）、telescope/instrument 规范化为 MPG/ESO 2.2m+GROND（GRB090827 先例）、无银消光改正声明→Gext_corr=n；Greiner+2024 allgrbs 日志行互证（L、Det=y、引 GCN 11391；该日志 GROND-Start=1031-08:19:12 与 Δt=62563 s=09:19:12 UT 自差 1 h，备查、不影响 GCN 11391 锚；VoR aanda.org 403，经 arXiv:2410.14441v1 LaTeX e-print 实取，audit/unverified.tsv 已登记 substituted）。【新增 37 行】MAST HLSP uvotgrb image-event-3db（Roming+2017, ApJS 228, 13）单次曝光 2σ 上限（MAG_LIM，3″ 孔径）；VoR PDF（IOP，25 pp）已实取通读：表 5-6 列定义 TIME=TSTART+TELAPSE/2（曝光中点）、MAG_LIM=Nσ 极限（N=2）、TRIGTIME（MET）免钟漂而 TRIG_UT 可能含钟漂；产品管线仅偶然失真/孔径/大尺度灵敏度/灵敏度衰减改正、无银消光改正→Gext_corr=n；本源 uvotgrb TRIGTIME=310146989 较 BAT 目录 MET=310146996.224 偏早 7.224 s，新行 time=FITS TIME−310146996.224（GCN 11389 八窗起点经 −7.224 s 后 7/7 吻合、中点差 ≤1.5 s）；time_err=半曝光；37 行中 1 行 QUALITY_FLAG=T（兼 SETTLE_FLAG=T，V 波段 settling 帧，原文告诫慎用）已逐行在 comment 标注旗标。【未入库】① MOA-II 两行探测（GCN 11392：t−t0=190/610 s 为曝光起点（起点 15:59:39 UT=T0+190 s 印证），Imag=20.0±2.3（exp 300 s）/19.5±4.0（exp 100 s），曝光中点 340/660 s；USNO-B1.0 定标、未银消改正；滤光片为 MOA 宽 R（中心 ~750 nm、FWHM ~250 nm 自定义），filters.json 无对应键，按 §3.3 两车道与 GRB040825A/GRB050326/GRB050817 先例不入库，待维护者配键后另录）；② GCN 11435 乌克兰 Kyiv 底片档案 4 帧（1986-05-01/05-03，LimMag 12.15-13.15）为爆发前历史底片、无相对触发的时间锚点，不入库；③ X 射线精细光变/能谱（GCN 11390 XRT refined：α 断裂 2.32→3.97→−0.08→1.12、NH=1.83e21 cm−2 等）属暂缓范围。【测光检索留证（2026-12-03）】仓内 gcn/archive 46,198 篇全文命中本源 8 篇 GCN（11386-11392、11435；含光学数值 4 篇：11386/11389/11391/11392）；external/rssgrbag（140 行/74 源）、external/grbsn_webtool（63 事件）无记录；greiner2024 文献卡核对本源：Tab.1（tablea2）无本源行（arXiv e-print 全文唯一命中＝allgrbs 日志行）；SciX「GRB 101030A」8 命中＋「GRB101030A」1 命中＝上述 8 篇通告、无研究论文；OpenAlex 14 works（7 通告＋7 样本/统计类文，均无本源新测光表）；GCN 站客户端渲染不可抓取（本地 archive+SciX 双覆盖，无漏检风险）；TNS 不适用；UKSSDC（增强位页+Burst Analyser）/MAST uvotgrb/MPE Greiner 页（镜像 4 篇通告）/VizieR（tablea2 本源位锥检 0 行）已实测。结论：已发表渠道可用测光＝UVOT（GCN 11389 共加 8 值＋uvotgrb 单帧 37 值，同帧不同深度并存）＋GROND 7 值＋MOA 2 值（缓议）；本 PR 新增 37 行、修订 16 行非 X 射线行、X 射线 88 行零改动。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-03"
+    }
+  },
+  "articles": [
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {{Roming}, Peter W.~A. and {Koch}, T. Scott and {Oates}, Samantha R. and {Porterfield}, Blair L. and {Bayless}, Amanda J. and {Breeveld}, Alice A. and {Gronwall}, Caryl and {Kuin}, N.~P.~M. and {Page}, Mat J. and {de Pasquale}, Massimiliano and {Siegel}, Michael H. and {Swenson}, Craig A. and {Tobler}, Jennifer M.},\n        title = \"{A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution}\",\n      journal = {\\apjs},\n     keywords = {catalogs, gamma-ray burst: general, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2017,\n        month = feb,\n       volume = {228},\n       number = {2},\n          eid = {13},\n        pages = {13},\n          doi = {10.3847/1538-4365/228/2/13},\narchivePrefix = {arXiv},\n       eprint = {1701.03713},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2017ApJS..228...13R},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND gamma-ray burst sample: I. Overview and statistics",
+      "bibtex": "@ARTICLE{2024A&A...691A.158G,\n       author = {{Greiner}, J. and {Kr{\\\"u}hler}, T. and {Bolmer}, J. and {Klose}, S. and {Afonso}, P.~M.~J. and {Elliott}, J. and {Filgas}, R. and {Graham}, J.~F. and {Kann}, D.~A. and {Knust}, F. and {K{\\\"u}pc{\\\"u} Yolda{\\textcommabelow s}}, A. and {Nardini}, M. and {Nicuesa Guelbenzu}, A.~M. and {Olivares Estay}, F. and {Rossi}, A. and {Schady}, P. and {Schweyer}, T. and {Sudilovsky}, V. and {Varela}, K. and {Wiseman}, P.},\n        title = \"{The GROND gamma-ray burst sample: I. Overview and statistics}\",\n      journal = {\\aap},\n     keywords = {gamma-ray burst: general, gamma rays: stars, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2024,\n        month = nov,\n       volume = {691},\n          eid = {A158},\n        pages = {A158},\n          doi = {10.1051/0004-6361/202449659},\narchivePrefix = {arXiv},\n       eprint = {2410.14441},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2024A&A...691A.158G},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
