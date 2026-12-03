@@ -83,7 +83,7 @@ Alternative name 直配 + Swift J1644+57→SwiftJ164449.3+573451、Swift J2058+0
 | AT2021jsg | target_AT2021jsg_photometry.csv（原文记名 AT 2021jsg） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
 | AT2021lo | target_AT2021lo_photometry.csv（原文记名 AT 2021lo） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
 | AT2021mhg | target_AT2021mhg_photometry.csv（原文记名 AT 2021mhg） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
-| AT2021nwa | target_AT2021nwa_photometry.csv（原文记名 AT 2021nwa） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
+| AT2021nwa | target_AT2021nwa_photometry.csv（原文记名 AT 2021nwa） | 本 PR #1329（已审核入库） | 已审核（2026-12-03） | 已按 24 列契约入库 9985 行（TDECat 光学/红外 9444〔blob 33aa825a〕＋UVOT 94〔blob d76253c6〕＋Yao+2023 VoR 表 6 SNR≥3 强制测光 396＋TNS phot 7＋ALeRCE 上限 43＋ATel 15090 VLA 15GHz 上限 1）；TDECat ATLAS(H) 4 行剔除（波段名无法唯一判读，待决）；口径与三方交叉留痕见 info comment |
 | AT2021qth | target_AT2021qth_photometry.csv（原文记名 AT 2021qth） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
 | AT2021qxv | target_AT2021qxv_photometry.csv（原文记名 AT 2021qxv） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
 | AT2021sdu | target_AT2021sdu_photometry.csv（原文记名 AT 2021sdu） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
