@@ -1,12 +1,15 @@
 {
   "transient_id": "GRB170510A",
   "alias": [
-    "GRB 170510217"
+    "GRB170510217",
+    "GRB 170510.217",
+    "bn170510217",
+    "SWIFT J104037.2-391242"
   ],
-  "ra": 160.2100067138672,
-  "dec": -39.279998779296875,
-  "T0": "2017-05-10T05:12:30.730000Z",
-  "T0_ref": null,
+  "ra": 160.15408,
+  "dec": -39.21261,
+  "T0": "2017-05-10T05:12:25.73Z",
+  "T0_ref": "GCN 21085",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -15,17 +18,31 @@
     "grb"
   ],
   "pos_error": 2.3,
-  "pos_ref": "GCN 21103",
+  "pos_ref": "UKSSDC XRT enhanced（GCN 21103）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)",
+  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)。审核（2026-12-03，Rusty-Harpoon@Zcode(A)）：\n① T0：旧值 2017-05-10T05:12:30.730Z 为 2FLGC trigger_met=516085950.73 未扣闰秒（2001-01-01 纪元起 5 s）的直接换算（Issue #67 同因）；改按触发仪器官方通告 GCN 21085 取 2017-05-10T05:12:25.73Z。FERMIGBRST triggertime MJD=57883.21696452（=05:12:25.7345，差 4.5 ms<60 ms）互证；FERMILGRB trigger_time 05:12:24.998、Konus 自触发 05:12:30.788（GCN 21090）、CALET 05:12:23.19（GCN 21105）均为各自仪器纪元，备查。\n② 定位：旧值 (160.21001, -39.28000) 为 2FLGC/FERMILGRB LAT 位置（error_radius=0.49 deg），与旧 pos_error=2.3″ 不自洽；改用 Swift-XRT enhanced 位——GCN 21103：RA,Dec=160.15394,-39.21244（半径 2.3″，90% conf.）；UKSSDC TILED_GRB00067 Source 1 页（SWIFT J104037.2-391242）人工确认余辉后更新为 RA,Dec=160.15408,-39.21261（2.3″，90%，2019-12-09 更新），取 UKSSDC 现值。光学位置备查：LCO GCN 21110（10:40:36.89 -39:12:45.2，1.0″）；MASTER GCN 21091（10:40:36.76 -39:12:43.8，±1″）。\n③ 别名：删无出处拼接形「GRB 170510217」；收录 GRB170510217（FERMIGBRST name 列；GCN 21080 原文用名 trigger 516085950/170510217）、GRB 170510.217（FERMILGRB/2FLGC 目录形态）、bn170510217（FERMIGBRST trigger_name）、SWIFT J104037.2-391242（UKSSDC XRT 余辉源名）。同日消歧：仓内 gcn/archive 与 FERMIGBRST 快照 2017-05-10 均仅此一暴，无 170510B。\n④ 分类：t90=127.746±0.923 s（50-300 keV，FERMIGBRST），按目录 t90 判 lgrb（GCN 21085 报 T90≈128 s 一致）；sub_tag Fermi-LAT 保留（LAT 探测，GCN 21080；2FLGC 收录）。其它物理量：Epeak=365.95±24.41 keV（BAND，FERMIGBRST；GCN 21085 Band 拟合 264±17 keV 备查）、fluence=(4.78±0.11)e-05 erg/cm2（10-1000 keV，GCN 21085）、Konus fluence=5.70(+1.51/-0.70)e-05 erg/cm2（20 keV-10 MeV，GCN 21090）、LAT 最高光子 1.8 GeV@+410 s（GCN 21080）。\n⑤ 宿主：无确认宿主（UVOT 未探测到光学对应体 GCN 21103；UKSSDC Source 1 页 2MASS/SIMBAD 近邻均无）→ host_galaxy=null，redshift=null。\n⑥ 测光检索（2026-12-03）：仓内 gcn/archive 46198 篇中 11 篇含该源（21080/21082/21085/21086/21087/21090/21091/21093/21103/21105/21110；GCN 21081 与 21080 重复、旧站存档同文，新站已撤号）；external 快照 fermi_gbm/fermi_lat/swiftgrbba/swift_xrt_live/mpe_greiner 有目录级条目，rssgrbag/grbsn_webtool/uvot_grb/konus_wind/swift_bat/heasarc_grbcat 无记录；SciX 题录与触发号检索命中 12 条（全部 GCN，含 21081）；cites 通道不可用（SciX 无 cites 字段）；OpenAlex 全文命中 8 条（7 条 GCN + 2025ApJ...987..124D 光谱样本论文，无测光表）；Rhodes+2026 AMI 目录 CSV（2026-12-03 实取 919 行）不含该源；VizieR 关键词（CFA 镜像）零命中、CDS 主站与中文镜像超时；TNS 检索 No results；MAST uvotgrb 以仓内快照为准（626 源无此源）。结论：可用测光=GCN 光学/UV 六点（LCO 2、MASTER 3、UVOT 上限 1），本 PR 补 3 行 MASTER，其余 3 行随新 T0 重算；Swift-XRT X 射线余辉数据按 §3.3 不入库。",
   "sub_tag": [
     "lgrb",
     "Fermi-LAT"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-03"
+    }
+  },
+  "articles": [
+    {
+      "name": "Ajello+2019",
+      "url": "https://doi.org/10.3847/1538-4357/ab1d4e",
+      "title": "A Decade of Gamma-Ray Bursts Observed by Fermi-LAT: The Second GRB Catalog",
+      "bibtex": "@ARTICLE{2019ApJ...878...52A,\n       author = {{Ajello}, M. and {Arimoto}, M. and {Axelsson}, M. and {Baldini}, L. and {Barbiellini}, G. and {Bastieri}, D. and {Bellazzini}, R. and {Bhat}, P.~N. and {Bissaldi}, E. and {Blandford}, R.~D. and {Bonino}, R. and {Bonnell}, J. and {Bottacini}, E. and {Bregeon}, J. and {Bruel}, P. and {Buehler}, R. and {Cameron}, R.~A. and {Caputo}, R. and {Caraveo}, P.~A. and {Cavazzuti}, E. and {Chen}, S. and {Cheung}, C.~C. and {Chiaro}, G. and {Ciprini}, S. and {Costantin}, D. and {Crnogorcevic}, M. and {Cutini}, S. and {Dainotti}, M. and {D'Ammando}, F. and {de la Torre Luque}, P. and {de Palma}, F. and {Desai}, A. and {Desiante}, R. and {Di Lalla}, N. and {Di Venere}, L. and {Fana Dirirsa}, F. and {Fegan}, S.~J. and {Franckowiak}, A. and {Fukazawa}, Y. and {Funk}, S. and {Fusco}, P. and {Gargano}, F. and {Gasparrini}, D. and {Giglietto}, N. and {Giordano}, F. and {Giroletti}, M. and {Green}, D. and {Grenier}, I.~A. and {Grove}, J.~E. and {Guiriec}, S. and {Hays}, E. and {Hewitt}, J.~W. and {Horan}, D. and {J{\\'o}hannesson}, G. and {Kocevski}, D. and {Kuss}, M. and {Latronico}, L. and {Li}, J. and {Longo}, F. and {Loparco}, F. and {Lovellette}, M.~N. and {Lubrano}, P. and {Maldera}, S. and {Manfreda}, A. and {Mart{\\'\\i}-Devesa}, G. and {Mazziotta}, M.~N. and {Mereu}, I. and {Meyer}, M. and {Michelson}, P.~F. and {Mirabal}, N. and {Mitthumsiri}, W. and {Mizuno}, T. and {Monzani}, M.~E. and {Moretti}, E. and {Morselli}, A. and {Moskalenko}, I.~V. and {Negro}, M. and {Nuss}, E. and {Ohno}, M. and {Omodei}, N. and {Orienti}, M. and {Orlando}, E. and {Palatiello}, M. and {Paliya}, V.~S. and {Paneque}, D. and {Persic}, M. and {Pesce-Rollins}, M. and {Petrosian}, V. and {Piron}, F. and {Poolakkil}, S. and {Poon}, H. and {Porter}, T.~A. and {Principe}, G. and {Racusin}, J.~L. and {Rain{\\`o}}, S. and {Rando}, R. and {Razzano}, M. and {Razzaque}, S. and {Reimer}, A. and {Reimer}, O. and {Reposeur}, T. and {Ryde}, F. and {Serini}, D. and {Sgr{\\`o}}, C. and {Siskind}, E.~J. and {Sonbas}, E. and {Spandre}, G. and {Spinelli}, P. and {Suson}, D.~J. and {Tajima}, H. and {Takahashi}, M. and {Tak}, D. and {Thayer}, J.~B. and {Torres}, D.~F. and {Troja}, E. and {Valverde}, J. and {Veres}, P. and {Vianello}, G. and {von Kienlin}, A. and {Wood}, K. and {Yassine}, M. and {Zhu}, S. and {Zimmer}, S.},\n        title = \"{A Decade of Gamma-Ray Bursts Observed by Fermi-LAT: The Second GRB Catalog}\",\n      journal = {\\apj},\n     keywords = {catalogs, gamma-ray burst: general, methods: data analysis, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2019,\n        month = jun,\n       volume = {878},\n       number = {1},\n          eid = {52},\n        pages = {52},\n          doi = {10.3847/1538-4357/ab1d4e},\narchivePrefix = {arXiv},\n       eprint = {1906.11403},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2019ApJ...878...52A},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
