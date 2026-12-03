@@ -1,27 +1,31 @@
 {
   "transient_id": "GRB140703A",
-  "alias": [],
-  "ra": 12.991667,
-  "dec": 45.1,
-  "T0": "2014-07-03T00:37:07.190000Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
-  "redshift": 3.14,
+  "alias": [
+    "GRB 140703A",
+    "bn140703026",
+    "BAT 603243"
+  ],
+  "ra": 12.99574,
+  "dec": 45.10191,
+  "T0": "2014-07-03T00:37:17.064400Z",
+  "T0_ref": "GCN 16503（Swift/BAT 触发 603243，原文 00:37:17 UT）＋Swift/BAT 官方目录（external/swift_bat/summary_general.txt Trig_time_UTC=2014-07-03T00:37:17.064400，MET 426040649.280；external/konus_wind 表 1 同值 00:37:17.064 互证）。原库用 Fermi/GBM 触发 2014-07-03T00:37:07.190000Z（GCN 16512，trigger 426040630/140703026），按 §3.2/§3.8 多触发仪器以 Swift 为准且全部 XRT/GCN 测光均锚定 BAT 历元，改锚 Swift/BAT（差 +9.8744 s）。",
+  "T0_offset": -9.8744,
+  "T0_offset_ref": "Fermi/GBM 于 2014-07-03T00:37:07.19 UT 独立触发（GCN 16512；external/fermi_gbm），早于 Swift/BAT 自动触发（00:37:17.0644 UT）9.8744 s（触发前已有辐射取负，纯元数据不改写时间轴）；互证：Konus-Wind 等待模式起始 t0=-14.128 s（Tsvetkova+2021 表 1）、Swift/BAT 目录 T100_start=-2.524 s（external/swift_bat）与 BAT 精化光变最早起伏约 T-70 s（GCN 16509）。",
+  "Trigger_Instrument": "Swift/BAT",
+  "redshift": 3.144,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.7,
-  "pos_ref": "GCN 16506",
-  "redshift_type": null,
-  "redshift_ref": "GCN 16505",
-  "comment": null,
+  "pos_error": 2.0,
+  "pos_ref": "UKSSDC Swift-XRT Enhanced (trigger 00603243; external/swift_xrt_live; 早期版 GCN 16506)",
+  "redshift_type": "spec",
+  "redshift_ref": "Tanvir+2019（MNRAS 483, 5380, Appendix A33 & Fig. A25：重分析 10.4m GTC/OSIRIS 余辉光谱得 z=3.144，Table 1 舍入作 3.14）；首报 GCN 16505（10.4m GTC/OSIRIS 光学余辉 Lyα 与 Al I/C II/C IV/Al III 吸收线，z=3.14）。",
+  "comment": "【定位核验】无已发表文献给出光学/NIR/射电天体测量坐标，按 §3.1 采 UKSSDC 最终 Swift-XRT 增强位（7925 s PC + 14 UVOT 重叠，12.99574, +45.10191，90% 半径 2.0″，external/swift_xrt_live）。旧值备查：原库坐标 12.991667, +45.1 源自 MPE Greiner 粗位 00h51m58s +45°06′（与原 pos_ref=GCN 16506 失配，偏离约 12″）；早期 XRT 增强位 GCN 16506（2188 s + 5 UVOT）为 12.99574, +45.10185（1.7″, 90%）；地面光学 GCN 16504（BOOTES-2/OSN 初步位）00h51m59.05s +45°06′06″（±1″，未标置信水平）、GCN 16511（Monte Agliale 0.5m）00h51m59.01s +45°06′06.1″（未给误差），均与 XRT 增强位在 0.8″ 内一致。【触发与瞬时辐射】Swift/BAT（trigger 603243，GCN 16503/16509）与 Fermi/GBM（trigger 426040630/140703026，GCN 16512；原文笔误写 GRB 140603A）双触发；t90=83.9693±2.99645 s（50–300 keV，external/fermi_gbm；GCN 16512 约 84 s）、t90=68.644±66.456 s（15–350 keV，external/swift_bat；GCN 16509 报 67.1±67.9 s），按目录 t90 与 Anderson+2018/Minaev+2020 分类一致判 lgrb。BAT 15–150 keV fluence=(3.9±0.3)×10^-6 erg/cm^2、1 s 峰值光子流 2.8±0.6 ph/cm^2/s（90%，GCN 16509）；GBM 10–1000 keV 初步 fluence=(7.4±0.4)×10^-7 erg/cm^2、Epeak=177±14 keV（GCN 16512；external/liang2023 报 7.57×10^-6 erg/cm^2）。【红移与宿主】Tanvir+2019（VoR，UvA-DARE）重分析 GTC/OSIRIS 光谱测得 z=3.144、log(N_HI/cm^-2)=21.90±0.10（DLA），无宿主星系测光/成像定位记录，host_galaxy 维持 null。【测光核验与文献版本】全部 18 篇 GCN（16503–16516/16536/16540/16543/16591）均在仓内 gcn/archive（46198 篇）核对原文（GCN 16508 更正 GCN 16507 标题 140629A→140703A；GCN 16515/16591 原文年份笔误 2013→2014）。Dainotti+2024（VoR，Pure AU；grbLC/140703A_mag.txt）中 47 行 source=Nissim（RATIR 逐次帧）目录明标 extcorr=y（已做银消改正），已由 Gext_corr=n 改 y 并清空派生列；14 行 source=AlbertoCastroTirado（BOOTES-2 私享）保留并核正；删除 10 行重复/被取代行（Dainotti 转引 16511×1、16513 误标 GROND×6、16536×1；GCN 16543 AMI 初步值×2）；补录 GCN 16516 VLA 19 GHz 1 行与 Anderson+2018 Table 1 AMI-LA 15.7 GHz 11 历元行（Concat 行 *0.20±0.02 mJy 无单一历元不入库）。版本留痕：Anderson+2018 正文 VoR 已通读（Oxford ORA），但 OUP 在线补充表 Table 1 因 403 不可达，11 行取自 arXiv:1709.06232 源表（三方交叉，未通读 VoR 在线补充表，已登记 audit/unverified.tsv）；Littlejohns+2015（MNRAS 449, 2919）OUP 全站 403 不可达，经 arXiv:1412.6530 ms.tex + SciX 题录三方交叉，未通读 VoR（已登记 audit/unverified.tsv），其 Table 4 首夜堆叠与 GCN 16513 同测（i/Z/Y/J 全同、r 误差 ±0.04、H 报 19.98±0.09 较 GCN 16513 的 18.98±0.09 暗 1.00 mag 且与同仪器逐帧测光矛盾，疑似笔误），未重复入库并列待决。测光检索（2026-12-03）：仓内 gcn/archive（46198 篇）命中 18 篇（11 篇含测光/上限）、external/rssgrbag 与 grbsn_webtool 无记录；GCN 站 18 篇全同；SciX 命中 23 篇非 GCN 文献（Tanvir+2019/Anderson+2018/Littlejohns+2015/Dainotti+2024/Gompertz+2018/Ershova+2020/Rhodes+2026 等，其中 Rhodes+2026 无 140703A 新数据、Gompertz+2018 仅转引 GCN 16513）→ 删重 10 行、新增 12 行，净增 2 行（非 X 射线 116→118 行，X 射线 156 行维持不变仅随 T0 对齐 mjd）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -88,7 +92,12 @@
         "v": 0.19
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-03"
+    }
   },
   "articles": [
     {
@@ -125,6 +134,27 @@
       "source": "bot",
       "title": "Revisiting the Spectral-Energy Correlations of GRBs with {\\it Fermi} Data I: Model-wise Properties",
       "url": "https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2015MNRAS.449.2919L,\n       author = {{Littlejohns}, O.~M. and {Butler}, N.~R. and {Cucchiara}, A. and {Watson}, A.~M. and {Fox}, O.~D. and {Lee}, W.~H. and {Kutyrev}, A.~S. and {Richer}, M.~G. and {Klein}, C.~R. and {Prochaska}, J.~X. and {Bloom}, J.~S. and {Troja}, E. and {Ramirez-Ruiz}, E. and {de Diego}, J.~A. and {Georgiev}, L. and {Gonz{\\'a}lez}, J. and {Rom{\\'a}n-Z{\\'u}{\\~n}iga}, C.~G. and {Gehrels}, N. and {Moseley}, H.},\n        title = \"{A detailed study of the optical attenuation of gamma-ray bursts in the Swift era}\",\n      journal = {\\mnras},\n     keywords = {gamma-ray bursts: general, galaxies: distances and redshifts, galaxies: ISM, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2015,\n        month = may,\n       volume = {449},\n       number = {3},\n        pages = {2919-2936},\n          doi = {10.1093/mnras/stv479},\narchivePrefix = {arXiv},\n       eprint = {1412.6530},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2015MNRAS.449.2919L},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Littlejohns+2015",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A detailed study of the optical attenuation of gamma-ray bursts in the Swift era",
+      "url": "https://doi.org/10.1093/mnras/stv479"
+    },
+    {
+      "bibtex": "@ARTICLE{2018MNRAS.473.1512A,\n       author = {{Anderson}, G.~E. and {Staley}, T.~D. and {van der Horst}, A.~J. and {Fender}, R.~P. and {Rowlinson}, A. and {Mooley}, K.~P. and {Broderick}, J.~W. and {Wijers}, R.~A.~M.~J. and {Rumsey}, C. and {Titterington}, D.~J.},\n        title = \"{The Arcminute Microkelvin Imager catalogue of gamma-ray burst afterglows at 15.7 GHz}\",\n      journal = {\\mnras},\n     keywords = {gamma-ray burst: general, radio continuum: transients, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2018,\n        month = jan,\n       volume = {473},\n       number = {2},\n        pages = {1512-1536},\n          doi = {10.1093/mnras/stx2407},\narchivePrefix = {arXiv},\n       eprint = {1709.06232},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2018MNRAS.473.1512A},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Anderson+2018",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The Arcminute Microkelvin Imager catalogue of gamma-ray burst afterglows at 15.7 GHz",
+      "url": "https://doi.org/10.1093/mnras/stx2407"
+    },
+    {
+      "bibtex": "@ARTICLE{2019MNRAS.483.5380T,\n       author = {{Tanvir}, N.~R. and {Fynbo}, J.~P.~U. and {de Ugarte Postigo}, A. and {Japelj}, J. and {Wiersema}, K. and {Malesani}, D. and {Perley}, D.~A. and {Levan}, A.~J. and {Selsing}, J. and {Cenko}, S.~B. and {Kann}, D.~A. and {Milvang-Jensen}, B. and {Berger}, E. and {Cano}, Z. and {Chornock}, R. and {Covino}, S. and {Cucchiara}, A. and {D'Elia}, V. and {Gargiulo}, A. and {Goldoni}, P. and {Gomboc}, A. and {Heintz}, K.~E. and {Hjorth}, J. and {Izzo}, L. and {Jakobsson}, P. and {Kaper}, L. and {Kr{\\\"u}hler}, T. and {Laskar}, T. and {Myers}, M. and {Piranomonte}, S. and {Pugliese}, G. and {Rossi}, A. and {S{\\'a}nchez-Ram{\\'\\i}rez}, R. and {Schulze}, S. and {Sparre}, M. and {Stanway}, E.~R. and {Tagliaferri}, G. and {Th{\\\"o}ne}, C.~C. and {Vergani}, S. and {Vreeswijk}, P.~M. and {Wijers}, R.~A.~M.~J. and {Watson}, D. and {Xu}, D.},\n        title = \"{The fraction of ionizing radiation from massive stars that escapes to the intergalactic medium}\",\n      journal = {\\mnras},\n     keywords = {gamma-ray burst: general, intergalactic medium, galaxies: ISM, dark ages, reionization, first stars, Astrophysics - Astrophysics of Galaxies, Astrophysics - Cosmology and Nongalactic Astrophysics},\n         year = 2019,\n        month = mar,\n       volume = {483},\n       number = {4},\n        pages = {5380-5408},\n          doi = {10.1093/mnras/sty3460},\narchivePrefix = {arXiv},\n       eprint = {1805.07318},\n primaryClass = {astro-ph.GA},\n       adsurl = {https://scixplorer.org/abs/2019MNRAS.483.5380T},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Tanvir+2019",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The fraction of ionizing radiation from massive stars that escapes to the intergalactic medium",
+      "url": "https://doi.org/10.1093/mnras/sty3460"
     }
   ],
   "host_galaxy": null
