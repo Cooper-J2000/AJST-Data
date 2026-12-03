@@ -79,7 +79,7 @@ Alternative name 直配 + Swift J1644+57→SwiftJ164449.3+573451、Swift J2058+0
 | AT2021crk | target_AT2021crk_photometry.csv（原文记名 AT 2021crk） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
 | AT2021ehb | target_AT2021ehb_photometry.csv（原文记名 AT 2021ehb） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
 | AT2021gje | target_AT2021gje_photometry.csv（原文记名 AT 2021gje） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
-| AT2021jjm | target_AT2021jjm_photometry.csv（原文记名 AT 2021jjm） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
+| AT2021jjm | target_AT2021jjm_photometry.csv（原文记名 AT 2021jjm） | 本 PR #1310（已审核入库） | 已审核（2026-12-03） | 已按 24 列契约入库 677 行（TDECat 光学/红外 540〔blob c202fbc8〕＋UVOT 36〔含 4 行 magerr=0 上限，blob bebbd017〕＋Yao+2023 VoR 表 6 强制测光 70＋Anumarlapudi+2024 VoR 表 A2 射电上限 2＋TNS 8＋ALeRCE 上限 21）；口径与三方交叉留痕见 info comment |
 | AT2021jsg | target_AT2021jsg_photometry.csv（原文记名 AT 2021jsg） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
 | AT2021lo | target_AT2021lo_photometry.csv（原文记名 AT 2021lo） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
 | AT2021mhg | target_AT2021mhg_photometry.csv（原文记名 AT 2021mhg） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
