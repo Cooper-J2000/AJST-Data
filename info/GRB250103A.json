@@ -1,22 +1,26 @@
 {
   "transient_id": "GRB250103A",
-  "alias": [],
-  "ra": 22.0647,
-  "dec": -5.0517,
-  "T0": "2025-01-03T00:00:00Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 250103A",
+    "sb25010301",
+    "bn250103415"
+  ],
+  "ra": 22.063708333,
+  "dec": -5.051777778,
+  "T0": "2025-01-03T09:56:33.551Z",
+  "T0_ref": "GCN 38786",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "SVOM",
+  "Trigger_Instrument": "SVOM/ECLAIRs",
   "redshift": 4.01,
   "tag": [
     "grb"
   ],
-  "pos_error": 2.5,
-  "pos_ref": "GCN 38849",
-  "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
+  "pos_error": 0.5,
+  "pos_ref": "GCN 38795（Xinglong 2.16m I 带光学对应体位置；SVOM/VT GCN 38802 变光确认为余辉）",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 38809; GCN 38814",
+  "comment": "【身份与同日划界】SVOM/ECLAIRs 触发（GCN 38786，GCN 38787 为 duplicate submission；burst-id sb25010301；CRT+IMT 双检，8–50 keV 20 s 窗 S/N=18.6；ECLAIRs 5–120 keV 与 GRM <550 keV 多宽峰）；Fermi/GBM 亦触发（GCN 38806，trigger 757591071/250103415，FERMIGBRST 目录名 bn250103415）；SVOM/MXT 于 Tb+955 s 起未检出 X 射线余辉（GCN 38786）；Swift ToO/XRT（ObsID 00021752，SWIFT J012815.5-050306）检出 >3σ 衰变 X 射线余辉（GCN 38800/38819/38849）。同日 GRB250103B（Swift/BAT 1278865 + SVOM/ECLAIRs sb25010303，15:44:17.714260Z，54.664°/−33.749°，z=1.416）与本源相距 >42°、差 5.8 h；仓内 gcn/archive 250103 命中 26 篇（本源 17 篇与 250103B 9 篇零交集），无混暴。\n\n【T0】原库 T0=2025-01-03T00:00:00Z 为 bot ETL 午夜截断错误（原 extra_data 记 t0_basis=meta_trigger、t0_note=t0 为 meta trigger-time（真实触发时刻）），改正为 SVOM/ECLAIRs 触发时刻 2025-01-03T09:56:33.551Z（GCN 38786/38787；external/swiftgrbba 快照同值；UKSSDC ToO 页整秒 09:56:34 UT）；Fermi/GBM 触发时刻 2025-01-03T09:57:46.56 UT（GCN 38806；external/fermi_gbm 09:57:46.559Z）晚 73.008 s 备查；全表 17 行已按新 T0 统一重锚 time/mjd。\n\n【定位】按 §3.1 定位优先级改用经变光证认的光学对应体位置：Xinglong 2.16m I 带位 01:28:15.29 −05:03:06.4（22.063708333, −5.051777778，±0.5″，GCN 38795；来源未标注置信水平，pos_error_confidence 留空；SVOM/VT GCN 38802 检出 500–2000 s 增亮 1.0 mag 后衰变确认对应体）。备查位置：① 原库旧值 22.0647/−5.0517 实为 Swift-XRT 未增强位（GCN 38819，4.3″ 90%），原库误标 pos_ref=GCN 38849；② Swift-XRT 增强位 22.06415/−5.05179（01h28m15.40s −05°03′06.4″，2.5″ 90%，GCN 38849；原文 sexagesimal Dec 漏负号系笔误），距光学位 1.58″；UKSSDC 最终页（2025-07-28 更新，external/swift_xrt_live 同值）22.06407/−5.05176（2.5″ 90%），距光学位 1.30″；③ Montarrenti 0.53m Ic 位 01h28m15.28s±0.05s −05°03′06.59″±0.12″（S/N=1.7，GCN 38811），距 Xinglong 0.24″；④ SVOM/ECLAIRs 触发位 22.083/−5.096（4.6′ 90% C.L.，GCN 38786）。\n\n【红移与候选宿主】光谱红移 z=4.01（spec）：GTC/OSIRIS+（GCN 38809，1200 s R1000B 3600–7800 Å，Lyα 森林、宽 DLA 及 Si II/Si II*/Si IV/O I/C II/C IV 吸收线）与 NOT/ALFOSC（GCN 38814，2×1200 s 3600–9000 Å，Lyα ~6088 Å 及 Si II/C II/Si IV/C IV/Fe II/Al II 吸收线；原文日期写 2025-01-04 系笔误，按 T0+11.88 h 实为 2025-01-03 21:49:26 UT）独立测得一致；Daigne+2026（RAA 26, 104035）Table 2 与 external/mpe_greiner 同记 4.01。原 redshift_ref 残留 gcn_llm:circulars_meta 已改正。候选宿主：Legacy Survey 在余辉位置正下方检出较亮星系（i~22.8，GCN 38808；g=24.55, r=23.16, i=22.77, z=22.52 AB，g 带呈与 z=4 一致的截断，但若在 z=4.01 则 M(UV)~−23 极亮，GCN 38809）；Daigne+2026 Table 2 记为 Legacy Survey 宿主检出，但尚无光谱证认或独立宿主坐标，按 §3.10 暂不建 host_galaxy。\n\n【分类与高能物理量】t90=117.955±3.84008 s（50–300 keV，FERMIGBRST 目录 external/fermi_gbm 快照），按目录 t90 与 Daigne+2026 Table 2 分类（LGRB）判 lgrb；并列：T90>250 s（5–120 keV 初步，SVOM/ECLAIRs，GCN 38786）、T90≈118 s（50–300 keV，Fermi/GBM，GCN 38806）。其他物理量：fluence=(3.63962±0.074646)×10^-6 erg/cm^2（10–1000 keV，FERMIGBRST）、(5.5±0.3)×10^-6 erg/cm^2（10–1000 keV，GCN 38806）；Epeak=33±5 keV（CPL，α=−1.75±0.09）或 32±4 keV（Band，α=−1.70±0.13, β=−2.65±0.38）（Fermi/GBM，GCN 38806）；XRT 衰变指数 α=0.82(+0.24/−0.18)、光子谱指数 Γ=2.14(+0.31/−0.28)、N_H=1.4(+0.9/−0.7)×10^21 cm^-2（GCN 38849）。\n\n【别名】GRB 250103A（GCN 与论文标准用名）、sb25010301（GCN 38786/38787/38854 SVOM 官方 burst-id）、bn250103415（FERMIGBRST 目录 trigger_name；GCN 38806 记 trigger 757591071/250103415）。\n\n【测光检索（2026-12-04）】仓内 gcn/archive（46,192 篇）、在线 GCN 站、MPE Greiner 页均命中 17 篇（38786/38787/38791/38792/38795/38800/38802/38806/38807/38808/38809/38811/38814/38819/38821/38849/38854），全部逐篇通读（9 篇含光学测光/上限；38819/38849 为 Swift-XRT X 射线，暂不处理）；external/rssgrbag、grbsn_webtool 无记录，fermi_gbm/swiftgrbba/swift_xrt_live/mpe_greiner 仅目录参数。SciX API（主通道，双 token 畅通）、Crossref、WebSearch 及 IOPscience 2026 RAA SVOM 专刊正文排查（截至 2026-12-04）：命中 2 篇正式研究论文并均已通读 IOPscience VoR HTML 及机读 ASCII 补充表——① Li+2026（RAA 26, 104025，raaae75cdt1_ascii.txt）Table 1 给最早 VT_R 探测 20.17±0.09 AB @0.227 h；② Daigne+2026（RAA 26, 104035，raaae91cat2_ascii.txt）Table 2 汇总分类/红移/宿主，无新测光表；其余 RAA 2026 SVOM 专刊论文及 GOTO MNRAS 2025、AMI-LA 2026 均未含本源测光表；尚未检索到本源专属个案论文。结论：修正原库 11 行（重锚 T0、修正曝光中点与半宽、补星等系统/Gext_corr/comment），新增 6 行（Li+2026 VT-R 1 行、GCN 38792 GOTO-L 1 行、GCN 38802 VT-B/VT-R 2 行、GCN 38821 Bassano Rc 2 行），lc 由 11 行增至 17 行（0 X 射线行，0 删除，0 discard）。GCN 38802 另述 500–2000 s 增亮 1.0 mag 无绝对星等锚点，仅记于此不入库。",
   "sub_tag": [
     "lgrb"
   ],
@@ -25,9 +29,29 @@
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "svom_eclairs_trigger",
+    "t0_note": "t0=SVOM/ECLAIRs 触发时刻 2025-01-03T09:56:33.551Z（GCN 38786）；原 bot 值 2025-01-03T00:00:00Z（t0_basis=meta_trigger, t0_note=t0 为 meta trigger-time（真实触发时刻））为午夜截断错误，已改正",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Li+2026",
+      "url": "https://doi.org/10.1088/1674-4527/ae75cd",
+      "title": "SVOM/VT: Overview of Data Processing and GRB Identifications with X-band Data",
+      "bibtex": "@ARTICLE{2026RAA....26j4025L,\n       author = {{Li}, Hua-Li and {Qiu}, Yu-Lei and {Xin}, Li-Ping and {Wu}, Chao and {Yao}, Zhu-Heng and {Ma}, Yi-Nuo and {Xu}, Yang and {Zhang}, Pin-Pin and {Han}, Xu-Hui and {Wang}, Jing and {Cai}, Hong-Bo and {Xu}, Da-Wei and {Palmerio}, Jesse T. and {Huang}, Mao-Hai and {Zhu}, Jia-Li and {Zhang}, Mo and {Deng}, Jin-Song and {Cordier}, Bertrand and {Wei}, Jian-Yan},\n        title = \"{SVOM/VT: Overview of Data Processing and GRB Identifications with X-band Data}\",\n      journal = {Research in Astronomy and Astrophysics},\n     keywords = {space vehicles, (stars:) gamma-ray burst: general, methods: data analysis, techniques: image processing, High Energy Astrophysical Phenomena, Instrumentation and Methods for Astrophysics},\n         year = 2026,\n        month = oct,\n       volume = {26},\n       number = {10},\n          eid = {104025},\n        pages = {104025},\n          doi = {10.1088/1674-4527/ae75cd},\narchivePrefix = {arXiv},\n       eprint = {2604.24266},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2026RAA....26j4025L},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Daigne+2026",
+      "url": "https://doi.org/10.1088/1674-4527/ae91ca",
+      "title": "First Gamma-Ray Burst Observations with SVOM",
+      "bibtex": "@ARTICLE{2026RAA....26j4035D,\n       author = {{Daigne}, Fr{\\'e}d{\\'e}ric and {Turpin}, Damien and {Atteia}, Jean-Luc and {Palmerio}, Jesse T. and {Xin}, Li-Ping and {Vergani}, Susanna D. and {Zhang}, Bing and {Wu}, Chao and {Maiolino}, Tais and {Schneider}, Benjamin and {Zhao}, Donghua and {Li}, An and {Malesani}, Daniele and {Li}, Hua Li and {Saccardi}, Andrea and {Bernardini}, Maria-Grazia and {Gao}, He and {Piron}, Fr{\\'e}d{\\'e}ric and {Godet}, Olivier and {Zhang}, Bin-Bin and {Wang}, Yun and {Chen}, Liangjun and {Cordier}, Bertrand and {Wei}, Jian-Yan and {Basa}, St{\\'e}phane and {Claret}, Arnaud and {Coleiro}, Alexis and {Deng}, Jin-Song and {Dong}, Yong-Wei and {G{\\\"o}tz}, Diego and {Han}, Xu-Hui and {Qiu}, Yu-Lei and {Lachaud}, Cyril and {Liang}, En-Wei and {Wang}, Jing and {Xiong}, Shao-Lin and {Zhang}, Shuang-Nan and {the SVOM collaboration}},\n        title = \"{First Gamma-Ray Burst Observations with SVOM}\",\n      journal = {Research in Astronomy and Astrophysics},\n     keywords = {(stars:) gamma-ray burst: general, (stars:) gamma-ray burst: individual (GRB 250129A, GRB 241105A, GRB240825A, GRB240821A, XRF241001A, XRF250317B, GRB241217A, GRB250314A), gamma-rays: general, High Energy Astrophysical Phenomena, Instrumentation and Methods for Astrophysics},\n         year = 2026,\n        month = oct,\n       volume = {26},\n       number = {10},\n          eid = {104035},\n        pages = {104035},\n          doi = {10.1088/1674-4527/ae91ca},\narchivePrefix = {arXiv},\n       eprint = {2607.01090},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2026RAA....26j4035D},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
