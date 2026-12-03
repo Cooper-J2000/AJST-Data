@@ -1,31 +1,50 @@
 {
   "transient_id": "GRB260127A",
-  "alias": [],
+  "alias": [
+    "GRB 260127A",
+    "Swift 1444088",
+    "bn260127744"
+  ],
   "ra": 231.87975,
   "dec": 6.762636,
-  "T0": "2026-01-27T17:51:07Z",
-  "T0_ref": null,
+  "T0": "2026-01-27T17:50:34Z",
+  "T0_ref": "GCN 43529 (Swift/BAT trigger 17:50:34 UT); Keating+2026 (DOI 10.3847/2041-8213/ae5b7b) 同历元",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "SVOM",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.9,
-  "pos_ref": "GCN 43532",
+  "pos_error": 0.3,
+  "pos_ref": "GCN 43530; Keating+2026 (DOI 10.3847/2041-8213/ae5b7b)",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "定位：ra/dec 为 LCO 1-m/Sinistro 光学对应体天体测量位（15:27:31.14 +06:45:45.49，误差 0.3″，GCN 43530）。原库即此坐标但 pos_error/pos_ref 误挂 Swift-XRT 增强位口径，已改 pos_error=0.3″、pos_error_confidence=1sigma（Keating+2026 VoR 载明 reported 1σ uncertainty 0.″3）。XRT 增强位备查：231.87962 +6.76262，1.9″（90% 包含半径，GCN 43532；UKSSDC SPER 2026-12-03 实测一致：15:27:31.11 +06:45:45.4）；其后增强位 231.87939 +6.76215，2.1″（90%，GCN 43535）。T0：原库 2026-01-27T17:51:07Z 为 Fermi/GBM 触发时刻（MET 791229072.735026＝17:51:07.74 UT，GCN 43528/43546）；Swift/BAT 先于其 33 s 触发（17:50:34 UT，trigger 1444088，GCN 43529），两触发仪器矛盾时按审核规则以 Swift 为准，且 Keating+2026 VoR 与仓内 external/swiftgrbba 快照均以 17:50:34 为 T0，故 T0 改为 2026-01-27T17:50:34Z；GECAM-B on-ground 触发 17:51:07.000（GCN 43596）。原 extra_data.t0_basis=meta_trigger、原 t0_note=「t0 为 meta trigger-time（真实触发时刻）」（bot 基于原 T0=17:51:07）已失真，原值留此备查。lc 全表 13 行既有 mjd 均按原 T0=17:51:07 写入，审核后一律保持 mjd（来源绝对时刻）不动、time 平移 +33 s（保 mjd、平移 time）；另 5 个新增行按新 T0 直接换算。触发仪器：原库 SVOM 系误标（出自 LCO GCN 43530 署名 SVOM 团队），本源实际触发为 Swift/BAT（17:50:34）与 Fermi/GBM（17:51:07.74），无 SVOM/ECLAIRs 触发通告，改记 Swift/BAT。分类：t90=104.06±19.41 s（15–350 keV，Swift/BAT 精化 GCN 43563）；t90=36.352±11.36 s（50–300 keV，仓内 FERMIGBRST 快照；GCN 43546 称约 36 s）；t90=6(+1/−1) s（70–6000 keV，GECAM-B GCN 43596）；按 Swift/BAT t90 判 lgrb（GCN 43528 亦称 likely LONG GRB）。alias 出处：GRB 260127A（GCN 43528–43596 各通告原文用名）；Swift 1444088（GCN 43529 触发号）；bn260127744（GCN 43528 触发名，HEASARC GBM 目录 bn 形）。宿主：候选宿主未定论，host_galaxy 不建立——Legacy Survey 在对应体处有暗弱延伸源（g∼r∼23 mag，距光学位 1.″3；Keating+2026 VoR）；NOT 深测光显示对应体显著受宿主光污染（Legacy Survey r=23.3 i=23.2 z=22.3，GCN 43543）。无红移。测光检索留证（2026-12-03）：仓内 gcn/archive 46198 篇全文检索「260127A」命中 17 篇（16 篇属本源；GCN 45676 属 GRB 260921A 仅顺带提及）；SciX 检索（含空格 GRB 260127A 与无空格 GRB260127A 两式）命中合计本源研究论文 1 篇＋GCN 16 篇＋他源 GCN 1 篇，无样本/汇编类文献；研究论文 Keating+2026（ApJL 1005, L31，OA）IOP VoR 已实际打开通读（HTML 全文＋PDF 5 页），据其补 SMA 1.3 mm 两行；TNS 按位置 0.1° 检索无结果；VizieR 四站点（unistra/cfa/nao/china-vo）连接失败（通道受限，不据此下无数据结论，见 audit/unverified.tsv）；ALeRCE 查询页 403（同上）；OpenAlex 限流未成查；仓内 external 快照 fermi_gbm/swiftgrbba/mpe_greiner 有本源条目，rssgrbag/grbsn_webtool 无。GCN 43548（MASTER-Kislovodsk）18 个 Fermi 误差盒逐场 C 上限（16.5–16.8 mag）坐标无一覆盖对应体位置，不作为对应体上限入库。本 PR 新增 5 行：MASTER-Tunka C 上限 2 行、Terskol K-800 Clear 上限 1 行、SMA 225.538GHz 检测与 225.5GHz 上限各 1 行（GCN 43531/43557/Keating+2026）。发现 Swift/XRT 数据（GCN 43529/43539 与 UKSSDC Burst Analyser）但 lc 无 X 射线行，按规则 X 射线测光不入库，暂不处理。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "1sigma",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_trigger_gcn43529",
+    "t0_note": "T0 为 Swift/BAT 触发时刻 2026-01-27T17:50:34 UT（GCN 43529）；原 bot 值 t0_basis=meta_trigger、T0=17:51:07（Fermi/GBM）已失真，原 t0_note 见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-03"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Keating+2026",
+      "url": "https://doi.org/10.3847/2041-8213/ae5b7b",
+      "title": "Rapid-response 1.3 mm Observations of GRB 260127A with the Submillimeter Array",
+      "bibtex": "@ARTICLE{2026ApJ..1005L..31K,\n       author = {{Keating}, Garrett K. and {Laskar}, Tanmoy and {Ho}, Anna Y.~Q. and {Blanchard}, Peter K. and {Alexander}, Kate D. and {Berger}, Edo and {Gurwell}, Mark and {Eftekhari}, Tarraneh and {Xu}, Chloe T. and {Lovell}, Joshua Bennett and {Rao}, Ramprasad and {Williams}, Peter K.~G.},\n        title = \"{Rapid-response 1.3 mm Observations of GRB 260127A with the Submillimeter Array}\",\n      journal = {\\apjl},\n     keywords = {Gamma-ray bursts, Time domain astronomy, High energy astrophysics, Submillimeter astronomy, High Energy Astrophysical Phenomena, Instrumentation and Methods for Astrophysics},\n         year = 2026,\n        month = jul,\n       volume = {1005},\n       number = {1},\n          eid = {L31},\n        pages = {L31},\n          doi = {10.3847/2041-8213/ae5b7b},\narchivePrefix = {arXiv},\n       eprint = {2604.14297},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2026ApJ..1005L..31K},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}\n\n",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
