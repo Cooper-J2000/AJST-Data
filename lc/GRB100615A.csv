@@ -1,6 +1,6 @@
 time,time_err,time_unit,mjd,band,flux_density,flux_density_err,flux_density_unit,mag_system,Gext_corr,upperlimit,Gext_Alambda,mag_Gextcor,mag_Gextcor_err,flux_density_Gextcor,flux_density_Gextcor_err,flux_density_Gextcor_unit,weights,discard,telescope,instrument,reference,comment,source
 69.0592,0.3135,s,55362.083488763885,10keV,8.2579172961481e-05,1.25463148238706e-05,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
-69.63,,s,55362.08349537037,uvot-white,19.6,,magnitude,,n,y,,,,,,,1.0,n,Swift,Swift/UVOT,GCN10841,band 原导入 w 系 UVOT White 抽取撞名（filters.json 中 w=Pan-STARRS 5980.7 Å），按 Issue #384 统一批改为 uvot-white（3325.21 Å）；数值列未动,
+146.0,75.0,s,55362.0843749,uvot-white,19.6,,magnitude,Vega,n,y,,,,,,,1.0,n,Swift,UVOT,GCN10841,150s White 找图曝光 T0+71 s 起（GCN 10841）；原文仅给「typical 3σ ~19.6 mag」，同一曝光 GCN 10856 实测限 >21.5（见 time=147 行）；time=原文窗口中点、time_err=半宽（约定口径）；UVOT photometry system（Poole+2008）=Vega，原文声明见 GCN 10856；原文声明未做银消改正（E(B−V)=0.05）→Gext_corr=n；band 原导入 w 系 UVOT White 抽取撞名（filters.json 中 w=Pan-STARRS 5980.7 Å），按 Issue #384 统一批改为 uvot-white（3325.21 Å）；数值列未动,Rusty-Harpoon@Zcode(A)
 69.7106,0.3379,s,55362.08349630324,10keV,7.2856793067447e-05,1.08616818204811e-05,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 70.3738,0.3653,s,55362.083503979164,10keV,5.99300739518786e-05,8.93452108136608e-06,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 71.1228,0.3973,s,55362.08351264815,10keV,4.89916343080761e-05,7.30385474802451e-06,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
@@ -36,52 +36,44 @@ time,time_err,time_unit,mjd,band,flux_density,flux_density_err,flux_density_unit
 125.519,1.928,s,55362.0841422338,10keV,2.80047785047014e-06,5.41450571697948e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 129.703,3.211,s,55362.08419065972,10keV,1.5489995277189e-06,2.82810986139092e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 136.396,3.482,s,55362.084268125,10keV,1.48143096431993e-06,2.70474630716221e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
-147.0,0.0,s,55362.08439085648,uvot-white,21.5,0.0,magnitude,Vega,n,y,0.2196128018576918,22.080387198142308,,0.0053440605433347135,,mJy,1.0,n,Swift,UVOT,Dainotti2024;10856,,
+147.0,75.0,s,55362.0843865,uvot-white,21.5,,magnitude,Vega,n,y,,,,,,,1.0,n,Swift,UVOT,GCN10856,finding chart 3σ 上限；time=原文窗口中点、time_err=半宽（约定口径）；UVOT photometry system（Poole+2008）=Vega，原文声明见 GCN 10856；原文声明未做银消改正（E(B−V)=0.05）→Gext_corr=n；窗口 T0+72–222 s（fc）,Rusty-Harpoon@Zcode(A)
 149.92,9.065,s,55362.08442465278,10keV,5.50900712891087e-06,1.1816572762998e-06,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 184.766,31.888,s,55362.084827962964,10keV,2.19915649208149e-06,4.95695956060548e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 250.281,34.07,s,55362.08558623843,10keV,1.39558991707032e-06,3.14149302408342e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 320.999,36.647,s,55362.0864047338,10keV,1.19506545740219e-06,2.631140858648e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 396.501,46.96,s,55362.08727859954,10keV,7.43451376472022e-07,1.6735195608279e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
-409.0,0.0,s,55362.08742326389,uvot-u,20.7,0.0,magnitude,Vega,n,y,0.21143595307724938,21.50856404692275,,0.009049000873670237,,mJy,1.0,n,Swift,UVOT,Dainotti2024;10856,,
+409.0,125.0,s,55362.0874189,uvot-u,20.7,,magnitude,Vega,n,y,,,,,,,1.0,n,Swift,UVOT,GCN10856,finding chart 3σ 上限；time=原文窗口中点、time_err=半宽（约定口径）；UVOT photometry system（Poole+2008）=Vega，原文声明见 GCN 10856；原文声明未做银消改正（E(B−V)=0.05）→Gext_corr=n；窗口 T0+284–534 s（fc）,Rusty-Harpoon@Zcode(A)
 485.024,52.74,s,55362.088303171295,10keV,5.46341511729528e-07,1.23976523241249e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 555.494,37.259,s,55362.0891187963,10keV,6.95561918215227e-07,1.52362214296166e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 632.035,39.283,s,55362.090004687496,10keV,7.49448453505319e-07,1.68927723340108e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 697.184,41.749,s,55362.09075872685,10keV,8.13330013833986e-07,1.79756435118893e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 769.806,41.658,s,55362.091599259256,10keV,1.02965322474891e-06,2.21934056896214e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 865.992,65.132,s,55362.09271252315,10keV,6.78238183473678e-07,1.52265294648209e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
-939.0,0.0,s,55362.09355752315,uvot-white,21.5,0.0,magnitude,Vega,n,y,0.2196128018576918,22.080387198142308,,0.0053440605433347135,,mJy,1.0,n,Swift,UVOT,Dainotti2024;10856,,
+939.0,75.0,s,55362.0935532,uvot-white,21.5,,magnitude,Vega,n,y,,,,,,,1.0,n,Swift,UVOT,GCN10856,finding chart 3σ 上限；time=原文窗口中点、time_err=半宽（约定口径）；UVOT photometry system（Poole+2008）=Vega，原文声明见 GCN 10856；原文声明未做银消改正（E(B−V)=0.05）→Gext_corr=n；窗口 T0+864–1014 s（fc）,Rusty-Harpoon@Zcode(A)
 951.938,26.942,s,55362.09370726852,10keV,1.85288564030317e-06,3.96953509245659e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 1014.608,35.728,s,55362.09443261574,10keV,1.35076424265003e-06,3.03248250612471e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 1076.285,34.722,s,55362.09514646991,10keV,1.35069393395594e-06,3.03637427514467e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 1138.822,37.083,s,55362.09587027778,10keV,1.09713500117274e-06,2.47961059086604e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 1224.773,52.829,s,55362.09686508102,10keV,8.18196104889676e-07,1.84918703896366e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
-1255.63,,s,55362.09722222222,K,20.3,,magnitude,AB,n,y,,,,,,,1.0,n,,GROND,GCN10844,,
-1255.63,,s,55362.09722222222,H,20.7,,magnitude,AB,n,y,,,,,,,1.0,n,,GROND,GCN10844,,
-1255.63,,s,55362.09722222222,g,24.2,,magnitude,AB,n,y,,,,,,,1.0,n,,GROND,GCN10844,,
-1255.63,,s,55362.09722222222,i,22.9,,magnitude,AB,n,y,,,,,,,1.0,n,,GROND,GCN10844,,
-1255.63,,s,55362.09722222222,z,22.5,,magnitude,AB,n,y,,,,,,,1.0,n,,GROND,GCN10844,,
-1255.63,,s,55362.09722222222,J,21.4,,magnitude,AB,n,y,,,,,,,1.0,n,,GROND,GCN10844,,
-1255.63,,s,55362.09722222222,r,23.9,,magnitude,AB,n,y,,,,,,,1.0,n,,GROND,GCN10844,,
+1496.00536,240.0,s,55362.1000000,K,20.3,,magnitude,AB,n,y,,,,,,,1.0,n,MPG-ESO(2.2m),GROND,GCN10844,8 min 块 02:20–02:28 UT（原文「8 min observing block starting at 2:20 UT」），time=窗口中点 02:24 UT、time_err=半宽（约定口径）；AB 系统（原文声明「in the AB system」，GROND 零点+2MASS 定标）；原文无银消改正声明→Gext_corr=n；time/mjd 按 Swift/BAT 触发 01:59:03.994640（GCN 10841/10850）重锚,Rusty-Harpoon@Zcode(A)
+1496.00536,240.0,s,55362.1000000,H,20.7,,magnitude,AB,n,y,,,,,,,1.0,n,MPG-ESO(2.2m),GROND,GCN10844,8 min 块 02:20–02:28 UT（原文「8 min observing block starting at 2:20 UT」），time=窗口中点 02:24 UT、time_err=半宽（约定口径）；AB 系统（原文声明「in the AB system」，GROND 零点+2MASS 定标）；原文无银消改正声明→Gext_corr=n；time/mjd 按 Swift/BAT 触发 01:59:03.994640（GCN 10841/10850）重锚,Rusty-Harpoon@Zcode(A)
+1496.00536,240.0,s,55362.1000000,g,24.2,,magnitude,AB,n,y,,,,,,,1.0,n,MPG-ESO(2.2m),GROND,GCN10844,8 min 块 02:20–02:28 UT（原文「8 min observing block starting at 2:20 UT」），time=窗口中点 02:24 UT、time_err=半宽（约定口径）；AB 系统（原文声明「in the AB system」，GROND 零点+2MASS 定标）；原文无银消改正声明→Gext_corr=n；time/mjd 按 Swift/BAT 触发 01:59:03.994640（GCN 10841/10850）重锚,Rusty-Harpoon@Zcode(A)
+1496.00536,240.0,s,55362.1000000,i,22.9,,magnitude,AB,n,y,,,,,,,1.0,n,MPG-ESO(2.2m),GROND,GCN10844,8 min 块 02:20–02:28 UT（原文「8 min observing block starting at 2:20 UT」），time=窗口中点 02:24 UT、time_err=半宽（约定口径）；AB 系统（原文声明「in the AB system」，GROND 零点+2MASS 定标）；原文无银消改正声明→Gext_corr=n；time/mjd 按 Swift/BAT 触发 01:59:03.994640（GCN 10841/10850）重锚,Rusty-Harpoon@Zcode(A)
+1496.00536,240.0,s,55362.1000000,z,22.5,,magnitude,AB,n,y,,,,,,,1.0,n,MPG-ESO(2.2m),GROND,GCN10844,8 min 块 02:20–02:28 UT（原文「8 min observing block starting at 2:20 UT」），time=窗口中点 02:24 UT、time_err=半宽（约定口径）；AB 系统（原文声明「in the AB system」，GROND 零点+2MASS 定标）；原文无银消改正声明→Gext_corr=n；time/mjd 按 Swift/BAT 触发 01:59:03.994640（GCN 10841/10850）重锚,Rusty-Harpoon@Zcode(A)
+1496.00536,240.0,s,55362.1000000,J,21.4,,magnitude,AB,n,y,,,,,,,1.0,n,MPG-ESO(2.2m),GROND,GCN10844,8 min 块 02:20–02:28 UT（原文「8 min observing block starting at 2:20 UT」），time=窗口中点 02:24 UT、time_err=半宽（约定口径）；AB 系统（原文声明「in the AB system」，GROND 零点+2MASS 定标）；原文无银消改正声明→Gext_corr=n；time/mjd 按 Swift/BAT 触发 01:59:03.994640（GCN 10841/10850）重锚,Rusty-Harpoon@Zcode(A)
+1496.00536,240.0,s,55362.1000000,r,23.9,,magnitude,AB,n,y,,,,,,,1.0,n,MPG-ESO(2.2m),GROND,GCN10844,8 min 块 02:20–02:28 UT（原文「8 min observing block starting at 2:20 UT」），time=窗口中点 02:24 UT、time_err=半宽（约定口径）；AB 系统（原文声明「in the AB system」，GROND 零点+2MASS 定标）；原文无银消改正声明→Gext_corr=n；time/mjd 按 Swift/BAT 触发 01:59:03.994640（GCN 10841/10850）重锚,Rusty-Harpoon@Zcode(A)
 1307.074,44.866,s,55362.09781763889,10keV,1.02151139712482e-06,2.29025279763887e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 1381.427,71.337,s,55362.09867820602,10keV,7.71449811949034e-07,1.73654471059578e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 1488.545,35.781,s,55362.099917997686,10keV,1.23051572514303e-06,2.70918977094603e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
-1497.0,0.0,s,55362.10001585648,z,22.5,0.0,magnitude,AB,n,y,0.06556253636111668,22.434437463638883,,0.003857014428137168,,mJy,1.0,n,MPG-ESO(2.2m),GROND,Dainotti2024;10844,,
-1497.0,0.0,s,55362.10001585648,g,24.2,0.0,magnitude,AB,n,y,0.15797550152220155,24.042024498477797,,0.0008774380215415716,,mJy,1.0,n,MPG-ESO(2.2m),GROND,Dainotti2024;10844,,
-1497.0,0.0,s,55362.10001585648,r,23.9,0.0,magnitude,AB,n,y,0.11364603192080369,23.786353968079194,,0.0011104133173031978,,mJy,1.0,n,MPG-ESO(2.2m),GROND,Dainotti2024;10844,,
-1497.0,0.0,s,55362.10001585648,i,22.9,0.0,magnitude,AB,n,y,0.08650244900137849,22.81349755099862,,0.0027203653125776528,,mJy,1.0,n,MPG-ESO(2.2m),GROND,Dainotti2024;10844,,
-1497.0,0.0,s,55362.10001585648,H,20.7,0.0,magnitude,AB,n,y,0.022789110883199626,20.6772108891168,,0.019459957760772147,,mJy,1.0,n,MPG-ESO(2.2m),GROND,Dainotti2024;10844,,
-1497.0,0.0,s,55362.10001585648,J,21.4,0.0,magnitude,AB,n,y,0.03708854029620358,21.362911459703795,,0.010348124973846342,,mJy,1.0,n,MPG-ESO(2.2m),GROND,Dainotti2024;10844,,
-1497.0,0.0,s,55362.10001585648,K,20.3,0.0,magnitude,AB,n,y,0.0129488257494948,20.287051174250507,,0.02787441612922065,,mJy,1.0,n,MPG-ESO(2.2m),GROND,Dainotti2024;10844,,
 1579.998,70.842,s,55362.10097648148,10keV,7.54600147543303e-07,1.46665584426485e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
-1711.0,0.0,s,55362.102492708334,i,24.0,0.0,magnitude,Vega,n,y,0.08650244900137849,24.24849755099862,,0.000725482980451137,,mJy,1.0,n,NTT(3.58m),ULTRACAM,Dainotti2024;10842,,
-1733.63,,s,55362.10275462963,i,24.0,,magnitude,,n,y,,,,,,,1.0,n,,ULTRACAM / NTT,GCN10842,,
-3250.0,0.0,s,55362.12030520833,uvot-u,21.1,0.0,magnitude,Vega,n,y,0.21143595307724938,21.908564046922752,,0.006260379060277556,,mJy,1.0,n,Swift,UVOT,Dainotti2024;10856,,
-3349.5,0.0,s,55362.1214568287,uvot-white,22.2,0.0,magnitude,Vega,n,y,0.2196128018576918,22.780387198142307,,0.0028046028411685036,,mJy,1.0,n,Swift,UVOT,Dainotti2024;10858,,
-3480.5,0.0,s,55362.122973032405,uvot-b,21.1,0.0,magnitude,Vega,n,y,0.17034120001685402,20.79965879998315,,0.01738452099834312,,mJy,1.0,n,Swift,UVOT,Dainotti2024;10856,,
-3710.5,0.0,s,55362.125635069446,uvot-uvw2,21.1,0.0,magnitude,Vega,n,y,0.3897754644565625,22.44022453554344,,0.003836510884742964,,mJy,1.0,n,Swift,UVOT,Dainotti2024;10858,,
-3825.0,0.0,s,55362.12696030093,uvot-v,20.6,0.0,magnitude,Vega,n,y,0.1330240009956144,20.456975999004385,,0.023836135705315186,,mJy,1.0,n,Swift,UVOT,Dainotti2024;10856,,
-4027.5,0.0,s,55362.129304050926,uvot-uvm2,20.7,0.0,magnitude,Vega,n,y,0.4167097923611877,21.97329020763881,,0.005898073303919918,,mJy,1.0,n,Swift,UVOT,Dainotti2024;10858,,
-4049.5,0.0,s,55362.12955868056,uvot-uvw1,21.1,0.0,magnitude,Vega,n,y,0.29712450166384985,22.312875498336155,,0.004313959360979586,,mJy,1.0,n,Swift,UVOT,Dainotti2024;10856,,
+1734.00536,1151.0,s,55362.1027546,i,24.0,,magnitude,,n,y,,,,,,,1.0,n,NTT(3.58m),ULTRACAM,GCN10842,原文 02:16:27–02:39:29 UT 堆栈 i′ 波段 3σ 限 24 mag，time=窗口中点、time_err=半宽（约定口径）；原文未声明星等系统；无银消改正声明→Gext_corr=n,Rusty-Harpoon@Zcode(A)
+3250.0,2966.0,s,55362.1203009,uvot-u,21.1,,magnitude,Vega,n,y,,,,,,,1.0,n,Swift,UVOT,GCN10856,窗口 T0+284–6216 s；coadd 窗口跨度大，中点/半宽为约定口径，真实曝光中点不可恢复；time=原文窗口中点、time_err=半宽（约定口径）；UVOT photometry system（Poole+2008）=Vega，原文声明见 GCN 10856；原文声明未做银消改正（E(B−V)=0.05）→Gext_corr=n,Rusty-Harpoon@Zcode(A)
+3349.5,3277.5,s,55362.1214525,uvot-white,22.2,,magnitude,Vega,n,y,,,,,,,1.0,n,Swift,UVOT,GCN10856,窗口 T0+72–6627 s；reference 原 Dainotti2024;10858，经 GCN 站原文核对 GCN 10858 为 10856 的重复提交（GCN OPS NOTE 08mar13 明示），值出 GCN 10856；coadd 窗口跨度大，中点/半宽为约定口径，真实曝光中点不可恢复；time=原文窗口中点、time_err=半宽（约定口径）；UVOT photometry system（Poole+2008）=Vega，原文声明见 GCN 10856；原文声明未做银消改正（E(B−V)=0.05）→Gext_corr=n,Rusty-Harpoon@Zcode(A)
+3480.5,2941.5,s,55362.1229687,uvot-b,21.1,,magnitude,Vega,n,y,,,,,,,1.0,n,Swift,UVOT,GCN10856,窗口 T0+539–6422 s；coadd 窗口跨度大，中点/半宽为约定口径，真实曝光中点不可恢复；time=原文窗口中点、time_err=半宽（约定口径）；UVOT photometry system（Poole+2008）=Vega，原文声明见 GCN 10856；原文声明未做银消改正（E(B−V)=0.05）→Gext_corr=n,Rusty-Harpoon@Zcode(A)
+3710.5,3121.5,s,55362.1256307,uvot-uvw2,21.1,,magnitude,Vega,n,y,,,,,,,1.0,n,Swift,UVOT,GCN10856,窗口 T0+589–6832 s；reference 原 Dainotti2024;10858，GCN 10858 为 10856 重复提交，值出 GCN 10856；coadd 窗口跨度大，中点/半宽为约定口径，真实曝光中点不可恢复；time=原文窗口中点、time_err=半宽（约定口径）；UVOT photometry system（Poole+2008）=Vega，原文声明见 GCN 10856；原文声明未做银消改正（E(B−V)=0.05）→Gext_corr=n,Rusty-Harpoon@Zcode(A)
+3825.0,3212.0,s,55362.1269560,uvot-v,20.6,,magnitude,Vega,n,y,,,,,,,1.0,n,Swift,UVOT,GCN10856,窗口 T0+613–7037 s；coadd 窗口跨度大，中点/半宽为约定口径，真实曝光中点不可恢复；time=原文窗口中点、time_err=半宽（约定口径）；UVOT photometry system（Poole+2008）=Vega，原文声明见 GCN 10856；原文声明未做银消改正（E(B−V)=0.05）→Gext_corr=n,Rusty-Harpoon@Zcode(A)
+4027.5,3214.5,s,55362.1292997,uvot-uvm2,20.7,,magnitude,Vega,n,y,,,,,,,1.0,n,Swift,UVOT,GCN10856,窗口 T0+813–7242 s；reference 原 Dainotti2024;10858，GCN 10858 为 10856 重复提交，值出 GCN 10856；coadd 窗口跨度大，中点/半宽为约定口径，真实曝光中点不可恢复；time=原文窗口中点、time_err=半宽（约定口径）；UVOT photometry system（Poole+2008）=Vega，原文声明见 GCN 10856；原文声明未做银消改正（E(B−V)=0.05）→Gext_corr=n,Rusty-Harpoon@Zcode(A)
+4049.5,3386.5,s,55362.1295543,uvot-uvw1,21.1,,magnitude,Vega,n,y,,,,,,,1.0,n,Swift,UVOT,GCN10856,窗口 T0+663–7436 s；coadd 窗口跨度大，中点/半宽为约定口径，真实曝光中点不可恢复；time=原文窗口中点、time_err=半宽（约定口径）；UVOT photometry system（Poole+2008）=Vega，原文声明见 GCN 10856；原文声明未做银消改正（E(B−V)=0.05）→Gext_corr=n,Rusty-Harpoon@Zcode(A)
 4820.8,32.999,s,55362.13848576389,10keV,1.00404287223529e-06,2.24975653365864e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 4898.991,45.192,s,55362.139390752316,10keV,7.09957931044573e-07,1.5990794498348e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 4977.499,35.945,s,55362.14029940972,10keV,8.82964601321334e-07,1.99706446167136e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
@@ -110,20 +102,15 @@ time,time_err,time_unit,mjd,band,flux_density,flux_density_err,flux_density_unit
 6805.331,53.495,s,55362.16145487269,10keV,6.19692050137376e-07,1.39431634167823e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 6875.909,36.396,s,55362.162271747686,10keV,8.10475967990688e-07,1.821690022655e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 6945.514,39.502,s,55362.16307736111,10keV,8.1786699044181e-07,1.80067840390944e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
-6955.63,,s,55362.163194444445,Ks,16.6,,magnitude,Vega,n,y,,,,,,,1.0,n,,PAIRITEL 1.3m,GCN10843,,
-6955.63,,s,55362.163194444445,J,18.8,,magnitude,Vega,n,y,,,,,,,1.0,n,,PAIRITEL 1.3m,GCN10843,,
-6955.63,,s,55362.163194444445,H,17.9,,magnitude,Vega,n,y,,,,,,,1.0,n,,PAIRITEL 1.3m,GCN10843,,
-6984.0,0.0,s,55362.163522800925,Ks,16.6,0.0,magnitude,Vega,n,y,0.013433642891628945,18.44656635710837,,0.15184472384559586,,mJy,1.0,n,PAIRITEL(1.3m),2MASS-3-Band-NIC,Dainotti2024;10843,,
-6984.0,0.0,s,55362.163522800925,J,18.8,0.0,magnitude,Vega,n,y,0.03708854029620358,19.700911459703796,,0.04782573631212177,,mJy,1.0,n,PAIRITEL(1.3m),2MASS-3-Band-NIC,Dainotti2024;10843,,
-6984.0,0.0,s,55362.163522800925,H,17.9,0.0,magnitude,Vega,n,y,0.022789110883199626,19.2562108891168,,0.07203472346055653,,mJy,1.0,n,PAIRITEL(1.3m),2MASS-3-Band-NIC,Dainotti2024;10843,,
+6984.0,1008.0,s,55362.1635185,Ks,16.6,,magnitude,Vega,n,y,,,,,,,1.0,n,PAIRITEL(1.3m),,GCN10843,原文表 t_mid=1.94 h（观测 03:21:51 UT 起，有效曝光 0.56 h），time 取原文 t_mid=6984 s、time_err 取有效曝光之半 1008 s（原文未给完整 mosaic 窗口，为偏短代理）；Vega 系统（原文声明，2MASS 定标）；未做银消改正（原文声明）→Gext_corr=n,Rusty-Harpoon@Zcode(A)
+6984.0,1008.0,s,55362.1635185,J,18.8,,magnitude,Vega,n,y,,,,,,,1.0,n,PAIRITEL(1.3m),,GCN10843,原文表 t_mid=1.94 h（观测 03:21:51 UT 起，有效曝光 0.56 h），time 取原文 t_mid=6984 s、time_err 取有效曝光之半 1008 s（原文未给完整 mosaic 窗口，为偏短代理）；Vega 系统（原文声明，2MASS 定标）；未做银消改正（原文声明）→Gext_corr=n,Rusty-Harpoon@Zcode(A)
+6984.0,1008.0,s,55362.1635185,H,17.9,,magnitude,Vega,n,y,,,,,,,1.0,n,PAIRITEL(1.3m),,GCN10843,原文表 t_mid=1.94 h（观测 03:21:51 UT 起，有效曝光 0.56 h），time 取原文 t_mid=6984 s、time_err 取有效曝光之半 1008 s（原文未给完整 mosaic 窗口，为偏短代理）；Vega 系统（原文声明，2MASS 定标）；未做银消改正（原文声明）→Gext_corr=n,Rusty-Harpoon@Zcode(A)
 7041.259,56.242,s,55362.164185520836,10keV,6.11476186492108e-07,1.34761014410407e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 7142.792,59.99,s,55362.16536067129,10keV,5.76037007706837e-07,1.29340325073507e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 7232.701,52.113,s,55362.166401284725,10keV,6.17827665886354e-07,1.39301883938133e-07,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 7350.442,83.368,s,55362.16776402778,10keV,5.37552610435969e-07,9.56443689249352e-08,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
-19800.0,0.0,s,55362.311856134256,J,22.1,0.0,magnitude,Vega,n,y,0.03708854029620358,23.000911459703797,,0.0022890836586468935,,mJy,1.0,n,Gemini-North(8.1m),NIRI,Dainotti2024;10861,,
-19800.0,0.0,s,55362.311856134256,K,20.9,0.0,magnitude,Vega,n,y,0.0129488257494948,22.787051174250504,,0.0027874416129220654,,mJy,1.0,n,Gemini-North(8.1m),NIRI,Dainotti2024;10861,,
-20215.63,,s,55362.316666666666,J,22.1,,magnitude,Vega,n,y,,,,,,,1.0,n,,Gemini-North/NIRI,GCN10861,,
-20215.63,,s,55362.316666666666,K,20.9,,magnitude,Vega,n,y,,,,,,,1.0,n,,Gemini-North/NIRI,GCN10861,,
+20216.00536,,s,55362.3166667,J,22.1,,magnitude,Vega,n,y,,,,,,,1.0,n,Gemini-North(8.1m),NIRI,GCN10861,原文只给观测开始时刻 07:36 UT（~5.5 h after trigger），未给曝光时长，time 取开始时刻（真实中点不可恢复）；Vega 系统（原文声明，2MASS 定标）；无银消改正声明→Gext_corr=n,Rusty-Harpoon@Zcode(A)
+20216.00536,,s,55362.3166667,K,20.9,,magnitude,Vega,n,y,,,,,,,1.0,n,Gemini-North(8.1m),NIRI,GCN10861,原文只给观测开始时刻 07:36 UT（~5.5 h after trigger），未给曝光时长，time 取开始时刻（真实中点不可恢复）；Vega 系统（原文声明，2MASS 定标）；无银消改正声明→Gext_corr=n,Rusty-Harpoon@Zcode(A)
 34214.976,141.122,s,55362.47869613426,10keV,6.85061598061168e-08,1.55149919641295e-08,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 34499.802,195.868,s,55362.48199273148,10keV,3.74127643209441e-08,8.32995794942764e-09,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 34957.56,261.891,s,55362.48729085648,10keV,3.81334063974522e-08,7.42588240063648e-09,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
@@ -154,8 +141,7 @@ time,time_err,time_unit,mjd,band,flux_density,flux_density_err,flux_density_unit
 139471.192,522.201,s,55363.696939375,10keV,1.70582501233208e-08,4.03085532784593e-09,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 146793.139,4635.705,s,55363.78168413194,10keV,1.92904623840493e-08,4.31306779937412e-09,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
 163254.496,233.557,s,55363.97220909722,10keV,1.67403480471232e-08,6.24201588829904e-09,Jy,,n,n,,,,,,,1.0,n,Swift,XRT,"UKSSDC Swift Burst Analyser (Evans+2007,2009)",,
-707727.0,0.0,s,55370.27397418981,K,22.2,0.0,magnitude,Vega,n,y,0.0129488257494948,24.087051174250504,,0.000841793909446417,,mJy,1.0,n,Gemini-North(8.1m),NIRI,Dainotti2024;10928,,
-794125.63,,s,55371.27395833333,K,22.2,,magnitude,,n,y,,,,,,,1.0,n,,Gemini-North/NIRI,GCN10928,,
-794125.63,,s,55371.27395833333,K,23.0,0.8,magnitude,,n,n,,,,,,,1.0,n,,Gemini-North/NIRI,GCN10928,,
-794125.63,,s,55371.27395833333,K,21.3,0.3,magnitude,,n,n,,,,,,,1.0,n,,Gemini-North/NIRI,GCN10928,,
-15890455.63,,s,55546.0,F160W,24.1,,magnitude,AB,n,n,,,,,,,1.0,n,,HST/WFC3,GCN14264,,
+794126.00536,1710.0,s,55371.2739583,K-prime,22.2,,magnitude,,n,y,,,,,,,1.0,n,Gemini-North(8.1m),NIRI,GCN10928,原文 K′ 波段，按 K-prime 记录（2026-12-03 K 系列裁定）；整幅图像 3σ 上限；06:06–07:03 UT（2010-06-24）45×60 s，time=窗口中点 06:34:30 UT、time_err=半宽（约定口径）；原文未声明星等系统；无银消改正声明→Gext_corr=n,Rusty-Harpoon@Zcode(A)
+794126.00536,1710.0,s,55371.2739583,K-prime,23.0,0.8,magnitude,,n,n,,,,,,,1.0,n,Gemini-North(8.1m),NIRI,GCN10928,原文 K′ 波段，按 K-prime 记录（2026-12-03 K 系列裁定）；Chandra 位置（GCN 10915）处 forced photometry，仅 1.5σ 不显著（原文明示）；06:06–07:03 UT（2010-06-24）45×60 s，time=窗口中点 06:34:30 UT、time_err=半宽（约定口径）；原文未声明星等系统；无银消改正声明→Gext_corr=n,Rusty-Harpoon@Zcode(A)
+794126.00536,1710.0,s,55371.2739583,K-prime,21.3,0.3,magnitude,,n,n,,,,,,,1.0,y,Gemini-North(8.1m),NIRI,GCN10928,"原文 K′ 波段，按 K-prime 记录（2026-12-03 K 系列裁定）；原文明示该暗源位于 UVOT-enhanced XRT 误差圈偏西、与 Chandra 定位（Butler et al., GCN 10915）不一致——非余辉对应体（可能无关场源），置弃点 discard=y；原文未声明星等系统",Rusty-Harpoon@Zcode(A)
+15890456.00536,,s,55546.0000000,F160W,24.1,,magnitude,AB,n,n,,,,,,,1.0,n,HST,WFC3,GCN14264,宿主星系探测（非余辉）：单一天体与 Chandra 位置一致（GCN 10915），2010-12-16 观测（爆发后 154 d），F160W 总曝光 1208 s；原文只给观测日期未给 UT 时刻，time 锚取当日 00:00（日期精度）；F606W−F160W≈1 AB；X-shooter 发射线红移 z=1.398（GCN 14264）；无银消改正声明→Gext_corr=n,Rusty-Harpoon@Zcode(A)
