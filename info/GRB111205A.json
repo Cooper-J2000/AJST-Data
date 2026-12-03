@@ -1,26 +1,58 @@
 {
   "transient_id": "GRB111205A",
-  "alias": [],
-  "ra": 134.486,
-  "dec": -31.972,
-  "T0": "2011-12-05T13:10:50Z",
-  "T0_ref": null,
+  "alias": [
+    "Swift 20189"
+  ],
+  "ra": 134.68028,
+  "dec": -31.94342,
+  "T0": "2011-12-05T13:10:50.301Z",
+  "T0_ref": "GCN 12627（Konus-Wind 官方触发 T0=47450.301 s UT＝13:10:50.301 UT）；原库值 2011-12-05T13:10:50Z 为整秒近似（＝UKSSDC/swiftgrbba 快照参考，差 0.301 s 备查）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/BAT",
+  "Trigger_Instrument": "IPN",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 5.3,
+  "pos_ref": "UKSSDC Swift-XRT enhanced position（obs 00020189，90% 误差半径 5.3″；Goad et al. 2007 方法、Evans et al. 2009 管线；external/swift_xrt_live 快照同值）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "身份与触发：IPN 长硬暴（INTEGRAL SPI-ACS、Konus-Wind、Mars Odyssey HEND、MESSENGER GRNS 联合探测与三角定位，GCN 12626）；Swift/BAT 未触发（external/swift_grb 快照 bat_detection=U、det_flag=O；GCN 12630 明言 IPN-detected、Swift 仅 XRT ToO；external/swiftgrbba 快照 trigger_obs=IPN），原 Trigger_Instrument=Swift/BAT 为导入误植，改 IPN。T0 改判：13:10:50Z → 13:10:50.301Z（触发仪器 Konus-Wind 官方值，GCN 12627）；external/swiftgrbba 快照 trigger_time=13:10:50.000Z，与采纳值差 0.301 s（≥60 ms 备查）；UKSSDC Burst Analyser 时间轴按该快照参考发布，X 射线两行 time 原值保留，mjd 已按 mjd=T0+time 重锚（+0.301 s，重锚行其余列字节不变）。定位改判：原 ra/dec=134.486/-31.972 为 IPN 3σ 误差盒中心（GCN 12626，盒面积 492 sq arcmin、最大维 39′），现取 UKSSDC Swift-XRT enhanced 定位 134.68028/-31.94342（90% 误差半径 5.3″，obs 00020189，swift.ac.uk/xrt_positions/00020189，2026-12-04 取）；GCN 12630 XRT 地面位 134.6793/-31.94327（4.3″，90% conf）备查。对应体：X 射线余辉确认（828-853 ks 复观测较 200 ks 时衰减约 4 倍，衰减指数 1.0(+1.3/-0.6)，GCN 12699）；光学对应体未找到——XRT 误差圈内 DSS 源经 GROND 证实为双星（r′=16.33 东南星、16.85 西北星，角距约 1.2″，与暴无关，GCN 12636，4.87 d 后中点 07:35 UT Dec 9），ISON-NM 0.45-m 叠加图像未发现新目标（GCN 12736，上限已入库）；故无已发表光学/NIR/射电对应体坐标可采，定位止于 XRT enhanced。红移：无已发表值（无对应体与宿主证认）。sub_tag=lgrb 依 GCN 分类（12626 「long-duration」、12627 「long hard intense」；Konus 全时标约 85 s，非正式 T90 定义）。prompt 参数备查：fluence=(1.7±0.1)×10⁻⁴ erg/cm²、64 ms 峰值流量=(2.2±0.25)×10⁻⁵ erg/cm²/s（均 20 keV-10 MeV）、Ep=998(+77/-70) keV（CPL，20 keV-10 MeV，GCN 12627；external/swift_grb 快照 epeak=998.0 obs frame）。X 射线数据：两行 10keV Fν 来自 UKSSDC Burst Analyser（obs 00020189001 v7，XRT PC，10 keV 处单色 Fν），time/time_err/flux_density 与官方机读表 xrt_flux_pc_DENSITY_incbad.qdp 逐字节一致（swift.ac.uk/burst_analyser/00020189/，2026-12-04 取）。测光检索（2026-12-04）：仓内 gcn/archive 全文命中 6 篇（12626/12627/12630/12636/12699/12736，仅 12736 含可用光学上限，已入库 1 行）；SciX 检索「GRB 111205A」仅命中同 6 篇 GCN 元数据；SciX 引用检索（引 GCN 12627）另命中 Wang+2020 (ApJ 893, 77) 统计汇编，未取其值；仓内 external（rssgrbag、grbsn_webtool、uvot_grb、konus_wind、heasarc_grbcat、swiftgrbba、swift_xrt_live）无该暴测光记录；结论：无已发表测光表可补，光学止于 GCN 上限 1 行。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20077530",
+      "title": "An online repository of Swift/XRT light curves of γ-ray bursts",
+      "bibtex": "@ARTICLE{2007A&A...469..379E,\n       author = {{Evans}, P.~A. and {Beardmore}, A.~P. and {Page}, K.~L. and {Tyler}, L.~G. and {Osborne}, J.~P. and {Goad}, M.~R. and {O'Brien}, P.~T. and {Vetere}, L. and {Racusin}, J. and {Morris}, D. and {Burrows}, D.~N. and {Capalbi}, M. and {Perri}, M. and {Gehrels}, N. and {Romano}, P.},\n        title = \"{An online repository of Swift/XRT light curves of {\\ensuremath{\\gamma}}-ray bursts}\",\n      journal = {\\aap},\n     keywords = {gamma rays: bursts, gamma rays: observations, methods: data analysis, catalogs, Astrophysics},\n         year = 2007,\n        month = jul,\n       volume = {469},\n       number = {1},\n        pages = {379-385},\n          doi = {10.1051/0004-6361:20077530},\narchivePrefix = {arXiv},\n       eprint = {0704.0128},\n primaryClass = {astro-ph},\n       adsurl = {https://scixplorer.org/abs/2007A&A...469..379E},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}\n\n",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "bibtex": "@ARTICLE{2009MNRAS.397.1177E,\n       author = {{Evans}, P.~A. and {Beardmore}, A.~P. and {Page}, K.~L. and {Osborne}, J.~P. and {O'Brien}, P.~T. and {Willingale}, R. and {Starling}, R.~L.~C. and {Burrows}, D.~N. and {Godet}, O. and {Vetere}, L. and {Racusin}, J. and {Goad}, M.~R. and {Wiersema}, K. and {Angelini}, L. and {Capalbi}, M. and {Chincarini}, G. and {Gehrels}, N. and {Kennea}, J.~A. and {Margutti}, R. and {Morris}, D.~C. and {Mountford}, C.~J. and {Pagani}, C. and {Perri}, M. and {Romano}, P. and {Tanvir}, N.},\n        title = \"{Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs}\",\n      journal = {\\mnras},\n     keywords = {methods: data analysis, catalogues, gamma-rays: bursts, Astrophysics},\n         year = 2009,\n        month = aug,\n       volume = {397},\n       number = {3},\n        pages = {1177-1201},\n          doi = {10.1111/j.1365-2966.2009.14913.x},\narchivePrefix = {arXiv},\n       eprint = {0812.3662},\n primaryClass = {astro-ph},\n       adsurl = {https://scixplorer.org/abs/2009MNRAS.397.1177E},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}\n",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Goad+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20078436",
+      "title": "Accurate early positions for Swift GRBs: enhancing X-ray positions with UVOT astrometry",
+      "bibtex": "@ARTICLE{2007A&A...476.1401G,\n       author = {{Goad}, M.~R. and {Tyler}, L.~G. and {Beardmore}, A.~P. and {Evans}, P.~A. and {Rosen}, S.~R. and {Osborne}, J.~P. and {Starling}, R.~L.~C. and {Marshall}, F.~E. and {Yershov}, V. and {Burrows}, D.~N. and {Gehrels}, N. and {Roming}, P.~W.~A. and {Moretti}, A. and {Capalbi}, M. and {Hill}, J.~E. and {Kennea}, J. and {Koch}, S. and {vanden Berk}, D.},\n        title = \"{Accurate early positions for Swift GRBs: enhancing X-ray positions with UVOT astrometry}\",\n      journal = {\\aap},\n     keywords = {gamma ray: bursts, astrometry, Astrophysics},\n         year = 2007,\n        month = dec,\n       volume = {476},\n       number = {3},\n        pages = {1401-1409},\n          doi = {10.1051/0004-6361:20078436},\narchivePrefix = {arXiv},\n       eprint = {0708.0986},\n primaryClass = {astro-ph},\n       adsurl = {https://scixplorer.org/abs/2007A&A...476.1401G},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}\n",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
