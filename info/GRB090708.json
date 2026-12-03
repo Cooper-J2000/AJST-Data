@@ -1,29 +1,60 @@
 {
   "transient_id": "GRB090708",
-  "alias": [],
+  "alias": [
+    "GRB 090708",
+    "GRB090708152",
+    "GRB 090708.152",
+    "bn090708152",
+    "BAT 356776",
+    "Swift 356776"
+  ],
   "ra": 154.632,
   "dec": 26.616,
-  "T0": "2009-07-08T03:38:18Z",
-  "T0_ref": null,
+  "T0": "2009-07-08T03:38:15.267780Z",
+  "T0_ref": "GCN 9621（Swift/BAT 触发通告：At 03:38:15 UT the Swift Burst Alert Telescope (BAT) triggered and located GRB 090708 (trigger=356776)，整秒精度）；亚秒取触发仪器官方目录 batgrbcat（external/swift_bat 快照 Trig_time_UTC=2009-07-08T03:38:15.267780，MET 268717100.160，rate trigger；2026-12-03 在线复核一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 102.0,
   "pos_ref": "GCN 9623",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "【身份】Swift/BAT 于 2009-07-08 03:38:15 UT 触发并定位本暴（trigger 356776，GCN 9621）；Fermi/GBM 于 03:38:18.46 UT 独立触发（trigger 268717100 / 090708152，GCN 9631）。Swift 因太阳约束未 slewing、无 XRT 与 UVOT 数据（GCN 9621 原文「Swift did not slew because of Sun constraint」「no XRT or UVOT data for this trigger」）；UKSSDC Burst Analyser 页（swift.ac.uk/burst_analyser/00356776，2026-12-03 实取）亦仅 BAT 产品。ROTSE-IIIb 与 RAPTOR 早期光学限量均非探测（GCN 9622/9624），无光学对应体、无红移报道。同日无其他 090708 事件（仓内 archive 全文检索仅此 5 篇）。\n【T0】原 bot T0=2009-07-08T03:38:18Z（原 t0_basis=meta_trigger）系 Fermi/GBM 触发时刻 03:38:18.46 UT（GCN 9631）的整秒截断，废弃——多触发仪器触发时刻互相不一致时以 Swift 为准（§3.2/§3.8）。标准 T0=2009-07-08T03:38:15.267780Z：触发仪器 Swift/BAT 官方目录 batgrbcat 亚秒值（external/swift_bat 快照 summary_general.txt Trig_time_UTC=2009-07-08T03:38:15.267780，MET 268717100.160，rate trigger；GCN 9621 整秒 03:38:15 一致；2026-12-03 在线复核逐暴页swift.gsfc.nasa.gov/results/batgrbcat/GRB090708/ 与 summary_general.txt 同值）；HEASARC swiftgrbba/SWIFTGRB 快照（03:38:15.000/03:38:15.267780）与 uvot_grb 快照 TRIG_UT=2009-189-03:38:15 互证。T0_offset 不适用（GBM 晚 3.19 s 系另一触发仪器的触发时刻差，非爆发时刻偏移）。全表 5 行 time 已重锚、mjd=T0+time 重算自洽（本源 lc 无 keV X 射线行，无需时间轴平移）。\n【定位】保留 GCN 9623 Swift-BAT 精化地面位 RA,Dec=154.632,+26.616（1.7′=102″，90% containment，原文明示置信水平→pos_error_confidence=90）；无更高优先级定位可用（无光学对应体探测、无 XRT 增强位）。batgrbcat 逐暴页 refined 位（BAT pre-slew burst）RA,Dec=154.63467,+26.61164、1.685′（90% radius based on SNR，2026-12-03 实取）并列备查，与本值相距约 0.25′、误差内一致。\n【分类】tag=grb；sub_tag=lgrb 按 t90 判：t90=8.708±1.394 s（15-350 keV，batgrbcat 官方目录快照）；并列 GCN 9623 早期精化分析 t90=15.0±3.9 s（15-350 keV）、Fermi/GBM 目录 t90=21.248±3.167 s（50-300 keV，FERMIGBRST）；三者均远超 2 s，判 lgrb（目录 t90 优先于 GCN 早报：目录页面晚于通告）。\n【逐行核对】5 行全为光学限量（upperlimit=y 原样保留）：ROTSE-IIIb 3 行（GCN 9622，未滤光、USNO A2.0 R 定标，限量 15.0/16.6/17.4）与 RAPTOR 2 行（GCN 9624，R-band Cousins、USNO-B1 定标，3σ 限量 16.2/17.3）数值逐值与原文一致。修正三类：①T0 重锚（见上）；②原 ROTSE 行 time 取观测窗口起点，按 §3.8 改窗口中点并补 time_err=半宽（RAPTOR 原文即给 t-mid，直接按其自报触发 03:38:15.25 UT=03:39:05.87−50.62 s 重锚）；③RAPTOR 2 行 band R→Rc（原文 R-band Cousins，按 filters.json 的 Cousins 键；库内先例 Dainotti2024 RAPTOR 行同型），mag_system 补 Vega（Cousins 属 Vega 零点系统惯例推定）；ROTSE 3 行原文未声明星等系统、mag_system 留空；全部 5 行 Gext_corr=n（GCN 9622/9624 全文均无银消改正声明）；无 X 射线行。\n【测光检索留证（2026-12-03）】仓内 gcn/archive 46198 篇全文检索「090708」命中 5 篇（9621/9622/9623/9624/9631，全为涉本源通告、逐篇通读；触发号 356776 另命中 GCN 13532 系 createdOn 毫秒时间戳撞车、与本暴无关；GBM 触发号 268717100 仅 9631 命中）；external/rssgrbag（射电余辉 74 源 140 行）、external/grbsn_webtool、external/heasarc_grbcat 无本源记录；external/swift_bat/swift_grb/swiftgrbba/uvot_grb/fermi_gbm/mpe_greiner 快照仅目录级参数（触发时刻/定位/T90/注量），作身份与 T0 互证不当测光源（uvot_grb=MAST HLSP Roming+2017 目录含本源行，但 Swift 未 slew、UVOT 实无观测）；SciX（api.scixplorer.org/v1，2026-12-03）：q=「GRB 090708」6 命中（5 篇 GCN + GCN Report 227.1）、q=「GRB090708」与 q=「bn090708152」0 命中、full:「GRB 090708」非 GCN 论文 2 篇均无本源测光（2011ApJ...729..103M 为 Suzaku LAT 未证认源研究、与本暴无关；2024Ap&SS.369..102T 仅引 Nava+ 样本的 GBM 谱参数 Epeak≈17.4 keV 作模拟对比）；OpenAlex 3 命中同上；GCN 站 circulars/9621 网页与仓内 archive 逐句一致；TNS 不适用（GRB 类源）；VizieR 文本检索与 TAP 在两镜像均连接超时（已登记 audit/unverified.tsv search-limited，不影响结论——SciX/OpenAlex/仓内 archive 三路已闭环）。结论：可用测光=本源 5 行光学限量（无任何研究论文测光表），已全部入库并修正，无遗漏。\n【alias 出处】「GRB 090708」（GCN 9621 subject 等全部通告用名，swift_bat/swift_grb/mpe_greiner/uvot_grb 目录 name）；「GRB090708152」「GRB 090708.152」「bn090708152」（FERMIGBRST 目录 name/name_alt/trigger_name 原文用名；GCN 9631 原文 trigger 268717100 / 090708152）；「BAT 356776」（batgrbcat name_alt）；「Swift 356776」（HEASARC SWIFTGRB name_alt）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "Swift/BAT trigger 356776（GCN 9621 整秒 03:38:15；亚秒 batgrbcat/external/swift_bat Trig_time_UTC=2009-07-08T03:38:15.267780Z）",
+    "t0_note": "标准 T0 经 Rusty-Harpoon@Zcode(A) 2026-12-03 审核修正为 Swift/BAT trigger 356776 触发时刻 2009-07-08T03:38:15.267780Z（GCN 9621 整秒一致；亚秒取触发仪器官方目录 batgrbcat）；原 bot 值 2009-07-08T03:38:18Z 为 meta trigger-time（原 t0_basis=meta_trigger、原 t0_note「t0 为 meta trigger-time（真实触发时刻）」），系 Fermi/GBM 触发 03:38:18.46 UT （GCN 9631）的整秒截断，废弃",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-03"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Lien+2016",
+      "url": "https://doi.org/10.3847/0004-637X/829/1/7",
+      "title": "The Third Swift Burst Alert Telescope Gamma-Ray Burst Catalog",
+      "bibtex": "@ARTICLE{2016ApJ...829....7L,\n       author = {{Lien}, Amy and {Sakamoto}, Takanori and {Barthelmy}, Scott D. and {Baumgartner}, Wayne H. and {Cannizzo}, John K. and {Chen}, Kevin and {Collins}, Nicholas R. and {Cummings}, Jay R. and {Gehrels}, Neil and {Krimm}, Hans A. and {Markwardt}, Craig. B. and {Palmer}, David M. and {Stamatikos}, Michael and {Troja}, Eleonora and {Ukwatta}, T.~N.},\n        title = \"{The Third Swift Burst Alert Telescope Gamma-Ray Burst Catalog}\",\n      journal = {\\apj},\n     keywords = {gamma-ray burst: general, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2016,\n        month = sep,\n       volume = {829},\n       number = {1},\n          eid = {7},\n        pages = {7},\n          doi = {10.3847/0004-637X/829/1/7},\narchivePrefix = {arXiv},\n       eprint = {1606.01956},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2016ApJ...829....7L},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}\n",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "von Kienlin+2020",
+      "url": "https://doi.org/10.3847/1538-4357/ab7a18",
+      "title": "The Fourth Fermi-GBM Gamma-Ray Burst Catalog: A Decade of Data",
+      "bibtex": "@ARTICLE{2020ApJ...893...46V,\n       author = {{von Kienlin}, A. and {Meegan}, C.~A. and {Paciesas}, W.~S. and {Bhat}, P.~N. and {Bissaldi}, E. and {Briggs}, M.~S. and {Burns}, E. and {Cleveland}, W.~H. and {Gibby}, M.~H. and {Giles}, M.~M. and {Goldstein}, A. and {Hamburg}, R. and {Hui}, C.~M. and {Kocevski}, D. and {Mailyan}, B. and {Malacaria}, C. and {Poolakkil}, S. and {Preece}, R.~D. and {Roberts}, O.~J. and {Veres}, P. and {Wilson-Hodge}, C.~A.},\n        title = \"{The Fourth Fermi-GBM Gamma-Ray Burst Catalog: A Decade of Data}\",\n      journal = {\\apj},\n     keywords = {Catalogs, Gamma-ray bursts, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2020,\n        month = apr,\n       volume = {893},\n       number = {1},\n          eid = {46},\n        pages = {46},\n          doi = {10.3847/1538-4357/ab7a18},\narchivePrefix = {arXiv},\n       eprint = {2002.11460},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2020ApJ...893...46V},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}\n",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
