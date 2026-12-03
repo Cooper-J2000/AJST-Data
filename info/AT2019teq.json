@@ -6,7 +6,7 @@
   "ra": 284.772908,
   "dec": 47.518239,
   "T0": "2019-10-20T02:47:36Z",
-  "T0_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）Discovery date（发现时刻）",
+  "T0_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）目录行 Discovery date=2019-10-20 02:47:36.000；同值见 ATel 15724（Ajay+2022）与 ATel 15728（Cendes+2022）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": null,
@@ -16,23 +16,43 @@
   ],
   "pos_error": null,
   "pos_ref": "TDECat（Langis+2026）坐标（J2000）",
-  "redshift_type": "value",
-  "redshift_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）",
-  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；仅基础元数据，光变待补",
+  "redshift_type": "spec-host",
+  "redshift_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）目录行 z=0.0878；同值见 ATel 15724 与 ATel 15728；Hammerstein+2023（2023ApJ...942....9H）表 1 记 z=0.087（表注明言红移取自宿主星系吸收线或窄发射线），据此判 spec-host",
+  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；2026-12-03 Rusty-Harpoon@Zcode(A) 完成单源审核（PR #1348）并补光变 7667 行。\n\n【身份核验（2026-12-03，TDECat 目录行＋ALeRCE＋Hammerstein+2023＋Cendes+2024＋ATel 15657/15724/15728 互证一致）】ra/dec 取 TDECat 目录行 18:59:05.498 +47:31:05.66（=284.772908/+47.518239）；ALeRCE API meanra/meandec=284.772806/+47.518255（互差约 0.25″，光学 1σ 级），身份成立。全库查重（info/lc 名称与 10′ 坐标检索）无重复建档。alias ZTF19accmaxo＝TDECat ZTF name/Discovery internal name＝ALeRCE oid＝Hammerstein+2023 表 1；Hammerstein+2023 表 1 GoT Name ″Missandei″ 为工作组内部昵称不作别名。Trigger_Instrument 留空（TDE 无高能触发；发现设备 ZTF/P48，2019TNSTR2172....1N）。分类：Hammerstein+2023 表 1 与附录判 TDE-H+He（TNSCR #7482 / 2020TNSCR2829....1H；LDT/DeVeny 2019-10-23 与 2019-11-05 光谱见蓝移 ~8000 km/s 宽巴尔末、He II、N III 发射）；tags.json 无 TDE 子类受控词，sub_tag 留空。\n\n【T0 口径】TDE 取发现时刻 2019-10-20T02:47:36Z（MJD 58776.1163889）：TDECat 目录行 2019-10-20 02:47:36.000＝ATel 15724＝ATel 15728；毫秒位 .000 按来源精度记整秒，T0_offset 不用。全表 time=(mjd−T0)×86400 换算，time_unit=s，全表自洽。\n\n【红移】z=0.0878（TDECat 目录行＝ATel 15724＝ATel 15728）；Hammerstein+2023 表 1 记 0.087，表注明言红移取自宿主星系吸收线或窄发射线，故 redshift_type 由 value 改判 spec-host。\n\n【宿主（不建 host_galaxy）】TDECat 目录 Host name 列为空，host_galaxy 留 null。Hammerstein+2023 host_tab 给出宿主参数 lgMstar=9.95(+0.07/−0.11)、LCfittab t_peak=58794.31(+2.40/−3.54) MJD。\n\n【测光入库 7667 行】①TDECat 官方补充仓库 target_AT2019teq_photometry.csv（github.com/dlangis/TDECat Section 2，2026-12-03 经 GitHub git/blobs API base64 下载，507158 字节，sha1=a6d1e33b4573905edd29d627bc573e99253d0cf0 校验一致，9929 数据行）→同 (MJD,Facility,Filter,Magnitude) 去重 2413 行（全在 ZTF 族）→排除 3 行 ATLAS(H)（波段名无法唯一判读，列 PR 待决）→入库 7513 行（ATLAS o 2614 / c 799；ZTF zr 1331 / zg 1067 / zi 107；NEOWISE W1 691 / W2 623；ALLWISE W2 124 / W1 123；CRTS CL→G 30；PS1 g/r/i/z 各 1），Gext_corr=n。②TDECat UVOT 机读表 AT2019teq_uvot_lightcurve.csv（4420 字节，sha1=da0ad3b76dcbed1b4e423182e1892035d7ac910c 校验一致，29 历元，MJD 58821.49–60485.29）有效点 117 行（uvot-uvw2/uvm2/uvw1/u/b/v），Vega，Langis+2026 §3.3 明言已做银河系消光改正→Gext_corr=y、派生列全空。③ALeRCE API（ZTF19accmaxo，2026-12-03 实取）non_detections 26 行（g 10 / r 16，diffmaglim 差分上限 upperlimit=y，AB，Gext_corr=n）；detections 23 行与 TDECat ZTF 行 23/23 精确重复不另入库。④射电 11 行（ATel 15728＋Cendes+2024 ApJ 971, 185 Table 2）：VLASS 1.2 (2017-10-04) 3GHz <0.310 mJy（ATel 15728）、VLASS 2.2 (2020-08-13) 3GHz <0.329 mJy（ATel 15728，Cendes+2024 同值留首源）、VLA 22B-205 (2022-10-18 23:26:20–10-19 00:26:05 UTC 中点±1792.5 s) 6GHz 0.238±0.008 mJy（ATel 15728，Cendes+2024 同值留首源）、VLA 22B-205 (2022-12-17) 8 子带（1.25/1.75/2.5/3.5/5/7/9上限/11 GHz，Cendes+2024 Table 2），单位 mJy、Gext_corr=n。未入库：TDECat ATLAS(H) 3 行（待决）；TDECat X 射线文件 AT2019teq_xray_lightcurve.csv（发现 X 射线数据，暂不处理）。\n\n【VoR 核对声明】Hammerstein+2023（ApJ 942, 9）与 Cendes+2024（ApJ 971, 185）IOP VoR 2026-12-03 HTTP 200 可达并与 arXiv 源码交叉核对；Langis+2026（A&A 707, A171）aanda.org 2026-12-03 返回 HTTP 403（DataDome 反爬），属三方交叉，未通读 VoR（官方补充仓库 github.com/dlangis/TDECat 机读 CSV 已完整下载校验，登记 audit/unverified.tsv）。\n\n【测光检索留证（2026-12-03）】仓内 gcn/archive 46198 篇全文检索 2019teq/19teq/19accmaxo＝0 命中；external/rssgrbag 与 external/grbsn_webtool 无记录；SciX API 全文检索命中 10 篇（含 Langis+2026、Guolo+2024、ATel 15657/15724、2019TNSTR2172、2020TNSCR2829 等），加 Cendes+2024 与 Hammerstein+2023（文献级卡索引）与 ATel 15728（射电探测）全部核对；ALeRCE API 实取 23 探测＋26 上限。结论：非零测光，补 7667 行。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "discovery_filter": "g-ZTF",
     "discovery_mag": "19.54",
-    "ingest_source": "scix_tdecat_20261104"
+    "ingest_source": "scix_tdecat_20261104",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-03"
+    }
   },
   "articles": [
     {
       "name": "Langis+2026",
       "source": "bot",
       "title": "Repeating flares, X-ray outbursts and delayed infrared emission: A comprehensive compilation of optical tidal disruption events: TDECat",
-      "url": "https://ui.adsabs.harvard.edu/abs/2026A&A...707A.171L"
+      "url": "https://ui.adsabs.harvard.edu/abs/2026A&A...707A.171L",
+      "bibtex": "@ARTICLE{2026A&A...707A.171L,\n       author = {{Langis}, D.~A. and {Liodakis}, I. and {Koljonen}, K.~I.~I. and {Paggi}, A. and {Globus}, N. and {Wyrzykowski}, L. and {Miko{\\l}ajczyk}, P.~J. and {Kotysz}, K. and {Zieli{\\'n}ski}, P. and {Ihanec}, N. and {Ding}, J. and {Morshed}, D. and {Torres}, Z.},\n        title = \"{Repeating flares, X-ray outbursts and delayed infrared emission: A comprehensive compilation of optical tidal disruption events: TDECat}\",\n      journal = {\\aap},\n     keywords = {accretion, accretion disks, black hole physics, methods: statistical, catalogs, galaxies: nuclei, High Energy Astrophysical Phenomena},\n         year = 2026,\n        month = mar,\n       volume = {707},\n          eid = {A171},\n        pages = {A171},\n          doi = {10.1051/0004-6361/202554882},\narchivePrefix = {arXiv},\n       eprint = {2506.05476},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2026A&A...707A.171L},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}"
+    },
+    {
+      "name": "Hammerstein+2023",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The Final Season Reimagined: 30 Tidal Disruption Events from the ZTF-I Survey",
+      "url": "https://doi.org/10.3847/1538-4357/aca283",
+      "bibtex": "@ARTICLE{2023ApJ...942....9H,\n       author = {{Hammerstein}, Erica and {van Velzen}, Sjoert and {Gezari}, Suvi and {Cenko}, S. Bradley and {Yao}, Yuhan and {Ward}, Charlotte and {Frederick}, Sara and {Villanueva}, Natalia and {Somalwar}, Jean J. and {Graham}, Matthew J. and {Kulkarni}, Shrinivas R. and {Stern}, Daniel and {Andreoni}, Igor and {Bellm}, Eric C. and {Dekany}, Richard and {Dhawan}, Suhail and {Drake}, Andrew J. and {Fremling}, Christoffer and {Gatkine}, Pradip and {Groom}, Steven L. and {Ho}, Anna Y.~Q. and {Kasliwal}, Mansi M. and {Karambelkar}, Viraj and {Kool}, Erik C. and {Masci}, Frank J. and {Medford}, Michael S. and {Perley}, Daniel A. and {Purdum}, Josiah and {van Roestel}, Jan and {Sharma}, Yashvi and {Sollerman}, Jesper and {Taggart}, Kirsty and {Yan}, Lin},\n        title = \"{The Final Season Reimagined: 30 Tidal Disruption Events from the ZTF-I Survey}\",\n      journal = {\\apj},\n     keywords = {Astrophysical black holes, Tidal disruption, Galaxy nuclei, High energy astrophysics, Supermassive black holes, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2023,\n        month = jan,\n       volume = {942},\n       number = {1},\n          eid = {9},\n        pages = {9},\n          doi = {10.3847/1538-4357/aca283},\narchivePrefix = {arXiv},\n       eprint = {2203.01461},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2023ApJ...942....9H},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}"
+    },
+    {
+      "name": "Cendes+2024",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Ubiquitous Late Radio Emission from Tidal Disruption Events",
+      "url": "https://doi.org/10.3847/1538-4357/ad5541",
+      "bibtex": "@ARTICLE{2024ApJ...971..185C,\n       author = {{Cendes}, Y. and {Berger}, E. and {Alexander}, K.~D. and {Chornock}, R. and {Margutti}, R. and {Metzger}, B. and {Wieringa}, M.~H. and {Bietenholz}, M.~F. and {Hajela}, A. and {Laskar}, T. and {Stroh}, M.~C. and {Terreran}, G.},\n        title = \"{Ubiquitous Late Radio Emission from Tidal Disruption Events}\",\n      journal = {\\apj},\n     keywords = {Black holes, Tidal disruption, Radio astronomy, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2024,\n        month = aug,\n       volume = {971},\n       number = {2},\n          eid = {185},\n        pages = {185},\n          doi = {10.3847/1538-4357/ad5541},\narchivePrefix = {arXiv},\n       eprint = {2308.13595},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2024ApJ...971..185C},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}"
     }
   ],
   "host_galaxy": null
