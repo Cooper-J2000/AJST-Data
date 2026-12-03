@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB071101",
-  "alias": [],
-  "ra": 48.179,
-  "dec": 62.524,
-  "T0": "2007-11-01T17:53:46Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 071101",
+    "Swift 295779",
+    "BAT 295779"
+  ],
+  "ra": 48.17645,
+  "dec": 62.50044,
+  "T0": "2007-11-01T17:53:46.595880Z",
+  "T0_ref": "Swift/BAT 官方目录（external/swift_bat、external/swift_grb 及 UKSSDC Burst Analyser bat/report.txt 三路互证：Trigger 295779，MET 215632428.928 s → 2007-11-01T17:53:46.595880Z）；GCN 7030 报 17:53:46 UT",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,59 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 162.0,
-  "pos_ref": "GCN 7039",
+  "pos_error": 4.0,
+  "pos_ref": "UKSSDC Swift-XRT GRB Catalogue (xrt_live_cat/00295779/, Evans+2009; 精确值 3.99039″, 90%)",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核记录（Rusty-Harpoon@Zcode(A)，2026-12-03）：1. T0 精化：原库 2007-11-01T17:53:46Z（整秒，T0_ref 空）精化为官方 Swift/BAT 触发时刻 2007-11-01T17:53:46.595880Z（external/swift_bat、external/swift_grb 与 UKSSDC Burst Analyser bat/report.txt 三路互证：Trigger 295779，MET 215632428.928 s；GCN 7030 报 17:53:46 UT，GCN Notice 报 17:53:46.59 UT，TAROT GCN 7035 用 17:53:46.752 UT）。差值 +0.596 s < 1 s，不写 T0_offset；原库 3 行 UKSSDC Burst Analyser X 射线（10keV）行原样零改动，其 mjd 相对新 T0 仅差 -0.596 s（≤1 s 容差内，BA 原始 time 本即锚定于 17:53:46.595880Z）。2. 定位改判（§3.1）：全波段无光学/NIR/射电对应体；UKSSDC XRT enhanced 位页面（xrt_positions/00295779/）无可用 UVOT 重叠帧（NO POSITION DETERMINED）；采用 UKSSDC Swift-XRT GRB Catalogue（xrt_live_cat/00295779/，Evans+2009 管线 HEASOFT 6.35.2 重处理）最佳 XRT PSF 位置：RA=48.17645°（03h12m42.35s）、Dec=+62.50044°（+62°30′01.6″），pos_error=4.0″（精确值 3.99039″，90% 置信半径）。旧值与并列备查：原库 48.179,+62.524 ±162.0″（2.7′，90%，GCN 7039 BAT 地面位，距新位 84.9″）；GCN 7034 XRT 初报位 48.1772,+62.5002 ±7.0″（90%，距新位 1.5″）；Swift/BAT 目录地面精化位 48.19383,+62.54340 ±2.354′（90%，external/swift_bat）；GCN 7030 BAT 星载位 48.194,+62.473 ±3′（90%）。3. 分类与高能参数（§3.9）：sub_tag 判为 lgrb，依据 Lee+2010 VoR §4.6 明确分类（long duration GRB）及多路官方目录 T90 一致 >2 s：t90=4.824±1.973 s（15–350 keV，Swift/BAT 官方目录 Lien+2016，按目录 t90 判 lgrb）；t90=4.82 s（15–150 keV，external/swift_grb）；t90=3.812±1.484 s（UKSSDC BA bat/report.txt）；T90=9.0±1.0 s（15–350 keV，GCN 7039 / GCN Report 101.1 / Lee+2010）。（注：GCN 7031 Ofek 早于 BAT 精化分析曾称 short-duration burst，已被 GCN 7039 与后续官方目录否证。）高能谱与流量参数：fluence=(7.02+2.17/-2.02)×10^-8 erg/cm^2（15–150 keV，90%，Swift/BAT 目录）/(7.6±2.6)×10^-8 erg/cm^2（GCN 7039）；1-s peak photon flux=0.469±0.115 ph/cm^2/s（external/swift_grb）/0.4±0.1 ph/cm^2/s（GCN 7039）；BAT 简单幂律光子指数 Γ=2.002+0.471/-0.409（Swift/BAT 目录）/2.25±0.58（GCN 7039）；XRT PC 衰减指数 α=0.9±0.3（GCN 7038）/0.9±0.2（GCN Report 101.1）/0.76+0.19/-0.20（UKSSDC live cat），XRT 谱指数 Γ=3.6+1.9/-1.5、内禀吸收 NH=4.23×10^22 cm^-2（UKSSDC live cat，银河系 NH=5.7×10^21 cm^-2）；视线方向高银消 E(B-V)=1.18–1.44（Roming+2017/GCN 7032/Becerra+2023，A_R≈3.43–4.0 mag），属光学暗暴候选。4. 宿主与红移：无光学/NIR/射电对应体，redshift 与 host_galaxy 均留 null。GCN 7031 提及近邻星系 2MASX J03124721+6231391（03:12:47.2 +62:31:39，K=11.4）距 XRT 精化位 103.1″（≈26 倍 90% 误差半径），已由 GCN 7034 排除关联。5. 光变审核与新增（15→107 行）：原库 12 光学/NIR 上限行逐行对照 GCN 7030/7032/7033/7035/7037 全文修正时间中点、曝光半宽、mjd（7 位小数）、星等系统与望远镜/仪器字段；原库 3 行 10keV X 射线行零改动；新增 Lee+2010 VoR（JKAS 43, 95 Table 1）LOAO 1.0m I 波段 5σ 上限 1 行（I>18.32 @ 27398 s，7×300 s）；新增 Roming+2017 VoR 官方 IOP FITS Image-Event_3db.fits（3″ 孔径，QUALITY_FLAG=F 且 NSIGMA<2.0）Swift/UVOT 7 波段 2σ 上限 91 行（已按官方 BAT MET 215632428.928 修正 FITS TRIGTIME=215632426.6 较官方 BAT MET 215632428.928 偏早 2.328 s 偏移〔GRB-Cat 为 215632426.0，偏早 2.928 s〕；同表另有 7 行 QUALITY_FLAG=T〔1 行 settling + 6 行 UVM2 无 aspect solution〕及 2 行 NSIGMA≥2.0 噪声涨落〔UVW1 #5 t=3838.32 s NSIGMA=2.95 MAG=20.18±0.70 MAG_LIM=20.71；U #57 t=50926.97 s NSIGMA=2.08 MAG=21.10±1.83 MAG_LIM=21.13，NOC 库 0 行，与论文 1.92% 假阳性率吻合〕未入库）。另核实 GCN 7036（兴隆 TNT 0.8m，标题原文笔误作 GRB0711101 致 archive eventId 误标 GRB 071110；经 Zheng+2008 VoR 表 1 确证属本源且无探测）：正文报告 BAT 圈内 2 个无关场源（距 XRT 位 184″ 与 120″），XRT 圈内无新源且未给出极限星等数值，故不入伪上限行。6. 测光检索留证（2026-12-03）：仓内 gcn/archive（46,198 篇全文）命中 10 篇（全部 10 篇实属本源：GCN 7030–7039，其中 7036 标题笔误 GRB0711101；5 篇含光学/NIR 上限数值），GCN 站在线检索命中 8 篇 + GCN Report 101.1；external/rssgrbag 0 命中、grbsn_webtool 0 命中（swift_bat/swift_grb/swift_xrt_live/swiftgrbba/uvot_grb/mpe_greiner 均目录参数已互证）；SciX API 精确检索命中 37 篇 + GCN 引文检索命中 4 篇 + OpenAlex 命中 11 篇，逐一筛选核对 Roming+2017（VoR+FITS）、Lee+2010（VoR）、Klotz+2009（VoR）、Zheng+2008（VoR）、Nysewander+2009（VoR+MRT，11 h 派生外推值 <415.3 uJy 不入库）、Zheng+2009（VoR，转引 Nysewander+2009），并核对 Jelínek+2010（arXiv:1001.2147）、Jelínek+2016（arXiv:1610.04444）、Becerra+2023（arXiv:2308.07882）均无新增原始测光（仅转引 GCN 7032 或列 BAT 参数，未采纳）；MAST CAOM 锥查无 uvotgrb HLSP 单源产物；TNS 返回 403（2007 年 GRB 不适用）→ 确认无光学/NIR/射电对应体，本次共补 92 行（Lee+2010 1 行 + Roming+2017 91 行）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-03"
+    }
+  },
+  "articles": [
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {{Roming}, Peter W.~A. and {Koch}, T. Scott and {Oates}, Samantha R. and {Porterfield}, Blair L. and {Bayless}, Amanda J. and {Breeveld}, Alice A. and {Gronwall}, Caryl and {Kuin}, N.~P.~M. and {Page}, Mat J. and {de Pasquale}, Massimiliano and {Siegel}, Michael H. and {Swenson}, Craig A. and {Tobler}, Jennifer M.},\n        title = \"{A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution}\",\n      journal = {\\apjs},\n     keywords = {catalogs, gamma-ray burst: general, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2017,\n        month = feb,\n       volume = {228},\n       number = {2},\n          eid = {13},\n        pages = {13},\n          doi = {10.3847/1538-4365/228/2/13},\narchivePrefix = {arXiv},\n       eprint = {1701.03713},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2017ApJS..228...13R},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Lee+2010",
+      "url": "https://doi.org/10.5303/JKAS.2010.43.3.095",
+      "title": "First Korean Observations of Gamma-Ray Burst Afterglows at Mt. Lemmon Optical Astronomy Observatory (LOAO)",
+      "bibtex": "@ARTICLE{2010JKAS...43...95L,\n       author = {{Lee}, In-Duk and {Im}, Myung-Shin and {Urata}, Yuji},\n        title = \"{First Korean Observations of Gamma-Ray Burst Afterglows at Mt. Lemmon Optical Astronomy Observatory (LOAO)}\",\n      journal = {Journal of Korean Astronomical Society},\n         year = 2010,\n        month = jun,\n       volume = {43},\n       number = {3},\n        pages = {95-104},\n          doi = {10.5303/JKAS.2010.43.3.095},\n       adsurl = {https://scixplorer.org/abs/2010JKAS...43...95L},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Klotz+2009",
+      "url": "https://doi.org/10.1088/0004-6256/137/5/4100",
+      "title": "Early Optical Observations of Gamma-Ray Bursts by the TAROT Telescopes: Period 2001-2008",
+      "bibtex": "@ARTICLE{2009AJ....137.4100K,\n       author = {{Klotz}, A. and {Bo{\\\"e}r}, M. and {Atteia}, J.~L. and {Gendre}, B.},\n        title = \"{Early Optical Observations of Gamma-Ray Bursts by the TAROT Telescopes: Period 2001-2008}\",\n      journal = {\\aj},\n     keywords = {gamma rays: bursts, telescopes, Astrophysics - High Energy Astrophysical Phenomena, Astrophysics - Cosmology and Extragalactic Astrophysics},\n         year = 2009,\n        month = may,\n       volume = {137},\n       number = {5},\n        pages = {4100-4108},\n          doi = {10.1088/0004-6256/137/5/4100},\narchivePrefix = {arXiv},\n       eprint = {0902.0898},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2009AJ....137.4100K},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Zheng+2008",
+      "url": "https://doi.org/10.1088/1009-9271/8/6/08",
+      "title": "A GRB Follow-up System at the Xinglong Observatory and Detection of the High-Redshift GRB 060927",
+      "bibtex": "@ARTICLE{2008ChJAA...8..693Z,\n       author = {{Zheng}, Wei-Kang and {Deng}, Jin-Song and {Zhai}, Meng and {Xin}, Li-Ping and {Qiu}, Yu-Lei and {Wang}, Jing and {Lu}, Xiao-Meng and {Wei}, Jian-Yan and {Hu}, Jing-Yao},\n        title = \"{A GRB Follow-up System at the Xinglong Observatory and Detection of the High-Redshift GRB 060927}\",\n      journal = {\\cjaa},\n     keywords = {Astrophysics - High Energy Astrophysical Phenomena, Astrophysics - Instrumentation and Methods for Astrophysics},\n         year = 2008,\n        month = dec,\n       volume = {8},\n       number = {6},\n        pages = {693-699},\n          doi = {10.1088/1009-9271/8/6/08},\narchivePrefix = {arXiv},\n       eprint = {0906.2962},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2008ChJAA...8..693Z},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Lien+2016",
+      "url": "https://doi.org/10.3847/0004-637X/829/1/7",
+      "title": "The Third Swift Burst Alert Telescope Gamma-Ray Burst Catalog",
+      "bibtex": "@ARTICLE{2016ApJ...829....7L,\n       author = {{Lien}, Amy and {Sakamoto}, Takanori and {Barthelmy}, Scott D. and {Baumgartner}, Wayne H. and {Cannizzo}, John K. and {Chen}, Kevin and {Collins}, Nicholas R. and {Cummings}, Jay R. and {Gehrels}, Neil and {Krimm}, Hans A. and {Markwardt}, Craig. B. and {Palmer}, David M. and {Stamatikos}, Michael and {Troja}, Eleonora and {Ukwatta}, T.~N.},\n        title = \"{The Third Swift Burst Alert Telescope Gamma-Ray Burst Catalog}\",\n      journal = {\\apj},\n     keywords = {gamma-ray burst: general, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2016,\n        month = sep,\n       volume = {829},\n       number = {1},\n          eid = {7},\n        pages = {7},\n          doi = {10.3847/0004-637X/829/1/7},\narchivePrefix = {arXiv},\n       eprint = {1606.01956},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2016ApJ...829....7L},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
