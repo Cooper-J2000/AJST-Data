@@ -1,28 +1,36 @@
 {
   "transient_id": "GRB111123A",
-  "alias": [],
-  "ra": 154.85,
-  "dec": -20.633333,
-  "T0": "2011-11-23T18:13:21Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 111123A",
+    "BAT 508319"
+  ],
+  "ra": 154.84654,
+  "dec": -20.64497,
+  "T0": "2011-11-23T18:13:21.100200Z",
+  "T0_ref": "Swift/BAT 官方目录（Lien+2016 在线版；external/swift_bat 快照 summary_general.txt 行1055：trigger 508319，trigger_time=2011-11-23T18:13:21.100200）；GCN 12587 原文 'At 18:13:21 UT, the Swift Burst Alert Telescope (BAT) triggered' 整秒一致，亚秒取触发仪器目录值（§3.2）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 3.1516,
+  "redshift": 3.1513,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 1.4,
+  "pos_ref": "UKSSDC Swift-XRT enhanced position（https://www.swift.ac.uk/xrt_positions/00508319，2026-12-05 取数：RAJ2000=154.84654, DecJ2000=-20.64497，90% 包含半径 1.4″，18 次 UVOT 场对齐）；初报 GCN 12590（154.84638, -20.64469, 1.7″, 90%）",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Krühler+2015（A&A 581, A125, DOI 10.1051/0004-6361/201425561；CDS J/A+A/581/A125 行67：z=3.1513, type=nir，宿主发射线光谱，未给单源误差）",
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-04/05）。【定位】旧值 ra=154.85, dec=-20.633333（bot 导入口径，≈GCN 12587 BAT onboard 154.851,-20.642 / GCN 12598 BAT ground 154.845,-20.639）→ 新值 XRT enhanced 终值 154.84654,-20.64497（90% 1.4″）；换用更高优先级坐标，旧值留档。无 VoR 光学对应体天测位（已查 Krühler+2015/Selsing+2019 均无逐源 OT 天测）；OT 候选体天测位留档备查：GCN 12589 GMG R 弱源 10:19:23.10,-20:38:41.72（~1″，原文自注可能为背景涨落）、GCN 12593 TNG 10:19:23.14,-20:38:41.0（±0.3″，与 12589 一致）、GCN 14273 Keck 确认该位置源为宿主并将对应体误差精化到 ~0.3″。【T0】旧值 2011-11-23T18:13:21Z（GCN 12587 整秒）→ 新值 2011-11-23T18:13:21.100200Z（Swift/BAT 官方目录亚秒，§3.2 触发仪器目录优先）；无 T0_offset；lc 时间轴分行出处两支：753 行 Burst Analyser 行（585 行 10keV X 射线 + 168 行 UVOT）time 保持官方产品原值（时元即含亚秒的 BAT 目录 T0），不平移、mjd 按 T0+time 重算（较导入值 +0.1002 s，9 位小数）；其余 36 行 time 平移 −0.1002 s、mjd 不动（「保 mjd、平移 time」，其中 8 行因曝光中点改正本身重算 time/mjd），新增 2 行按新 T0 计入；行序未动。【红移】旧值 3.1516（GCN 14273）→ 新值 3.1513（Krühler+2015 VoR，宿主发射线光谱 → spec-host）；备查：GCN 14273 z=3.1516、Selsing+2019 z=3.152、Swift/BAT 目录 z=3.1516。【sub_tag】lgrb 按 Swift/BAT 官方目录 t90=290.0±88.1 s（15-350 keV，external/swift_bat summary_burst_durations；GCN 12598 原文一致）。【alias 证据】「GRB 111123A」← GCN 12587 原文用名；「BAT 508319」← external/swift_bat 目录 name_alt。【Gext_corr 检索依据】本源全部命中通告（12587/12589–12598/12613/12615/14273）与三篇文献（Selsing+2019 为 arXiv 接收稿；Krühler+2015、Selsing+2019、Dainotti+2024）全文均无光学/NIR 银河系消光改正声明，仅 GCN 12597 明示 'have not been corrected for the Galactic extinction'（E(B−V)=0.05 mag）→ 相关行 Gext_corr=n；UKSSDC Burst Analyser 官方产品亦为未消光改正观测流量。【测光检索留证】（2026-12-05）仓内 gcn/archive 全文检索命中本源相关 14 篇（另 12659/38159/38178 为其他源误命中；其中 GCN 12659 系 GRB 111210A 误标暴名：其 T0+0.17952 d/MID-UT 与 111210A 触发自洽，所引 GCN 12650/12652 均为 111210A 通告），11 篇含光学/NIR 数值逐篇核对；external/rssgrbag 0 命中、grbsn_webtool 无该事件、uvot_grb 目录无该源；UKSSDC Burst Analyser 官方产品（2026-12-05 下载 uvot_*.qdp）168 点与库内 168 行 1:1 吻合（数值=−2.5lg(Fν[Jy]/3631 Jy)，证实为 AB 星等、Dainotti 目录误标 Vega，逐行改 AB）；SciX/ADS 无 API token（search-limited），开放检索确认 XS-GRB（Selsing+2019，arXiv 接收稿）表1 两点 acquisition 上限 → 补 2 行；另核对 Zafar+2018（arXiv:1807.03597）X-shooter SED 样本：其'GROND 仅 r′ 探测'之说因数值仅见图无表不入库（冲突见待决）；本 PR 补 2 行、置 discard 6 行（5 行转引重复 + 1 行 GCN12587 white 19.6 系 FC 样板句'典型 3σ 限'误抽取——本 FC 实际限 >21.2 已单独入库，19.6 被取代）。【mag_system 口径】BA 168 行按 AB（官方产品零点逐值证实）；GCN12597 的 10 行按 UVOT 出厂惯例推定 Vega（Breeveld+2011，原文未声明）；TNG 3 行按 2MASS 定标推定 Vega；MITSuME（GSC2.3）/GMG、NOT、CrAO（USNO-B1）/Selsing acquisition 行原文未声明系统 → 留空；GROND 行 AB（原文声明）；Keck 行 g=AB、I=Vega（原文声明）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    },
     "params": {
       "alpha": {
         "err": [
@@ -107,14 +115,28 @@
       "source": "bot",
       "title": "New results on the gamma-ray burst variability-luminosity relation",
       "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2015A&A...581A125K,\n       author = {T. Kr{\\\"u}hler and D. Malesani and J. P. U. Fynbo and O. E. Hartoog and J. Hjorth and P. Jakobsson and D. A. Perley and A. Rossi and P. Schady and S. Schulze and L. Kaper and others},\n       title = {GRB hosts through cosmic time - VLT/X-Shooter emission-line spectroscopy of 96 GRB-selected galaxies at 0.1 < z < 3.6},\n       journal = {A&A},\n       year = {2015},\n       volume = {581},\n       pages = {A125},\n       doi = {10.1051/0004-6361/201425561},\n       eprint = {1505.06743},\n       archivePrefix = {arXiv},\n}",
+      "name": "Krühler+2015",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "GRB hosts through cosmic time - VLT/X-Shooter emission-line spectroscopy of 96 GRB-selected galaxies at 0.1 < z < 3.6",
+      "url": "https://doi.org/10.1051/0004-6361/201425561"
+    },
+    {
+      "bibtex": "@ARTICLE{2019A&A...623A92S,\n       author = {J. Selsing and D. Malesani and P. Goldoni and J. P. U. Fynbo and T. Kr{\\\"u}hler and L. A. Antonelli and M. Arabsalmani and J. Bolmer and others},\n       title = {The X-shooter GRB afterglow legacy sample (XS-GRB)},\n       journal = {A&A},\n       year = {2019},\n       volume = {623},\n       pages = {A92},\n       doi = {10.1051/0004-6361/201832835},\n       eprint = {1802.07727},\n       archivePrefix = {arXiv},\n}",
+      "name": "Selsing+2019",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The X-shooter GRB afterglow legacy sample (XS-GRB)",
+      "url": "https://doi.org/10.1051/0004-6361/201832835"
     }
   ],
   "host_galaxy": {
-    "comment": "Krühler+2015: Host emission-line spectroscopy from the X-shooter sample; no per-source redshift uncertainty is stated in the CDS table. Coordinates are J2000 eq_FK5 positions from Simbad via the CDS/VizieR table, not new astrometry measured by this paper. The paper states that fluxes, spectra, and photometry are corrected for Galactic foreground reddening; incidental AB magnitudes therefore have gext_corr=true.\nKrühler+2015: Source access: CDS/VizieR J/A+A/581/A125 plus arXiv HTML for paper-only values and appendices; the A&A full-text route returned 403.\nMerged-field decision: host coordinates taken from Krühler+2015 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Krühler+2015 according to the recency/method priority rule.",
-    "dec": -20.63886,
-    "ra": 154.84542,
+    "comment": "宿主坐标：旧值 154.84542,-20.63886（Krühler+2015 CDS J/A+A/581/A125 表坐标列，其来源标注 'Simbad'——实为继承 Swift/BAT 地面位口径而非本文天测，留档）→ 新值 154.84642,-20.64472（GCN 12593 TNG NIR OT ±0.3″；GCN 14273 Keck 证实该位置源为宿主并将对应体误差精化至 ~0.3″）。红移 3.1513 取 Krühler+2015 VoR CDS 表（宿主发射线光谱，type=nir，未给单源误差）；备查 GCN 14273 z=3.1516（同一 X-shooter 数据初报）。来源访问：CDS/VizieR J/A+A/581/A125（2026-12-05）+ arXiv:1505.06743 HTML；A&A 出版社全文 403（DataDome）。宿主测光区分：lc 中 Keck I=23.55/g=25.83（GCN14273）与 Selsing+2019 acquisition R>24（2013-03-07）为宿主测量，相应行 comment 已标注宿主身份，勿作余辉点使用。",
+    "dec": -20.64472,
+    "ra": 154.84642,
     "redshift": 3.1513,
     "redshift_type": "spec",
-    "source": "Krühler+2015"
+    "source": "Krühler+2015; GCN 14273; GCN 12593"
   }
 }
