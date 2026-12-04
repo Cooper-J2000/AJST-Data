@@ -1,28 +1,39 @@
 {
   "transient_id": "GRB041219A",
-  "alias": [],
-  "ra": 6.108333,
-  "dec": 62.833333,
+  "alias": [
+    "GRB 041219A",
+    "GRB 041219",
+    "Swift 100307",
+    "BAT 100307"
+  ],
+  "ra": 6.11533333,
+  "dec": 62.84263917,
   "T0": "2004-12-19T01:42:18Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 2874 (Swift/BAT on-board trigger 01:42:18 UT)",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Konus-Wind",
-  "redshift": 0.3,
+  "Trigger_Instrument": "INTEGRAL/IBAS",
+  "redshift": 0.31,
   "tag": [
     "grb"
   ],
-  "pos_error": 720.0,
-  "pos_ref": "GCN 2874",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.26,
+  "pos_ref": "Blake+2005 (doi:10.1038/nature03520)",
+  "redshift_type": "phot",
+  "redshift_ref": "Gotz+2011 (doi:10.1111/j.1365-2966.2011.18290.x)",
+  "comment": "身份：INTEGRAL IBAS Alert #2073 触发的长暴（GCN 2866），≠同日 Swift/BAT 的 GRB041219B（15:38:48 UT，GCN 2883）与 GRB041219C（20:30:34 UT，GCN 2886）。T0=Swift/BAT 在轨触发 01:42:18 UT（GCN 2874；多触发仪器秒级差按 Swift 优先）；IBAS 触发 01:42:17 UT（Gotz+2011）与早期值 01:42:54 UT（Blake+2005/GCN 2882）备查，差 ≤1 s/亚秒级 → 不写 T0_offset；Blake+2005 Table S1 时间轴即按本 T0 给出，无需重标。定位：旧值 ra=6.108333, dec=62.833333（pos_ref=GCN 2874，Swift/BAT 地面位 12'，备查）→ 新值取已发表文献 IR 瞬变源（光学/NIR 对应体）天体测量位置 RA=00:24:27.68±0.124\", Dec.=+62:50:33.501\"±0.228\"（Blake+2005 Nature VoR；同值见 GCN 2893 Keck/2MASS 比对；RXTE/ASM 误差框亦含之，GCN 2917）；pos_error=按轴误差平方和折合 0.26\"；来源未标注置信水平 → pos_error_confidence 留空。红移：旧值 0.3 → 0.31，光度红移 z=0.31(+0.54/-0.26)（Gotz+2011 宿主 SED 拟合；1σ 双峰区间 0.1-1.1 与 1.3-1.7）；McBreen+2006 Amati 伪红移 z~0.3（下限）与 Yonetoku z=0.7±0.3 备查。分类：lgrb 依 Swift/BAT 总持续时间 520 s（GCN 2874）、t90=520 s（15-150 keV，external/swiftgrbba）、SPI T90=186 s（20 keV-8 MeV，McBreen+2006），按目录 t90 判 lgrb。触发仪器：旧值 Konus-Wind 备查（Konus 仅观测该源）→ INTEGRAL/IBAS（发现触发）；Swift/BAT 亦于 T0 在轨触发（GCN 2874）。lc 处置：PAIRITEL 190 行（grbLC/Dainotti2024 的 AB 星等转录）按 Blake+2005 Nature VoR Supplementary Table S1（mJy 原始量）整体重录——grbLC 误差列不可从原表复现（如 Ks@433.5s 记 0.0404，按原表 1.03±0.276 mJy 应为 ±0.29 mag）、grbLC 对 45 条负/零流量记录给出不可复现的散布假星等（15.9–21.4，仅 2 条为 21.4），原库导入时该 45 条整体未入库；另有 4 条 F=+0.01 mJy 弱记录被记为 21.4 mag 假星等入库为探测（本 PR 已按原表 0.01±e mJy 重录）。GCN 行逐行改锚：GCN2882/2884/2885/2881 四行旧 time 均带 -17816.512 s 系统偏移（导入缺陷，机制待查，见 PR 说明）；GCN2916 旧 time=84162 s 系 \"01.05 UT\" 误读为 12 月 20 日（应 12 月 21 日 01:03 UT，=47.25 h=170100 s）；GCN2889 行旧 time=98041 s 系 grbLC 错误历元；GCN2876 两行改用原文 UT（旧 2880/5580 s 为舍入 t_burst）；GCN2867/2868 同理取原文 UT；GCN2891 两行取窗口中点。GCN 2870/2872 的 K~15.5 首历元粗估与 Blake Table S1 同源更精数据重复，不另立行。去重：Dainotti2024 目录转引行 5 行 discard=y 并注明重复对象（GCN 2884/2885/2916）；X 射线行 0 行（本库无该源 X 射线行，Swift/XRT 于 T+~5 h 起有观测但未入库，不在审核范围）。新增行：Vestrand+2005 VoR 正文峰值 Rc=18.6±0.1@282.65 s（第 5 曝光中心，由 SI 曝光节律+GCN 2889 起始时刻推得）；GCN 2924 Ic>19.7@780 s。mag_system：GCN 行原文均未声明系统 → 留空+行 comment 注明；WIRC/2MASS 推定 Vega（2MASS 系统惯例）；RAPTOR Rc 与 USNO Ic 推定 Vega（GCN 2871 Landolt BVRcIc 定标）；Blake mJy 行无星等量 → 留空。Gext_corr 全部 n：各来源全文检索无银消改正声明（Blake 的 A(J/H/Ks)=1.6/1.04/0.66 仅用于论文颜色分析、GCN 2916 的 E(B-V)=1.8 与 TAROT Av=1.12 均仅给出消光参考值未声称改正测光；射电行物理不适用）。测光检索（2026-12-05）：仓内 gcn/archive 全文检索 \"041219\" 命中 32 篇（本暴相关 27 篇，其中 15 篇含可用测光/射电数值已逐条入库）；external/rssgrbag 有 4.86GHz 射电峰（已在库，row 保留）；external/grbsn_webtool 无记录；ADS/SciX 通道本次无凭据（见 audit/unverified.tsv 通道级登记，不据此下\"无文献\"结论），文献侧经 Vestrand/Blake/Gotz/McBreen 四文正文与引文交叉覆盖；本 PR 补行 47（Blake 非探测上限 45+Vestrand 峰值+GCN 2924）。别名出处：GRB 041219 ← GCN 2866 等通告原文用名；GRB 041219A ← external/swift_grb 与 external/rssgrbag 官方目录用名；Swift 100307 ← external/swift_grb name_alt；BAT 100307 ← external/swift_bat name_alt。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2005Natur.435..178V,\n       author = {{Vestrand}, W.~T. and {Wozniak}, P.~R. and {Wren}, J.~A. and {Fenimore}, E.~E. and {Sakamoto}, T. and {White}, R.~R. and {Casperson}, D. and {Davis}, H. and {Evans}, S. and {Galassi}, M. and {McGowan}, K.~E. and {Schier}, J.~A. and {Asa}, J.~W. and {Barthelmy}, S.~D. and {Cummings}, J.~R. and {Gehrels}, N. and {Hullinger}, D. and {Krimm}, H.~A. and {Markwardt}, C.~B. and {McLean}, K. and {Palmer}, D. and {Parsons}, A. and {Tueller}, J.},\n        title = \"{A link between prompt optical and prompt {\\ensuremath{\\gamma}}-ray emission in {\\ensuremath{\\gamma}}-ray bursts}\",\n      journal = {\\nat},\n     keywords = {Astrophysics},\n         year = 2005,\n        month = may,\n       volume = {435},\n       number = {7039},\n        pages = {178-180},\n          doi = {10.1038/nature03515},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0503521},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2005Natur.435..178V},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
@@ -39,60 +50,11 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2005Natur.435..181B"
     },
     {
-      "bibtex": "@ARTICLE{2005ApJ...628L..25F,\n       author = {{Fan}, Y.~Z. and {Zhang}, Bing and {Wei}, D.~M.},\n        title = \"{Early Optical-Infrared Emission from GRB 041219a: Neutron-rich Internal Shocks and a Mildly Magnetized External Reverse Shock}\",\n      journal = {\\apjl},\n     keywords = {Gamma Rays: Bursts, ISM: Jets and Outflows, Radiation Mechanisms: Nonthermal, Astrophysics},\n         year = 2005,\n        month = jul,\n       volume = {628},\n       number = {1},\n        pages = {L25-L28},\n          doi = {10.1086/432616},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0504165},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2005ApJ...628L..25F},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Fan+2005",
-      "source": "bot",
-      "title": "Early Optical-Infrared Emission from GRB 041219a: Neutron-rich Internal Shocks and a Mildly Magnetized External Reverse Shock",
-      "url": "https://ui.adsabs.harvard.edu/abs/2005ApJ...628L..25F"
-    },
-    {
-      "bibtex": "@ARTICLE{2006ApJ...646L..25Z,\n       author = {{Zheng}, Zheng and {Lu}, Ye and {Zhao}, Yong-Heng},\n        title = \"{A Comptonization Model for the Prompt Optical and Infrared Emission of GRB 041219A}\",\n      journal = {\\apjl},\n     keywords = {Gamma Rays: Bursts, Radiation Mechanisms: Nonthermal, Astrophysics},\n         year = 2006,\n        month = jul,\n       volume = {646},\n       number = {1},\n        pages = {L25-L28},\n          doi = {10.1086/506608},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0606312},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2006ApJ...646L..25Z},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Zheng+2006",
-      "source": "bot",
-      "title": "A Comptonization Model for the Prompt Optical and Infrared Emission of GRB 041219A",
-      "url": "https://ui.adsabs.harvard.edu/abs/2006ApJ...646L..25Z"
-    },
-    {
       "bibtex": "@ARTICLE{2006A&A...455..433M,\n       author = {{McBreen}, S. and {Hanlon}, L. and {McGlynn}, S. and {McBreen}, B. and {Foley}, S. and {Preece}, R. and {von Kienlin}, A. and {Williams}, O.~R.},\n        title = \"{Observations of the intense and ultra-long burst GRB 041219a with the Germanium spectrometer on INTEGRAL}\",\n      journal = {\\aap},\n     keywords = {gamma-rays: bursts, gamma-rays: observations, Astrophysics},\n         year = 2006,\n        month = aug,\n       volume = {455},\n       number = {2},\n        pages = {433-440},\n          doi = {10.1051/0004-6361:20065203},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0604455},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2006A&A...455..433M},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "McBreen+2006",
       "source": "bot",
       "title": "Observations of the intense and ultra-long burst GRB 041219a with the Germanium spectrometer on INTEGRAL",
       "url": "https://ui.adsabs.harvard.edu/abs/2006A&A...455..433M"
-    },
-    {
-      "bibtex": "@ARTICLE{2006A&A...456..141T,\n       author = {{Tang}, S.~M. and {Zhang}, S.~N.},\n        title = \"{Time lag between prompt optical emission and {\\ensuremath{\\gamma}}-rays in GRBs}\",\n      journal = {\\aap},\n     keywords = {gamma rays: bursts, methods: data analysis, Astrophysics},\n         year = 2006,\n        month = sep,\n       volume = {456},\n       number = {1},\n        pages = {141-143},\n          doi = {10.1051/0004-6361:20065547},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0607004},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2006A&A...456..141T},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Tang+2006",
-      "source": "bot",
-      "title": "Time lag between prompt optical emission and ensuremathgamma-rays in GRBs",
-      "url": "https://ui.adsabs.harvard.edu/abs/2006A&A...456..141T"
-    },
-    {
-      "bibtex": "@ARTICLE{2007MNRAS.374..525W,\n       author = {{Wei}, D.~M.},\n        title = \"{The GRB early optical flashes from internal shocks: application to GRB990123, GRB041219a and GRB060111b}\",\n      journal = {\\mnras},\n     keywords = {radiation mechanisms: non-thermal, ISM: jets and outflows, gamma rays: bursts, Astrophysics},\n         year = 2007,\n        month = jan,\n       volume = {374},\n       number = {2},\n        pages = {525-529},\n          doi = {10.1111/j.1365-2966.2006.11156.x},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0605016},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2007MNRAS.374..525W},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Wei+2007",
-      "source": "bot",
-      "title": "The GRB early optical flashes from internal shocks: application to GRB990123, GRB041219a and GRB060111b",
-      "url": "https://ui.adsabs.harvard.edu/abs/2007MNRAS.374..525W"
-    },
-    {
-      "bibtex": "@ARTICLE{2007ApJS..169...75K,\n       author = {{Kalemci}, E. and {Boggs}, S.~E. and {Kouveliotou}, C. and {Finger}, M. and {Baring}, M.~G.},\n        title = \"{Search for Polarization from the Prompt Gamma-Ray Emission of GRB 041219a with SPI on INTEGRAL}\",\n      journal = {\\apjs},\n     keywords = {Gamma Rays: Bursts, Gamma Rays: Observations, Instrumentation: Polarimeters, Methods: Data Analysis, Polarization, Techniques: Polarimetric, Astrophysics},\n         year = 2007,\n        month = mar,\n       volume = {169},\n       number = {1},\n        pages = {75-82},\n          doi = {10.1086/510676},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0610771},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2007ApJS..169...75K},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Kalemci+2007",
-      "source": "bot",
-      "title": "Search for Polarization from the Prompt Gamma-Ray Emission of GRB 041219a with SPI on INTEGRAL",
-      "url": "https://ui.adsabs.harvard.edu/abs/2007ApJS..169...75K"
-    },
-    {
-      "bibtex": "@ARTICLE{2007A&A...466..895M,\n       author = {{McGlynn}, S. and {Clark}, D.~J. and {Dean}, A.~J. and {Hanlon}, L. and {McBreen}, S. and {Willis}, D.~R. and {McBreen}, B. and {Bird}, A.~J. and {Foley}, S.},\n        title = \"{Polarisation studies of the prompt gamma-ray emission from GRB 041219a using the spectrometer aboard INTEGRAL}\",\n      journal = {\\aap},\n     keywords = {gamma rays: bursts, gamma rays: observations, polarization, Astrophysics},\n         year = 2007,\n        month = may,\n       volume = {466},\n       number = {3},\n        pages = {895-904},\n          doi = {10.1051/0004-6361:20066179},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0702738},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2007A&A...466..895M},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "McGlynn+2007",
-      "source": "bot",
-      "title": "Polarisation studies of the prompt gamma-ray emission from GRB 041219a using the spectrometer aboard INTEGRAL",
-      "url": "https://ui.adsabs.harvard.edu/abs/2007A&A...466..895M"
-    },
-    {
-      "bibtex": "@ARTICLE{2009ApJ...695L.208G,\n       author = {{G{\\\"o}tz}, Diego and {Laurent}, Philippe and {Lebrun}, Fran{\\c{c}}ois and {Daigne}, Fr{\\'e}d{\\'e}ric and {Bo{\\v{s}}njak}, {\\v{Z}}eljka},\n        title = \"{Variable Polarization Measured in the Prompt Emission of GRB 041219A Using IBIS on Board INTEGRAL}\",\n      journal = {\\apjl},\n     keywords = {gamma rays: bursts, gamma rays: observations, polarization, Astrophysics - High Energy Astrophysical Phenomena, Astrophysics - Instrumentation and Methods for Astrophysics},\n         year = 2009,\n        month = apr,\n       volume = {695},\n       number = {2},\n        pages = {L208-L212},\n          doi = {10.1088/0004-637X/695/2/L208},\narchivePrefix = {arXiv},\n       eprint = {0903.1712},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2009ApJ...695L.208G},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Gotz+2009",
-      "source": "bot",
-      "title": "Variable Polarization Measured in the Prompt Emission of GRB 041219A Using IBIS on Board INTEGRAL",
-      "url": "https://ui.adsabs.harvard.edu/abs/2009ApJ...695L.208G"
     },
     {
       "bibtex": "@ARTICLE{2011MNRAS.413.2173G,\n       author = {{G{\\\"o}tz}, D. and {Covino}, S. and {Hasco{\\\"e}t}, R. and {Fernandez-Soto}, A. and {Daigne}, F. and {Mochkovitch}, R. and {Esposito}, P.},\n        title = \"{A detailed spectral study of GRB 041219A and its host galaxy}\",\n      journal = {\\mnras},\n     keywords = {gamma-ray burst: general, gamma-ray burst: individual: GRB 041219A, galaxies: photometry, Astrophysics - High Energy Astrophysical Phenomena, Astrophysics - Cosmology and Nongalactic Astrophysics},\n         year = 2011,\n        month = may,\n       volume = {413},\n       number = {3},\n        pages = {2173-2183},\n          doi = {10.1111/j.1365-2966.2011.18290.x},\narchivePrefix = {arXiv},\n       eprint = {1103.3663},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2011MNRAS.413.2173G},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
@@ -102,26 +64,56 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2011MNRAS.413.2173G"
     },
     {
-      "bibtex": "@ARTICLE{2011PhRvD..83l1301L,\n       author = {{Laurent}, P. and {G{\\\"o}tz}, D. and {Bin{\\'e}truy}, P. and {Covino}, S. and {Fernandez-Soto}, A.},\n        title = \"{Constraints on Lorentz Invariance Violation using integral/IBIS observations of GRB041219A}\",\n      journal = {\\prd},\n     keywords = {98.70.Rz, 11.30.Cp, 95.30.Sf, 95.55.Ka, gamma-ray sources, gamma-ray bursts, Lorentz and Poincare invariance, Relativity and gravitation, X- and gamma-ray telescopes and instrumentation, Astrophysics - High Energy Astrophysical Phenomena, General Relativity and Quantum Cosmology},\n         year = 2011,\n        month = jun,\n       volume = {83},\n       number = {12},\n          eid = {121301},\n        pages = {121301},\n          doi = {10.1103/PhysRevD.83.121301},\narchivePrefix = {arXiv},\n       eprint = {1106.1068},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2011PhRvD..83l1301L},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Laurent+2011",
-      "source": "bot",
-      "title": "Constraints on Lorentz Invariance Violation using integral/IBIS observations of GRB041219A",
-      "url": "https://ui.adsabs.harvard.edu/abs/2011PhRvD..83l1301L"
-    },
-    {
-      "bibtex": "@ARTICLE{2014ApJ...783...30C,\n       author = {{Chang}, Zhe and {Lin}, Hai-Nan and {Jiang}, Yunguo},\n        title = \"{Gamma-Ray Burst Polarization via Compton Scattering Process}\",\n      journal = {\\apj},\n     keywords = {polarization, radiation mechanisms: non-thermal, scattering, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2014,\n        month = mar,\n       volume = {783},\n       number = {1},\n          eid = {30},\n        pages = {30},\n          doi = {10.1088/0004-637X/783/1/30},\narchivePrefix = {arXiv},\n       eprint = {1311.4313},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2014ApJ...783...30C},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Chang+2014",
-      "source": "bot",
-      "title": "Gamma-Ray Burst Polarization via Compton Scattering Process",
-      "url": "https://ui.adsabs.harvard.edu/abs/2014ApJ...783...30C"
-    },
-    {
       "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
       "name": "Dainotti+2024",
       "source": "bot",
       "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
       "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2012ApJ...746..156C,\n       author = {{Chandra}, Poonam and {Frail}, Dale A.},\n        title = \"{A Radio-selected Sample of Long Gamma-Ray Burst Afterglows}\",\n      journal = {\\apj},\n         year = 2012,\n        month = feb,\n       volume = {746},\n          eid = {156},\n        pages = {156},\n          doi = {10.1088/0004-637X/746/2/156},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2012ApJ...746..156C},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Chandra & Frail 2012",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A Radio-selected Sample of Long Gamma-Ray Burst Afterglows",
+      "url": "https://ui.adsabs.harvard.edu/abs/2012ApJ...746..156C"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "ra": 6.115,
+    "dec": 62.842639,
+    "redshift": 0.31,
+    "redshift_type": "phot",
+    "photometry": [
+      {
+        "band": "Y",
+        "mag": 22.16,
+        "mag_err": 0.35,
+        "mag_sys": "Vega",
+        "source": "Gotz+2011"
+      },
+      {
+        "band": "J",
+        "mag": 20.81,
+        "mag_err": 0.2,
+        "mag_sys": "Vega",
+        "source": "Gotz+2011"
+      },
+      {
+        "band": "H",
+        "mag": 19.73,
+        "mag_err": 0.17,
+        "mag_sys": "Vega",
+        "source": "Gotz+2011"
+      },
+      {
+        "band": "Ks",
+        "mag": 18.86,
+        "mag_err": 0.12,
+        "mag_sys": "Vega",
+        "source": "Gotz+2011"
+      }
+    ],
+    "comment": "Gotz+2011 于 IR 闪位置识别宿主（Object 3，CFHT/WIRCam YJHKs，Table 2；R.A.=00h24m27.6s Dec.=+62d50'33.5\"）。YJHKs 为 Vega-based Johnson 星等、未做银消改正（原文引 Schlegel E(B-V)=1.858, A_V=5.76）。光度红移 z=0.31(+0.54/-0.26)，1σ 区间双峰 0.1-1.1 与 1.3-1.7；不规则星系，M~5e9 Msun。GCN 2893 曾报 IRT 位于一暗弱致密源南南西 2.5″（即候选在 IRT 北北东 2.5″）处；Gotz+2011 色检验排除 Object 1/2。",
+    "source": "Gotz+2011 (doi:10.1111/j.1365-2966.2011.18290.x)"
+  }
 }
