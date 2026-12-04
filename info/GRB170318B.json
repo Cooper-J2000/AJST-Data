@@ -1,28 +1,38 @@
 {
   "transient_id": "GRB170318B",
-  "alias": [],
-  "ra": 284.30606,
-  "dec": 6.29833,
-  "T0": "2017-03-18T15:27:52Z",
-  "T0_ref": null,
+  "alias": [
+    "Swift 743086",
+    "Fermi bn170318644"
+  ],
+  "ra": 284.30611,
+  "dec": 6.29924,
+  "T0": "2017-03-18T15:27:52.554820Z",
+  "T0_ref": "GCN 20908（Swift/BAT 触发通告：15:27:52 UT，trigger=743086）＋external/swift_bat 目录快照（trigger_time=2017-03-18T15:27:52.554820Z）；Fermi/GBM（trigger 511543678/bn170318644）15:27:53.088Z（external/fermi_gbm 快照；GCN 20913 原文 15:27:53.09 UT）互证；按 §3.2/§3.8 以触发仪器 Swift 的亚秒值为准（原库整秒值 15:27:52Z 与之整数秒一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 1.9,
-  "pos_ref": "GCN 20910",
+  "pos_ref": "GCN 20910（Enhanced Swift-XRT position：RA,Dec=284.30611,+6.29924，1.9 arcsec radius, 90% confidence）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "【审核记录（2026-12-04，Rusty-Harpoon@Zcode(A)）】1) 身份与探测：GRB 170318B＝Swift/BAT trigger 743086（GCN 20908，BAT 板上位 RA,Dec=284.279,+6.269±3′）、Fermi/GBM trigger 511543678/bn170318644（GCN 20913）、Swift-XRT 确认衰减 X 射线源（GCN 20908 快速位→20910 增强位→20918 精析）；同日 GRB 170318A（trigger 743065，12:11:56 UT，RA,Dec≈305.7,+28.4，GCN 20904）为另一事件：两暴触发相差 11756 s、位置相距约 30°，本次审核据此划界并修正了 ETL 的跨事件历元污染（见 lc 行 comment 与 PR）。2) T0：取 Swift/BAT 触发 15:27:52.554820Z（GCN 20908 整秒＋external/swift_bat 亚秒；GBM 15:27:53.088Z 互证；快照差 ≥60 ms 备查：GCN 整秒 vs 目录 +554.820 ms、GBM−BAT=+533 ms）；原 bot 标记 t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」已改写（原件存此备查）。3) 定位：旧值 ra=284.30606, dec=6.29833 系 GCN 20908 快速 XRT 位（3.7″, 90%），而原库 pos_error=1.9/pos_ref 已指 GCN 20910（pos_ref 错配）；改取 GCN 20910 增强位 ra=284.30611, dec=6.29924（1.9″ radius, 90% confidence，pos_error_confidence=90 按原文）；无已发表光学/NIR/射电对应体（UVOT/RATIR/AMI 均仅 3σ 上限），按定位优先级取 XRT enhanced；BAT 地面位 284.229,+6.335（GCN 20923，3.7′）备查。4) T90/分类：t90=1.072±0.222 s（15-350 keV，external/swift_bat 快照）、t90=4.096±2.319 s（50-300 keV，external/fermi_gbm 快照；GCN 20913 原文「T90 of about 4 s」同量级）、GCN 20908「single peak, duration about 3 sec」；但 GCN 20923 refined 分析给 t90=160.0±35.8 s 且内部自洽于伪影（1-sec 峰值光子流量 0.1±0.1 ph cm^-2 s^-1≈非探测、地面位 284.229,+6.335±3.7′ 与 XRT 位角距 5.07′ 超出其 90% 误差圈），疑系 batgrbproduct 在错误时间窗上运行（与 lc 的 170318A 历元误植同类）；来源冲突按 §3.9 sub_tag 留空待决（建议值 sgrb）。5) lc 历元更正：原库全部 19 行 time 系以同日 GRB170318A 触发 12:11:56 UT 为历元（=原文起点+11756 s）且未取窗口中点，mjd 由污染 time 推出连带失真；现按 GCN 20919（UVOT 窗口起止取中点、time_err=半宽）、GCN 20921（RATIR 窗口 19.76–20.76 h 取中点）、GCN 20957（AMI 小数日时刻）重算 time 并 mjd=T0+time（7 位小数）；行数 19→19、行序未动、数值列未动。6) 检索留证（2026-12-04）：SciX API（api.scixplorer.org，title:/abs:/full: \"GRB 170318B\"）仅命中 9 篇 GCN 通告（20908/20909/20910/20913/20918/20919/20921/20923/20957），未见任何研究论文（Anderson+2018 的 AMI 15.7GHz GRB 目录仅含 2015-06 前观测、不含本源）；仓内 gcn/archive 全文检索同 9 篇，external/rssgrbag、grbsn_webtool、uvot_grb 无本源记录；articles[] 留空（未使用任何研究文章）；红移无任何文献测定，保持 null。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_trigger_gcn20908_catalog",
+    "t0_note": "T0=Swift/BAT 触发 2017-03-18T15:27:52.554820Z（GCN 20908＋external/swift_bat 亚秒快照，GBM 互证）；原 bot 值 t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」已改写，原件保留于 info.comment 第 2 条",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
   },
   "articles": [],
   "host_galaxy": null
