@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB140108A",
-  "alias": [],
-  "ra": 325.129,
-  "dec": 58.749,
+  "alias": [
+    "GRB 140108A",
+    "BAT 583338",
+    "GRB140108721"
+  ],
+  "ra": 325.11154,
+  "dec": 58.74483,
   "T0": "2014-01-08T17:18:42Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 15699（Swift/BAT 触发通告：At 17:18:42 UT BAT triggered and located GRB 140108A, trigger=583338）；external/swift_bat trigger_time=2014-01-08T17:18:42.52Z、external/fermi_gbm 17:18:42.988Z（GCN 15709）亚秒互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,52 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.8,
-  "pos_ref": "GCN 15705",
+  "pos_error": 1.0,
+  "pos_ref": "Ershova+2020（Astronomy Reports 64, 126，DOI 10.1134/S1063772920020018）Table 20 光学对应体坐标 21:40:26.77 +58:44:41.4（J2000），原测 MASTER-II（GCN 15701 原文 Error=±1 arcsec sigma）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。审核（Rusty-Harpoon@Zcode(A)，2026-12-04）。① 定位修正：原 ra/dec=325.129/58.749 实为 BAT 地面位（GCN 15710，1.0′ radius 90% containment），与原 pos_ref=GCN 15705 不符；按《数据审核提示词》§3.1 改用已发表光学对应体坐标：Ershova+2020 Table 20 给 OT R.A.,Dec(2000)=21:40:26.77 +58:44:41.4（=325.11154, 58.74483），即 MASTER-II 原测（GCN 15701 原文 Error=±1 arcsec sigma → pos_error=1.0″、pos_error_confidence=1sigma）。备查并列：GCN 15705 XRT enhanced 325.11211,+58.74464 ±1.8″（90% confidence，旧 pos_ref）；external/swift_xrt_live（2026-07-21 快照）325.11201,58.74448 ±2.0″（90%）；external/swiftgrbba xrt 325.11229,58.74442 ±1.4″；GCN 15744 AZT-33IK 精化 21:40:26.75 +58:44:41.3 ±0.4″/坐标（仅通告）；GCN 15703 D50 21:40:26.813 +58:44:40.17 ±1″——均在误差内一致。② T0：维持 bot 原值 2014-01-08T17:18:42Z=Swift/BAT 触发时刻（GCN 15699），非观测窗口；GBM 触发 17:18:42.99 UT（GCN 15709，亚秒差按触发仪器 Swift 取整秒）；swift_bat 快照 17:18:42.52Z；Fermi 目录 GRB140108721 trigger_time 17:18:42.988Z；无 T0_offset；T0 未改动，10keV X 射线行（279 行）时间轴无需平移、逐行未动。③ 别名：GRB 140108A 为 Swift 通告原文用名（GCN 15699，external/swift_bat name 同值）；BAT 583338 见 external/swift_bat name_alt；GRB140108721 为 Fermi/GBM 触发名（external/fermi_gbm name_alt；GCN 15709 原文 trigger 410894325/140108721，原文用名）。④ 分类：t90=94±4 s（Swift/BAT refined 15-150 keV，GCN 15718 更正 15717；GCN 15710 初值 97.8±3.3 s 15-350 keV；external/swift_bat t90=95.2±3.2 s）→ 按 GCN t90 判 lgrb；GBM t90≈95 s（50-300 keV，GCN 15709）、external/fermi_gbm t90=91.4±2.4 s；Suzaku/WAM t90≈90 s（GCN 15723），一致。⑤ 物理量备查（不参与判定）：BAT fluence (7.0±0.2)e-6 erg/cm2 15-150 keV（GCN 15718 更正 15717 之 7.0e-7 笔误；15710 原值 6.3e-6）；GBM fluence (1.905±0.069)e-5 erg/cm2 10-1000 keV、Epeak=240±23 keV、1 s 峰值流量 10.3±0.3 ph/cm2/s（GCN 15709；external/fermi_gbm CPL Epeak=360±36 keV、fluence 1.97e-5）；Suzaku/WAM fluence 1.19(+0.12/−0.50)e-5 erg/cm2 与 Epeak=427(+137/−72) keV（100-1000 keV，GCN 15723）；XRT 0.3-10 keV 谱 N_H=9.3(+1.3,−1.2)e21 cm-2、银前景 7.0e21（GCN 15706）；银道坐标 b≈+4.55°，方向 E(B−V)=1.00（GCN 15708 引 Schlegel+1998）。红移无实测：Ruffini+2014（GCN 15707）按 IGC 范式理论估计 z=0.6±0.1（非实测，不入 redshift 字段，备查）。Ershova+2020 Table 20 本暴行 m_OT=16.7（MASTER 检出星等，无时间锚，不入 lc，备查）；其首帧上限 P 17.0(10 s) 与 GCN 15701 同值，已按 GCN 15701 入库。⑥ 测光检索留证（2026-12-04）：仓内 gcn/archive 全文检索命中 18 篇（GCN 15699-15744，全文读毕），含光学数值 8 篇（15701/15702/15703/15704/15708/15713/15727/15744）；external/rssgrbag（Chandra & Frail 2012）、grbsn_webtool 无本源记录；external/uvot_grb、swift_xrt_live 为目录级参数无光变表。外部：OpenAlex 检索 \"GRB 140108A\" 命中 40 条 = 16 篇 GCN + 样本类文章（X 射线耀发/瞬时谱样本 ApJL 824 L16、ApJS 225 17、ApJ 862 115、ApJ 883 97、MNRAS 505 1367、ApJ 846 137 等，均无本暴光学测光），光学仅 Ershova+2020（Table 20 行已逐值核对）；gt-crust 2019 七暴文（DOI 10.5800/gt-2019-10-3-0431）核对页面不含本暴；无 ADS/SciX token，未做 ADS 全文检索。共补 5 行（MASTER 两站首帧上限、AZT-33IK 峰值检出、CAHA I 检出、Konkoly 共加合检出），UVOT 8 行改按 §3.8 窗口中点口径并补 mag_system，AZT-33IK 上限行改用原文中点时刻；X 射线行未动。Gext_corr：全部 n——GCN 15708 原文明示未改正（not corrected，E(B−V)=1.00），其余各通告全文检索均无银消改正声明。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "1sigma",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
+  },
+  "articles": [
+    {
+      "name": "Ershova+2020",
+      "url": "https://doi.org/10.1134/S1063772920020018",
+      "title": "Early Optical Observations of Gamma-Ray Bursts Compared with Their Gamma- and X-Ray Characteristics Using a MASTER Global Network of Robotic Telescopes from Lomonosov Moscow State University",
+      "bibtex": "@ARTICLE{2020ARep...64..126E,\n       author = {Ershova, O. A. and Lipunov, V. M. and Gorbovskoy, E. S. and Tyurina, N. V. and Kornilov, V. G. and Zimnukhov, D. S. and Gabovich, A. and Gress, O. A. and Budnev, N. M. and Yurkov, V. V. and Vladimirov, V. V. and Kuznetsov, A. S. and Balanutsa, P. V. and Rebolo, R. and Serra-Ricart, M. and Buckley, D. and Podesta, R. and Levato, H. and Lopez, C. and Podesta, F. and Francile, C. and Mallamaci, C. and Yazev, S. A. and Vlasenko, D. M. and Tlatov, A. and Senik, V. and Grinshpun, V. and Chasovnikov, A. and Topolev, V. and Pozdnyakov, A. and Zhirkov, K. and Kuvshinov, D. and Balakin, F.},\n       title = {Early Optical Observations of Gamma-Ray Bursts Compared with Their Gamma- and X-Ray Characteristics Using a MASTER Global Network of Robotic Telescopes from Lomonosov Moscow State University},\n       journal = {Astronomy Reports},\n       year = 2020,\n       volume = 64,\n       pages = {126},\n       doi = {10.1134/S1063772920020018}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Breeveld+2011",
+      "url": "https://doi.org/10.1063/1.3621807",
+      "title": "An Updated Ultraviolet Calibration for the Swift/UVOT",
+      "bibtex": "@ARTICLE{2011AIPC.1358..373B,\n       author = {Breeveld, A. A. and Landsman, W. and Holland, S. T. and Roming, P. and Kuin, N. P. M. and Page, M. J. and McEnery, J. E. and Racusin, J. L. and Gehrels, N.},\n       title = {An Updated Ultraviolet Calibration for the Swift/UVOT},\n       journal = {AIP Conference Proceedings},\n       year = 2011,\n       volume = 64,\n       pages = {373},\n       doi = {10.1063/1.3621807}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Goad+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20078436",
+      "title": "Accurate early positions for Swift GRBs: enhancing X-ray positions with UVOT astrometry",
+      "bibtex": "@ARTICLE{2007A%26A...476.1401G,\n       author = {Goad, M. R. and Tyler, L. G. and Beardmore, A. P. and Evans, P. A. and Rosen, S. R. and Osborne, J. P. and Starling, R. L. C. and Marshall, F. E. and Yershov, V. and Burrows, D. N. and Gehrels, N. and Roming, P. W. A. and Moretti, A. and Capalbi, M. and Hill, J. E. and Kennea, J. and Koch, S. and Vanden Berk, D.},\n       title = {Accurate early positions for Swift GRBs: enhancing X-ray positions with UVOT astrometry},\n       journal = {Astronomy & Astrophysics},\n       year = 2007,\n       volume = 476,\n       pages = {1401},\n       doi = {10.1051/0004-6361:20078436}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "bibtex": "@ARTICLE{2009MNRAS.397.1177E,\n       author = {Evans, P. A. and Beardmore, A. P. and Page, K. L. and Osborne, J. P. and O'Brien, P. T. and Willingale, R. and Starling, R. L. C. and Burrows, D. N. and Godet, O. and Vetere, L. and Racusin, J. and Goad, M. R. and Wiersema, K. and Angelini, L. and Capalbi, M. and Chincarini, G. and Gehrels, N. and Kennea, J. A. and Margutti, R. and Morris, D. C. and Mountford, C. J. and Pagani, C. and Perri, M. and Romano, P. and Tanvir, N.},\n       title = {Methods and results of an automatic analysis of a complete sample of                     Swift                     -XRT observations of GRBs},\n       journal = {Monthly Notices of the Royal Astronomical Society},\n       year = 2009,\n       volume = 397,\n       pages = {1177},\n       doi = {10.1111/j.1365-2966.2009.14913.x}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
