@@ -1,10 +1,16 @@
 {
   "transient_id": "GRB201216C",
-  "alias": [],
-  "ra": 16.358333,
-  "dec": 16.533333,
-  "T0": "2020-12-16T23:07:25Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 201216C",
+    "GRB201216963",
+    "bn201216963",
+    "GRB201216.96",
+    "BAT 1013243"
+  ],
+  "ra": 16.37032,
+  "dec": 16.51612,
+  "T0": "2020-12-16T23:07:25.754Z",
+  "T0_ref": "GCN 29073（Fermi/GBM 触发 2020-12-16 23:07:25.75 UT，trigger 201216963）；FERMIGBRST 官方目录 trigger_time=2020-12-16T23:07:25.754Z（external/fermi_gbm）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -14,14 +20,14 @@
   ],
   "pos_error": 1.6,
   "pos_ref": "GCN 29067",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 29077（VLT/X-shooter，Vielfaure et al.，Ca II H&K z=1.10）",
+  "comment": "身份核验：Fermi/GBM 触发 23:07:25.75 UT（GCN 29073，trigger 201216963/MET 629852850；GCN 29063；FERMIGBRST 目录 trigger_time=23:07:25.754Z，external/fermi_gbm，t90=29.9525±0.572433 s、50–300 keV），Swift/BAT 亦触发（GCN 29061，trigger 1013243，23:07:31.72 UT，external/swift_bat，t90=48±16 s、15–350 keV），另有 Konus-Wind（GCN 29084，23:07:28.844）、AstroSat CZTI（GCN 29074）、MAGIC VHE 探测（GCN 29075）与 VLT/XRT/光学对应体互证（GCN 29064/29066/29067；Rhodes+2022、Ror+2023）。T0 取触发仪器（Fermi/GBM）官方值的亚秒精度；Swift/BAT 23:07:31.72 为另一仪器自身触发时刻，不构成 T0_offset（无 >1 s 证据）。定位：原 ra/dec=16.358333/16.533333 实为 Swift/BAT 星上位（GCN 29061，3′ radius 90%），与 pos_ref 所引 GCN 29067 不符，现按定位优先级改用 Swift-XRT enhanced 位 RA,Dec=16.37032,+16.51612（1.6″ radius, 90% confidence，故 pos_error_confidence=90）；已查 Rhodes+2022、Ror+2023、Abe+2024(MAGIC) 未见已发表的光学对应体天体测量坐标，VLT 光学位 RA 01:05:28.98 Dec +16:31:00.0（GCN 29066，通告级）列此备查。红移 z=1.1：VLT/X-shooter Ca II H&K（GCN 29077，Vielfaure et al.，单双线暂定但作者判断多为 GRB 自身吸收），redshift_type=spec；Rhodes+2022、Konus（GCN 29084）、MAGIC（Abe+2024）均按 z=1.1 采用。alias 证据：GRB 201216C←GCN 29061 原文用名；GRB201216963/bn201216963←FERMIGBRST 官方目录 trigger name（external/fermi_gbm name_alt，GCN 29063 原文 trigger 201216963）；GRB201216.96←GCN 29062 MASTER 原文用名（Swift GRB201216.96）；BAT 1013243←external/swift_bat 官方目录 name_alt（trigger 1013243）。sub_tag=lgrb 依据：按目录 t90 判 lgrb/sgrb，t90=29.9525±0.572433 s（FERMIGBRST 50–300 keV，external/fermi_gbm）；GCN 29073 亦报 T90≈29.9 s 且 GBM 团队称 likely LONG GRB。测光检索（2026-12-04/05）：仓内 gcn/archive 全文检索（GRB201216C / 1013243 / 629852850 / 201216.96）命中 21 篇通告（29068 为 Baksan 201216.94 另一暴、正文零涉及），其中 6 篇含光学测光或上限（29062/29066/29071/29085/29210/29674；29070 仅模型外推 r~24.6 不入库）；external/rssgrbag 0 行、external/grbsn_webtool 无 201216 目录；网检命中的已发表文献 Ror+2023（表 B9 FRAM 11 行）与 Rhodes+2022（表 1 射电 13 行）全部入库，Abe+2024 无新增表 → 补 15 行（LT 1、MASTER-Tavrida 1、射电 13）。宿主星系：无已确认宿主探测记录（Rhodes+2022 未给宿主坐标/测光），host_galaxy 保持 null。发现 X 射线（Swift-XRT/Burst Analyser）与 VHE γ 射线数据（GCN 29074/29075/29076/29086、Abe+2024）：band 车道不收、暂不处理，未入库。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -64,9 +70,21 @@
         "v": 0.208
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
   },
   "articles": [
+    {
+      "bibtex": "@ARTICLE{2023ApJ...942...34R,\n       author = {{Ror}, Amit Kumar and {Gupta}, Rahul and {Jel{\\'i}nek}, Martin and {Pandey}, Shashi Bhushan and {Castro-Tirado}, A.~J. and {Hu}, Y.-D. and {Male{\\v{n}}{\\'a}kov{\\'a}}, Al{\\v{z}}b{\\v{e}}ta and {{\\v{S}}trobl}, Jan and {Th{\\\"o}ne}, Christina C. and {Hudec}, Ren{\\'e} and {Karpov}, Sergey and {Kumar}, Amit and {Aryan}, A. and {Oates}, S.~R. and {Fern{\\'a}ndez-Garc{\\'i}a}, E. and {P{\\'e}rez del Pulgar}, C. and {Caballero-Garc{\\'i}a}, M.~D. and {Castell{\\'o}n}, A. and {Carrasco-Garc{\\'i}a}, I. and {P{\\'e}rez-Garc{\\'i}a}, I. and {Reina Terol}, A.~J. and {Rendon}, F.},\n        title = \"{Prompt Emission and Early Optical Afterglow of Very-high-energy Detected GRB 201015A and GRB 201216C: Onset of the External Forward Shock}\",\n      journal = {\\apj},\n         year = 2023,\n        month = jan,\n       volume = {942},\n          eid = {34},\n        pages = {34},\n          doi = {10.3847/1538-4357/aca414},\narchivePrefix = {arXiv},\n       eprint = {2211.10036},\n primaryClass = {astro-ph.HE}\n}",
+      "name": "Ror+2023",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Prompt Emission and Early Optical Afterglow of Very-high-energy Detected GRB 201015A and GRB 201216C: Onset of the External Forward Shock",
+      "url": "https://doi.org/10.3847/1538-4357/aca414"
+    },
     {
       "bibtex": "@ARTICLE{2022MNRAS.513.1895R,\n       author = {{Rhodes}, L. and {van der Horst}, A.~J. and {Fender}, R. and {Aguilera-Dena}, D.~R. and {Bright}, J.~S. and {Vergani}, S. and {Williams}, D.~R.~A.},\n        title = \"{Jet-cocoon geometry in the optically dark, very high energy gamma-ray burst 201216C}\",\n      journal = {\\mnras},\n     keywords = {gamma-ray burst: individual: GRB 201216C, ISM: dust, extinction, radio continuum: transients, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2022,\n        month = jun,\n       volume = {513},\n       number = {2},\n        pages = {1895-1909},\n          doi = {10.1093/mnras/stac1057},\narchivePrefix = {arXiv},\n       eprint = {2204.05811},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2022MNRAS.513.1895R},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Rhodes+2022",
