@@ -1,22 +1,26 @@
 {
   "transient_id": "GRB051111A",
-  "alias": [],
-  "ra": 348.158333,
-  "dec": 18.333333,
+  "alias": [
+    "GRB 051111",
+    "GRB 051111A",
+    "BAT 163438"
+  ],
+  "ra": 348.1382,
+  "dec": 18.374666,
   "T0": "2005-11-11T05:59:41Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "T0_ref": "GCN 4248（At 05:59:41 UT, Swift-BAT triggered, trigger=163438）；Swift/BAT 官方目录 trigger_time=2005-11-11T05:59:41.478720Z、Guidorzi+2007 t_trig=21581.312 SOD（05:59:41.312）、Butler+2006 05:59:41.4 备查",
+  "T0_offset": -7.17,
+  "T0_offset_ref": "Butler+2006（ApJ 652, 1390; DOI 10.1086/508624）§3.2：wavelet 分析得爆发起点早于 BAT 触发 7.17 s；另两库值并列备查：Swift/BAT 官方目录 T100_start=-11.312 s（external/swift_bat summary_burst_durations.txt，trigger 163438）、Guidorzi+2007 图 1 说明 onset 8 s before trigger（t_trig=21573.312 SOD）——三源分歧 ≥60 ms，取 Butler 值、余值备查（2026-12-05 R2 复核补记）",
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 1.55,
+  "redshift": 1.54948,
   "tag": [
     "grb"
   ],
-  "pos_error": 180.0,
-  "pos_ref": "GCN 4248",
-  "redshift_type": null,
-  "redshift_ref": "GCN 4255",
-  "comment": null,
+  "pos_error": 0.5,
+  "pos_ref": "Roming+2017（ApJS 228, 13）grb-cat 目录（=GCN 4250 FTN / GCN 4263 UVOT 光学对应体位 23:12:33.17 +18:22:28.80）",
+  "redshift_type": "spec",
+  "redshift_ref": "Penprase+2006（ApJ 646, 358; DOI 10.1086/504678）",
+  "comment": "定位（2026-12-05 审核，按光学对应体优先级）：旧值 ra=348.158333 dec=18.333333 系 MPE Greiner 目录 X 射线位（23h12m38s +18°20′ ±4′），原 pos_ref 误标 GCN 4248（其 on-board 位实为 RA 348.157 Dec +18.367 ±3′ 90%）；新值取 Roming+2017（ApJS 228, 13）grb-cat 目录 RA 348.1382 Dec 18.374666 ±0.5″，与 GCN 4250（FTN 23:12:33.17 +18:22:28.80 J2000）及 GCN 4263（UVOT 同位）一致；备查：GCN 4261 XRT refined 23:12:33.362 +18:22:29.535 ±3.5″（90%）、Evans+2009 enhanced 348.13783/18.37461 ±1.5″（external/swiftgrbba 快照）；Roming+2017 目录 POS_ERR 未标注置信水平，故 pos_error_confidence 留空。红移链：GCN 4255 z=1.55（Keck HIRES）→ GCN 4271 z=1.54948±0.00001 → Penprase+2006（VoR）z=1.54948±0.00001，采纳 VoR，type=spec。t90=47±1 s（GCN 4260 refined，15–350 keV），按通告 t90 判 lgrb；Swift/BAT 目录 t90=64±16 s、external/swiftgrbba 46.1 s、Suzaku WAM 31 s（GCN 4299）备查。alias 证据串：「GRB 051111」← GCN 4248 原文用名 GRB051111（GCN 4260 同）；「GRB 051111A」← GCN 4247 原文用名（GCN 4258 同）；「BAT 163438」← Swift/BAT 官方目录（external/swift_bat 快照 name_alt；external/konus_wind 快照同）。测光检索（2026-12-05）：仓内 gcn/archive 全文命中 24 篇（其中 13 篇含本源测光数值：GCN 4247/4250/4251/4252/4254/4256/4257/4258/4263/4267/4270/4298/4307）；external/rssgrbag 0 命中；external/grbsn_webtool 0 命中；GCN 站与 archive 同集；文献实取核对：Butler+2006（ApJ 652,1390）、Guidorzi+2007（A&A 463,539）、Kann+2010（ApJ 720,1513 附录表）、Penprase+2006、Roming+2017（ApJS 228,13 NOC 库 MAST hlsp_uvotgrb v1）、Dainotti+2024（MNRAS 533,4023 数据发行 grbLC 仓库）→ 本 PR 补 37 行（FTN 32 + GCN 4263 V + GCN 4307 B 上限 + Butler UVOT VBU 3）、弃用 19 行（9 行转引重复/误标 + 10 行 NOC 伪星等）。X 射线行 33 行（band=10keV，UKSSDC Swift Burst Analyser）未动；T0 未改、全表 mjd=T0+time 自洽。待决：FTN 行 instrument=MuSCAT3 为 grbLC 时代错置（2005 年 FTN 无此仪器），按 B20-22 惯例未改。",
   "sub_tag": [
     "lgrb"
   ],
@@ -92,15 +96,20 @@
         "v": 0.123
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-05"
+    }
   },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution},\n       journal = {Monthly Notices of the Royal Astronomical Society},\n       year = {2024},\n       volume = {533},\n       pages = {4023},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D/abstract},\n}",
       "name": "Dainotti+2024",
       "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "title": "An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D/abstract"
     },
     {
       "bibtex": "@ARTICLE{2021ApJ...908...83T,\n       author = {A. Tsvetkova and D. Frederiks and D. Svinkin and R. Aptekar and T. L. Cline and S. Golenetskii and K. Hurley and A. Lysenko and A. Ridnaia and M. Ulanov},\n       title = {The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT},\n       journal = {ApJ 908 83 (2021)},\n       year = {2021},\n       doi = {10.3847/1538-4357/abd569},\n       eprint = {2012.14849},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract},\n}",
@@ -117,18 +126,39 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
     },
     {
-      "bibtex": "@ARTICLE{2006ApJ...646..358P,\n       author = {B. E. Penprase and E. Berger and D. B. Fox and S. R. Kulkarni and S. Kadish and L. Kerber and E. Ofek and M. Kasliwal and G. Hill and B. Schaefer and M. Reed},\n       title = {Spectroscopy of GRB 051111 at z=1.54948: Kinematics and Elemental Abundances of the GRB Environment and Host Galaxy},\n       journal = {Astrophys.J.646:358-368,2006},\n       year = {2005},\n       doi = {10.1086/504678},\n       eprint = {astro-ph/0512340},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2006ApJ...646..358P/abstract},\n}",
-      "name": "Penprase+2005",
-      "source": "bot",
+      "bibtex": "@ARTICLE{2006ApJ...646..358P,\n       author = {B. E. Penprase and E. Berger and D. B. Fox and S. R. Kulkarni and S. Kadish and L. Kerber and E. Ofek and M. Kasliwal and G. Hill and B. Schaefer and M. Reed},\n       title = {Spectroscopy of GRB 051111 at z=1.54948: Kinematics and Elemental Abundances of the GRB Environment and Host Galaxy},\n       journal = {Astrophys.J.646:358-368,2006},\n       year = {2006},\n       doi = {10.1086/504678},\n       eprint = {astro-ph/0512340},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2006ApJ...646..358P/abstract},\n}",
+      "name": "Penprase+2006",
+      "source": "Rusty-Harpoon@Zcode(A)",
       "title": "Spectroscopy of GRB 051111 at z=1.54948: Kinematics and Elemental Abundances of the GRB Environment and Host Galaxy",
-      "url": "https://ui.adsabs.harvard.edu/abs/2006ApJ...646..358P/abstract"
+      "url": "https://doi.org/10.1086/504678"
     },
     {
-      "bibtex": "@ARTICLE{2005astro2280B,\n       author = {E. Berger and B. E. Penprase and D. B. Fox and S. R. Kulkarni and G. Hill and B. Schaefer and M. Reed},\n       title = {Fine-Structure FeII and SiII Absorption in the Spectrum of GRB 051111: Implications for the Burst Environment},\n       journal = {arXiv e-prints},\n       year = {2005},\n       eprint = {astro-ph/0512280},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2005astro2280B/abstract},\n}",
-      "name": "Berger+2005",
-      "source": "bot",
-      "title": "Fine-Structure FeII and SiII Absorption in the Spectrum of GRB 051111: Implications for the Burst Environment",
-      "url": "https://ui.adsabs.harvard.edu/abs/2005astro2280B/abstract"
+      "bibtex": "@ARTICLE{2006ApJ...652.1390B,\n       author = {N. R. Butler and W. Li and D. Perley and J. X. Prochaska and J. S. Bloom and others},\n       title = {When Do Internal Shocks End and External Shocks Begin? Early-Time Broadband Modelling of GRB 051111},\n       journal = {ApJ 652, 1390-1399 (2006)},\n       year = {2006},\n       doi = {10.1086/508624},\n       eprint = {astro-ph/0606763},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2006ApJ...652.1390B/abstract},\n}",
+      "name": "Butler+2006",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "When Do Internal Shocks End and External Shocks Begin? Early-Time Broadband Modelling of GRB 051111",
+      "url": "https://doi.org/10.1086/508624"
+    },
+    {
+      "bibtex": "@ARTICLE{2007A&A...463..539G,\n       author = {C. Guidorzi and A. Gomboc and S. Kobayashi and others},\n       title = {The circumburst environment of a FRED GRB: study of the prompt emission and X-ray/optical afterglow of GRB 051111},\n       journal = {A&A 463, 539-550 (2007)},\n       year = {2007},\n       doi = {10.1051/0004-6361:20065974},\n       eprint = {astro-ph/0611732},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2007A%26A...463..539G/abstract},\n}",
+      "name": "Guidorzi+2007",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The circumburst environment of a FRED GRB: study of the prompt emission and X-ray/optical afterglow of GRB 051111",
+      "url": "https://doi.org/10.1051/0004-6361:20065974"
+    },
+    {
+      "bibtex": "@ARTICLE{2010ApJ...720.1513K,\n       author = {D. A. Kann and S. Klose and B. Zhang and others},\n       title = {THE AFTERGLOWS OF SWIFT-ERA GAMMA-RAY BURSTS. I. COMPARING PRE-SWIFT AND SWIFT-ERA LONG/SOFT (TYPE II) GRB OPTICAL AFTERGLOWS},\n       journal = {ApJ 720, 1513-1558 (2010)},\n       year = {2010},\n       doi = {10.1088/0004-637X/720/2/1513},\n       eprint = {0712.2186},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2010ApJ...720.1513K/abstract},\n}",
+      "name": "Kann+2010",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The Afterglows of Swift-era Gamma-Ray Bursts. I. Comparing Pre-Swift and Swift-era Long/Soft (Type II) GRB Optical Afterglows",
+      "url": "https://doi.org/10.1088/0004-637X/720/2/1513"
+    },
+    {
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {P. W. A. Roming and T. S. Koch and S. R. Oates and others},\n       title = {A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution},\n       journal = {ApJS 228, 13 (2017)},\n       year = {2017},\n       doi = {10.3847/1538-4365/228/2/13},\n       eprint = {1701.03713},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2017ApJS..228...13R/abstract},\n}",
+      "name": "Roming+2017",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13"
     }
   ],
   "host_galaxy": null
