@@ -1,10 +1,12 @@
 {
   "transient_id": "GRB250521C",
-  "alias": [],
-  "ra": null,
-  "dec": null,
-  "T0": "2025-05-21T13:31:01Z",
-  "T0_ref": null,
+  "alias": [
+    "bn250521563"
+  ],
+  "ra": 105.0,
+  "dec": 65.63,
+  "T0": "2025-05-21T13:31:01.20Z",
+  "T0_ref": "GCN 40515（Fermi/GBM Final Localization）：At 13:31:01.20 UT on 21 May 2025，trigger 769527066/250521563 → 亚秒 .20；仓内 FERMIGBRST 快照（external/fermi_gbm/normalized.jsonl）trigger_time=2025-05-21T13:31:01.202Z 同源互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -12,19 +14,24 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 16.05,
+  "pos_ref": "GCN 40515：RA=105.00、Dec=65.63（J2000 deg，GBM 地面定位），统计不确定度 16.05 deg（另有系统误差，见通告 skymap）；FERMIGBRST 快照 ra/dec=105.0/65.63、error_radius=16.05 同值",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "审核 Rusty-Harpoon@Zcode（2026-12-04）。(1) T0 原值 2025-05-21T13:31:01Z（整秒，bot meta_trigger）补亚秒为 13:31:01.20Z：GCN 40515（Fermi/GBM Final Localization）原文 At 13:31:01.20 UT、trigger 769527066/250521563；仓内 FERMIGBRST 快照（external/fermi_gbm/normalized.jsonl）trigger_time=2025-05-21T13:31:01.202Z 同源互证（差 2 ms<60 ms 不另立报）。bot 原时间基准说明留档：t0_note=「t0 为 meta trigger-time（真实触发时刻）」、t0_basis=「meta_trigger」。(2) 定位：ra/dec=105.0/65.63、pos_error=16.05 deg 取 GCN 40515 GBM 地面定位（原 ra/dec/pos_error 均 null 补入）；FERMIGBRST 快照 ra/dec=105.0/65.63、error_radius=16.05 同值。来源仅称 statistical uncertainty 未标置信档，pos_error_confidence 留空（系统误差另计，见通告 skymap）。注意：ZTF 发现的光学候选体 AT2025mgj=ZTF25aarhkyn 曾被提出为对应体（GCN 40566），但 GCN 40597（FTW）指其蓝色星色不像余辉、最可能为 CV，GCN 40605（Pan-STARRS）同判，GCN 40608 NOT 光谱（4×900 s）正式证认其与 GRB250521C 无关联——故不采用光学对应体坐标，定位维持触发仪器地面位（§3.1 优先级③）；AT2025mgj/ZTF25aarhkyn 系另一天体（CV），不入 alias。(3) 分类：GCN 40515 称 likely SHORT GRB，但 FERMIGBRST 目录 t90=5.952±0.590 s（50–300 keV）超 2 s 与该分类存在张力，sub_tag 按冲突规则留空待维护者裁决（另 t50=2.624±2.116 s、fluence=5.17798e-07±1.40147e-08 erg/cm2（10–1000 keV）、peak_flux=6.76756±1.28459 ph/cm2/s（10–1000 keV、64 ms，FERMIGBRST）备查）。(4) alias 补 bn250521563（GCN 40515 skymap 路径 bn250521563；FERMIGBRST 快照 name_alt）。快照 name_alt 另有「GRB250521563」「GRB 250521.563」两形，落入 §3.10 伪形正则且 GCN 40515 原文写法为「250521563」（无 GRB 前缀），无法给出「<GCN nnn> 原文用名」证据串，故不收录（先例 GRB250521A）。(5) 红移：无任何来源给红移（GCN 40608 光谱蓝而无特征、无宿主星系证认），保持 null；host_galaxy 不建。(6) 身份：Fermi/GBM trigger 769527066/250521563；同日另有 GRB250521A（Fermi/GBM 04:27 UT）、GRB250521B（SVOM 20:11 UT）、GRB250521D（Fermi/GBM 22:21 UT），本源 7 篇 GCN（40515/40566/40584/40590/40597/40605/40608）eventId/引文均指向 13:31:01.20 UT 触发，与 A/B/D 划界无混淆。(7) 测光检索（2026-12-04，§3.3 留证）：仓内 gcn/archive 全文检索（xargs grep，绕过环境 grep 别名ugrep --ignore-files 的 .gitignore 屏蔽）「250521C」「AT2025mgj」「ZTF25aarhkyn」「250521563」「769527066」共命中 7 篇=上列 7 篇 GCN（40566/40584/40590/40597/40605 五篇含光学数值，均已在 lc）；external/rssgrbag、grbsn_webtool、uvot_grb、swift_bat、swift_grb、swift_xrt_live、swiftgrbba、konus_wind、heasarc_grbcat、agile_mcal、saxgrbmgrb、batse、fermi_lat 均 0 命中；SciX（2026-12-04）q=「GRB 250521C」「250521C」「bn250521563」「769527066」「AT2025mgj」「ZTF25aarhkyn」「GRB 250521.563」仅命中 7 篇 GCN+TNS Discovery Report（2025TNSTR1989....1S），无研究论文；arXiv API all:\"250521C\"/\"AT2025mgj\" 0 entry；WebSearch 亦无 refereed 文献；SVOM/VT 综述 Li+2026（RAA 26,104025）经 audit/leads/papers/li2026.md 全暴清单核对不含本源 → 无可补测光，补 0 行。(8) lc 18 行全部为 AT2025mgj（后经 GCN 40608 排除）的测光：bot ETL 时间整体偏晚 +31239.2~33239.2 s（逐行按各通告原文观测时刻重算 time/mjd，bot 原值留档各行 comment）；因 40608 光谱证认其非本暴对应体，18 行全部置 discard=y 留证（数值与溯源链完好，行去留留待维护者裁决）；mag_system=AB 均为原文声明；Gext_corr=n（40584/40590/40597 原文明示 not corrected for Galactic extinction，40566/40605 全文检索确认无改正声明）。",
   "sub_tag": [],
-  "pos_error_unit": "arcsec",
+  "pos_error_unit": "deg",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
   },
   "articles": [],
   "host_galaxy": null
