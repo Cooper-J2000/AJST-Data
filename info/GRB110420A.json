@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB110420A",
-  "alias": [],
-  "ra": 2.164,
-  "dec": -37.877,
-  "T0": "2011-04-20T11:02:24Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 110420A",
+    "BAT 451757"
+  ],
+  "ra": 2.16363,
+  "dec": -37.88664,
+  "T0": "2011-04-20T11:02:24.037860Z",
+  "T0_ref": "GCN 11941（At 11:02:24 UT, the Swift BAT triggered and located GRB 110420A, trigger=451757）；亚秒取触发仪器官方目录：external/swift_bat 快照 Trig_time_UTC=2011-04-20T11:02:24.037860，external/swift_grb 快照 trigger_time 同值互证（external/swiftgrbba 快照 trigger_time=11:02:24.000Z 为 BA 整秒显示口径，备查）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +15,38 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.5,
-  "pos_ref": "GCN 11942",
-  "redshift_type": null,
-  "redshift_ref": "catalog:swift_grb",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 0.5,
+  "pos_ref": "GCN 11948（Swift/UVOT 精化光学对应体位）",
+  "redshift_type": "upperlimit",
+  "redshift_ref": "GCN 11948",
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。身份：Swift/BAT 触发 451757（GCN 11941），XRT/UVOT/GROND/Konus-Wind 逐链印证；与同日 GRB110420B（trigger 451794，22:42:11 UT，RA 320.049/Dec -41.264，短硬暴，GCN 11944）划界明确、无数据混入。alias：「GRB 110420A」=swift_bat 目录 name 与 GCN subject 用名，「BAT 451757」=swift_bat 目录 name_alt 原文用名。T0：整数秒同 GCN 11941 官方触发时刻，亚秒按触发仪器官方目录补至 11:02:24.037860Z（external/swift_bat 快照 Trig_time_UTC，external/swift_grb 快照同值互证）。备查：swift_bat 目录 Trig_time_met=324990150.912 折算 11:02:30.912，与同目录 Trig_time_UTC 列系统差约 6.9 s（目录两列口径问题，同 GRB110719A 记载的 2011 年 ~7.2 s 现象），外部快照不改动；Konus-Wind T0(KW)=39750.543 s UT（11:02:30.543，GCN 11951）为 KW 自身触发时刻，非 BAT 触发。定位：原 ra/dec=2.164/-37.877 实为 BAT 地面位（GCN 11945，1.0′ 90%）但原 pos_ref 误标 GCN 11942，本次改取 GCN 11948 UVOT 精化光学对应体位 ra/dec=2.16363/-37.88664（0.5″ 半径，原文明示 90% confidence）；备查：XRT enhanced 2.16355/-37.88627（1.5″ 90%，GCN 11942）、UVOT FC 初位 2.16364/-37.88667（0.75″ 90%，GCN 11941）、BAT 地面位 2.164/-37.877（1.0′ 90%，GCN 11945）。红移：GCN 11948 原文「providing a photometric redshift limit of z~<1.6」，故 z=1.6 为测光上限（redshift_type=upperlimit），swift_grb 目录该源 redshift_type=PL（测光上限）同口径互证，Ror+2025 亦记 z unknown。分类：T90=11.8±0.9 s（15–350 keV，GCN 11945）判 lgrb，Konus-Wind 明言 long soft（GCN 11951）；BAT 目录 T90=13.868±1.303 s（15–350 keV，external/swift_bat）并列备查。测光检索（2026-12-04）：SciX title/abs 命中 7 篇（全为 GCN 通告）；SciX full: 命中 8 篇（上述 7 GCN＋2 研究论文 Ror+2025（MNRAS 543, 2404）与 Sultana+2013（ApJ 779, 16），两篇均无该源测光表：Ror+2025 该源仅图 2/附录图与样本表派生参数行、z 记 unknown；Sultana+2013 仅 XRT 光变图例）；arXiv API 检索 0 篇；仓内 gcn/archive 按名 7 篇、按触发号 451757 共 5 篇（并集即上述 7 通告）；external/rssgrbag、grbsn_webtool、uvot_grb 无该源记录；GROND 样本论文 Greiner+2024（A&A 691, A158）allgrbs 日志含该源（GROND-Start=04-21 09:33:36 UT，Δt=81072 s，探测 y，引 GCN 11954）但其 unpub 测光表无该源行。→ 除已入库 10 行 GCN 测光外无可补行，未新增。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
+  },
+  "articles": [
+    {
+      "name": "Ror+2025",
+      "url": "https://doi.org/10.1093/mnras/staf1514",
+      "title": "Investigating temporal features in Swift GRB afterglows: a comparative study of UVOT and XRT data",
+      "bibtex": "@ARTICLE{2025MNRAS.543.2404R,\n       author = {{Ror}, Amit K. and {Pandey}, S.~B. and {Oates}, S.~R. and {Gupta}, R. and {Aryan}, A. and {Castro-Tirado}, A.~J. and {Kumar}, Sudhir},\n        title = \"{Investigating temporal features in Swift GRB afterglows: a comparative study of UVOT and XRT data}\",\n      journal = {\\mnras},\n     keywords = {radiation mechanisms: non-thermal, stars: black holes, gamma-ray burst: general, stars: magnetars, High Energy Astrophysical Phenomena},\n         year = 2025,\n        month = nov,\n       volume = {543},\n       number = {3},\n        pages = {2404-2441},\n          doi = {10.1093/mnras/staf1514},\narchivePrefix = {arXiv},\n       eprint = {2509.07560},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2025MNRAS.543.2404R},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Sultana+2013",
+      "url": "https://doi.org/10.1088/0004-637X/779/1/16",
+      "title": "The Supercritical Pile Gamma-Ray Burst Model: The GRB Afterglow Steep Decline and Plateau Phase",
+      "bibtex": "@ARTICLE{2013ApJ...779...16S,\n       author = {{Sultana}, J. and {Kazanas}, D. and {Mastichiadis}, A.},\n        title = \"{The Supercritical Pile Gamma-Ray Burst Model: The GRB Afterglow Steep Decline and Plateau Phase}\",\n      journal = {\\apj},\n     keywords = {cosmological parameters, gamma-ray burst: general, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2013,\n        month = dec,\n       volume = {779},\n       number = {1},\n          eid = {16},\n        pages = {16},\n          doi = {10.1088/0004-637X/779/1/16},\narchivePrefix = {arXiv},\n       eprint = {1309.0568},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2013ApJ...779...16S},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
