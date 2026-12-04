@@ -1,24 +1,26 @@
 {
   "transient_id": "GRB210619B",
   "alias": [
-    "AT2021qlb"
+    "AT2021qlb",
+    "GRB210619999",
+    "BAT 1056757"
   ],
-  "ra": 319.71820833333334,
-  "dec": 33.85044444444445,
+  "ra": 319.718120833,
+  "dec": 33.850388889,
   "T0": "2021-06-19T23:59:25.600000Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 30279（Fermi/GBM 触发 23:59:25.60 UT，trigger 645839970/210619999）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "Trigger_Instrument": "Swift/BAT+Fermi/GBM",
   "redshift": 1.937,
   "tag": [
     "grb"
   ],
-  "pos_error": 0.5,
-  "pos_ref": "https://www.wis-tns.org/object/2021qlb",
-  "redshift_type": null,
+  "pos_error": 0.05,
+  "pos_ref": "GCN 30386（ALMA 97.5 GHz 对应体）",
+  "redshift_type": "spec",
   "redshift_ref": "GCN 30272",
-  "comment": null,
+  "comment": "身份：Swift/BAT 触发 1056757（GCN 30261，23:59:25 UT）与 Fermi/GBM 触发 645839970/210619999（GCN 30279，23:59:25.60 UT）为同一暴；T0 取 GBM 通告亚秒值 23:59:25.60（GCN 级最细声明，双触发整秒一致）；备查：swift_bat 目录 23:59:25.669220、fermi_gbm 目录 23:59:25.604，BAT-GBM 目录差 65 ms ≥60 ms 已在 PR 报告；UVOT 等 Swift 相对时长以 BAT 为纪元，与本 T0 差 <70 ms，远小于各曝光时长，数值不受影响。T0 未改。定位：ra/dec=ALMA 97.5GHz 对应体 RA 21:18:52.349(±0.002) Dec +33:51:01.40(±0.04″)（GCN 30386，误差未标注置信水平→pos_error_confidence 留空，pos_error=0.05″ 为 RA/Dec 误差合成）；备查：原值 TNS AT2021qlb（319.71820833 +33.85044444，0.5″，2026-08-04 TNS 同步）、UVOT（GCN 30278：319.71825 +33.85044，0.42″ 90%）、UVOT FC（GCN 30261：319.71831 +33.85044，0.61″ 90%）、XRT enhanced（GCN 30267：319.71848 +33.85002，2.1″ 90%）。红移 z=1.937 为 GTC/OSIRIS 余辉吸收谱（GCN 30272），redshift_type=spec。sub_tag=lgrb 按 t90=54.79±0.57 s（FERMIGBRST 目录，50-300 keV）判定；BAT 目录 t90=60.91±0.27 s（15-350 keV）、GCN 30279 T90≈55 s 备查；Fermi-LAT 探测见 GCN 30270（最高光子 8.3 GeV）。alias：AT2021qlb（TNS 官方名）；GRB210619999 为 FERMIGBRST 目录 trigger_name（external/fermi_gbm name_alt 亦含 bn210619999、GRB 210619.999），GCN 30279 原文用名「trigger 645839970 / 210619999」；BAT 1056757 为 Swift/BAT 官方目录名（external/swift_bat name_alt）。测光核对（2026-12-04）：仓内 gcn/archive 全文命中 44 篇（30259-30791 区段；分解=测光/身份 30+高能/其他 11+仅引用未通读 3），逐篇核对 31 篇，其中测光/身份 30 篇（30261/263/265/267/268/271/272/273/274/275/277/278/280/281/286/288/289/291/292/293/294/299/303/305/309/320/338/343/386/791；含原清单漏列的 273 KAIT、277 TNT 两条实取数源；30282 Swift-BAT 精化属高能类不计入）；30279 系 GBM 触发通告（T0/alias 取值源，高能类一并通读、与 PR 31 篇清单对齐）；external/rssgrbag、grbsn_webtool 无本源光变记录；Swift/UVOT、D50、Liverpool、GIT、REM、TNG、SARA、KAIT、TNT、OSN、CAFOS、GTC、AZT-22/20、AS-32、Zeiss-1000、NOT、Konkoly、ALMA 各行均对 GCN 原文与文献 VoR 核对。文献：Oganesyan+2023 VoR（Nature Astron. s41550-023-01972-4）页面+补充材料 MOESM1-8 逐值核对；Caballero-Garcia+2023 VoR（MNRAS 519,3201，OUP OA，浏览器路线取全文）表 B4/B5、§3.1 逐值核对；Dainotti+2024 目录机读文件（github SLAC-Gamma-Rays/grbLC @color-evolution 210619B_mag.txt）逐行比对；Mandarakas+2023 A&A VoR 被 DataDome 反爬，仅 arXiv v2 核定位叙述、未取数值。修正要点：grbLC 转录错误 4 行（b 15.39 应 16.39；AZT-33IK g 20.06 应 20.26；LT g/r 两行历元错置）；T18 V=17.37809726 系 grbLC extcorr=y 的银消改正派生值，弃置；arXiv2205.07790 块 20 行 time 系统性 −9.4 s（grbLC 以 23:59:35.0 为历元），按 VoR B4 窗口中点重算并补 time_err；time 更正 30 行（arXiv2205.07790 块 20 行 −9.4s 目录历元偏移按 VoR B4 中点重算；UVOT/T18/LT/SARA/TNG 10 行按原文曝光窗口中点或 UT 精值更正）；去重置弃 45 行（39 行重复转引、4 行 grbLC 转录错误、1 行 grbLC extcorr=y 派生值、1 行无法溯源）；恢复 15 行被 grbLC 异常点标记误转 discard=y 的唯一副本（uvw2、GCN 30271 块 8 行、LT 终点、TNG 2 行、REM K、GIT 2 行）；upperlimit 误标处置：1 行改回探测（MOPTOP r=16.1），4 行误标行随去重弃置（保留行本为探测）；REM/TNG JHK 误标 AB→Vega（GCN 原文 2MASS 定标）；AZT-22/Zeiss-1000/AS-32/TNT R 值 USNO-B1 定标→按 Vega 理解（VoR B5 对同组 R 值统一 +0.21 折算 AB 佐证）；AZT-20/AZT-33IK/GTC/CAFOS/GIT Sloan 系→AB；OSN BVRI 按 VoR §3.1.4（PS1+Lupton 2004）→Vega；AZT-20/Konkoly 独立点原记 Vega 系 grbLC PanSTARRS 误标→AB。补 1 行：Oganesyan VoR MOESM3 13.0d D50 r=23.7±0.1（仓内原缺）；原 174 行全部逐行核对，行数 174→175。检索留证（2026-12-04）：gcn/archive 44 篇命中（测光/身份 30+高能/其他不涉本源测光取数 11+仅引用未通读 3〔30269 XRT 精化、30290 SEDM、30361 JCMT 亚毫米〕）、31 篇逐篇核对（测光/身份 30 篇+30279 GBM 触发通告）；rssgrbag/grbsn_webtool 0 命中；ADS/SciX 未用于取数（GCN+两篇 VoR 已覆盖全部光变来源）。派生列（Gext_*）为后端产物未改写；mag_system 更正行的既有派生值待后端按新系统重算。X 射线行：本源 lc 无能量串行。",
   "sub_tag": [
     "lgrb",
     "Fermi-LAT"
@@ -91,7 +93,12 @@
         "v": 0.579
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
   },
   "articles": [
     {
@@ -119,8 +126,8 @@
       "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
       "name": "Dainotti+2024",
       "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "title": "An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution",
+      "url": "https://doi.org/10.1093/mnras/stae1484"
     },
     {
       "bibtex": "@ARTICLE{2024A&A...690A.261G,\n       author = {C. Guidorzi and R. Maccary and A. Tsvetkova and S. Kobayashi and L. Amati and L. Bazzanini and M. Bulla and A. E. Camisasca and L. Ferro and D. Frederiks and F. Frontera and A. Lysenko and M. Maistrello and A. Ridnaia and D. Svinkin and M. Ulanov},\n       title = {New results on the gamma-ray burst variability-luminosity relation},\n       journal = {A&A, 690, A261 (2024)},\n       year = {2024},\n       doi = {10.1051/0004-6361/202451401},\n       eprint = {2409.01644},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract},\n}",
