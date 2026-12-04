@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB110102A",
-  "alias": [],
-  "ra": 245.877,
-  "dec": 7.617,
+  "alias": [
+    "GRB 110102A",
+    "BAT 441454",
+    "Swift 441454",
+    "GRB110102788"
+  ],
+  "ra": 245.88087,
+  "dec": 7.61383,
   "T0": "2011-01-02T18:52:25Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 11509（Swift/BAT trigger=441454，触发时刻 18:52:25 UT）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +17,23 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "catalog:swift_grb",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 0.5,
+  "pos_ref": "GCN 11514",
+  "redshift_type": "upperlimit",
+  "redshift_ref": "GCN 11514（u 波段探测约束 z<2.5）；external/swift_grb（redshift=2.5，redshift_type=PL=photometric limit）",
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-04）。【身份】Swift/BAT trigger 441454（GCN 11509 原文 At 18:52:25 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 110102A (trigger=441454)）。alias 原文用名证据：GRB 110102A（GCN 11509–11517 主题原文用名）、Swift 441454 与 BAT 441454（Swift 官方目录原文用名，external/swift_grb、external/swift_bat 快照 name_alt；trigger 441454 见 GCN 11509 原文 trigger=441454）、GRB110102788（GCN 11512 原文用名 trigger 315687278 / 110102788；external/fermi_gbm 快照 name_alt 同列）。多源互证无冲突。【T0】维持触发仪器官方通告整秒值 18:52:25 UT（GCN 11509，原文只给整秒）；Swift 官方目录（external/swift_bat、external/swift_grb 快照）Trig_time_UTC=2011-01-02T18:52:25.474700Z，与本值差 0.475 s（<1 s，备查）；本源 lc 全部行（审核前 570 行、审核后 574 行）mjd 均按整秒 T0 换算且逐行程序化验证 |mjd−T0−time|=0 s（其中 561 行为冻结 X 射线行），按 GRB060116A 先例维持整秒值；Fermi/GBM 自触发 18:54:36.007 UT（GCN 11512：18:54:36.00 UT，trigger 315687278）、Konus-Wind 自触发 18:54:34.462 UT（GCN 11515 原文 T0=68074.462s UT）均为各仪器自有零点，非本源 T0 偏移，无 >1 s 真偏移证据 → T0_offset 留空。【定位】原 ra/dec=245.877/+7.617 为 BAT 地面位（GCN 11511：1.8 arcmin，sys+stat，90% containment；external/swiftgrbba 快照同值），按定位优先级（§3.1，2026-11-30 裁定）改采 UVOT 精化光学对应体位 ra/dec=245.88087/+7.61383（GCN 11514 原文 refined UVOT position … estimated uncertainty of 0.5 arcsec (radius, 90% confidence)，external/swift_grb 官方目录 ra/dec 同值）；XRT enhanced 备查：GCN 11510 245.88117/+7.61377（1.7 arcsec，radius，90% confidence）、external/swiftgrbba 快照 xrt_ra/xrt_dec=245.88112/7.61392（1.4 arcsec）；新值距旧值约 18 arcsec，旧值留此备查。pos_error_confidence=90 系原文声明口径（UVOT 位 90% confidence），非沿用 XRT 口径。【红移】z=2.5 为上限：GCN 11514 原文 The detection in u suggests a redshift of <2.5（external/swift_grb redshift=2.5、redshift_type=PL=photometric limit 同义）→ redshift_type=upperlimit。【分类】sub_tag=lgrb：t90=264±8 s（15-350 keV，Swift/BAT 精化分析 GCN 11511）；并列值 swift_bat 目录 265.916±6.702 s、swift_grb 目录 263.8 s（15-150 keV）、GBM 约 254 s（50-300 keV，GCN 11512），均远超 2 s；GCN 11515 明言 The long GRB 110102A。【测光口径】UVOT 各行（GCN 11509/11514）：原文 Preliminary magnitudes using the UVOT photometric system（Poole et al. 2008, MNRAS, 383, 627）→ mag_system=Vega（UVOT 系统为 Vega 口径，零点沿用 Breeveld+2011）；两通告均明示未做银消改正（E(B−V)=0.08，Schlegel+1998）→ Gext_corr=n；观测窗口行 time=中点、time_err=半跨（§3.8 约定口径）；GCN 11514 的 b 行 T_stop=589<T_start=597 系原文笔误，行 comment 已记。MITSuME 三行（GCN 11513）：g'/Rc/Ic 三色共 2340 s，SDSS 目录定标（g′→AB），Rc/Ic 星等系统原文未声明留空，全文无银消声明 → n。【X 射线行】561 行 10keV（UKSSDC Burst Analyser，band=10keV 语义为 10 keV 处单色 Fν）不在审核范围，未改动；本 PR 未改 T0，时间轴无需对齐。【检索留证】测光检索（2026-12-04）：仓内 gcn/archive 46,198 篇全文检索 110102A 命中 8 篇（11509/11510/11511/11512/11513/11514/11515/11517；11517 含 GCN OPS 勘误注记，只涉 X 射线流量数字，不涉测光）、441454 命中 4 篇（11509/11511/11515/11517），与 GCN 站事件页（gcn.nasa.gov/circulars/events/grb-110102a，2026-12-04 实开）完全一致；external/rssgrbag、external/grbsn_webtool、external/uvot_grb（626 源）均无该事件记录；TNS 无 110102A 条目（2026-12-04 实查）；ADS/SciX 无 API token（SciX API 匿名查询 HTTP 202，通道受限，已登记 audit/unverified.tsv search-limited，不据此断言无文献），web/arXiv 检索命中的已发表文章均属 X 射线/暴发范畴（Troja+2015 ApJ 803,10 X-ray flares；Wang+2026 ApJ prompt-synchrotron，arXiv:2510.17323），可查通道内未见到含光学测光表或对应体精化位的研究文章。结论：有可用测光——原库 9 行 UVOT 全部溯源 GCN 11509/11514 并逐行修订；补 4 行（GCN 11514 wh FC 17.97±0.06 与 MITSuME g′/Rc/Ic 3 行），共 574 行。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
