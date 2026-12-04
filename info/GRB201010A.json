@@ -1,29 +1,48 @@
 {
   "transient_id": "GRB201010A",
-  "alias": [],
-  "ra": 277.6702,
-  "dec": -6.755,
-  "T0": "2020-10-10T00:00:00Z",
-  "T0_ref": null,
+  "alias": [
+    "SGR 1830-0645",
+    "SGR J1830-0645",
+    "GRB201010.62"
+  ],
+  "ra": 277.67385,
+  "dec": -6.75455,
+  "T0": "2020-10-10T14:49:24Z",
+  "T0_ref": "GCN 28594",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "sgr"
+  ],
   "pos_error": 1.4,
   "pos_ref": "GCN 28596",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "重分类：短 GRB 201010A → 新磁星 SGR 1830-0645 的爆发（Swift/BAT trigger #999571 即该磁星的发现暴）。依据：GCN 28594 标题 'Swift detection of a new SGR 1830-0645 or a short GRB 201010A'；BAT 精化分析 GCN 28599（'T90 (15-350 keV) is ~0.008 sec'，'more consistent with an SGR, instead of a short GRB'）；已发表 VoR Coti Zelati+2021（ApJL 907, L34, DOI 10.3847/2041-8213/abda52，IOP 全文已核）记为 'On 2020 October 10 at 14:49:24 UT, the Burst Alert Telescope (BAT) ... triggered on a short, hard X-ray burst'，并明示 XRT 定位的新源即 SGR J1830-0645；trigger 999571 不在 external 快照 swift_bat/swift_grb/uvot_grb/heasarc_grbcat/fermi_gbm/konus_wind/mpe_greiner 任何 GRB 目录中（旁证归类）；id 不改，新名入 alias：SGR 1830-0645 为 GCN 28594/28599 原文用名，SGR J1830-0645 为 Coti Zelati+2021 用名，GRB201010.62 为 GCN 28595 MASTER 原文用名（两位小数形，0.62 d 对应触发时刻 14:49:24 UT）。同期异事件划界：同磁星后续触发 1004219/1005428/1032350/1033144（GCN 28838/28879/29500/29516）非本源；GCN 28606 的 GRB 201011A（Fermi GBM，方向巧合）非本源。(1) T0：原值 2020-10-10T00:00:00Z（extra_data 原 t0_note='t0 为 meta trigger-time（真实触发时刻）'、t0_basis='meta_trigger'，原值留档于此）系 bot 午夜占位缺陷，废弃；标准 T0=2020-10-10T14:49:24Z=Swift/BAT 官方通告 GCN 28594 原文触发时刻，三方互证：GCN 28594 内部自洽（XRT 于 14:50:30.9 UT 开始观测=触发后 67.0 s）、GCN 28595 反算（17:58:48 UT=触发后 11364 s）、VoR Coti Zelati+2021 原文 14:49:24 UT；GCN 28603 写 '2020-10-10T14:29:24 UTC' 系原文笔误（与 GCN 28594/28595 及 VoR 矛盾，不取）。T0_offset=null（无 >1 s 偏移证据）。(2) 定位：原 ra/dec=277.6702/-6.7550（2.2 arcsec）为 GCN 28594 文内 XRT 增强位且原 pos_ref 误标 GCN 28596，废弃；审核更新为 GCN 28596 XRT 增强位 RA,Dec=277.67385,-6.75455（1.4 arcsec，radius 90% confidence，pos_error_confidence=90 按原文）；备查：BAT 星上位（GCN 28594，277.675,-6.758，3 arcmin 90%）、BAT 地面位（GCN 28599，277.697,-6.761，2.9 arcmin 90%）、已发表 Chandra 位（RA=18h30m41.64s Dec=-06d45'16.9\"，0.8 arcsec 90% c.l.，Gogus et al. ATEL 14097，Coti Zelati+2021 §2.1 转引）——Chandra 位属 X 射线位，非 2026-11-30 裁定之①类光学/NIR/射电对应体位，字段仍取②类 XRT 增强位；无已发表光学/NIR/射电对应体（全部光学观测均为上限或无光学活动）。(3) 红移 null 正确（银河系内磁星，红移不适用）。(4) tag=sgr：原空；按 GCN 28599 BAT 团队归类填 2026-10-12 增设的 sgr 类目（先例 GRB100319A）；t90≈0.008 s（GCN 28599，15-350 keV，因极短 bayesian block 分析无有意义不确定度）；Coti Zelati+2021 VoR：burst single-peaked、lasted ~6 ms、fluence≈5x10^-9 erg/cm2（15-50 keV）。(5) 测光：原 5 行历元错误（bot 以 UT 时钟秒数充当 T0 计），全部按 GCN 原文中点重算 time、mjd=T0+time 重算（T0 修正后保绝对时刻口径）；GCN 28597 之 R=14.16/14.20 为候选源与 USNO-B1.0 0832-0432584 混合孔径测光（非 OT 探测），置 discard=y 留证；补录 bot 漏抽的 MASTER 上限（GCN 28595）与 UVOT 9 条上限（GCN 28610）；逐行口径见 lc comment。测光检索留证（2026-12-04）：仓内 gcn/archive 全文检索 '201010'/'999571'/'SGR 1830' 命中相关通告 8 篇（28594/28595/28596/28597/28599/28601/28603/28610），其中含光学数值 4 篇已全部入库；external 快照（swift_bat/swift_grb/uvot_grb/heasarc_grbcat/fermi_gbm/konus_wind/mpe_greiner/rssgrbag/grbsn_webtool）均无 201010A 或 trigger 999571 记录；SciX 检索 'GRB 201010A' 命中 5 篇均系 GCN/ATEL 通告、无研究论文使用该名，检索 'SGR 1830-0645/J1830-0645' 命中 41 篇（研究论文以 X 射线/射电为主，无光学对应体发表）；结论：补录 10 行、修订 5 行，无未入库的存量测光。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gcn_circular",
+    "t0_note": "T0 经 Rusty-Harpoon@Zcode(A) 2026-12-04 审核修正为 Swift/BAT trigger #999571 触发时刻（GCN 28594 原文 At 14:49:24 UT，GCN 28595 反算与 VoR Coti Zelati+2021 互证）；原 bot 注『t0 为 meta trigger-time（真实触发时刻）』、原 T0=2020-10-10T00:00:00Z 系午夜占位缺陷，已失效，原值见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "CotiZelati+2021",
+      "url": "https://doi.org/10.3847/2041-8213/abda52",
+      "title": "The New Magnetar SGR J1830-0645 in Outburst",
+      "bibtex": "@ARTICLE{2021ApJ...907L..34C,\n       author = {{Coti Zelati}, F. and {Borghese}, A. and {Israel}, G.~L. and {Rea}, N. and {Esposito}, P. and {Pilia}, M. and {Burgay}, M. and {Possenti}, A. and {Corongiu}, A. and {Ridolfi}, A. and {Dehman}, C. and {Vigan{\\`o}}, D. and {Turolla}, R. and {Zane}, S. and {Tiengo}, A. and {Keane}, E.~F.},\n        title = \"{The New Magnetar SGR J1830-0645 in Outburst}\",\n      journal = {\\apjl},\n     keywords = {Magnetars, Pulsars, X-ray transient sources, X-ray bursts, Magnetic fields, X-ray point sources, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2021,\n        month = feb,\n       volume = {907},\n       number = {2},\n          eid = {L34},\n        pages = {L34},\n          doi = {10.3847/2041-8213/abda52},\narchivePrefix = {arXiv},\n       eprint = {2011.08653},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2021ApJ...907L..34C},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}\n",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
