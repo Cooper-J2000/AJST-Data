@@ -56,7 +56,7 @@ Alternative name 直配 + Swift J1644+57→SwiftJ164449.3+573451、Swift J2058+0
 | AT2020acka | target_AT2020acka_photometry.csv（原文记名 AT 2020acka） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
 | AT2020afhd | target_AT2020afhd_photometry.csv（原文记名 AT 2020afhd） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
 | AT2020ddv | target_AT2020ddv_photometry.csv（原文记名 AT 2020ddv） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
-| AT2020ksf | target_AT2020ksf_photometry.csv（原文记名 AT 2020ksf） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
+| AT2020ksf | target_AT2020ksf_photometry.csv（原文记名 AT 2020ksf） | 本 PR #1301（已审核入库） | 已审核（2026-12-03） | 已按 24 列契约入库 5260 行（TDECat 5060＋UVOT 99＋Gaia Alerts 63＋TNS 3＋ALeRCE 34＋ATel 14337 VLA 射电 1）；口径与未收行判读见 info comment |
 | AT2020mbq | target_AT2020mbq_photometry.csv（原文记名 AT 2020mbq） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
 | AT2020mot | target_AT2020mot_photometry.csv（原文记名 AT 2020mot） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
 | AT2020neh | target_AT2020neh_photometry.csv（原文记名 AT 2020neh） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
