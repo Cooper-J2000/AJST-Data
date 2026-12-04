@@ -1,30 +1,39 @@
 {
   "transient_id": "GRB140206A",
   "alias": [
-    "GRB140206"
+    "GRB140206",
+    "GRB 140206A",
+    "BAT 585834",
+    "bn140206304",
+    "GRB140206304"
   ],
-  "ra": 145.35,
-  "dec": 66.75,
-  "T0": "2014-02-06T07:18:15.980000Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
-  "redshift": 2.73,
+  "ra": 145.33451,
+  "dec": 66.76069,
+  "T0": "2014-02-06T07:17:20.165420Z",
+  "T0_ref": "GCN 15784（'At 07:17:20 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 140206A (trigger=585834)'）；Swift/BAT 官方目录 trigger_time=2014-02-06T07:17:20.165420Z（仓内 external/swift_bat 快照，取数 2026-07-21）；多触发仪器并存：Fermi/GBM 07:18:15.98 UT（GCN 15796，trigger 413363898/140206304）、INTEGRAL/IBAS 07:17:26 UT（GCN 15785），依「多触发仪器互相矛盾时有 Swift 则以 Swift 为准」取 BAT 触发时刻（先例 GRB090423A）",
+  "T0_offset": -15,
+  "T0_offset_ref": "GCN 15805（Swift-BAT refined analysis）原文 'first pulse starts at ~T-15 s'——真实辐射（第一峰）早于设备自动触发时刻，按负值记（先例 GRB080928A，PR #1425 同构写 −10.0 s）",
+  "Trigger_Instrument": "Swift/BAT",
+  "redshift": 2.739,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 15800",
-  "comment": null,
+  "pos_error": 1.9,
+  "pos_ref": "UKSSDC Swift-XRT enhanced position（www.swift.ac.uk/xrt_positions/585834，取数 2026-12-04）：145.33451/+66.76069，90% error radius 1.9″（17 次对准合并）",
+  "redshift_type": "spec",
+  "redshift_ref": "Gotz+2014 (MNRAS 444, 2776), doi:10.1093/mnras/stu1634（TNG/DOLORES 光谱 z=2.739±0.001，精细结构线确认宿主）；GCN 15800（NOT z=2.73 首次测定）、GCN 15802（TNG z=2.74 确认）",
+  "comment": "身份：Swift/BAT 触发（trigger 585834，GCN 15784，07:17:20 UT），Fermi/GBM 于 07:18:15.98 UT 亦触发（GCN 15796，trigger 413363898/140206304），INTEGRAL/IBAS 于 07:17:26 UT 检测（GCN 15785，IBAS 位与 XRT 一致）；T0 依「多触发仪器互相矛盾时有 Swift 则以 Swift 为准」（§3.2）由原 Fermi/GBM 触发（2014-02-06T07:18:15.980000Z，bot 锚定）改为 Swift/BAT 触发；GBM 仅见第二峰（第一峰被地球遮挡，Gotz+2014 Fig.1）故触发晚 ~55.98 s；Gotz+2014（MNRAS 444,2776）Fig.1 时轴亦以 07:17:20 UT 为零点。T0 改动后行级时间轴（§3.8 分支一）：BA/UKSSDC 只发布相对 Time（BAT 触发历元），旧 time 与产品 qdp 逐字节一致；旧 mjd 系 bot 按 T0_old(Fermi)+time 派生 → 837 行 10keV（XRT/BA）保 time（回 HEAD 原值逐字节）、重算 mjd:=T0+time（837 行绝对时刻旧值系统性偏晚 55.814580 s 已纠正）；58 行非 X 射线行按各 GCN 原值改 BAT 历元（多数 GCN 通告本身以 BAT 触发为历元）并重算 mjd，详见 PR 说明与各行 comment。\n定位：原 ra/dec=145.35/66.75 为 Swift/BAT 在轨位（GCN 15784，3′ 90%），现取 UKSSDC Swift-XRT enhanced 位（www.swift.ac.uk/xrt_positions/585834，取数 2026-12-04）：145.33451/+66.76069，90% 误差半径 1.9″→pos_error_confidence=90；GCN 15793 早期值 145.33452/+66.76101（1.4″，90%）与 Swift GCN Report 466.1 表 1（XRT-final 09:41:20.24 +66:45:38.5 1.4″；UVOT-refined 09:41:20.26 +66:45:38.6 0.5″）备查；未检索到已发表文献的光学/NIR 对应体天测位（Gotz+2014 未给新坐标），按 §3.1 优先级取 X 射线增强位。\n红移：原 2.73（GCN 15800，NOT 谱 Lyα/SiII/CII/CIV/AlII/FeII 共系吸收）；Gotz+2014 VoR 给 TNG 谱 z=2.739±0.001（SiII*/FeII* 精细结构线确认宿主；VoR 反爬 403，arXiv 1408.4121 全文+出版社摘要（INSPIRE 镜像）三方交叉、未通读 VoR，见 audit/unverified.tsv）；GCN 15802（TNG）给 2.74 并确认宿主；另探测到 z=2.32 成星系间 Lyα 吸收体（备查）。取 VoR 值 2.739，redshift_type=spec。\nsub_tag=lgrb 判据：t90=93.6±13.8 s（Swift/BAT refined 15-350 keV，GCN 15805）、94.188±18.36108 s（Swift/BAT 目录 15-350 keV，external/swift_bat 快照，按目录 t90 判 lgrb）、27.2643±1.24267 s（FERMIGBRST 50-300 keV，external/fermi_gbm 快照）、93.2±13.5 s（Gotz+2014，15-300 keV）均 ≫2 s；Type II（Minaev+2020，params.grb_type）。\nalias 出处：GRB140206（bot 原有）、GRB 140206A（<GCN 15784> 原文用名 'GRB 140206A: Swift detection of a burst'，本源 23 篇相关 GCN 标题通用形）、BAT 585834（Swift/BAT 官方目录 name_alt/Trig_ID，external/swift_bat 快照）、bn140206304 与 GRB140206304（FERMIGBRST trigger_name/name_alt，external/fermi_gbm 快照；<GCN 15796> 原文用名 'trigger 413363898 / 140206304'）。\n测光检索留证（2026-12-04）：仓内 gcn/archive 全文检索 '140206A'/'140206718'/'140206304' 命中 23 篇（GCN 15784-15798、15799-15807、15813、15835，均已通读，其中 15 篇含测光/上限（14 检出+1 上限）全部已核入 lc）；external/rssgrbag lightcurve.jsonl 无该事件（Chandra & Frail 2012 早于本暴）；external/grbsn_webtool 无该事件；external/uvot_grb 无该事件；GCN 站 Circulars 检索结果与仓内一致；Swift GCN Report 466.1（gcn.gsfc.nasa.gov/reports/report_466_1.pdf，2014-04-16）表 3 与 GCN 15795 逐值一致（无新增测光）；ADS/SciX 未配置 API token（记 search-limited），以 web 检索+文献回溯补查：Gotz+2014 无测光表（仅红移/T90/偏振）；Ershova+2020（ARep 64,126）VoR Table 20 本暴行已核对——m_OT=18.5 与 GCN 15788 同源、首帧限量 W 16.10(30 s) 有明确时间锚→新增 1 行（band=G）；Dainotti+2024（arXiv 2405.02263）grbLC 本暴行逐值核对均为对应 GCN 的转引→判重 discard。本 PR 净新增 1 行；发现 X 射线文献数据（GCN 15798 XRT refined analysis）已由 lc 的 10keV 行承载、按 §7 不另行处理。\nGext_corr 逐行裁定：58 行非 X 射线行全部 n——GCN 15787 原文 'No correction has been made'、GCN 15795 原文 'not corrected'、GCN 15813 原文 'not corrected for galactic dust extinction'、GCN 15835 原文 'not corrected for Galactic extinction' 为明确未改正；其余各 GCN（15786/15788/15789/15792/15797/15799/15800/15801/15803/15806/15807）与 Ershova+2020 全文检索均无银消改正声明。\nmag_system：UVOT 行=Vega（GCN 15795 原文引 Breeveld+2011 UVOT photometric system）；ISON/Mondy R 行=Vega（GCN 原文声明 SDSS-DR9 R(Lupton 2005) 转换定标）；MITSuME g'=AB（SDSS 定标）、Rc/Ic=Vega（GSC2.3 定标）；Liverpool r'=AB（GCN 15806 'calibrated against nearby SDSS stars'）；NOT R=Vega（GCN 15800 原文 'Vega magnitude'）；DCT r'=AB（GCN 15835 原文）；SON/Nanshan/TNG/T100/MASTER/VT/Bassano 原文未声明系统→mag_system 留空并在行 comment 注明。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    },
     "params": {
       "alpha": {
         "err": [
@@ -98,42 +107,49 @@
       "name": "Gotz+2014",
       "source": "bot",
       "title": "GRB 140206A: the most distant polarized gamma-ray burst",
-      "url": "https://ui.adsabs.harvard.edu/abs/2014MNRAS.444.2776G"
+      "url": "https://doi.org/10.1093/mnras/stu1634"
     },
     {
       "bibtex": "@ARTICLE{2020MNRAS.496.2183C,\n       author = {{{\\c{C}}{\\i}k{\\i}nto{\\u{g}}lu}, S. and {{\\c{S}}a{\\textcommabelow s}maz Mu{\\textcommabelow s}}, S. and {Ek{\\textcommabelow s}i}, K. Yavuz},\n        title = \"{The initial evolution of millisecond magnetars: an analytical solution}\",\n      journal = {\\mnras},\n     keywords = {stars: magnetars, gamma-ray burst: general, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2020,\n        month = aug,\n       volume = {496},\n       number = {2},\n        pages = {2183-2190},\n          doi = {10.1093/mnras/staa1556},\narchivePrefix = {arXiv},\n       eprint = {1910.00554},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2020MNRAS.496.2183C},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Cikintouglu+2020",
       "source": "bot",
       "title": "The initial evolution of millisecond magnetars: an analytical solution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2020MNRAS.496.2183C"
+      "url": "https://doi.org/10.1093/mnras/staa1556"
     },
     {
       "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
       "name": "Dainotti+2024",
       "source": "bot",
       "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "url": "https://arxiv.org/abs/2405.02263"
     },
     {
       "bibtex": "@ARTICLE{2019arXiv191209810M,\n       author = {P. Y. Minaev and A. S. Pozanenko},\n       title = {The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method},\n       journal = {arXiv e-prints},\n       year = {2020},\n       doi = {10.1093/mnras/stz3611},\n       eprint = {1912.09810},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract},\n}",
       "name": "Minaev+2020",
       "source": "bot",
       "title": "The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method",
-      "url": "https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract"
+      "url": "https://doi.org/10.1093/mnras/stz3611"
     },
     {
       "bibtex": "@ARTICLE{2024A&A...690A.261G,\n       author = {C. Guidorzi and R. Maccary and A. Tsvetkova and S. Kobayashi and L. Amati and L. Bazzanini and M. Bulla and A. E. Camisasca and L. Ferro and D. Frederiks and F. Frontera and A. Lysenko and M. Maistrello and A. Ridnaia and D. Svinkin and M. Ulanov},\n       title = {New results on the gamma-ray burst variability-luminosity relation},\n       journal = {A&A, 690, A261 (2024)},\n       year = {2024},\n       doi = {10.1051/0004-6361/202451401},\n       eprint = {2409.01644},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract},\n}",
       "name": "Guidorzi+2024",
       "source": "bot",
       "title": "New results on the gamma-ray burst variability-luminosity relation",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
+      "url": "https://doi.org/10.1051/0004-6361/202451401"
     },
     {
       "bibtex": "@ARTICLE{2022arXiv221112187L,\n       author = {Liang Li},\n       title = {Revisiting the Spectral-Energy Correlations of GRBs with \\it Fermi Data I: Model-wise Properties},\n       journal = {arXiv e-prints},\n       year = {2023},\n       doi = {10.3847/1538-4365/acc867},\n       eprint = {2211.12187},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract},\n}",
       "name": "Li+2023",
       "source": "bot",
       "title": "Revisiting the Spectral-Energy Correlations of GRBs with {\\it Fermi} Data I: Model-wise Properties",
-      "url": "https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract"
+      "url": "https://doi.org/10.3847/1538-4365/acc867"
+    },
+    {
+      "bibtex": "@ARTICLE{2020ARep...64..126E,\n       author = {{Ershova}, A. P. and {Kornilov}, V. G. and {Gorbovskoy}, E. S. and {Balanutsa}, P. V. and {Kuznetsov}, A. and {Gulyaev}, V. and {Tiurina}, N. and {Kuvshinov}, D. and {Chazov}, V. V. and {Zimnukhov}, D. and {Belinski}, A. A. and {Sergienko}, Yu. and {Varda}, D. and {Sinyakov}, E. and {Demianenko}, A. and {Sokolov}, I. and {Yurkov}, V. and {Ivanov}, K. and {Yazev}, S. and {Budnev}, O. and {Gres}, O. and {Chuvalaev}, V. and {Poleshchuk}, V. and {Krushinski}, V. and {Zalozhnih}, I. and {Popov}, A. and {Tlatov}, A. and {Parhomenko}, A. and {Dormidontov}, D. and {Sennik}, V. and {Krukin}, I. and {Lipunov}, V. M.},\n        title = \"{Early Optical Observations of GRBs by the MASTER Global Robotic Telescope Network in 2011-2017}\",\n      journal = {Astronomy Reports},\n         year = 2020,\n        month = feb,\n       volume = {64},\n       number = {2},\n        pages = {126-149},\n          doi = {10.1134/S1063772920020018},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2020ARep...64..126E},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Ershova+2020",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Early Optical Observations of GRBs by the MASTER Global Robotic Telescope Network in 2011-2017",
+      "url": "https://doi.org/10.1134/S1063772920020018"
     }
   ],
   "host_galaxy": null
