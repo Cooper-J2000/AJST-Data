@@ -1,55 +1,72 @@
 {
   "transient_id": "GRB060111B",
-  "alias": [],
-  "ra": 286.427001953125,
-  "dec": 70.3759994506836,
-  "T0": "2006-01-11T20:15:43Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "alias": [
+    "GRB 060111B"
+  ],
+  "ra": 286.427,
+  "dec": 70.376,
+  "T0": "2006-01-11T20:15:43.242160Z",
+  "T0_ref": "GCN 4487（Swift/BAT 触发通告：At 20:15:43 UT ... trigger=176918，整秒）；亚秒取触发仪器官方目录 external/swift_bat（swift.gsfc.nasa.gov batgrbcat）Trig_time_UTC=2006-01-11T20:15:43.242160（MET 158703344.192）；旁证：Klotz+2006 与 Stratta+2009 均记 t_trig=20:15:43.24 UT，GCN 5820 明示其时刻相对 BAT 触发 20:15:43 UT",
+  "T0_offset": -4.24,
+  "T0_offset_ref": "γ 射线起点早于自动触发：GCN 4492「The first one starts at T-4 sec」；Rykoff et al. 2009, ApJ, 702, 489 §II.3 正文两处（initial rise began at 20:15:39 UT；其 VoR Table 1 下载返回 NoSuchKey 未取得，见 audit/unverified.tsv 登记）取 t0=20:15:39.000 UT（γ 射线起点，该文全部时刻的纪元）→相对标准 T0 偏移 −4.24 s（来源仅整秒精度）",
   "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
   ],
   "pos_error": 0.5,
-  "pos_ref": "SGA (UVOTGRB)",
+  "pos_ref": "GCN 4487（Swift/UVOT FC 候选体 286.4270,+70.3760，原文 1-sigma error radius of about 0.5 arcsec）＝ Roming et al. 2017, ApJS, 228, 13 uvotgrb HLSP grb-cat（POS_REF=SGA，POS_ERR=0.5″）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)",
-  "sub_tag": [],
+  "comment": "Swift/BAT trigger 176918（GCN 4487）。定位：UVOT FC 光学对应体位 286.427,+70.376（GCN 4487 原文 19h05m42.48s,+70d22'33.6″，1-sigma 0.5″；＝uvotgrb HLSP grb-cat SGA 位 RA=286.427,DEC=70.376,POS_ERR=0.5）；清理 bot float32 残差 286.427001953125→286.427、70.3759994506836→70.376（旧值备查）。备查位：MITSuME GCN 4496 19:05:42.47,+70:22:33.1（0.3″）、TAROT Klotz+2006 19:05:42.46,+70:22:32.3（1″）、XRT refined GCN 4498 19:05:42.23,+70:22:35.8（3.6″,90%）、BAT ground GCN 4492 286.460,+70.382（1.5′,90%）、BAT on-board GCN 4487 286.337,+70.360（3′,90%）。t90=58.832±4.284 s（external/swift_bat summary_general.txt，15–350 keV）；GCN 4492 给 T90=59±1 s；uvotgrb grb-cat T90=58.8（SGA）→按 BAT 目录 t90 判 lgrb。红移未测：Stratta+2009 §4.5 无 Hα→z>0.4、无 [OII]→z>1.5；SED 最佳 z~2（其 Table 3）、X 射线法 2.2±1.0，保守 0.4≤z≤3——均为估计/约束，redshift 留 null。宿主见 host_galaxy（Stratta+2009 §4.1 CFHT R=24.8±0.4 持续源）。GCN 勘误链：①GCN 5820 取代 GCN 4487（初试 FC 实为 V 非 B；4487 的 B=19.55『not real』；V=17.4±0.1@83–282 s）；②GCN 4494 更正 GCN 4493（延展源方向 SE 非 NW；OT 上限 R~22.6→R~23.6，定标误差）——RTT150 同图最终取 Stratta+2009 Table 2 S/N=2 边缘探测 R=23.2±0.5（cat1>cat5）。noc-db 行（39 行）零点=HLSP TRIGTIME 158703343.0 MET（=20:15:43.000 整秒，grb-cat）→time 平移 −0.242160 s、mjd 保留源历元；其中 SCALE_FACT=1.266083（B×5 行）/0.550427（WHITE×7 行）/1.905021（U×3 行）、NORM_TO=V（noc-db FITS OPTCOADD 实测）共 15 行为归一化伪星等→discard=y 留证。10keV 行（64 行）BA 时间本即 BAT 触发历元→保 time、mjd 重算=T0+time，行数行序与其余列未动。测光检索（2026-12-04）：仓内 gcn/archive 全文 11 篇（4487/4488/4489/4492/4493/4494/4495/4496/4498/4571/5820，其中含光学数值 7 篇）；external/rssgrbag（74 源）与 external/grbsn_webtool（63 事件）无本源；外部：Klotz+2006 Table 1 补 15 行（A&A VoR 403 DataDome，arXiv 全文+出版社元数据三方交叉，unverified.tsv 已登记）；Rykoff+2009 VoR Table 2 MRT 实际取得补 11 行、其快报对照弃 GCN 4488 2 行；Stratta+2009（同 403，arXiv 三方交叉）Table 1 补 9 行（含第 1 行 V=17.59±0.11@82.76 s 补漏）+V 曝光行改值 1 行、Table 2 补 UVOT 30s bin 4 行与晚期点 10 行、RTT150 行改值；GCN 5820 存留行补 time_err/mag_system=Vega 推定/银消留证。lc 131→180 行（新增 48〔口径不含 CFHT 宿主弃点行〕、弃点 24〔含 noc-db 伪星等 15〕）。ADS/SciX API 无 token（HTTP 401 实测）→检索通道 search-limited，登记 audit/unverified.tsv；本源数据不依赖该通道",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "1sigma",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2006A&A...451L..39K,\n       author = {{Klotz}, A. and {Gendre}, B. and {Stratta}, G. and {Atteia}, J.~L. and {Bo{\\\"e}r}, M. and {Malacrino}, F. and {Damerdji}, Y. and {Behrend}, R.},\n        title = \"{Continuous optical monitoring during the prompt emission of <ASTROBJ>GRB 060111B</ASTROBJ>}\",\n      journal = {\\aap},\n     keywords = {gamma-rays: bursts, Astrophysics},\n         year = 2006,\n        month = jun,\n       volume = {451},\n       number = {3},\n        pages = {L39-L42},\n          doi = {10.1051/0004-6361:20065158},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0604061},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2006A&A...451L..39K},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Klotz+2006",
       "source": "bot",
-      "title": "Continuous optical monitoring during the prompt emission of <ASTROBJ>GRB 060111B</ASTROBJ>",
-      "url": "https://ui.adsabs.harvard.edu/abs/2006A&A...451L..39K"
-    },
-    {
-      "bibtex": "@ARTICLE{2007MNRAS.374..525W,\n       author = {{Wei}, D.~M.},\n        title = \"{The GRB early optical flashes from internal shocks: application to GRB990123, GRB041219a and GRB060111b}\",\n      journal = {\\mnras},\n     keywords = {radiation mechanisms: non-thermal, ISM: jets and outflows, gamma rays: bursts, Astrophysics},\n         year = 2007,\n        month = jan,\n       volume = {374},\n       number = {2},\n        pages = {525-529},\n          doi = {10.1111/j.1365-2966.2006.11156.x},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0605016},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2007MNRAS.374..525W},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Wei+2007",
-      "source": "bot",
-      "title": "The GRB early optical flashes from internal shocks: application to GRB990123, GRB041219a and GRB060111b",
-      "url": "https://ui.adsabs.harvard.edu/abs/2007MNRAS.374..525W"
+      "title": "Continuous optical monitoring during the prompt emission of GRB 060111B",
+      "url": "https://doi.org/10.1051/0004-6361:20065158"
     },
     {
       "bibtex": "@ARTICLE{2009A&A...503..783S,\n       author = {{Stratta}, G. and {Pozanenko}, A. and {Atteia}, J.-L. and {Klotz}, A. and {Basa}, S. and {Gendre}, B. and {Verrecchia}, F. and {Bo{\\\"e}r}, M. and {Cutini}, S. and {Henze}, M. and {Holland}, S. and {Ibrahimov}, M. and {Ienna}, F. and {Khamitov}, I. and {Klose}, S. and {Rumyantsev}, V. and {Biryukov}, V. and {Sharapov}, D. and {Vachier}, F. and {Arnouts}, S. and {Perley}, D.~A.},\n        title = \"{A multiwavelength study of Swift GRB{\\enskip}060111B constraining the origin of its prompt optical emission}\",\n      journal = {\\aap},\n     keywords = {gamma rays: bursts, radiation mechanisms: non-thermal, methods: data analysis, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2009,\n        month = sep,\n       volume = {503},\n       number = {3},\n        pages = {783-795},\n          doi = {10.1051/0004-6361/200911981},\narchivePrefix = {arXiv},\n       eprint = {0907.0087},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2009A&A...503..783S},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Stratta+2009",
       "source": "bot",
-      "title": "A multiwavelength study of Swift GRBenskip060111B constraining the origin of its prompt optical emission",
-      "url": "https://ui.adsabs.harvard.edu/abs/2009A&A...503..783S"
+      "title": "A multiwavelength study of Swift GRB 060111B constraining the origin of its prompt optical emission",
+      "url": "https://doi.org/10.1051/0004-6361/200911981"
     },
     {
-      "bibtex": "@ARTICLE{2011AdSpR..47.1413S,\n       author = {{Stratta}, G. and {Pozanenko}, A. and {Atteia}, J.~L. and {Klotz}, A. and {Basa}, S. and {Gendre}, B. and {Verrecchia}, F. and {Bo{\\\"e}r}, M. and {Cutini}, S. and {Henze}, M. and {Holland}, S. and {Ibrahimov}, M. and {Ienna}, F. and {Khamitov}, I. and {Klose}, S. and {Rumyantsev}, V. and {Biryukov}, V. and {Vachier}, F. and {Arnouts}, S. and {Perley}, D.},\n        title = \"{The origin of the prompt optical emission in GRB 060111B}\",\n      journal = {Advances in Space Research},\n         year = 2011,\n        month = apr,\n       volume = {47},\n       number = {8},\n        pages = {1413-1415},\n          doi = {10.1016/j.asr.2010.06.014},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2011AdSpR..47.1413S},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Stratta+2011",
-      "source": "bot",
-      "title": "The origin of the prompt optical emission in GRB 060111B",
-      "url": "https://ui.adsabs.harvard.edu/abs/2011AdSpR..47.1413S"
+      "bibtex": "@ARTICLE{2009ApJ...702..489R,\n       author = {{Rykoff}, E.~S. and {Aharonian}, F. and {Akerlof}, C.~W. and {Ashley}, M.~C.~B. and {Barthelmy}, S.~D. and {Flewelling}, H.~A. and {Gehrels}, N. and {G{\\\"o}{\\\"g}{\\\"u}{\\\"s}, E. and {G{\\\"u}ver}, T. and {K{\\i}z{\\i}lo{\\u{g}}lu}, {\\\"U}. and {Krimm}, H.~A. and {McKay}, T.~A. and {{\\\"O}zel}, M. and {Phillips}, A. and {Quimby}, R.~M. and {Rowell}, G. and {Rujopakarn}, W. and {Schaefer}, B.~E. and {Smith}, D.~A. and {Vestrand}, W.~T. and {Wheeler}, J.~C. and {Wren}, J. and {Yuan}, F. and {Yost}, S.~A.},\n        title = \"{Looking into the Fireball: ROTSE-III and Swift Observations of Early GRB Afterglows}\",\n      journal = {\\apj},\n         year = 2009,\n        month = sep,\n       volume = {702},\n          doi = {10.1088/0004-637X/702/1/489},\narchivePrefix = {arXiv},\n       eprint = {0904.0261},\n   adsurl = {https://ui.adsabs.harvard.edu/abs/2009ApJ...702..489R},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Rykoff+2009",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Looking into the Fireball: ROTSE-III and Swift Observations of Early GRB Afterglows",
+      "url": "https://doi.org/10.1088/0004-637X/702/1/489"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "ra": 286.427,
+    "dec": 70.376,
+    "photometry": [
+      {
+        "band": "R",
+        "mag": 24.8,
+        "mag_err": 0.4,
+        "mag_sys": null,
+        "source": "Stratta et al. 2009, A&A, 503, 783 (Table 2/§4.1, CFHT 159 d)"
+      }
+    ],
+    "comment": "Stratta+2009 §4.1 CFHT R 深曝光（159 d）证认宿主持续源 R=24.8±0.4，与余辉位偏移 0.2″（UVOT+CFHT 天测）；2.3 yr H>23.0（AB）未探测；Keck/LRIS 谱（5.3 个月，3800–8500 Å）无发射线、弱连续谱与 starburst 螺旋模板相符（0.39<E(B−V)<0.50，z≳1.9）。红移未测：z~2（SED，其 Table 3）/2.2±1.0（X 射线法）/0.4≤z≤3（保守）均为估计。GCN 4493/4494 在 OT 东南 5″ 的延展源（R=20.52）经 Stratta+2009 §4.3 天测证认为邻近亮星系（19:05:43.06,+70:22:29.7，0.2″；Table 5 UBVRIJ 测光 R=20.24；NOT photo-z=0.22+0.06−0.07），非宿主",
+    "source": "Stratta et al. 2009, A&A, 503, 783"
+  }
 }
