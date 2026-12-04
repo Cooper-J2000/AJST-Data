@@ -1,27 +1,33 @@
 {
   "transient_id": "GRB090424A",
-  "alias": [],
-  "ra": 189.5375,
-  "dec": 16.833333,
-  "T0": "2009-04-24T14:08:12.670000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 090424",
+    "Swift 350311",
+    "BAT 350311",
+    "GRB090424592",
+    "GRB 090424.592"
+  ],
+  "ra": 189.52107,
+  "dec": 16.83773,
+  "T0": "2009-04-24T14:12:09.330200Z",
+  "T0_ref": "GCN 9223（Swift/BAT 触发通告：At 14:12:09 UT, trigger=350311）＋Swift 官方目录（external/swift_bat 快照 trigger_time=2009-04-24T14:12:09.330200Z；uvotgrb HLSP TRIGTIME MET 262275129=14:12:09 同证）；GCN 9230 打印值 14:08:12.67 系数字换位笔误（详见 comment）。",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 0.544,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 9243",
-  "comment": null,
+  "pos_error": 1.7,
+  "pos_ref": "GCN 9232（Swift-XRT enhanced position，90% 包含半径 1.7 arcsec）",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 9243（Gemini-South/GMOS：暴吸收线 Ca II H+K + 宿主 [O II] 3727 发射，z=0.544）",
+  "comment": "身份：Swift trigger 350311 = Fermi/GBM trigger 262275130 (bn090424592，仓内 swift_grb 快照 other_id 互证)；Swift/Fermi 两目录当日均仅此一个触发，无 090424B/C 同日异事件混源。T0：原库 2009-04-24T14:08:12.670000Z 取自 GCN 9230 打印值 14:08:12.67，系数字换位笔误，真值 14:12:08.67：Fermi GBM 官方目录（external/fermi_gbm 快照 bn090424592）给 14:12:08.665Z，GCN 9252 脚注引同一通告亦作 Fermi GBM Trigger Time = 14:12:08.67。GBM 于 14:12:08.665 先触发，BAT 于 14:12:09.330200 后触发（亚秒差 0.665 s，跨仪器触发差不入 T0_offset）；两触发仪器矛盾按审核提示词 §3.2 有 Swift 以 Swift 为准，T0 取 BAT 目录亚秒值（同 GRB081024A 先例）。定位：旧值 ra=189.5375, dec=16.833333（MPE 表约 3 arcmin 级地面位）留作备查；现按 GCN 9232 XRT enhanced 位改值。UVOT 光学位备查：GCN 9223 FC 位 189.52128,+16.83753（0.74 arcsec，90%）；uvotgrb HLSP 目录位 189.521286,+16.837528（0.6 arcsec，POS_REF=SGA）。本源未见已发表文献另给出的光学对应体天体测量位置（Jin+2013 未给新位），故按 2026-11-30 裁定优先级落至 XRT enhanced 档。分类：t90=49.46±2.27 s（15-350 keV，Swift-BAT 官方目录 external/swift_bat 快照；GCN 9231 给 48±3 s 一致），按目录 t90 判 lgrb。别名出处：GRB 090424 为 GCN 通告用名；Swift 350311/BAT 350311 为 Swift 官方目录 name_alt；GRB090424592 与 GRB 090424.592 出自 GCN 9230 原文用名 trigger 262275130 / 090424592 及 FERMIGBRST 目录 trigger_name。测光检索留证（2026-12-04）：仓内 gcn/archive 命中 090424 相关通告 34 篇，其中 20 篇含测光/上限且已逐值核对入库（9223/9224/9234/9236/9238/9239/9240/9245/9246/9248/9252/9253/9260/9275/9278/9305/9313/9320/9484/9504）；GCN 9225（TNT 仅文字衰减描述）、9233 与 9247（无数值测光）、9226（SDSS 星系）、9270（Suzaku/WAM 瞬时谱）、9316 与 11883（VLF 电离层）无数值测光不入库；SciX 检索命中 37 条，已发表文献 Jin+2013（ApJ 774,114）光学表 136 行全量逐值核对入库；external/rssgrbag 1 行射电已有；external/uvotgrb 官方产品逐点比对。X 射线行：648 行 band=10keV（UKSSDC Swift Burst Analyser，与官方 xrt_flux_wt/pc_DENSITY_incbad.qdp 共 648 点逐值一致，516 WT+132 PC），time 系 BA 原生触发相对秒；本次 T0 改正后按 mjd := T0 + time 重算——该批行基线 mjd 并非来源发布值而是导入端以笔误 T0 推导所得，故不适用『保 mjd、平移 time』，其余列一律未动。UVOT 既有目录行处置：Dainotti 目录 Roming2017 键 182 行系 uvotgrb noc-db 归一化伪星等（#1396 同款，SCALE_FACT≠1.0、NORM_TO=V），置 discard=y 留证；同 HLSP noc-db V 滤片 18 行（SCALE_FACT=1.0）为真实测光保留；Oates 键 37 行无法溯源已发表 VoR（#1389 同款），置 discard=y 留证；Kann2010 键 44 行中 22 行与 SMARTS 行同值双写且时间取整、望远镜归属存疑，置 discard=y 留证（详见 PR 待决）。T0 改正致全表 1141 行 mjd 统一重锚为 mjd = T0 + time（9 位小数），time 轴保持各来源原生触发相对秒不变。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -82,15 +88,20 @@
         "v": 0.276
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
   },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
       "name": "Dainotti+2024",
-      "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "url": "https://doi.org/10.1093/mnras/stae1484",
+      "title": "An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {{Dainotti}, M.~G. and {De Simone}, B. and {Mohideen Malik}, R.~F. and {Pasumarti}, V. and {Levine}, D. and {Saha}, N. and {Gendre}, B. and {Kido}, D. and {Watson}, A.~M. and {Becerra}, R.~L. and {Belkin}, S. and {Desai}, S. and {Pedreira do E.~S.}, A.~C.~C. and {Das}, U. and {Li}, L. and {Oates}, S.~R. and {Cenko}, S.~B. and {Pozanenko}, A. and {Volnova}, A. and {Hu}, Y.-D. and {Castro-Tirado}, A.~J. and {Orange}, N.~B. and {Moriya}, T.~J. and {Fraija}, N. and {Niino}, Y. and {Rinaldi}, E. and {Butler}, N.~R. and {Gonz{\\'a}lez}, J. d. J.~G. and {Kutyrev}, A.~S. and {Lee}, W.~H. and {Prochaska}, X. and {Ramirez-Ruiz}, E. and {Richer}, M. and {Siegel}, M.~H. and {Misra}, K. and {Rossi}, A. and {Lopresti}, C. and {Quadri}, U. and {Strabla}, L. and {Ruocco}, N. and {Leonini}, S. and {Conti}, M. and {Rosi}, P. and {Ramirez}, L.~M.~T. and {Zola}, S. and {Jindal}, I. and {Kumar}, R. and {Chan}, L. and {Fuentes}, M. and {Lambiase}, G. and {Kalinowski}, K.~K. and {Jamal}, W.},\n        title = \"{An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution}\",\n      journal = {\\mnras},\n     keywords = {Astrophysics - High Energy Astrophysical Phenomena, Astrophysics - Cosmology and Nongalactic Astrophysics},\n         year = 2024,\n        month = oct,\n       volume = {533},\n       number = {4},\n        pages = {4023-4043},\n          doi = {10.1093/mnras/stae1484},\narchivePrefix = {arXiv},\n       eprint = {2405.02263},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2024MNRAS.533.4023D},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     },
     {
       "bibtex": "@ARTICLE{2019arXiv191209810M,\n       author = {P. Y. Minaev and A. S. Pozanenko},\n       title = {The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method},\n       journal = {arXiv e-prints},\n       year = {2020},\n       doi = {10.1093/mnras/stz3611},\n       eprint = {1912.09810},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract},\n}",
@@ -121,18 +132,25 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract"
     },
     {
-      "bibtex": "@ARTICLE{2011arXiv11041763C,\n       author = {Sandip K. Chakrabarti and Sushanta K. Mondal and Sudipta Sasmal and Debashis Bhowmick and Asit K. Chowdhuri and Narendra N. Patra},\n       title = {First VLF detections of ionospheric disturbances due to Soft Gamma ray Repeater SGR J1550-5418 and Gamma Ray Burst GRB 090424},\n       journal = {Indian J. Physics, 84(11) 1461-1466 (2010)},\n       year = {2010},\n       doi = {10.1007/s12648-010-0145-5},\n       eprint = {1104.1763},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2011arXiv11041763C/abstract},\n}",
-      "name": "Chakrabarti+2010",
-      "source": "bot",
-      "title": "First VLF detections of ionospheric disturbances due to Soft Gamma ray Repeater SGR J1550-5418 and Gamma Ray Burst GRB 090424",
-      "url": "https://ui.adsabs.harvard.edu/abs/2011arXiv11041763C/abstract"
+      "name": "Jin+2013",
+      "url": "https://doi.org/10.1088/0004-637X/774/2/114",
+      "title": "GRB 081007 and GRB 090424: The Surrounding Medium, Outflows, and Supernovae",
+      "bibtex": "@ARTICLE{2013ApJ...774..114J,\n       author = {{Jin}, Zhi-Ping and {Covino}, Stefano and {Della Valle}, Massimo and {Ferrero}, Patrizia and {Fugazza}, Dino and {Malesani}, Daniele and {Melandri}, Andrea and {Pian}, Elena and {Salvaterra}, Ruben and {Bersier}, David and {Campana}, Sergio and {Cano}, Zach and {Castro-Tirado}, Alberto J. and {D'Avanzo}, Paolo and {Fynbo}, Johan P.~U. and {Gomboc}, Andreja and {Gorosabel}, Javier and {Guidorzi}, Cristiano and {Haislip}, Joshua B. and {Hjorth}, Jens and {Kobayashi}, Shiho and {LaCluyze}, Aaron P. and {Marconi}, Gianni and {Mazzali}, Paolo A. and {Mundell}, Carole G. and {Piranomonte}, Silvia and {Reichart}, Daniel E. and {S{\\'a}nchez-Ram{\\'\\i}rez}, Rub{\\'e}n and {Smith}, Robert J. and {Steele}, Ian A. and {Tagliaferri}, Gianpiero and {Tanvir}, Nial R. and {Valenti}, Stefano and {Vergani}, Susanna D. and {Vestrand}, Thomas and {Walker}, Emma S. and {Wo{\\'z}niak}, Przemek},\n        title = \"{GRB 081007 and GRB 090424: The Surrounding Medium, Outflows, and Supernovae}\",\n      journal = {\\apj},\n     keywords = {gamma-ray: burst: individual: GRB 081007 GRB 090424, ISM: jets and outflows, supernovae: individual: SN 2008hw, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2013,\n        month = sep,\n       volume = {774},\n       number = {2},\n          eid = {114},\n        pages = {114},\n          doi = {10.1088/0004-637X/774/2/114},\narchivePrefix = {arXiv},\n       eprint = {1306.4585},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2013ApJ...774..114J},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     },
     {
-      "bibtex": "@ARTICLE{2013arXiv13064585J,\n       author = {Zhi-Ping Jin and Stefano Covino and Massimo Della Valle and Patrizia Ferrero and Dino Fugazza and Daniele Malesani and Andrea Melandri and Elena Pian and Ruben Salvaterra and David Bersier and Sergio Campana and Zach Cano and Alberto J. Castro-Tirado and Paolo D'Avanzo and Johan P. U. Fynbo and Andreja Gomboc and Javier Gorosabel and Cristiano Guidorzi and Joshua B. Haislip and Jens Hjorth and Shiho Kobayashi and Aaron P. LaCluyze and Gianni Marconi and Paolo A. Mazzali and Carole G. Mundell and Silvia Piranomonte and Daniel E. Reichart and Rubén Sánchez-Ramírez and Robert J. Smith and Iain A. Steele and Gianpiero Tagliaferri and Nial R. Tanvir and Stefano Valenti and Susanna D. Vergani and Thomas Vestrand and Emma S. Walker and Przemyslaw Wozniak},\n       title = {GRB 081007 and GRB 090424: the surrounding medium, outflows and supernovae},\n       journal = {Astrophys. Journ. 774 (2013) 114},\n       year = {2013},\n       doi = {10.1088/0004-637X/774/2/114},\n       eprint = {1306.4585},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2013arXiv13064585J/abstract},\n}",
-      "name": "Jin+2013",
-      "source": "bot",
-      "title": "GRB 081007 and GRB 090424: the surrounding medium, outflows and supernovae",
-      "url": "https://ui.adsabs.harvard.edu/abs/2013arXiv13064585J/abstract"
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {{Roming}, Peter W.~A. and {Koch}, T. Scott and {Oates}, Samantha R. and {Porterfield}, Blair L. and {Bayless}, Amanda J. and {Breeveld}, Alice A. and {Gronwall}, Caryl and {Kuin}, N.~P.~M. and {Page}, Mat J. and {de Pasquale}, Massimiliano and {Siegel}, Michael H. and {Swenson}, Craig A. and {Tobler}, Jennifer M.},\n        title = \"{A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution}\",\n      journal = {\\apjs},\n     keywords = {catalogs, gamma-ray burst: general, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2017,\n        month = feb,\n       volume = {228},\n       number = {2},\n          eid = {13},\n        pages = {13},\n          doi = {10.3847/1538-4365/228/2/13},\narchivePrefix = {arXiv},\n       eprint = {1701.03713},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2017ApJS..228...13R},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Chandra & Frail 2012",
+      "url": "https://doi.org/10.1088/0004-637X/746/2/156",
+      "title": "A Radio-selected Sample of Gamma-Ray Burst Afterglows",
+      "bibtex": "@ARTICLE{2012ApJ...746..156C,\n       author = {{Chandra}, Poonam and {Frail}, Dale A.},\n        title = \"{A Radio-selected Sample of Gamma-Ray Burst Afterglows}\",\n      journal = {\\apj},\n     keywords = {cosmology: observations, gamma-ray burst: general, hydrodynamics, radio continuum: general, Astrophysics - Cosmology and Nongalactic Astrophysics},\n         year = 2012,\n        month = feb,\n       volume = {746},\n       number = {2},\n          eid = {156},\n        pages = {156},\n          doi = {10.1088/0004-637X/746/2/156},\narchivePrefix = {arXiv},\n       eprint = {1110.4124},\n primaryClass = {astro-ph.CO},\n       adsurl = {https://scixplorer.org/abs/2012ApJ...746..156C},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
