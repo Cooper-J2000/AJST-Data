@@ -1,28 +1,42 @@
 {
   "transient_id": "GRB200215A",
-  "alias": [],
+  "alias": [
+    "GRB 200215A",
+    "GRB200215611",
+    "GRB 200215.611",
+    "bn200215611"
+  ],
   "ra": 34.0794,
-  "dec": 12.7704,
+  "dec": 12.77079,
   "T0": "2020-02-15T14:39:31Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 27079（Swift/BAT 触发通告：At 14:39:31 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 200215A, trigger=956639）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 1.5,
-  "pos_ref": "GCN 27089",
+  "pos_ref": "GCN 27089（Enhanced Swift-XRT position，RA,Dec=34.07940,+12.77079，1.5 arcsec, radius, 90% confidence）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-04）。【身份】Swift/BAT 触发 956639（GCN 27079 原文 At 14:39:31 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 200215A, trigger=956639）；Fermi/GBM 同时探测（GCN 27078/27087 原文用名 200215611，alias GRB200215611、GRB 200215.611、bn200215611 三形态均此出处，亦见 external/fermi_gbm 快照 name_alt）；CALET CGBM 亦探测（GCN 27113）。同日无 200215B/C 混淆事件：gcn/archive 全库检索 200215A 命中 16 篇，除本源 15 篇外仅 GCN 26872（GRB 200115A 通告）正文误写 200215A 一处，非本源。【T0】维持 2020-02-15T14:39:31Z（GCN 27079 整秒；多触发仪器矛盾有 Swift 则以 Swift 为准）；备查：Fermi/GBM 14:39:31.85 UT（GCN 27087）、CALET 14:39:28.087 UTC（GCN 27113，其 T0 为 CGBM 触发判据越限时点、偏早约 3 s）、Swift/BAT 官方目录 Trig_time_UTC=2020-02-15T14:39:31.975900（external/swift_bat 快照 summary_general.txt，与 GCN 整秒差 0.976 s<1 s）。【定位】改 dec 12.7704→12.77079、pos_error_confidence 置 90：原 ra/dec 实为 GCN 27079 初步增强位（2.1 arcsec 90%），与 pos_ref=GCN 27089 不一致；现按 GCN 27089 Enhanced Swift-XRT position 原文 RA,Dec=34.07940,+12.77079（1.5 arcsec, radius, 90% confidence）统一，ra 数值不变；检索范围内无已发表光学/NIR/射电对应体探测（各行测光均为上限，见【测光】），故保留 XRT 增强位；swiftgrbba 快照 xrt 位 34.07942/12.771（1.4 arcsec）为 UKSSDC 在线后期值，备查。【tag】lgrb：按来源分类与 T90 判——GCN 27078 原文 likely LONG、GCN 27113 原文 The long GRB 200215A；BAT T90=11.7±2.2 s（15–350 keV，GCN 27098）；备查：GBM T90=24.32±1.95 s（50–300 keV，external/fermi_gbm 快照）、CALET T90=7.1±1.6 s（40–1000 keV，GCN 27113）。【红移】无实测红移，保持 null：GCN 27083 报 XRT 误差圈南缘延展天体（PanSTARRS RA 02:16:19.065 Dec +12:46:09.67，Kron g=21.73±0.06 r=20.90±0.07 i=20.26±0.06 z=19.89±0.05 y=19.58±0.10）为可能宿主、暗示低红移，但无光谱证认，host_galaxy 不建；UKIRT H 波段两历元测光排除其显著增亮，原作者倾向与 GRB 无关（GCN 27099，dubbed PS021619+124609）。【测光】16 行全部为 GCN 通告上限（无探测行、无 X 射线能量串行）：逐行核对 GCN 27081/27086/27088/27090/27099/27105/27150 原文，统一为观测窗口中点口径（time=中点、time_err=半跨；各行 comment 记原文起点/曝光与假设），UVOT 8 行按 T_start/T_stop 表值取中点并修正 4 行 0.5 s 舍入（u/b/w1/w2），NEXT/LT/CAFOS/LCO/RATIR/UKIRT 行由观测起点改为窗口中点，mjd 一律按 T0+time 重算（原有 mjd 即按同法派生，非来源发布值）；mag_system 按 GCN 原文填（RATIR 原文 AB；UVOT 光度系统 Breeveld+2011 即 Vega；NEXT/LT 按 PanSTARRS/Pan-STARRS 1 定标推定 AB 并注明；CAFOS/LCO/UKIRT 原文未声明留空）；Gext_corr 全部 n：UVOT（GCN 27090 原文 not corrected）与 RATIR（GCN 27105 原文 not corrected）显式声明未改正，其余各行全文检索无改正声明。【检索留证】测光检索（2026-12-04）：仓内 gcn/archive 全库 grep 200215A 命中 16 篇（本源 15 篇+GCN 26872 误植 1 处，无新探测）、external/rssgrbag 与 external/grbsn_webtool 无记录；SciX（api.scixplorer.org）full-text 检索词 200215A 命中 21 条（本源 GCN 15 篇+GCN 26872 误植+refereed 文章 2 篇+无关噪声 3 条）、abs 检索 200215A 命中 16 条（全为 GCN）、检索 200215611 命中 3 条、956639 命中 2 条、bn200215611 命中 0 条；refereed 共 3 篇：Ryczanowski+2026（MNRAS 548, arXiv:2604.06311，星系团透镜档案巡天：仅列 XRT 位与 CALICO_N856 视线重叠判读、GBM 参数转引 GCN 27087）、Qu+2025（MNRAS 540L, arXiv:2505.05561，280 Swift 长暴样本表列名，全文仅 1 处提及）、López+2024（MNRAS 531, arXiv:2404.19732，经 200215611/956639 检索补得，GBM/BAT 定位对比表用目录值）——三篇均未给本源新测光/新定位/红移，未取用、不入 articles。XRT 数据不属本库审核范围（无能量串行入库）；GCN 27091 衰减指数 alpha=0.93±0.04、PC 谱 Γ=1.47(+0.18/-0.17) 备查。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
   },
   "articles": [],
   "host_galaxy": null
