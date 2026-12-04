@@ -1,12 +1,14 @@
 {
   "transient_id": "GRB071010B",
   "alias": [
-    "GRB071010"
+    "GRB 071010B",
+    "GRB071010",
+    "BAT 293795"
   ],
-  "ra": 150.529167,
-  "dec": 45.733333,
-  "T0": "2007-10-10T20:45:49Z",
-  "T0_ref": null,
+  "ra": 150.538642,
+  "dec": 45.730469,
+  "T0": "2007-10-10T20:45:47.989540Z",
+  "T0_ref": "触发仪器 Swift/BAT 官方目录值：external/swift_bat 快照 summary_general.txt Trig_time_UTC 列 2007-10-10T20:45:47.989540（trigger 293795；在线目录 The Swift/BAT Gamma-Ray Burst Catalog，swift.gsfc.nasa.gov/results/batgrbcat/，快照获取日期见 external/swift_bat/README.md）；GCN 6871 逐字 At 20:45:47 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 071010B (trigger=293795)，整秒一致；external/uvot_grb、external/swiftgrbba 快照 trigger_time=2007-10-10T20:45:47Z 互证；Urata+2009（doi:10.1088/0004-637X/706/1/L183）§2.1 同值 20:45:47 (T0)",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -14,11 +16,11 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 60.0,
-  "pos_ref": "GCN 6877",
-  "redshift_type": null,
-  "redshift_ref": "GCN 6888",
-  "comment": null,
+  "pos_error": null,
+  "pos_ref": "Urata+2009（doi:10.1088/0004-637X/706/1/L183）§2：CFHT 3.6m MegaCam 深场（2008-10-26 i' 与 2008-11-06 z'，爆发约 1 年后）宿主星系天体测量位 R.A.=10h02m09.274s Dec.=+45°43′49.69″=150.538642/45.730469；互证：GCN 6884 TLS OT 位 10:02:09.24 +45:43:49.7（±0.7″）、GCN 6915 VLA 射电位 10 02 09.28 45 43 49.07、GCN 6878 XRT 位（±5″ 90%）。原文未声明定位误差半径与置信水平 → pos_error/pos_error_confidence 留空",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 6888（Gemini/GMOS 谱，Mg II 2796/2803 吸收 z=0.947）；GCN 6890（Keck/LRIS Fe II 2344/2382/2586/2600 同红移互证）；GCN 6928（Keck II/DEIMOS [O II] 3727、[O III] 4960/5008 发射线同红移，宿主确认 most likely 0.947）；Urata+2009 同值",
+  "comment": "审核 Rusty-Harpoon@Zcode(A)（2026-12-04），lc 全表 139 行逐行核对与时间轴重建（详见各行 comment 与 PR 说明）。(1) 身份：Swift/BAT 触发 293795（GCN 6871）；后缀 B 区分同日 GRB 071010A（trigger 293707）/GRB 071010C。注意无后缀形 GRB 071010 在 GCN 6859/6881 指 071010A，而 Konus 通告 GCN 6879 以 GRB 071010 称本源（原文 The long GRB 071010 (Swift-BAT trigger #293795)），同形异指，两源 alias 各带证据串备查。(2) T0：原值 2007-10-10T20:45:49Z 为导入管线错锚——该值是 Suzaku/WAM 的触发时刻（GCN 6931 逐字 at 2007-10-10 20:45:49 UT (=T0)），并非触发仪器 Swift/BAT 的触发时刻；改触发仪器官方值 2007-10-10T20:45:47.989540（external/swift_bat 快照 summary_general.txt Trig_time_UTC 列，trigger 293795）；GCN 6871 整秒一致（At 20:45:47 UT, the Swift BAT triggered ... trigger=293795）；external/uvot_grb、external/swiftgrbba 快照 trigger_time=20:45:47Z 互证；Konus-Wind GCN 6879 T0=20:45:48.490（差 -0.50 s，他仪器触发时刻）；Urata+2009（doi:10.1088/0004-637X/706/1/L183）§2.1 同 20:45:47 (T0)。全表按 §3.8 对齐：来源给绝对 UT 的行保 mjd、平移 time；来源给相对触发时刻的行（Wang+2008 表 1、GCN 6918/6923/6935 表、UKSSDC Burst Analyser X 射线行、GCN 6977 表等）保 time、重算 mjd=T0+time；X 射线行 16 行仅重算 mjd，行数行序与其余列（flux/band/upperlimit/comment）未动，check_t0_timebase 本地 PASS。(3) 定位：原 ra/dec=150.529167/45.733333±60″（pos_ref 标 GCN 6877，数值实为 external/mpe_greiner 快照 MPE 目录位；GCN 6877 BAT 地面位为 150.531/45.733±1.0′(90%)，与原 ra 并不完全一致）。按 2026-11-30 定位裁定改判已发表文献对应体天体测量位（见 pos_ref/pos_ref 字段说明）：Urata+2009 §2 CFHT/MegaCam 深场（2008-10-26/11-06）宿主星系位 150.538642/45.730469；互证 GCN 6884 OT 位 10:02:09.24 +45:43:49.7（±0.7″，USNO-B1.0）、GCN 6915 VLA 射电位 10 02 09.28 45 43 49.07、GCN 6878 XRT 位 10:02:09.2 +45:43:52.2（±5″ 90%）。Urata+2009 未声明误差半径与置信水平，pos_error/pos_error_confidence 留空（§3.9 不自行声称）。旧值 150.529167/45.733333 留此备查。(4) 红移 0.947：GCN 6888 Gemini/GMOS Mg II 吸收双星系；GCN 6890 Keck/LRIS Fe II 系互证；GCN 6928 Keck/DEIMOS [O II]/[O III] 发射线同红移（宿主）→ redshift_type=spec。宿主：Urata+2009 深场于余辉同位检出 i'=23.63±0.14、z'=22.73±0.11（AB）星系，host_galaxy 依 §3.10 建立（见 host_galaxy）。(5) sub_tag=lgrb：t90=36.124±2.276 s（15-350 keV，external/swift_bat 快照 summary_general T90 列；GCN 6877 ≥35.7±0.5 s、Wang+2008 35.74±0.5 s、Urata+2009 36.0±2.4 s 同量级），>2 s 按目录 t90 判 lgrb；GCN 6879/GCN 6931/Urata+2009 均称 long GRB。(6) alias 证据串：GRB 071010B ← GCN 6871 原文用名（subject: GRB 071010B: Swift detection of a burst）；GRB071010 ← GCN 6879 原文用名（The long GRB 071010，同段含 trigger #293795）；BAT 293795 ← external/swift_bat 官方 Swift/BAT 目录 name_alt（目录名：The Swift/BAT Gamma-Ray Burst Catalog）。(7) 测光 139 行 = X 射线 16 行 + 保留 106 行 + 弃用 17 行（discard=y，未删行）：GCN6884 初测 3 行被同组 GCN 6918 全减精化替代（同帧差约 0.5 mag）；GCN6897 1 行被 GCN 6920 同堆栈修订值替代；Dainotti grbLC 转引重复 13 行（Super-LOTIS 2、Keck 3、AZT-11 1、Sayan 2、Mt. Lemmon 6920 2 / 6957 2 / 6969 1，其 time 列与 GCN 原文不符或 upperlimit 误标）。mag_system：Henden GCN 6909 Landolt 定标链（Wang+2008、Oksanen+2008、GCN 6919、6920、6924）→ Vega 并在行 comment 留依据；USNO-B1.0 定标（GCN 6918/6923/6935/6945/6977）或未声明系统（GCN 6873/6892/6893/6957/6969）→ mag_system 留空并在行 comment 注明；grbLC 转引弃用行无原文依据的 ETL Vega 填充（Super-LOTIS 2、AZT-11(7041) 1、Sayan(6945) 2、Mt. Lemmon(6957) 2 / (6969) 1）一并撤销置空；grbLC 行级 system 列（USNO/Landolt）与上述一致。Gext_corr 全表保持 n：grbLC extcorr 列全部=n；Wang/Oksanen/Urata 原文全文检索无 extinction/E(B-V) 改正声明；各 GCN 通告只述 USNO/Landolt/SDSS 定标、无银消改正声明；X 射线/射电行不适用。未新增或改写任何派生列（mag_system 置空的 35 行的既有派生列系引擎按 Vega 旧算，待引擎下次计算刷新）。grbLC 链路缺陷：100 行转引行中 time 列错锚普遍（Oksanen 31 行较 JAVSO VoR 晚 2.7-3.4 h 且互不一致、Keck 3 行、Mt. Lemmon 5 行、Sayan 2 行、Wang 首行少 30 s），已逐行按 VoR/GCN 原文重建或弃用。(8) 测光检索留证（2026-12-04）：仓内 gcn/archive 全文检索（46,198 篇），命中含 071010B 共 29 篇（6871 6873 6877 6878 6879 6884 6888 6890 6892 6893 6897 6903 6909 6915 6916 6918 6919 6920 6923 6924 6928 6931 6935 6945 6957 6969 6977 7041 7329），另按 trigger 293795 复查命中 6871/6877/6879/6931，全部逐张核对；external/rssgrbag 命中 2 行（Chandra & Frail 2012，8.46/4.86 GHz，与已入库行一致）；external/grbsn_webtool 无此事件；external/uvot_grb 无 UVOT 测光（Swift 陀螺故障未自主 slewing，无 UVOT 数据，GCN 6871）。ADS/SciX 无 API token，走 OpenAlex 检索 GRB 071010B 命中 54 条：研究论文级 Wang+2008（IOP VoR 已取）、Oksanen+2008（JAAVSO VoR 已取）、Urata+2009（IOP VoR 已取）均已逐值核对入库；Im/Lee/Urata+2010（JKAS 43, 95，doi:10.5303/jkas.2010.43.3.095）koreascience.or.kr/koreascience.kr/doi.org/archive.org 均不可达，未取得，登记 audit/unverified.tsv（其 GCN 6897/6920/6957/6969 链行已按通告原文入库）；Huang+2009（AIP Conf. Proc. 10.1063/1.3155880，TAOS 双暴会议版）被 Cloudflare 反爬拦截未取得，登记 unverified.tsv（数据与 Wang+2008 同源，Wang VoR 已核）；其余命中为样本/统计类或 GCN 转引，逐条判读无新增可入库测光；Urata+2009 的 Oct 12/16/19/21/25/26 Rc 监测点仅见图无表，不读图入库。TNS 不适用（GRB 非 AT/SN 类）。本 PR 新增 0 行（保留行全部按 VoR/GCN 原文重建时间轴）。(9) 已知缺陷模式核查：本源命中 bot ETL 时标家族之「T0 锚到他仪器触发」模式（原 T0=20:45:49=WAM 触发时刻，同族先例 GRB071010A 原值 20:45:48.49=Konus 触发时刻）；Dainotti grbLC time 列错锚（见第 7 条）；UVOT mag_system AB/Vega 误标与 Oates 块冲突——本源无 UVOT 数据、无 Oates 块，不适用。",
   "sub_tag": [
     "lgrb"
   ],
@@ -85,7 +87,12 @@
         "v": 0.176
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
   },
   "articles": [
     {
@@ -138,5 +145,28 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "ra": 150.538642,
+    "dec": 45.730469,
+    "redshift": 0.947,
+    "redshift_type": "spec",
+    "photometry": [
+      {
+        "band": "i",
+        "mag": 23.63,
+        "mag_err": 0.14,
+        "mag_sys": "AB",
+        "source": "Urata+2009"
+      },
+      {
+        "band": "z",
+        "mag": 22.73,
+        "mag_err": 0.11,
+        "mag_sys": "AB",
+        "source": "Urata+2009"
+      }
+    ],
+    "comment": "宿主星系：CFHT/MegaCam 深场（爆发约 1 年后）在余辉同位检出星系，i'=23.63±0.14 AB、z'=22.73±0.11 AB（Urata+2009 §2，原文波段记法 i'/z'，此处按 SDSS i/z 近似登记）；红移 0.947 由余辉谱吸收系统（GCN 6888/6890）与宿主 [O II]/[O III] 发射线（GCN 6928，Keck/DEIMOS，most likely 0.947）共同锚定。坐标与瞬变体 pos 同值（余辉即宿主内事件，GCN 6935 亦无延展发射证据）。",
+    "source": "Urata+2009 (doi:10.1088/0004-637X/706/1/L183); GCN 6928"
+  }
 }
