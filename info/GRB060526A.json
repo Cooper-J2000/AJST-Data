@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB060526A",
-  "alias": [],
-  "ra": 232.845833,
-  "dec": 0.25,
-  "T0": "2006-05-26T16:28:30Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 060526",
+    "BAT 211957"
+  ],
+  "ra": 232.8265,
+  "dec": 0.2847,
+  "T0": "2006-05-26T16:28:29.950920Z",
+  "T0_ref": "GCN 5162; external/swift_bat (trigger 211957)",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,16 +15,16 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.5,
+  "pos_ref": "GCN 5162 (Swift/UVOT FC OT position, 1sigma ~= 0.5 arcsec)",
+  "redshift_type": "spec",
+  "redshift_ref": "Berger & Gladders GCN 5170; Thone et al. 2010, A&A 523, A70",
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-04，PR #1424）。(1) 定位：旧值 ra=232.845833/dec=+0.25（≈GCN 5162 BAT on-board 位 15h31m23s 的取整值，无误差声明，疑 bot 残留）改为 Swift/UVOT FC 光学余辉位 ra=232.8265/dec=+0.2847（15h31m18.36s +00d17'04.9\"，1σ≈0.5″，GCN 5162 原文声明置信水平）；Roming+2017 ApJS 228,13 目录（external/uvot_grb，POS_ERR 0.5″）同位；UKSSDC XRT enhanced 232.8264/+0.28485（1.5″，90%，external/swift_xrt_live）与 GCN 5168 XRT Team 位（15h31m18.41s +00d17'05.7\"，3.6″ 90%）一致备查；GCN 5174 BAT 精化位 232.838/+0.292（1.4′ 90%）与旧值留档。(2) T0：原 2006-05-26T16:28:30Z（GCN 5162 整秒）→ 2006-05-26T16:28:29.950920Z（Swift/BAT 官方目录 trigger_time，external/swift_bat 与 external/swift_grb 一致），差 0.049 s，亚秒差按 §3.2 直接改进 T0、不写 T0_offset。行级时间轴二分：10keV（Swift/XRT Burst Analyser）218 行与 Roming+2017 noc-db 118 行的 time 本以 Swift 触发为纪元，按路线①只重算 mjd := T0+time；Thöne+2010/Oates/GCN 链各 634 行 time 以 16:28:30 为锚，按路线②平移 time +0.049080 s、mjd 不动。(3) 红移 z=3.21（Magellan/Clay LDSS3 Lyα+金属吸收线，Berger & Gladders GCN 5170；Thöne+2010 采 z=3.21、吸收线拟合用 3.221；swift_bat/swift_grb/uvot_grb 目录 3.2213 备查），type=spec。(4) 分类：t90=298.04±22.90 s（15–350 keV，Swift/BAT 目录 external/swift_bat；swift_grb 目录 275.2 s、uvot_grb 298.2 s 备查；GCN 5174 仅给第一段 T90=13.8±2 s，第二段峰在 T+250 s），按目录 t90 判 lgrb；Minaev+2020 分类 type II 同向。(5) 宿主：不建立 host_galaxy。候选仅此二例：Thöne+2010 VLT 像中 OT 东南 ~1.5″ 处 R_C=26.4±0.2 星系（长缝谱无迹线，原文判「no direct spectroscopic evidence for or against」）；GCN 5266 NOT 像中 R=24.4±0.3 暗星系（1.1″，原文判 unlikely 相关）；HST/ACS 在余辉位无宿主探测（F775W>28.5 AB 3σ，Thöne+2010），宿主未定。(6) alias：GRB 060526 为 GCN 5162 原文用名（swift_bat/swift_grb/uvot_grb 目录 name 同）；BAT 211957 为 external/swift_bat 目录 name_alt（GCN 5174 原文 trigger #211957）。(7) 测光检索留证（2026-12-04）：仓内 gcn/archive 全文检索命中 34 篇（GCN 5162–5266 等，29 篇含该源光学/UV 数值，其中 16 篇已被 lc 引用，本次按 GCN 5175 补 MDM-2.4m 3 行、按 GCN 5189 补 RTT150 Rc=23.14±0.09 1 行；GCN 5172 的 3 个 V/B 探测与 GCN 5192 的 2 点已由 noc-db/Thöne+2010 同曝光值覆盖不重复入库）；external/rssgrbag 无该源记录；external/grbsn_webtool 无该源；ADS/arXiv 检索命中并实际取得全文 5 篇（Thöne+2010 A&A 523 A70 VoR 表 1 与 lc 411 行逐值一致；Dai+2007 ApJ 658 509 正文核验 z=3.21 与 T0；Khamitov+2008 AstL 33 797 正文核验 RTT150 重处理声明；Oates+2009 MNRAS 核验 UVOT 星等未做银消改正；Roming+2017 ApJS 228 13 noc-db.fits 118 行逐值一致）；GCN 站 0 篇超出仓内 archive；TNS 无该源（GRB 类未收录 AT 名）。(8) noc-db 28 行（uvot-white 17 行、uvot-b 11 行）FILTER≠NORM_TO=V 且 SCALE_FACT≠1.0，系 Morgan+2008 NOC 归一化伪星等，置 discard=y；90 行 V（SCALE_FACT=1.0）为真实星等保留。(9) Thöne+2010 411 行 time_err 按 VoR Table 1 曝光列补半值；AZT-22 B 6 行 mag_system AB→Vega（VoR caption）；GCN 5162/5163/5172/5178 行按曝光窗口中点口径修正 time/time_err（详见各行 comment）。Gext_corr 全表 n：Thöne+2010 表 1 caption「Data have not been corrected for Galactic extinction」；Oates+2009 星等为 UVOT 零点星等未做银消改正（改正仅用于其 SED/光度派生量）；noc-db 为 UVOT 标准零点星等未改正；GCN 5162 明言未改正，其余 GCN 全文检索无改正声明；10keV 行银消改正不适用。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "1sigma",
   "extra_data": {
     "params": {
       "alpha": {
@@ -87,7 +90,12 @@
         "v": 70.79334916864609
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
   },
   "articles": [
     {
@@ -124,6 +132,24 @@
       "source": "bot",
       "title": "Observations of GRB 060526 Optical Afterglow with Russian-Turkish 1.5-m Telescope",
       "url": "https://ui.adsabs.harvard.edu/abs/2007AstL.2007L..33K/abstract"
+    },
+    {
+      "name": "Thone+2010",
+      "url": "https://doi.org/10.1051/0004-6361/200810340",
+      "title": "Photometry and spectroscopy of GRB 060526: A detailed study of the afterglow and host galaxy of a z=3.2 gamma-ray burst (A&A 523, A70)",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Oates+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14544.x",
+      "title": "A statistical study of gamma-ray burst afterglows measured by the Swift Ultra-violet Optical Telescope (MNRAS 395, 490)",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution (ApJS 228, 13; HLSP uvotgrb)",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
