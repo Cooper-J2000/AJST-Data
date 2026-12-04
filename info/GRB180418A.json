@@ -1,27 +1,29 @@
 {
   "transient_id": "GRB180418A",
-  "alias": [],
-  "ra": 170.1125,
-  "dec": 24.95,
-  "T0": "2018-04-18T06:44:06.280000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB180418281",
+    "GRB 180418.281",
+    "bn180418281"
+  ],
+  "ra": 170.12166667,
+  "dec": 24.93300833,
+  "T0": "2018-04-18T06:44:06.012000Z",
+  "T0_ref": "GCN 22646（Swift/BAT trigger 826428，At 06:44:06 UT triggered）；亚秒取 Swift/BAT 官方目录 batgrbcat summary_general（仓内 external/swift_bat：2018-04-18T06:44:06.012000，MET 545726666.816），与 Becerra+2019（VoR, ApJ 881,12）及 Rouco Escorial+2021（VoR, ApJ 912,95）全文所用时标历元 T=06:44:06.012 UTC（trigger 826428）一致；Fermi/GBM 触发 06:44:06.28（GCN 22656，trigger 545726651/180418281；FERMIGBRST 目录 06:44:06.282）与 BAT 仅亚秒差，按「有 Swift 则以 Swift 为准」改锚，原 T0=2018-04-18T06:44:06.280000Z（GBM 触发）废弃备查",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
-  "redshift": 1.55,
+  "Trigger_Instrument": "Swift/BAT",
+  "redshift": 1.56,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.8,
-  "pos_ref": "GCN 22650",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [
-    "lgrb"
-  ],
+  "pos_error": 0.12,
+  "pos_ref": "Rouco Escorial+2021（DOI 10.3847/1538-4357/abee85）VoR §3.2.1 Gemini-N/GMOS OT 天测位 R.A.=11h20m29.20s Dec.=+24°55′58.83″（J2000；SExtractor+SDSS DR12 定标，1σ=0.12″含质心与定标误差；与 Chandra 余辉位一致）；按定位优先级（已发表 OT 天测位 > XRT enhanced > 触发仪器位）取代表面值",
+  "redshift_type": "phot",
+  "redshift_ref": "Fong+2022（DOI 10.3847/1538-4357/ac91d0）Table 2/BRIGHT 机读目录（bright.ciera.northwestern.edu/media/json/GRB180418A.json，2026-12-05 实取）：宿主 Prospector 光度红移 z=1.56(+0.21/−0.43)；原库 1.55 出 MPE Greiner 目录（flag=phh）无文献出处，废弃",
+  "comment": "身份核验：GRB180418A=Swift/BAT trigger 826428（GCN 22646：06:44:06 UT 触发、单峰、持续约 1.5 s）=Fermi/GBM trigger 545726651/180418281（GCN 22656：06:44:06.28 UT，T90≈2.5 s 50–300 keV）；双触发，T0 按 Swift 优先锚定 BAT（原 Trigger_Instrument=Fermi/GBM 已改）。T0 判定：见 T0_ref；亚秒差 0.268 s 直接改进 T0、不写 T0_offset；lc 全表 233→261 行（本源无 band 为能量串的 X 射线行，无需 §3.3/§3.8 的 X 射线时间轴处置）已统一按 mjd=T0+time 重锚，mjd 保留 7 位小数。T90 并列备查：GBM 目录 2.56±0.20 s（50–300 keV，仓内 external/fermi_gbm）、BAT 目录 2.491±0.788 s（15–350 keV，external/swift_bat）、GCN 22658（BAT 精化）2.29±0.83 s、Rouco Escorial+2021 重分析 BAT≈1.90 s/GBM 2.56 s。分类冲突（sub_tag 由 lgrb 改为空、待维护者裁决）：GBM/BAT 目录 t90>2 s 机械判 lgrb，但 BAT GCN 22658 称「intermediate between the short and long burst populations」，Rouco Escorial+2021 硬度–T90 平面给 ≈60% 概率 short-hard（标题 possibly short）、Becerra+2019 称 candidate short（亦声明无法排除 lgrb）、Wang+2024 标题 possibly short，BRIGHT 目录 type_GRB=short——目录 t90 与研究文章分类矛盾，按 §3.9 sub_tag 置空并报 PR 待决；extra_data.params.grb_type=II（src=sub_tag，只读）将随该裁决过时，特此报告。定位：改用 Rouco Escorial+2021 VoR OT 天测位（见 pos_ref）；备查链——Swift-XRT enhanced（GCN 22650，Goad+，自动生成官方产品）170.12153/+24.93309（1.8″，90% containment）；UKSSDC XRT live 目录（仓内 external/swift_xrt_live）170.12159/+24.93315（2.3″）；UVOT 初位（GCN 22665）170.12172/+24.93311（0.49″，90%）；BAT 船上位（GCN 22646）170.112/+24.956（3′，90%）；原库坐标 170.1125/+24.95（pos_error 1.8″、pos_ref=GCN 22650）取自 MPE Greiner 目录（Swift 粗位级），与其原 pos_ref 错配（坐标≠22650 值），一并更正；OT 位 pos_error_confidence=1sigma（原文明确 1σ），未沿用 XRT 90% 口径。红移：1.55（MPE Greiner 目录，无类型/出处）→1.56（phot，Fong+2022 Prospector 宿主光度红移，误差不对称 +0.21/−0.43 标量无法表达）；并列备查：Rouco Escorial+2021 由 uvm2 探测（z<2.25）与无特征蓝色连续谱（z≳1）约束最可能 z≈1–2.25；Becerra+2019 宽波段 SED 给 z≳0.3、z≲1.3；Wang+2024 建模假设 z=1.0 仅典型值假设。alias：GRB180418281/GRB 180418.281/bn180418281 均为官方目录 FERMIGBRST 的 name_alt 原文用名（仓内 external/fermi_gbm normalized.jsonl；designation 180418281 亦见 GCN 22656 原文 trigger 栏）。host_galaxy（Fong+2022 表 2/A1 导入）复核保留：BRIGHT 目录同位 11:20:29.21/+24:55:58.734（Gemini/GMOS）、z=1.56(+0.21/−0.43, Prospector)、offset 0.16″±0.04、Pcc=1.4e-3，与库内一致。测光检索（2026-12-05）：仓内 gcn/archive 全文命中 22 篇并逐篇通读（22646/22647/22648/22649/22650/22652/22655/22656/22657/22658/22659/22660/22661/22662/22663/22664/22665/22666/22668/22670/22671/22697）；external/rssgrbag（74 源射电光变）、external/grbsn_webtool（63 事件）、external/uvot_grb 均无本源记录；external/fermi_gbm、swift_bat、swift_xrt_live、mpe_greiner 用于身份/T0/定位互证；文献 VoR 实取并逐表核对：Becerra+2019（IOP 出版社 PDF，Table 1/2/3+附录）、Rouco Escorial+2021（IOP，Table 2+Notes）、Wang+2024（IOP，仅分类论述）；Dainotti+2024 数据发布 grbLC（GitHub SLAC-Gamma-Rays/grbLC color-evolution 分支 mag_files/180418A_mag.txt 与 magAB_extcorr_files，194 行）逐行核对，其 extcorr 列语义经 grbLC 源码 _toAB() 与论文 §5.2（'y'=文献已改正）双重确认；Rhodes+2026（arXiv 2608.13697，暂无 VoR）AMI-LA 在线目录 CSV 实取 3 行。本 PR 测光增补 28 行：TAROT 追踪段 6（GCN 22671/Becerra Table 2）、Becerra UVOT AB 重处理 8（Table 1）、Becerra RATIR 夜1 分帧/coadd 补收 12（Table 3）、RATIR 第四夜深合成限量 2（附录）；去重弃用 34 行（同测量转引：UVOT 13、GROND 夜1 7、SQUEAN 4、DOT/NOT/TNT/OSN 的 grbLC 编目行各 1、FTN 的 GCN 直采行 1、RATIR 无法溯源 5，详见各行 comment）；RATIR 127 行以 Becerra+2019 Table 3（VoR）逐值替换grbLC(Nissim) 值（两版约化系统性相差约 0.01–0.2 mag；Nissim 为目录私人通讯来源、溯源仅及编目）。个别系统性发现（详见 PR 说明）：TAROT 73–81 s 点 grbLC/Dainotti 目录 15.42 系对 GCN 22671 原文 15.52 的转录误值；GCN22665 直采行时标存在 +44.7 s 级系统错置；Rouco Escorial Table 2 首夜 g/z 行原换算 15297.03/15926.15 系误锚（VoR Date(UT) 18.461/18.469 → 15584.39/16275.59）；SQUEAN r 20.44 行 原 5730.89 系误用 08:18:07 起点（原文 08:18:27 → 5750.89）；OSN I 限量行原 47853.99 与其自述中点 20:01:30 差 10 s（→ 47843.99）；Becerra Table 3 两个窗口（4778.2/6324.4 族）印刷两行 i 值不同（排版错位），已按误差随曝光收缩一致原则归属并留痕。审核：Rusty-Harpoon@Zcode(A)，2026-12-04。",
+  "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "1sigma",
   "extra_data": {
     "params": {
       "alpha": {
@@ -63,7 +65,12 @@
         "v": 1.0039215686274512
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
   },
   "articles": [
     {
@@ -93,6 +100,13 @@
       "source": "bot",
       "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
       "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2022ApJ...940...56F,\n       author = {{Fong}, Wen-fai and {Nugent}, Alec E. and {Dong}, Yuxin and {Berger}, Edo and {Paterson}, Kerry and {Chornock}, Ryan and {Levan}, Andrew and {Blanchard}, Peter and {Alexander}, Kate D. and {Andrews}, Jennifer and {Cobb}, Bethany E. and {Cucchiara}, Antonino and {Fox}, Derek and {Fryer}, Chris L. and {Gordon}, Alexa C. and {Kilpatrick}, Charles D. and {Lunnan}, Ragnhild and {Margutti}, Raffaella and {Miller}, Adam and {Milne}, Peter and {Nicholl}, Matt and {Perley}, Daniel and {Rastinejad}, Jillian and {Rouco Escorial}, Alicia and {Schroeder}, Genevieve and {Smith}, Nathan and {Tanvir}, Nial and {Terreran}, Giacomo},\n        title = \"{Short GRB Host Galaxies. I. Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets}\",\n      journal = {\\apj},\n     keywords = {Gamma-ray bursts, 629},\n         year = 2022,\n        month = nov,\n       volume = {940},\n       number = {1},\n          eid = {56},\n        pages = {56},\n          doi = {10.3847/1538-4357/ac91d0},\narchivePrefix = {arXiv},\n       eprint = {2206.01763},\n primaryClass = {astro-ph.GA},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2022ApJ...940...56F},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Fong+2022",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Short GRB Host Galaxies. I. Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets",
+      "url": "https://doi.org/10.3847/1538-4357/ac91d0"
     }
   ],
   "host_galaxy": {
