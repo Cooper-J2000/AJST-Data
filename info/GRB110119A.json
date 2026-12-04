@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB110119A",
-  "alias": [],
-  "ra": 348.589,
-  "dec": 5.982,
-  "T0": "2011-01-19T22:20:58Z",
-  "T0_ref": null,
+  "alias": [
+    "BAT 442978",
+    "GRB110119931",
+    "bn110119931"
+  ],
+  "ra": 348.58581,
+  "dec": 5.98606,
+  "T0": "2011-01-19T22:20:58.379640Z",
+  "T0_ref": "Swift/BAT 触发时刻：GCN 11581 整秒（At 22:20:58 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 110119A, trigger=442978）＋触发仪器官方目录 external/swift_bat 亚秒 trigger_time=2011-01-19T22:20:58.379640Z；GCN 11581 内部印证：XRT 起观测 22:21:56.0 UT=T+57.6 s ⇒ BAT 触发=22:20:58.4，与目录亚秒一致（§3.2 整秒一致取触发仪器亚秒）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,23 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 1.5,
+  "pos_ref": "external/swift_xrt_live（UKSSDC Swift-XRT GRB Catalogue，astrometric enhanced 位，Err90=1.5″）；2026-12-04 在线页 swift.ac.uk/xrt_positions/00442978 同值复核（RA 348.58581 Dec 5.98606 90% Error radius 1.5″）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "身份：Swift/BAT 触发（trigger=442978，GCN 11581，BAT 多峰暴），GCN 11582 XRT enhanced 位、GCN 11584 BAT refined、GCN 11586 XRT refined、GCN 11590 Suzaku WAM、GCN 11592 Fermi GBM 多方互证同一事件。T0：原 2011-01-19T22:20:58Z（bot 整秒）改取触发仪器亚秒 2011-01-19T22:20:58.379640Z（§3.2 整秒一致取触发仪器亚秒）；印证——GCN 11581 原文 XRT 起观测 22:21:56.0 UT=T+57.6 s ⇒ BAT 触发=22:20:58.4（±0.1 s）与目录 .379640 一致；Suzaku WAM 触发 22:20:58.220（GCN 11590，WAM 自身触发零点）、Fermi GBM 触发 22:21:00.17（GCN 11592，另一仪器自动触发）均相容、不构成 T0_offset（无 >1 s 真偏移）。T0 改动 +0.379640 s 后：lc 全部 424 行保 time、重算 mjd:=T0+time（9 位小数），其中 409 行 10keV X 射线行只动 mjd 一列（UKSSDC BA/XRT time 本以 BAT 真实触发为纪元，§3.8 分支二），行数行序与其余列未动。定位（§3.1 优先级）：原 (348.589, 5.982) 为 Swift/BAT 地面位（GCN 11584，1.5′ 90% containment，旧值备查）→ 改 Swift-XRT enhanced（astrometric）位 (348.58581, +5.98606)，pos_error=1.5″、pos_error_confidence=90（来源原文 90% error radius）；备查：GCN 11582 初版 enhanced 位 (348.58574, +5.98598) 1.7″(90%)（仅用 1831 s 数据）、GCN 11581 UVOT FC 候选体位 (348.58587, +5.98626) 0.61″(90%)；已发表文献检索（WebSearch＋GCN 全文）未给出新的对应体天体测量位。红移：无任何已发表红移（external/swift_xrt_live 该行 Redshift=N/A；文献检索无宿主光谱或深成像红移报告）。分类：t90=208±13 s（GCN 11584 BAT refined，15-350 keV）、目录 t90=213.928±10.211 s（external/swift_bat，15-350 keV）、WAM T90=206±10 s（GCN 11590，50 keV-5 MeV），按目录/通告 t90 判 lgrb；GCN 11590 原文亦称 The long GRB 110119A。别名：BAT 442978 ← external/swift_bat name_alt（官方目录）；GRB110119931、bn110119931 ← external/fermi_gbm name_alt（官方目录；GBM trigger 317168462/110119931，GCN 11592 原文用名）。测光检索留证（2026-12-04）：仓内 gcn/archive（46,198 篇全文快照）检索串 110119 与 442978，命中 10 篇——11581（Swift 发现+UVOT white 初值 16.48±0.14）、11582（XRT enhanced 位）、11583（PAIRITEL J/H/Ks 探测）、11584（BAT refined）、11585（MITSuME g/Rc/Ic 3σ 上限）、11586（XRT refined，无测光表）、11587（UVOT 白/u/b/v/w1/m2/w2 表）、11590（Suzaku WAM）、11592（Fermi GBM）、18254（GRB150907B 通告转引、非本源测光）——4 篇含光学/NIR 数值全部逐值核对，漏记与错锚已修；external/rssgrbag（Chandra & Frail 2012 射电光变）与 external/grbsn_webtool 无该源记录；GCN 站与仓内快照同源；ADS/SciX API 无 token（audit/unverified.tsv 登记 search-limited），以 WebSearch 复核文献集——无本源专用文献，样本类转引（Yi+2016、Boer+2015、Ror+2025、arXiv:2509.07560 UVOT/XRT 对比研究，后者已实际打开核对）均无可引测光表/坐标/红移；TNS 不适用（GRB 未编 TNS 号）。lc 处置：UVOT 各行 time 改窗口中点+半跨（原文只给观测窗口）；GCN 11587 white_FC 精测 16.52±0.03 新增 1 行，同曝光 GCN 11581 初值 16.48±0.14 置 discard=y 留档（先例 #1423 item14）；UVOT 星等系统=Vega（原文明示 UVOT photometric system，Poole+2008）、PAIRITEL 原文明示 Vega（2MASS 定标）、MITSuME 按 SDSS 定标推定 AB（依据写入行 comment）；UVOT/PAIRITEL 原文明示未做银消改正、MITSuME 全文无改正声明 → Gext_corr=n；X 射线行银消改正物理上不适用 → n。params 报告（只读未改）：无。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
