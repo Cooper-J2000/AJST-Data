@@ -1,22 +1,25 @@
 {
   "transient_id": "GRB050820A",
-  "alias": [],
-  "ra": 337.4,
-  "dec": 19.583333,
-  "T0": "2005-08-20T06:39:14.512000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 050820",
+    "Swift 151207"
+  ],
+  "ra": 337.40880833,
+  "dec": 19.56016944,
+  "T0": "2005-08-20T06:34:53Z",
+  "T0_ref": "GCN 3830（Swift/BAT trigger #151207，2005-08-20 06:34:53 UT 触发）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Konus-Wind",
-  "redshift": 2.61,
+  "Trigger_Instrument": "Swift/BAT",
+  "redshift": 2.6147,
   "tag": [
     "grb"
   ],
   "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 3833",
-  "comment": null,
+  "pos_ref": "Hjorth+2012 (TOUGH Table 3)",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 3860",
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-05）。【身份与双触发】GRB 050820A：Swift/BAT 触发 #151207（2005-08-20 06:34:53 UT，GCN 3830，on-board 位 RA,Dec 337.400,+19.578，2′ 90%）；同源 ~4.5 min 后有第二更强 γ 射线 episode（T0_BAT+217~270 s，GCN 3858），Konus-Wind 于 06:39:14.512 UT（=T0_BAT+261.512 s）触发其上（GCN 3846；3852 勘误更正源名；Cenko+2006：含 Swift→Wind 3.564 s 传播时延为 BAT 后 257.948 s）；INTEGRAL SPI-ACS 亦探测（GCN 3846）。外部目录互证：external/swiftgrbba trigger_time=06:34:53.000（Swift）、external/swift_grb（Swift 官方表）06:34:53.115840（亚秒口径差异备查）、external/uvot_grb 06:34:53、external/konus_wind 06:39:14.512。【T0】旧值 06:39:14.512 为 Konus 第二 episode 设备触发；按 §3.2「多个触发仪器有 Swift 以 Swift 为准」改定 BAT 触发 06:34:53（T0_ref=GCN 3830）。T0_offset=null：Konus 触发非「自动触发时刻对真实爆发时刻的显著偏移」，真实爆发始于 BAT 触发（第一 episode T−17~+22 s，GCN 3835），不写 T0_offset。【时间轴】lc 全表 time 原生即 BAT 相对历元（BA/XRT：GCN 3837「XRT 于触发后 88 s 开始」与首行 89.276 s 吻合、且 external/swiftgrbba trigger_time=06:34:53.000；Roming2017 UVOT 目录、Vestrand+2006 Table 1、Cenko+2006 全文 tBAT、Kann+2010 midtime、GCN 3843/3853/3863/3864/3896/4045 均相对触发；判据：旧 mjd−time≡旧 T0（bot 派生），对照 swiftgrbba trigger_time），bot 曾按 Konus T0 派生 mjd 使绝对时刻整体偏晚 261.512 s；本次按 §3.8 例外分支「保 time、重算 mjd:=T0+time」对齐全表（含 387 行 10keV），行数行序未动；唯 GCN 3847/4045/3896 三行 mjd 为源给（观测日期/时刻），按默认分支保 mjd、平移 time。【定位】旧 ra=337.4, dec=19.583333 为 BAT on-board 位（GCN 3830，2′ 90%）备查；改按已发表对应体/宿主天测位：Hjorth+2012 TOUGH Table 3：22:29:38.114 +19:33:36.61（J2000；同表宿主 R=24.83±0.18、Ks>21.18、z=2.61469，与 host_galaxy 块一致）；互证：GCN 3829 P60 对应体 22:29:38.11 +19:33:37.1（<0.5″，USNO-B1.0）、Cenko+2006 §2.3.1 同值；GCN 3837 XRT refined 22:29:38.2 +19:33:31.1（7″ 90%）备查；TOUGH Table 3 未声明逐源误差与置信水平 → pos_error/pos_error_confidence 留空。【红移】GCN 3833 Keck/HIRES z=2.612±0.002 → GCN 3860 VLT/UVES 精化 z=2.6147（采用；Kann+2010 沿用 2.6147，TOUGH 宿主 2.61469，external/konus_wind 2.6147）。【sub_tag=lgrb】依据 external/konus_wind 目录 Type=II、Konus T90=440.826±76.518 s（Tsvetkova+2021，1–10000 keV）；BAT 第一 episode T90=26±2 s（GCN 3835）、第二 episode T90=50±5 s（GCN 3858）；info params t90_obs=240.768 s（src=swift_bat，Tsvetkova+2021 表值）口径不同，params 只读、并列备查。【光变审核】keV 387 行（UKSSDC BA）不改不删不新增，仅 mjd 随 T0 重算。RAPTOR 20 行=Vestrand+2006 Nature 442,172 Table 1 逐值核对一致（时间=区间中点；47.8/120/199 s 三行原文即上限（>），upperlimit=y 保留；补 time_err=Δtexp/2；星等经 USNO-B1.0 转 R 等效、原文未声明 AB/Vega → mag_system 留空，无消光改正声明 → Gext_corr=n）。UVOT 136 行=Roming2017 目录值（Dainotti2024 grbLC 原样转录，无消光改正声明 → n；UVOT 惯例 Vega，Breeveld+2011 推定依据）。Cenko+2006 系列 77 行按其 Table 8 银消改正值（E(B−V)=0.044, Schlegel98；arXiv astro-ph/0608183 v1 逐值核对；IOP/UC HiDVo 整站反爬不可达 → audit/unverified.tsv）改值并置 Gext_corr=y、派生列清空、time 改按原文 tBAT、补 time_err=曝光/2（Dainotti2024 入库值为消光回加未改正值，时间亦有 ±数十秒漂移 2~300 s，其中 B@1.705d、F775W 两行不合回加模式已如实注记）；PROMPT Ic 两行望远镜 PROMPT-5→PROMPT-3（GCN 3863/Cenko Table 8 实改）。Kann+2010 系列 48 行中 38 行值=Table 1 原值未动（未改正 → Gext_corr=n 保持）；RTT150 10 行按同测量更高权威级 Cenko Table 8 银消改正值改写（Gext_corr=y、reference→Cenko2006；2 行弃用另计），time 改按 midtime 精确值。新增 alias 证据：GRB 050820 ← GCN 3830/3829/3833/3835 等主题行原文用名；Swift 151207 ← external/swift_grb 官方表 name_alt。去重：TNG J=18.48±0.08（Kann 行）与 GCN 4045 行同测量 → discard=y 保留 GCN4045 行；RTT150 R Aug 27（Kann 行）与 GCN3896 行同测量 → discard=y；HST i 行为 Dainotti 对 F775W 的重复映射 → discard=y。GCN3896 行值改按 Cenko Table 8 改正后 22.02±0.10（链：GCN 3896 R=22.14±0.1 未改正 → Cenko 22.02）；GCN3847 行值改按 Cenko Table 4 改正后 634±62 μJy（原 690±41）；GCN4045 行补 2MASS 定标→Vega 标注。band Ks→K 8 行（UKIRT×7、TNG×1，原文 Kann+2010 记 K，K 系列不得归并，Dainotti 曾记 Ks）；HST r 行改记原文滤光片 F625W（24.59±0.08）。新增 23 行：Cenko Table 4 射电 15 行（4.86/8.46/22.5 GHz，0.116~60.92 d，含 6 个 2σ RMS 上限）、GCN 3838 UVOT 5 行（V@80s、U@5647s、B@10423s、UVW1@4741s、UVW2>21.0@11331s，原文声明未改正；Roming2017 目录该历元无对应表行）、Kann+2010 上限 2 行（UAPhO Rc>15.30、Shajn Rc>23.00）、HST F850LP 1 行（24.09±0.09）。GCN 3843 WIRO 3 历元（时间口径『arbitrary』）被 Kann+2010 精化值取代，不再另行入库；GCN 3838 V@4635s/U@5647s 等与 Roming2017 目录第二轨道序列重叠者按去重保留目录值。发现 X 射线射电之外无其他未入库 X 射线数据。【检索留证（2026-12-05）】gcn/archive 全文 eventId/subject 命中 29 条（050820A 系列 21 篇逐篇已读：3829-3838、3843、3845-3848、3852-3853、3858、3860、3863-3864、3896、4045——3846 主题行因 3852 所述笔误写 050825a 不命中、按正文补读；050820B 8 篇辨析排除：3839/3840/3841/3842/3844/3851/3854/4005，同日他暴 BAT #151334 23:50:27 UT 135.6,−72.6；另 1 条无关误中 GCN 36415 触发号字符串 240508208）；external/rssgrbag 1 行（8.46GHz 9.4d，已入库保留）、external/grbsn_webtool 无该源、swiftgrbba/konus_wind/swift_grb/uvot_grb/heasarc_grbcat 用于身份与 T0 互证；ADS/SciX 无 token 未检索（通道受限），已按 grbLC（SLAC-Gamma-Rays/grbLC mag_files/050820A_mag.txt，274 行全量下载核对）+ 4 篇原文 + GCN 全文闭环；未据「search-limited」得出无文献结论。【Gext_corr=n 依据】RAPTOR：Vestrand+2006 全文无银消改正声明；UVOT(GCN 3838)：原文『magnitudes have not been corrected for extinction』；UVOT(Roming2017)：Dainotti2024 flag=n、未见改正声明；Kann2010：Table 1 值与 GCN 原始值一致（如 RTT150 Rc 19.48=GCN 3853 未改正值，Cenko 同历元改正值 19.36）；射电行按规则一律 n。【仪注】60inches 行 instrument=SEDM 为 Dainotti 望远镜表时代错置（SEDM 2018 年启用；Cenko+2006 §2.3.1 仅述 optical CCD），按 FTN/MuSCAT3 先例不改、列待决。",
   "sub_tag": [
     "lgrb"
   ],
@@ -83,7 +86,12 @@
         "v": 0.224
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-05"
+    }
   },
   "articles": [
     {
@@ -92,55 +100,6 @@
       "source": "bot",
       "title": "Multiwavelength Observations of GRB 050820A: An Exceptionally Energetic Event Followed from Start to Finish",
       "url": "https://ui.adsabs.harvard.edu/abs/2006ApJ...652..490C"
-    },
-    {
-      "bibtex": "@ARTICLE{2006ApJ...653..454P,\n       author = {{Pe'er}, Asaf and {Zhang}, Bing},\n        title = \"{Synchrotron Emission in Small-Scale Magnetic Fields as a Possible Explanation for Prompt Emission Spectra of Gamma-Ray Bursts}\",\n      journal = {\\apj},\n     keywords = {Gamma Rays: Bursts, Gamma Rays: Theory, Magnetic Fields, Plasmas, Radiation Mechanisms: Nonthermal, Astrophysics},\n         year = 2006,\n        month = dec,\n       volume = {653},\n       number = {1},\n        pages = {454-461},\n          doi = {10.1086/508681},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0605641},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2006ApJ...653..454P},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Pe'er+2006",
-      "source": "bot",
-      "title": "Synchrotron Emission in Small-Scale Magnetic Fields as a Possible Explanation for Prompt Emission Spectra of Gamma-Ray Bursts",
-      "url": "https://ui.adsabs.harvard.edu/abs/2006ApJ...653..454P"
-    },
-    {
-      "bibtex": "@ARTICLE{2007A&A...471....1G,\n       author = {{Genet}, F. and {Daigne}, F. and {Mochkovitch}, R.},\n        title = \"{The rise of the afterglow in GRB 050820a}\",\n      journal = {\\aap},\n     keywords = {gamma rays: bursts, shock waves, radiation mechanisms: non-thermal, Astrophysics},\n         year = 2007,\n        month = aug,\n       volume = {471},\n       number = {1},\n        pages = {1-5},\n          doi = {10.1051/0004-6361:20066160},\narchivePrefix = {arXiv},\n       eprint = {0707.0952},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2007A&A...471....1G},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Genet+2007",
-      "source": "bot",
-      "title": "The rise of the afterglow in GRB 050820a",
-      "url": "https://ui.adsabs.harvard.edu/abs/2007A&A...471....1G"
-    },
-    {
-      "bibtex": "@ARTICLE{2010ApJ...711..641C,\n       author = {{Cenko}, S.~B. and {Frail}, D.~A. and {Harrison}, F.~A. and {Kulkarni}, S.~R. and {Nakar}, E. and {Chandra}, P.~C. and {Butler}, N.~R. and {Fox}, D.~B. and {Gal-Yam}, A. and {Kasliwal}, M.~M. and {Kelemen}, J. and {Moon}, D.-S. and {Ofek}, E.~O. and {Price}, P.~A. and {Rau}, A. and {Soderberg}, A.~M. and {Teplitz}, H.~I. and {Werner}, M.~W. and {Bock}, D.~C.-J. and {Bloom}, J.~S. and {Starr}, D.~A. and {Filippenko}, A.~V. and {Chevalier}, R.~A. and {Gehrels}, N. and {Nousek}, J.~N. and {Piran}, T.},\n        title = \"{The Collimation and Energetics of the Brightest Swift Gamma-ray Bursts}\",\n      journal = {\\apj},\n     keywords = {gamma-ray burst: general, X-rays: individual: GRB 050820A GRB 050904 GRB 060418 GRB 070125 GRB 080319B, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2010,\n        month = mar,\n       volume = {711},\n       number = {2},\n        pages = {641-654},\n          doi = {10.1088/0004-637X/711/2/641},\narchivePrefix = {arXiv},\n       eprint = {0905.0690},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2010ApJ...711..641C},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Cenko+2010",
-      "source": "bot",
-      "title": "The Collimation and Energetics of the Brightest Swift Gamma-ray Bursts",
-      "url": "https://ui.adsabs.harvard.edu/abs/2010ApJ...711..641C"
-    },
-    {
-      "bibtex": "@ARTICLE{2012MNRAS.419.3039C,\n       author = {{Chen}, Hsiao-Wen},\n        title = \"{Near-infrared spectroscopy of gamma-ray burst host galaxies at z \\%{\\ensuremath{\\gtrsim}} 1.5: insights into host galaxy dynamics and interpretations of afterglow absorption spectra}\",\n      journal = {\\mnras},\n     keywords = {gamma-ray burst: individual: GRB 050820A, gamma-ray burst: individual: GRB 060418, ISM: kinematics and dynamics, galaxies: formation, galaxies: high-redshift, cosmology: observations, Astrophysics - Cosmology and Nongalactic Astrophysics},\n         year = 2012,\n        month = feb,\n       volume = {419},\n       number = {4},\n        pages = {3039-3047},\n          doi = {10.1111/j.1365-2966.2011.19944.x},\narchivePrefix = {arXiv},\n       eprint = {1110.0487},\n primaryClass = {astro-ph.CO},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2012MNRAS.419.3039C},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Chen+2012",
-      "source": "bot",
-      "title": "Near-infrared spectroscopy of gamma-ray burst host galaxies at z ensuremathgtrsim 1.5: insights into host galaxy dynamics and interpretations of afterglow absorption spectra",
-      "url": "https://ui.adsabs.harvard.edu/abs/2012MNRAS.419.3039C"
-    },
-    {
-      "bibtex": "@ARTICLE{2012A&A...546A..20S,\n       author = {{Schulze}, S. and {Fynbo}, J.~P.~U. and {Milvang-Jensen}, B. and {Rossi}, A. and {Jakobsson}, P. and {Ledoux}, C. and {De Cia}, A. and {Kr{\\\"u}hler}, T. and {Mehner}, A. and {Bj{\\\"o}rnsson}, G. and {Chen}, H.-W. and {Vreeswijk}, P.~M. and {Perley}, D.~A. and {Hjorth}, J. and {Levan}, A.~J. and {Tanvir}, N.~R. and {Ellison}, S. and {M{\\o}ller}, P. and {Worseck}, G. and {Chapman}, R. and {Dall'Aglio}, A. and {Letawe}, G.},\n        title = \"{Galaxy counterparts of intervening high-z sub-DLAs/DLAs and Mg ii absorbers towards gamma-ray bursts}\",\n      journal = {\\aap},\n     keywords = {Galaxy: evolution, galaxies: individual: DLA J0212-0211, quasars: individual: QSO J1408-0346, gamma-ray burst: general, quasars: absorption lines, Galaxy: formation, Astrophysics - Cosmology and Nongalactic Astrophysics},\n         year = 2012,\n        month = oct,\n       volume = {546},\n          eid = {A20},\n        pages = {A20},\n          doi = {10.1051/0004-6361/201118647},\narchivePrefix = {arXiv},\n       eprint = {1207.6088},\n primaryClass = {astro-ph.CO},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2012A&A...546A..20S},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Schulze+2012",
-      "source": "bot",
-      "title": "Galaxy counterparts of intervening high-z sub-DLAs/DLAs and Mg ii absorbers towards gamma-ray bursts",
-      "url": "https://ui.adsabs.harvard.edu/abs/2012A&A...546A..20S"
-    },
-    {
-      "bibtex": "@ARTICLE{2022RAA....22h5021L,\n       author = {{Li}, Xin-Yu and {He}, Hao-Ning and {Wei}, Da-Ming},\n        title = \"{On the Jet Structures of GRB 050820A and GRB 070125}\",\n      journal = {Research in Astronomy and Astrophysics},\n     keywords = {methods: numerical, ISM: jets and outflows, gamma-rays: ISM, gamma-rays: general},\n         year = 2022,\n        month = aug,\n       volume = {22},\n       number = {8},\n          eid = {085021},\n        pages = {085021},\n          doi = {10.1088/1674-4527/ac7a98},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2022RAA....22h5021L},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Li+2022",
-      "source": "bot",
-      "title": "On the Jet Structures of GRB 050820A and GRB 070125",
-      "url": "https://ui.adsabs.harvard.edu/abs/2022RAA....22h5021L"
-    },
-    {
-      "bibtex": "@ARTICLE{2025MNRAS.540.1844T,\n       author = {{Top{\\c{c}}u}, B. and {Schady}, P. and {Wuyts}, S. and {Inkenhaag}, A. and {Arabsalmani}, M. and {Chen}, H.-W. and {Christensen}, L. and {D'Elia}, V. and {Fynbo}, J.~P.~U. and {Heintz}, K.~E. and {Jakobsson}, P. and {Laskar}, T. and {Levan}, A. and {Pugliese}, G. and {Rossi}, A. and {Starling}, R.~L.~C. and {Tanvir}, N.~R. and {Wiseman}, P. and {Yates}, R.~M.},\n        title = \"{First IFU observations of two GRB host galaxies at cosmic noon with JWST/NIRSpec}\",\n      journal = {\\mnras},\n     keywords = {gamma-ray burst: general, gamma-ray-burst: individual: GRB 050820A and GRB 150403A, galaxies: abundances, galaxies: high-redshift, galaxies: ISM, galaxies: kinematics and dynamics, Astrophysics of Galaxies, High Energy Astrophysical Phenomena},\n         year = 2025,\n        month = jun,\n       volume = {540},\n       number = {2},\n        pages = {1844-1859},\n          doi = {10.1093/mnras/staf846},\narchivePrefix = {arXiv},\n       eprint = {2505.21643},\n primaryClass = {astro-ph.GA},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2025MNRAS.540.1844T},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Topccu+2025",
-      "source": "bot",
-      "title": "First IFU observations of two GRB host galaxies at cosmic noon with JWST/NIRSpec",
-      "url": "https://ui.adsabs.harvard.edu/abs/2025MNRAS.540.1844T"
     },
     {
       "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
@@ -169,6 +128,36 @@
       "source": "bot",
       "title": "New results on the gamma-ray burst variability-luminosity relation",
       "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
+    },
+    {
+      "name": "Hjorth+2012",
+      "url": "https://doi.org/10.1088/0004-637X/756/2/187",
+      "title": "The Optically Unbiased GRB Host (TOUGH) Survey. I. Survey Design, First Catalogs, and Characteristics of the Near-Infrared Selected Host Galaxy Sample",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Kann+2010",
+      "url": "https://doi.org/10.1088/0004-637X/720/2/1513",
+      "title": "The Afterglows of Swift-Era Gamma-Ray Bursts. I: Comparison with Pre-Swift Era Bursts and Large-Scale Fireball Simulations",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Vestrand+2006",
+      "url": "https://doi.org/10.1038/nature04913",
+      "title": "Energy input and response from prompt and early optical afterglow emission in gamma-ray bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Chandra+2012",
+      "url": "https://doi.org/10.1088/0004-637X/746/2/156",
+      "title": "A Radio-Selected Sample of Gamma-Ray Burst Afterglows",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
