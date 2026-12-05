@@ -1,12 +1,14 @@
 {
   "transient_id": "GRB241030B",
   "alias": [
-    "GRB 241030B"
+    "GRB 241030B",
+    "GRB241030.77",
+    "GRB 241030.774"
   ],
   "ra": 50.79245,
   "dec": 34.447,
   "T0": "2024-10-30T18:34:20.913240Z",
-  "T0_ref": "Swift/BAT 官方目录 trigger 1263840（18:34:20.913240 UTC）；GCN 37981 给 18:34:20 UT；同期 SVOM/ECLAIRs Tb=18:34:19（GCN 37984）、Fermi/GBM 18:34:20.392（GCN 37980），双机以上触发按库内惯例取 Swift/BAT",
+  "T0_ref": "Swift/BAT 官方目录 trigger 1263840（18:34:20.913240 UTC，external/swift_bat 快照；GCN 37981 给 18:34:20 UT，整数秒一致时按规则取触发仪器亚秒值，值不变仅精化引用）；同期值备查：Fermi/GBM 18:34:20.392（GCN 37996、external/fermi_gbm 快照）、SVOM/ECLAIRs Tb=18:34:19（GCN 37984）、SVOM/GRM 18:34:22.000（GCN 38002）——有 Swift 以 Swift 为准",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -15,10 +17,10 @@
     "grb"
   ],
   "pos_error": 2.4,
-  "pos_ref": "GCN 37992（Swift-XRT 增强位，2.4″，90%）；首个 XRT 位见 GCN 37983（3.7″）",
+  "pos_ref": "GCN 37992（Swift-XRT 增强位，2.4″，90%，astrometrically corrected）；备查：GCN 37981 首报位 3.7″、GCN 37983 prompt 增强位 1.9″（旧 pos_ref 曾把 3.7″ 误归 37983，本次改正）",
   "redshift_type": "spec",
-  "redshift_ref": "GCN 38004（GTC/OSIRIS+ 吸收线，z=2.82，原文标 tentative）；GCN 37995 另由 Lyman 截止给 z≳3 的初步估计",
-  "comment": "长暴：Swift/BAT 目录 T90=6.624±1.545 s（15–350 keV），GCN 37981 光变约 8 s。三台同时探测——Fermi/GBM（GCN 37980、37996）、Swift/BAT（37981）、SVOM/ECLAIRs（37984）；Swift/XRT 触发后 157 s 起观测即探到余辉（GCN 37983），精化位见 37992。光学对应体由 Nanshan/HMT（GCN 37985）、AKO（37986）、SAO RAS（37987）、Asiago（37991）、SVOM/VT（37999）等报告，COLIBRÍ（37998）、GRANDMA/TAROT（37989）给上限。红移取 GTC/OSIRIS+ 光谱 z=2.82（GCN 38004，tentative，吸收线信噪比低）；GCN 37995 的 Lyman 截止估计 z≳3 仅作互证。当前为事件登记，未标记 reviewed；光变逐行入库留给接手审核者按 §3.3 核原文。",
+  "redshift_ref": "GCN 38004（GTC/OSIRIS+ 吸收线，z=2.82，原文标 tentative）；GCN 37995 另由 Lyman 截止给 z≳3.3 的初步估计",
+  "comment": "长暴：Swift/BAT 目录 T90=6.624±1.545 s（15–350 keV，external/swift_bat 快照，按目录 t90 判 lgrb）；GCN 38011 精化分析 T90=6.7±1.6 s、单峰 T−2 s 至 T+9 s、fluence 1.2±0.1×10⁻⁶ erg/cm²（15–150 keV，90% CL）；Fermi/GBM 目录 T90=6.848±0.668 s（50–300 keV，external/fermi_gbm 快照；GCN 37996 实时值约 6.8 s、Epeak=200±20 keV、fluence (3.2±0.2)×10⁻⁶ erg/cm² 10–1000 keV、1 s 峰光子流量 6.7±0.2 ph/cm²/s）；SVOM/GRM T90=6.8 +1.5/−0.5 s（GCN 38002）。三台同时探测：Fermi/GBM（GCN 37980，trigger 752006065/bn241030774，判「likely LONG」）、Swift/BAT（37981，trigger 1263840）、SVOM/ECLAIRs（37984，Tb=18:34:19）；Swift/XRT 触发后 157.2 s 起观测即探到余辉（37981 首报位 3.7″、37983 prompt 增强位 1.9″ → 37992 精化增强位 50.79245 +34.44700（2.4″，90%，即本源定位字段）；BAT 地面位 50.787,34.439（1.7′，90%，38011）备查）；XRT 精化分析 decay α=1.17±0.07（38029，X 射线测光不入库）。HMT 光学位 3:23:10.26 +34:26:49.98（±0.5″，37985）与 XRT 位一致；按 §3.1 定位优先级（已发表文献光学对应体天测位 > XRT enhanced 位）现无已发表光学位（Jayaraman+2025、Li+2026 均沿用 GCN 37992 位），故保留 XRT 增强位、置信度 90% 照录。红移取 GTC/OSIRIS+ 吸收线 z=2.82（GCN 38004，原文标 tentative）；GCN 37995 BTA 由 Lyman 截止估计 z≳3.3 仅作互证；external/mpe_greiner 快照 z=2.82 一致。测光（2026-12-05 审核）：补 188 行（9 探测 + 179 上限）自 17 篇 GCN——GRANDMA/TAROT（37989）、UVOT FC+早期测光（37981、38008）、SVOM/VT（37999）、Nanshan/HMT（37985）、AKO（37986）、SAO RAS 1-m 与 BTA（37987、37995）、MITSuME Akeno（38001）、GIT（38013）、NUTTelA-TAO（38023）、INAF Asiago（37991）、LCOGT（38012）、Montarrenti（38020）、GTC（38004）、COLIBRÍ（37998）、MASTER（38003，153 行 Swift 误差框检查点上限）。去重说明：各望远镜/各文献均为独立测量，全部保留；GCN 38003 表内 49282 s 行原文重复两行，取一行；MASTER GCN 38005（Fermi 3° 框铺块表 206 行）不入库——其中 154 行与 38003 同图同值，其余行像场中心距 OT 0.25°–5.7°，是否覆盖 OT 不可逐行确证。测光检索留证（2026-12-05）：仓内 gcn/archive 快照（46,198 篇，更新至 GCN 46319）按源名/1263840/752006065/241030.77 全文检索命中 28 篇并逐篇读取；external/rssgrbag、external/grbsn_webtool、external/uvot_grb 均无本源光变记录；external/fermi_gbm、external/swift_bat、external/mpe_greiner、external/swiftgrbba 目录级命中（身份/T90/z 互证）；INSPIRE 命中 1 篇、OpenAlex 命中 3 篇——Jayaraman+2025（ApJ 991,2，VoR PDF 已取核）与 Li+2026（RAA 26,104025，VoR PDF 已取核，其 Table 1 本源行 VT_R=「-」系高背景未测、无新数值）已登记 articles，第三篇 A Multimission Framework（ApJ 1012,139）Table C1 仅样本行（mention-only，未用值）；arXiv API 直查无额外命中；TNS 不适用（GRB 命名源、无 AT 名）；ADS/SciX 无 API token（HTTP 401，通道记 search-limited，已登记 audit/unverified.tsv，不据此断言无文献）。TESS 测光未入库（filters.json 无 TESS 波段键，按 2026-10-30 裁定暂缓、列 PR 待决）：GCN 38158 三次 200 s FFI 曝光探测 16.40±0.14 / 16.50±0.15 / 17.08±0.25（TESS 波段，曝光中点≈T0+15 / +215 / +415 s；原文「The trigger occurred 115 seconds before the end of a concurrent 200-second TESS exposure」）；Jayaraman+2025 VoR Table 3 峰值观测星等 16.40±0.08（TESS band，整个 FFI 曝光内）、Table 2：Sector 85、3σ 限 17.51 Tmag、E(B−V)=0.18、坐标即 GCN 37992 位；GCN 38158 另引 TAROT 16.2/17.4 与本库入库行一致。alias 证据：GRB241030.77 ← GCN 38003/38005 原文用名「Swift GRB241030.77」/「Fermi GRB241030.77」；GRB 241030.774 ← external/fermi_gbm 快照 name_alt（官方目录用名）。",
   "sub_tag": [
     "lgrb"
   ],
@@ -26,8 +28,26 @@
   "pos_error_confidence": "90",
   "extra_data": {
     "src": "维护者建源（20261204 批次，库外新源）",
-    "t0_basis": "swift_bat_catalog"
+    "t0_basis": "swift_bat_catalog",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-05"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Jayaraman+2025",
+      "url": "https://doi.org/10.3847/1538-4357/adea71",
+      "title": "Broadband Spectral Modeling of Prompt Emission from Gamma-Ray Bursts Observed by the Transiting Exoplanet Survey Satellite",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Li+2026",
+      "url": "https://doi.org/10.1088/1674-4527/ae75cd",
+      "title": "SVOM/VT: Overview of data processing and GRB identifications with X-band data",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
