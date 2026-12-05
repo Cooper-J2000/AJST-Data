@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB060814A",
-  "alias": [],
-  "ra": 221.345833,
-  "dec": 20.583333,
-  "T0": "2006-08-14T23:02:34.447000Z",
-  "T0_ref": null,
+  "alias": [
+    "BAT 224552",
+    "Swift 224552"
+  ],
+  "ra": 221.338833,
+  "dec": 20.586286,
+  "T0": "2006-08-14T23:02:19.035400Z",
+  "T0_ref": "Swift/BAT 官方目录 external/swift_bat summary_general.txt（trigger 224552）Trig_time_UTC=2006-08-14T23:02:19.035400；GCN 5447 触发通告 'At 23:02:19 UT' 整秒互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,14 +15,16 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "pos_error": 0.4,
+  "pos_ref": "Perley+2013（ApJ 778, 128）Table 2：UKIRT NIR 对应体天测位 14:45:21.320 +20:35:10.63，Unc 0.4″（表注 a 原文 '90% confidence radius of the error circle'）；DOI 10.1088/0004-637X/778/2/128 / arXiv:1301.5903",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Krühler+2012（TOUGH V, ApJ 758, 46）Table 1：z=1.9229±0.0004，X-shooter 宿主发射线 [O II]/[O III]/Hα；DOI 10.1088/0004-637X/758/1/46 / arXiv:1205.4036",
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-05）。【身份】Swift/BAT trigger 224552（GCN 5447 原文 'At 23:02:19 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 060814 (trigger=224552)'；external swift_bat name_alt 'BAT 224552'、swift_grb name_alt 'Swift 224552' 互证）。【T0】原库值 2006-08-14T23:02:34.447Z 为 Konus-Wind 触发时刻（GCN 5460 原文 'triggered Konus-Wind at T0=82954.447 s UT (23:02:34.447)'；external/konus_wind 同值），属 bot「Konus 锚 +15.4 s」误锚；改判触发仪器官方目录值 23:02:19.035400Z（external/swift_bat Trig_time_UTC；GCN 5447 整秒 23:02:19 互证；swiftgrbba trigger_time=23:02:19.000、uvot_grb TRIGTIME 177289339.0 交叉一致；TAROT GCN 5448 记 t0=23:02:18.816、Suzaku WAM GCN 5487 记 23:02:17.783 备查，亚秒级差异）；ΔT0=−15.4116 s；T0_offset 不写——他机触发时刻之差≠真实爆发时刻偏移。【X 射线行】451 行 10keV（UKSSDC Swift Burst Analyser, Evans+2007,2009）time 本为 BAT 触发纪元（最小 time=77.44 s > xrt_first_obs 71.54 s；若按 Konus 纪元首点将早于 XRT 开机，矛盾；旧 mjd−time≡旧 T0 即 bot 派生），按 §3.8 例外分支「保 time、重算 mjd=T0+time」，只动 mjd 一列，行数行序不变。【定位】原库 221.345833/20.583333 为 mpe_greiner 目录 BAT 地面位（14:45:23.0 +20:35:00，3′ 级）；按 §3.1 优先级①改判已发表文献光学/NIR 对应体天测位：Perley+2013（ApJ 778, 128）Table 2 GRB 060814 best afterglow position 14:45:21.320 +20:35:10.63、Unc 0.4″（表注 a '90% confidence radius of the error circle'→pos_error_confidence=90）、Source UKIRT（§5.8：UKIRT↔VLT 相对星测天测精化；IOP VoR 全文已核，arXiv PDF Table 2 同值）；备查：XRT enhanced 221.33882/20.58598 ±1.4″/90%（external/swift_xrt_live 快照）、GCN 5455 UKIRT 初报 14:45:21.1 +20:35:09、GCN 6663 脚注 Berkeley XRT 14:45:21.29 +20:35:10.7 0.9″（90%）。【红移】z=1.9229±0.0004（Krühler+2012 TOUGH V, ApJ 758, 46 Table 1，X-shooter 宿主发射线 [O II]/[O III]/Hα，IOP VoR 已核）→redshift_type=spec-host；Krühler+2015（A&A 581, A125）z=1.9223 备查（arXiv 全文核）；宿主双子源 zA=1.923/zB=1.920、NIR 余辉与 A 成分一致（TOUGH V §3.3.4）；GCN 6663（Thoene+2007）z=0.84 经 Perley+2013 §5.8 与 TOUGH V 证认为无关前景星系（仅西南子源）发射线；swiftgrbba/uvot_grb 快照残留 0.84 系旧值（swiftgrbba comment 自注 'Keck reported redshift removed and revised TOUGH redshift added'）。【分类】lgrb：t90=145.072±4.819 s（external/swift_bat 快照，15-350 keV，按目录 t90 判 lgrb）；GCN 5459 T90=146±10 s（15-350 keV）、Konus T90=134±4 s（GCN 5460）、Suzaku WAM ~125 s（GCN 5487）；Minaev+2020 Type II。【测光检索（2026-12-05）】仓内 gcn/archive 全文 '060814' 命中 17 篇（5447/5448/5449/5450/5451/5453/5455/5456/5457/5458/5459/5460/5461/5464/5468/5487/6663）均通读，trigger '224552' 另命中 31608 一篇——为 createdOn=1645224552000 时间戳伪命中，已辨析排除；光学/NIR 测光仅 GCN 5448/5450/5453/5455/5457/5458/5461 七篇，全部数值已逐行核对入库；external/rssgrbag 无此源（0 行）、external/grbsn_webtool 无此事件；Dainotti+2024（MNRAS 533, 4023）机读库 grbLC（github SLAC-Gamma-Rays/grbLC）060814A_mag.txt 17 行经逐行比对全为上述 GCN 转引→discard=y 留证；Perley+2013 Table 3 为宿主星系测光（host_galaxy 字段已载，非余辉光变）；ADS/SciX API 无凭据（HTTP 401 Missing Authorization）→记 search-limited（audit/unverified.tsv），文献实际取文：Perley+2013/Krühler+2012 走 IOP VoR 全文（免费开放）已核、Krühler+2015 A&A VoR 403（DataDome）改 arXiv 全文已登记、Dainotti+2024 OUP VoR 403 改 arXiv+官方 grbLC 机读库已登记；TNS 不适用（GRB 非 AT/SN/CV 类）。【optical 行】37→39 行：bot 行时间均为窗口起点或字面历元、且全表 mjd 锚 Konus 旧 T0；逐行按 §3.8 改窗口中点口径并随新 T0 换算；GCN 5448 缺第3/4幅补 2 行；GCN 5455 K~18 行 upperlimit y→n（探测非上限）；GCN 5447 'typical UL ~18.5' 行（与 GCN 5453 同一 White FC）及 Dainotti 17 行 discard=y；SDSS 预爆发 g=22.9 无时间锚不入库（GCN 5458 行 comment 备查）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -76,7 +81,12 @@
         "v": 0.463
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-05"
+    }
   },
   "articles": [
     {
@@ -84,7 +94,7 @@
       "name": "Dainotti+2024",
       "source": "bot",
       "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "url": "https://doi.org/10.1093/mnras/stae1484"
     },
     {
       "bibtex": "@ARTICLE{2019arXiv191209810M,\n       author = {P. Y. Minaev and A. S. Pozanenko},\n       title = {The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method},\n       journal = {arXiv e-prints},\n       year = {2020},\n       doi = {10.1093/mnras/stz3611},\n       eprint = {1912.09810},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract},\n}",
@@ -106,6 +116,24 @@
       "source": "bot",
       "title": "New results on the gamma-ray burst variability-luminosity relation",
       "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
+    },
+    {
+      "name": "Perley+2013",
+      "url": "https://doi.org/10.1088/0004-637X/778/2/128",
+      "title": "A Population of Massive, Luminous Galaxies Hosting Heavily Dust-Obscured Gamma-Ray Bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Krühler+2012",
+      "url": "https://doi.org/10.1088/0004-637X/758/1/46",
+      "title": "The Optically Unbiased GRB Host (TOUGH) Survey. V. VLT/X-Shooter Emission-line Redshifts for Swift GRBs at z ~ 2",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Krühler+2015",
+      "url": "https://doi.org/10.1051/0004-6361/201425561",
+      "title": "GRB hosts through cosmic time. VLT/X-Shooter emission-line spectroscopy of 96 gamma-ray-burst-selected galaxies at 0.1 < z < 3.6",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
