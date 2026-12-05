@@ -1,27 +1,33 @@
 {
   "transient_id": "GRB140512A",
-  "alias": [],
-  "ra": 289.370833,
-  "dec": -15.1,
-  "T0": "2014-05-12T19:31:42.500000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 140512A",
+    "GRB140512814",
+    "GRB 140512.814",
+    "BAT 598819",
+    "MASTER OT J191728.78-150539.2"
+  ],
+  "ra": 289.36991,
+  "dec": -15.09423,
+  "T0": "2014-05-12T19:31:49.213860Z",
+  "T0_ref": "GCN 16249（Swift/BAT trigger 598819 触发于 19:31:49 UT）；亚秒值取触发仪器官方目录 external/swift_bat trigger_time=2014-05-12T19:31:49.213860Z（rate trigger，与 GCN 整秒一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 0.725,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
+  "pos_error": 0.61,
+  "pos_ref": "GCN 16249",
+  "redshift_type": "spec",
   "redshift_ref": "GCN 16310",
-  "comment": null,
+  "comment": "定位：ra/dec 原为 Swift/BAT 船上位 289.370833,-15.1（19:17:29.0,-15:06:00，GCN 16249 onboard，3′ 90%），按 §3.1 改用 UVOT FC 光学对应体天体测量位 289.36991,-15.09423（19:17:28.78,-15:05:39.2，0.61″ 90%——原文明确声明 90% 置信，GCN 16249/16263；external/swiftgrbba uvot_ra/dec 同值；Ershova+2020 Table 20 同坐标）；XRT enhanced 289.37006,-15.09430±1.5″ 90%（GCN 16255）备查。T0：原 2014-05-12T19:31:42.500000Z 系 Fermi/GBM 触发时刻（GCN 16262：19:31:42.50 UT，trigger 421615905/140512814）；GBM 与 BAT 触发相差约 6.7 s（各自仪器触发逻辑不同），按 §3.8「触发仪器矛盾以 Swift 为准」改锚 BAT 触发；互证：MASTER 反算 19:31:49.2（GCN 16250/16307：+171 s=19:34:40.212 UT）、XRT 反算 ≈19:31:49.1（GCN 16249：19:33:27.5 UT=触后 98.4 s）、Konus-Wind 自触发 19:31:50.769（GCN 16265/external/konus_wind）、Fermi/GBM 19:31:42.50（GCN 16262/external/fermi_gbm 19:31:42.502）——各值列此备查；差值 >60 ms 特此报告。T0_offset 不适用：GBM 先于 BAT 触发属不同仪器的自动触发时刻差，非「真实爆发相对所选设备触发」的事后发现偏移。X 射线 516 行（band=10keV，UKSSDC Burst Analyser）的 time 本为 BAT 触发历元（GCN 16256：XRT 数据 87 s–12.6 ks after BAT trigger），故按 §3.8 路径①「保 time、重算 mjd := T0+time」，行数行序与其余列不动、source 保持为空。红移 z=0.725 为 NOT 光谱 FeII/MgII 吸收线（GCN 16310）→ redshift_type=spec。sub_tag=lgrb：t90=147.97±2.36 s（Fermi GBM 目录，external/fermi_gbm，50–300 keV）且 t90=154.11±4.65 s（Swift/BAT 目录，external/swift_bat，15–350 keV）——按目录 t90 判 lgrb；Konus-Wind T90=141.2±6.1 s（external/konus_wind）同为长暴；BAT T90=154.8±4.88 s（GCN 16258）。alias 证据：「GRB 140512A」原文用名（GCN 16249 主题与正文）；「GRB140512814」原文用名（GCN 16262：trigger 421615905 / 140512814；Fermi GBM 官方目录 name_alt）；「GRB 140512.814」原文用名（Fermi GBM 官方目录 name_alt，external/fermi_gbm；GCN 16262 同一事件）；「BAT 598819」（Swift/BAT 官方目录 name_alt，external/swift_bat）；「MASTER OT J191728.78-150539.2」（Ershova+2020 第 10 节原文用名，即本源光学对应体）。测光检索（2026-12-05）：仓内 gcn/archive 全文 15 篇（16248/16249/16250/16251/16253/16255/16256/16257/16258/16261/16262/16263/16265/16307/16310，其中 9 篇含光学数值（含已撤回的 16248），16248 的 16.2 mag 首帧上限已被 GCN 16250 撤回不收录）；external/rssgrbag 0 命中、external/grbsn_webtool 0 命中；arXiv 全库检索 2 篇（Huang+2016 主文、arXiv 2401.04999 X 射线耀样本——纯 X 射线范围暂不处理）；本 PR 补 1 行（GCN 16307 VWF 12.3 mag 上限）+2 行（MASTER 双偏振拆分）。TNT/NOT 行历元注：Huang+2016 Table 1 自称 BAT 触发历元，但其首帧起点 19:33:54 UT（GCN 16261）对应 19:31:48 历元，较 BAT 目录触发早约 1.2 s——保留原文时间值未平移，各行 comment 已注明。MASTER 行精度恢复：原库 19 行系 Ershova+2020 Table 14 的 1 位小数转写（且 931/1552 两对极化次序颠倒、318/591 两历元缺 P\\ 分量），已按 GCN 16307 Table 1 原值恢复并补齐。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -82,7 +88,12 @@
         "v": 0.315
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-05"
+    }
   },
   "articles": [
     {
@@ -93,11 +104,11 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2016ApJ...833..100H"
     },
     {
-      "bibtex": "@ARTICLE{2023SerAJ.206...39Z,\n       author = {{Zhang}, Y.~F. and {Wen}, Z.~G. and {Wang}, N. and {Hao}, L.~F. and {Yuan}, J.~P. and {Yuen}, R. and {Duan}, X.~F. and {Wang}, Z.},\n        title = \"{A Search for Fast Radio Bursts Associated with Gamma-ray Bursts Using the YNAO 40-m Radio Telescope}\",\n      journal = {Serbian Astronomical Journal},\n     keywords = {radio continuum: general, gamma-ray burst: general, methods: observational, methods: data analysis},\n         year = 2023,\n        month = jun,\n       volume = {206},\n        pages = {39-45},\n          doi = {10.2298/SAJ2306039Z},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2023SerAJ.206...39Z},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Zhang+2023",
-      "source": "bot",
-      "title": "A Search for Fast Radio Bursts Associated with Gamma-ray Bursts Using the YNAO 40-m Radio Telescope",
-      "url": "https://ui.adsabs.harvard.edu/abs/2023SerAJ.206...39Z"
+      "bibtex": "@ARTICLE{2020ARep...64..126E,\n       author = {{Ershova}, O.~A. and {Lipunov}, V.~M. and {Gorbovskoy}, E.~S. and {Tyurina}, N.~V. and {Kornilov}, V.~G. and {Zimnukhov}, D.~S. and {Gress}, O.~A. and {Budnev}, N.~M. and {Yurkov}, V.~V. and {Vladimirov}, V.~V. and {Kuznetsov}, A.~S. and {Balanutsa}, P.~V. and {Rebolo}, R. and {Serra-Ricarte}, M. and {Buckley}, D. and {Podest}, R. and {Levato}, H. and {Lopez}, C. and {Francile}, C. and {Mallamaci}, C. and {Yazev}, S.~A. and {Vlasenko}, D.~M. and {Tlatov}, A. and {Senik}, V. and {Grinshpun}, V. and {Chasovnikov}, V. and {Topolev}, V. and {Pozdnyakov}, K. and {Zhirkov}, K. and {Kuvshinov}, D. and {Balakin}, F.},\n        title = \"{Early Optical Observations of Gamma-Ray Bursts Compared with Their Gamma- and X-Ray Characteristics Using a MASTER Global Network of Robotic Telescopes from Lomonosov Moscow State University}\",\n      journal = {Astronomy Reports},\n         year = 2020,\n       volume = {64},\n        pages = {126-158},\n          doi = {10.1134/S1063772920020018},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2020ARep...64..126E},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Ershova+2020",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Early Optical Observations of Gamma-Ray Bursts Compared with Their Gamma- and X-Ray Characteristics Using a MASTER Global Network of Robotic Telescopes from Lomonosov Moscow State University",
+      "url": "https://doi.org/10.1134/S1063772920020018"
     },
     {
       "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
