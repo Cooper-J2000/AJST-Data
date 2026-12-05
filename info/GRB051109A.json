@@ -1,10 +1,16 @@
 {
   "transient_id": "GRB051109A",
-  "alias": [],
-  "ra": 330.295833,
-  "dec": 40.833333,
-  "T0": "2005-11-09T01:12:22.541000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB051109",
+    "GRB 051109",
+    "GRB 051109A",
+    "BAT 163136",
+    "Swift 163136"
+  ],
+  "ra": 330.313804,
+  "dec": 40.823142,
+  "T0": "2005-11-09T01:12:20.522800Z",
+  "T0_ref": "GCN 4213（Swift/BAT 触发 01:12:20 UT，trigger 163136）+ external/swift_grb 官方目录亚秒值 01:12:20.522800Z",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,17 +18,22 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 4213",
-  "redshift_type": null,
+  "pos_error": 0.1,
+  "pos_ref": "GCN 4216",
+  "redshift_type": "spec",
   "redshift_ref": "GCN 4221",
-  "comment": null,
+  "comment": "身份：GRB051109A = Swift trigger 163136（GCN 4213/4217/4218）。定位：坐标由 MPE 目录粗位（旧值 ra=330.295833, dec=40.833333，即 22h01m11s +40d50m，external/mpe_greiner；pos_ref 原 GCN 4213 BAT 在轨位，误差 3′ 90%）改为光学/NIR 对应体天体测量位置——GCN 4216（Bloom+，PAIRITEL 天体测量，声明可引用）给出 (J2000) 22:01:15.313, +40:49:23.31、误差 100 mas/axis（来源未标注置信水平，pos_error_confidence 留空）；与 GCN 4235 UVOT 位（±0.5″，90%）、GCN 4228 XRT 精化位（3.5″，90%）、external/swift_xrt_live（330.31384, +40.82303, 1.4″）、external/swift_grb（330.313804, +40.823142）、external/uvot_grb（330.31384, +40.82325, 0.5）一致。T0：旧值 2005-11-09T01:12:22.541000Z 实为 Konus-Wind 的触发时刻（GCN 4238 原文 'triggered Konus-Wind at T0= 4342.541 s UT (01:12:22.541)'，bot ETL 误取非触发仪器 T0，偏差 +2.0182 s），按《数据审核提示词》§3.2 触发仪器优先（Swift 优先）改锚 BAT 触发 01:12:20.522800Z——GCN 4213 'At 01:12:20 UT, Swift-BAT triggered'、external/swift_grb 官方目录 trigger_time 亚秒值一致；GCN 4217 的 1-s 峰光子流量自 T0+0.4 s 起测亦以此历元为准；因偏差 >1 s，直接改正 T0、不设 T0_offset。别名证据串：'GRB051109' ← GCN 4213 原文用名；'GRB 051109' ← GCN 4211 主题行原文用名；'GRB 051109A' ← GCN 4230 主题行原文用名；'BAT 163136' ← external/swift_bat name_alt（官方目录名）；'Swift 163136' ← external/swift_grb name_alt（官方目录名）。红移 z=2.346 为 HET 9.2m 余辉光谱多线吸收（SiII/CIV/CrII/FeII，GCN 4221）→ redshift_type=spec；Yost+2007、Minaev+2020、Tsvetkova+2021 沿用同值。分类：sub_tag=lgrb 依 t90=37.2±6.1 s（15-350 keV，external/swift_bat BAT 163136 目录；GCN 4217 给 36±2 s）——按目录 t90 判 lgrb，并与 Minaev+2020（tableA1 recno 64）分类 Type II 一致；Konus-Wind 帧 T90=39.6 s（external/konus_wind）备查。宿主星系：Yost+2007 于 2006-06-29.456 UT 在余辉位置探测到暗弱扩展天体判为宿主（余辉偏移 <0.11″±0.15″），R=23.70±0.16（Vega，USNOB1.0 R 标准星定标，未做银河系消光改正），坐标以余辉天测位近似。lc 摘要：全表 T0 统一为 BAT 触发；168 行 band=10keV（UKSSDC Burst Analyser，time 原以 BAT 触发为纪元）按 §3.8『保 time、重算 mjd』只重算 mjd=T0_new+time（9 位小数），行数行序与其余列未动；非 X 射线 57 行逐行溯源核对（GCN 原文 14 篇 + Dainotti+2024 机读表 + Roming+2017 MAST uvotgrb noc-db 逐值），处置：22 行弃用（10 行 Dainotti/GCN 快报被 Yost+2007 Table 1 VoR 取代、4 行转引重复、2 行 GCN 4231 系 GRB 051109B 的 Lulin 上限串入本源、3 行 U + 5 行 white 为 noc-db 归一化伪星等 SCALE_FACT≠1.0/NORM_TO=B）、并新增 Yost+2007 Table 1 共 67 行（40 ROTSE C_R + 26 MDM r_R + 1 MDM R，历元 01:12:15.5 UT 平移 −5.0228 s 至标准 T0）。光变检索留证（2026-12-04/05）：仓内 gcn/archive grep『051109』命中 42 篇 = 25 篇 A 源通告（4211-4245 区间及 4259/4265/4273/4295）+ 15 篇 GRB 051109B 相关（4222…5441）+ 2 篇无关子串命中（22194=GRB171205A、38417=GRAWITA），其中 14 篇含可用测光/上限并已逐行核对入库；external/rssgrbag 光变表 0 行（仅目录条目）、external/grbsn_webtool 无此事件、external/uvot_grb、swift_grb、swift_xrt_live、mpe_greiner、heasarc_grbcat、konus_wind、minaev2020 用于身份/T0/红移互证；外部：MAST uvotgrb（Roming+2017 ApJS 228,13）noc-db 16 行逐值核对、Dainotti+2024（arXiv:2405.02263）机读表 45 行逐值核对、Yost+2007（ApJ 657,925）Table 1 全 67 行入库、Rykoff+2009（ApJ 702,489）ROTSE 40 行交叉验证一致、Kann+2010（arXiv:0712.2186）全文检索无本源；ADS/SciX 无 API token，系统文献检索通道 search-limited（已在 audit/unverified.tsv 登记），不影响上述已实际取到并核对的数据。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    },
     "params": {
       "alpha": {
         "err": [
@@ -84,6 +95,20 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2007ApJ...657..925Y"
     },
     {
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {{Roming}, P.~W.~A. and {Koch}, T.~S. and {Oates}, S.~R. and {Porterfield}, B.~L. and {Bayless}, A.~J. and {Breeveld}, A.~A. and {Gronwall}, C. and {Kuin}, N.~P.~M. and others},\n        title = \"{A Large Catalog of Homogeneous Ultra-Violet/Optical {GRB} Afterglows: Temporal and Spectral Evolution}\",\n      journal = {\\apjs},\n         year = 2017,\n       volume = {228},\n        pages = {13},\n          doi = {10.3847/1538-4365/228/2/13},\narchivePrefix = {arXiv},\n       eprint = {1701.03713},\n      adsurl = {https://ui.adsabs.harvard.edu/abs/2017ApJS..228...13R},\n}",
+      "name": "Roming+2017",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13"
+    },
+    {
+      "bibtex": "@ARTICLE{2009ApJ...702..489R,\n       author = {{Rykoff}, E.~S. and others},\n        title = \"{Looking into the Fireball: {ROTSE-III} and {Swift} Observations of Early {GRB} Afterglows}\",\n      journal = {\\apj},\n         year = 2009,\n       volume = {702},\n        pages = {489},\n          doi = {10.1088/0004-637X/702/1/489},\narchivePrefix = {arXiv},\n       eprint = {0904.0261},\n      adsurl = {https://ui.adsabs.harvard.edu/abs/2009ApJ...702..489R},\n}",
+      "name": "Rykoff+2009",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Looking into the Fireball: ROTSE-III and Swift Observations of Early GRB Afterglows",
+      "url": "https://doi.org/10.1088/0004-637X/702/1/489"
+    },
+    {
       "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
       "name": "Dainotti+2024",
       "source": "bot",
@@ -105,5 +130,19 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "redshift": 2.346,
+    "redshift_type": "spec",
+    "photometry": [
+      {
+        "band": "R",
+        "mag": 23.7,
+        "mag_err": 0.16,
+        "mag_sys": "Vega",
+        "source": "Yost+2007（ApJ 657,925，2006-06-29.456 UT，USNOB1.0 R 标准星定标，未做银河系消光改正）"
+      }
+    ],
+    "comment": "Yost+2007 于 2006-06-29.456 UT 在余辉位置探测到暗弱扩展天体判为宿主星系（0.8″ 视宁、1.5″ 孔径含全部星光，R_host=23.70±0.16）；余辉与宿主中心偏移 <0.11″（±0.15″），故坐标以余辉 GCN 4216 天测位（330.313804, 40.823142）近似；红移承余辉吸收光谱 z=2.346（GCN 4221），宿主自身光谱红移未见发表",
+    "source": "Rusty-Harpoon@Zcode(A)"
+  }
 }
