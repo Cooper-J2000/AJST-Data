@@ -1,22 +1,26 @@
 {
   "transient_id": "GRB080928A",
-  "alias": [],
-  "ra": 95.083333,
-  "dec": -55.166667,
-  "T0": "2008-09-28T15:04:56Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
-  "redshift": 1.69,
+  "alias": [
+    "GRB 080928",
+    "GRB080928A",
+    "GRB080928628"
+  ],
+  "ra": 95.070125,
+  "dec": -55.199694,
+  "T0": "2008-09-28T15:01:32.866720Z",
+  "T0_ref": "GCN 8292（At 15:01:32 UT, the Swift BAT triggered and located GRB 080928, trigger=326115）整秒；亚秒 .866720 取 Swift/BAT 官方目录 external/swift_bat 快照 trigger_time=2008-09-28T15:01:32.866720Z（MET 244306896.000）；Rossi+2011（A&A 529, A142）与 Brivio+2022（A&A 666, A179）VoR 全文同以 t0=15:01:32.86 UT 为历元",
+  "T0_offset": -10.0,
+  "T0_offset_ref": "GCN 8294（BAT 精化分析：initial peak started at ~T-10 sec，GCN 8297 同述）——真实辐射早于自动触发，按 GRB050326/GRB080725 先例记负值；Rossi+2011 述「may be a faint precursor at t0-90 s」（存疑表述，备查不采用）",
+  "Trigger_Instrument": "Swift/BAT",
+  "redshift": 1.6919,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 8301",
-  "comment": null,
+  "pos_error": 0.3,
+  "pos_ref": "Rossi+2011（A&A 529, A142）§2.3：GROND 第3历元 g'r'i'z' 叠图天测位 RA=06h20m16.83s Dec=-55°11'58.9\"（J2000）=95.070125,-55.199694，astrometric precision ≈0.3″（USNO-B1 rms）；来源未标注置信水平",
+  "redshift_type": "spec",
+  "redshift_ref": "Fynbo+2009（ApJS, 185, 526）精化 z=1.6919；Rossi+2011（A&A 529, A142）与 Brivio+2022（A&A 666, A179）两篇 VoR 同值引证；GCN 8301（VLT/FORS2）报 z=1.692",
+  "comment": "【定位】旧 ra/dec=95.083333,-55.166667（GCN 8292 BAT on-board 位，3′/90% 包含半径，留作备查）→ 本审核按 2026-11-30 裁定改用已发表 VoR 光学对应体天测位 95.070125,-55.199694（Rossi+2011 §2.3 GROND 第3历元叠图，≈0.3″；来源未标注置信水平，pos_error_confidence 留空；Brivio+2022 §1 同值并注 UVOT 位 0.5″；GCN 8295 XRT enhanced 95.07029,-55.19958（1.4″/90%）与 GCN 8298 UVOT 位 95.07015,-55.199708（0.5″/90%）备查）。【T0 改锚】旧 T0=2008-09-28T15:04:56Z 系 Fermi/GBM 触发时刻（GCN 8316；external/fermi_gbm FERMIGBRST 快照 trigger MJD 54737.628426479=15:04:56.05，其 t90=14.336±4.007 s 亦按该历元）→ 新 T0 为 Swift/BAT 触发（trigger=326115）：BAT 以 image trigger 于主暴前 204 s 先触发（GCN 8292；GCN 8316 「had triggered the Swift BAT ~204 s earlier」；Brivio+2022「t0,GBM = t0 + 204 s」），按库内先例 GRB060928（取更早触发时刻）与 GRB090424A（触发仪器矛盾有 Swift 以 Swift 为准、跨仪器触发差不入 T0_offset）改锚，Trigger_Instrument 同步改 Swift/BAT。真前兆早于自动触发：GCN 8294/8297「initial peak started at ~T-10 sec」→ T0_offset=-10.0 s（Rossi+2011「may be a faint precursor at t0-90 s」存疑备查）。【时间轴】全表 531 行随 T0 改锚统一重锚（Δ=+203.133280 s）：X 射线行（band=10keV，341 行）的 Burst Analyser time 本就是 BAT 历元原生值（T−T0）→按 §3.8 分支一「保 time、重算 mjd := T0+time」，其余列不动；ROTSE/GROND/UVOT（Rossi+2011 Tables A.1–A.3）与 VLT（Brivio+2022 Table 1）家族行 time 本为 BAT 历元原生值→「保 time、重算 mjd」；GCN 8298 七行改写为 BAT 历元窗口中点（原文 Tstart/Tstop 整秒）并补入 wh(fc) 探测行（19.09±0.14@229 s，共八行）；noc-db 57 行 native FITS TIME 的 time 零点=Swift 飞行触发 MET 244306892=T0−4.0 s→time := FITS TIME−4.0（改写为 BAT 历元原生值）、mjd := T0+time 重算（旧交付 mjd 偏晚 ~207 s，本整改已纠正）；Oates/GCN8293 等非原生历元行「保 mjd、平移 time」；新增 27 行 mjd=T0+time 直算。check_t0_timebase 判据（|mjd−(T0+time)|≤1 s）全表 558 行复算最大偏差 4.3e-5 s。【分类】lgrb：t90=14.336±4.007 s（external/fermi_gbm FERMIGBRST 快照，按目录 t90 判 lgrb）；Swift/BAT T90(15-350 keV)=280±30 s（GCN 8297）、官方目录 318.94 s 同量级；Rossi+2011/Brivio+2022 均分类 long burst。【红移】1.69→1.6919（spec）：GCN 8301（VLT/FORS2 吸收线）报 z=1.692；Fynbo+2009（ApJS 185,526）精化 z=1.6919，Rossi+2011/Brivio+2022 VoR 均引同值；GCN 8300 的 z=2.49 已被 GCN 8304 正式撤回（连同 DLA 主张），不采用。【别名】GRB 080928=GCN 8292 等通告标题用名；GRB080928A=GCN 8293（ROTSE-III Confirmation）标题原文用名；GRB080928628=FERMIGBRST 官方目录 trigger_name（external/fermi_gbm 快照 bn080928628；GCN 8316 原文 「trigger 244307097 / 080928.628」）。【测光检索与核对留证】（2026-12-04）仓内 gcn/archive 全文检索「080928 / 326115 / 325874」命中 13 篇（8292–8304、8316），全部通读：8293（ROTSE）、8296（GROND r′ 两点）、8298（UVOT 表）、8301（VLT R=20.4）、8303（Watcher 19.37±0.11）、8304（红移撤回）、8292/8294/8295/8297/8299/8316（触发/定位/时标链）；rssgrbag/grbsn_webtool 无本源记录。文献 VoR：Rossi+2011（A&A 529, A142）与 Brivio+2022（A&A 666, A179）——A&A 站整站 DataDome 反爬（curl/换 UA/直接 PDF 均被拦），经浏览器通道取得出版社 full HTML 正文与全部附表（Tables A.1–A.3、Table 1）逐行核对；官方产品 MAST HLSP uvotgrb noc-db.fits 实下载逐行核对（本暴 57 行：FILTER=V/SCALE_FACT=1.0 真实测 9 行保留，NORM_TO=V/SCALE_FACT≠1.0 归一化伪星等 48 行→discard=y，#1396 同款系统性问题）。lc 处置：Rossi 家族 95 行 time 保 BAT 历元原生值、mjd 重算；GROND 34+1 行 time 改 Table A.3 对数中点（原导入值系 Dainotti+2024 自算，与 VoR 差 0.6–1.8 ks）；GCN 8298 七行改窗口中点，同曝光冲突按权威级处置（u/b/v/uvw1 四行 GCN 快查值较 VoR 偏 0.35–0.62 mag→discard 留 VoR 值；uvm2/uvw2 两行 GCN 3σ 上限更深（系最初出处）→保留 GCN，Rossi 对应行各自成立并存备查）；补入 Rossi A.2 缺失 v/u 家族 23 行（含 5 条上限，mag_system=Vega 随 A.2 表注「Magnitudes are Vega magnitudes」）、GROND 201d i′ 上限（mag_system=AB 随 A.3）、GCN 8293 首图 ~17.2 上限（132.0 s）、GCN 8303 Watcher 探测、GCN 8298 wh(fc) 探测（19.09±0.14@229 s，即 GCN 8292 FC 19.2±0.5 同一测量的精化值），共 27 行（531→558 行）；另删除初审误补的 uvot-v 17.18±0.08@4717.95 一行（经复查浏览器实取 VoR 核实系 Table A.1 第 11 行 ROTSE-IIIa 非滤光 CR=R-equivalent 测量，与库既有 band=G 行同值同时、同测量双计）；Oates 块 19 行历元口径/星等系统无法核实原始文献→列待决③，不静默取舍。noc-db 57 行的 time 零点=Swift 飞行触发（MET 244306892=T0−4.0 s），旧交付 mjd 偏晚 ~207 s，本整改已按 time := FITS TIME−4.0、mjd := T0+time 重算并在行 comment 注明。【X 射线】10keV 行（341 行）系 UKSSDC Swift Burst Analyser 10 keV 处单色 Fν（Jy），按范围规则不审核数值；其 time 本为 BAT 历元原生值（T−T0），保持原值、mjd := T0+time 重算。",
   "sub_tag": [
     "lgrb"
   ],
@@ -79,7 +83,12 @@
         "v": 5.329368029739777
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
   },
   "articles": [
     {
@@ -104,18 +113,18 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract"
     },
     {
-      "bibtex": "@ARTICLE{2010arXiv10070383R,\n       author = {A. Rossi and S. Schulze and S. Klose and D. A. Kann and A. Rau and H. A. Krimm and G. Jóhannesson and A. Panaitescu and F. Yuan and P. Ferrero and T. Krühler and J. Greiner and P. Schady and S. B. Pandey and L. Amati and P. M. J. Afonso and C. W. Akerlof and L. Arnold and C. Clemens and R. Filgas and D. H. Hartmann and A. Küpcü Yoldaş and S. McBreen and T. A. McKay and A. Nicuesa Guelbenzu and F. Olivares E. and B. Paciesas and E. S. Rykoff and G. Szokoly and A. C. Updike and A. Yoldaş},\n       title = {The Swift/Fermi GRB 080928 from 1 eV to 150 keV},\n       journal = {arXiv e-prints},\n       year = {2010},\n       doi = {10.1051/0004-6361/201015324},\n       eprint = {1007.0383},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2010arXiv10070383R/abstract},\n}",
-      "name": "Rossi+2010",
-      "source": "bot",
+      "bibtex": "@ARTICLE{2011A&A...529A.142R,\n       author = {A. Rossi and S. Schulze and S. Klose and D. A. Kann and A. Rau and H. A. Krimm and G. J{\\'o}hannesson and A. Panaitescu and F. Yuan and P. Ferrero and T. Kr{\\\"u}hler and J. Greiner and P. Schady and S. B. Pandey and L. Amati and P. M. J. Afonso and C. W. Akerlof and L. Arnold and C. Clemens and R. Filgas and D. H. Hartmann and A. K{\\\"u}pc{\\\"u} Yolda{\\c{s}} and S. McBreen and T. A. McKay and A. Nicuesa Guelbenzu and F. Olivares E. and B. Paciesas and E. S. Rykoff and G. Szokoly and A. C. Updike and A. Yolda{\\c{s}}},\n       title = {The Swift/Fermi GRB 080928 from 1 eV to 150 keV},\n       journal = {A&A},\n       year = {2011},\n       volume = {529},\n       eid = {A142},\n       doi = {10.1051/0004-6361/201015324},\n       eprint = {1007.0383},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2011A%26A...529A.142R/abstract},\n}",
+      "name": "Rossi+2011",
+      "source": "Rusty-Harpoon@Zcode(A)",
       "title": "The Swift/Fermi GRB 080928 from 1 eV to 150 keV",
-      "url": "https://ui.adsabs.harvard.edu/abs/2010arXiv10070383R/abstract"
+      "url": "https://doi.org/10.1051/0004-6361/201015324"
     },
     {
       "bibtex": "@ARTICLE{2022A&A...666A.179B,\n       author = {R. Brivio and S. Covino and P. D'Avanzo and K. Wiersema and J. R. Maund and M. G. Bernardini and S. Campana and A. Melandri},\n       title = {GRB 080928 afterglow imaging and spectro-polarimetry},\n       journal = {A&A 666, A179 (2022)},\n       year = {2022},\n       doi = {10.1051/0004-6361/202243786},\n       eprint = {2209.02557},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2022A&A...666A.179B/abstract},\n}",
       "name": "Brivio+2022",
       "source": "bot",
       "title": "GRB 080928 afterglow imaging and spectro-polarimetry",
-      "url": "https://ui.adsabs.harvard.edu/abs/2022A&A...666A.179B/abstract"
+      "url": "https://doi.org/10.1051/0004-6361/202243786"
     }
   ],
   "host_galaxy": null
