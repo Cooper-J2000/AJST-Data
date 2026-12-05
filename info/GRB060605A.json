@@ -1,22 +1,27 @@
 {
   "transient_id": "GRB060605A",
-  "alias": [],
-  "ra": 322.145833,
-  "dec": -6.066667,
-  "T0": "2006-06-05T18:15:44Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 060605",
+    "GRB 060605A",
+    "BAT 213630",
+    "Swift 213630"
+  ],
+  "ra": 322.155475,
+  "dec": -6.058578,
+  "T0": "2006-06-05T18:15:44.618460Z",
+  "T0_ref": "GCN 5221（Swift/BAT 触发通告：At 18:15:44 UT the Swift Burst Alert Telescope (BAT) triggered and located GRB 060605, trigger=213630，整秒）；亚秒取触发仪器官方目录 external/swift_bat 快照 summary_general.txt Trig_time_UTC=2006-06-05T18:15:44.618460（MET 171224145.856，trigger 213630，rate trigger）；external/swift_grb（HEASARC SWIFTGRB）快照 trigger_time 同值 18:15:44.618460Z 双路互证；external/swiftgrbba 快照 18:15:45.000Z 同秒（整秒四舍五入）备查；external/uvot_grb TRIG_UT 2006-156-18:15:44 同秒；Ferrero+2009（A&A 497, 729）正文亦用 T0=18:15:44.61 UT 与目录值一致。旧值 2006-06-05T18:15:44Z（T0_ref 空），与 GCN 整秒一致，仅按目录补亚秒（差 0.618 s <1 s，亚秒级直接改进 T0、不写 T0_offset）。",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 3.78,
+  "redshift": 3.773,
   "tag": [
     "grb"
   ],
-  "pos_error": 180.0,
-  "pos_ref": "GCN 5221",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.1,
+  "pos_ref": "Ferrero+2009（A&A 497, 729，DOI 10.1051/0004-6361/200809980）：光学暂现源（OT）天体测量精化位置 R.A.(J2000)=21h28m37.314s, Decl.=−06°03′30.88″＝322.155475/−6.058578，精度 0.1″（基于 TNG 底片天测解 + VLT/FORS2 深场定位；原文未标注置信水平 → pos_error_confidence 留空）。并列备查：UVOT OT 位 21h28m37.32s −06°03′31.3″ ±0.5″（GCN 5221/5228，1σ）；XRT 精化位 21h28m37.16s −06°03′33.8″ ±3.6″（GCN 5227，90% containment）；UKSSDC XRT 增强位 322.15546/−6.05853 ±1.4″（external/swiftgrbba 快照）；ROTSE 位 21:28:37.3 −06:03:30.6（GCN 5220）；BAT on-board 322.144/−6.060 ±3′（GCN 5221）、BAT 地面 322.157/−6.046 ±1.5′（GCN 5231）。旧值 322.145833, dec=−6.066667（pos_error=180″，pos_ref=GCN 5221），约偏离 OT 45″，按定位优先级裁定（2026-11-30）改用已发表文献光学对应体天测位置。",
+  "redshift_type": "spec",
+  "redshift_ref": "Ferrero+2009（A&A 497, 729，DOI 10.1051/0004-6361/200809980）：PMAS/PPak 光谱 Lyα+SiIV，z=3.773±0.001 判为暴红移；HEASARC swift_grb 快照同值（redshift 3.773±0.001，type S，ref 2009A&A...497..729F）",
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-04/05，claim PR #1436）。【身份】Swift/BAT trigger 213630（GCN 5221）；别名证据：GRB 060605＝GCN 5221 等通告 subject 原文用名；GRB 060605A＝GCN 5222 原文用名；BAT 213630＝external/swift_bat 目录 name_alt；Swift 213630＝external/swift_grb（HEASARC SWIFTGRB）目录 name_alt。【定位】见 pos_ref：改用 Ferrero+2009 OT 天测位（0.1″），旧值留档。【T0】见 T0_ref：18:15:44.618460Z。全 lc 218 个非 X 射线行 time 均为 BAT 触发历元（ROTSE/GCN 窗口/RTT150 t−t0/UVOT noc-db TIME/Ferrero 表1 皆相对触发时刻），按 §3.8「保 time、重算 mjd := T0+time」逐行重算（仅动 mjd 列，time 及其余列不动、行序不变）；XRT 10keV 75 行逐字节未动：其 mjd 隐含旧历元 18:15:44.000，与新 T0 差 0.618 s（<1 s 容差，tools/check_t0_timebase.py PASS）；本源 X 射线行需随 T0 对齐时间轴——按 §3.3/§3.8 默认「保 mjd、平移 time」（time_new = time_old − 0.618 s）由维护者合入前统一执行。【红移】旧值 3.78（无 redshift_type/ref）→ 3.773±0.001（spec，Ferrero+2009 VoR）；GCN 链条备查：5223（ANU z≈3.8）→ 5489（PMAS z=3.711）→ 6166（重分析 z=3.78）→ VoR z=3.773±0.001；另辨认为成协 DLA 的 z=3.709±0.003 吸收系统（Ferrero+2009，further absorber，非暴红移）。【分类】sub_tag=lgrb：t90=79.84±6.63 s（Swift/BAT 官方目录，external/swift_bat 快照，15–350 keV）；并列备查：GCN 5231 报 T90=15±2 s、Butler+2007（经 Ferrero+2009 引述）19±1 s、swiftgrbba/uvot_grb 快照 79.1 s（Sakamoto+2008 口径）——各值均 >2 s，按目录 t90 判 lgrb。【noc-db 伪星等（系统性问题逐行处置）】67 行 noc-db 行与 MAST HLSP uvotgrb noc-db FITS 逐行核对（hlsp_uvotgrb_swift_uvot_all_multi_v1_noc-db.fits，2026-12-04 下载）：44 行 uvot-v（FILTER=V=NORM_TO、SCALE_FACT=1.0）为真星等，保留；23 行（uvot-white×15、uvot-b×6、uvot-uvw1×2）FILTER≠NORM_TO=V 且 SCALE_FACT≠1（white 0.3471907、B 1.293…、uvw1 12.61543），系 Roming+2017「归一化到 V 波段」的伪星等而非真流量密度，已逐行 discard=y 并在行 comment 注明；真实白光/B 波段测光以 GCN 5228 与 Ferrero+2009 表1 为准。【Oates 块】18 行 uvot-v（Dainotti2024;Oates，Oates+2009/2012 UVOT 目录经 Dainotti+2024 转录）与官方产品 noc-db V 波段逐值比对：差 0.06–0.47 mag，未见该已知问题在 white/u/uvw1/uvm2/uvw2 波段的 1.6–3.4 mag 冲突（本源 Oates 块仅 v 波段，AB/Vega 零点差仅 ~0.01 mag），保留为独立归约。【行级核对与差异】① ROTSE 55 行 G 波段逐行核对 Rykoff+2009 表2（VizieR J/ApJ/702/489，2026-12-04 取）：值/时间全部一致，补 time_err=原文 Tst–Tend 半宽；orig_band=CR 为无滤光片、USNO R 定标（GCN 5222），Vega 为推定；② Ferrero+2009 42 行逐行核对表1（arXiv v2）：值/时间一致，补 time_err=表 Δt 半宽；发现 12 行 uvot-v 漏收（9 探测 + 3 上限）已补；③ noc-db 23 行伪星等处置见上；④ GCN 行：GCN 5228 的 9 行 time 改精确窗口中点（原为截断值）、补 time_err=半跨、mag_system 补 Vega（UVOT 惯例 Poole+2008）并补收 B 探测 20.0±0.2（4388–4588 s，原库漏）；GCN 5310 的 TTT V/GORT B 行 time 由不可溯源值改为原文 mean time（14.8 h/15.0 h），GORT V 行同理改 16.4 h；GCN 5230/5235/5260/5263 行补 time_err 与定标说明；7 行地面站行原导入把望远镜名误填 instrument 列（telescope 空，reference 原本正确），已移正至 telescope（RTT150/TFOSC 等拆分为 telescope+instrument）；⑤ 新增 19 行：Ferrero+2009 uvot-v×12、GCN 5224 RTT150 R×4、GCN 5225 TNG R×1、GCN 5310 TTT Red→R 上限×1、GCN 5228 B×1。【测光检索留证（2026-12-04）】仓内 gcn/archive 全文检索源名/触发号：命中 19 篇（5220、5221、5222、5223、5224、5225、5226、5227、5228、5230、5231、5235、5260、5263、5310、5486、5489、5822、6166），其中含可用测光/上限的 11 篇（5220、5222、5224、5225、5228、5230、5235、5260、5263、5310、5486）已逐值核对处置（5220/5222 的单图 16.3/>16.5 与 Rykoff+2009 表2 为同次测量，以期刊精化值入库，不另立行）；external/rssgrbag（Chandra & Frail 2012）0 行、external/grbsn_webtool 无本源；VizieR：J/ApJ/702/489（Rykoff+2009 ROTSE 表2）已取；J/A+A/497/729 不存在（CDS 无该文机读表）；GCN 5822（J>17.4 宿主极限）原文无观测日期、无时间锚点，不入库（宿主极限亦非瞬变体测光）；Ferrero+2009 表2（t=0.27 d SED 值）为银消改正后的派生 SED 值，不入库；VLT 宿主候选 R_C=26.4±0.3（Ferrero+2009，OT 位置下的暗弱延展源）为候选宿主测光（原文自述不能确证为宿主），host_galaxy 保持 null，值留此备查。【Ferrero+2009 渠道】A&A VoR 整站 DataDome 反爬（aanda.org 对 curl 与渲染抓取均 403），按 §3.3 三方交叉：arXiv v2 TeX 全文（0804.2457 v2，含表1 全表）＋出版社页面尝试失败记录＋ADS 目录元数据，未通读 VoR，登记 audit/unverified.tsv（status=substituted，arXiv v2 覆盖表1 全表）。【Gext_corr】全部行明确 n：Ferrero+2009 表注明示「data are not corrected for Galactic extinction」；GCN 5228 明示未对 E(B−V)=0.049 改正；ROTSE/GCN 地面行与 noc-db 行经全文检索均无银消改正声明；射电行（8.46GHz）银消改正物理上不适用；派生列按规一律留空（既有 bot 行派生列值系引擎历史计算，未改）。【mag_system】UVOT 行 Vega（Ferrero+2009 用 Poole+2008 UVOT 零点＝Vega 系；noc-db/GCN5228 同惯例推定）；USNO-B1/A2.0 R 定标的地面行（RTT150/TNG/TNT/VATT/NOT/TTT/GORT/ROTSE）原文未声明系统 → 留空并逐行注明。",
   "sub_tag": [
     "lgrb"
   ],
@@ -57,7 +62,12 @@
         "v": 16.70292887029289
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
   },
   "articles": [
     {
@@ -75,11 +85,23 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract"
     },
     {
-      "bibtex": "@ARTICLE{2008arXiv08042457F,\n       author = {Patrizia Ferrero and Sylvio Klose and David Alexander Kann and Sandra Savaglio and Steve Schulze and Eliana Palazzi and Elisabetta Maiorano and Petra Böhm and Dirk Grupe and Samantha R. Oates and Sebastián F. Sánchez and Lorenzo Amati and Jochen Greiner and Jens Hjorth and Daniele Malesani and Scott D. Barthelmy and Javier Gorosabel and Nicola Masetti and Martin M. Roth},\n       title = {GRB 060605: multi-wavelength analysis of the first GRB observed using integral field spectroscopy},\n       journal = {Astron. Astrophys.497:729-741, 2009},\n       year = {2008},\n       doi = {10.1051/0004-6361/200809980},\n       eprint = {0804.2457},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2008arXiv08042457F/abstract},\n}",
-      "name": "Ferrero+2008",
+      "bibtex": "@ARTICLE{2008arXiv08042457F,\n       author = {Patrizia Ferrero and Sylvio Klose and David Alexander Kann and Sandra Savaglio and Steve Schulze and Eliana Palazzi and Elisabetta Maiorano and Petra Böhm and Dirk Grupe and Samantha R. Oates and Sebastián F. Sánchez and Lorenzo Amati and Jochen Greiner and Jens Hjorth and Daniele Malesani and Scott D. Barthelmy and Javier Gorosabel and Nicola Masetti and Martin M. Roth},\n       title = {GRB 060605: multi-wavelength analysis of the first GRB observed using integral field spectroscopy},\n       journal = {Astron. Astrophys.497:729-741, 2009},\n       year = {2009},\n       doi = {10.1051/0004-6361/200809980},\n       eprint = {0804.2457},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2008arXiv08042457F/abstract},\n}",
+      "name": "Ferrero+2009",
       "source": "bot",
       "title": "GRB 060605: multi-wavelength analysis of the first GRB observed using integral field spectroscopy",
-      "url": "https://ui.adsabs.harvard.edu/abs/2008arXiv08042457F/abstract"
+      "url": "https://doi.org/10.1051/0004-6361/200809980"
+    },
+    {
+      "name": "Rykoff+2009",
+      "url": "https://doi.org/10.1088/0004-637X/702/1/489",
+      "title": "Looking Into the Fireball: ROTSE-III and Swift Observations of Early Gamma-ray Burst Afterglows",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
