@@ -116,6 +116,12 @@ ALIAS_EVIDENCE_KEY = '原文用名'
 ALIAS_EVIDENCE_WINDOW = 200
 # articles[] 不收 GCN 通告（2026-10-26 维护者裁定，见《数据审核提示词》§3.5）
 GCN_ART_RE = re.compile(r'gcn\.(?:gsfc\.nasa|nasa)\.gov', re.I)
+# articles[].source 只记「录入者」短标记：`bot` 或审核员账号（2026-12-06 裁定，见 SCHEMA.md §2.1）。
+# 合法取值 = 库内出现过的 audit.auditor ∪ 历史账号；说明性文字一律不得写进这个字段。
+ART_SRC_LEGACY = {'bot', 'admin', 'audit', 'audit@zcode', 'Harpoon@zcode',
+                  'Rusty-Harpoon', 'wa1kmoon', 'Cooper-J2000@kimi-code',
+                  'AJST-data-audit@Sage'}
+art_src_entries = []
 # 受控取值（见 SCHEMA.md §2；2026-10-12 新增，按警告级检查）
 REDSHIFT_TYPES = {'spec', 'phot', 'upperlimit', 'spec-host', 'value', 'est'}
 POS_ERROR_CONF = {'90', '68', '3sigma', '1sigma'}
@@ -279,6 +285,7 @@ def check_info(path):
                 continue
             if GCN_ART_RE.search(str(a.get('url')) + ' ' + str(a.get('name'))):
                 gcn_articles.append(f'{name}:{a.get("name")}')
+            art_src_entries.append((name, str(a.get('name')), a.get('source')))
 
     hg = d.get('host_galaxy')
     if hg is not None:
@@ -762,6 +769,7 @@ def main():
 
     t0_by_id = {}
     reviewed_ids = set()
+    auditors = set()
     for f in info_files:
         p = os.path.join(info_dir, f)
         check_info(p)
@@ -771,10 +779,21 @@ def main():
                 d = json.load(fh)
             t0_by_id[sid] = d.get('T0')
             audit = (d.get('extra_data') or {}).get('audit') or {}
+            if isinstance(audit, dict) and audit.get('auditor'):
+                auditors.add(str(audit['auditor']))
             if isinstance(audit, dict) and str(audit.get('status') or '').strip().lower() == 'reviewed':
                 reviewed_ids.add(sid)
         except Exception:
             pass          # 解析失败已由 check_info 报错
+
+    # articles[].source 形态：只记录入者（`bot` 或审核员账号），不允许说明性文字（SCHEMA.md §2.1）
+    art_vocab = auditors | ART_SRC_LEGACY
+    for sid, aname, s in art_src_entries:
+        if s is None or not str(s).strip():
+            warn(f'{sid}: articles[{aname}].source 为空——应为 `bot` 或审核员账号')
+        elif str(s) not in art_vocab:
+            err(f'{sid}: articles[{aname}].source={s!r} 不是录入者短标记'
+                f'（只允许 `bot` 或审核员账号，见 SCHEMA.md §2.1）')
     for f in lc_files:
         check_lc(os.path.join(lc_dir, f), band_keys, t0_by_id)
 

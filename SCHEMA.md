@@ -79,7 +79,7 @@
 | `url` | string | 是 | 文章链接 |
 | `title` | string | 否 | 标题 |
 | `bibtex` | string | 否 | BibTeX 条目 |
-| `source` | string | 否 | 录入来源（`bot` / 账户名等） |
+| `source` | string | 是 | 录入者短标记：`bot` 或审核员账号名（与本源 `extra_data.audit.auditor` 同一字符串）。只记录入者，不得写说明性文字（`tools/validate.py` 按 ERROR 拦） |
 
 ### 2.1a `extra_data` 的骨架与禁用键（v2.37 起）
 
