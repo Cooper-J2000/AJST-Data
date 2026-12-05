@@ -1,29 +1,50 @@
 {
   "transient_id": "GRB231106A",
-  "alias": [],
+  "alias": [
+    "GRB 231106A",
+    "bn231106759",
+    "GRB231106759",
+    "GRB 231106.759"
+  ],
   "ra": 113.4482,
   "dec": 29.2245,
-  "T0": "2023-11-06T18:12:49Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "T0": "2023-11-06T18:13:23.394Z",
+  "T0_ref": "GCN 34956（Fermi GBM Team：18:13:23 UT on 6 Nov 2023，trigger 720987208.394416 / 231106759）＋ external/fermi_gbm 快照 FERMIGBRST trigger_time=2023-11-06T18:13:23.394Z（bn231106759）；MASTER GCN 34959 正文 prose『7476 sec after trigger time at 2023-11-06 20:18:00 UT』反推 18:13:24 自洽",
+  "T0_offset": -33.698,
+  "T0_offset_ref": "GCN 35013（Glowbug：burst onset 2023-11-06 18:12:49.696 UTC，32-ms adaptive window，即 GBM 自动触发前已有辐射）；GCN 34965 印证（CALET CGBM 于 18:12:50.43 UTC 独立触发）；Jayaraman+2025（ApJ 991, 2）GBM T99.5 拟合区间 [t0−18.34, t0+40.76 s] 同向",
   "Trigger_Instrument": "Fermi/GBM",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 2.0,
+  "pos_ref": "GCN 35047（TESS 候选光学对应体，uncertainty 1-2 arcsec）＝ Jayaraman+2025（ApJ 991, 2, DOI 10.3847/1538-4357/adea71）Table 2 脚注 a：07h33m47.57s +29d13m28.2s J2000 = 113.44820833/29.2245",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "身份：Fermi/GBM 触发 720987208.394416 / 231106759 = GRB 231106A（GCN 34956），CALET CGBM（GCN 34965）、AstroSat CZTI（GCN 34966）、Glowbug（GCN 35013）互证为同一事件；同日他暴已辨析排除：GRB 231106B（短暴，Konus/Wind 触发 2023-11-06 21:19:01.729 UT，GCN 34998）与另一 GBM 触发 721006392 = GRB231106.98（08h17m +53d，GCN 34963）均非本源。T0：旧值 2023-11-06T18:12:49Z 为 bot gcn_llm_extract 的 meta_trigger（t0_basis=meta_trigger 不可信，Issue #68），比 GBM 官方触发早 33.698 s（恰近 Glowbug 初峰 onset，非触发时刻）→ 改为 GBM 官方触发 2023-11-06T18:13:23.394Z（GCN 34956 整秒 + FERMIGBRST 快照亚秒 .394，整数秒一致时以触发仪器亚秒值为准）。T0_offset=-33.698 s：GCN 35013（Glowbug，32-ms adaptive window）burst onset 2023-11-06 18:12:49.696 UTC——GBM 自动触发之前已有辐射（初峰时长 6.1 s、显著性 24.1σ，与后续多峰结构分开）；GCN 34965 CALET CGBM 于 18:12:50.43 UTC 独立触发同向印证；Jayaraman+2025 GBM T99.5 拟合区间 [t0−18.34, t0+40.76 s]（其正文称 GBM 光变内无分立 precursor，初峰低于 GBM 探测阈）。纯元数据，不改写光变时间轴。定位：ra/dec = TESS 候选光学对应体（GCN 35047，亦为 Jayaraman+2025 Table 2 所载并脚注 GCN 35047）：07h33m47.57s +29d13m28.2s J2000 = 113.44820833/29.2245，原文 uncertainty 1-2 arcsec（pos_error 取保守上限 2″）；GCN 与 VoR 均未标注置信水平 → pos_error_confidence 留空；bot 旧坐标与本值一致，仅补出处与误差；备查：GBM 地面位 RA=113.8 Dec=25.6（统计误差 3.4°，GCN 34956；FERMIGBRST 快照 113.81/25.57，error_radius 3.41°）；对应体位于 Fermi 天图 39.7% 置信区（GCN 35047）；MPE Greiner 目录快照 113.45/29.2167（Instrument=TESS，Error 字段 0.1，IPN=y）。分类：GBM 团队初报 likely LONG GRB（GCN 34956）；t90=23.5524±1.04882 s（FERMIGBRST 快照，50-300 keV）、61.6±6.3 s（CALET SGM，40-1000 keV，GCN 34965）、54(+22,−11) s（AstroSat CZTI，GCN 34966）、~60 s（Jayaraman+2025 正文）→ 按目录 t90 与 GBM 团队通告分类判 lgrb（各值均 >>2 s，量级差异源于能段与仪器）。其他高能参数备查：fluence=7.61625e-06 erg/cm²（10-1000 keV）、peak_flux=7.54399 ph/cm²/s（64 ms）、t90_start=−0.224 s（FERMIGBRST 快照）；Glowbug 10-10000 keV 流量：初峰 1.9e-6＋主结构 4.2e-6 erg/cm²，Epeak 356/204 keV（GCN 35013）；Jayaraman+2025：GBM cutoff power-law α≈−0.88、Ec≈81.3 keV（Table 5），TESS 光学外推自洽（3.2 节）。TESS 光学（GCN 35047；Jayaraman+2025）：FFI 200 s cadence（Sector 71，Camera 4 CCD1，TICA 差分成像＋强制测光），触发前 1.5 天至后 6.4 天连续；爆发含于单次 FFI（爆发发生于该 FFI 结束前 107.96 s），快速上升 <200 s、峰值观测星等 13.84±0.05 Tmag（VoR Table 3，峰值时刻原文未给，无明确时间锚点不入库）、3σ 限 17.5 Tmag；prompt 估计 12.0-12.6 Tmag / 32.24±8.69 mJy（VoR Table 1，单次 FFI 含内部激波/反激波/早期余辉多成分，未分离，故不作行入库）；E(B−V)=0.052（Schlafly & Finkbeiner 2011 via NED，VoR Table 2）。红移/宿主：VoR 原文『because there is no clear host galaxy, we do not have a redshift estimate』（Jayaraman+2025 附录 A.1）→ redshift=null、host_galaxy=null。alias 证据：GRB 231106A ← GCN 34956 原文用名（34959/34965/34966/35013/35047 同）；bn231106759 / GRB231106759 / GRB 231106.759 ← FERMIGBRST name_alt（external/fermi_gbm 快照；bn231106759 亦见 GCN 34956 skymap URL 原文）。测光检索留证（2026-12-05）：① 仓内 gcn/archive 全文检索（46,198 篇，快照覆盖至 GCN 46319 = 2026-11-18）『231106A|231106|bn231106』→ 9 篇命中，其中属本源 6 篇（34956 GBM、34959 MASTER、34965 CALET、34966 CZTI、35013 Glowbug、35047 TESS），另 3 篇为同日他暴（34953=LIGO/Virgo/KAGRA S231106y 中微子候选、34963=GRB231106.98、34998=GRB 231106B）；含可用测光表的仅 GCN 34959（MASTER-Tavrida 36 行误差框检查点上限，全部入库 = 本 PR 新增 36 行）；② external/rssgrbag（74 源射电光变）/grbsn_webtool（63 事件）/uvot_grb（626 源）→ 0 命中；external/fermi_gbm 与 mpe_greiner 快照命中（目录条目，仅用于互证）；③ ADS/SciX 无 API token（search-limited，已登记 audit/unverified.tsv * 行，不据此下『无文献』结论）；Crossref 命中 Jayaraman+2025（ApJ 991, 2, DOI 10.3847/1538-4357/adea71，VoR PDF 已实际下载并核对 Table 1/2/3/5 与附录 A.1；arXiv:2507.06285 v1 同表一致）；OpenAlex『GRB 231106A』0 命中；arXiv 元数据检索『231106A』0 命中；WebSearch 除上述论文外无其他专文；TNS name 检索『231106』→ 0 行（无 AT 名）；④ X 射线：无 Swift/XRT 观测（swift 快照/uvot_grb 0 命中），lc 无 X 射线行。结论：可用测光 = MASTER 36 行上限；TESS 光学探测有表值（13.84±0.05）但无时间锚点 → 仅记 comment。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gbm_official_trigger",
+    "t0_note": "T0 = GBM 官方触发时刻（GCN 34956；external/fermi_gbm 快照 bn231106759 trigger_time=2023-11-06T18:13:23.394Z）。旧 bot 值 meta_trigger 2023-11-06T18:12:49Z（原 t0_note『t0 为 meta trigger-time（真实触发时刻）』）已弃用，处置见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-05"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Jayaraman+2025",
+      "url": "https://doi.org/10.3847/1538-4357/adea71",
+      "title": "Broadband Spectral Modeling of Prompt Emission from Gamma-Ray Bursts Observed by the Transiting Exoplanet Survey Satellite",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
