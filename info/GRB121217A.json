@@ -1,22 +1,29 @@
 {
   "transient_id": "GRB121217A",
-  "alias": [],
-  "ra": 153.725,
-  "dec": -62.3,
-  "T0": "2012-12-17T07:30:01.580000Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "alias": [
+    "GRB 121217A",
+    "Swift 542441",
+    "BAT 542441",
+    "GRB121217313",
+    "GRB 121217.313",
+    "bn121217313"
+  ],
+  "ra": 153.710029,
+  "dec": -62.350981,
+  "T0": "2012-12-17T07:17:47.893900Z",
+  "T0_ref": "GCN 14089（Swift/BAT trigger 542441 于 2012-12-17T07:17:47 UT 触发）；亚秒值 07:17:47.893900 取自触发仪器官方目录快照 external/swift_bat（summary_general_info/summary_general.txt，trigger MET 377421477.888）；Elliott+2014 §2.1 同定义 T0=07:17:47 UT",
+  "T0_offset": -110.0,
+  "T0_offset_ref": "GCN 14096（Swift-BAT 精化分析：mask-weighted 光变第一段 starts at ~T-110 sec with weak emission，自动触发前已有辐射取负；原文约值）。备查：external/swift_bat summary_T100（PL 模型）T100 区间 −17.732～+783.760 s",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 3.1,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.5,
+  "pos_ref": "GCN 14091（Elliott et al. 2012b：GROND 光学/NIR 余辉 RA=10:14:50.407, Dec=−62:21:03.53，uncertainty 0.5″ in each coordinate）；Elliott+2014 §2.3 引述同位（arXiv 1312.4547v1）",
+  "redshift_type": "phot",
+  "redshift_ref": "Elliott+2014（A&A 562 A100，DOI 10.1051/0004-6361/201322600）：GROND SED 光度红移 z=3.1±0.1",
+  "comment": "【审核 2026-12-04，Rusty-Harpoon@Zcode(A)】\n1) 身份与 T0：GRB 121217A＝Swift/BAT trigger 542441，2012-12-17T07:17:47 UT 触发（GCN 14089；亚秒 07:17:47.893900 取自触发仪器官方目录快照 external/swift_bat）。Fermi/GBM 因穿越高地磁纬度期间触发被禁用，直至第二辐射峰才于 07:30:01.58 UT 触发（trigger 377422204 / 121217313，GCN 14094；external/fermi_gbm trigger_time=07:30:01.579Z），比 BAT 晚 733.686 s；GCN 14094 与 Elliott+2014 Fig.1 确认两触发同属一暴。原库 T0=2012-12-17T07:30:01.58（GBM 触发）改锚为 BAT 触发：论文 §2.1 定义 T0=07:17:47 UT，GROND/UVOT/XRT 全部文献历元均以此为准；lc 全表 time/mjd 已随新 T0 重建（X 射线 638 行按「保 time、重算 mjd」分支——BA 本以 BAT 触发为纪元，其余列未动；GCN 14091 的 7 行保 mjd、time 平移；GROND Dainotti 行 time 本就是论文 BAT 历元、只重算 mjd）。\n2) T0_offset=−110 s：GCN 14096 BAT 精化分析 mask-weighted 光变第一段 starts at ~T-110 sec with weak emission（触发前已有辐射取负，原文约值）；external/swift_bat summary_T100 T100 区间 −17.732～+783.760 s 备查。纯元数据，不改写光变时间轴。\n3) 定位沿革：原 ra=153.725, dec=−62.3（无引用）→ 现改 GROND 光学/NIR 余辉天体测量位 153.710029,−62.350981。备查：XRT enhanced 153.70999,−62.35047（1.7″, radius, 90%，GCN 14090）；UVOT 位 153.7097,−62.35096（0.6″, radius, 90%，GCN 14092）；BAT 地面位 153.708,−62.354（1′, 90%，GCN 14096）；GBM 目录位 153.71,−62.3505（external/fermi_gbm）。Elliott+2014 §2.3 印刷 Dec=−62°21′0″.4 系原文笔误（应≈−62°21′03″.4，与其所引 GCN 14091 的 −62:21:03.53 一致，UVOT 位 −62:21:03.3 互证）。pos_error=0.5″ 为 GCN 14091 原文口径（in each coordinate，未标注置信水平，pos_error_confidence 留空）。\n4) 红移：phot z=3.1±0.1（Elliott+2014 摘要，GROND SED 光度红移；§3.1 best-fit z=3.08(+0.11/−0.06)；GCN 14091 初步 photo-z 3.0±0.2；external/swift_bat 目录 z=3.1±0.1、external/swift_grb z=3.0±0.2 type P 同引）。无光谱红移（论文 §3.1 原文 No spectroscopic redshift has been reported）。GCN 14095（Ruffini+）z=0.8±0.1 为 IGC 理论推算，非实测，不采。\n5) 分类：lgrb 按 BAT 目录 t90=778.092±16.138 s（15-350 keV，external/swift_bat；GCN 14096 T90=778±16 s、external/swift_grb 778.4 s 同向）；GBM 目录 t90=828.672±11.3625 s（50-300 keV，external/fermi_gbm；GCN 14094 约 780 s 同向）——GBM 只由第二脉冲触发，t90 口径不同，以 BAT 值为准。\n6) 测光检索留证（2026-12-04）：仓内 gcn/archive 全文检索（GRB121217A / trigger 542441 / 377422204）命中 9 篇（GCN 14089–14097）：14091 GROND 检测 7 行（已在库，本次修历元）、14092 UVOT 检测/上限 7 行（本次新增）、14097 ATCA 44GHz 3σ 上限 1 行（本次新增）、14095 仅理论推红移不入光变；external/rssgrbag/lightcurve.jsonl 无该源、external/grbsn_webtool/SourceData 无 121217A、external/uvot_grb 无 542441（均实测）；ADS/SciX 无 API token（tokenless 实测 HTTP 202 空响应，通道 search-limited、不据下结论；主文献元数据经 DOI/Crossref 闭环：A&A 562 A100）。已入库：GROND 174 行（arXiv 1312.4547v1 表 A.2 29 块/A.3 21 块逐值核对一致；Dainotti2024 漏收的 4736 s 第二块 4 行已补、原 3757 s 转录错位 3 行已归并回 3737 s 块）、UKSSDC BA XRT 638 行＋UVOT 78 行（对 swift.ac.uk/burst_analyser/00542441 qdp 逐行核对一致）、GCN 14091 7 行、GCN 14092 7 行、GCN 14097 1 行。TNS 不适用（GRB 类）。\n7) Gext_corr 逐行（全表 = n）：GROND 178 行 n（arXiv v1 表 A.2/A.3 表注 All magnitudes have not been corrected for Galactic foreground reddening；论文 §2.3 正文「magnitudes are corrected…E(B−V)=0.324」一句与表注矛盾，以表注为准，与 GCN 14091 未改正口径相容）；UVOT BA 78 行 n（BA 官方说明 UVOT flux 不做 reddening 改正）；GCN 14092 新 7 行 n（原文 not corrected，E(B−V)=0.37）；GCN 14091 7 行 n（原文未改正，E(B−V)=0.38）；XRT/44GHz 行 n（银消改正物理不适用）。\n8) UVOT BA 行 mag_system：原 Vega 系误标 → AB（m=−2.5lg(F/3631 Jy)；BA qdp 为流量密度 Jy、上限 2σ；同库先例 GRB181110A 同口径处理）。该 AB/Vega 误标为已知系统性问题：本库 reference=Dainotti2024;BurstAnalyser 行共 56 个 lc 文件 3472 行，逐源审核时处理。\n9) 别名取证：GRB 121217A←GCN 14089 原文用名；Swift 542441←external/swift_grb（HEASARC SwiftGRB）name_alt；BAT 542441←external/swift_bat name_alt；GRB121217313 / GRB 121217.313 / bn121217313←external/fermi_gbm（FERMIGBRST）name_alt（GCN 14094 原文 trigger 377422204 / 121217313 同证）。\n10) 全表 mjd=T0+time 自洽校验：909 行偏差全部 <0.01 s；mjd 由换算得 7–9 位小数。宿主：论文 r′>24.9 无宿主探测，host_galaxy 维持 null。",
   "sub_tag": [
     "lgrb"
   ],
@@ -63,7 +70,12 @@
         "v": 202.11512195121955
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
   },
   "articles": [
     {
@@ -71,10 +83,10 @@
       "name": "Elliott+2014",
       "source": "bot",
       "title": "Prompt emission of GRB 121217A from gamma-rays to the near-infrared",
-      "url": "https://ui.adsabs.harvard.edu/abs/2014A&A...562A.100E"
+      "url": "https://doi.org/10.1051/0004-6361/201322600"
     },
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = 2024,\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
       "name": "Dainotti+2024",
       "source": "bot",
       "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
