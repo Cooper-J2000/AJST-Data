@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB110422A",
-  "alias": [],
-  "ra": 111.995833,
-  "dec": 75.1,
-  "T0": "2011-04-22T15:41:42.948000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 110422A",
+    "Swift 451901",
+    "BAT 451901"
+  ],
+  "ra": 112.04671,
+  "dec": 75.10666,
+  "T0": "2011-04-22T15:41:55.870640Z",
+  "T0_ref": "GCN 11957（15:41:55 UT，trigger #451901）＋触发仪器官方目录 15:41:55.870640Z（external/swift_bat、external/swift_grb 快照同值）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,16 +16,16 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 11977",
-  "comment": null,
+  "pos_error": 1.7,
+  "pos_ref": "GCN 11965（Swift-XRT enhanced position，Evans+2009 方法）",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 11978",
+  "comment": "Swift/BAT 触发 #451901（GCN 11957）。定位改用 Swift-XRT enhanced 位 RA=112.04671°, Dec=+75.10666°（07:28:11.21 +75:06:24.0，误差 1.7″（radius, 90% containment，原文明确口径），GCN 11965，Evans+2009 方法）；旧值 RA=111.995833°, Dec=+75.1000° 为 MPE Greiner 目录所记 \"GRB X-ray position 07:27:59 +75:06\"（≈3′ 级，实为 BAT onboard 位，external/mpe_greiner 快照），留作备查；光学对应体位（Klunko GCN 11958 07:28:10.972 +75:06:24.87 ±1″；Xu GCN 11961 07:28:11.06 +75:06:25.00 ~0.1″；Hentunen GCN 11966 07:28:10.98 +75:06:25.4）与 XRT enhanced 位一致。T0 取 BAT 触发时刻 2011-04-22T15:41:55.870640Z：GCN 11957 原文 15:41:55 UT，且同文自洽（XRT 于 15:55:30.4 UT 开始观测 = 触发后 814.5 s）；Swift-BAT 官方目录（external/swift_bat）与 HEASARC swiftgrb（external/swift_grb）快照均给 15:41:55.870640Z。原 T0=15:41:42.948 为 Konus-Wind 自身触发时刻 T0(KW)（GCN 11971 \"T0(KW)=56502.948 s UT\"；Tsvetkova+2017 目录 external/konus_wind），bot ETL 误以非触发仪器的触发时刻替代 BAT 触发（差 −12.92264 s），本次已纠正（bot 时标家族新样本）；T0_offset 不适用（系另一仪器触发时刻，非 Swift 触发的偏移）。Konus T90=22.30±0.27 s、T100=37.31 s（Tsvetkova+2017, ApJ 850,161）；Swift/BAT t90=25.78±0.60 s（15–350 keV，external/swift_bat；GCN 11959 给 25.9±0.6）→ 按目录 t90 判 lgrb；BAT T100_start=−11.156 s、T100_end=+36.760 s（external/swift_bat summary_T100）；Suzaku/WAM 于 15:41:45 UT 触发（GCN 11976）。红移 z=1.77（GCN 11977，TNG CIVλ1548 双线初测），GTC 确认 z=1.770±0.001（GCN 11978）→ spec。别名证据：\"GRB 110422A\" ← <GCN 11957> 原文用名 \"the bright GRB 110422A\"；\"Swift 451901\" ← HEASARC swiftgrb 目录 name_alt（external/swift_grb）；\"BAT 451901\" ← Swift-BAT 目录 name_alt（external/swift_bat）。注意：Fermi GBM 触发 110422029（RA 226.69, Dec +43.02, t90=0.32 s）为同日另一事件，非本源别名（external/fermi_gbm）。测光核对（2026-12-04）：XRT 10keV 行 249 行不审核，T0 改动后按 §3.8 分支二「保 time、重算 mjd」对齐——BA 时标本就以 BAT 触发为纪元（首 WT bin 822.92 s→15:55:38.8 UT，与 GCN 11957 XRT 15:55:30.4 开始观测吻合；若按旧 Konus 历元则早于 XRT 开机，矛盾）；XRT 行 822.92 核验无笔误：time_err=2.323 即 BA qdp 同 bin 正半宽（xrt_flux_wt_BATBAND_incbad.qdp：+2.323/−2.058），flux_density_err=2.0484e-06 系该行流量密度误差、与 qdp 正比缩放核验一致；X 射线行未改动。光学/UVOT 123 行逐行核对修订：① BA UVOT 72 行（Dainotti 目录转引 UKSSDC Burst Analyser）：星等实为 BA 观测流量 Fν(Jy) 之 AB 换算（burst_analyser/00451901/uvot 各 band qdp 逐值核证），Dainotti 误标 Vega 已改 AB，time_err 按 BA qdp 时间半宽补填，Gext_corr=n（BA 为观测流量未做银消改正；GCN 11969 亦声明未改正）；② GCN 11969 UVOT 10 行：时间改窗口中点（T_start–T_stop，BAT 历元）、time_err=半宽，UVOT photometric system（Poole+2008）=Vega，原文未做银消改正；③ MASTER-Tunka 15 行：与 Ershova+2020（ARep 64,126）表 7 VoR 逐字核对一致（m1=R 第1偏振列），GCN 12007 同 15 帧双偏振原值误差更大（0.25–2.64）并列备查，Pruzhinskaya+2014 表同 GCN 原值；T−T0 纪元为触发（15:41:55±1 s），原文未声明星等系统、无银消改正声明；④ 其余 GCN 单点行按通告原文修正时间（观测窗口中点/曝光半宽口径）；Dainotti 目录对 GCN 11962/11963/11967/11970/11973/11974/11979/11986 值的 AB 零点换算行 11 行置 discard=y，保留 GCN 原始行（GCN 11963×4、11973、11974 为本 PR 新增，共补 6 行）；⑤ Taurus Hill 4 行 band=G（原文 unfilt，NOMAD1 R=16.04 星定标）。Herschel FIR：S/N~10 探测于 170/250 μm，量级「几 mJy」，无具体数值（GCN 12006），未入库。测光检索留证（2026-12-04）：仓内 gcn/archive 全文命中 27 篇（11957–11986、12006/12007）全部通读；external/rssgrbag、grbsn_webtool、uvot_grb 均无该源，external/swift_xrt_live 含本源 XRT live 目录行（RA 112.04739, +75.10698, z=1.77）但无逐点测光，不产生 lc 行、不改已采定位（与 GCN 11965 相容）；INSPIRE/arXiv API 无其他专文（Gorbovskoy+2013 VoR 有 LC 图无数值表，不取值）；ADS/SciX API 无 token（401）→ search-limited（audit/unverified.tsv），不据此断言无其他文献。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -80,7 +84,12 @@
         "v": 0.089
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
   },
   "articles": [
     {
@@ -124,6 +133,18 @@
       "source": "bot",
       "title": "New results on the gamma-ray burst variability-luminosity relation",
       "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
+    },
+    {
+      "name": "Ershova+2020",
+      "url": "https://doi.org/10.1134/S1063772920020018",
+      "title": "Early Optical Observations of Gamma-Ray Bursts Compared with Their Gamma- and X-Ray Characteristics Using a MASTER Global Network of Robotic Telescopes from Lomonosov Moscow State University",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Tsvetkova+2017",
+      "url": "https://doi.org/10.3847/1538-4357/aa96af",
+      "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. I. Bursts detected in the triggered mode",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
