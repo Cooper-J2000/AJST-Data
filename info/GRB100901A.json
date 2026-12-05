@@ -1,27 +1,29 @@
 {
   "transient_id": "GRB100901A",
-  "alias": [],
-  "ra": 27.245833,
-  "dec": 22.75,
+  "alias": [
+    "GRB 100901A"
+  ],
+  "ra": 27.26424,
+  "dec": 22.75856,
   "T0": "2010-09-01T13:34:10Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 11159（Swift/BAT trigger 433065，2010-09-01T13:34:10 UT 触发）；GCN 11169 refined、Hartoog+2013、Gorbovskoy+2012 §2.1 同值",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 1.41,
+  "redshift": 1.4084,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 11164",
-  "comment": null,
+  "pos_error": 0.81,
+  "pos_ref": "UVOT FC 光学对应体位（GCN 11159，0.81″ 90%）；已发表文献 Hartoog+2013 (doi:10.1093/mnras/stt078) §1 同位引用；XRT enhanced 位 GCN 11167 27.26485,+22.75850（2.2″ 90%）备查",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Hartoog+2013 (doi:10.1093/mnras/stt078)；初报 GCN 11164 z=1.408",
+  "comment": "定位（2026-12-05 审核，Rusty-Harpoon@Zcode(A)）：原导入 ra=27.245833, dec=+22.75（bot 值，接近 BAT refined GCN 11169 27.252,+22.751 但非同源、无误差声明）→ 改用 UVOT FC 光学对应体位 27.26424,+22.75856（0.81″，90% 包含半径，GCN 11159；已发表文献 Hartoog+2013 §1 同位引用），按 §3.1 光学位优先于 XRT enhanced；XRT enhanced GCN 11167 27.26485,+22.75850 （2.2″ 90%，astrometrically corrected）留作备查。T0：BAT 触发时刻 13:34:10 UT（GCN 11159；GCN 11169 refined 与 Hartoog+2013、Gorbovskoy+2012 §2.1 同值），通告无亚秒精度故不自行补。T90=439±33 s（15-350 keV，GCN 11169；Swift BAT 目录 t90=436.656 s 见 params）→按通告/文献 t90 判 lgrb。红移链：GCN 11164（Gemini-N GMOS）z=1.408 → Hartoog+2013 z=1.4084（宿主吸收系统+同红移发射线确认，redshift_type=spec-host）；intervening 系统 z=1.3147、1.3179 备查（Hartoog+2013）。Konus-Wind waiting-mode 能量参数见 params（Tsvetkova+2021）。测光检索留证（2026-12-05）：仓内 gcn/archive 全文检索 100901 命中 49 篇——48 篇属本暴（含 GCN 11205/11212 标题笔误 GRB10901A、GCN 11234 正文笔误 100814A、GCN 11270→11271 更名链；其中含测光/限量值的 36 篇全部逐值核对入库或去重），1 篇误命中（GCN 39259，LIGO/Virgo/KAGRA S250206dm 的 MASTER 报告，仅日期子串撞车）；external/rssgrbag 3 行（Chandra & Frail 2012 ApJ 746,156 表 4 峰值通量，CDS J/ApJ/746/156 核对，与 GCN 11257 同测量去重）；external/grbsn_webtool 无本暴记录；GCN 站与仓内快照同源未另行命中；ROTSE-III（GCN 11179）探测但未给数值、Mondy AZT-33IK（GCN 11170 前 GCN 11162 及 GCN 11270 光变图链接）无数值可入库；无 TNS 条目（GRB 类）。本 PR 行级动作：Gorbovskoy+2012 机读全表（CDS J/MNRAS/421/1874 table1）补 278 行（含 2 行原表无曝光列点）、GCN 11205 补 12 行、GCN 11212 补 3 行、GCN 11178 耀发峰值补 1 行；去重弃用 26 行＋11 行既有 discard=y 保留并补证；UVOT GCN 11176 行时间轴改窗口中点并去重 GCN 11159 初值行；TLS GCN 11187 USNO 值弃用（被 GCN 11236 SDSS 重定标取代）。host_galaxy 不建立：Hartoog+2013 仅通过余辉光谱吸收/发射线表征宿主（z=1.4084），无宿主星系独立坐标/测光。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -79,36 +81,34 @@
         "v": 181.18506224066388
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-05"
+    }
   },
   "articles": [
     {
       "bibtex": "@ARTICLE{2012MNRAS.421.1874G,\n       author = {{Gorbovskoy}, E.~S. and {Lipunova}, G.~V. and {Lipunov}, V.~M. and {Kornilov}, V.~G. and {Belinski}, A.~A. and {Shatskiy}, N.~I. and {Tyurina}, N.~V. and {Kuvshinov}, D.~A. and {Balanutsa}, P.~V. and {Chazov}, V.~V. and {Kuznetsov}, A. and {Zimnukhov}, D.~S. and {Kornilov}, M.~V. and {Sankovich}, A.~V. and {Krylov}, A. and {Ivanov}, K.~I. and {Chvalaev}, O. and {Poleschuk}, V.~A. and {Konstantinov}, E.~N. and {Gress}, O.~A. and {Yazev}, S.~A. and {Budnev}, N.~M. and {Krushinski}, V.~V. and {Zalozhnich}, I.~S. and {Popov}, A.~A. and {Tlatov}, A.~G. and {Parhomenko}, A.~V. and {Dormidontov}, D.~V. and {Senik}, V. and {Yurkov}, V.~V. and {Sergienko}, Yu. P. and {Varda}, D. and {Kudelina}, I.~P. and {Castro-Tirado}, A.~J. and {Gorosabel}, J. and {S{\\'a}nchez-Ram{\\'\\i}rez}, R. and {Jelinek}, M. and {Tello}, J.~C.},\n        title = \"{Prompt, early and afterglow optical observations of five {\\ensuremath{\\gamma}}-ray bursts: GRB 100901A, GRB 100902A, GRB 100905A, GRB 100906A and GRB 101020A}\",\n      journal = {\\mnras},\n     keywords = {telescopes, gamma-ray burst: general, gamma-ray burst: individual: GRB 100901A, gamma-ray burst: individual: GRB 100906A, Astrophysics - High Energy Astrophysical Phenomena, Astrophysics - Cosmology and Nongalactic Astrophysics},\n         year = 2012,\n        month = apr,\n       volume = {421},\n       number = {3},\n        pages = {1874-1890},\n          doi = {10.1111/j.1365-2966.2012.20195.x},\narchivePrefix = {arXiv},\n       eprint = {1111.3625},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2012MNRAS.421.1874G},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Gorbovskoy+2012",
       "source": "bot",
-      "title": "Prompt, early and afterglow optical observations of five ensuremathgamma-ray bursts: GRB 100901A, GRB 100902A, GRB 100905A, GRB 100906A and GRB 101020A",
-      "url": "https://ui.adsabs.harvard.edu/abs/2012MNRAS.421.1874G"
-    },
-    {
-      "bibtex": "@ARTICLE{2013ARep...57..233G,\n       author = {{Gorbovskoy}, E.~S. and {Lipunov}, V.~M. and {Kornilov}, V.~G. and {Belinski}, A.~A. and {Kuvshinov}, D.~A. and {Tyurina}, N.~V. and {Sankovich}, A.~V. and {Krylov}, A.~V. and {Shatskiy}, N.~I. and {Balanutsa}, P.~V. and {Chazov}, V.~V. and {Kuznetsov}, A.~S. and {Zimnukhov}, A.~S. and {Shumkov}, V.~P. and {Shurpakov}, S.~E. and {Senik}, V.~A. and {Gareeva}, D.~V. and {Pruzhinskaya}, M.~V. and {Tlatov}, A.~G. and {Parkhomenko}, A.~V. and {Dormidontov}, D.~V. and {Krushinsky}, V.~V. and {Punanova}, A.~F. and {Zalozhnyh}, I.~S. and {Popov}, A.~A. and {Burdanov}, A. Yu. and {Yazev}, S.~A. and {Budnev}, N.~M. and {Ivanov}, K.~I. and {Konstantinov}, E.~N. and {Gress}, O.~A. and {Chuvalaev}, O.~V. and {Yurkov}, V.~V. and {Sergienko}, Yu. P. and {Kudelina}, I.~V. and {Sinyakov}, E.~V. and {Karachentsev}, I.~D. and {Moiseev}, A.~V. and {Fatkhullin}, T.~A.},\n        title = \"{The MASTER-II network of robotic optical telescopes. First results}\",\n      journal = {Astronomy Reports},\n     keywords = {Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2013,\n        month = apr,\n       volume = {57},\n       number = {4},\n        pages = {233-286},\n          doi = {10.1134/S1063772913040033},\narchivePrefix = {arXiv},\n       eprint = {1305.1620},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2013ARep...57..233G},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Gorbovskoy+2013",
-      "source": "bot",
-      "title": "The MASTER-II network of robotic optical telescopes. First results",
-      "url": "https://ui.adsabs.harvard.edu/abs/2013ARep...57..233G"
+      "title": "Prompt, early and afterglow optical observations of five gamma-ray bursts: GRB 100901A, GRB 100902A, GRB 100905A, GRB 100906A and GRB 101020A",
+      "url": "https://doi.org/10.1111/j.1365-2966.2012.20195.x"
     },
     {
       "bibtex": "@ARTICLE{2013MNRAS.430.2739H,\n       author = {{Hartoog}, Olga E. and {Wiersema}, Klaas and {Vreeswijk}, Paul M. and {Kaper}, Lex and {Tanvir}, Nial R. and {Savaglio}, Sandra and {Berger}, Edo and {Chornock}, Ryan and {Covino}, Stefano and {D'Elia}, Valerio and {Flores}, Hector and {Fynbo}, Johan P.~U. and {Goldoni}, Paolo and {Gomboc}, Andreja and {Melandri}, Andrea and {Pozanenko}, Alexei and {Schaye}, Joop and {de Ugarte Postigo}, Antonio and {Wijers}, Ralph A.~M.~J.},\n        title = \"{The host-galaxy response to the afterglow of GRB 100901A}\",\n      journal = {\\mnras},\n     keywords = {gamma-ray burst: individual: GRB 100901A, galaxies: abundances, galaxies: distances and redshifts, galaxies: ISM, Astrophysics - Cosmology and Nongalactic Astrophysics, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2013,\n        month = apr,\n       volume = {430},\n       number = {4},\n        pages = {2739-2754},\n          doi = {10.1093/mnras/stt078},\narchivePrefix = {arXiv},\n       eprint = {1301.3912},\n primaryClass = {astro-ph.CO},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2013MNRAS.430.2739H},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Hartoog+2013",
       "source": "bot",
       "title": "The host-galaxy response to the afterglow of GRB 100901A",
-      "url": "https://ui.adsabs.harvard.edu/abs/2013MNRAS.430.2739H"
+      "url": "https://doi.org/10.1093/mnras/stt078"
     },
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {{Dainotti}, M. G. and {De Simone}, B. and {Mohideen Malik}, R. F. and {Pasumarti}, V. and {Levine}, D. and {Saha}, N. and {Gendre}, B. and {Kido}, D. and {Watson}, A. M. and {Becerra}, R. L. and others},\n        title = \"{An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution}\",\n      journal = {\\mnras},\n         year = 2024,\n       volume = {533},\n        pages = {4023-4043},\n          doi = {10.1093/mnras/stae1484},\narchivePrefix = {arXiv},\n       eprint = {2405.02263},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D},\n}",
       "name": "Dainotti+2024",
       "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "title": "An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution",
+      "url": "https://doi.org/10.1093/mnras/stae1484"
     },
     {
       "bibtex": "@ARTICLE{2021ApJ...908...83T,\n       author = {A. Tsvetkova and D. Frederiks and D. Svinkin and R. Aptekar and T. L. Cline and S. Golenetskii and K. Hurley and A. Lysenko and A. Ridnaia and M. Ulanov},\n       title = {The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT},\n       journal = {ApJ 908 83 (2021)},\n       year = {2021},\n       doi = {10.3847/1538-4357/abd569},\n       eprint = {2012.14849},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract},\n}",
@@ -116,6 +116,20 @@
       "source": "bot",
       "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
       "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {{Roming}, P. W. A. and {Koch}, T. S. and {Oates}, S. R. and {Porterfield}, B. L. and {Bayless}, A. J. and {Breeveld}, A. A. and {Gronwall}, C. and {Kuin}, N. P. M. and {Page}, M. J. and {de Pasquale}, M. and {Siegel}, M. H. and {Swenson}, C. A. and {Tobler}, J. M.},\n        title = \"{A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution}\",\n      journal = {\\apjs},\n         year = 2017,\n       volume = {228},\n       number = {2},\n       eid = {13},\n        pages = {13},\n          doi = {10.3847/1538-4365/228/2/13},\narchivePrefix = {arXiv},\n       eprint = {1701.03713},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2017ApJS..228...13R},\n}",
+      "name": "Roming+2017",
+      "source": "bot",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13"
+    },
+    {
+      "bibtex": "@ARTICLE{2012MNRAS.426L..86O,\n       author = {{Oates}, S. R. and {Page}, M. J. and {De Pasquale}, M. and {Schady}, P. and {Breeveld}, A. A. and {Holland}, S. T. and {Kuin}, N. P. M. and {Marshall}, F. E.},\n        title = \"{A correlation between the intrinsic brightness and average decay rate of Swift/UVOT gamma-ray burst optical/ultraviolet light curves}\",\n      journal = {\\mnras},\n         year = 2012,\n       volume = {426},\n       number = {1},\n        pages = {L86-L90},\n          doi = {10.1111/j.1745-3933.2012.01331.x},\narchivePrefix = {arXiv},\n       eprint = {1208.1856},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2012MNRAS.426L..86O},\n}",
+      "name": "Oates+2012",
+      "source": "bot",
+      "title": "A correlation between the intrinsic brightness and average decay rate of Swift/UVOT gamma-ray burst optical/ultraviolet light curves",
+      "url": "https://doi.org/10.1111/j.1745-3933.2012.01331.x"
     }
   ],
   "host_galaxy": null
