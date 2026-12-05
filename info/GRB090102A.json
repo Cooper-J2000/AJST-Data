@@ -1,22 +1,27 @@
 {
   "transient_id": "GRB090102A",
-  "alias": [],
-  "ra": 128.258333,
-  "dec": 33.083333,
-  "T0": "2009-01-02T02:55:36.283000Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "alias": [
+    "GRB 090102",
+    "BAT 338895",
+    "GRB090102122",
+    "GRB 090102.122"
+  ],
+  "ra": 128.243833,
+  "dec": 33.114194,
+  "T0": "2009-01-02T02:55:45Z",
+  "T0_ref": "GCN 8762（Swift/BAT 触发通告：At 02:55:45 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 090102, trigger=338895）；external/swiftgrbba trigger_time=2009-01-02T02:55:45.000Z 同值；Gendre+2010（MNRAS 404,1091）§2 文内 T0 同值",
+  "T0_offset": -8.717,
+  "T0_offset_ref": "GCN 8776（Konus-Wind 等待模式触发 T0=10536.283 s UT=02:55:36.283，先于 BAT 触发 8.717 s）；GCN 8769（BAT 光变 ~T-14 s 起，触发前已有辐射）",
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 1.55,
+  "redshift": 1.547,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 8774",
-  "comment": null,
+  "pos_error": 0.3,
+  "pos_ref": "Gendre+2010（MNRAS 404,1091；DOI 10.1111/j.1365-2966.2010.16601.x）§2 光学对应体天测位 08:32:58.52 +33:06:51.1 (J2000)，误差 0.3″",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 8766（NOT/ALFOSC 吸收线谱 z=1.547）；GCN 8773（P200 z=1.546）；GCN 8774（HET z=1.55）",
+  "comment": "审核记录（Rusty-Harpoon@Zcode(A)，2026-12-05）。\n【身份】Swift/BAT trigger 338895（GCN 8762/8769）。2009-01-02 全天仅此一例 GRB：仓内 mpe_greiner 快照该日仅 GRB 090102 一条、heasarc_grbcat 快照无该日条目；GCN 全文检索「090102」命中 21 篇（8761-8774、8776、8778-8780、8792、8816、8856）全部属于本暴，无同日他暴（GRB090102B 不存在于 GCN 与各目录快照）；Fermi/GBM bn090102122（02:55:30.846 GBM 自触发，同一天区）与 Konus-Wind（GCN 8776）、UVOT（GCN 8762）互证，身份无疑。\n【T0】2009-01-02T02:55:45Z，触发仪器官方通告 GCN 8762（整秒精度，不自行补亚秒）。备查并列：batgrbcat（external/swift_bat）Trig_time=2009-01-02T02:55:44.865380（MET 252557749.248，与 GCN 差 -0.135 s，≥60 ms 已在 PR 说明出具）；UKSSDC swiftgrbba/SGA trigger_time=02:55:45.000Z 同值；Fermi GBM 自触发 02:55:30.846（异仪器历元）；Roming+2017 目录 TRIG_UT=2009-002-02:55:45。原库 T0=02:55:36.283 系 Konus-Wind 触发历元（GCN 8776，bot ETL 锚家族：另含逐值整秒化与 -0.283 亚秒位移），已改锚并全表重建 mjd（见 PR 说明与各行 comment）。\n【T0_offset=-8.717 s】Konus-Wind 等待模式触发 T0=10536.283 s UT=02:55:36.283（GCN 8776），爆发辐射先于 BAT 触发（GCN 8769：BAT mask-weighted 光变 ~T-14 s 起，Konus 触发处于其间）；纯元数据，不改写时间轴。\n【定位】ra/dec=08:32:58.52 +33:06:51.1（J2000）±0.3″，取 Gendre+2010（MNRAS 404,1091；DOI 10.1111/j.1365-2966.2010.16601.x）§2 已发表光学对应体天测位（§3.1 优先级①；来源未标注置信水平，pos_error_confidence 留空）。旧值 128.258333/+33.083333 系 mpe_greiner 目录 BAT 位（08h33m02s +33°05′，arcmin 级），留查。备查：NOT 位 08:32:58.54 +33:06:51.1（0.5″，GCN 8766）；UVOT 位 128.24391/+33.11422 ±0.60″（Roming+2017 目录：POS_ERR=0.60″、POS_REF=GCN8762；GCN 8762 原文 90% 置信半径约 1.10″ 并列备查）；XRT enhanced 128.2442/+33.1145（1.7″ radius, 90%，GCN 8765）；GCN 8761 TAROT 初报坐标（08:32:38.1 +33:11:45.3）有误、经 GCN 8764 更正，不得采用。\n【红移】z=1.547，spec（GCN 8766 NOT/ALFOSC 吸收线谱 Fe II/Mg II/Mg I/Al II/Al III/C IV；P200 z=1.546（GCN 8773）与 HET z=1.55（GCN 8774）一致；z<1.9（GCN 8773 无强 Lyα）。原库 1.55 取 GCN 8774 粗值，已更正为 GCN 8766 精值。\n【sub_tag】lgrb：按 Swift-BAT 目录 t90=27.0±2.2 s（GCN 8769，15-350 keV，90% 置信）判 lgrb；Fermi-LAT：仓内 external/fermi_lat 快照载本暴条目（GRB 090102.122，TS≈13.95）。\n【光变重建】T0 改锚后全部 372 物理行 mjd 按 T0+time 重算（9 位小数）；行数账 物理 372（367 原库〔含 3 行时间位丢失行，R1 修复转正〕+ 5 新增；375 系含 R1 修复 3 行次的写行次数账）；全表按 time 稳定排序（与原库时间有序约定一致，同时刻相对次序与 keV 行相互顺序均不变，#1468 同法；新增 5 行按序插入）。X 射线行（band=10keV，144 行，UKSSDC Burst Analyser）按 §3.8「保 time、重算 mjd」分支：BA time 本为 BAT 触发历元（对照 external/swiftgrbba trigger_time=02:55:45.000 确认），仅 mjd 改写，其余列未动、不盖章。光学行三类逐行溯源：① Gendre+2010 表 1/2（133 行）：值还原为该文发表值（130 行还原＋3 行时间位丢失弃用留证→本轮已修复转正，133 行现全部还原）（Dainotti grbLC 转写时按波段多加了 Aλ 恒差：Rc+0.10/g+0.15/i+0.08/z+0.06/J+0.04/H+0.02/Ks+0.01，逐波段恒差可复原），Gext_corr=y（该文声明全部星等已银消改正 E(B-V)=0.047）；其中 GROND H/Ks@9214/9826 四行原文为表载上限（> 值：>17.19/>17.79/>16.48/>17.18），原库已标 upperlimit=y 但 err=0.0 假误差且值未还原，本次还原发表限值并清假误差/派生列；另有 3 行 grbLC 时间位丢失（P60 真值 27994.7/32188.5/36411.3 s 误为 2994.7/3188.5/3411.3 s，数值另 -0.02 截尾），R0 曾 discard=y 留证、R1 已按 Gendre+2010 表 1 发表值（Rc 21.60±0.05/21.90±0.06/21.81±0.11）修复原行转正（discard y→n），与其它 11 个 P60 历元双归算并存口径一致。② GCN 行（time 逐行重写 48 行，含 GCN8761 弃用行；另有漏抽补入 5 行，全表 GCN 行 53 行）：bot 逐值整秒化后 -0.283 的 Konus 错锚（部分行叠加 +8.717 s/+0.2 s 位错），逐行还原 GCN 原值（BAT 历元）；补 GCN 8764 漏抽 3 行（61.8/79.8/91.8 s）、GCN 8770 漏抽 white/b 2 行；GRT/WSRT 两行原用观测窗起点，按 §3.8 改窗口中点；VLA/WSRT/GRT 非探测行 upperlimit=y；GCN8761 粗测值行按勘误链（GCN 8764 更正并精测）弃用 discard=y。③ Roming+2017 noc-db（42 行，经 MAST HLSP uvotgrb v1 FITS 逐位核对）：V 波段 10 行（FILTER=NORM_TO、SCALE=1，真 V 星等 ZP17.890）保留；非 V 32 行 FILTER≠NORM_TO 且 SCALE≠1，MAG 系按 V 零点折算的伪星等（B20-24 noc-db 家族判据），discard=y；各行 time_err 补曝光/2。\n【检索留证（2026-12-05）】仓内 gcn/archive 全文检索「090102」命中 21 篇均本暴（无误中篇目、无同日他暴）；external/rssgrbag 光变（140 行）无本源；grbsn_webtool 无本源；文献复核 Gendre+2010（表 1 共 64 行、表 2 共 69 行全部逐值核对，本库 133 行对应）、Roming+2017（noc-db 42 行 + grb-cat 位置行）、GCN 8761-8792/8816/8856 全文；OpenAlex 检索另有 MAGIC Aleksić+2013（DOI 10.1093/mnras/stt2041，VHE >100 GeV 上限，非光学不入库）。本 PR 新增 5 行（GCN 8764 ×3、GCN 8770 white/b ×2）。\n【宿主候选】HST/F606W（GCN 8856，2009-01-26，3 orbit 6400 s）：R~24.5(AB) 系 afterglow+host 混合测光、offset=0.09±0.06″ 与 OT 位一致——候选宿主证据，未建 host_galaxy（确定宿主须文献认定）；该混合测光不入库（F606W 无 filters.json 键，列待决）。\n【其余】GCN 8763 所载 REM 起点 35 s 不确（Gendre+2010 更正为 T0+53 s）；GCN 8768 宣布 burst of interest；GCN 8780 NOT 晚期监测、alpha~0.9；alias「GRB 090102」为全部 21 篇 GCN 原文用名，「BAT 338895」为 batgrbcat name_alt，「GRB090102122」「GRB 090102.122」为 Fermi/GBM 目录名（external/fermi_gbm name_alt，bn090102122）。",
   "sub_tag": [
     "lgrb",
     "Fermi-LAT"
@@ -83,15 +88,20 @@
         "v": 0.176
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-05"
+    }
   },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution},\n       journal = {Monthly Notices of the Royal Astronomical Society},\n       year = {2024}, volume = {533}, pages = {4023},\n       doi = {10.1093/mnras/stae1484},\n       eprint = {2405.02263},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D/abstract},\n}",
       "name": "Dainotti+2024",
       "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "title": "An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution",
+      "url": "https://doi.org/10.1093/mnras/stae1484"
     },
     {
       "bibtex": "@ARTICLE{2019arXiv191209810M,\n       author = {P. Y. Minaev and A. S. Pozanenko},\n       title = {The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method},\n       journal = {arXiv e-prints},\n       year = {2020},\n       doi = {10.1093/mnras/stz3611},\n       eprint = {1912.09810},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract},\n}",
@@ -122,18 +132,17 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract"
     },
     {
-      "bibtex": "@ARTICLE{2009arXiv09123391S,\n       author = {I. A. Steele and C. G. Mundell and R. J. Smith and S. Kobayashi and C. Guidorzi},\n       title = {Early time optical polarization of GRB Afterglows: GRB 060418 and GRB 090102},\n       journal = {arXiv e-prints},\n       year = {2009},\n       eprint = {0912.3391},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2009arXiv09123391S/abstract},\n}",
-      "name": "Steele+2009",
+      "bibtex": "@ARTICLE{2010MNRAS.404.1091G,\n       author = {B. Gendre and A. Klotz and E. Palazzi and T. Kr{\\\"u}hler and S. Covino and P. Afonso and L. A. Antonelli and J. L. Atteia and P. D'Avanzo and M. Bo{\\\"e}r and J. Greiner and S. Klose},\n       title = {Testing gamma-ray burst models with the afterglow of GRB 090102},\n       journal = {Monthly Notices of the Royal Astronomical Society},\n       year = {2010}, volume = {404}, pages = {1091},\n       doi = {10.1111/j.1365-2966.2010.16601.x},\n       eprint = {0909.1167},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2010MNRAS.404.1091G/abstract},\n}",
+      "name": "Gendre+2010",
       "source": "bot",
-      "title": "Early time optical polarization of GRB Afterglows: GRB 060418 and GRB 090102",
-      "url": "https://ui.adsabs.harvard.edu/abs/2009arXiv09123391S/abstract"
+      "title": "Testing gamma-ray burst models with the afterglow of GRB 090102",
+      "url": "https://doi.org/10.1111/j.1365-2966.2010.16601.x"
     },
     {
-      "bibtex": "@ARTICLE{2009arXiv09091167G,\n       author = {B. Gendre and A. Klotz and E. Palazzi and T. Kruhler and S. Covino and P. Afonso and L. A. Antonelli and J. L. Atteia and P. D'Avanzo and M. Boer and J. Greiner and S. Klose},\n       title = {Testing GRB models with the afterglow of GRB 090102},\n       journal = {arXiv e-prints},\n       year = {2009},\n       doi = {10.1111/j.1365-2966.2010.16601.x},\n       eprint = {0909.1167},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2009arXiv09091167G/abstract},\n}",
-      "name": "Gendre+2009",
-      "source": "bot",
-      "title": "Testing GRB models with the afterglow of GRB 090102",
-      "url": "https://ui.adsabs.harvard.edu/abs/2009arXiv09091167G/abstract"
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
