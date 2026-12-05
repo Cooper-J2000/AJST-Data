@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB050904A",
-  "alias": [],
-  "ra": 13.670833,
-  "dec": 14.133333,
-  "T0": "2005-09-04T01:51:44Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 050904",
+    "BAT 153514",
+    "Swift 153514"
+  ],
+  "ra": 13.71179167,
+  "dec": 14.08611111,
+  "T0": "2005-09-04T01:51:44.29Z",
+  "T0_ref": "GCN 3910（Swift/BAT 官方触发通告：At 01:51:44 UT, Swift-BAT triggered and located GRB050904 (trigger=153514)）；亚秒 0.29 s 取触发仪器官方目录 external/swift_bat trigger_time=2005-09-04T01:51:44.29Z（external/swift_grb、external/konus_wind 同值互证）；亚秒级差异直接改 T0，未写 T0_offset（§3.2/§3.8）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -13,10 +17,10 @@
     "grb"
   ],
   "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_ref": "Tagliaferri et al. 2005, A&A 443, L1 (arXiv:astro-ph/0509766) 正文：alpha_J2000=00h54m50.83s, delta_J2000=+14d05'10.0\"（VLT ISAAC/CAHA 光学与 NIR 对应体天测位；原文未给定位误差）",
+  "redshift_type": "spec",
+  "redshift_ref": "Kawai et al. 2006, Nature 440, 184（z=6.295，光谱）；GCN 3937（z=6.29±0.01，Subaru/FOCAS）；旁证：Totani et al. 2006, PASJ 58, 485（z_metal=6.295）、Berger et al. 2006 正文、external/swift_grb redshift 6.295(S)",
+  "comment": "定位改判（§3.1 定位优先级）：ra/dec 13.670833,+14.133333（external/mpe_greiner 快照位 13.670833,+14.133333 原样转录，3′ 级；备查 GCN 3910 BAT 在轨位 13.670,+14.138 ±3′(90%)——RA 相合、Dec 不合）→ 13.71179167,+14.08611111（已发表 VoR 光学/NIR 对应体天测位，Tagliaferri et al. 2005 A&A 443,L1：00h54m50.83s +14d05'10.0\"）。旧值留此备查。原文未给定位误差→pos_error 留空；pos_error_confidence 不沿用 XRT 的 90% 口径，留空（原文未标注置信水平）。备查：GCN 3920 XRT 精化位 00:54:50.6 +14:05:04.5（6\" 半径 90%）；GCN 3922 SOAR 天测位 00:54:50.794 ±1.6\"(RA) ±2.3\"(Dec)；GCN 3921 VLT/TNG 位 00:54:50.8 +14:05:10.0；Berger et al. 2006 HST/IRTF 天测 1σ≈0.05\"（其 NICMOS 印出坐标为宿主天体，位于余辉位东南 0.08\"）；external/swift_grb、external/konus_wind、external/uvot_grb、external/rssgrbag 均收 13.7116,+14.0859。T0：原 01:51:44Z（GCN 3910 整秒）→ 01:51:44.29Z（触发仪器官方目录 external/swift_bat 亚秒值，swift_grb/konus_wind 同值互证）；只差亚秒直接改 T0、不写 T0_offset。T0 改动后全表 mjd=T0+time 重算（§3.8「保 time、重算 mjd」路径：XRT/BA 行的 time 本以 BAT 触发为纪元），411 行 10keV 行只动 mjd 一列、source 列保持空（1:1 断言）。红移 z=6.295 光谱红移（Kawai+2006 Nature 440,184；GCN 3937 z=6.29±0.01；Totani+2006 PASJ 58,485 金属线证认 z_metal=6.295）；redshift_type 由 null 改 spec。alias 证据：GRB 050904＝GCN 3910 原文用名；BAT 153514＝external/swift_bat name_alt（官方 Swift/BAT 目录名）；Swift 153514＝external/swift_grb name_alt（官方 Swift 目录名）。sub_tag=lgrb 依据：t90=181.576±16.306 s（15-350 keV，external/swift_bat 官方目录，即 params.t90_obs），GCN 3938 精化分析另给 T90=225±10 s（15-350 keV）；均 >120 s，按目录 t90 判 lgrb。测光检索留证（2026-12-06）：仓内 gcn/archive 全文检索 \"050904\" 命中 32 篇，其中 3910/3911/3912/3913/3916/3917/3920/3921/3922/3923/3924/3925/3929/3932/3937/3938/3939/5300/6018 为本源观测或参数通告（其余仅提及，无测光）；external/rssgrbag 命中 1 行（VLA 8.46GHz 0.076±0.014 mJy @35.3 d，与 lc 行逐值一致）；external/grbsn_webtool 无 050904 事件目录；external/uvot_grb 仅目录级参数（UVOT 测光经 GCN 3923 官方通告逐值核对，无 Dainotti grbLC \"Oates\" 块冲突，UVOT mag_system=Vega 经官方零点惯例核对无误）；Dainotti+2024 grbLC 数据发布 (github.com/SLAC-Gamma-Rays/grbLC) 050904A_mag.txt 61 行逐行核对。本次补录：GCN 3916 Cordell-Lorenz 极限 20.5 (G)、Tagliaferri+2005 Table 1 漏录 FORS2 I2=24.10±0.18、Berger+2006 NICMOS F160W=26.1±0.2 (AB)；新增 3 行、修订 86 行（非 X 射线，含复查补齐的行413），411 行 X 射线仅 mjd 随 T0 重算。文献渠道受阻留痕（均登记 audit/unverified.tsv）：Nature（idp cookie wall）、A&A aanda.org（DataDome 403）、IOP（Cloudflare）、OUP/PASJ（403）、AIP（Cloudflare 403）、CDS-VizieR（连接失败）——分别以 arXiv 版替代（Haislip astro-ph/0509660、Tagliaferri astro-ph/0509766、Totani astro-ph/0512154、Berger astro-ph/0603689）；Kawai+2006 Nature 无 arXiv 版，z=6.295 由 GCN 3937+Totani+官方目录 z_ref 三方互证；Boër+2006（AIP Conf. Proc. 836, 271，grbLC 6 行 Ic=15.2-15.8 的标注出处）完全不可达，该 6 行系 noc-db 归一化伪星等已 discard=y。host_galaxy：Savaglio+2009 表 2 H=26.79±0.32 AB 伪测光保留原样；Berger+2006 宿主 F160W=26.7±0.2、GCN 6018 2006-07-22 F160W>27.2 为宿主主导（余辉已灭），未入本源 lc。",
   "sub_tag": [
     "lgrb"
   ],
@@ -92,7 +96,12 @@
         "v": 0.078
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-06"
+    }
   },
   "articles": [
     {
@@ -136,6 +145,34 @@
       "source": "bot",
       "title": "Discovery and identification of the very high redshift afterglow of GRB 050904",
       "url": "https://ui.adsabs.harvard.edu/abs/2006Natur.440..181H/abstract"
+    },
+    {
+      "name": "Tagliaferri+2005",
+      "url": "https://arxiv.org/abs/astro-ph/0509766",
+      "title": "GRB 050904 at redshift 6.3: observations of the most distant GRB",
+      "bibtex": "@ARTICLE{2005A&A...443L...1T,\n  author = {G. Tagliaferri and others},\n  title = {GRB 050904 at redshift 6.3: observations of the most distant GRB},\n  journal = {A\\&A},\n  year = {2005},\n  volume = {443},\n  pages = {L1},\n  eprint = {astro-ph/0509766}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Kawai+2006",
+      "url": "https://ui.adsabs.harvard.edu/abs/2006Natur.440..184K/abstract",
+      "title": "An optical spectrum of the afterglow of a gamma-ray burst at a redshift of z = 6.295",
+      "bibtex": "@ARTICLE{2006Natur.440..184K,\n  author = {N. Kawai and others},\n  title = {An optical spectrum of the afterglow of a gamma-ray burst at a redshift of z = 6.295},\n  journal = {Nature},\n  year = {2006},\n  volume = {440},\n  pages = {184},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Totani+2006",
+      "url": "https://arxiv.org/abs/astro-ph/0512154",
+      "title": "Implications for Cosmic Reionization from the Optical Afterglow Spectrum of the Gamma-Ray Burst 050904 at z = 6.3",
+      "bibtex": "@ARTICLE{2006PASJ...58..485T,\n  author = {T. Totani and N. Kawai and G. Kosugi and others},\n  title = {Implications for Cosmic Reionization from the Optical Afterglow Spectrum of the Gamma-Ray Burst 050904 at z = 6.3},\n  journal = {PASJ},\n  year = {2006},\n  volume = {58},\n  pages = {485},\n  doi = {10.1093/pasj/58.3.485},\n  eprint = {astro-ph/0512154}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Berger+2006",
+      "url": "https://doi.org/10.1086/519511",
+      "title": "Hubble Space Telescope and Spitzer Observations of the Afterglow and Host Galaxy of GRB 050904 at z = 6.295",
+      "bibtex": "@ARTICLE{2007ApJ...665..102B,\n  author = {E. Berger and R. Chary and L. L. Cowie and others},\n  title = {Hubble Space Telescope and Spitzer Observations of the Afterglow and Host Galaxy of GRB 050904 at z = 6.295},\n  journal = {ApJ},\n  year = {2007},\n  volume = {665},\n  pages = {102},\n  doi = {10.1086/519511},\n  eprint = {astro-ph/0603689}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
