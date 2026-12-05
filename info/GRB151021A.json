@@ -1,22 +1,24 @@
 {
   "transient_id": "GRB151021A",
-  "alias": [],
-  "ra": 337.6125,
-  "dec": -33.2,
-  "T0": "2015-10-21T01:28:56.535000Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "alias": [
+    "BAT 660671"
+  ],
+  "ra": 337.643204,
+  "dec": -33.197069,
+  "T0": "2015-10-21T01:29:12.571160Z",
+  "T0_ref": "GCN 18425（Swift/BAT trigger=660671，At 01:29:12 UT triggered）；external/swift_bat 目录与 BAT 官方 grbproduct 页（MET 467083767.872 → UTC 2015-10-21T01:29:12.571160，含 UTCF 改正）亚秒值一致",
+  "T0_offset": -50,
+  "T0_offset_ref": "GCN 18429（触发仪器 Swift/BAT 精化分析）原文「mask-weighted light curve … starting at ~T-50sec」——辐射早于自动触发，依 §3.2 取负值（原文为近似读数；纯元数据，lc 时间轴不动）；GCN 18433 佐证：Konus-Wind 触发 T0=01:28:56.535 早于 BAT 触发 01:29:12.571160 达 16.036160 s；先例 GRB240516A/GRB181110A/GRB191101A 同款取触发仪器精化光变起点",
   "Trigger_Instrument": "Swift/BAT",
   "redshift": 2.33,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.7,
-  "pos_ref": "GCN 18428",
-  "redshift_type": null,
-  "redshift_ref": "GCN 18426",
-  "comment": null,
+  "pos_error": 0.5,
+  "pos_ref": "GCN 18426（VLT/X-shooter acquisition 光学对应体，RA 22:30:34.369 Dec -33:11:49.45，误差 0.5″）",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 18426（X-shooter 吸收线谱 z=2.330）；Vielfaure+2021 附录表复核 z=2.3300",
+  "comment": "【T0】原 T0=2015-10-21T01:28:56.535Z 系 Konus-Wind 触发时刻（GCN 18433 原文 triggered Konus-Wind at T0=5336.535 s UT (01:28:56.535)），bot ETL 误用作 Swift 源 T0（bot 时标缺陷家族：本例偏移 = BAT 触发 − Konus 触发 = 16.036160 s）；现改用触发仪器 Swift/BAT 官方值，全表 mjd 已按新 T0 重算（Swift/XRT Burst Analyser 行 time 本以 BAT 触发为纪元，保 time 重算 mjd；bot 用「观测 UT − 旧 T0」换算的行保 mjd 平移 time）。\n【定位】改用光学对应体天体测量位：RA=337.643204（22:30:34.369），Dec=−33.197069（−33:11:49.45），误差 0.5″（GCN 18426，VLT/X-shooter acquisition，来源未标注置信水平故 pos_error_confidence 留空）。旧值备查：ra=337.6125, dec=−33.2, pos_error=1.7″（pos_ref=GCN 18428）——数值≈BAT onboard 位 （GCN 18425：337.611,−33.199）的取整而误差取 XRT 的 1.7″，系 ETL 混合产物；XRT enhanced 位实为 337.64347,−33.19731（1.7″，90%）；UVOT 终值 337.64335,−33.19715（0.42″，90%，官方产品 uproduct region）；Ershova+2020 表20 发表的 MASTER OT 位 22:30:34.42,−33:11:50.3 与新值差约 1.1″，相互印证。\n【红移】z=2.330（GCN 18426，X-shooter：SII/OI/SiII/SiIV/CIV/AlII/ZnII/CrII/FeII/NiII/MnII/MgII/MgI 及 FeII*/NiII* 精细结构线与 Lyα 共同红移）；Vielfaure+2021 附录表 z=2.3300 复核； intervening 系统备查 z=1.490（FeII/MgII/MgI）；宿主 N_HI=22.20±0.20 (log cm−2)、金属度 Z=−0.98±0.07（Vielfaure+2021 属性表）。银河系前向消光备查：E(B-V)=0.01（GCN 18425/18432，Schlegel+1998；Skynet 用 0.009，Schlafly & Finkbeiner 2011）。\n【分类】t90=110.056±3.594 s（15–350 keV，external/swift_bat；GCN 18429 给 110.2±3.7 s），按目录 t90 判 lgrb（Konus GCN 18433 亦定性 long-duration, intense）。\n【测光检索留证（2026-12-04）】仓内 gcn/archive 全文检索命中 11 篇（GCN 18425–18433、18435、18472，其中含光学/UVOT 数值者全部逐值核对）；external/rssgrbag 无 151021A 记录、external/grbsn_webtool 无该事件目录；文献侧 Ershova+2020（Springer VoR，表4+表20）与 Swift UVOT 官方产品（notices_s/660671/UVOT/uproduct_lc.txt）已逐值核对。结论：补 23 行（17 行 MASTER P− 偏振列 + 1 行 GCN 18432 v=15.82 早期检出 + 5 行 Swift UVOT 官方产品 binned 表漏收行），删 9 行（8 行 Dainotti/ETL 转引重复 + 1 行 GCN 18432 白光初值 16.89 由官方终值 16.85±0.05 取代）。\n【别名】BAT 660671 ← GCN 18425 原文 trigger=660671；external/swift_bat name_alt「BAT 660671」。\n【系统性问题】本源 T0 缺陷为新样本：非触发仪器（Konus-Wind）的触发时刻被 bot ETL 用作源 T0，建议在时标缺陷 Issue 样本清单中增记（机制同族、偏移量 +16.036160 s 为新值）。",
   "sub_tag": [
     "lgrb"
   ],
@@ -83,7 +85,12 @@
         "v": 0.157
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
   },
   "articles": [
     {
@@ -113,7 +120,26 @@
       "source": "bot",
       "title": "New results on the gamma-ray burst variability-luminosity relation",
       "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
+    },
+    {
+      "name": "Ershova+2020",
+      "title": "Early Optical Observations of Gamma-Ray Bursts Compared with Their Gamma- and X-Ray Characteristics Using a MASTER Global Robotic Telescope Network",
+      "url": "https://doi.org/10.1134/S1063772920020018",
+      "bibtex": "@ARTICLE{2020AstRep..64..126E,\n       author = {{Ershova}, O.~A. and {Lipunov}, V.~M. and {Gorbovskoy}, E.~S. and {Tyurina}, N.~V. and {Kornilov}, V.~G. and others},\n       title = {{Early Optical Observations of Gamma-Ray Bursts Compared with Their Gamma- and X-Ray Characteristics Using a MASTER Global Robotic Telescope Network}},\n       journal = {Astronomy Reports},\n       year = {2020},\n       volume = {64},\n       pages = {126},\n       doi = {10.1134/S1063772920020018},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2020AstRep..64..126E/abstract},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Vielfaure+2021",
+      "title": "Gamma-ray bursts as probes of high-redshift Lyman-alpha emitters and radiative transfer models",
+      "url": "https://doi.org/10.1051/0004-6361/202140355",
+      "bibtex": "@ARTICLE{2021A&A...653A..83V,\n       author = {{Vielfaure}, J.-B. and {Vergani}, S.~D. and {Gronke}, M. and {Japelj}, J. and {Palmerio}, J.~T. and others},\n       title = {{Gamma-ray bursts as probes of high-redshift Lyman-alpha emitters and radiative transfer models}},\n       journal = {Astronomy and Astrophysics},\n       year = {2021},\n       volume = {653},\n       pages = {A83},\n       doi = {10.1051/0004-6361/202140355},\n       eprint = {2105.09314},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2021A%26A...653A..83V/abstract},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "redshift": 2.33,
+    "redshift_type": "spec",
+    "comment": "宿主经宿主 Lyα 发射线确认（X-shooter 余辉谱中 z=2.330 处 Lyα 发射，Vielfaure+2021 列为 LAE）：F(Lyα)=10.50±0.90e-17 erg/s/cm2，L(Lyα)=4.63±0.40e42 erg/s（Vielfaure+2021 附录表，值源自 Selsing+2019 X-shooter 余辉样本）；宿主吸收谱观测记 no、天体测量坐标与宿主测光暂无，故不填 ra/dec/photometry。",
+    "source": "Vielfaure+2021（A&A 653, A83；DOI 10.1051/0004-6361/202140355）"
+  }
 }
