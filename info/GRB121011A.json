@@ -1,44 +1,65 @@
 {
   "transient_id": "GRB121011A",
   "alias": [
-    "GRB 121011469"
+    "GRB121011469",
+    "GRB 121011.469",
+    "MASTER OT J172051.21+410636.9"
   ],
-  "ra": 260.20001220703125,
-  "dec": 41.13999938964844,
-  "T0": "2012-10-11T11:15:28.697000Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "ra": 260.213375,
+  "dec": 41.11025,
+  "T0": "2012-10-11T11:15:30.412760Z",
+  "T0_ref": "Swift/BAT trigger 535764：external/swift_bat 快照 summary_general_info trigger_time 2012-10-11T11:15:30.412760Z；GCN 13845 原文 11:15:30 UT，其内 XRT 起测 11:17:07.9 UT = T+97.5 s 自洽；swift_grb/swiftgrbba 快照 11:15:30(Z/.000) 一致。多触发仪器冲突（Fermi/GBM 2012-10-11T11:15:25.697Z，GCN 13860）按「有 Swift 以 Swift 为准」取 BAT。",
+  "T0_offset": -7.452,
+  "T0_offset_ref": "external/swift_bat summary_burst_durations.txt：T100_start=-7.452 s（T100 区间 -7.452～109.584 s，相对 BAT 触发；触发前已有辐射取负）；GCN 13852 原文 \"single pulse starting at ~T-9 sec\" 同向印证；库内先例 GRB230123A / GRB151205A 同口径",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": 2.1,
-  "pos_ref": "GCN 13850",
+  "pos_error": null,
+  "pos_ref": "Ershova+2020（DOI 10.1134/S1063772920020018）第 3 节逐暴小节 GRB 121011A（PDF p.136）＋表 19＋表 20：MASTER OT J172051.21+410636.9",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)",
+  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019, 10.3847/1538-4357/ab1d4e)；GBM 触发 121011469（MET 371646928.697）与 Swift/BAT trigger 535764 经 GCN 13859/13860 互证为同一事件；同日他暴 GRB121011B（短硬暴，IPN/Konus-Wind/Suzaku-WAM，GCN 13863/13870/13874）已逐一辨析排除。T0：旧值 2012-10-11T11:15:28.697Z 为 bot 由 2FLGC/fermi_lat 快照 trigger_met 直换所得，既非 GBM 官方值也非 BAT 值；新值取 Swift/BAT 触发 2012-10-11T11:15:30.412760Z（external/swift_bat 快照；GCN 13845 原文 11:15:30 UT，其内 XRT 起测 11:17:07.9 UT = T+97.5 s 自洽；swift_grb 快照 11:15:30Z、swiftgrbba 快照 11:15:30.000Z 一致）；GBM 官方触发 2012-10-11T11:15:25.697Z（GCN 13860 原文 11:15:25.70 UT；FERMIGBRST 快照）与 GCN 13859 LAT 原文 'approximately 11:15:25 UT' 备查；双触发仪器冲突按「有 Swift 以 Swift 为准」取 BAT 值。T0_offset=-7.452 s：external/swift_bat summary_burst_durations.txt T100_start=-7.452 s（T100 区间 -7.452～109.584 s，相对 BAT 触发；触发前已有辐射取负）；GCN 13852 原文 'single pulse starting at ~T-9 sec' 同向印证；库内先例 GRB230123A / GRB151205A 同口径；纯元数据，不改写光变时间轴。定位：旧值 260.20001220703125/+41.13999938964844（≈BAT onboard GCN 13845 'RA,Dec 260.200,+41.137'，随 2FLGC 行导入，float32 残渣，与 2.1″ 的 pos_error 自相矛盾）→ 改用已发表文献光学对应体位置 Ershova+2020（VoR）第 3 节逐暴小节 GRB 121011A（PDF p.136）＋表 19＋表 20 MASTER OT J172051.21+410636.9（17:20:51.21 +41:06:36.9 J2000）= 260.213375/+41.110250，原文未给定位误差与置信水平（留空）；备查：Swift/UVOT GCN 13864 = 260.21346/+41.11030（0.52″，90%）；TNG GCN 13853 = 260.213417/+41.110389（0.4″）；XRT enhanced GCN 13850 = 260.21466/+41.11031（2.1″，90%，旧 pos_error/pos_ref 出处）；swiftgrbba 快照 xrt = 260.21379/+41.11014（1.6″）、uvot = 260.21346/+41.11031（0.52″）。红移：GCN 13856 曾报 z~0.58（NOT 谱微弱痕迹），GCN 13862 正式撤回（无可信特征，4100 Å 破缺判为数据伪像）→ redshift=null。t90=75.6±12.7 s（Swift/BAT refined analysis, GCN 13852, 15-350 keV）；BAT 目录 t90=97.236±17.168 s；GBM T90~66 s （GCN 13860）；按 t90 判 lgrb。Fermi-LAT：GCN 13859 用 LLE 选区在 ~20 s 内 >100 counts、4σ 探测（<100 MeV，标准分析无 >100 MeV 事件）→ sub_tag 含 Fermi-LAT。E(B-V)=0.03（Schlegel+1998，GCN 13845/13864）。宿主：GCN 13848 检查 DSS 底片与 SDSS 合成图 OT 位置无源，宿主暗于 ~22.5 m（仅为上限，不建 host_galaxy）。alias 证据：GRB121011469 = FERMIGBRST trigger_name（external/fermi_gbm 快照 name_alt），GCN 13860 原文用名 'trigger 371646928 / 121011469'；GRB 121011.469 = FERMIGBRST 与 fermi_lat 快照 name_alt 官方目录形态；MASTER OT J172051.21+410636.9 = Ershova+2020（10.1134/S1063772920020018）第 3 节逐暴小节 GRB 121011A（PDF p.136）＋表 19＋表 20原文用名。测光检索（2026-12-05）：仓内 gcn/archive 全文扫描命中 GRB121011A 23 篇并全部通读——含可入库数值的 13 篇（13846 MITSuME、13848/13854 MASTER、13845/13864 UVOT、13847 TNT、13853 TNG、13855 ISON、13856 NOT、13865 ARIES、13868 WSRT、13871 IRAM、13912 ZTSh/Zeiss），无数值表的 10 篇（13849 计划观测、13850 XRT 位、13852 BAT refined、13857 XRT refined、13859 LAT、13860 GBM、13861 13854 勘误（仅公式符号）、13862 撤回、13873 Suzaku-WAM、13884 ISON 仅 LC 图链、按规则不从图读数）；GRB121011B 3 篇（13863/13870/13874）辨析排除；external/rssgrbag 0 条、external/grbsn_webtool 无 121011 事件目录；SciX/ADS API 无凭据（HTTP 202/401，检索通道受限，不据此得出「无文献」结论，已在 audit/unverified.tsv 留行）；TNS：2012 年事件早于 TNS 运行（2015-12 起），无 TNS 编号。本 PR 新增测光 88 行：UVOT 6（GCN 13864 b/u/v 探测 + w1/m2/w2 3σ 上限）、MITSuME 6（GCN 13846 g′/Rc/Ic ×2 历元）、MASTER-Amur 36（GCN 13854 早期上限 6 + Ershova+2020 表19 VoR 终值 30）、TNT 39（Xin+2016 表1 VoR，W/R 序列）、IRAM PdBI 130 GHz 上限 1（GCN 13871）；另按 GCN 13864 终值改写 uvot-white 行（与 GCN 13845 快报为同一曝光）。Pruzhinskaya+2014（10.1016/j.newast.2013.12.003）表 2 为同一 MASTER-Amur 数据的中间归约（10/20 s 单帧，含大量 S/N≈1 噪声点），其终版归约 Ershova+2020 表 19 已入库，故不另入其行（VoR 403 见 unverified.tsv）。",
   "sub_tag": [
-    "Fermi-LAT"
+    "Fermi-LAT",
+    "lgrb"
   ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-05"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2014NewA...29...65P,\n       author = {{Pruzhinskaya}, M.~V. and {Krushinsky}, V.~V. and {Lipunova}, G.~V. and {Gorbovskoy}, E.~S. and {Balanutsa}, P.~V. and {Kuznetsov}, A.~S. and {Denisenko}, D.~V. and {Kornilov}, V.~G. and {Tyurina}, N.~V. and {Lipunov}, V.~M. and {Tlatov}, A.~G. and {Parkhomenko}, A.~V. and {Budnev}, N.~M. and {Yazev}, S.~A. and {Ivanov}, K.~I. and {Gress}, O.~A. and {Yurkov}, V.~V. and {Gabovich}, A.~V. and {Sergienko}, Yu. P. and {Sinyakov}, E.~V.},\n        title = \"{Optical polarization observations with the MASTER robotic net}\",\n      journal = {\\na},\n     keywords = {Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2014,\n        month = may,\n       volume = {29},\n        pages = {65-74},\n          doi = {10.1016/j.newast.2013.12.003},\narchivePrefix = {arXiv},\n       eprint = {1401.3221},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2014NewA...29...65P},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Pruzhinskaya+2014",
       "source": "bot",
       "title": "Optical polarization observations with the MASTER robotic net",
-      "url": "https://ui.adsabs.harvard.edu/abs/2014NewA...29...65P"
+      "url": "https://doi.org/10.1016/j.newast.2013.12.003"
     },
     {
       "bibtex": "@ARTICLE{2016RAA....16...12X,\n       author = {{Xin}, Li-Ping and {Wei}, Jian-Yan and {Qiu}, Yu-Lei and {Deng}, Jin-Song and {Wang}, Jing and {Han}, Xu-Hui},\n        title = \"{Optical light curve of GRB 121011A: a textbook for the onset of GRB afterglow in a mixture of ISM and wind-type medium}\",\n      journal = {Research in Astronomy and Astrophysics},\n     keywords = {Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2016,\n        month = jan,\n       volume = {16},\n       number = {1},\n          eid = {12},\n        pages = {12},\n          doi = {10.1088/1674-4527/16/1/012},\narchivePrefix = {arXiv},\n       eprint = {1507.02354},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2016RAA....16...12X},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Xin+2016",
       "source": "bot",
       "title": "Optical light curve of GRB 121011A: a textbook for the onset of GRB afterglow in a mixture of ISM and wind-type medium",
-      "url": "https://ui.adsabs.harvard.edu/abs/2016RAA....16...12X"
+      "url": "https://doi.org/10.1088/1674-4527/16/1/012"
+    },
+    {
+      "name": "Ershova+2020",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Early Optical Observations of Gamma-Ray Bursts Compared with Their Gamma- and X-Ray Characteristics Using a MASTER Global Network of Robotic Telescopes from Lomonosov Moscow State University",
+      "url": "https://doi.org/10.1134/S1063772920020018"
+    },
+    {
+      "name": "Ajello+2019",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A Decade of Gamma-Ray Bursts Observed by Fermi-LAT: The Second GRB Catalog",
+      "url": "https://doi.org/10.3847/1538-4357/ab1d4e"
     }
   ],
   "host_galaxy": null
