@@ -1,22 +1,27 @@
 {
   "transient_id": "GRB050801A",
-  "alias": [],
-  "ra": 204.1375,
-  "dec": -21.95,
+  "alias": [
+    "GRB 050801",
+    "GRB050801",
+    "GRB050801.769",
+    "BAT 148522"
+  ],
+  "ra": 204.147346,
+  "dec": -21.928342,
   "T0": "2005-08-01T18:28:02.070000Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 3725",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 1.56,
+  "redshift": 1.38,
   "tag": [
     "grb"
   ],
   "pos_error": null,
-  "pos_ref": "GCN 3730",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_ref": "GCN 3736",
+  "redshift_type": "phot",
+  "redshift_ref": "Oates+2009",
+  "comment": "审核（Rusty-Harpoon@Zcode(A)）2026-12-04。T0：GCN 3725 触发时刻 18:28:02.07 UT（trigger=148522），external/swift_bat 目录 18:28:02.0757 亚秒差 5.7 ms<60 ms 不改，T0_offset 无（无 >1 s 证据）。定位：旧值 204.1375/−21.95 为 BAT 地面位（约 3–4′；实出自 external/mpe_greiner 快照，原 pos_ref=GCN 3730 系误标——GCN 3730 精化 BAT 位为 204.140/−21.937），改取 GCN 3736 Danish 1.54m 光学对应体天体测量位 13:36:35.363 −21:55:42.03（=204.147346/−21.928342，J2000；原文未给误差与置信水平，故 pos_error/pos_error_confidence 留空）。备查：GCN 3733 UVOT （DSS 改正，±1″）13:36:35 −21:55:41 = 204.145833/−21.928056（RA 仅整秒精度）；GCN 3723 ROTSE 13:36:35.4 −21:55:42.0 = 204.1475/−21.928333；XRT enhanced 204.14717/−21.92853（1.5″，external/swiftgrbba）；GCN 3724 确证 GCN 自动 XRT 位系 CCD 伪迹作废。Rykoff+2006/De Pasquale+2007/Oates+2009/Kann+2010 正文均未给出更精对应体坐标。红移：1.56（无出处）→ 1.38。z=1.38±0.07 测光红移（Oates+2009 Table XRT-UVOT SED 拟合，χ2/D.O.F=14/12；external/swift_grb、swift_bat、uvot_grb、mpe_greiner 四目录均采）→ redshift=1.38、type=phot。并列备查：De Pasquale+2007 z=1.56±0.06（光度，正文自承谱线模型或致偏高）；Kann+2010 采用 z=1.56±0.10（引 De Pasquale+2007，并注明 Oates 值稍异）。分类：sub_tag=XRR 依 Oates+2009 分类表（GRB050801 标 XRR）；t90=19.568±5.938 s（external/swift_bat，15–350 keV，lgrb 长时标范畴内、论文归 XRR）。alias 证据：「GRB 050801」← GCN 3730 原文用名；「GRB050801」← GCN 3725/3733 subject 原文用名；「GRB050801.769」← GCN 3736/3743 原文用名（IAUC 式）；「BAT 148522」← external/swift_bat name_alt（官方 BAT 目录用名，GCN 3725 原文 trigger=148522）。lc 逐行核对（2026-12-04）：ROTSE 46 行值与 Rykoff+2006 VoR（ApJ 638 L5，IOP 版已取）Table 2 逐值一致，补 time_err=曝光窗半宽、mag_system 改留空（原文未声明系统，CR 定标于 USNO-B1.0 R，≈Rc 口径）；Gext_corr=n 正确（Table 2 CR 未做银消改正，0.24 mag 改正仅用于该文 Fig.1 流量换算）。De Pasquale+2007 UVOT 59 行（b 11/u 12/uvw1 12/uvm2 13/uvw2 11）与其 Table 1（arXiv astro-ph/0703447）逐值一致，其 V 波段 24 行（含 12 行 57–159 s finding-chart 时间切片与 3 条 3σ 上限）本库原缺，本 PR 补录；Gext_corr=n 正确（该文银消改正仅用于 SED 的 XSPEC 输入，Table 1 未改正）；mag_system=Vega 为 UVOT 惯例推定（Swift CALDB 零点，Poole+2008/Breeveld+2011）。DeP+2007 各波段值较官方产品系统性偏亮 0.3–1.0 mag（2005 版 CALDB 零点所致），与 GCN 3733（原文自述 preliminary 在轨零点，偏暗 ~0.8–1.3 mag）同帧不同定标并存，均非转引重复，不合并。noc-db（MAST HLSP uvotgrb，Roming+2017 ApJS 228, 13）79 行逐行核对官方 FITS：非 V 波段 58 行 FILTER≠NORM_TO=V、SCALE_FACT≠1（uvm2 4.8924/uvw1 1.4570/u 0.4195/b 0.4645/uvw2 9.2827，α=−1.24 折算到 V）＝归一化伪星等 → discard=y 逐行注明；v 波段 21 行 SCALE_FACT=1.0 为真 V 星等保留。Oates 23 行（Dainotti2024;Oates，经 grbLC 源文件核对）与 noc-db V 同曝光 3 对值一致（差 0.003–0.034 mag），无官方产品冲突（本源不涉「Oates 块 1.6–3.4 mag 冲突」缺陷），保留。Kann2010 14 行与 Kann+2010（ApJ 720, 1513）Table 1 逐值一致；Gext_corr=n 正确（表值为观测星等：其 R 波段与 GCN 3736 观测值差 ≤0.02 mag，Schlegel 改正仅用于该文分析流程）。GCN 行：3733 十行 time 原系整数 T_mid 误并亚秒 T0（差 0.07 s），其中 uvw2 原导入 249.93 s 与原文 T_mid=230 s 不符，均已依 GCN 3733 更正并补 time_err=半曝光，另补 GCN 3733 V@244 s（15.9±0.2）；复查另核出 GCN 3733 UVW1@187 s（15.5±0.1、exp 9.78 s）全库缺失，本整改补录（与 DeP uvw1@187=14.7 同帧不同定标并存）；3728 五行补 time_err=30 s（原文计时不确定 30 s 绝对），末点 18.4: 冒号可疑标记已注；3729 三行补 time_err=半总曝光（I/V 15 min、J/K 12 min）；3736 既有四行补 time_err=300 s，其中 R@18967.93 与 R@20349.93 与 Kann+2010 同帧最终定标差 0.02 mag（数值一致）→ 同一测量置 discard=y，B@19658.93（与 Kann 差 0.40 mag，不确认重复）与 R@21645.93（Kann 同纪元记 V，波段标注冲突待决）保留；复查另核出 GCN 3736 第 5 点 V@20954.93 s（21.03±0.05，原文 Aug 2.012、exptime 600 s、time_err=300 s）漏收，本整改补录（与 Kann+2010 同帧最终定标 V=21.19±0.07（20964.79 s）差 0.16 mag，不确认重复 → 并存互注）；3762 VLA 8.5GHz 行已核（0.06 mJy 2σ 上限；原导入 85GHz 小数点丢失更正在案）。去重：GCN3726 三个 ROTSE 点均被 Rykoff+2006 Table 2 最终 coadd 覆盖（21.8 s→14.93 行、203 s→15.06 行、1590.3 s→1451.4–1650.3 行），不另增行；其余各家族为独立发表值并存。X 射线：12 行 10keV（UKSSDC Burst Analyser）未动；T0 未改，时间轴无需对齐。GCN 3731 另有 XRT 早期通量（0.5–10 keV 2.6e-11 erg cm-2 s-1，T+89–990 s），属 X 射线，不入库。测光检索留证（2026-12-04）：仓内 gcn/archive 全文检索命中 14 篇（本源 12 篇：3723/3724/3725/3726/3728/3729/3730/3731/3733/3736/3743/3762；3755/3767 为 MASTER 原文笔误误提 050801，无本源数据）；external/rssgrbag 1 条目录级记录（ra 204.1458/dec −21.928、z=1.38、t90=19.0，无测光行，值与已采目录一致，不产生新行）；external/grbsn_webtool 无该事件；external/swift_bat/swift_grb/uvot_grb/swiftgrbba/mpe_greiner 快照已核。外部：GCN 站（档案已全量在仓，同源）；OUP/VizieR/CDS 通道受阻（见 audit/unverified.tsv 3 行，已按三方交叉替代核对）。本 PR 净增 27 行（DeP+2007 V 波段 24 行 + GCN 3733 V@244 s 1 行 + GCN 3733 UVW1@187 s 1 行 + GCN 3736 V@20954.93 s 1 行），另 1 行（GCN3733 uvw2@230）原位更正移位、行数不变。",
   "sub_tag": [
     "XRR"
   ],
@@ -47,7 +52,12 @@
         "v": 7.643750000000001
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
   },
   "articles": [
     {
@@ -70,6 +80,24 @@
       "source": "bot",
       "title": "Early afterglow detection in the Swift observations of GRB 050801",
       "url": "https://ui.adsabs.harvard.edu/abs/2007astro3447P/abstract"
+    },
+    {
+      "name": "Kann+2010",
+      "url": "https://doi.org/10.1088/0004-637X/720/2/1513",
+      "title": "The Afterglows of Swift-era Gamma-Ray Bursts. I. Comparing pre-Swift and Swift-era Long/Soft (Type II) GRB Optical Afterglows",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Oates+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14544.x",
+      "title": "A statistical study of gamma-ray burst afterglows measured by the Swift Ultra-Violet/Optical Telescope",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
