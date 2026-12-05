@@ -1,33 +1,41 @@
 {
   "transient_id": "GRB070616",
   "alias": [],
-  "ra": 32.15141677856445,
-  "dec": 56.945831298828125,
-  "T0": "2007-06-16T16:29:33Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "ra": 32.151542,
+  "dec": 56.945583,
+  "T0": "2007-06-16T16:29:33.974040Z",
+  "T0_ref": "Swift/BAT trigger 282445：GCN 6542（「At 16:29:33 UT, the Swift Burst Alert Telescope (BAT) triggered」，整秒）；Swift 官方目录 Trig_time_UTC=2007-06-16T16:29:33.974040（external/swift_bat summary_general_info 与 external/swift_grb HEASARC swiftgrb 同值，ref 2011ApJS..195....2S）；external/swiftgrbba 16:29:34.000Z 为整秒进位备查；external/uvot_grb TRIG_UT 2007-167-16:29:33 同源整秒截断",
+  "T0_offset": -55.0,
+  "T0_offset_ref": "GCN 6543 / GCN 6551（BAT mask-weighted 光变：「The burst started with a low-level smooth emission at ~T-55 sec」，image 触发前已有辐射，按 §3.2 取负；Starling+2008 §2 同述 image trigger 于渐升段触发）；swift_bat 目录 T100_start=-6.528 s（自动 T100 窗口未含该弱上升段，分歧备查）；纯元数据，不改写光变时间轴",
   "Trigger_Instrument": "Swift/BAT",
   "redshift": 3.0,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.399999976158142,
-  "pos_ref": "SGA (UVOTGRB)",
-  "redshift_type": null,
-  "redshift_ref": "catalog:swift_grb",
-  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)",
-  "sub_tag": [],
+  "pos_error": 1.2,
+  "pos_ref": "Starling+2008, MNRAS, 384, 504 §5（UVOT V+U 图像相减 OT 天测位 RA(J2000)=02h08m36.37s Dec(J2000)=+56°56′44.1″，1.2″ radius, 90% confidence，USNO-B1.0 1469-0076459 定标）",
+  "redshift_type": "upperlimit",
+  "redshift_ref": "GCN 6557 / Starling+2008 §5（UVOT U 波段探测指示「redshift less than ~3」，近似上限非实测）；HEASARC swiftgrb 目录同值 z=3.0 且 redshift_type=PL（photometric limit），ref 2007GCN..6557....1D",
+  "comment": "身份：Swift/BAT trigger 282445（GCN 6542），Suzaku/WAM 于 BAT 后 137 s 触发（GCN 6578）。T0：原 2007-06-16T16:29:33Z（uvot_grb TRIG_UT 整秒）→ 2007-06-16T16:29:33.974040Z（Swift 官方目录亚秒值，整秒与 GCN 6542 一致；swiftgrbba 16:29:34.000Z 系整秒进位备查）。T0_offset=-55 s：GCN 6543/6551 BAT mask-weighted 光变 burst started with a low-level smooth emission at ~T-55 s（image 触发前已有辐射取负，纯元数据）；swift_bat 目录 T100_start=-6.528 s 未含该弱上升段，分歧备查。定位：原 UVOTGRB 目录位（POS_REF=SGA，实为 XRT enhanced 位 RA=32.151417 Dec=+56.945806 1.4″，Goad et al. 2008, A&A, 492, 873；bot 存 float32 残渣 32.15141677856445/+56.945831298828125）→ 改用 Starling+2008 §5 UVOT V+U 图像相减 OT 天测位 32.151542/+56.945583，1.2″（radius, 90% confidence），置信水平按原文填 90；GCN 6547/6548 BTA 候选体（02:08:36.12 +56:56:39.7 ±0.5″；HEASARC swiftgrb 目录 pos_flag=G best 位与其同值）不采用——GCN 6550 指出其距 astrometric XRT 位 6.3″（2.4″ 误差圈外），GCN 6557/Starling+2008 表明真 OT 与 V=14.4 亮星 USNO-B1.0 1469-0076513 混合（约亮星西 1.8″、北 0.9″）。红移：3.0 为 GCN 6557/Starling+2008 §5「U 波段探测指示 z≲3」的近似上限（目录 redshift_type=PL），redshift_type 改 upperlimit，非实测。t90=402±10 s（15-350 keV，GCN 6551；Starling+2008 §2 同值）按通告 t90 判 lgrb；swift_bat 目录 t90=406.876±17.313 s、swift_grb 目录 406.82 s（15-150 keV）并列备查。prompt 参数备查：fluence=1.92±0.03×10⁻⁵ erg/cm²（15-150 keV，90%）、1 s 峰光子流 1.9±0.1 ph/cm²/s（T+139.74 s 起，GCN 6551）；Suzaku/WAM fluence(100-1000 keV)>6.6×10⁻⁶ erg/cm²（GCN 6578）。noc-db 光变（Roming+2017 MAST HLSP uvotgrb，184 行，2026-12-05 逐值核 noc-db FITS）：TIME=曝光加权中点（BAT 触发后秒）、time_err=半窗宽，与库内一致；FILTER=V 且 NORM_TO=V、SCALE_FACT=1.0 的 88 行为真 V 星等（含 V=14.4 亮星混合光、OT 为次分量）保留；FILTER≠NORM_TO 且 SCALE_FACT≠1 的 96 行（WHITE 37/0.1317、UVM2 26/6.1086、UVW1 25/1.891、UVW2 8/2.7458，均归一化到 V）为伪星等，按 B20-23 系统性缺陷裁定 discard=y。GCN 行：6542/6546/6545/6552/6554/6557/6629 逐行核对，窗口中点/半宽按 §3.8 约定改算（原导入多处取曝光起点或截断中点），详见行 comment。新增行：GCN 6546 补 4 条上限（V 250-649 s UL18.1、UVW1 680-850 s UL17.1、UM2 655-825 s UL17.3、UW2 758-777 s UL17.0）；Starling+2008 表3 补 23 行 UVOT 星减 OT 测光/上限（μJy；表注明言 Galactic extinction E(B−V)~0.4 has not been accounted for；取自 arXiv v1 表3，VoR 不可得见 audit/unverified.tsv）；GCN 6579 补 WIDGET 无滤光片 1σ≈V11.8 上限 1 行。Gext_corr=n 逐组依据：GCN 6542「No correction has been made…」、GCN 6546「No correction has been made for the high Galactic reddening of E(B-V)=0.4」、Starling+2008 表3 注（未做银消改正）；noc-db（目录 MAG 未做银消改正）与 GCN 6552/6554/6557/6545/6629/6579 全文检索无改正声明。星等系统：UVOT 系行按惯例推定 Vega（Poole+2008，comment 注明）；MITSuME/Tautenburg/WIDGET 行原文未声明，mag_system 留空。测光检索（2026-12-05）：仓内 gcn/archive 全文命中「GRB 070616」14 篇（6542/6543/6545/6546/6547/6548/6550/6551/6552/6554/6557/6578/6579/6629；「282445」另 4 篇均已在列；无同日他暴或子串误命中），含光学测光/上限的 9 篇已逐行入库；external/rssgrbag 无 070616 记录、external/grbsn_webtool 无该源；ADS/SciX 无 API 凭据（实测 401，search-limited，见 audit/unverified.tsv；不影响结论——本源有专门论文 Starling+2008 与完整 Swift 官方跟进）。X 射线行：1011 行 10keV（UKSSDC Swift Burst Analyser）数值列未动，mjd 按 §3.8「保 time、重算 mjd」随 T0 对齐（BA time 本为 BAT 触发历元；旧 mjd−time≡旧 T0 判 bot 派生），行数行序与其余列未动。Starling+2008 VoR 尝试链：Wiley PDF 与 OUP article-pdf 直链均被 Cloudflare 人机验证拦截、OUP article-lookup 403（浏览器 UA 同样被拦），Unpaywall 证实 bronze OA 但唯一 PDF 在 OUP 不可达，CDS/VizieR 无 J/MNRAS/384/504 目录；按 §3.3 第 3 级以 arXiv v1（0711.3753）全文取值，登记 audit/unverified.tsv（substituted）。T0 精化后全表 1240 行 mjd=T0+time 自洽（§3.8 保 time 支，9 位小数重算）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-05"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2008MNRAS.384..504S,\n       author = {{Starling}, R.~L.~C. and {O'Brien}, P.~T. and {Willingale}, R. and {Page}, K.~L. and {Osborne}, J.~P. and {de Pasquale}, M. and {Nakagawa}, Y.~E. and {Kuin}, N.~P.~M. and {Onda}, K. and {Norris}, J.~P. and {Ukwatta}, T.~N. and {Kodaka}, N. and {Burrows}, D.~N. and {Kennea}, J.~A. and {Page}, M.~J. and {Perri}, M. and {Markwardt}, C.~B.},\n        title = \"{Swift captures the spectrally evolving prompt emission of GRB070616}\",\n      journal = {\\mnras},\n     keywords = {gamma-rays: bursts, Astrophysics},\n         year = 2008,\n        month = feb,\n       volume = {384},\n       number = {2},\n        pages = {504-514},\n          doi = {10.1111/j.1365-2966.2007.12763.x},\narchivePrefix = {arXiv},\n       eprint = {0711.3753},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2008MNRAS.384..504S},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Starling+2008",
       "source": "bot",
-      "title": "Swift captures the spectrally evolving prompt emission of GRB070616",
-      "url": "https://ui.adsabs.harvard.edu/abs/2008MNRAS.384..504S"
+      "title": "Swift captures the spectrally evolving prompt emission of GRB 070616",
+      "url": "https://doi.org/10.1111/j.1365-2966.2007.12763.x"
     }
   ],
   "host_galaxy": null
