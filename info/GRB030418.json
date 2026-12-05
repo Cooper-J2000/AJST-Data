@@ -1,43 +1,52 @@
 {
   "transient_id": "GRB030418",
-  "alias": [],
-  "ra": 163.640375,
-  "dec": -7.028,
-  "T0": "2003-04-18T21:00:00Z",
-  "T0_ref": null,
+  "alias": [
+    "H2686",
+    "GRB 030418"
+  ],
+  "ra": 163.6403083,
+  "dec": -7.0279861,
+  "T0": "2003-04-18T09:59:18.85Z",
+  "T0_ref": "GCN 2210（HETE 官方 WXM 分析通告：At 09:59:18.85 UTC on 18 April 2003, HETE FREGATE+WXM detected event H2686）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": null,
+  "Trigger_Instrument": "HETE-2",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 0.5,
+  "pos_ref": "Rykoff+2004（VoR, DOI 10.1086/380777）引述的光学对应体位（同 Price+2003 GCN 2148）；pos_error=0.5″ 为 GCN 2148 估计误差",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 rssgrbag 射电余辉目录导入新建 (Chandra & Frail 2012)",
+  "comment": "身份：HETE-2 (FREGATE+WXM) 触发事件 H2686（GCN 2148 称 HETE trigger #2686；GCN 2158 原文写 \"HETE 2679\" 为通告笔误，应为 2686，未收为别名）。原库由 rssgrbag 射电余辉目录导入新建 (Chandra & Frail 2012)。\nT0：2003-04-18T09:59:18.85Z（GCN 2210，HETE 官方 WXM 分析通告原文 \"At 09:59:18.85 UTC (35958.85 s UT) on 18 April 2003, the HETE FREGATE and WXM instruments detected event H2686\"）。原库 T0=2003-04-18T21:00:00Z 为 GCN 2158（MASTER）观测窗口起点（\"Our observations started at Apr 18, 21:00 UT\"），属 Issue #84 型「观测窗口起点当 T0」，已改正；无 >1 s 的触发时刻调整声明，T0_offset 留空。全表时间轴已随新 T0 重算（本源 lc 无 keV/X 射线行）：GCN 2168/2236 各行保 mjd（原文 UT 2003-04-21.02/.03、25.00/.01/.02，0.01 d 精度）、time=mjd−T0；射电行保 time（Chandra & Frail 2012 原文 27.7 d）、mjd=T0+time 重算（原库 mjd 由旧错误 T0 派生）。\n定位：取已发表文献（VoR Rykoff+2004, ApJ 601, 1013）引述的光学对应体天测位 α=10h54m33.674s、δ=−07°01′40.75″ (J2000)=163.6403083/−7.0279861（同一对应体即 Price+2003 发现的 OT；pos_error=0.5″ 为 GCN 2148 估计误差，来源未标注置信水平，pos_error_confidence 留空）。旧值 ra=163.640375/dec=−7.028（GCN 2148 原始写法 10:54:33.69 −07:01:40.8，与 VoR 引述同解、末位修约差 0.2″）留查；HETE WXM 地面位 R.A.=10h54m53s、Dec.=−06°59′22″、90% 包含圆半径 9′（GCN 2210）备查；Chandra & Frail 2012 表1 亦录 GCN 2148 位（10:54:33.69 −07:01:40.8）。\n分类：sub_tag=[lgrb, XRR] 依据 GCN 2210 原文分类 \"A Long, X-Ray-Rich GRB\"（T90≈135 s，30–400 keV；fluence 比 S(2–25)/S(30–400 keV)≈0.5，X-ray-rich 判据）；t90≈135 s（GCN 2210）；Chandra & Frail 2012 表1 另载 t90=110 s（HETE 探测器口径，rssgrbag/HEASARC 同值），并列备查。按通告/文献分类，非现算。\n红移：无实测红移，redshift 留空。GCN 2236 由第二历元 V−R 无 Lyα 断裂给出粗略限制 z≲5（估计值，不写入 redshift 字段）；GCN 2236 称未见宿主星系，host_galaxy 保持 null。\nalias：「H2686」← GCN 2210 原文用名（event H2686）；「GRB 030418」← GCN 2148/2210 通告通用名（SIMBAD 同用空格形）。\n测光检索留证（2026-12-05）：① 仓内 gcn/archive 全文检索（030418/H2686/trigger 2686）：命中 12 篇（2148/2149/2150/2151/2152/2153/2158/2168/2210/2216/2236/2284；另 GCN 3107 仅转引 Rykoff+2004，无新数值），其中带测光数值或限值 7 篇，其余为定位/定标/分类通告；② external/rssgrbag：1 行（27.7 d、8.46 GHz、0.069 mJy，已核对 VoR 表4 同值）；③ external/grbsn_webtool：无记录；④ ADS/SciX API 无凭据（HTTP 404，已登记 audit/unverified.tsv search-limited），改经 GCN 站原文与 web 检索两轮确认：Rykoff+2004 为唯一早期光学专文、Chandra & Frail 2012 为射电专文，无其他独立测光文献。本 PR 新增 28 行：Rykoff+2004 表1 全部 24 行（ROTSE-IIIa 12 + SSO 40-inch 12，含 >21.5 上限 1 行）+ GCN 2151 Kiso J~13 (3σ) 限 + GCN 2158 MASTER R>16.5 限 + GCN 2284 Loiano R×2；GCN 2148/2150 的 SSO 估值（R~18.8/19.8）与 VoR 表1 同源同曝光、已被 VoR 定标值取代，不重复入库；GCN 2152 NEAT 历史合并像（2001–2003 多历元 coadd 22.81）无单一时间锚点、不入库；GCN 2153 ROTSE 通告只给 18.7–17.4 区间，逐点值取自 VoR 表1；GCN 2216 为 Henden 标准场定标表（非 OT 测光），仅作各行零点依据。",
   "sub_tag": [
     "lgrb",
     "XRR"
   ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-05"
+    }
+  },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2004ApJ...601.1013R,\n       author = {{Rykoff}, E.~S. and {Smith}, D.~A. and {Price}, P.~A. and {Akerlof}, C.~W. and {Ashley}, M.~C.~B. and {Bizyaev}, D. and {Garradd}, G.~J. and {McKay}, T.~A. and {McNaught}, R.~H. and {Phillips}, A. and {Quimby}, R. and {Schaefer}, B. and {Schmidt}, B. and {Vestrand}, W.~T. and {Wheeler}, J.~C. and {Wren}, J.},\n        title = \"{The Early Optical Afterglow of GRB 030418 and Progenitor Mass Loss}\",\n      journal = {\\apj},\n     keywords = {Gamma Rays: Bursts, Astrophysics},\n         year = 2004,\n        month = feb,\n       volume = {601},\n       number = {2},\n        pages = {1013-1018},\n          doi = {10.1086/380777},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0310501},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2004ApJ...601.1013R},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "bibtex": "@ARTICLE{2004ApJ...601.1013R,\n       author = {{Rykoff}, E.~S. and {Smith}, D.~A. and {Price}, P.~A. and {Akerlof}, C.~W. and {Ashley}, M.~C.~B. and {Bizyaev}, D. and {Garradd}, G.~J. and {McKay}, T.~A. and {McNaught}, R.~H. and {Phillips}, A. and {Quimby}, R. and {Schaefer}, B. and {Schmidt}, B. and {Vestrand}, W.~T. and {Wheeler}, J.~C. and {Wren}, J.},\n        title = \"{The Early Optical Afterglow of GRB 030418 and Progenitor Mass Loss}\",\n      journal = {\\apj},\n         year = 2004,\n        month = feb,\n       volume = {601},\n       number = {2},\n        pages = {1013-1018},\n          doi = {10.1086/380777},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0310501},\n primaryClass = {astro-ph},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Rykoff+2004",
       "source": "bot",
       "title": "The Early Optical Afterglow of GRB 030418 and Progenitor Mass Loss",
-      "url": "https://ui.adsabs.harvard.edu/abs/2004ApJ...601.1013R"
+      "url": "https://doi.org/10.1086/380777"
     },
     {
-      "bibtex": "@ARTICLE{2005ApJ...628..315Z,\n       author = {{Zhang}, Bing and {Kobayashi}, Shiho},\n        title = \"{Gamma-Ray Burst Early Afterglows: Reverse Shock Emission from an Arbitrarily Magnetized Ejecta}\",\n      journal = {\\apj},\n     keywords = {Gamma Rays: Bursts, Radiation Mechanisms: Nonthermal, Shock Waves, Stars: Magnetic Fields, Astrophysics},\n         year = 2005,\n        month = jul,\n       volume = {628},\n       number = {1},\n        pages = {315-334},\n          doi = {10.1086/429787},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0404140},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2005ApJ...628..315Z},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Zhang+2005",
-      "source": "bot",
-      "title": "Gamma-Ray Burst Early Afterglows: Reverse Shock Emission from an Arbitrarily Magnetized Ejecta",
-      "url": "https://ui.adsabs.harvard.edu/abs/2005ApJ...628..315Z"
+      "bibtex": "@ARTICLE{2012ApJ...746..156C,\n       author = {{Chandra}, P. and {Frail}, D.~A.},\n        title = \"{A Radio-selected Sample of Gamma-ray Burst Afterglows}\",\n      journal = {\\apj},\n         year = 2012,\n        month = feb,\n       volume = {746},\n        pages = {156},\n          doi = {10.1088/0004-637X/746/2/156},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Chandra+2012",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A Radio-Selected Sample of Gamma-Ray Burst Afterglows",
+      "url": "https://doi.org/10.1088/0004-637X/746/2/156"
     }
   ],
   "host_galaxy": null
