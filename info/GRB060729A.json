@@ -1,22 +1,25 @@
 {
   "transient_id": "GRB060729A",
-  "alias": [],
-  "ra": 95.3375,
-  "dec": -62.35,
-  "T0": "2006-07-29T19:12:29Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 060729",
+    "GRB060729"
+  ],
+  "ra": 95.3827083,
+  "dec": -62.3701944,
+  "T0": "2006-07-29T19:12:29.244420Z",
+  "T0_ref": "GCN 5365（BAT 触发 19:12:29 UT，trigger 221755）；亚秒取 Swift/BAT 官方目录 Trig_time_UTC=2006-07-29T19:12:29.244420（external/swift_bat summary_general_info，MET 175893150.592；swift_grb 快照一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 0.54,
+  "redshift": 0.5429,
   "tag": [
     "grb"
   ],
   "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 5373",
-  "comment": null,
+  "pos_ref": "Rykoff+2009 (ApJ 702,489) Table 1 OT position 06:21:31.85,-62:22:12.7 (J2000)，即 GCN 5367 UVOT 对应体位",
+  "redshift_type": "spec",
+  "redshift_ref": "Krühler+2015 (A&A 581,A125, arXiv:1505.06743) X-shooter 宿主发射线；旧值 z=0.54（GCN 5373 OT 吸收线 MgII/CaHK/FeII）备查",
+  "comment": "定位：原 ra=95.3375,dec=-62.35 系 BAT 载入位（GCN 5365 3′级），按 §3.1 改用已发表 OT 天测位 Rykoff+2009 VoR Table1（=GCN 5367 UVOT 位）；该位原文未标注误差，pos_error 留空、置信水平未声称。备查：TOUGH I (Hjorth+2012) Table3 宿主位 06:21:31.794,-62:22:12.53（逐源误差未标注，host_galaxy 采用）；Swift-XRT live catalog enhanced 位 95.38248,-62.37011（1.4″,90%）；Swift UVOT GRB Catalog 同位 POS_ER=1.00″(POS_REF=GCN5365)。T0：整秒来自 GCN 5365，亚秒 .244420 按触发仪器官方目录（swift_bat）填入；ΔT0=+0.244420s<1s，按 §3.2 直改 T0、不写 T0_offset。X 射线行（10keV×826，UKSSDC Burst Analyser）：time 本以 BAT 触发（=新 T0）为纪元，按 §3.8「保 time、重算 mjd」仅改 mjd 列，其余列与行数行序未动。分类：sub_tag=lgrb 按 Swift/BAT 官方目录 t90=113.044±22.128 s（external/swift_bat summary_general_info）。别名：GRB 060729 为 GCN 5365 原文用名；GRB060729 为 swift_bat/swift_xrt_live/uvot_grb 官方目录 name 形。lc 处置摘要：(1) noc-db 789 行=Roming+2017 MAST HLSP uvotgrb noc-db 逐值核验一致；669 行 NORM_TO=V 且 SCALE_FACT≠1.0 系 v 波段归一化伪星等（系统性问题，模板§11 已知），逐行 discard=y；120 行 uvot-v（SCALE_FACT=1.0）为真实 V 测光保留并补 time_err=窗口半跨。(2) Grupe+2007 277 行 VoR T4/T6/T7 逐值核验：uvw1↔uvw2 列错位 28 行按原文更正；uvot-uvm2 一行误差 0.3→0.33；time 回填 T4/T6 发布中点并补 time_err=Texp/2（T6 按 10s/25s 分箱半跨）；mag_system AB→Vega（原文未声明，UVOT 出厂定标 Breeveld+2011 惯例推定）；补漏收 3 行（T4 V bin3=773s 17.36±0.26、T6 white 180s 18.01±0.30 与 200s 3σUL 18.36）。(3) Rykoff+2009 55 行 VoR Table2(MRT) 逐值核验一致，time_err 改为曝光窗半跨（原 0.0）；CR 星等原文明示未做银消改正（Gext=n）。(4) Cano+2011 34+16 行逐值核验：Tables 注明前景消光已改正→Gext_corr=y 留证（派生列清空）；V 误标 1 行实为 B；F625W/F850LP 与 Rc/Ic 双录 10 行判重（保留 F625W/F850LP 原始波段键）；地面 Rc/Ic 双录 5 行判重；NICMOS F160W/F222M 行 instrument 误标 ACS 已改；Gemini 行原文未指定仪器，Flamingos2 无据已清空。(5) Kann+2010 4 行 Paper I Table1 逐值核验一致；样本银河消光已改正→Gext_corr=y 留证。(6) GCN 行：5366 三行（15.5 行判重弃初报；两个合成值按曝光日志改锚）；5367 三行原导入 +135.5s 双重锚定已改（V 行判重弃初报）；5432 六行锚「08-08 日终」→+881251s（原 794851 差 1 日），初报值保留并注 Grupe2007 终版一致；5465 obs1 I 行判重弃初报（Kann 终版已录），obs2-4 合成两行改中点口径；5652 锚「31 天」→+2678400s。(7) XMM OM 9 行（原空 reference）：补 Grupe2007 T7 出处；U 两行以 Johnson U 键承载；OM UVW1/UVM2 七行因 filters.json 无 om-* 键暂 discard=y（待决①）。mag_system：GCN/OM/UVOT 各行原文未声明处均按 UVOT/OM 惯例 Vega（Breeveld+2011）推定并逐行留依据；ROTSE 行按 USNO B1.0 R 定标推定 Vega；Cano/Kann 按 T1/T2「Calibrated to」列与原文口径填写。测光检索（2026-12-04）：仓内 gcn/archive 全文命中 14 篇（13 篇本源相关，已逐篇核对正文数值）；external/rssgrbag/grbsn_webtool 无本源记录；GCN 站与仓内一致；ADS/SciX 未再新增可用测光（Grupe2007/Rykoff2009/Cano2011/Kann2010/Roming2017 已全部逐值入库）；GCN 5371 的 7 个合成测光点为 Swift/UVOT 团队初报，同源终版已由 Grupe2007 T4/T6 覆盖，未重复入库；补 3 行（见上）。",
   "sub_tag": [
     "lgrb"
   ],
@@ -87,7 +90,12 @@
         "v": 73.4051948051948
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-04"
+    }
   },
   "articles": [
     {
@@ -106,10 +114,10 @@
     },
     {
       "bibtex": "@ARTICLE{2007ApJ...662..443G,\n       author = {Dirk Grupe and Caryl Gronwall and Xiang-Yu Wang and Peter Roming and Jay Cummings and Bing Zhang and Peter Meszaros and Guido Chincarini and Julian Osborne and Takanori Sakamoto and Neil Gehrels},\n       title = {Swift and XMM-Newton Observations of the Extraordinary GRB 060729: An afterglow with a more than 100 days X-ray light curve},\n       journal = {Astrophys.J.662:443-458,2007},\n       year = {2006},\n       doi = {10.1086/517868},\n       eprint = {astro-ph/0611240},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2007ApJ...662..443G/abstract},\n}",
-      "name": "Grupe+2006",
+      "name": "Grupe+2007",
       "source": "bot",
       "title": "Swift and XMM-Newton Observations of the Extraordinary GRB 060729: An afterglow with a more than 100 days X-ray light curve",
-      "url": "https://ui.adsabs.harvard.edu/abs/2007ApJ...662..443G/abstract"
+      "url": "https://doi.org/10.1086/517868"
     },
     {
       "bibtex": "@ARTICLE{2009arXiv09031258G,\n       author = {Dirk Grupe and David N. Burrows and Xue-Feng Wu and Xiang-Yu Wang and Bing Zhang and En-Wei Liang and Gordon Garmire and John A. Nousek and Neil Gehrels and George Ricker and Marshall W. Bautz},\n       title = {Late-time detections of the X-ray afterglow of GRB 060729 with Chandra - the latest detections ever of an X-ray afterglow},\n       journal = {Astrophys.J.711:1008-1016,2010},\n       year = {2009},\n       doi = {10.1088/0004-637X/711/2/1008},\n       eprint = {0903.1258},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2009arXiv09031258G/abstract},\n}",
@@ -117,6 +125,42 @@
       "source": "bot",
       "title": "Late-time detections of the X-ray afterglow of GRB 060729 with Chandra - the latest detections ever of an X-ray afterglow",
       "url": "https://ui.adsabs.harvard.edu/abs/2009arXiv09031258G/abstract"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows (Swift UVOT GRB Catalog; 数据取 MAST HLSP uvotgrb v1 noc-db)",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Rykoff+2009",
+      "url": "https://doi.org/10.1088/0004-637X/702/1/489",
+      "title": "Looking into the Fireball: ROTSE-III and Swift Observations of Early GRB Afterglows",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Cano+2011",
+      "url": "https://doi.org/10.1111/j.1365-2966.2010.18164.x",
+      "title": "A tale of two GRB-SNe at a common redshift of z=0.54",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Kann+2010",
+      "url": "https://doi.org/10.1088/0004-637X/720/2/1513",
+      "title": "The Afterglows of Swift-era Gamma-Ray Bursts. I: differences among the Class",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Hjorth+2012",
+      "url": "https://doi.org/10.1088/0004-637X/756/2/187",
+      "title": "The Optically Unbiased GRB Host (TOUGH) Survey. I: Survey Design and Catalogs (宿主位 Table 3)",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Krühler+2015",
+      "url": "https://doi.org/10.1051/0004-6361/201425561",
+      "title": "GRB hosts through cosmic time. VLT/X-Shooter emission-line spectroscopy of 96 GRB-selected galaxies (z=0.5429)",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
