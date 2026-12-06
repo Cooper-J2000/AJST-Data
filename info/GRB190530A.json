@@ -2,30 +2,32 @@
   "transient_id": "GRB190530A",
   "alias": [
     "GRB 190530.430",
-    "bn190530430"
+    "bn190530430",
+    "AT2019gdw",
+    "MASTER OT J080207.73+352847.7"
   ],
-  "ra": 120.7625,
-  "dec": 35.5,
-  "T0": "2019-05-30T10:19:12Z",
-  "T0_ref": null,
+  "ra": 120.53209,
+  "dec": 35.47968,
+  "T0": "2019-05-30T10:19:08.903Z",
+  "T0_ref": "GCN 24676 (Fermi GBM trigger 580904353.903198 = 10:19:08 UT); GCN 24692 (GBM team: 'At 10:19:08.90 UT'); external/fermi_gbm (FERMIGBRST) trigger_time=2019-05-30T10:19:08.903Z",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
-  "redshift": 2.2,
+  "redshift": 0.9386,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "catalog:mpe_greiner",
-  "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "catalog-only: Liang+2023 Fermi-GBM spectral-energy sample (ApJS 266, 31)",
+  "pos_error": 0.49,
+  "pos_ref": "GCN 24703 (Swift/UVOT optical counterpart position, 0.49 arcsec radius, 90% conf.)",
+  "redshift_type": "spec",
+  "redshift_ref": "Gupta+2022 (MNRAS 511, 1694; doi:10.1093/mnras/stac015; arXiv:2201.01167)",
+  "comment": "T0 由 2019-05-30T10:19:12Z 改锚 Fermi/GBM 触发 2019-05-30T10:19:08.903Z（GCN 24676 trigger 580904353.903198；GCN 24692 'At 10:19:08.90 UT'；external/fermi_gbm FERMIGBRST trigger_time 同值）；旧 T0 恰为别名日分数名 190530.430（0.430 d = 10:19:12）的直译，系 bot ETL 日分数舍入伪时标（+3.097 s），非真实偏移，T0_offset 保持空。定位改用 Swift/UVOT 光学对应体位（本条 ra/dec，±0.49″ 90%）；旧值 120.7625/+35.5 留备查（external/mpe_greiner，实为 Fermi/LAT 0.12° 粗位，GCN 24679）；Swift-XRT enhanced 120.53242/+35.47947 ±1.4″(90%, GCN 24689)、MASTER 120.532208/+35.479917（GCN 24680 = TNS AT2019gdw；Gupta+2022 引）、OAJ 08:02:07.84 +35:28:47.1 ±0.5″（GCN 24687）、GWAC 08:02:07.678 +35:28:47.14（GCN 24688）相互一致。红移 spec z=0.9386（Gupta+2022 GTC/OSIRIS，FeII/ZnII 吸收 + 宿主 [OIII]/[OII] 同红移；NOT 低分辨谱仅 z<2.2 上限，GCN 24686；external/mpe_greiner z=2.2 带 z_flag=ul 系上限标记，弃用）；宿主：Gupta+2022 §2.8 的 DOT/GTC 宿主深搜（Table A9，2020–21）未发现与 GRB 190530A 位置一致的新源（原文推断宿主极暗、显著暗于已知 GRB 宿主光度分布），无文献支持的确定宿主探测，按 §3.10 不建立 host_galaxy（保持 null）。sub_tag=lgrb 依 external/fermi_gbm 目录 t90=18.4324±0.362039 s（50-300 keV；GCN 24692 约 18.4 s 一致；AstroSat CZTI 23.9 s、Insight-HXMT 20.31 s 备查）；Fermi-LAT 依 GCN 24679。别名证据：AT2019gdw、MASTER OT J080207.73+352847.7 ← GCN 24680/24693 原文用名（TNS 对象页 2019gdw 取数 2026-12-06，MASTER-Kislovodsk Clear VegaMag 16.7 于 2019-05-30 18:22:23 UT，3 条 photometry 已并入）；GRB 190530.430 ← GCN 24676 trigger 名 190530430/external/fermi_gbm name_alt。COATLI w=18.18±0.01（GCN 24690，approximate AB，T0+17.2~20.1 h，8190 s，未做银消改正）未入库：w 为 COATLI 专有滤光片，filters.json 的 w 键是 Pan-STARRS w，不通用，待维护者新增键后补录（PR 待决）。extra_data.params.eiso=2.1e57、lp_iso=2.3e58 疑似 liang2023 导入单位残渣（其 err 量级对应 ×10^52/×10^53），params 只读未动，待维护者核。测光检索（2026-12-06）：仓内 gcn/archive 全文 32 篇（19 篇含光学数值，逐篇核对入库或备查；MASTER 误差盒内非 OT 位置的上限表 GCN 24685 不入库）、external/rssgrbag 0、external/grbsn_webtool 0、external/uvot_grb 0（Swift 为 Fermi 触发 ToO，无 BAT 触发）；GCN 站与仓内 archive 同库；ADS/SciX API 无凭据 HTTP 401（audit/unverified.tsv search-limited，不作无文献结论），arXiv API 全文元数据检索 2 命中（2201.01167 Gupta+2022、2212.05718 Liang+2023 仅 prompt 时滞无测光）、TNS 对象页 1 条（AT2019gdw，已并入）；Gupta+2022 VoR（OUP，bronze OA）Cloudflare 反爬两路 + VizieR 三镜像超时，按 arXiv v1 三方替代（unverified.tsv substituted），z=0.9386 由已发表 Liu+2022 VoR 独立印证；Liu+2022 RAA VoR PDF 实取通读（Table 1 九行与 GCN 一致，'Not taking into account the Galactic extinction'）。本 PR 新增 89 行（UVOT Gupta A7 29（含晚历元 U=21.05/21.42 两行复查补收）、MASTER Gupta A8 17 + GCN 自动测光 6、OSN Gupta A8 32、OAJ r' 1、AbAO 同帧上限 1、CAHA 上限 1、NOEMA 2）、原 30 行中 29 行就地修订、COATLI w 行 1 行暂出库、Konkoly GCN24709 旧值 1 行置 discard。",
   "sub_tag": [
     "lgrb",
     "Fermi-LAT"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -74,7 +76,12 @@
         "v": 18.432
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-06"
+    }
   },
   "articles": [
     {
