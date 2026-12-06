@@ -1,28 +1,34 @@
 {
   "transient_id": "GRB130427A",
   "alias": [
-    "SN2013cq"
+    "SN2013cq",
+    "SN 2013cq",
+    "GRB 130427A",
+    "GRB130427324",
+    "BAT 554620"
   ],
-  "ra": 173.13682916666667,
-  "dec": 27.69893888888889,
-  "T0": "2013-04-27T07:47:06Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
-  "redshift": 0.34,
+  "ra": 173.13675,
+  "dec": 27.698906,
+  "T0": "2013-04-27T07:47:57.511640Z",
+  "T0_ref": "Swift/BAT 触发仪器官方目录 batgrbcat（trigger 554620，trigger_time=2013-04-27T07:47:57.511640Z，external/swift_bat 快照）；GCN 14448 整秒 07:47:57 UT 一致；Maselli+2014/Becerra+2017 引 07:47:57.51 UTC；旧值 2013-04-27T07:47:06Z 为 Fermi/GBM 整秒锚（GCN 14473：07:47:06.42 UT），作 T0_offset 依据",
+  "T0_offset": -51.09164,
+  "T0_offset_ref": "GCN 14473（GBM 于 07:47:06.42 UT 触发=爆发起点）；GCN 14470（GBM 触发=T_bat−51 s）；GCN 14448（BAT 主峰 T−50 s 起，晚于辐射起点）——爆发起点早于 BAT 自动触发 51.09 s，典型负偏移（提示词 §3.2）",
+  "Trigger_Instrument": "Swift/BAT",
+  "redshift": 0.3399,
   "tag": [
     "grb",
     "sn"
   ],
-  "pos_error": 0.5,
-  "pos_ref": "https://www.wis-tns.org/object/2013cq",
-  "redshift_type": null,
-  "redshift_ref": "GCN 14669",
-  "comment": null,
+  "pos_error": 0.4,
+  "pos_ref": "GCN 14494（CARMA/VLA 射电余辉天体测量位置 RA=11:32:32.82 Dec=+27:41:56.06 J2000，uncertainty 0.4″）；旧值 TNS SN2013cq 173.13682917/+27.69893889（0.5″）备查",
+  "redshift_type": "spec",
+  "redshift_ref": "Xu+2013 (DOI 10.1088/0004-637X/776/2/98) z=0.3399±0.0002；GCN 14455 首测 0.34；GCN 14669 BTA 0.3393",
+  "comment": "【2026-12-06 审核 Rusty-Harpoon@Zcode(A)】\n身份：GRB 130427A = Swift/BAT trigger 554620（GCN 14448，07:47:57 UT）= Fermi/GBM trigger 388741629/bn130427324（GCN 14473，07:47:06.42 UT，先于 BAT 51.09 s）= SN 2013cq 宿主（Xu+2013）。\nT0：旧值 2013-04-27T07:47:06Z（bot 按 GBM 整秒锚）→ 新值取触发仪器 Swift/BAT 官方目录值 07:47:57.511640Z（GCN 14448 整秒一致；仓内 12+ 例 BA 行源的既定约定），T0_offset=-51.09164 s 记 GBM 起点早于 BAT 自动触发（GCN 14473/14470：GBM 触发=T_bat−51 s）。\n时间轴（PR 改 T0，全表 mjd=T0+time 自洽，tools/check_t0_timebase.py 阻断级）：① 1764 行 UKSSDC BA 10keV 行本以 BAT 触发为纪元——保 time、重算 mjd（只动 mjd 列，9 位小数；同时修复 bot 把 BAT 纪元 time 误按 GBM 锚换算造成的 ~51.5 s 绝对时刻系统差：XRT 实际开始观测 07:50:17.7 UT=BAT+139.3 s（GCN 14448/Perley+2014），若按 GBM 锚首点将早于 XRT 开机，物理不可能）；② 其余 GBM 纪元行（Perley+2014/Maselli+2014/Becerra+2017/Xu+2013 表及多数 GCN）——保 mjd、平移 time（time−=51.511640 s）；③ BAT 纪元 GCN 行（14468/14472/14475/14478/14488/14492/14496/14453/14452/14458/14525 等）——保 time、重算 mjd；④ 逐行核对行按原文时刻（曝光中点）重定锚并在行 comment 注明。\n定位：旧值 TNS SN2013cq 173.13682917/+27.69893889（pos_error=0.5″）→ 新值 GCN 14494 余辉天体测量位置 11:32:32.82 +27:41:56.06 J2000（0.4″）；来源未标注置信水平 → pos_error_confidence 留空（§3.9）。\n红移：0.34（GCN 14455 首测）→ 0.3399±0.0002（Xu+2013 VoR，spec）；GCN 14478（NOT 0.338±0.002）、GCN 14491（X-shooter）、GCN 14669（BTA 0.3393）、swift_bat 快照 0.3399 并列备查。\nsub_tag：lgrb——按 external/fermi_gbm 目录 t90=138.242±3.238 s（50-300 keV，GCN 14473 一致）判（§3.9）；Ic-BL——Xu+2013「broad-lined Type Ic SN 2013cq」；SN-lc——SN 2013cq 多波段测光序列（Becerra+2017）；Fermi-LAT——Ackermann+2014 LAT 探测（100 MeV–95 GeV）。\nalias 证据：「SN 2013cq」GCN 14686 原文用名；「GRB 130427A」GCN 14473 原文用名；「GRB130427324」external/fermi_gbm 目录 trigger 名（name_alt 含 bn130427324）；「BAT 554620」external/swift_bat 目录 name_alt；「SN2013cq」为既有项（TNS 用名）。\nmag_system 处置（依据各来源原文）：Perley+2014 直引 UVOT 123 行 AB→Vega（§2.3 standard UVOT system=Poole+2008）；Perley 表 NIR(J/H/K) 66 行 AB→Vega、玻璃滤片 B/V/R/I 133 行 AB→Vega（表注 a：Poole+2008/Fukugita+1996/Cohen+2003 仪器标准系统）；GCN 14472 补 Vega（原文「UVOT photometric system (Breeveld+2011)」）；GCN 14495 补 Vega（2MASS 定标）；GCN 14507 补 Vega（Landolt 标准星）；GCN 14596 补 Vega（Lupton 2005 SDSS→BVRI）；GCN 14538 补 AB（PS1 ubercal）；USNO/GSC/NOMAD 定标的 GCN 行系统未声明，保持留空；RATIR 全表保持 AB（GCN 14483/14506/14514「in the AB system」；Becerra+2017 表头 m(AB)）——Perley 表转出的 RATIR J/H Cohen 值 6 行弃用（待决②）。Gext_corr 全表保持 n（来源均声明未做银消改正或无声明）。\n测光来源核实（2026-12-06）：巨源不走零测光流程；机器逐值对照——Perley+2014 optphot.txt 695 行、Becerra+2017 datosf.tex 595/595 行、Maselli+2014 SOM 231/231 行、Perley radiofluxes.txt 56/56 行、van der Horst+2014 Table 1（WSRT 38 行抽样核对）、GCN 全文库 30 篇通告逐行核对；4 篇 ApJ VoR（IOP HTML）可达并抽验一致，Science×2/MNRAS×1 VoR 403（audit/unverified.tsv 已记 3 行）。\n改动摘要：4384→4389 行（新增 Vestrand+2014 闪峰、GCN 14596 B/V、GCN 14488 无滤光片×2）；弃用 655 行（webtool RATIR 截断块 494、Dainotti UVOT 副本 123、NaN r' 块 16、GCN/Dainotti 重复 22）；19 行补 time_err/中点重定锚；详见 PR 正文。",
   "sub_tag": [
     "SN-lc",
-    "Fermi-LAT"
+    "Fermi-LAT",
+    "lgrb",
+    "Ic-BL"
   ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
@@ -96,7 +102,12 @@
         "v": 0.728
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-06"
+    }
   },
   "articles": [
     {
@@ -472,7 +483,7 @@
     },
     {
       "bibtex": "@ARTICLE{2022arXiv221112187L,\n       author = {Liang Li},\n       title = {Revisiting the Spectral-Energy Correlations of GRBs with \\it Fermi Data I: Model-wise Properties},\n       journal = {arXiv e-prints},\n       year = {2023},\n       doi = {10.3847/1538-4365/acc867},\n       eprint = {2211.12187},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract},\n}",
-      "name": "Li+2023",
+      "name": "Li+2023b",
       "source": "bot",
       "title": "Revisiting the Spectral-Energy Correlations of GRBs with {\\it Fermi} Data I: Model-wise Properties",
       "url": "https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract"
