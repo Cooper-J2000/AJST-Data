@@ -1,12 +1,14 @@
 {
   "transient_id": "GRB200412B",
   "alias": [
-    "GRB 200412381"
+    "GRB 200412381",
+    "MASTER OT J183315.33+623157.0",
+    "AT2020har"
   ],
-  "ra": 275.7929992675781,
-  "dec": 62.35499954223633,
-  "T0": "2020-04-12T09:08:45.707000Z",
-  "T0_ref": null,
+  "ra": 278.31339,
+  "dec": 62.53253,
+  "T0": "2020-04-12T09:08:40.707Z",
+  "T0_ref": "GCN 27558（Fermi GBM Team，At 09:08:40.71 UT）+ FERMIGBRST bn200412381 TRIGGER_TIME=2020-04-12T09:08:40.707Z（external/fermi_gbm 快照 MJD 58951.381026699）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -14,17 +16,39 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 2.5,
+  "pos_ref": "GCN 27561（Swift-XRT enhanced 位，671s PC+2 UVOT 图对 USNO-B1 对齐，2.5 arcsec radius 90% confidence）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)",
+  "comment": "重审（2026-12-06，Rusty-Harpoon@Zcode(A)）。身份：Fermi/GBM 触发 bn200412381（trigger MET 608375325）GBM/LAT/Konus/CZTI/Insight-HXMT/CALET/MASTER/Swift 多方证认（GCN 27547-27653）。建库标记勘误：comment 原记「由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)」不确——该暴 2020-04 爆发，不在 Ajello+2019（2FLGC 论文，2008-2018）内，行实来自 HEASARC 2FLGC 在线表 2022-06-22 更新（external/fermi_lat 快照）。T0 修正：bot 原值 2020-04-12T09:08:45.707Z 系把 Fermi MET 608375325.707 按 2001-01-01 纪元直译、未扣 2001 年以来累积的 5 个闰秒（Issue #67 机制，恰 +5.000000 s）；GCN 27558 原文 At 09:08:40.71 UT、GCN 27547/27548 均记 09:08:40 UT，与 FERMIGBRST 09:08:40.707Z 互证，T0 改为 2020-04-12T09:08:40.707Z。2FLGC TIME=09:08:39.998 与 FERMIGBRST 差 0.709 s（≥60 ms 备查；衍生目录仅交叉验证，其 GRBMET=608375325.707 与 bot 误值同源）。T0_offset 不用（5 s 为导入缺陷非真实偏移）。定位：原值 ra=275.7929992675781 dec=62.35499954223633（2FLGC LAT 瞬变工厂位，error_radius 0.929°，float32 残渣）改 Swift-XRT enhanced 位 ra=278.31339 dec=62.53253（2.5″，90% 包含半径，GCN 27561）；UKSSDC 现值 278.31338,+62.53249、3″/90%（xrt_positions/00020981，2026-12-06 取）备查；光学对应体 MASTER OT J183315.33+623157.0（AT2020har）与 GCN 27561 XRT 位差 0.8″（<1″）。红移：无实测值；GCN 27653 按 Amati 关系约束 0.3<z<1.5（理论估计，不入字段）。分类：lgrb——GCN 27547 likely LONG GRB、GCN 27581 long-duration GRB、GCN 27563 T90=7.17±0.06 s（CZTI）；FERMIGBRST 目录 t90=6.0801±0.286238 s（50-300 keV），按目录 t90 判 lgrb。别名出处：GRB 200412381 ← GCN 27547 原文用名 trigger 608375325.70677 / 200412381（FERMIGBRST/2FLGC 目录名）；MASTER OT J183315.33+623157.0 ← GCN 27555 原文用名；AT2020har ← GCN 27555 原文用名（TNS 同名）。prompt 参数（comment 备查）：GBM fluence 8.00±0.04e-5 erg/cm2（10-1000 keV）、Band Epeak=257±4 keV（GCN 27558）；Konus fluence 1.12e-4 erg/cm2、Ep=289±16 keV（GCN 27581）；HXMT T90=5.50 s（GCN 27565）；CALET T90=6.1±0.5 s（GCN 27572）；FERMIGBRST fluence 7.24886e-5 erg/cm2、peak_flux 166.157 ph/cm2/s（64ms）。测光检索留证（2026-12-06）：仓内 gcn/archive 全文检索 200412B/200412381/bn200412381 命中 31 篇（GCN 27547-27653，逐篇通读，光学测光 19 篇）；external/rssgrbag（140 行）无该源、grbsn_webtool/uvot_grb/swift_bat/swift_grb/swift_xrt_live 快照均无；GCN Circulars 即上 31 篇（archive 镜像）；ADS/SciX API 无 token（401，search-limited，见 audit/unverified.tsv），改用 Web+arXiv 全文替代检索：命中 Jayaraman+2024（ApJ 972，arXiv:2308.05148，TESS 测光，band 无 filters.json 键→待决不入库）、Sagar+2020（JApA 41, 33 VoR PDF 已通读，Table 1 仅 2 行与 GCN 27653 同源一致）、Jayaraman+2025（arXiv:2507.06285，谱拟合无新测光）、TNS AT2020har（2 行探测+2016 参考像上限 19.3 无时间锚不入库）。结论：无 X 射线行（band 无能量串），本 PR 新增 19 行（MASTER 上限 7+发现 1、Tautenburg VB 5、UVOT 上限 6）、修订 33 行（1 行 bot 误行 discard）；TESS 光变（Jayaraman+2024 Table 2 机读表）待维护者落 TESS 波段键后另补。",
   "sub_tag": [
-    "Fermi-LAT"
+    "Fermi-LAT",
+    "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-06"
+    }
+  },
+  "articles": [
+    {
+      "name": "Sagar+2020",
+      "url": "https://doi.org/10.1007/s12036-020-09652-9",
+      "title": "Observations with the 3.6-meter Devasthal optical telescope",
+      "bibtex": "@article{Sagar2020JApA, author={Sagar, R. and Kumar, B. and Sharma, S.}, title={Observations with the 3.6-meter Devasthal optical telescope}, journal={Journal of Astrophysics and Astronomy}, year={2020}, volume={41}, pages={33}, doi={10.1007/s12036-020-09652-9}}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Jayaraman+2024",
+      "url": "https://arxiv.org/abs/2308.05148",
+      "title": "Gamma-Ray Bursts Observed by the Transiting Exoplanet Survey Satellite: Prompt Optical Counterparts and Afterglows of Swift-XRT Localized GRBs",
+      "bibtex": "@article{Jayaraman2024ApJ, author={Jayaraman, Rahul and Fausnaugh, Michael and Ricker, George R. and Vanderspek, Roland}, title={Gamma-Ray Bursts Observed by the Transiting Exoplanet Survey Satellite: Prompt Optical Counterparts and Afterglows of Swift-XRT Localized GRBs}, journal={The Astrophysical Journal}, year={2024}, volume={972}, eprint={2308.05148}, doi={10.48550/arXiv.2308.05148}}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
