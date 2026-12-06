@@ -1,30 +1,38 @@
 {
   "transient_id": "GRB140102A",
   "alias": [
-    "GRB 140102887"
+    "GRB140102887",
+    "BAT 582760"
   ],
-  "ra": 212.02000427246094,
-  "dec": 1.4700000286102295,
-  "T0": "2014-01-02T21:17:40.810000Z",
-  "T0_ref": null,
+  "ra": 211.91939,
+  "dec": 1.33329,
+  "T0": "2014-01-02T21:17:37.81Z",
+  "T0_ref": "GCN 15669（Fermi/GBM 官方通告：trigger 410390260/140102887 于 2014-01-02 21:17:37.81 UT 触发）；FERMIGBRST bn140102887 目录 trigger_time=21:17:37.811Z 互证；Swift BAT GCN 15653（21:17:37 UT）、BAT 目录 21:17:37.841180Z、Konus-Wind GCN 15667（T0=21:17:36.245 UT）交叉印证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
-  "redshift": null,
+  "redshift": 2.02,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)",
+  "pos_error": 0.5,
+  "pos_ref": "GCN 15690（Swift/UVOT 光学对应体 preliminary position：211.91939/+1.33329，误差半径 0.50″，90% confidence）",
+  "redshift_type": "phot",
+  "redshift_ref": "Gupta+2021（MNRAS 505, 4086；doi:10.1093/mnras/stab1573）§2.5.1/Table 1，XRT+UVOT+BOOTES SED 700–1000 s（MW 模型，论文采用值）",
+  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)。审核（Rusty-Harpoon@Zcode(A)，2026-12-06，PR #1495）：〔T0〕旧值 2014-01-02T21:17:40.810000Z 备查——系 bot 取 2FLGC trigger_met=410390260.81（MET→UTC）所致，该 MET 与 FERMIGBRST 目录触发 MET 410390257.81（=21:17:37.811Z）自差 +3.000 s，且与 2FLGC 自身 trigger_time 列（21:17:37）矛盾（bot ETL 时标家族）；新 T0=2014-01-02T21:17:37.81Z 依触发仪器官方通告 GCN 15669，FERMIGBRST 37.811Z、Swift BAT GCN 15653（21:17:37 UT）、BAT 目录 37.841180Z、Konus-Wind GCN 15667（21:17:36.245 UT）、Fermi-LAT GCN 15659（21:17:37.64 UT）互证（GBM 与 BAT 亚秒差 30 ms，<60 ms 不另列报告）。〔定位〕旧值 ra=212.02000427, dec=1.47000003（2FLGC LAT 级定位，目录 error_radius=0.24°=864″，导入时漏记 pos_error）备查；新值取 Swift/UVOT 光学对应体 preliminary position（GCN 15690，0.50″/90%），按 §3.1 已发表光学对应体坐标优先于 XRT 增强位；GCN 15653 UVOT FC 位（211.91936/+1.33325，0.74″/90%）、增强 XRT 位（GCN 15657：211.91916/+1.33314，1.7″/90%）并列备查。〔红移〕z=2.02(+0.05/−0.05)，phot（Gupta+2021 §2.5.1/Table 1，SED 700–1000 s、MW 消光律，论文声明采用值）；同文摘要另印 photo z=2.8(+0.7/−0.9)（与正文/Table 1 不一致，原文如此，并列备查）；Gupta+2022 §4.1.3 冻结 z=2.02 以 Prospector 重拟宿主。〔分类〕t90=3.648±0.091 s（FERMIGBRST，50–300 keV）、t90=55.08±15.42 s（Swift BAT 目录，15–350 keV；BAT 精化分析 GCN 15662 给 65±15 s），均 >2 s，按目录 t90 判 lgrb；Konus-Wind GCN 15667 亦称 long-duration；sub_tag=Fermi-LAT 依 2FLGC 录入与 GCN 15659 LAT 探测。〔别名〕GRB140102887＝FERMIGBRST 官方目录 trigger_name/name_alt（bn140102887），GCN 15669 原文用名（trigger 410390260/140102887）；BAT 582760＝Swift BAT 官方目录 name_alt，GCN 15653/15662 原文 trigger #582760；旧别名「GRB 140102887」（含空格）不与任何目录形态一致，已替换。〔X 射线行时间轴〕lc 中 507 行 band=10keV（UKSSDC Swift Burst Analyser）按 §3.8「保 time、重算 mjd」对齐新 T0（BA 的 time 本以 BAT 触发为纪元；原 mjd 是 bot 以旧 T0 重算的产物，现全部改为 T0_new+time、9 位小数），行数行序与其余列未动、source 保持恒空。〔测光检索留证〕2026-12-06：仓内 gcn/archive 全文检索（源名/触发号 140102887/582760）命中 19 篇、逐篇读取（12 篇含光学数值，均已在 lc 比对或入库）；external/rssgrbag grep 0 命中；external/grbsn_webtool 无此事件；外部通道：OUP（Cloudflare 403）、CDS/VizieR 超时、ADS/SciX 无 API 凭据 → Gupta+2021 以 arXiv v1（三方交叉）替代使用、VoR 未通读（audit/unverified.tsv 已登记 status=substituted）；新增 233 行（Gupta+2021 Table A5 UVOT 95 行 + Table A6 BOOTES-4/MET 138 行）；GCN 15653 FC 与 GCN 15685 两处快速查看值被同曝光精化值取代 → discard=y 留档。〔宿主〕host_galaxy 依 Gupta+2021（§2.6/Table A7）+ Gupta+2022（§4.1.3）建立。另见 MAXI/GSC X 射线探测（GCN 15663）：X 射线数据暂不处理。",
   "sub_tag": [
-    "Fermi-LAT"
+    "Fermi-LAT",
+    "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-06"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2021MNRAS.505.4086G,\n       author = {{Gupta}, Rahul and {Oates}, S.~R. and {Pandey}, S.~B. and {Castro-Tirado}, A.~J. and {Joshi}, Jagdish C. and {Hu}, Y.-D. and {Valeev}, A.~F. and {Zhang}, B.~B. and {Zhang}, Z. and {Kumar}, Amit and {Aryan}, A. and {Lien}, A. and {Kumar}, B. and {Cui}, Ch and {Wang}, Ch and {Dimple} and {Bhattacharya}, D. and {Sonbas}, E. and {Bai}, J. and {Tello}, J.~C. and {Gorosabel}, J. and {Castro Cer{\\'o}n}, J.~M. and {Porto}, J.~R.~F. and {Misra}, K. and {De Pasquale}, M. and {Caballero-Garc{\\'\\i}a}, M.~D. and {Jel{\\'\\i}nek}, M. and {Kub{\\'a}nek}, P. and {Minaev}, P. Yu and {Cunniffe}, R. and {S{\\'a}nchez-Ram{\\'\\i}rez}, R. and {Guziy}, S. and {Jeong}, S. and {Tiwari}, S.~N. and {Razzaque}, S. and {Bhalerao}, V. and {Pintado}, V.~C. and {Sokolov}, V.~V. and {Zhao}, X. and {Fan}, Y. and {Xin}, Y.},\n        title = \"{GRB 140102A: insight into prompt spectral evolution and early optical afterglow emission}\",\n      journal = {\\mnras},\n     keywords = {shock waves, gamma-ray burst: general, gamma-ray burst: individual: GRB 140102A, methods: observational, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2021,\n        month = aug,\n       volume = {505},\n       number = {3},\n        pages = {4086-4105},\n          doi = {10.1093/mnras/stab1573},\narchivePrefix = {arXiv},\n       eprint = {2105.13145},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2021MNRAS.505.4086G},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
@@ -41,5 +49,57 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2022JApA...43...82G"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "ra": 211.91939,
+    "dec": 1.33329,
+    "redshift": 2.02,
+    "redshift_err": 0.05,
+    "redshift_type": "phot",
+    "photometry": [
+      {
+        "band": "H",
+        "mag": 21.18,
+        "mag_err": 0.26,
+        "mag_sys": "AB",
+        "source": "Gupta+2021 Table A7（CAHA 3.5m，2014-05-13，59×65 s）"
+      },
+      {
+        "band": "g",
+        "mag": 25.13,
+        "mag_err": 0.16,
+        "mag_sys": "AB",
+        "source": "Gupta+2021 Table A7（GTC 10.4m，2017-07-18，7×120.0 s）"
+      },
+      {
+        "band": "r",
+        "mag": 24.47,
+        "mag_err": 0.13,
+        "mag_sys": "AB",
+        "source": "Gupta+2021 Table A7（GTC 10.4m，2017-07-18）"
+      },
+      {
+        "band": "i",
+        "mag": 24.17,
+        "mag_err": 0.13,
+        "mag_sys": "AB",
+        "source": "Gupta+2021 Table A7（GTC 10.4m，2017-07-18）"
+      },
+      {
+        "band": "z",
+        "mag": 23.88,
+        "mag_err": 0.18,
+        "mag_sys": "AB",
+        "source": "Gupta+2021 Table A7（GTC 10.4m，2017-07-18）"
+      },
+      {
+        "band": "R",
+        "mag": 24.1,
+        "mag_err": null,
+        "mag_sys": "AB",
+        "source": "Gupta+2021 Table A7（3.6m DOT，2021-01-16，3×300+2×900 s）；R≥24.10 为上限（未探测）"
+      }
+    ],
+    "comment": "宿主与余辉位置一致：GTC/CAHA 宿主测光均在余辉位置执行，文献未发表独立宿主天体测量坐标 → 坐标沿用 GCN 15690 UVOT 光学对应体位；GROND GCN 15665 曾注余辉以东 4″ 有一星系。宿主星等 AB、未做银消改正（Table A7 表注）。SED：LePHARE/PEGASE2（Gupta+2021）age 9.1±0.1 Gyr、M=(1.9±0.2)×10^11 M⊙、SFR=20±10 M⊙/yr；Prospector（Gupta+2022 §4.1.3，冻结 z=2.02）log(M/M⊙)=11.88(+0.34/−0.32)、SFR≈52.9 M⊙/yr、AV≈1.35±0.25。",
+    "source": "Gupta+2021（doi:10.1093/mnras/stab1573）；Gupta+2022（doi:10.1007/s12036-022-09865-0）"
+  }
 }
