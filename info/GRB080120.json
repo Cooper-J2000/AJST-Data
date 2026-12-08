@@ -1,26 +1,43 @@
 {
   "transient_id": "GRB080120",
-  "alias": [],
-  "ra": 225.2547,
-  "dec": -10.8854,
+  "alias": [
+    "Swift 20060"
+  ],
+  "ra": 225.26365,
+  "dec": -10.874942,
   "T0": "2008-01-20T17:28:30Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 7194",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/BAT",
+  "Trigger_Instrument": "INTEGRAL/IBAS (IBIS/ISGRI)",
   "redshift": 3.5,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "catalog:swift_grb",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 0.6,
+  "pos_ref": "GCN 7198",
+  "redshift_type": "upperlimit",
+  "redshift_ref": "GCN 7197（GROND：源见于 g'r'i'z'JH、K 未探测，原文「implying a redshift smaller than 3.5」即 z<3.5 上限；external/swift_grb 目录 z=3.5、redshift_type=PL、ref 2008GCN..7197....1K）",
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。审核（Rusty-Harpoon@Zcode(R)，2026-12-08）：①身份：INTEGRAL/IBAS 触发（GCN 7194，Mereghetti+2008：IBIS/ISGRI 于 2008-01-20 17:28:30 UT 触发，持续约 20 s，IBIS/ISGRI 地面位 RA 225.2547 Dec -10.8854，2′ 90% c.l.——原库坐标即此位）；Swift 仅后随 TOO 观测、未触发（Trigger_Instrument 原 Swift/BAT 有误，已改 INTEGRAL/IBAS (IBIS/ISGRI)）。②坐标：按 2026-11-30 裁定改用光学对应体位——UVOT 位（GCN 7198）RA 15:01:03.276 Dec -10:52:29.79（0.6″，90%，= 225.26365/-10.874942），与 GROND 位（GCN 7197，±1″）、XRT 精化位（GCN 7199，3.7″ 90%）、swift_xrt_live（1.9″）一致；pos_error_confidence 按光学惯例填 90（GCN 7198 原文「90% confidence」）。旧值（INTEGRAL 地面位）ra=225.2547 dec=-10.8854 留此备查。③红移：z=3.5 实为上限（GCN 7197 原文），置 redshift_type=upperlimit；swift_grb 目录 redshift_type=PL（photometric limit）同义。④T0=17:28:30 UT（GCN 7194），UVOT/GROND/XRT 各通告均以此为 trigger 基准（GCN 7198「~2.4hrs after the INTEGRAL trigger」与 lc 首行 8490 s 自洽）；uvot_grb TRIG_UT=2008-020-17:28:30 互证。⑤分类：lgrb——GCN 7194「lasting about 20 s」、uvot_grb t90=20 s、rssgrbag t90=15 s、Greiner+2024 表 B1 L/S=L。⑥别名 Swift 20060（external/swift_grb name_alt，target_id 20060）。⑦测光检索（2026-12-08）：SciX 题录+全文「GRB 080120」/「GRB080120」共命中 8 篇 GCN（7194/7195/7196/7197/7198/7199/7200/7202），无期刊研究论文；Greiner+2024 表 2（CDS tablea2，2026-12-08 实取 188 行）无本源行——本源 GROND 数值仅见 GCN 7197；表 B1 观测日志有本源行（L，2008-01-21，T-To=48932 s，Det=y，GCN 7197）；TNS 锥形检索（2026-12-08，ra=225.26365 dec=-10.874942 r=5″）无结果。⑧lc 补 VLA 8.46 GHz 上限 1 行（GCN 7200），UVOT/GROND 各行补 Gext_corr/mag_system（依据见各行星等系统与消光注释）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(R)",
+      "date": "2026-12-08"
+    }
+  },
+  "articles": [
+    {
+      "name": "Greiner+2024",
+      "source": "Rusty-Harpoon@Zcode(R)",
+      "title": "GROND GRB sample I: the afterglow sample",
+      "url": "https://doi.org/10.1051/0004-6361/202449659"
+    }
+  ],
   "host_galaxy": null
 }
