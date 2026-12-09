@@ -8,8 +8,8 @@
   ],
   "ra": 48.39875,
   "dec": -2.151769,
-  "T0": "2020-10-20T09:46:04Z",
-  "T0_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）Discovery date（发现时刻）",
+  "T0": "2020-10-20T09:46:04.800Z",
+  "T0_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）主目录 TDE_catalogue_all.csv 行 Discovery date (UT)=2020-10-20 09:46:04.800（毫秒，发现时刻）；SIMBAD（simbad.cfa.harvard.edu 镜像，2026-12-10）该对象条目以 TNS 为坐标/红移来源；来源未给亚秒以下精度，T0 按源精度写全毫秒",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": null,
@@ -18,17 +18,22 @@
     "tde"
   ],
   "pos_error": null,
-  "pos_ref": "TDECat（Langis+2026）坐标（J2000）",
+  "pos_ref": "TDECat（Langis+2026）目录行坐标 03:13:35.700 -02:09:06.37（J2000）",
   "redshift_type": "value",
-  "redshift_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）",
-  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；仅基础元数据，光变待补",
+  "redshift_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）目录行 Redshift=0.027；Wang+2025（Sci. Adv. 11, eady9068）§Results 原文 at a redshift of 0.027（引 TNS 分类报告与 AstroNote 53/Arcavi+2024 Bowen 荧光重分类）；TNS 分类光谱红移（宿主窄线）存于 TNS 报告，本库未取得光谱原文，暂记 value",
+  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；2026-12-10 Rusty-Harpoon@Zcode(R) 完成单源审核并补光变 5845 行。\n\n【身份核验（2026-12-10，SIMBAD＋TDECat 主目录＋Langis+2026 VoR＋Wang+2025 SciAdv 互证一致）】ra/dec 取 TDECat 目录行 03:13:35.700 -02:09:06.37（=48.39875/-2.151769，J2000，与库内值一致）；SIMBAD（simbad.cfa.harvard.edu，2026-12-10 实查）对象 AT 2020afhd 坐标 03 13 35.700 -02 09 06.37（url:TNS，与库值同）、Redshift 0.027（url:TNS）、Spectral type=TDE（url:TNS）、Radial Velocity 7985 km/s；Identifiers 四项＝AT 2020afhd / ATLAS 24btc / ZTF20abwtifz / Gaia 24awm，与库内 alias 完全一致（1eRASS J031335.8-020903 为 TDECat 目录 eRASS name 列，SIMBAD 未列）；Wang+2025（Sci. Adv. 11, eady9068, DOI 10.1126/sciadv.ady9068，Lancaster EPrints VoR PDF 实读）§Results 原文 AT2020afhd (aka ZTF20abwtifz) is an optical transient situated at the nucleus of the galaxy LEDA 145386, at a redshift of 0.027。性质：AT2020afhd 为 2020 年 ZTF 发现的核瞬变（g~20，host LEDA 145386 z=0.027），2024-01-04 再增辉（peak g_AB~16.6）后被重分类为 AGN 中的 Bowen 荧光耀发（TNS AstroNote 53, Arcavi+2024「Re-classification of AT2020afhd as a Bowen fluorescence flare at z=0.027」，经 Wang+2025 参考文献 [19] 转引；Wang+2025 §Results 亦记 hosted by an AGN type 2（Seyfert 2 / LINER，Chen et al. 2022））；TNS 前缀与 TDECat 样本均记 TDE。本库维持 tag=tde（TDECat 主样本成员、SIMBAD TDE），AGN/Bowen 耀发性质记于此备查。Trigger_Instrument 留空（TDE 无高能触发；发现设备 ZTF/P48，g-ZTF 19.99，2020-10-20）。\n\n【T0】保持 TDECat 主目录 Discovery date=2020-10-20 09:46:04.800（bot 建源值截断到秒，本次按源精度补回毫秒 0.800；见 T0_ref）；本源为新建 lc（原零测光），无历史 X 射线行需随 T0 重算。\n\n【测光入库 5845 行】＝①TDECat 官方光度 CSV（github.com/dlangis/TDECat Section 2: Photometry/Optical and Infrared/target_AT2020afhd_photometry.csv，2026-12-10 下载，6158 数据行，末行 59967.1251 因下载截断缺 Facility/Filter 列不可归属，剔除）5426 行：剔除 ASASSN 99.99 哨兵 2 行（Error=-1.0，非探测哨兵不能确证上限值）与 ATLAS(H) 1 行（波段标签无法唯一判读，先例 PR #890 同判）；ZTF 同历元同星等双误差行 728 组按 §3.4 保留首行（ZTF 两管道误差略异：中位相对差 1.6%，同值异误差确证为同一次测量转引，先例 AT2019dsg 同判）；ALLWISE 同历元同波段两个异值行（约差 1.7 mag、58 组）非同一次测量（值差远超误差），原样两行并存互注（§3.4 不同实现并存）。族构成：ATLAS(o) 1629＋ATLAS(c) 544、ZTF zg 372/zr 399/zi 73、ASASSN g 796/V 411、CRTS(CL) 388（band=G）、NEOWISE W1/W2 各 237、PTF(R) 107＋PTF(g) 33、Gaia Alerts 74（band=G，mag_system 留空：原文 The Gaia survey uses an internal calibration different from both the AB and Vega systems）、ALLWISE W1 64/W2 58（含异值并存行）、PS1 griz 各 1；历元覆盖 2007-2023（CRTS/PTF/ALLWISE/PS1 档案宿主基线）与 2019-2023（ASASSN/NEOWISE/Gaia/ATLAS/ZTF 2020 爆发段＋2024 再增辉前基线）。②TDECat UVOT 机读表 AT2020afhd_uvot_lightcurve.csv（58 历元×W2/M2/W1/U/B/V，有效值 334 行）：Vega；§3.3 原文 All magnitudes were corrected for Galactic extinction … not host subtracted→Gext_corr=y（先例 AT2017eqx 同判）；2024 再增辉段（MJD 60339-60596）。③Wang+2025（Sci. Adv. 11, eady9068）C 波段射电监测 85 行（VLA 24＋ATCA 38 均 5.5GHz、e-MERLIN 23 行 5.07GHz；机读表经作者 RadioTDEs 仓库 data/AT2020afhd.csv 下载并与论文 VoR Radio observation log 逐行一致核验；全部 SNR≥6 探测，upperlimit=n；2024-03-08 至 2024-12-29）。X 射线数据不入库：TDECat X-ray 文件（AT2020afhd_xray_lightcurve.csv，erass/xrt 历元）与 Wang+2025 X 射线光变（Zenodo 14195067）按 §3.3/§7 暂不处理（发现 X 射线数据，暂不处理）。Wang+2025 UVOT/ATLAS 光变（Zenodo Figure_datas）为已扣宿主、银消改正后的光度（erg/s），换算流量需自行推导，不入库；15.1 GHz 单测（253±14 μJy，Christy+2024 TNS AstroNote 56，经 Wang+2025 §Radio counterpart 转引「3 days after the first x-ray detection」）原文未给观测时刻且 RadioTDEs 机读表未收，无明确时间锚点不入库（VLASS 3 历元上限与 FIRST <0.54 mJy 亦只给巡天纪元无日锚点，不入库）。全表 time=(mjd−T0)×86400 s、7 位小数；mjd 按来源精度原样写入不补零。去重：见上 ZTF 728 组；TDECat 内部其他巡天无同历元同值重复（逐行程序核验）。\n\n【测光检索留证（2026-12-10）】①仓内：gcn/archive 本地快照不存在（本机 clone 未含该目录）；external/rssgrbag/lightcurve.jsonl（140 行射电余辉）与 external/grbsn_webtool/SourceData（63 个 GRB-SN 事件）检索 AT2020afhd/ZTF20abwtifz/abwtifz＝0 命中；②arXiv API（all:\"AT2020afhd\" 与 all:\"AT 2020afhd\"）命中 3 篇＝Lin+2025（arXiv:2507.15482，ApJL 989 L9，X 射线 UFO，无入库测光表）、Jordana-Mitjans & Franckowiak 2026（arXiv:2507.06296，A&A，MOPTOP 偏振测量——偏振参量非测光流量，不入库）、no-hair 理论文（不入库）；③OpenAlex 全文命中 39 条（去 Zenodo 理论堆后）核心为 Wang+2025 SciAdv（射电监测 85 行已入库，其 Zenodo 14195067 光变数据为已换算光度不入库）、Langis+2026 TDECat（全部机读文件已下载逐行核对）、RadioTDEs 仓库（leiwh/RadioTDEs data/AT2020afhd.csv 86 行＝85 观测＋表头）；④SIMBAD（2026-12-10 cfa 镜像）条目 15 个 bibcode（2025A&A...703A..81F、2025A&A...704A.250J、2026A&A...705A.250W 等偏振/样本类文章，均无带时间锚点的新测光表；TDECat 2026A&A...707A.171L 已全量入库）；⑤TNS 站对象页 404（TNS 反爬/对象不可达），发现报告与 AstroNote 53/56 经 Wang+2025 与 TDECat 目录转引并注明；⑥GCN 站为 JS 应用 curl 仅回壳页。结论：非零测光源，补 5845 行。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "discovery_filter": "g-ZTF",
     "discovery_mag": "19.99",
-    "ingest_source": "scix_tdecat_20261104"
+    "ingest_source": "scix_tdecat_20261104",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(R)",
+      "date": "2026-12-10"
+    }
   },
   "articles": [
     {
@@ -36,6 +41,18 @@
       "source": "bot",
       "title": "Repeating flares, X-ray outbursts and delayed infrared emission: A comprehensive compilation of optical tidal disruption events: TDECat",
       "url": "https://ui.adsabs.harvard.edu/abs/2026A&A...707A.171L"
+    },
+    {
+      "name": "Wang+2025",
+      "source": "Rusty-Harpoon@Zcode(R)",
+      "title": "Detection of disk-jet coprecession in a tidal disruption event",
+      "url": "https://doi.org/10.1126/sciadv.ady9068"
+    },
+    {
+      "name": "Lin+2025",
+      "source": "Rusty-Harpoon@Zcode(R)",
+      "title": "Delayed Launch of Ultrafast Outflows in the Tidal Disruption Event AT2020afhd",
+      "url": "https://doi.org/10.3847/2041-8213/adf205"
     }
   ],
   "host_galaxy": null
