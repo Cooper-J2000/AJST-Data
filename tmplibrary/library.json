@@ -23,8 +23,8 @@
    "inputs_sha256": {
     "manifest": "263578b4a1b6758dc868a8f9b7250b3c0f19af7d0462af985dbb845b928060f8",
     "photometry": "afe09860a27f95ec47d85fa358d5f490889137eb97b7e5ebcbd8396d15d28eb5",
-    "filter_index": "25ada9ddd278dd3e79e49f3891f865f2d379ef3bc1c800d37ddafc2951f15350",
-    "filter_curves": "fb4353b60a93795e2d589587dc371d586826df3455c9548eefc76f0da577fe89",
+    "filter_index": "df94a49790a3d41f2858477fee5582cccbb2bb05412da01ebeddfad307099b6f",
+    "filter_curves": "2617c29db756cd43f00188eecd56645e8cd02cbf29696a95a105a9b9221ab7fd",
     "extinction": "e0dfec49f9c6414be811ee3f2d29663e84b8ebd5f0bbe3747ffb31d1cac07431",
     "code": "d2659ab2c4d164e01a6e28d8c699f4981891e6082024bb653e34556ef3d9a522"
    },
@@ -150,12 +150,12 @@
     "catalog_source": "transients.gext_distmod",
     "catalog_redshift": 0.009783,
     "delta": -0.153,
-    "cause": "距离来源不同",
-    "detail": "引擎 distance.kind=measured（d_L=40.70 Mpc）vs 库 gext_distmod=Planck18.distmod(z)（反解 43.67 Mpc）",
+    "cause": "Distance sources differ",
+    "detail": "Engine distance.kind=measured (d_L=40.70 Mpc) vs database gext_distmod=Planck18.distmod(z) (inverted to 43.67 Mpc)",
     "secondary": [
      {
-      "cause": "参考系项",
-      "detail": "CMB 参考系改正：z_cmb − z_helio = +0.001049"
+      "cause": "Reference-frame term",
+      "detail": "CMB reference-frame correction: z_cmb − z_helio = +0.001049"
      }
     ],
     "alert": "CA-13"
@@ -187,8 +187,8 @@
    "inputs_sha256": {
     "manifest": "e025fd8c98f748978e36a2ee5fe576f17331c1e3c509cce422f2777c7d2918e9",
     "photometry": "a1cf9d6c4096d5787bfc613bcb70ff81f5b043c7e95db6ef27a2bd0eb7b4a124",
-    "filter_index": "25ada9ddd278dd3e79e49f3891f865f2d379ef3bc1c800d37ddafc2951f15350",
-    "filter_curves": "fb4353b60a93795e2d589587dc371d586826df3455c9548eefc76f0da577fe89",
+    "filter_index": "df94a49790a3d41f2858477fee5582cccbb2bb05412da01ebeddfad307099b6f",
+    "filter_curves": "2617c29db756cd43f00188eecd56645e8cd02cbf29696a95a105a9b9221ab7fd",
     "extinction": "e0dfec49f9c6414be811ee3f2d29663e84b8ebd5f0bbe3747ffb31d1cac07431",
     "code": "d2659ab2c4d164e01a6e28d8c699f4981891e6082024bb653e34556ef3d9a522"
    },
@@ -349,7 +349,7 @@
     "counterpart_id": null,
     "ok": false,
     "code": "TL_NO_COUNTERPART",
-    "message": "该模板在库内没有对应源，Δμ 无对照（不是 0）"
+    "message": "This template has no corresponding source in the database; Δμ has no reference (not 0)"
    },
    "state": "fresh",
    "stale_because": {
@@ -371,8 +371,8 @@
    "inputs_sha256": {
     "manifest": "483600ff37e389cd6fb7d6d3a21be9b0f7cd2195246bf02c2e188ec57754d28c",
     "photometry": "407a17cf74cf3f09d955f73975bf878e2e49b1809d3a3f3acdacf8932adb1ee6",
-    "filter_index": "25ada9ddd278dd3e79e49f3891f865f2d379ef3bc1c800d37ddafc2951f15350",
-    "filter_curves": "fb4353b60a93795e2d589587dc371d586826df3455c9548eefc76f0da577fe89",
+    "filter_index": "df94a49790a3d41f2858477fee5582cccbb2bb05412da01ebeddfad307099b6f",
+    "filter_curves": "2617c29db756cd43f00188eecd56645e8cd02cbf29696a95a105a9b9221ab7fd",
     "extinction": "e0dfec49f9c6414be811ee3f2d29663e84b8ebd5f0bbe3747ffb31d1cac07431",
     "code": "d2659ab2c4d164e01a6e28d8c699f4981891e6082024bb653e34556ef3d9a522"
    },
@@ -380,13 +380,15 @@
    "row_ledger": null,
    "in_domain": {
     "total": 191,
-    "answered": 178,
+    "answered": 176,
     "by_band": {
      "F110W": {
       "n": 2,
-      "ok": 2,
-      "reason": null,
-      "reasons": {}
+      "ok": 0,
+      "reason": "not-on-surface",
+      "reasons": {
+       "not-on-surface": 2
+      }
      },
      "F160W": {
       "n": 2,
@@ -479,7 +481,7 @@
     "counterpart_id": null,
     "ok": false,
     "code": "TL_NO_COUNTERPART",
-    "message": "该模板在库内没有对应源，Δμ 无对照（不是 0）"
+    "message": "This template has no corresponding source in the database; Δμ has no reference (not 0)"
    },
    "state": "fresh",
    "stale_because": {
@@ -501,8 +503,8 @@
    "inputs_sha256": {
     "manifest": "875ae6aee7c4e0850315331f41afe0d13b4ab63427e71475f8d0ba54caffe8b7",
     "photometry": "f14f1baadebf5d0e7f7f8d7a7e8bab93fa676811f267350d4c29776d1b382595",
-    "filter_index": "25ada9ddd278dd3e79e49f3891f865f2d379ef3bc1c800d37ddafc2951f15350",
-    "filter_curves": "fb4353b60a93795e2d589587dc371d586826df3455c9548eefc76f0da577fe89",
+    "filter_index": "df94a49790a3d41f2858477fee5582cccbb2bb05412da01ebeddfad307099b6f",
+    "filter_curves": "2617c29db756cd43f00188eecd56645e8cd02cbf29696a95a105a9b9221ab7fd",
     "extinction": "e0dfec49f9c6414be811ee3f2d29663e84b8ebd5f0bbe3747ffb31d1cac07431",
     "code": "d2659ab2c4d164e01a6e28d8c699f4981891e6082024bb653e34556ef3d9a522"
    },
@@ -680,8 +682,8 @@
     "catalog_source": "transients.gext_distmod",
     "catalog_redshift": 0.176,
     "delta": -0.0055,
-    "cause": "口径项",
-    "detail": "宇宙学距离口径（350 km/s 本征速度项 + CMB 参考系，z_cmb=0.1755621）",
+    "cause": "Methodology term",
+    "detail": "Cosmological-distance methodology (350 km/s peculiar-velocity term+ CMB reference frame, z_cmb=0.1755621）",
     "secondary": []
    },
    "state": "fresh",
@@ -711,8 +713,8 @@
    "inputs_sha256": {
     "manifest": "9abc25f7d46a970baf69fdc58ea7ac90f9c9cb2480613cd989809a2a4491f9ea",
     "photometry": "096210fa227d0811742693f5bfadfd0e3a6798d2496980412eb1a4f7103a6c1f",
-    "filter_index": "25ada9ddd278dd3e79e49f3891f865f2d379ef3bc1c800d37ddafc2951f15350",
-    "filter_curves": "fb4353b60a93795e2d589587dc371d586826df3455c9548eefc76f0da577fe89",
+    "filter_index": "df94a49790a3d41f2858477fee5582cccbb2bb05412da01ebeddfad307099b6f",
+    "filter_curves": "2617c29db756cd43f00188eecd56645e8cd02cbf29696a95a105a9b9221ab7fd",
     "extinction": "e0dfec49f9c6414be811ee3f2d29663e84b8ebd5f0bbe3747ffb31d1cac07431",
     "code": "d2659ab2c4d164e01a6e28d8c699f4981891e6082024bb653e34556ef3d9a522"
    },
@@ -844,12 +846,12 @@
     "catalog_source": "transients.gext_distmod",
     "catalog_redshift": 0.0343,
     "delta": 0.0061,
-    "cause": "z 值不同",
-    "detail": "模板 z=0.0344 vs 库 z=0.0343（Planck18.distmod 差 0.0065 mag）",
+    "cause": "z values differ",
+    "detail": "Template z=0.0344 vs database z=0.0343 (Planck18.distmod differs by 0.0065 mag)",
     "secondary": [
      {
-      "cause": "口径项",
-      "detail": "宇宙学距离口径（350 km/s 本征速度项）"
+      "cause": "Methodology term",
+      "detail": "Cosmological-distance methodology (350 km/s peculiar-velocity term）"
      }
     ]
    },
@@ -873,8 +875,8 @@
    "inputs_sha256": {
     "manifest": "2b67d80191bb3d481dd7a2e093671b59464292325e5e4422c23b919e4b4120c3",
     "photometry": "8496d5c6d6aba359c7eb819fcbd4c7c1ce59e382724fd5f8c29073aabd591208",
-    "filter_index": "25ada9ddd278dd3e79e49f3891f865f2d379ef3bc1c800d37ddafc2951f15350",
-    "filter_curves": "fb4353b60a93795e2d589587dc371d586826df3455c9548eefc76f0da577fe89",
+    "filter_index": "df94a49790a3d41f2858477fee5582cccbb2bb05412da01ebeddfad307099b6f",
+    "filter_curves": "2617c29db756cd43f00188eecd56645e8cd02cbf29696a95a105a9b9221ab7fd",
     "extinction": "e0dfec49f9c6414be811ee3f2d29663e84b8ebd5f0bbe3747ffb31d1cac07431",
     "code": "d2659ab2c4d164e01a6e28d8c699f4981891e6082024bb653e34556ef3d9a522"
    },
@@ -934,12 +936,12 @@
     "catalog_source": "transients.gext_distmod",
     "catalog_redshift": 0.0085,
     "delta": -0.0355,
-    "cause": "距离来源不同",
-    "detail": "引擎 distance.kind=redshift-velocity-field（d_L=37.30 Mpc）vs 库 gext_distmod=Planck18.distmod(z)（反解 37.91 Mpc）",
+    "cause": "Distance sources differ",
+    "detail": "Engine distance.kind=redshift-velocity-field (d_L=37.30 Mpc) vs database gext_distmod=Planck18.distmod(z) (inverted to 37.91 Mpc)",
     "secondary": [
      {
-      "cause": "z 值不同",
-      "detail": "模板 z=0.0087 vs 库 z=0.0085（Planck18.distmod 差 0.0508 mag）"
+      "cause": "z values differ",
+      "detail": "Template z=0.0087 vs database z=0.0085 (Planck18.distmod differs by 0.0508 mag)"
      }
     ]
    },
@@ -963,8 +965,8 @@
    "inputs_sha256": {
     "manifest": "ed9007a3c13c6108f253c500b8826e50062bdb9ccaaf98e62ba9335cba33dcac",
     "photometry": "75974e5a8d4637fbbe79a89c326cd7d1b879ef667b96efd7dc22e1dfccbc5396",
-    "filter_index": "25ada9ddd278dd3e79e49f3891f865f2d379ef3bc1c800d37ddafc2951f15350",
-    "filter_curves": "fb4353b60a93795e2d589587dc371d586826df3455c9548eefc76f0da577fe89",
+    "filter_index": "df94a49790a3d41f2858477fee5582cccbb2bb05412da01ebeddfad307099b6f",
+    "filter_curves": "2617c29db756cd43f00188eecd56645e8cd02cbf29696a95a105a9b9221ab7fd",
     "extinction": "e0dfec49f9c6414be811ee3f2d29663e84b8ebd5f0bbe3747ffb31d1cac07431",
     "code": "d2659ab2c4d164e01a6e28d8c699f4981891e6082024bb653e34556ef3d9a522"
    },
@@ -1081,8 +1083,8 @@
    "inputs_sha256": {
     "manifest": "55add157627633df0c8356972702a2b811a088584f97ecfec1de7213e797c995",
     "photometry": "c198dbc3954ec34966d24d0391050dc79b419aa8a7809e45294035d69ea5d758",
-    "filter_index": "25ada9ddd278dd3e79e49f3891f865f2d379ef3bc1c800d37ddafc2951f15350",
-    "filter_curves": "fb4353b60a93795e2d589587dc371d586826df3455c9548eefc76f0da577fe89",
+    "filter_index": "df94a49790a3d41f2858477fee5582cccbb2bb05412da01ebeddfad307099b6f",
+    "filter_curves": "2617c29db756cd43f00188eecd56645e8cd02cbf29696a95a105a9b9221ab7fd",
     "extinction": "e0dfec49f9c6414be811ee3f2d29663e84b8ebd5f0bbe3747ffb31d1cac07431",
     "code": "d2659ab2c4d164e01a6e28d8c699f4981891e6082024bb653e34556ef3d9a522"
    },
@@ -1200,8 +1202,8 @@
     "catalog_source": "transients.gext_distmod",
     "catalog_redshift": 0.0331,
     "delta": -0.0406,
-    "cause": "口径项",
-    "detail": "宇宙学距离口径（350 km/s 本征速度项 + CMB 参考系，z_cmb=0.0324961）",
+    "cause": "Methodology term",
+    "detail": "Cosmological-distance methodology (350 km/s peculiar-velocity term+ CMB reference frame, z_cmb=0.0324961）",
     "secondary": []
    },
    "state": "fresh",
@@ -1231,8 +1233,8 @@
    "inputs_sha256": {
     "manifest": "55024a0eb981c626bdf7f5f85697ddef2c22e1c1e1acdd15d70ed9b789c17ab0",
     "photometry": "15da5491836e884861dfec9ee8388f22eaa02723705b122465b9778a060f2c35",
-    "filter_index": "25ada9ddd278dd3e79e49f3891f865f2d379ef3bc1c800d37ddafc2951f15350",
-    "filter_curves": "fb4353b60a93795e2d589587dc371d586826df3455c9548eefc76f0da577fe89",
+    "filter_index": "df94a49790a3d41f2858477fee5582cccbb2bb05412da01ebeddfad307099b6f",
+    "filter_curves": "2617c29db756cd43f00188eecd56645e8cd02cbf29696a95a105a9b9221ab7fd",
     "extinction": "e0dfec49f9c6414be811ee3f2d29663e84b8ebd5f0bbe3747ffb31d1cac07431",
     "code": "d2659ab2c4d164e01a6e28d8c699f4981891e6082024bb653e34556ef3d9a522"
    },
@@ -1294,12 +1296,12 @@
     "catalog_source": "transients.gext_distmod",
     "catalog_redshift": 0.06,
     "delta": -0.0344,
-    "cause": "z 值不同",
-    "detail": "模板 z=0.0591 vs 库 z=0.06（Planck18.distmod 差 -0.0342 mag）",
+    "cause": "z values differ",
+    "detail": "Template z=0.0591 vs database z=0.06 (Planck18.distmod differs by -0.0342 mag)",
     "secondary": [
      {
-      "cause": "口径项",
-      "detail": "宇宙学距离口径（350 km/s 本征速度项）"
+      "cause": "Methodology term",
+      "detail": "Cosmological-distance methodology (350 km/s peculiar-velocity term）"
      }
     ]
    },

@@ -161,7 +161,7 @@
 
 | 车道 | 取值 | 示例 | 进 `filters.json`？ |
 |---|---|---|---|
-| 一：光学 / UV / IR | `filters.json` 中已有的波段键 | `r`、`V`、`J` | 是（新波段由维护者另提配置 PR，外部数据 PR 不得修改） |
+| 一：光学 / UV / IR | `filters.json` 中已有的波段键 | `r`、`V`、`J`、`TESS` | 是（新波段由维护者另提配置 PR，外部数据 PR 不得修改） |
 | 二：射电 / 亚毫米 | 「数字 + 单位」串，单位 `Hz`/`kHz`/`MHz`/`GHz`/`THz` | `4.86GHz`、`250GHz` | 否 |
 | 二′：X 射线 | 「数字 + 单位」串，单位 `eV`/`keV`/`MeV`/`GeV`（光子能量） | `10keV` | 否 |
 
@@ -185,7 +185,7 @@
 
 ## 4. `filters.json` / `tags.json`
 
-- `filters.json`：对象，键 = 波段 id；每项必备数值 `wavelength`（埃），可选 `type`、`Vega2AB`、`description`、`extra_data`（含透过率曲线等）。
+- `filters.json`：对象，键 = 波段 id；每项必备数值 `wavelength`（埃），可选 `type`、`Vega2AB`、`description`、`extra_data`（含透过率曲线等）。新增键须采用官方或 SVO 等可复核的响应曲线并记录出处；`TESS` 对应 SVO `TESS/TESS.Red`（2026-12-09 落地）。
 - `tags.json`：数组，元素 `{name, kind, description, color}`；`kind` ∈ `main`/`sub`。
 
 ## 5. 校验
