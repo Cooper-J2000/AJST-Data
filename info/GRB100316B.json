@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB100316B",
-  "alias": [],
-  "ra": 163.5,
-  "dec": -45.483333,
-  "T0": "2010-03-16T08:01:36Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 100316B",
+    "BAT 416103",
+    "Swift 416103"
+  ],
+  "ra": 163.48865,
+  "dec": -45.47244,
+  "T0": "2010-03-16T08:01:36.973480Z",
+  "T0_ref": "external/swift_bat 目录 trigger_time=2010-03-16T08:01:36.973480Z（Swift/BAT trigger 416103）；GCN 10489 原文记 08:01:36 UT，官方 Swift 地面分析页记 TRIGTIME=290419302.592=2010-03-16T08:01:36.97，external/konus_wind 目录 trigger_time=2010-03-16T08:01:36.973Z（亚毫秒一致，有 Swift 取 Swift）；按 §3.2「只差亚秒的 T0→直接改进 T0」默认动作取触发仪器目录亚秒值（不写 T0_offset）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -13,13 +17,15 @@
     "grb"
   ],
   "pos_error": 1.8,
-  "pos_ref": "GCN 10502",
-  "redshift_type": null,
-  "redshift_ref": "GCN 10495",
-  "comment": null,
-  "sub_tag": [],
+  "pos_ref": "GCN 10502（Enhanced Swift-XRT position：RA,Dec=163.48865,-45.47244，radius 1.8″ 90% confidence；方法 Goad+2007/Evans+2009；external/swiftgrbba xrt_ra/dec=163.4885,-45.47236（1.5″）为其目录再录值、备查）",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 10495（VLT/X-shooter 吸收线谱 z=1.180：FeII/AlII/AlIII/FeII/MgII/MgI 共同红移；external/swift_grb 目录 redshift=1.18 type=S、redshift_ref=2010GCN.10495....1V 同值；Selsing+2019 App B.9 同谱确认 z=1.180）",
+  "comment": "审核 2026-12-11，Rusty-Harpoon@Zcode(A)，claim/data PR #1587。身份：Swift/BAT trigger 416103（GCN 10489），触发时刻互证：GCN 10489 原文 08:01:36 UT、官方 Swift 地面分析页 TRIGTIME=290419302.592=2010-03-16T08:01:36.97、XRT 于 08:02:41.1 UT 开始观测＝T0+64.1 s（GCN 10489 原文；external/swiftgrbba xrt_first_obs=64.09 同值）、external/swift_bat trigger_time=2010-03-16T08:01:36.973480Z、external/konus_wind 同刻 08:01:36.973Z（亚毫秒一致，有 Swift 取 Swift）；同日 Swift 另有 100316A/100316C/100316D（02:23:00/08:57:59/12:44:50 UT），本 T0 与另三暴触发无一吻合，bot ETL 时标家族排查通过。定位：原 ra=163.5, dec=-45.483333 为 BAT 位残差（无法精确对应任一原文值：GCN 10489 onboard 163.498,-45.480＝3′ 90%；GCN 10500 ground 163.499,-45.464＝1.4′ 90%；external/swiftgrbba 同 ground 值），而原 pos_error=1.8 系 GCN 10502 XRT enhanced 口径——bot 混搭缺陷；按 §3.1 优先级②升级为 XRT enhanced 位 163.48865,-45.47244（GCN 10502，radius 1.8″ 90% confidence，pos_error_confidence=90 按原文口径）；备查：UVOT refined 位 163.48809,-45.47265（0.52″ 90%，GCN 10508；external/uvot_grb〔Roming+2017 Table 3/SGA〕POS_ERR 0.52 同值；external/swiftgrbba uvot_ra/dec 同值）；本源无已发表文献对应体天测位（Selsing+2019/Piranomonte+2015 均无位置表）→定位按②执行，GCN 级 UVOT 位可否越②见待决①。T0：原 2010-03-16T08:01:36Z，按 §3.2「只差亚秒的 T0→直接改进 T0」取触发仪器目录亚秒值 2010-03-16T08:01:36.973480Z（δ=+0.973480 s，不写 T0_offset）；全表 103 行（原 80＋新增 23，其中 X 射线 10keV 行 12 行不改不删不新增、不参与去重、source 恒空）mjd:=T0+time 重算（UVOT/BA 行本以触发时刻为纪元，§3.8「保 time、重算 mjd」支），行数不变、未改 time 行序不变（GCN 10493 GROND 两行改锚 1044 s 后按新时序重排），旧整秒值留此备查。sub_tag=lgrb：external/swift_bat 目录 t90=3.836±0.426 s（15-350 keV，按目录 t90 判 lgrb）；备查 GCN 10500 T90=3.8±0.5 s（15-350 keV）、external/swift_grb 目录 t90=3.92 s（15-150 keV）、external/konus_wind T100=4.672 s。红移 z=1.18：GCN 10495 VLT/X-shooter 吸收线谱（FeII1608/AlII1670/AlIII1854,1858/FeII2344,2374,2382/MgII2796,2803/MgI2852 共同 z=1.180；Lyman forest 缺失至 ~3200 Å 给上限 z<1.6；intervening 系统 z=1.063），redshift_type=spec；备查并列：Selsing+2019（XS-GRB legacy，App B.9）同谱确认 z=1.180、Piranomonte+2015 宿主 [O II] 发射线 z=1.181、Oates+2015 表 A1 记 z=1.18039、external/swift_grb 目录 z=1.18 type=S（其 redshift_ref=2010GCN.10495....1V）、external/konus_wind z=1.18（z_type=spectroscopic）、external/swift_bat z=1.18（z_ref Vergani GCN 10495）。宿主（host_galaxy 重建）：Piranomonte+2015（MNRAS 452, 3293）在 X-shooter 宿主谱余辉坐标处检出 [O II] λ3727 双线 z=1.181（其表 1 记为该暴宿主星系红移，§4.5 HOST 抽取谱；§4.5/表 3 实值：HOST 谱 SFR[O II]=2.5±0.2 M⊙/yr、12+log(O/H)>8.3〔Ne III/O II〕/>7.9〔M08〕、M91/KK04 ∼8.4（R23 简并双解）、AV∼0、SFR(Hβ)<1.3（恒星吸收改正仅对 Hβ 非忽略、Fcorr∼0.2×10⁻¹⁷；Hα 落 telluric 区未测）；ne 不可测（原文：[O II] 双线未分辨、无法测 H II 区平均电子密度，表 3 ne 列空白）、无恒星质量估值〔表 3 log M* 空白〕）；原文同时说明 continuum 迹线位于余辉坐标南方约 1″、因无深像与差 seeing 无法判定线发射与 continuum 是否同系统（单一活跃区 vs 双近邻系统两可）→歧义留注、不设宿主坐标。原 host_galaxy 块（ra=163.5, dec=-45.46667, z=1.1809, source=Krühler+2015）系误挂并已移除：坐标恰为 external/konus_wind 目录位（163.5, -45.46667，Konus 误差箱中心、非宿主天测位）；Krühler+2015（arXiv 1505.06743）表 1 观测样本全表含 GRB 100316D 而无 GRB 100316B（逐行提取核对）；z=1.1809 不可溯源（与 Oates+2015 表 A1 z=1.18039 相近、疑为誊抄变形，未经证实）——旧值留此备查。alias：GRB 100316B（GCN 10489 subject 原文用名）；BAT 416103（external/swift_bat name_alt 官方目录名）；Swift 416103（external/swift_grb name_alt 官方目录名）。lc 逐行核对（原 80 行＝12 行 X 射线 BA 行＋68 行光学，68 行全部溯源）：①grbLC/Dainotti2024 编译 56 行（white 23＋u 13＋b 2＋Oates 键 v 18）与 grblc 100316B_mag.txt（GitHub SLAC-Gamma-Rays/grbLC，MD5 0b50d87b867c59c4629c8cac5439ad5e）逐值一致：white/b 25 行经 MAST HLSP uvotgrb noc-db 库（MD5 484c9d35b83165eccd8240c32592e065）核为 FILTER≠NORM_TO=U 且 SCALE_FACT=0.244/0.923 的归一化伪星等→按 noc-db 伪星等口径全部 discard=y（系统性问题已在 PR 说明提出）；u 13 行 FILTER=U=NORM_TO、SCALE_FACT=1.000、MAG=18.34−2.5lg(RATE)（Breeveld+2011 u 零点，Vega 系）为真 u 星等→保留、reference 改指 noc-db、补 time_err=窗口半宽（TSTOP−TSTART)/2；v 18 行系 Swift UVOT 团队样本光变库（Roming et al. in prep〔second Swift UVOT GRB afterglow catalogue，即后来 Roming+2017 ApJS 228,13 的前身库〕，Oates+2015 MNRAS 453,4121 §2 56 源光学样本所用），无独立原始发表可溯源→保留并留 provenance，与官方产品交叉核对无 1.6–3.4 mag 级冲突（早期 ~0.2-0.5 mag 级出入见待决③），UVOT=Vega、无银消改正→n；②GCN 直引 5 行：GCN 10489 white FC 141 s 18.36±0.15（=66 s 起点+半曝光，中点锚正确；同一曝光被 GCN 10508 精化值 18.36±0.05 取代→discard=y）、GCN 10493 GROND r/g 924 s（观测起点；原文 first 4 min of total exposures in g'r'→改窗口中点 1044 s、time_err=120 s；AB 原文声明；未银消改正→n；telescope 补 MPG-ESO(2.2m)）、GCN 10494 PROMPT I 34 s（USNO B1 56 星定标、系统未声明→mag_system 留空；非对称误差 +0.16/−0.14 stat±0.20 sys 均值平方和＝0.25 留痕）、GCN 10494 PROMPT R 5664→5700 s（原文 At 95 minutes；+0.33/−0.26 stat±0.28 sys 合成 0.41；USNO B1→系统留空）、GCN 10495 X-shooter 获取图 R 2484 s（USNO-B1.0 定标→系统留空；08:43 UT 为 4×600 s 光谱起点、获取图取于其前→time 照起点；Selsing+2019 表 1 Magacq=18.2 同值互证）；③grbLC 转引行处置：GROND r/g 1080 s 两行（锚系按原文『16 minutes』整分近似推算 08:17:36+120 s）、PROMPT R 5700 s 一行、R 18.2@3684 s 一行（telescope/instrument 系 grbLC 串位误挂 PROMPT/ApogeeAltaU47，3684=4×600 s 光谱中点而非获取图时刻）均与 GCN 直引行同测转引→discard=y；④官方 Swift 地面分析页（swift2010_gnd_ana，https://gcn.gsfc.nasa.gov/notices_s/416103/UVOT/uproduct_lc.txt，MD5 061e8846f65f5cb3327337b662b98aaf）17 行 UVOT 分箱测光/上限：原库 uvw1 883.25 s 19.31±0.42、uvw2 2σ >19.86@808.7 s 两行补 time_err=半窗宽并改指最初出处；其余 15 行未入库→新增（white 5、b 3、u 3、v 2、uvw2 >18.88 2σ@1197.4 s、uvm2 >19.52 2σ@939.75 s；窗口中点/半宽口径，上限行注明 σ 口径）；⑤GCN 10508 UVOT 精化表 8 行全部新增（white fc 141.5 s 18.36±0.05、white 932 s 19.15±0.09、u 403.5 s 18.44±0.10、v 1222 s 18.28±0.46、b 545 s 18.97±0.36、uvw1 883.5 s 18.91±0.36〔原文 marginally〕、uvm2 3σ >18.59@940 s、uvw2 3σ >19.13@896 s；窗口中点/半宽；Vega；未银消改正原文声明→n）——与 gnd_ana 同窗重析值差 0.05-0.20 mag、两版并列保留不去重（§4：GCN 人工核实值优先级高于自动管线页；先例 roming2017 线索卡/GRB090510A）；Roming+2017 image-event 逐曝光库（3″/5″ FITS，242 行）核对：早期行全部被 noc-db/GCN 10508/gnd_ana 历元覆盖、晚期行（>3 d）为 ≥3σ 噪声级或 MAG=99 非探测哨兵、无新历元贡献→不入库（PR 说明留证）。检索留证（2026-12-11）：仓内 gcn/archive 全文检索（subject+body+eventId，源名/触发号 416103）命中 9 篇——8 篇直接涉及本暴（10489/10493/10494/10495/10500/10502/10508/10518，逐篇全文读取）＋GCN 36153 为数字串巧合非本暴；external/rssgrbag 0 命中、external/grbsn_webtool 仅 GRB100316D-SN2010bh（另一暴）；GCN 站另取官方地面分析页 swift2010_gnd_ana 的 416103 UVOT 产品（uproduct_lc.txt/qdp/fits）；SciX（api.scixplorer.org，检索式「GRB 100316B」、100316B 与 full:\"100316B\"）命中 8＋22 篇：8 篇 GCN 级；研究论文级含本暴 6 篇——Oates+2015（MNRAS 453,4121）、Piranomonte+2015（MNRAS 452,3293）、Selsing+2019（A&A 623,A92）、Zafar+2018（MNRAS 479,1542，谱 Av/NH 无逐点测光）、Ror+2025（MNRAS 543,2404，拟合参数无逐点测光）、Krühler+2015（A&A 581,A125，确认不含本源）；另有 Del Vecchio+2016/Shao+2013 等转引级命中；TNS：网站直访 403（反爬），GRB 类非 AT/SN、TNS 不适用。已发表逐点测光全 inventory＝GCN 8 篇＋Roming+2017 noc-db＋gnd_ana 产品＋Oates 样本库，本 PR 新增 23 行已覆盖全部有锚点历元。articles 清理：Bufano+2011（GRB 100316D/SN 2010bh 专文，非本暴）移除。建库说明：本源 lc 由 Dainotti+2024/grbLC 编译＋UKSSDC BA X 射线光变 bot 导入；X 射线 12 行保持原样（time 本以 BAT 触发为纪元）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -77,7 +83,12 @@
         "v": 1.759633027522936
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [
     {
@@ -95,18 +106,38 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
     },
     {
-      "bibtex": "@ARTICLE{2011arXiv11035298B,\n       author = {F. Bufano and S. Benetti and J. Sollerman and E. Pian and G. Cupani},\n       title = {Studying the SN-GRB connection with X-shooter: The GRB 100316D / SN 2010bh case},\n       journal = {Published on Astronomische Nachrichten Vol. 3/2011, page 262-265},\n       year = {2011},\n       doi = {10.1002/asna.201111531},\n       eprint = {1103.5298},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2011arXiv11035298B/abstract},\n}",
-      "name": "Bufano+2011",
-      "source": "bot",
-      "title": "Studying the SN-GRB connection with X-shooter: The GRB 100316D / SN 2010bh case",
-      "url": "https://ui.adsabs.harvard.edu/abs/2011arXiv11035298B/abstract"
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {P. W. A. Roming and T. S. Koch and S. R. Oates and B. L. Porterfield and A. J. Bayless and A. A. Breeveld and C. Gronwall and N. P. M. Kuin and M. J. Page and M. de Pasquale and M. H. Siegel and C. A. Swenson and J. M. Tobler},\n       title = {A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution},\n       journal = {ApJS 228 13 (2017)},\n       year = {2017},\n       doi = {10.3847/1538-4365/228/2/13},\n       eprint = {1701.03713},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2017ApJS..228...13R/abstract},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Oates+2015",
+      "url": "https://doi.org/10.1093/mnras/stv1956",
+      "title": "Exploring the canonical behaviour of long gamma-ray bursts using an intrinsic multi-wavelength afterglow correlation",
+      "bibtex": "@ARTICLE{2015MNRAS.453.4121O,\n       author = {S. R. Oates and J. L. Racusin and M. De Pasquale and M. J. Page and A. J. Castro-Tirado and J. Gorosabel and P. J. Smith and A. A. Breeveld and N. P. M. Kuin},\n       title = {Exploring the canonical behaviour of long gamma-ray bursts using an intrinsic multi-wavelength afterglow correlation},\n       journal = {MNRAS 453 4121 (2015)},\n       year = {2015},\n       doi = {10.1093/mnras/stv1956},\n       eprint = {1508.06567},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2015MNRAS.453.4121O/abstract},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Selsing+2019",
+      "url": "https://doi.org/10.1051/0004-6361/201832835",
+      "title": "The X-shooter GRB afterglow legacy sample (XS-GRB)",
+      "bibtex": "@ARTICLE{2019A&A...623A..92S,\n       author = {J. Selsing and D. Malesani and P. Goldoni and J. P. U. Fynbo and T. Krühler and L. A. Antonelli and M. Arabsalmani and J. Bolmer and Z. Cano and L. Christensen and S. Covino and P. D'Avanzo and V. D'Elia and A. De Cia and A. de Ugarte Postigo and H. Flores and M. Friis and A. Gomboc and J. Greiner and P. Groot and F. Hammer and O. E. Hartoog and K. E. Heintz and J. Hjorth and P. Jakobsson and J. Japelj and D. A. Kann and L. Kaper and C. Ledoux and G. Leloudas and A. J. Levan and E. Maiorano and A. Melandri and B. Milvang-Jensen and E. Palazzi and J. T. Palmerio and D. A. Perley and E. Pian and S. Piranomonte and G. Pugliese and R. Sánchez-Ramírez and S. Savaglio and P. Schady and S. Schulze and J. Sollerman and M. Sparre and G. Tagliaferri and N. R. Tanvir and C. C. Thöne and S. D. Vergani and P. Vreeswijk and D. Watson and K. Wiersema and R. Wijers and D. Xu and T. Zafar},\n       title = {The X-shooter GRB afterglow legacy sample (XS-GRB)},\n       journal = {A&A 623 A92 (2019)},\n       year = {2019},\n       doi = {10.1051/0004-6361/201832835},\n       eprint = {1802.07727},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019A%26A...623A..92S/abstract},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Piranomonte+2015",
+      "url": "https://doi.org/10.1093/mnras/stv1569",
+      "title": "GRB host galaxies with VLT/X-Shooter: properties at 0.8 < z < 1.3",
+      "bibtex": "@ARTICLE{2015MNRAS.452.3293P,\n       author = {S. Piranomonte and J. Japelj and S. D. Vergani and S. Savaglio and E. Palazzi and S. Covino and H. Flores and P. Goldoni and G. Cupani and T. Krühler and F. Mannucci and F. Onori and A. Rossi and V. D'Elia and E. Pian and P. D'Avanzo and A. Gomboc and F. Hammer and S. Randich and F. Fiore and L. Stella and G. Tagliaferri},\n       title = {GRB host galaxies with VLT/X-Shooter: properties at 0.8 $<$ z $<$ 1.3},\n       journal = {MNRAS 452 3293 (2015)},\n       year = {2015},\n       doi = {10.1093/mnras/stv1569},\n       eprint = {1506.07791},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2015MNRAS.452.3293P/abstract},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
-    "comment": "Krühler+2015: The CDS table gives z=1.1809 but does not specify the measurement method; redshift_type is deliberately null. Coordinates are J2000 eq_FK5 positions from Simbad via the CDS/VizieR table, not new astrometry measured by this paper. The paper states that fluxes, spectra, and photometry are corrected for Galactic foreground reddening; incidental AB magnitudes therefore have gext_corr=true.\nKrühler+2015: Source access: CDS/VizieR J/A+A/581/A125 plus arXiv HTML for paper-only values and appendices; the A&A full-text route returned 403.\nMerged-field decision: host coordinates taken from Krühler+2015 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Krühler+2015 according to the recency/method priority rule.",
-    "dec": -45.46667,
-    "ra": 163.5,
-    "redshift": 1.1809,
-    "source": "Krühler+2015"
+    "redshift": 1.181,
+    "redshift_type": "spec",
+    "comment": "Piranomonte+2015（MNRAS 452, 3293，DOI 10.1093/mnras/stv1569）§4.5：X-shooter 宿主谱在余辉坐标处检出 [O II] λ3727 双线（-profile 跨 >450 km/s、不对称）z=1.181，其表 1 记为该暴宿主星系红移（HOST 抽取谱口径，含 [O III]；HOST 谱 SFR[O II]=2.5±0.2 M☉/yr、12+log(O/H)>8.3〔Ne III/O II〕/>7.9〔M08〕（§4.5 与表 3）；ne 不可测（原文：[O II] 双线未分辨、无法测 H II 区平均电子密度，表 3 ne 列空白）、无恒星质量估值〔表 3 log M* 空白〕）；原文并记 continuum 迹线位于余辉坐标南方约 1″、因无深像与差 seeing 无法判定线发射与 continuum 是否同系统（单一活跃区 vs 双近邻系统两可）→歧义留注。本对象不设宿主坐标：无已发表宿主天测位。旧块（ra=163.5, dec=-45.46667, z=1.1809, source=Krühler+2015）系误挂已移除：坐标=external/konus_wind 目录位（Konus 误差箱中心非宿主位）；Krühler+2015 样本不含本源（含 GRB 100316D）；z=1.1809 不可溯源。",
+    "source": "Piranomonte+2015"
   }
 }
