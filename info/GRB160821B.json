@@ -1,28 +1,34 @@
 {
   "transient_id": "GRB160821B",
-  "alias": [],
-  "ra": 279.9875,
-  "dec": 62.4,
-  "T0": "2016-08-21T22:29:13.330000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 160821B",
+    "BAT 709357",
+    "GRB160821937",
+    "GRB 160821.937",
+    "bn160821937"
+  ],
+  "ra": 279.977333,
+  "dec": 62.391764,
+  "T0": "2016-08-21T22:29:13.303140Z",
+  "T0_ref": "swift_bat 目录 trigger_time=2016-08-21T22:29:13.303140Z（trigger 709357）；GCN 19833（BAT 触发 22:29:13 UT）；fermi_gbm 目录 22:29:13.333Z 与之亚秒矛盾，多仪器触发取 Swift",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
-  "redshift": 0.16,
+  "Trigger_Instrument": "Swift/BAT+Fermi/GBM",
+  "redshift": 0.1616,
   "tag": [
     "grb",
     "kilonova"
   ],
-  "pos_error": 2.5,
-  "pos_ref": "GCN 19833",
-  "redshift_type": null,
-  "redshift_ref": "GCN 19846",
-  "comment": "2026-11-04 SciX 补充：Rastinejad+2025 统一建模样本，加 kilonova 标签与文献（仅元数据）。\n2026-11-04 SciX 补充：Rastinejad+2025 统一建模样本，加 kilonova 标签与文献（仅元数据）。\n2026-11-04 SciX 补充：Rastinejad+2025 统一建模样本，加 kilonova 标签与文献（仅元数据）。",
+  "pos_error": 0.04,
+  "pos_ref": "Troja+2019；DOI 10.1093/mnras/stz2255（光学对应体天体测量位 R.A.18:39:54.56 Dec.+62:23:30.35，1σ=0.04″）",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Lamb+2019；DOI 10.3847/1538-4357/ab38bb（WHT/ACAM 宿主谱 z=0.1616±0.0002）",
+  "comment": "【身份链】GRB160821B＝Swift/BAT trigger 709357（GCN 19833 触发通告：At 22:29:13 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 160821B (trigger=709357)）＋Fermi/GBM trigger 493511357/160821937（GCN 19843：At 22:29:13.33 UT ... triggered ... which was also detected by the Swift/BAT）；目录互证：external/swift_bat（name_alt=BAT 709357）、external/fermi_gbm（name_alt=GRB160821937/GRB 160821.937/bn160821937）、external/swiftgrbba（target_id=709357）、external/mpe_greiner 均命中同一事件；别名 BAT 709357、GRB160821937、GRB 160821.937、bn160821937 分别取自 swift_bat/fermi_gbm 目录 name_alt（官方目录出处），GRB 160821B 为 GCN 19833 原文用名。\n\n【T0】T0=2016-08-21T22:29:13.303140Z：Swift/BAT 与 Fermi/GBM 双仪器触发（GCN 19833/19843、swift_bat/fermi_gbm 目录均登记为触发），两触发仪器目录亚秒矛盾（swift_bat trigger_time=2016-08-21T22:29:13.303140Z vs fermi_gbm 2016-08-21T22:29:13.333Z，差 29.9 ms），按契约「有 Swift 取 Swift」取 swift_bat 目录值；GCN 19833 整秒 22:29:13 UT、GCN 19843 22:29:13.33 UT 均互证。原值 2016-08-21T22:29:13.330000Z（fermi_gbm 口径）留此备查；δ=T0_new−T0_old=−0.02686 s，全表 mjd := 新 T0 + time（time 与其余列不动，本源无 X 射线行）。T0_offset 不写（无证据表明真实爆发时刻相对自动触发偏移 >1 s）。\n\n【定位】ra/dec=279.977333,62.391764 取 Troja+2019（MNRAS 489, 2104, DOI 10.1093/mnras/stz2255）光学对应体天体测量位：「Its position, determined from the optical frames, is R.A. (J2000) = 18:39:54.56, Dec (J2000) = +62:23:30.35 with a 1σ uncertainty of 0.04″」→pos_error=0.04″、pos_error_confidence=1sigma（原文明示）。按 2026-11-30 裁定，已发表文献光学对应体坐标优先于 XRT 增强位。旧值 ra/dec=279.9875,62.4（external/mpe_greiner 目录粗位残留，pos_error=2.5″ 曾挂 GCN 19833 口径）留此备查；并列备查：XRT 增强位 279.97653,+62.39129（±2.5″，90%，GCN 19837；swiftgrbba 快照 279.97621,+62.39144 ±2.2″）、NOT 光学位 18:39:54.56,+62:23:30.5（±0.2″，GCN 19834）、VLA 射电位 18:39:54.56,+62:23:30.3（±0.3″，GCN 19854）——与本案一致。候选宿主：亮面向旋涡星系，余辉距其中心 5.7″（≈16.4 kpc，Troja+2019；GCN 19834 称 5.5″、R~19.2），WHT/ACAM 谱线定 z（GCN 19846 provisional 0.16；Troja+2019 DCT z=0.1613±0.0004；Lamb+2019 WHT/ACAM z=0.1616±0.0002，取 VoR 精度更高者为 redshift）；GCN 19846 明言 cannot rule out a chance alignment → 按契约仅候选、不建 host_galaxy，候选项留此。\n\n【红移】redshift=0.1616±0.0002（spec-host，Lamb+2019 WHT/ACAM 宿主谱 Hα/Hβ/[S II]/[O III]，DOI 10.3847/1538-4357/ab38bb）；原值 0.16（GCN 19846 provisional）与 Troja+2019 DCT 0.1613±0.0004、GCN 20222 假设值 0.162 并列备查。\n\n【分类】tag=grb+kilonova：sGRB（BAT T90=0.48±0.07 s，15-350 keV，GCN 19844/swift_bat 目录；GBM T90=1.088±0.977 s，50-300 keV，fermi_gbm 目录），按 swift_bat 目录 t90=0.48 s 判 sgrb；kilonova：Lamb+2019「A Reverse Shock, a Refreshed Shock, and a Well-sampled Kilonova」、Troja+2019 余辉+千新星证认（Rastinejad+2025 统一建模样本亦收录）。\n\n【lc 逐行核对】2026-12-11 Rusty-Harpoon@Zcode(A)：\n(1) MASTER 7 行（GCN 19838）：确认为 5σ 极限（upperlimit=y 维持），time_err 补半曝光，mag_system 撤 Vega（原文未声明系统），无银消改正声明→n；补 E 管（P|）3 行极限与 west 管 coadd 行（18.7，原文给 mean=22:33:01 UT）。\n(2) Swift/UVOT GCN 19839/19833 8 行：time 由「bot 按 GBM 整秒 T0 平移的曝光起点」改回 GCN 窗口中点并补半宽；mag_system 补 Vega（GCN 原文「UVOT photometric system (Breeveld et al. 2011)」）；未银消改正（GCN 原文明示 E(B-V)=0.05）→n；补漏收的 u 联合曝光行（>20.6）；GCN 19833 初报白光 ~19.6 与 GCN 19839 white_FC >21.1 同曝光，初报置 discard。\n(3) SwiftBA（Dainotti2024;BurstAnalyser）33 行：逐值比对 UKSSDC Burst Analyser 官方 qdp 产品（swift.ac.uk/burst_analyser/00709357/，2026-12-11 下载）：数值=AB（BA 通量密度 Fν 按 3631 Jy 零点换算），原导入 mag_system=Vega 系已知 AB/Vega 误标（提示词 §3.11 家族），全部改 AB；upperlimit 标志与 BA _UL/检出文件逐一吻合；time 与 BA 产品逐位一致（证明 BA 时标本以 BAT 触发为纪元）；time_err 补 BA 半曝光；BA 文档明示 UVOT 通量未作银消改正→n；改 mag_system 后派生消光列全部清空待重算。\n(4) Lamb+2019（ApJ 883,48，VoR+IOP 机读表）29 行：数值/Δt/texp/滤镜逐行核对一致；表注明示「Magnitudes corrected for Galactic foreground extinction according to AV=0.118 (Schlafly & Finkbeiner 2011)」→Gext_corr 全部 n→y（派生列清空）；time_err 补 texp/2；Table 1 30 行中库内原缺 Keck/MOSFIRE Ks 行（4.3 d，Kasliwal+2017 原始发表值，以 Kasliwal 为最初出处新入 3 行含后两历元 3σ 上限）；Table 3 补 VLA 9.8 GHz 两行。\n(5) Troja+2019（MNRAS 489,2104；VoR 被 OUP 反爬拦截未通读、erratum MNRAS 490,4367 亦不可达，按 arXiv v3 表 1 三方交叉取值并登记 unverified.tsv）补 33 行（光学/NIR 30 行＋射电 3 行，含 GTC/CIRCE JHK 上限、10 d 历元 GTC 上限、VLA C/X 波段重处理值；UVOT 两行与 GCN 19839 为同曝光不同星等系统换算值（Vega >21.1/>20.4 ↔ AB >21.9/>21.4），数值不同、不重录理由＝AB 系表征已由 SwiftBA 官方产品在库覆盖（white 22.18±0.55 检出、u 21.99 UL）；HST 参考模板历元非余辉测光不入库）；与 Lamb+2019 同曝光独立定标的数值差异（0.1-0.4 mag 级）逐行如实并录；X 射线行不入库。\n(6) GCN 19847 初报 GTC R=22.40±0.06 与 GCN 20222 HST F606W 初报 ~25.8（2 行）按 §3.4 置 discard（同测量的文献终定标已入库）；VLA/AMI 射电行数值核对一致（GCN 19854/19898），VLA 两行时间锚改窗口中点/原文起始。\n(7) 检索留证（2026-12-11）：gcn/archive 全文检索「160821B」命中 13 篇（19833/19834/19837/19838/19839/19841/19843/19844/19846/19847/19854/19898/20222，全部通读，测光已按上述入库）；external/rssgrbag（射电余辉 140 行）无本源记录；external/grbsn_webtool/SourceData 无本源目录；SciX 检索「GRB 160821B」命中 39 篇，逐一判读：含测光表的仅 Lamb+2019（T1/T3 已入库）、Troja+2019（表 1 已入库）、Kasliwal+2017（Keck Ks 三历元已入库）、Acciari+2021 MAGIC（仅 VHE 积分流量上限，非 Fν 测光，不入库）、Ghosh+2025（转引 Acciari 数据建模，无新表），其余为理论/建模文献；本 PR 共新增 43 行。\n\n【光度检索检索式与日期】SciX api.scixplorer.org/v1/search/query q=\"GRB 160821B\"（2026-12-11，39 命中）；GCN 全文检索 grep -rl \"160821B\"（2026-12-11，13 命中）。",
   "sub_tag": [
     "sgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "1sigma",
   "extra_data": {
     "params": {
       "alpha": {
@@ -66,7 +72,12 @@
         "v": 0.9379310344827587
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [
     {
