@@ -1,29 +1,48 @@
 {
   "transient_id": "GRB250507A",
-  "alias": [],
-  "ra": 183.0647,
-  "dec": -23.5883,
-  "T0": "2025-05-07T06:34:45Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 250507A",
+    "sb25050703"
+  ],
+  "ra": 183.06416,
+  "dec": -23.5888,
+  "T0": "2025-05-07T06:34:45.17Z",
+  "T0_ref": "GCN 40374（SVOM/ECLAIRs 触发通告）Tb=2025-05-07T06:34:45.17 UTC；external/swiftgrbba trigger_time=2025-05-07T06:34:45.170Z（trigger_obs=SVOM）同值互证；仓内无 SVOM/ECLAIRs 触发仪器目录快照，按①级通告亚秒原值照录",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "SVOM/VT",
+  "Trigger_Instrument": "SVOM/ECLAIRs",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 4.2,
   "pos_ref": "GCN 40389",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "2026-12-11 Rusty-Harpoon@Zcode(A) 审核。定位：旧值 ra=183.0647、dec=-23.5883 实为 EP-FXT 位（GCN 40385，10″ 半径 90% C.L.），bot 误挂 GCN 40389 的 4.2″ 误差；现改 Swift-XRT refined 位（GCN 40389：RA=183.06416、Dec=-23.5888，4.2″ 半径 90% 置信→pos_error_confidence=90）；层级备查：ECLAIRs 位（GCN 40374：182.990、-23.615，7.5′/90%）→ MXT 精化位（GCN 40381：183.066、-23.5928，37″/90%）→ EP-FXT（GCN 40385）→ Swift-XRT refined（现值）；external/swiftgrbba xrt_ra=183.06417、xrt_dec=-23.58878 与现值一致。T0：原 2025-05-07T06:34:45Z（整秒）→ 06:34:45.17Z（GCN 40374 触发通告 Tb 亚秒照录；external/swiftgrbba trigger_time=2025-05-07T06:34:45.170Z 同值互证），δ=+0.17 s，lc 全表 9 行 time 不动、mjd:=T0+time 重算；SVOM Real-time System 论文（arXiv 2604.24265 表 2）列 06:34:52（整秒，差 +6.83 s，疑为告警/接收时刻口径），按 §3.8 锚定优先级取触发仪器官方通告原值、其值并列备查；亚秒差未写 T0_offset。Trigger_Instrument SVOM/VT→SVOM/ECLAIRs（VT 为随动光学望远镜非触发仪器，GCN 40374）。分类：GCN 40374 通告标题 'SVOM detection of a long burst'→sub_tag=lgrb；仓内无 SVOM 触发仪器目录 T90；GBM/Konus/BAT/LAT 快照按时刻就近匹配 ±300 s 均无该触发（无 Swift 触发，Swift-XRT 系 ToO 观测 obsid 00019769）。红移：无实测值；Li+2026（RAA 26, 104025）表 1 的 0.153 为 VT_R 上限中点时刻（h）而非红移；Cordier+2025（A&A, doi 10.1051/0004-6361/202556580）仅提其为 high-z 候选（高消光/光学暗不能排除），无实测 z。alias 证据串：GRB 250507A（GCN 40374 原文用名）、sb25050703（GCN 40374 原文 'SVOM burst-id sb25050703'）。测光检索（2026-12-11）：仓内 gcn/archive 46,198 篇全文扫描命中 GRB 250507A 10 篇（40374/40376/40379/40380/40381/40385/40389/40400/40413/40414，另 3 篇为同日他源 GRB 250507B 防混淆），其中含测光上限的 6 篇（40376/40379/40380/40400/40413/40414）；external：rssgrbag 0、grbsn_webtool 0、swiftgrbba 与 mpe_greiner 各 1（仅目录参数非测光）、swift_xrt_live/uvot_grb 0；SciX（q=GRB 250507A / 250507A / sb25050703）命中 9 条=上述 GCN 通告，无独立研究论文（Li+2026 表 1 第 21 行 VT_R>22.7@0.153 h 为 GCN 40379 同一测量转引，未另入库）；GCN 站覆盖经 archive 快照（至 GCN 46319）核齐 10 篇；TNS 不适用（无 AT/SN 命名，API 无凭据 403）；结论：补 GCN 40400 KAIT 上限 1 行（band=G），其余 8 行逐行修正时间锚并署名。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Li+2026",
+      "url": "https://doi.org/10.1088/1674-4527/ae75cd",
+      "title": "SVOM/VT: Overview of Data Processing and GRB Identifications with X-band Data",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
