@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB121202A",
-  "alias": [],
-  "ra": 256.79,
-  "dec": 23.942,
-  "T0": "2012-12-02T04:20:05Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 121202A",
+    "BAT 540255",
+    "GRB121202181"
+  ],
+  "ra": 256.79689,
+  "dec": 23.94818,
+  "T0": "2012-12-02T04:20:05.038260Z",
+  "T0_ref": "GCN 14032（Swift/BAT trigger 540255：2012-12-02T04:20:05 UT）；GCN Report 407.1 原文 At 04:20:05 UT 同值互证；GCN 14037 同 trigger #540255 事件身份互证（该文未复述触发时刻）；亚秒照录触发仪器目录 external/swift_bat trigger_time=2012-12-02T04:20:05.038260Z（§3.2 只差亚秒直接改进 T0，不写 T0_offset）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +20,19 @@
   "pos_ref": "GCN 14038",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-11，Rusty-Harpoon@Zcode(A)，PR #1616。定位：原值 ra=256.79, dec=23.942 系 Swift/BAT refined 地面位（GCN 14037，1.2′ 90% containment），而原 pos_error=1.4″、pos_ref=GCN 14038 实为 XRT enhanced 误差口径——原坐标与误差不属同一出处；现按 §3.1 优先级②统一升级为 GCN 14038 XRT enhanced 天测位 RA=256.79689, Dec=+23.94818（radius 1.4″, 90% confidence；旧坐标留此备查；GCN Report 407.1 Table 1 同值并列且称 best Swift position）；swift_xrt_live 在线快照 256.79684,+23.94815（2.0″）备查，仓内 GCN 优先；UVOT/TAROT 均未探测到光学对应体，无优先级①文献天测位可用；pos_error_confidence=90 按 GCN 14038 原文 radius, 90% confidence。T0：GCN 14032 报 Swift/BAT trigger 540255 于 04:20:05 UT 触发，整秒值 2012-12-02T04:20:05Z 与触发仪器一致；亚秒照录触发仪器目录 external/swift_bat trigger_time=2012-12-02T04:20:05.038260Z（§3.2 只差亚秒直接改进 T0，不写 T0_offset；swift_grb 目录 04:20:05Z、swiftgrbba 04:20:05.000Z 整秒互证）；Fermi GBM 于 04:20:09.172Z 自行触发（GCN 14039，external/fermi_gbm trigger_time），T0 未取 GBM 值（bot ETL 时标家族逐项排查通过：T0 即触发仪器自家触发时刻，与同日其他事件触发时刻无一吻合）；T0_offset 无 >1 s 证据。lc 全表 53 行均为 10keV X 射线行（UKSSDC Burst Analyser），按 §3.3/§3.8 不改不删不新增、不参与去重，T0 改动后仅 mjd := T0+time 重算（BA time 本以 BAT 触发为纪元故保 time 算 mjd，全表整体平移 δ=+0.038260 s，行数行序与其余列不动，source 恒空）。sub_tag=lgrb：external/swift_bat 目录 t90=19.536±1.492 s（15-350 keV，按目录 t90 判 lgrb）；GCN 14037 T90=20.1±1.9 s、GCN 14039 GBM T90=17.7±1.7 s 同分类互证。alias：GRB 121202A（GCN 14032 subject 原文用名）；BAT 540255（external/swift_bat name_alt 官方目录名）；GRB121202181（external/fermi_gbm 目录 name_alt，GCN 14039 原文 trigger 121202181）。红移：无任何测量（无光学对应体、无光谱），保持 null。新增光学行 11 行（均为上限，时间锚为相对 BAT 触发时长，窗口中点/半宽为约定口径§3.8）：TAROT Calern 3 行 R 上限（GCN 14033：单帧 275-305 s R>14.9，coadd 275-1419 s R>16.2、1633-2578 s R>16.9，单帧与 coadd 系不同叠加深度测量并存均保留；原文 not corrected for galactic dust extinction→Gext_corr=n，R 波段银消约 0.1 mag（GCN 14033 引 Schlegel+1998）；USNO-B1 定标、原文未声明星等系统→mag_system 置空）；Swift/UVOT 8 行上限（GCN 14041：white_FC 2828-2978 s >20.3、white 2828-5033 s >21.0、v 3808-16147 s >20.2、b 3192-22680 s >20.9、u 2987-28451 s >21.2、w1 4218-27811 s >21.4、m2 4012-26905 s >21.5、w2 3603-31934 s >21.2；GCN 14034 初报 FC typical ~19.6 属同一 white_FC 曝光初值、被 GCN 14041 定值 >20.3 取代，不另立行；UVOT photometric system（GCN 14041 引 Breeveld+2011）=Vega；原文未做银消改正 E(B-V)=0.05→Gext_corr=n）。检索留证（2026-12-11）：仓内 gcn/archive 全文命中 9 篇（14032/14033/14034/14036/14037/14038/14039/14040/14041）并逐篇读文，含测光值 2 篇（14033 TAROT、14041 UVOT，均入上限行）；external/rssgrbag 0 行、external/grbsn_webtool 无本源事件、external/uvot_grb 无本源记录；SciX（api.scixplorer.org）元数据检索 q=GRB 121202A 命中 9 条＝8 篇 GCN Circular＋1 篇 GCN Report 407.1（Oates+2013 Swift 团队官方观测报告：Table 3 与 GCN 14041 同值、Table 1 位置同 GCN 14037/14038，已下载核对 gcn.gsfc.nasa.gov/reports/report_407_1.pdf），全文检索 q=full:GRB 121202A 同 9 条，q=540255 与 q=376114812 无相关命中（后者仅 GCN 14039）；TNS 不适用（2012 年 Swift 暴，无 TNS 条目）。结论：文献与 GCN 层面无已发表光学探测，本 PR 新增 11 行上限，X 射线行 53 行不变。articles[]：空——本次仅使用 GCN Circular/Report 与官方目录快照，未引用任何研究论文正文数据。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
