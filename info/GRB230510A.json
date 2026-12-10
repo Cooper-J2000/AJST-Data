@@ -1,22 +1,22 @@
 {
   "transient_id": "GRB230510A",
   "alias": [],
-  "ra": 318.1314,
-  "dec": 34.4424,
-  "T0": "2023-05-10T12:04:06Z",
-  "T0_ref": null,
+  "ra": 318.136958,
+  "dec": 34.443219,
+  "T0": "2023-05-10T12:06:28Z",
+  "T0_ref": "GCN 33752",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": 2.2,
-  "pos_ref": "GCN 33756",
+  "pos_error": 0.5,
+  "pos_ref": "GCN 33761",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "身份：Swift/BAT 触发（trigger=1167973，GCN 33752），Fermi/GBM 同源（trigger 705413051/230510503，GCN 33751/33766），CALET/CGBM、GRBAlpha 亦探测（GCN 33762/33794）。T0：原库为 12:04:06Z（Fermi/GBM 触发时刻），按 §3.2「多触发仪器有 Swift 则用 Swift」改为 Swift/BAT 触发时刻 12:06:28Z（GCN 33752）；Fermi 值 12:04:06.93Z（GCN 33751/33766）备查，两者相差 141.07 s，lc 全表 mjd 已按新 T0 重算（原 mjd 系按 Fermi 历元换算）。定位：原库 ra=318.1314/dec=34.4424（GCN 33752 XRT 初始位）配 pos_error=2.2（GCN 33756 增强位误差），两者本不配套；按 §3.1 优先级改用已发表光学对应体坐标（NEXT-0.6m，GCN 33761：RA 21:12:32.87、Dec +34:26:35.59，误差 ~0.5 arcsec）。原 XRT 增强位 318.13672/+34.44306（2.2 arcsec，90%，GCN 33756）、BAT 地面位 318.138/34.430（1.0 arcmin，90%，GCN 33880）备查；GCN 33761 未标注置信水平，pos_error_confidence 留空。红移：未测得，无文献值。sub_tag=lgrb：GCN 33762/33794 明称 long (GRB)，BAT t90=178.4±6.9 s（15–350 keV，GCN 33880）> 50 s，按目录/通告 t90 与原文分类判 lgrb。测光检索（2026-12-08）：仓内 gcn/archive 不在快照中（改查 GCN 站），external/ 各目录（swift_bat/swiftgrbba/mpe_greiner/fermi_gbm/swift_xrt_live/uvot_grb/rssgrbag/grbsn_webtool）均无测光表（仅目录级参数）；GCN 站命中 14 篇通告（33751–33794、33880，逐篇打开），其中含光学测光/上限的 5 篇（33761/33764/33774/33776/33777/33790）已逐行核对入库；ADS/SciX API（token 实测可用）全文检索「230510A/GRB 230510A/GRB230510A」共命中 18 篇：14 篇 GCN + 4 篇研究文章（Rhodes+2026 arXiv:2608.13697 AMI-LA 目录、Dafcikova+2026 ApJS 286 45 GRBAlpha 目录、Tiwari+2026 arXiv:2609.00684 X 射线耀发、Guépin+2025 arXiv:2511.10332 EUSO-SPB2），逐篇实取全文核对：仅 Rhodes+2026 在线目录给 1 行 15.5 GHz 非探测上限（已入库），其余 3 篇不含本源可用测光（EUSO-SPB2 为中微子上限、Tiwari+2026 为 X 射线耀发参数、GRBAlpha 目录 PDF 实测未含该源逐行数据）；arXiv API 检索「230510A」0 篇；TNS 站 403 不可达（本源为 GRB，TNS 非必需）。无研究文章给出红移。GCN 33752 曾疑与 IGR J21117+3427 成协，XRT 定位距其 9 arcmin 外，确证为新 GRB（GCN 33752 原文）。",
   "sub_tag": [
     "lgrb"
   ],
@@ -26,8 +26,20 @@
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）；2026-12-08 审核改为 Swift/BAT 触发时刻 12:06:28Z（GCN 33752），原值 12:04:06Z（Fermi/GBM）留档于 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(R)",
+      "date": "2026-12-08"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Rhodes+2026",
+      "url": "https://arxiv.org/abs/2608.13697",
+      "title": "The second Arcminute Microkelvin Imager - Large Array Gamma-ray burst radio afterglow catalog",
+      "source": "Rusty-Harpoon@Zcode(R)"
+    }
+  ],
   "host_galaxy": null
 }
