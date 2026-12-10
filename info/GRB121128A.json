@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB121128A",
-  "alias": [],
-  "ra": 300.583333,
-  "dec": 54.316667,
-  "T0": "2012-11-28T05:05:53.307000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 121128A",
+    "Swift 539866",
+    "BAT 539866",
+    "GRB 121128.212"
+  ],
+  "ra": 300.60001,
+  "dec": 54.29971,
+  "T0": "2012-11-28T05:05:37.212960Z",
+  "T0_ref": "external/swift_bat 目录 trigger_time=2012-11-28T05:05:37.212960Z（trigger 539866）；GCN 14007 原文 At 05:05:37 UT",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -14,14 +19,14 @@
   ],
   "pos_error": 1.7,
   "pos_ref": "GCN 14015",
-  "redshift_type": null,
+  "redshift_type": "spec",
   "redshift_ref": "GCN 14009",
-  "comment": null,
+  "comment": "定位改用 Swift-XRT enhanced 位（GCN 14015）：ra/dec 300.583333/54.316667（旧值＝BAT on-board 位，GCN 14007）→ 300.60001/+54.29971，pos_error=1.7″（原文「90% containment」→ pos_error_confidence=90）；GCN 14017 UVOT 精化位 300.60000/+54.29974（0.50″ 90%）备查；未见已发表文献给出更优光学对应体天体测量位。T0 改锚：原 T0=2012-11-28T05:05:53.307000Z 实为 Konus-Wind 触发时刻（GCN 14010「triggered Konus-Wind at T0=18353.307s UT (05:05:53.307)」，bot ETL 错取伴测仪器触发），触发仪器为 Swift/BAT（trigger 539866，GCN 14007 原文 At 05:05:37 UT）；现取 external/swift_bat 目录 trigger_time=2012-11-28T05:05:37.212960Z（与通告差 0.213 s<1 s），δ=T0_new−T0_old=−16.094040 s。行级对齐（§3.3/§3.8）：① 10keV 行 126 行（UKSSDC Burst Analyser，本以 BAT 触发为纪元；已对官方 xrt_flux_*.qdp 逐值核对一致，source 恒空）＋grbLC/Dainotti2024 相对时长行 127 行（Oates 21＋BurstAnalyser 78＋Dainotti;GCN 28）保 time、重算 mjd；② GCN 行 37 行中 7 行（14007/14018/14023×3/14043×2）保 mjd、平移 time，其余 30 行（14008/14013/14017×7/14019×2/14024/14201×5/14255/14256×12）重锚并重算 mjd。红移 z=2.2 为 Gemini/North GMOS 吸收线谱红移（GCN 14009）→ redshift_type=spec。sub_tag=lgrb 依据：Swift/BAT 目录 t90=23.428±1.650 s（15–350 keV，external/swift_bat）；GCN 14010 亦称 long-duration soft GRB；Fermi/GBM 目录 t90=17.3443 s 同向。别名出处：GRB 121128A（GCN 14007 原文用名）；Swift 539866、BAT 539866（external/swift_grb、external/swift_bat 的 name_alt，官方目录）；GRB 121128.212（external/fermi_gbm 的 name_alt，GBM 官方目录命名）。UVOT 行星等系统：GCN 14017 表明示「UVOT photometric system (Breeveld et al. 2011)」=Vega；grbLC BurstAnalyser 块经官方 uvot/*.qdp 通量逐值核对为 AB 星等（grbLC system=Vega 系误标），已改 mag_system=AB，其中与 GCN 14017 同曝光的 white/u/b 三行弃（保留原始通告值）；Oates 块仍标 Vega 但时刻/幅值与官方产品冲突，列待决③。去重：GCN 14007 white 与 GCN 14017 white 同一次 FC 曝光（保留 14017 精化值）；Dainotti2024;GCN 类 28 行均为 grbLC 转录副本（discard=y，保留 GCN 原始通告行）；GCN 14019/14024 初值被 GCN 14256 重处理版取代（discard=y，链条「原通告→更正通告→差值」见行注）；Dainotti2024;14043 两行系 grbLC 误挂 Sampurnanand/AIMPOL 与错时（弃点维持）；X 射线行不参与去重。检索留证（2026-12-11）：仓内 gcn/archive 46,198 篇全文检索（GRB 121128A/GRB121128A/539866/121128）命中 18 篇 Circular（14007/14008/14009/14010/14011/14012/14013/14015/14016/14017/14018/14019/14023/14024/14043/14201/14255/14256；测光已全部在库或本 PR 补齐；37584 命中系 DEC 小数「+16:43:24.121128」撞名，实为 EP240913A 非本源）；external/rssgrbag 0、external/grbsn_webtool 0、external/uvot_grb 0；SciX（api.scixplorer.org，2026-12-11）「GRB 121128A」19 条＝18 Circular＋GCN Report 406.1（Swift 团队汇总，gcn.gsfc/gcn.nasa 旧路径 404 未取得全文；其 UVOT/XRT 内容已被官方 BA 产品（实取核对）与 GCN 14015/14016/14017 覆盖）；「539866」1 条无关（2021 非天文学科撞号）；TNS 不适用（2012 年 GRB，无 AT/SN 类名）；论文级增量仅 Anderson+2018（经 audit/leads/papers/anderson2018.md 线索卡定位）Table 2 本暴 5 历元 AMI 15.7GHz 非探测（逐值核对后入库，Concat 行无锚不入库）。本 PR 新入库 5 行。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -82,7 +87,12 @@
         "v": 0.331
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [
     {
@@ -119,6 +129,13 @@
       "source": "bot",
       "title": "Revisiting the Spectral-Energy Correlations of GRBs with {\\it Fermi} Data I: Model-wise Properties",
       "url": "https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2018MNRAS.473.1512A,\n       author = {G. E. Anderson and T. D. Staley and A. J. van der Horst and R. P. Fender and A. Rowlinson and K. P. Mooley and J. W. Broderick and R. A. M. J. Wijers and C. Rumsey and D. J. Titterington},\n       title = {The AMI 15.7 GHz GRB catalogue},\n       journal = {MNRAS},\n       year = {2018},\n       volume = {473},\n       pages = {1512},\n       doi = {10.1093/mnras/stx2407},\n       eprint = {1709.06232},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2018MNRAS.473.1512A/abstract},\n}",
+      "name": "Anderson+2018",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The AMI 15.7 GHz GRB catalogue",
+      "url": "https://doi.org/10.1093/mnras/stx2407"
     }
   ],
   "host_galaxy": null
