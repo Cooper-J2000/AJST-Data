@@ -1,10 +1,10 @@
 {
   "transient_id": "GRB130605A",
-  "alias": [],
-  "ra": 134.536,
-  "dec": -33.477,
+  "alias": ["BAT 557508"],
+  "ra": 134.53587,
+  "dec": -33.46118,
   "T0": "2013-06-05T23:41:42Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 14773（Swift/BAT 触发通告：At 23:41:42 UT, the BAT triggered, trigger=557508）；Swift-BAT 目录 23:41:42.063620Z 仅亚秒差，按「只写来源精度」不采用",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,17 +12,36 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.8,
-  "pos_ref": "GCN 14788",
+  "pos_error": 0.5,
+  "pos_ref": "GCN 14780（Swift/UVOT 光学对应体位置）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
+  "comment": "定位：ra/dec 取 Swift/UVOT 光学对应体位置（GCN 14780：RA 134.53587, Dec -33.46118，误差 0.50 arcsec，radius, 90% confidence，故 pos_error_confidence=90）。旧值 ra=134.536, dec=-33.477 为 Swift-BAT 地面位（GCN 14787，1.7 arcmin），原导入误将 BAT 坐标与 XRT 的 pos_error=1.8 arcsec（GCN 14788 XRT enhanced，RA 134.53571, Dec -33.46152，90% 置信）混用，均已留查。GROND（GCN 14774：08:58:08.6, -33:27:40.3）、TAROT（GCN 14775：08:58:08.53, -33:27:40.1±3arcsec，原文 Dec 误写 +33d）、PROMPT（GCN 14778，08:58 误植 08:50）对应体位置与 UVOT 一致。T0=2013-06-05T23:41:42Z 取自触发仪器 Swift/BAT 官方通告 GCN 14773；Konus-Wind 触发 23:41:43.441（GCN 14809，比 BAT 晚 1.44 s，其自身零点，非 T0 修正）；Swift-BAT 目录 23:41:42.063620Z 亚秒不采（GCN 只给整秒，不自行补亚秒）。t90=12.6±3.1 s（GCN 14787 refined，15-350 keV），Swift-BAT 目录 10.176±3.200 s 一致，Greiner+2024 allgrbs 分类 L、Konus-Wind 通告称 long-duration，按通告/目录 t90 判 sub_tag=lgrb。红移：Swift-BAT 红移表、XRT live 目录、Greiner+2024 表 3、Becerra+2023 表 3 均无 z（XRT 吸收柱与银河系值一致，无红移测量），redshift=null。零测光/稀疏检索留证（2026-12-10）：仓内 gcn/archive 快照（46 306 篇）全文检索 130605/557508 命中 13 篇（12038/12039 为 GRB110521A 同名干扰已排除，本源 14773/14774/14775/14776/14777/14778/14780/14787/14788/14809/14810 共 11 篇全部实读），external/rssgrbag 与 external/grbsn_webtool 无记录，external/swift_xrt_live/swiftgrbba/swift_bat/mpe_greiner 仅为目录级参数；SciX/ADS API 无凭据（HTTP 401），arXiv 全文检索命中 Becerra+2023（TAROT 样本文，表 3 记 z 未知、T90=10.18±3.20）与 Greiner+2024（GROND 观测日志：0605-23:43:57 起、135 s、Det.=y、GCN 14774；未发表测光表 Tab.1 无本源行）；GCN 站同 11 篇。补 1 行（TAROT 平台期 R≈14.9）、改 1 行（TAROT 121 s 快报值→GCN 14777 精化值）、弃 1 行（GCN 14773 白 FC 19.6 为通用灵敏度语，同曝光已被 GCN 14780 探测 16.40±0.07 取代）、弃 1 行（TAROT 1705 s R=18.4 与 GCN 14777 同窗上限 >19.41 矛盾，快报值）、改 3 行（PROMPT B/V/I 时间 725→624 s，GCN 14776 自身定义 t=101 s post-trigger，10.4 min=624 s）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(R)",
+      "date": "2026-12-10"
+    }
+  },
+  "articles": [
+    {
+      "name": "Becerra+2023",
+      "url": "https://arxiv.org/abs/2308.07882",
+      "title": "Understanding the Nature of the Optical Emission in Gamma-Ray Bursts: Analysis from TAROT, COATLI, and RATIR Observations",
+      "source": "Rusty-Harpoon@Zcode(R)"
+    },
+    {
+      "name": "Greiner+2024",
+      "url": "https://arxiv.org/abs/2410.14441",
+      "title": "GROND GRB afterglow sample I",
+      "source": "Rusty-Harpoon@Zcode(R)"
+    }
+  ],
   "host_galaxy": null
 }
