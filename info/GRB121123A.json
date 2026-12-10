@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB121123A",
-  "alias": [],
-  "ra": 307.334,
-  "dec": -11.873,
-  "T0": "2012-11-23T10:02:41Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 121123A",
+    "BAT 539358",
+    "Swift 539358",
+    "GRB121123421"
+  ],
+  "ra": 307.31813,
+  "dec": -11.86023,
+  "T0": "2012-11-23T10:02:41.294660Z",
+  "T0_ref": "external/swift_bat 目录 trigger_time=2012-11-23T10:02:41.294660Z（Swift/BAT trigger 539358）；GCN 13982/13990 与 GCN Report 403.1 原文均记 10:02:41 UT；按 §3.2「只差亚秒的 T0→直接改进 T0」默认动作取触发仪器目录亚秒值（不写 T0_offset）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +17,23 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "catalog:swift_grb",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 1.4,
+  "pos_ref": "GCN 13991（Enhanced Swift-XRT position：RA,Dec=307.31813,-11.86023，radius 1.4″ 90% confidence）",
+  "redshift_type": "phot",
+  "redshift_ref": "GCN 13992（GROND：z=2.7±0.3 测光红移，g-band dropout SED；external/swift_grb 目录 redshift_type=P 同值）",
+  "comment": "审核 2026-12-11，Rusty-Harpoon@Zcode(A)，claim/data PR #1596。身份：Swift/BAT trigger 539358（GCN 13982），触发时刻/BAT refined 位/XRT-UVOT 探测互证；Fermi/GBM 于 10:06:00.59 UT 触发同一暴第二辐射成分（trigger 375357963/121123421，GCN 13985；external/fermi_gbm 目录 trigger_time=2012-11-23T10:06:00.586Z）；Suzaku WAM 同探测（GCN 14006）。定位：原 ra=307.334, dec=-11.873 为 BAT ground 位（GCN 13990，1.8′ radius，sys+stat 90%），按 §3.1 优先级②升级为 XRT enhanced 位 RA,Dec=307.31813,-11.86023（GCN 13991，radius 1.4″ 90% confidence；方法 Goad+2007/Evans+2009，pos_error_confidence=90 按原文口径）；备查：UVOT refined 位 307.31792,-11.85989（0.44″ 90% stat+sys，GCN 14003；GCN Report 403.1 称其为 best Swift position）；NOT 光学天测位 RA=20:29:16.289, Dec=-11:51:35.87（GCN 13986）。T0：原 2012-11-23T10:02:41Z 为本源 Swift/BAT 触发时刻（trigger 539358），非同日另一事件触发（bot ETL 时标家族逐项排查通过）；现按 §3.2「只差亚秒的 T0→直接改进 T0」默认动作取触发仪器目录亚秒值 external/swift_bat trigger_time=2012-11-23T10:02:41.294660Z（δ=+0.294660 s，不写 T0_offset）；全表 691 行（原 678 行＋新增 13 行，其中 X 射线 10keV 行 658 行不改不删不新增、不参与去重、source 恒空）mjd 相应 +0.294660 s：time 与其余列不动、mjd:=T0+time 重新自洽（BA 行本以 BAT 触发为纪元，§3.8「保 time、重算 mjd」），行数行序不变，旧整秒值留此备查。sub_tag=lgrb：external/swift_bat 目录 t90=326.09±14.29 s（15-350 keV，按目录 t90 判 lgrb）；GCN 14006 原文 The long GRB 121123A；备查 GCN 13990/GCN Report 403.1 T90=317±14 s（15-350 keV）、external/swift_grb 目录 t90=324.5 s（15-150 keV）、GBM t90=102.3 s（50-300 keV，第二成分口径）。红移 z=2.7±0.3 为 GROND g-band dropout 测光红移（GCN 13992 原文；external/swift_grb 目录 redshift_type=P 同值），redshift_type=phot；原文注明亦可用中等宿主消光、无 dropout 拟合，歧义未解（备查）。alias：GRB 121123A（GCN 13982 subject 原文用名）；BAT 539358（external/swift_bat name_alt 官方目录名）；Swift 539358（external/swift_grb name_alt 官方目录名）；GRB121123421（external/fermi_gbm name_alt 官方目录名，GBM 第二成分触发 121123421，另见 GCN 13992 原文用名）。lc 逐行核对（原 678 行＝658 行 X 射线 BA 行＋20 行光学）：光学 20 行逐一溯源 7 篇 GCN 原文——①UVOT FC 行（GCN 13982 快报 19.34±0.17，time=起点）与 GCN 14003 white(fc) 精化值 19.43±0.15 为同一曝光（T 131-281 s），按 §3.4 同测重转引取最权威精化值：原行 discard=y、GCN 14003 行新增（中点口径）；②ISON VT-50 上限行原库误用观测起点 454 s，原文表给 T0+ mid=0.02793 d（=2413.15 s），改取原文 mid 并补 time_err=半窗宽 1959.15 s；③Abastumani 6 行原库误用起点，原文表给 T0+ mid（days），逐一改取 mid、补 time_err=mid−start（同起点 16:02:57 两行为不同叠加 mid 0.2551/0.2642 d，均保留非重复）；④BOOTES-4 两行与 IAC80 行原文只给 UT-start 与 Texp，time=起点+半曝光、time_err=Texp/2；⑤NOT 行原文 mid=10.218 hr 保留，补 time_err=半曝光 750 s（原文所记起点 9.972 hr 与 UT 20:03:43 略不自洽、差约 163 s，取 UT/mid 口径，行注留痕）；⑥GMG 行原文仅给起点 ~1.5 hr、无曝光时长，time 照起点、中点不可恢复（行注说明）；R~19.2 为原文约值；⑦GROND 7 行 mid=15.25 hr 原样保留，补 time_err=半曝光（g′r′i′z′ 750 s、JHK 600 s），AB 系统为原文声明。新增 13 行：GCN 14003 UVOT 精化测光表 10 行（6 探测＋4 上限，窗口中点口径，UVOT system=Vega 引 Breeveld+2011，未做银消改正原文声明→Gext_corr=n）、GCN 13984 MASTER 5σ 上限 1 行（110.6 s＝毫秒级 10:04:21.926 UT 按新 T0 re-anchor 的 20 s 曝光中点，未注明滤光片→band=G）、GCN 14088 NIKA 毫米上限 2 行（150GHz 3 mJy / 240GHz 40 mJy，3σ，毫米波段银消改正不适用→n）；全部新增/修改光学行 source=Rusty-Harpoon@Zcode(A)、Gext_corr=n（各 GCN 无银消改正声明；UVOT 行原文明示未改正）。检索留证（2026-12-11）：仓内 gcn/archive 全文检索（subject+body+eventId，源名/触发号）命中 16 篇——15 篇直接涉及本暴（13982-13992、14003、14006、14088、14200），GCN 14026 subject 虽含 121123A 但被 GCN OPS NOTE 改题予 GRB 121201A（非本暴），其中 13984/14003/14088 三篇含未入库测光/上限，已补 13 行；external/rssgrbag 0 命中、grbsn_webtool 无本源、external/uvot_grb 仅覆盖 2005-2010 不适用；SciX（api.scixplorer.org，检索式「GRB 121123A」与 abs:\"121123A\"）命中 17 篇且全部为 GCN Circular 级（含 GCN Report 403.1，已取回 PDF 核对，UVOT 表与 GCN 14003 一致；另有 GCN 14026 同前改题非本暴），无同行评审研究论文命中（触发号 539358 检索 0 命中）；TNS 不适用（GRB 类，非 AT/SN）。本源无已发表文献对应体位，故定位按优先级②（XRT enhanced）执行，待决：GCN 级 UVOT refined 位（0.44″）与 NOT 天测位更精，是否可越②采用由维护者裁定。建库说明：本源由 UKSSDC Burst Analyser XRT 光变导入新建（Evans+2007,2009），X 射线 658 行 10keV 行保持原样（其 time 本以 BAT 触发为纪元）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
