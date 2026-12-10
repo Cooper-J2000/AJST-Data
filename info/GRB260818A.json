@@ -1,22 +1,24 @@
 {
   "transient_id": "GRB260818A",
-  "alias": [],
-  "ra": null,
-  "dec": null,
-  "T0": "2026-08-18T01:46:28Z",
-  "T0_ref": null,
+  "alias": [
+    "sb26081801"
+  ],
+  "ra": 350.1064,
+  "dec": -32.0978,
+  "T0": "2026-08-18T01:04:36Z",
+  "T0_ref": "GCN 45391",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "SVOM",
+  "Trigger_Instrument": "SVOM/ECLAIRs",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 10,
+  "pos_ref": "GCN 45434",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "T0 由 GCN 45391（SVOM/ECLAIRs 官方通告）定为 2026-08-18T01:04:36 UTC（burst-id sb26081801）；原库 bot 误将 LCO 观测起始时刻 2026-08-18T01:46:28Z 当作 T0（GCN 45395 原文「began at 2026-08-18 01:46:28 UT, about 41.87 min after the trigger」，反算触发=01:04:35.8，与 01:04:36 一致），已按触发仪器官方通告改正，全表 time/mjd 随之平移（保 mjd 平移 time）。GCN 45391 定位：RA=350.0116, Dec=-32.0362（J2000，90% C.L. 11.41 arcmin 含 2 arcmin 系统误差）；EP-FXT 后续观测（GCN 45434）确认 X 射线余辉 EPF_J232025.8-320549：RA=350.1064, Dec=-32.0978（10 arcsec 误差半径，距 ECLAIRs 位 5.9 arcmin），ATCA 射电对应体（GCN 45494/45560，RA=23:20:25.422, Dec=-32:05:49.60）与其一致，故采用 EP-FXT 余辉坐标并保留 ECLAIRs 原值备查；10 arcsec 误差来源未标注置信水平，pos_error_confidence 留空。红移：无测量值；注意 EPF_J231953.3-320838（GAMA z=0.1898）为误差盒内另一 X 射线源（Gaia 认证类星体），经 GCN 45434 衰减证认排除为余辉，不作本源红移。GCN 45434 确认 X 射线余辉（0.3–10 keV 流量 13.1e-14→6.7e-14 erg/cm²/s 衰减，第三次观测消失）；GCN 45494 ATCA 双频探测射电对应体（未给流量值）；测光检索（2026-12-09）：GCN 站命中 9 篇（45391/45393/45395/45400/45404/45406/45434/45494/45560，其中 3 篇含光学上限数值、1 篇 J 波段上限、2 篇射电流量表）、仓内 gcn/archive 与 external 快照无此源记录（2026 年新源未入快照）、rssgrbag/grbsn_webtool 无记录，共补 5 行（LCO z、WINTER J、ATCA 4 行）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
@@ -24,7 +26,12 @@
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）；审核更正：bot 原记 2026-08-18T01:46:28Z 实为 LCO 观测起始（GCN 45395），已按 GCN 45391 官方触发时刻 2026-08-18T01:04:36Z 更正，原值留此备查",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(R)",
+      "date": "2026-12-09"
+    }
   },
   "articles": [],
   "host_galaxy": null
