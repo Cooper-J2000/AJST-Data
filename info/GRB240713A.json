@@ -1,29 +1,53 @@
 {
   "transient_id": "GRB240713A",
-  "alias": [],
+  "alias": [
+    "GRB 240713A"
+  ],
   "ra": 352.59,
   "dec": 1.88,
-  "T0": "2024-07-13T00:00:00Z",
-  "T0_ref": null,
+  "T0": "2024-07-13T02:02:40Z",
+  "T0_ref": "GCN 36854（SVOM/ECLAIRs on-board 触发通告：「On July 13 2024, 02:02:40 (UTC, TimeTb) the ECLAIRs telescope on board SVOM triggered and located an apparent gamma-ray burst」）；GCN 36906（SVOM/GRM）独立给出同一触发时刻 2024-07-13T02:02:40 UT；触发仪器 SVOM/ECLAIRs 无仓内目录快照（external/ 无 SVOM 目录；swift_bat/fermi_gbm/konus_wind/fermi_lat/agile_mcal/mpe_greiner 均无该触发），按①级触发仪器官方通告整秒照录",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "SVOM/ECLAIRs",
   "redshift": null,
-  "tag": [],
-  "pos_error": 30.0,
-  "pos_ref": "GCN 36859",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 600.0,
+  "pos_ref": "GCN 36854",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核 Rusty-Harpoon@Zcode(A) 2026-12-11（PR #1621）。【T0】旧值 2024-07-13T00:00:00Z 为 bot 日期占位（t0_note 原文「t0 为 meta trigger-time（真实触发时刻）」，记此备查），改为触发时刻 2024-07-13T02:02:40Z（GCN 36854 原文；GCN 36906 SVOM/GRM 独立同值），全表 48 行按新 T0 重算 time/mjd（δ=+7360 s；本源 lc 无 X 射线行）。【定位】ra/dec 维持 ECLAIRs 触发位 352.59,1.88（J2000）；旧 pos_error=30.0″、pos_ref=GCN 36859 为误挂——30″(radius, 90% C.L.) 是 GCN 36859 内 EP-FXT 各 X 射线源的位置误差而非本源定位；无光学/NIR 对应体（10 篇后续观测均仅上限：GCN 36855/36857/36861/36862/36863/36864/36876/36880/36889/36893），Swift-XRT tiled 3 源与 EP-FXT 10 源无一确认为余辉（GCN 36865/36884），按 §3.1 优先级取触发仪器地面位：pos_error=600″（GCN 36854「within 10 arcmin (radius)」，commissioning 阶段姿态标定中），来源未标注置信水平 → pos_error_confidence 留空。【分类】GCN 36906：SVOM/GRM 探测「weak long GRB 240713A…consists of multiple pulses with a duration of about 60 s」→ sub_tag=lgrb（按通告分类）；另为 Fermi/GBM sub-threshold （GCN 36856，无 on-board 触发号）。【alias】「GRB 240713A」← GCN 36906 等多篇通告原文用名（GCN 36854 正文亦作 GRB240713A）。【测光检索留证】2026-12-11：① 仓内 gcn/archive 全文检索（GRB240713A / 240713 / SVOM+240713）命中本源 17 篇通告（36854/36855/36856/36857/36859/36860/36861/36862/36863/36864/36865/36876/36880/36884/36889/36893/36906；36860 为 36859 的重复提交），其中 10 篇含光学/NIR 上限、3 篇仅 X 射线（36859/36860/36884；36865 tiled 通告无值）、3 篇高能（36854/36856/36906）；GCN 站（gcn.nasa.gov）检索 240713A 共 12 条、无 >36906 的新通告，17 篇中 12 篇已逐值比对站点原文与仓内档案一致。② external/rssgrbag（74 源射电光变）无该源、external/grbsn_webtool（63 事件）无该事件。③ SciX（api.scixplorer.org）：q=「GRB240713A」OR「GRB 240713A」16 命中全为上述 GCN；full:「240713A」另命中 3 篇仪器论文——Schanne+2026（RAA 26:104010，doi:10.1088/1674-4527/ae75b9，已取 VoR PDF 核读：首个 ECLAIRs on-board GRB 背景，无亚秒触发时刻、无新测光）、Godet+2026（RAA，doi:10.1088/1674-4527/ae75c4，已取 VoR PDF 核读：同上）、Schanne+2026 SPIE（doi:10.1117/12.3107275，设计论文，未单独取文）。④ TNS 不适用（GRB，无 AT/SN 条目）。结论：无已发表测光表，全部观测为 GCN 上限；本 PR 新增 44 行（TAROT 1、JinShan 28、NOT 3、OHP 候选 8、LAST 2、UVOT 1、CAHA 1）并重锚既有 4 行。【不入库备注】LAST 两历元差分成像约束（两历元间变暗 >0.5 mag 的源、差分极限 22 mag，GCN 36880）无单一时间锚点；CAHA Sloan-griz 帧未给各波段限量（GCN 36893）；均仅记此。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "旧 t0_note「t0 为 meta trigger-time（真实触发时刻）」随 bot 日期占位失真（原文留 info.comment）；2026-12-11 审核改锚 GCN 36854 触发时刻 2024-07-13T02:02:40Z（δ=+7360 s）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Schanne+2026",
+      "url": "https://doi.org/10.1088/1674-4527/ae75b9",
+      "title": "Overview of the ECLAIRs Trigger for SVOM Gamma-Ray Burst Detection",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Godet+2026",
+      "url": "https://doi.org/10.1088/1674-4527/ae75c4",
+      "title": "ECLAIRs: The SVOM High-energy Transient Trigger Camera",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
