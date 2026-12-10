@@ -1,31 +1,43 @@
 {
   "transient_id": "GRB200623A",
   "alias": [],
-  "ra": 241.9985,
-  "dec": 53.47878,
-  "T0": "2020-06-23T03:18:00Z",
-  "T0_ref": null,
+  "ra": 242.0952,
+  "dec": 53.4678,
+  "T0": "2020-06-23T03:18:00.637Z",
+  "T0_ref": "GCN 28011（Fermi GBM 触发通告，trigger 614575085.637496 / 200623138）；GCN 28019 与仓内 external/fermi_gbm 目录一致（03:18:00.64 / 03:18:00.637Z）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
-  "redshift": 0.33,
+  "redshift": null,
   "tag": [
     "grb"
   ],
   "pos_error": 240.0,
-  "pos_ref": "GCN 28013",
+  "pos_ref": "GCN 28013（Swift/BAT-GUANO，4′，90%）",
   "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
+  "redshift_ref": null,
+  "comment": "2026-12-08 审核（Rusty-Harpoon@Zcode(R)）。〔定位〕原库 ra/dec=241.9985/53.47878 与 pos_ref=GCN 28013 原文（RA,Dec=242.0952, +53.4678，误差 4′，90% 包含；GCN 28016 更正仅涉六十进制笔误、十进制值不变）不符，经比对该旧值实为 GCN 28036 报的 XRT #3 东缘新源（RA=16:07:59.64, Dec=+53:28:43.6 = 241.99850/+53.47878，与旧库值一致到 0.01″），疑为导入管线错配，属错误值。现按 2026-11-30 定位优先级改回 BAT-GUANO 触发位（本源无任何被确证的光学对应体：XRT #3 被 Swift-XRT 团队判非余辉 GCN 28047，AbAO 候选在 XRT #2 处被判与 GRB 无关 GCN 28022）。旧值 241.9985/53.47878 留此备查。pos_error=240″=4′（GCN 28013 原文 90% 包含），pos_error_confidence=90（高能卫星探测器惯例，原文声明 90% containment）。〔T0〕原库 03:18:00Z（整秒），按触发仪器 GBM 亚秒值补齐为 03:18:00.637Z（GCN 28011 触发号 614575085.637496；GCN 28019 取 0.64 s；external/fermi_gbm 目录 03:18:00.637Z）。lc 各行 time 均按 GCN 通告「after the trigger」口径相对 GBM 触发时刻，T0 改为 0.637 s 后全表 mjd 按 mjd=T0+time 重算（保留 7 位小数），tools/check_t0_timebase.py 通过。〔redshift〕原库 0.33 系 SDSS J160758.62+532842.2 的光度红移 0.33±0.05（GCN 28021 提及），该星系仅与 XRT source #3 误差圈位置一致；XRT 团队后续（GCN 28047）判定 source #3 无衰减、「is not the GRB afterglow」，GCN 28034 亦仅称 z~0.33 星系为「nearby galaxy」并另提关联概率更高的延展源。星系与 GRB 的关联从未被确证，故 redshift 置 null、待决，不作为本源红移使用。〔T90/流量等〕t90≈0.6 s（50–300 keV，GCN 28019；目录口径 0.096 s）；fluence (5.2±0.6)e-7 erg/cm²（10–1000 keV）；64 ms 峰值光子流量 4.7±1.0 ph/s/cm²。GBM on-ground 定位 RA=224.3, Dec=60.4（统计误差 11.2 deg，GCN 28011）。〔测光检索留证〕检索日期 2026-12-08：① 仓内 external/（fermi_gbm、swiftgrbba、mpe_greiner 命中本源；rssgrbag、grbsn_webtool、uvot_grb 无记录）；② GCN 站逐篇核对 15 篇（28011/28012/28013/28016/28019/28020/28021/28022/28023/28025/28026/28033/28034/28036/28047），光学/UV/射电上限全部数值已核，本审补 12 行 MASTER 上限（GCN 28012）；③ ADS/SciX（api.adsabs.harvard.edu v1）：q=GRB 200623A 命中 16 篇（全为 GCN 通告，无独立研究论文）；q=full:\"200623A\" 命中 18 篇（另 2022ApJ...941..169D BAT-GUANO NITRATES 样本文章引用该触发，未给本源新测光表）；q=bn200623138 命中 2 篇（均为 GBM 通告）。结论：本源无正式发表的独立测光文献，可用数值均出自 GCN 通告；补 12 行（MASTER C 波段上限）。Curtin+2024（ApJ 972, 125）表 3 本源行 2.68 h/<7 Jy（CHIME/FRB 400–800 MHz）经 VoR PDF 逐值核对无误，但历元为「detected high-energy emission（DM 延迟改正后）」、频段为 400–800 MHz 宽带、99% 置信 10 ms 爆发假设，与本库时间轴/波段口径不可直接对应，不导入 lc（详见报告与线索卡处置）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）；2026-12-08 审核补亚秒：03:18:00.637Z（GCN 28011 触发号 614575085.637496）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(R)",
+      "date": "2026-12-08"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Curtin+2024",
+      "url": "https://doi.org/10.3847/1538-4357/ad5c65",
+      "title": "Constraining Near-simultaneous Radio Emission from Short Gamma-Ray Bursts Using CHIME/FRB",
+      "source": "Rusty-Harpoon@Zcode(R)"
+    }
+  ],
   "host_galaxy": null
 }
