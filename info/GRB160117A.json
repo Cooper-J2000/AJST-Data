@@ -1,10 +1,10 @@
 {
   "transient_id": "GRB160117A",
   "alias": [],
-  "ra": 20.367,
-  "dec": -0.677,
-  "T0": "2016-01-17T10:13:39Z",
-  "T0_ref": null,
+  "ra": 20.3683,
+  "dec": -0.6541,
+  "T0": "2016-01-17T10:12:32.290Z",
+  "T0_ref": "Swift/BAT trigger 670793 refined trigger time（external/swift_bat 目录 trigger_time=2016-01-17T10:12:32.290060Z；UKSSDC Burst Analyser curve.qdp 头「T0 … = 2016 Jan 17 at 10:12:32.290 UT」；UKSSDC ToO 页 T0: 2016-01-17 10:12:32 UT 三处互证）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +16,19 @@
   "pos_ref": "GCN 18910",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核（2026-12-08，Rusty-Harpoon@Zcode(R)）。定位：旧值 ra=20.367, dec=-0.677 实为 Swift/BAT 地面定位（GCN 18882，误差 1.8 arcmin 90%），但原 pos_error=3.8 arcsec、pos_ref=GCN 18910 与之不符；改用 XRT enhanced 余辉定位 ra=20.3683, dec=-0.6541（GCN 18910，3.8 arcsec 90% 包含半径；UKSSDC ToO 页最终确认值 20.36827,-0.65407 一致），pos_error_confidence=90。T0：GCN 18874 报 10:13:39 UT 为星上 image-trigger 报告时刻，精化分析官方值为 10:12:32.290（Swift/BAT 目录 + UKSSDC 两处），差 66.71 s，已按官方精化值改正。T90=118.58±20.46 s（15-350 keV，GCN 18882），按目录 t90 判 lgrb。红移未知（无任何光谱/测光红移报道）。测光检索（2026-12-08）：仓内 gcn/archive 不在快照中（改查 GCN 站），rssgrbag/grbsn_webtool 无记录；GCN 站检索 160117A/670793 命中 5 篇（18874/18882/18888/18892/18910，其中 UVOT 上限 1 篇已入库 4 行，余为 BAT/XRT 通告）；ADS/SciX API 全文检索「GRB 160117A」仅命中同 5 篇 GCN，无研究论文、无独立测光表；Swift/UVOT 因月球约束延迟至 T0+68.7 ks 才开始观测，无更早光学数据 → 补 4 行 UVOT 上限。X 射线 5 行（10keV，Burst Analyser）逐值核对 xrt_flux_pc_DENSITY_incbad.qdp 一致；其 time 轴本就以 10:12:32.290 为历元，mjd 已按 T0+time 重算。GRB 160117B 为同日另一独立暴（触发 670800），无关联，未合并。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(R)",
+      "date": "2026-12-08"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
