@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB071028A",
-  "alias": [],
-  "ra": 119.828,
-  "dec": 21.473,
-  "T0": "2007-10-28T17:41:01Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 071028",
+    "GRB 071028A",
+    "Swift 295527",
+    "BAT 295527"
+  ],
+  "ra": 119.81936,
+  "dec": 21.48482,
+  "T0": "2007-10-28T17:41:01.676940Z",
+  "T0_ref": "swift_bat 目录 trigger_time=2007-10-28T17:41:01.676940Z（BAT trigger 295527，external/swift_bat 快照；external/swift_grb 快照同值）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +21,38 @@
   "pos_ref": "GCN 7014",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "定位升级（§3.1）：旧值 ra=119.828, dec=+21.473 系 BAT 地面位（GCN 7013，2.2′ 90%），而 pos_error/pos_ref 原挂 GCN 7014（1.9″）即坐标错挂；现采用 GCN 7014 XRT-UVOT astrometrically corrected 位 RA=119.81936, Dec=+21.48482（1.9″ radius, 90% confidence，原文明确置信水平 → pos_error_confidence=90）；Swift 官方最终报告 GCN Report 98.2（2026-11-07）同位；UKSSDC 现行增强位 119.819333/+21.484722（external/swift_grb 快照）与采用值差 ~0.4″（实算 0.36″），备查。T0 精化：旧整秒 2007-10-28T17:41:01Z → 触发仪器目录亚秒 2007-10-28T17:41:01.676940Z（external/swift_bat 目录 trigger_time，trigger 295527；external/swift_grb 快照同值；GCN 7012 通告仅给整秒 17:41:01 UT；GCN Report 98.1/98.2 图 1 轴标注 17:41:01.6 为一位小数截示），δ=+0.676940 s；全表 30 行 10keV X 射线行（UKSSDC BA，time 本以 BAT 触发为纪元）保 time 不动、mjd:=T0_new+time 平移 δ（§3.8 保 time 路；X 射线行 source 恒空、行数行序不变）。sub_tag=lgrb：t90=26.856±5.425 s（15-350 keV，external/swift_bat 目录）按目录 t90 判 lgrb；GCN 7013 T90=27±1 s 同向。无红移记录（swift_bat/swift_grb/swiftgrbba/uvot_grb 快照均无；勿与同日另暴 GRB 071028B=BAT 295492（02:43:44.878Z，z=0.94）混淆）。alias 证据：「GRB 071028」(<GCN 7012> 原文用名)、「GRB 071028A」（external/swift_bat、external/swift_grb 目录名；Swift 官方 GCN Report 98.2 标题 Swift Observation of GRB 071028A）、「Swift 295527」（external/swift_grb name_alt）、「BAT 295527」（external/swift_bat name_alt）。UVOT white>13.86、v>11.46、b>12.68、u>11.91（GCN 7016，邻星 coincidence loss 限深，原文未给曝光中点/时长 → 无时间锚不入库，备查）；GCN 7017 SARA 0.9m 于 XRT 位西南 0.5′ 探到变源 R~17 渐暗至 <18.5，原文自判 very unlikely to be the afterglow of GRB 071028（非本源 OT，不入库）。测光检索（2026-12-11）：仓内 gcn/archive 全文检索 071028/295527 命中 9 篇，其中 6 篇属本源（7012/7013/7014 通报；7015 Xinglong EST 3 条 V 上限、7016 UVOT 3 条带锚上限已入库；7017 SARA 非余辉），另 3 篇（7019/7040/7064）属 071028B；external/rssgrbag、external/grbsn_webtool 无记录；GCN 站 7015/7016 在线核对与存档一致；SciX 检索「GRB 071028」5 篇、「GRB071028」2 篇、「071028A」1 篇，均 GCN 通告与 Swift 官方 GCN Report 98.1/98.2（Report Table 1 与 GCN 7016 同值），无专门研究论文；TNS 不适用（无 AT/SN 命名）；本次补 6 行（GCN 7015 V×3 + GCN 7016 UVOT×3）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20077530",
+      "title": "An online repository of Swift/XRT light curves of γ-ray bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2010",
+      "url": "https://doi.org/10.1051/0004-6361/201014819",
+      "title": "The Swift Burst Analyser. I. BAT and XRT spectral and flux evolution of gamma ray bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
