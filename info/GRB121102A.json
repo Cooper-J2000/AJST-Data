@@ -1,10 +1,10 @@
 {
   "transient_id": "GRB121102A",
-  "alias": [],
-  "ra": 270.896,
-  "dec": -16.951,
+  "alias": ["Swift 537266", "BAT 537266"],
+  "ra": 270.90101,
+  "dec": -16.95788,
   "T0": "2012-11-02T02:27:02Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 13938（At 02:27:02 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 121102A, trigger=537266）；整数秒与 Swift/BAT 目录亚秒值（2012-11-02T02:27:02.685320Z，external/swift_bat）及 swift_grb 目录（2012-11-02T02:27:02Z）一致；INTEGRAL IBAS 于 02:27:00 UT 独立探测到同一事件（GCN 13939，坐标 270.9034,-16.9509 与 BAT 位置一致），早 2 s，按触发仪器 Swift 为准",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +16,21 @@
   "pos_ref": "GCN 13945",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "定位：RA,Dec=270.90101,-16.95788（XRT enhanced 位，1.4″，90%，GCN 13945），按 2026-11-30 裁定优先于 BAT 地面位（270.896,-16.951，1.0′，90%，GCN 13942；旧库值 270.896/-16.951 与旧 pos_error=1.4″ 系两个位置的字段错配——坐标取了 GCN 13942 而误差与 pos_ref 取了 GCN 13945，本次修正）；旧库无已发表文献光学对应体坐标（GCN 13948 UVOT 未探测到余辉，无光学位置；SciX 文献检索亦无本源专篇论文给出光学对应体坐标），故取 XRT enhanced 位。pos_error_confidence=90（GCN 13945 原文 90% confidence）。长暴（lgrb）：t90=24.7±3.4 s（15-350 keV，GCN 13942 Swift-BAT 精化分析）——按触发仪器通告 t90 判 lgrb；另 t90=54.68±13.93574 s（15-350 keV，Swift/BAT 目录 external/swift_bat）、t90=55.12 s（15-150 keV，external/swift_grb）、t50=9.9 s（external/swift_grb），INTEGRAL 亦称 a long GRB（GCN 13939），各来源分类一致。红移未知（6 篇 GCN 均未测 z，无文献值）。XRT 于 T0+47.7 s 开始观测并探测到渐暗源（GCN 13938），衰变在 T+111 s 与 T+696 s 有拐折（GCN 13943）。UVOT 未探测到对应体（GCN 13948，E(B-V)=1.48 未改正，Vega 系统）。身份核验：GRB 121102A＝Swift trigger 537266（GCN 13938）；同日无第二事件——GCN 站检索「121102B」0 结果（多渠道多次一致）、SciX 检索 121102B 0 结果、仓内 info/lc 与 external 全目录均无 GRB121102B 记录；同日 Fermi GBM 事件 GRB121102064（01:32:47.937Z，ra 258.47 dec 14.09）方向与本源完全不同，非同一事件，亦无 GRB121102B 命名。GCN 通告 6 篇（13938 触发、13939 INTEGRAL IBAS、13942 BAT 精化、13943 XRT 精化、13945 XRT enhanced、13948 UVOT 上限）均已实取核对。测光检索（2026-12-09）：仓内 external 快照 swift_bat/swiftgrbba/swift_grb/mpe_greiner 各 1 条（仅目录参数与 GCN 互证，无光变表）、fermi_gbm 1 条（GRB121102064，另一事件）、rssgrbag/grbsn_webtool/uvot_grb/heasarc_grbcat/konus_wind 无记录（gcn/archive 不在本快照，改查 GCN 站）；GCN 站检索（query=「GRB 121102A」）命中 7 篇（即上述 6 篇 GCN + GCN Report 401.1 Swift Observations of GRB 121102A，后者为报告汇编非研究论文，其中 13948 含 9 条 UVOT 上限已补入）；ADS/SciX（api.adsabs.harvard.edu，full:121102A / full:GRB 121102A / full:121102B / 「GRB 121102A」/「GRB 121102」多组题名与全文查询）：命中仅 7 篇 GCN + 2 篇转引（2013arXiv1302.5347M「Ten years of the INTEGRAL Burst Alert System (IBAS)」、2024A&A...691A.158G GROND 样本 I——后者经 audit/leads/papers/greiner2024.md 文献级索引卡记录为表 2 一行 GROND 上限 g'>22.90, r'>22.80, i'>22.30, z'>21.80, J>18.30, H>17.70, K>17.20（mid 21.88 h，AB 系统，mention-only 待逐值核对）；本源无研究专篇论文，无光学对应体坐标可升级定位）；无新增 X 射线以外测光可补，lc 维持 UKSSDC Burst Analyser XRT X 射线 80 行（本审不动）+ 本审新增 UVOT 上限 9 行。Rusty-Harpoon@Zcode(R) 2026-12-09 审核。",
+  "sub_tag": ["lgrb"],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "bot_created": true,
+    "src": "ukssdc_burst_analyser",
+    "t0_basis": "meta_trigger",
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(R)",
+      "date": "2026-12-09"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
