@@ -24,11 +24,14 @@
 退出码：0 = 通过（可带警告）；1 = 有 ERROR；2 = 查询失败（拿不到文件清单，不要当成通过）
 """
 import argparse
+import csv
+import io
 import json
 import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 API = 'https://api.github.com'
@@ -50,6 +53,61 @@ DOC_FILES = {
     'audit/README.md', 'audit/leads/README.md', 'audit/leads/papers/README.md',
 }
 MAX_FILE_PAGES = 3          # 100/页；超了只警告（不阻断），避免大 PR 卡住
+
+# ── lc/<id>.csv 的 source 列守卫（2026-12-10 批次实测暴露）──────────────────
+# 背景：PR #1541（GRB030416）把整段出处说明写进 source，单值 205–422 字符。
+# `lightcurves.source` 在库里是 varchar(128)，`etl.py --sync` 插入时抛
+# StringDataRightTruncation，整批 29 源同步回滚；而 validate.py 只查
+# `articles[].source` 的形态，lc 行没查，CI 全绿。该列语义（SCHEMA.md §3）：
+# **录入者短标记**（`bot` 或与 `extra_data.audit.auditor` 相同的账号名），
+# 出处说明写 `reference` / `comment`。X 射线行按契约 source 恒空（UKSSDC/BA 编译行，
+# 不是审核员录入），把署名整表补齐时最容易顺带写进去。
+LC_KEV_RE = re.compile(r'\d+(?:\.\d+)?\s*keV', re.I)
+LC_SRC_DB_MAX = 128         # lightcurves.source 的列宽（硬上限）
+LC_SRC_MARK_MAX = 64        # 短标记的经验上限（实测账号名最长 22）
+LC_SRC_CJK_RE = re.compile(r'[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]')
+
+
+def scan_lc_source(path, text):
+    """→ 错误列表：lc CSV 的 source 列形态（只对**本 PR 改动的文件**判，不扫全库）。"""
+    try:
+        reader = csv.DictReader(io.StringIO(text))
+        fields = reader.fieldnames or []
+        if 'source' not in fields:
+            return [f'{path}: 缺少 source 列（24 列表头，见 SCHEMA.md §3）']
+        too_long, descriptive, xray = [], [], []
+        for i, row in enumerate(reader, 2):
+            if not any((v or '').strip() for v in row.values()):
+                continue
+            src = (row.get('source') or '').strip()
+            if not src:
+                continue
+            if LC_KEV_RE.search(row.get('band') or ''):
+                xray.append(i)
+                continue
+            if len(src) > LC_SRC_DB_MAX:
+                too_long.append((i, len(src)))
+            elif len(src) > LC_SRC_MARK_MAX or ' ' in src or LC_SRC_CJK_RE.search(src):
+                descriptive.append((i, len(src)))
+    except Exception as e:                      # noqa: BLE001
+        return [f'{path}: 解析失败（{type(e).__name__}: {e}）']
+
+    errs = []
+    if too_long:
+        errs.append(f'{path}: {len(too_long)} 行 source 超过库列上限 {LC_SRC_DB_MAX} 字符'
+                    f'（行 {[i for i, _ in too_long[:3]]}{" …" if len(too_long) > 3 else ""}，'
+                    f'最长 {max(n for _, n in too_long)} 字符）—— `lightcurves.source` 是 '
+                    f'varchar({LC_SRC_DB_MAX})，`etl.py --sync` 会 StringDataRightTruncation 并让整批同步回滚')
+    if descriptive:
+        errs.append(f'{path}: {len(descriptive)} 行 source 疑似说明性文字'
+                    f'（行 {[i for i, _ in descriptive[:3]]}{" …" if len(descriptive) > 3 else ""}）'
+                    '—— 该列只写录入者短标记（`bot` 或与 `extra_data.audit.auditor` '
+                    '相同的账号名），出处写 reference/comment（SCHEMA.md §3）')
+    if xray:
+        errs.append(f'{path}: {len(xray)} 行 X 射线行（band 含 keV）填了 source'
+                    f'（行 {xray[:3]}{" …" if len(xray) > 3 else ""}）'
+                    '—— X 射线行为 UKSSDC/BA 编译行，契约要求 source 恒空')
+    return errs
 
 
 def gh(path, token, timeout=30):
@@ -79,8 +137,12 @@ def is_doc(path):
     return path in DOC_FILES or path.startswith('.github/')
 
 
-def evaluate(files, title='', assoc=''):
-    """纯函数：文件清单 → (errors, warnings, sources)。--selftest 直接吃这一层。"""
+def evaluate(files, title='', assoc='', lc_texts=None):
+    """纯函数：文件清单 → (errors, warnings, sources)。--selftest 直接吃这一层。
+
+    lc_texts：{path: 文件正文}，只给本 PR 改动的 lc/*.csv；None/缺键表示读不到内容（跳过检查，
+    不当作通过——CI 里内容由本地 checkout 或 contents API 提供）。
+    """
     errors, warnings = [], []
     sources = set()
     for f in files:
@@ -133,7 +195,49 @@ def evaluate(files, title='', assoc=''):
             if t_ids and not (t_ids & sources):
                 warnings.append(f'标题源 {sorted(t_ids)} 与 diff 源 {sorted(sources)} 不一致'
                                 '（确认标题写的是本源 ID，别人靠 `in:title` 查认领）')
+    for f in files:
+        if not DATA_RE.match(f) or not f.endswith('.csv'):
+            continue
+        text = (lc_texts or {}).get(f)
+        if text is None:                     # 删源/读不到：不判内容，交给其它守卫
+            continue
+        errors.extend(scan_lc_source(f, text))
     return errors, warnings, sources
+
+
+def lc_texts_from_disk(files):
+    """本地/CI checkout 里读本 PR 改动的 lc CSV 正文。"""
+    out = {}
+    for f in files:
+        if DATA_RE.match(f) and f.endswith('.csv') and os.path.isfile(f):
+            try:
+                with open(f, encoding='utf-8-sig') as fh:
+                    out[f] = fh.read()
+            except OSError:
+                pass
+    return out
+
+
+def lc_texts_from_api(repo, number, files, token):
+    """--pr 模式：按 head SHA 取本 PR 改动的 lc CSV 正文（contents API）。"""
+    out = {}
+    meta = gh(f'/repos/{repo}/pulls/{number}', token)
+    sha = (meta.get('head') or {}).get('sha')
+    if not sha:
+        return out
+    for f in files:
+        if not (DATA_RE.match(f) and f.endswith('.csv')):
+            continue
+        try:
+            req = urllib.request.Request(
+                f'{API}/repos/{repo}/contents/{urllib.parse.quote(f, safe="/")}?ref={sha}',
+                headers={'Authorization': f'Bearer {token}', 'Accept': 'application/vnd.github.raw',
+                         'User-Agent': 'ajst-data-pr-scope-guard'})
+            with urllib.request.urlopen(req, timeout=30) as fh:
+                out[f] = fh.read().decode('utf-8-sig', 'replace')
+        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError) as e:
+            print(f'::warning::读不到 {f}（{e}）；该文件跳过 source 列检查')
+    return out
 
 
 def report(pr_label, files, errors, warnings, sources, ci):
@@ -178,6 +282,39 @@ SELFTEST_CASES = [
 ]
 
 
+def selftest_lc_source():
+    """source 列守卫的离线用例（不联网）。"""
+    hdr = ('time,time_err,time_unit,band,flux_density,flux_density_err,flux_density_unit,'
+           'mag_system,Gext_corr,upperlimit,Gext_Alambda,mag_Gextcor,mag_Gextcor_err,'
+           'flux_density_Gextcor,flux_density_Gextcor_err,flux_density_Gextcor_unit,'
+           'weights,discard,telescope,instrument,reference,comment,source,mjd')
+    ok_row = f'{hdr}\n100,10,s,R,20.0,0.1,magnitude,Vega,n,y,,, ,,,,1.0,n,T,INST,GCN1,c,Rusty-Harpoon@Zcode(R),55000.0\n'
+    long_src = 'GCN 2250 表列「Apr 17.143 / +16.361 h / B / 300 s x1 / lim=20.1(3σ) / 1.3-m USNO」' * 3
+    cases = [
+        ('正常 source 通过', 'lc/NORMAL.csv', ok_row, 0),
+        ('超 128 字符（库列上限）→ 违规', 'lc/LONG.csv',
+         f'{hdr}\n100,10,s,R,20.0,0.1,magnitude,Vega,n,n,,, ,,,,1.0,n,T,INST,GCN1,c,{long_src},55000.0\n', 1),
+        ('说明性文字（短）→ 违规', 'lc/DESC.csv',
+         f'{hdr}\n100,10,s,R,20.0,0.1,magnitude,Vega,n,n,,, ,,,,1.0,n,T,INST,GCN1,c,GCN 2250 无 transient,55000.0\n', 1),
+        ('X 射线行填 source → 违规', 'lc/XRAY.csv',
+         f'{hdr}\n100,10,s,10keV,1e-6,1e-7,cgs,,n,n,,, ,,,,1.0,n,Swift,XRT,BA,-,Rusty-Harpoon@Zcode(R),55000.0\n', 1),
+        ('缺少 source 列 → 违规', 'lc/NOSRC.csv',
+         hdr.replace('source,', '') + '\n100,10,s,R,20.0,0.1,magnitude,Vega,n,n,,, ,,,,1.0,n,T,INST,GCN1,c,55000.0\n', 1),
+    ]
+    ok = True
+    for name, path, text, want in cases:
+        errs = scan_lc_source(path, text)
+        good = len(errs) == want
+        ok = ok and good
+        print(('PASS' if good else 'FAIL') + f'\t{name}\t错误 {len(errs)}（期望 {want}）')
+        if not good:
+            for e in errs:
+                print('      →', e)
+        elif errs:
+            print('      →', errs[0][:120])
+    return 0 if ok else 1
+
+
 def selftest():
     ok = True
     for name, files, title, assoc, want_err in SELFTEST_CASES:
@@ -190,6 +327,8 @@ def selftest():
             for e in errors:
                 print('      →', e)
     print('自检结果：' + ('全部通过' if ok else '有失败'))
+    print('— lc source 列守卫 —')
+    ok = (selftest_lc_source() == 0) and ok
     return 0 if ok else 1
 
 
@@ -211,6 +350,7 @@ def main():
     if a.files:
         files = [x.strip() for x in open(a.files, encoding='utf-8') if x.strip()]
         title, assoc, label = a.title, a.assoc, f'文件清单 {a.files}'
+        lc_texts = lc_texts_from_disk(files)
     else:
         n = a.pr or int(os.environ.get('GITHUB_EVENT_PULL_REQUEST_NUMBER') or 0)
         token = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN')
@@ -234,7 +374,8 @@ def main():
         else:
             title, assoc = a.title, a.assoc
         label = f'PR #{n}'
-    errors, warnings, sources = evaluate(files, title, assoc)
+        lc_texts = lc_texts_from_api(a.repo, n, files, token)
+    errors, warnings, sources = evaluate(files, title, assoc, lc_texts=lc_texts)
     return report(label, files, errors, warnings, sources, ci)
 
 
