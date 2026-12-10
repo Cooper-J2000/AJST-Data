@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB121108A",
-  "alias": [],
-  "ra": 83.216,
-  "dec": 54.52,
-  "T0": "2012-11-08T17:47:39Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 121108A",
+    "BAT 537921"
+  ],
+  "ra": 83.19443,
+  "dec": 54.47358,
+  "T0": "2012-11-08T17:47:39.076820Z",
+  "T0_ref": "Swift/BAT trigger 537921（GCN 13952：At 17:47:39 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 121108A）；亚秒取触发仪器目录值：external/swift_bat 目录 trigger_time=2012-11-08T17:47:39.076820Z（§3.2 只差亚秒直接改进 T0、不写 T0_offset）；external/swift_grb（17:47:39Z）、external/swiftgrbba（17:47:39.000Z）与 GCN 13952 整秒一致",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +15,23 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.8,
-  "pos_ref": "GCN 13959",
+  "pos_error": 2.0,
+  "pos_ref": "UKSSDC Swift-XRT GRB Catalogue enhanced 位（swift.ac.uk/xrt_positions/00537921，Evans+2009 MNRAS 397,1177 方法）：RA=83.19443, Dec=54.47358（J2000），Err=2.0″（90% 置信；xrt_positions 页 2026-12-11 实取，external/swift_xrt_live 快照 2026-07-21 同值 83.19443/54.47358/2.0″）；链条：GCN 13952 BAT onboard 83.186,+54.491±3′（90%）→ GCN 13961 BAT 地面位 83.216,54.520±2.2′（90%）→ GCN 13959 XRT enhanced 83.19408,+54.47352±1.8″（90%，1705 s PC+2 UVOT 帧）→ live 目录终值 2.0″（6 overlap、5581 s）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-11，Rusty-Harpoon@Zcode(A)，PR #1592。【身份】Swift/BAT trigger 537921（GCN 13952：At 17:47:39 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 121108A）；BAT 精化分析（GCN 13961，T-240~T+962 s）、XRT 精化（GCN 13963，24 ks）、UVOT 上限（GCN 13962）、enhanced 位（GCN 13959）互证；mpe_greiner/swiftgrbba/swift_bat/swift_grb 目录均列名 GRB 121108A。【T0】原 2012-11-08T17:47:39Z（整秒）→ 2012-11-08T17:47:39.076820Z：触发仪器 external/swift_bat 目录 trigger_time，按 §3.2「只差亚秒直接改进 T0」执行、不写 T0_offset；swiftgrbba 目录 17:47:39.000Z（整秒口径）与 GCN 13952 一致。同日（2012-11-08）各触发目录（swift_bat/swift_grb/fermi_gbm/konus_wind/mpe_greiner）仅此一例，bot ETL 时标家族（同日另一事件错锚）排查通过；「GRB 121108B」经 SciX 全文（0 命中）、仓内 gcn/archive（0 篇）与外部目录核查确认不存在该命名事件，无同日身份混淆。【定位】原 ra=83.216, dec=54.520 系 GCN 13961 BAT 精化地面位（2.2′，90%，swiftgrbba 目录坐标即此值），而 pos_error=1.8″/pos_ref=GCN 13959 系 XRT enhanced 口径，bot 坐标与误差混装不一致；已发表文献无光学对应体（全部 follow-up 均上限，SciX 14 命中全为 GCN/报告、无研究论文），按 §3.1 优先级②采用 UKSSDC Swift-XRT Catalogue enhanced 终值 RA=83.19443, Dec=54.47358（2.0″，90% 置信；xrt_positions/00537921 页 2026-12-11 实取，external/swift_xrt_live 快照 2026-07-21 同值）；备查：GCN 13959 XRT enhanced 83.19408,+54.47352±1.8″（90%，仅 1705 s PC+2 帧）；旧 BAT 地面位 83.216,54.520 留此备查。【分类】sub_tag=lgrb：external/swift_bat 目录 t90=89.548±47.536 s（15-350 keV），按目录 t90 判 lgrb；GCN 13961 t90=89±48 s（15-350 keV，90% 置信）互证；BAT 光变两段多峰（第一段自触发起 ~50 s，第二弱段 T+130 s 起 ~40 s，GCN 13961）。红移：全源无任何红移测量（13 篇 GCN、SciX 无研究论文、swift_xrt_live z=N/A）→ null。【alias】GRB 121108A（GCN 13952 subject 及全部 13 篇通告原文用名；swift_bat/swift_grb/swiftgrbba/mpe_greiner 目录 name 同值）；BAT 537921（external/swift_bat 目录 name_alt，官方 BAT 目录别名；swift_grb 目录 name_alt 作 Swift 537921）。【lc 逐行】50 行 = 28 X 射线 + 22 光学/UV。X 射线 28 行（band=10keV，UKSSDC Burst Analyser，Evans+2007,2009）：不改不删不新增、不参与去重；T0 亚秒修正后仅 mjd := T0_new + time（time 为 BA 触发历元、保 time 重算 mjd；整体平移 δ=+0.076820 s；source 恒空；行数行序不变）。光学/UV 22 行全部为上限（本源无任何光学对应体探测）。9 既有行按 GCN 原文重锚（起点锚→中点/标注历元锚）并补 time_err；bot 误挂在 instrument 列的望远镜名移回 telescope 列（字符串不变，SCHEMA 列语义）：AZT-11（GCN 13981）：时间锚取原文表 mid 列 T0+0.02395 d（=2069.28 s），与自身起点 18:07:04 UT+1800/2=2065 s 差 4.3 s，取原文 mid 权威锚并留注，err=半曝光 900 s；Weihai（GCN 13955）：起点 18:10 UT+4×600 s → 中点 18:30:00 UT、err=窗口半跨 1200 s（原文只给窗口起点与总曝光，约定口径）；MITSuME（GCN 13956）：MID-UT 19:21:37 权威锚（起点+半曝=19:18:09 与 MID-UT 差 208 s，5820 s 净曝光与总窗 6236 s 之差为指向开销，留注）、err=T-EXP/2=2910 s；DFOT（GCN 13957）：起点 19:56:19 UT+3×300 s → 中点 20:03:49 UT、err=450 s；Lulin（GCN 13958）：限量标注历元 ~2.92 hrs after the burst（相对触发时长，2.92×3600=10512 s）为锚 → time=10512 s 保持、mjd=T0_new+time（随 T0 平移 δ），err=0.01 h/2=18 s（原文未给绝对时刻与曝光时长）。新增 13 行：TAROT（GCN 13953）2 行（t0+33.8–93.8 s R>15.8、t0+417.6–507.6 s R>16.5，区间中点/半跨）；MASTER-Kislovodsk（GCN 13954）1 行（17:48:33.174 UT 指向、首组 10 s 曝光，5σ ~15.8，无滤光片 → band=G）；Xinglong TNT（GCN 13960）1 行（mean time 58 min=3480 s，R>19.9）；Swift/UVOT（GCN 13962）9 行（原表 T_start/T_stop 窗口中点/半跨：white_FC 138.5 s、u_FC 401 s、white 892.5 s、u 974 s、b 1114 s、w2 1164 s、v 1188 s、w1 1234.5 s、m2 1526 s；原文表记 w1/m2/w2 按官方 UVOT 名 uvw1/uvm2/uvw2 记录）。GCN 13952 的 UVOT FC「typical ~19.6 mag」系泛化典型值、被 GCN 13962 white_FC >20.9 取代，不入库。Gext_corr：22 行全 n——TAROT（原文 not corrected for galactic dust extinction）与 UVOT（原文 not corrected for the Galactic extinction, E(B-V)=0.37）明示未改正；其余 7 通告（13954/13955/13956/13957/13958/13960/13981）全文检索均无改正声明（检索依据见 PR 说明）。mag_system：UVOT 9 行=Vega（原文引用 UVOT photometric system, Breeveld+2011）；其余 13 行定标星表各异（USNO-B1.0/GSC2.3/未注明）且原文均未声明星等系统 → 留空并在行 comment 注明。【检索留证（2026-12-11）】仓内 gcn/archive 全文检索「121108」14 文件命中（13 篇本源 GCN 逐篇读文；GCN 7745 系 createdOn 时间戳数字巧合）、「537921」4 篇（均本源）；external/rssgrbag 0 行、external/grbsn_webtool 无本源事件、external/uvot_grb 无本源条目；GCN 站 13 篇逐一验证可达（gcn.nasa.gov/circulars/NNNNN.json，bibcode 与 SciX 一致），另有 GCN Report 417.1（Swift 官方汇总通告，SciX 题录命中、原文多路径 404 未打开，未据其取值）；SciX（ADS 同平台）「GRB 121108A」精确短语 14 命中（13 GCN + 1 GCN Report，无研究论文）、「GRB121108A」0 命中、「537921」2 命中（均无关）；TNS 不适用（Swift GRB 命名，非 AT/SN/CV 类）。→ 本 PR 新增 13 行、修改 9 行、删除 0 行，无漏收测光。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
