@@ -7,7 +7,7 @@
   "ra": 196.664267,
   "dec": -1.54845,
   "T0": "2019-05-31T06:04:01Z",
-  "T0_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）Discovery date（发现时刻）",
+  "T0_ref": "TNS 发现时刻（2019-05-31 06:04:01 UT，ZTF 发现报告 2019TNSTR.922....1N / TNS object 2019gte 页面）；TDECat（Langis+2026, 2026A&A...707A.171L）同值采用。无卫星触发，T0 取发现时刻（秒级精度，无亚秒依据，不自行补位）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": null,
@@ -16,25 +16,38 @@
     "tde"
   ],
   "pos_error": null,
-  "pos_ref": "TDECat（Langis+2026）坐标（J2000）",
-  "redshift_type": "value",
-  "redshift_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）",
-  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；仅基础元数据，光变待补",
+  "pos_ref": "TDECat（Langis+2026）坐标（J2000），与 TNS 一致（RA 13:06:39.424, DEC -01:32:54.42）",
+  "redshift_type": "spec-host",
+  "redshift_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）；宿主 2MASX J13063934-0132545（=LEDA 158513）SDSS 光谱红移 0.085647±0.000017（NED）",
+  "comment": "身份：AT2019gte = ZTF19aavxfib = ATLAS19omw，ZTF 发现、ePESSTO+（NTT/EFOSC2，2019-06-10 光谱）分类为 TDE（TNS 分类报告 2019TNSCR.975....1S，TNS 页面 2026-12-08 实测）。宿主星系 LEDA 158513 = 2MASX J13063934-0132545（NED J2000 196.6641200 -1.5484130，z=0.085647±0.000017 SDSS 光谱，距瞬变体 0.55″）。TNS 发现星等 19.19（r-ZTF）与 TDECat ZTF(r) 同刻度点 16.862±0.046（MJD 58634.2528009，发现时刻后约 1 s）相差 2.3 mag，两值口径不明（疑差像/PSF 测光口径差异），本库取 TDECat 序列值、发现星等仅记录备查，未单独入库。零测光检索（2026-12-08）：仓内 external/（rssgrbag、grbsn_webtool、uvot_grb 及全部 normalized.jsonl）无此源记录、gcn/archive 不在快照；SciX（api.adsabs.harvard.edu，检索式 \"AT2019gte\" 命中 4 篇 / full: 检索命中 6 篇）——其中研究文献仅 Lin+2022（2022ApJ...939L..33L，ZTF-I TDE 光度函数样本，未给该源单独测光表）与 Langis+2026 TDECat；ATel 12904（Pasham 2019，X 射线非探测）站端人机验证拦截未读到正文；GCN 站搜索（gcn.nasa.gov/circulars）服务端检索不可用（任意查询均返回同一近期列表，API 400/500），未发现 2019 年相关通告；TNS 对象页 photometry 无逐点数据。结论：可用测光 = TDECat（Langis+2026）BHTom 汇编（ZTF/ATLAS/ASAS-SN/CRTS/LINEAR/WISE/SDSS/PTF/PS1 共 7138 行去重后入库）+ TDECat UVOT（Swift/UVOT 6 波段 2 历元，原文已做银消改正，Gext_corr=y）。补行 7138 行（含 UVOT 7 行）。X 射线：TDECat X-ray 文件 2 行 Swift/XRT + 1 行 eRASS1 上限，属 X 射线数据暂不处理（未入库）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "discovery_filter": "r-ZTF",
     "discovery_mag": "19.19",
-    "ingest_source": "scix_tdecat_20261104"
+    "ingest_source": "scix_tdecat_20261104",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(R)",
+      "date": "2026-12-08"
+    }
   },
   "articles": [
     {
       "name": "Langis+2026",
-      "source": "bot",
+      "source": "Rusty-Harpoon@Zcode(R)",
       "title": "Repeating flares, X-ray outbursts and delayed infrared emission: A comprehensive compilation of optical tidal disruption events: TDECat",
       "url": "https://ui.adsabs.harvard.edu/abs/2026A&A...707A.171L"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "ra": 196.66412,
+    "dec": -1.548413,
+    "redshift": 0.085647,
+    "redshift_err": 0.000017,
+    "redshift_type": "spec",
+    "comment": "NED：2MASX J13063934-0132545 = LEDA 158513 = SDSS J130639.39-013254.3，IrS 型，J2000 196.6641200 -1.5484130（误差 0.15″），z=0.085647±0.000017（SDSS 光谱，2016SDSSD.C...0000）。TDECat 宿主名 LEDA 158513。取数日期 2026-12-08。",
+    "source": "NED（https://ned.ipac.caltech.edu，objid 1131160，取数 2026-12-08）；Langis+2026 TDECat"
+  }
 }
