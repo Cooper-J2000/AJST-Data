@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB080919",
-  "alias": [],
-  "ra": 265.221,
-  "dec": -42.375,
+  "alias": [
+    "GRB 080919",
+    "BAT 325268"
+  ],
+  "ra": 265.224083,
+  "dec": -42.36825,
   "T0": "2008-09-19T00:05:13Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 8270（Swift/BAT 触发通告：At 00:05:13 UT the Swift BAT triggered and located GRB 080919, trigger=325268）；external/swift_bat 目录亚秒值 00:05:13.051580、BAT 通告 GRB_TIME 00:05:13.05 与 GCN 整秒一致（亚秒差 <60 ms 不改）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +15,30 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 2.0,
-  "pos_ref": "GCN 8276",
+  "pos_error": 1.6,
+  "pos_ref": "Nicuesa Guelbenzu+2012 (A&A 548, A101) 表 1：XRT enhanced 位 17:40:53.78 −42:22:05.7（=265.224083/−42.36825，J2000），error 1.6″（90% c.l.，引 Evans 2011 GCN 12250/12273 重处理 enhanced 位）；与 GCN 8276（265.223958/−42.368667，2.0″ 90%）同源不同批次，取重处理后更精值",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核（Rusty-Harpoon@Zcode(R)）2026-12-09。身份确证：Swift/BAT trigger 325268（GCN 8270/8275/8276/8277、GCN Report 172.1 均同）；Fermi/GBM 同日 18:57:35 触发（bn080919790，ra 219.5/dec 44.4）为另一无关事件，勿混。T0：GCN 8270 触发时刻 00:05:13 UT（整秒），Swift/BAT 官方目录（external/swift_bat）00:05:13.051580、BAT 通告 00:05:13.05，亚秒差 <60 ms 按规则不改、T0 只写来源整秒精度；T0_offset 无（无 >1 s 证据）。定位：原值 265.221/−42.375（1.9′）为 GCN 8275 BAT 地面位，pos_ref 原标 GCN 8276 系误标；按定位优先级改取 Nicuesa Guelbenzu+2012 表 1 的 XRT enhanced 位 265.224083/−42.36825（1.6″，90% c.l.；该值即 UKSSDC 重处理 enhanced 位，GCN 12250/12273 批次，pos_error_confidence=90）；备查：GCN 8276 XRT 位 265.223958/−42.368667（2.0″ 90%）、external/swiftgrbba xrt_ra/dec 265.22408/−42.36825（1.6″）、UKSSDC xrt_positions 在线页（2026-09-27 实测 265.22412/−42.36822，1.8″）、GCN 8270 enhanced 位 265.22379/−42.36876（2.1″）、GCN 8275 BAT 地面位 265.221/−42.375（1.9′）、GCN 8270 BAT on-board 265.289/−42.396（3′）。红移：无（Nicuesa+2012 表 1 z 列 --；全部目录 redshift null）；GRB 080919 系短暴（t90=0.6±0.1 s，GCN 8275，15–350 keV），sub_tag=sgrb 依触发仪器通告分类与目录 t90 判。REM/2MASS 源（H=13.73±0.03，GCN 8271）经 GCN Report 172.1 判定「very unlikely」为对应体（2MASS 前景星、无衰减），其 REM 测光行保留但按对应体存疑注释。分类：短暴、近银心方向（l=348.03, b=−6.26），GCN 8270 自述不能排除银河系起源，但持续按 GRB 处理。lc 逐行核对（2026-12-09）：REM 行（GCN 8271）原文只给「~74 s 起测、约 30 min 内 H~14.0 恒定」，原 time=74 s 系曝光起点误当中点，改为窗口中点 974 s、time_err=900 s（约定口径）；H~14.0 为 REM 在图像中的测量值（2MASS 同源 H=13.73±0.03 留 comment 备查），未声明星等系统留空。UVOT 7 行（GCN 8277）：原文只给 T_start/T_stop/Exp（多指向拼接 coadd），原 time=T_start 系窗口起点误当中点，按 §3.8 改为窗口中点 (T_start+T_stop)/2、time_err=(T_stop−T_start)/2，mjd 重算；uvm2/uvw2 原文 3σ 上限 >20.4/>20.8，upperlimit=y 正确；white 行 v=18.4±0.1 探测（GCN 8277 表），GCN 8270 的 ~18 典型上限（8'×8' source list）不另立行（同帧粗限、被 8277 精化值覆盖）；mag_system：GCN 8277 自述「UVOT flight system (Poole+2008)」＝Vega，依 Breeveld+2011/Poole+2008 惯例推定填 Vega。Gext_corr 逐行复核：UVOT 7 行 GCN 8277 明确「upper limits have not been corrected for Galactic extinction E(B-V)=0.49」且白/探测行同表未改正 → n；REM 行 GCN 8271 无改正声明 → n；XRT BA 6 行（10keV，UKSSDC）未动。新增 16 行 GROND 上限：Nicuesa Guelbenzu+2012（A&A 548, A101；A&A VoR 整站 403 DataDome 反爬未达，取 arXiv:1206.1806v1 TeX 表 2 逐值，已登记 audit/unverified.tsv）表 2 第 5 行 GRB 080919：4 个 OB 的 3σ 上限（AB 系，原文 §2 声明已按 Schlegel+1998 银消改正、RV=3.1 → Gext_corr=y；Ks 2026-12-03 裁定按来源明确记 Ks 键；OB3 无 Ks 值原文 --）；time 取原文 mean observing time 历元（原文表注该列即 mean），time_err=(mean−start)/2（原文只给 start 与 mean，约定口径）；表注通用警告「大误差圆内真实上限可能浅约 1 mag」与本源 XRT 误差圆仅 1.6″ 不适用，但误差圆内有亮星、image subtraction 未探测（原文 §附录 GRB 080919 小节），上限实际可能更浅，已注。Greiner+2024（GROND 样本 I，CDS J/A+A/691/A158 tableb1 2026-12-09 实取）确认 GROND 观测过本源、Det=n（未探测）、引 Nicuesa+2012 与 Greiner+2011，tablea2 测光表无 080919 行 → 无未发表 GROND 测光可补。去重：无转引重复（REM 行与 UVOT 行为不同仪器独立测量；GCN 8270 与 GCN 8277 的 white 值同帧不同精度，保留 8277 精化行，8270 粗限不立行）。X 射线：6 行 10keV（UKSSDC Burst Analyser）未动；T0 未改，时间轴无需对齐。测光检索留证（2026-12-09）：GCN 站检索 080919 命中 5 篇（8270/8271/8275/8276/8277，逐篇实读，无后续测光通告）；external/rssgrbag 无该源、external/grbsn_webtool 无该事件；external/swift_bat/swift_grb/swiftgrbba/uvot_grb/mpe_greiner/swift_xrt_live 快照已核（均仅目录级参数，无额外光变行）；文献：Nicuesa+2012（GROND 4 OB 上限，本 PR 补录 16 行）、Greiner+2024（CDS tableb1 确认 Det=n、tablea2 无行）、Fong+2015 表 1（汇总转引，无线索卡增量）、Burns+2016 表 1（GBM/BAT 视场覆盖，无测光）→ 无其他可用测光。GCN Report 172.1（swift.gsfc.nasa.gov/reports/report_172_1.pdf 实读）Table 1 与 GCN 8277 同值互证。articles 登记实际使用的研究论文：Nicuesa Guelbenzu+2012（DOI 10.1051/0004-6361/201219551）。未决：无。",
+  "sub_tag": [
+    "sgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(R)",
+      "date": "2026-12-09"
+    }
+  },
+  "articles": [
+    {
+      "name": "NicuesaGuelbenzu+2012",
+      "url": "https://doi.org/10.1051/0004-6361/201219551",
+      "title": "Multi-color observations of short GRB afterglows: 20 events observed between 2007 and 2010",
+      "source": "Rusty-Harpoon@Zcode(R)"
+    }
+  ],
   "host_galaxy": null
 }
