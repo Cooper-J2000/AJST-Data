@@ -3,8 +3,8 @@
   "alias": [],
   "ra": 351.589175,
   "dec": -1.523086,
-  "T0": "2010-10-24T00:00:00Z",
-  "T0_ref": "Drout+2014（2014ApJ...794...23D）表 1 发现日期",
+  "T0": "2010-09-07T14:24:00Z",
+  "T0_ref": "Drout+2014（2014ApJ...794...23D）表 2 机读表 Phase 基准：observed gP1 maximum＝phase 0.0 行 MJD 55446.6（表注 a）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": null,
@@ -16,25 +16,36 @@
   "pos_ref": "Drout+2014（2014ApJ...794...23D）坐标（J2000）",
   "redshift_type": "spec",
   "redshift_ref": "Drout+2014（2014ApJ...794...23D）",
-  "comment": "2026-11-04 由 Drout+2014 PS1 快演化亮暂现源金样本建源（Ho+2023 表 2 收录为文献 FBOT）；仅基础元数据，光变待补",
+  "comment": "2026-11-04 由 Drout+2014 PS1 快演化亮暂现源金样本建源（Ho+2023 表 2 收录为文献 FBOT）；仅基础元数据，光变待补；2026-12-11 审核：① T0 由 2010-10-24T00:00:00Z（bot 记 Drout+2014 表 1 发现日期，仅日粒度）改锚 2010-09-07T14:24:00Z（MJD 55446.6，表 2 机读表 Phase 基准 observed gP1 maximum，phase=0.0 行，表注 a）；发现日期弃用依据：表 1 该源发现日期 2010-10-24 与其自身光变矛盾（首探测 MJD 55443.5=2010-09-04、峰值 55446.6=2010-09-07，『发现』晚首探测 49.5 d 且落在测光上限区，表 2 其余 12 个可比源（13dwm 无表 2 测光）表 1 发现日期与首次探测差 −0.5–+7.5 d（观测系，13bit 达 7.5 d），唯 10bjp +49.5 d 异常，见 build_info.py CROSS_CHECK 断言），故按 Ho+2023 文献FBOT 系 Peak 历元惯例锚定（先例 AT2018lwd/AT2019aajt）；② 分类：Drout+2014 与 Ho+2023 表 3 均记 Unknown（无瞬发光谱，仅 MMT/Hectospec 宿主光谱定红移）；TDE 解释被 Drout+2014 §8.3 检验后认为不支持（not obvious that any of our events are consistent with the emission predicted for the super-Eddington phase of a tidal disruption flare），Chen+2022 归纳为 shock breakout/TDE 候选建模对象，sub_tag 留空待瞬发光谱分类；③ 测光检索（2026-12-11）：仓内 gcn/archive 46,198 篇全文『10bjp』0 命中（非 GRB 源，预期内）、external/rssgrbag 与 external/grbsn_webtool 无记录；SciX API 元数据检索『PS1-10bjp』命中 1 篇（Chen+2022 RAA，仅取 Drout+2014 数据建模、无新测光）；TNS 按名称与坐标检索均 No results；sne.space 无该源；网络检索其余命中（Pursiainen+2018、Prentice+2020、Nicholl+2023、Whitesides+2017）均为跨源比较、无本源测光表 → 新增 59 行（26 探测/33 上限）全部来自 Drout+2014 表 2 机读表；④ Gext_corr=n 依据：表 2 表注仅 2 条（phase 定义、上限 3σ），正文 §3 『Throughout this paper we correct only for Milky Way extinction』，且表 4 Mobs,max 由表 2 峰值数值反解须再减 Aλ（g−r−i−z 四波段均吻合）→ 表 2 为未做银消改正的观测值；曝光时长原文未发表，time_err 留空。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
-    "ingest_source": "scix_drout2014_20261104"
+    "ingest_source": "scix_drout2014_20261104",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [
     {
       "name": "Drout+2014",
       "source": "bot",
       "title": "Rapidly Evolving and Luminous Transients from Pan-STARRS1",
-      "url": "https://ui.adsabs.harvard.edu/abs/2014ApJ...794...23D"
+      "url": "https://doi.org/10.1088/0004-637X/794/1/23"
     },
     {
       "name": "Ho+2023",
       "source": "bot",
       "title": "A Search for Extragalactic Fast Blue Optical Transients in ZTF and the Rate of AT2018cow-like Transients",
-      "url": "https://ui.adsabs.harvard.edu/abs/2023ApJ...949..120H"
+      "url": "https://doi.org/10.3847/1538-4357/acc533"
+    },
+    {
+      "name": "Chen+2022",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Radiative Diffusion in a Time-dependent Outflow: a Model for Fast Blue Optical Transients",
+      "url": "https://doi.org/10.1088/1674-4527/ac488a"
     }
   ],
   "host_galaxy": null
