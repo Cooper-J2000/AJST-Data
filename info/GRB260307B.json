@@ -1,28 +1,40 @@
 {
   "transient_id": "GRB260307B",
-  "alias": [],
-  "ra": 155.5129,
-  "dec": -21.0067,
-  "T0": "2026-03-07T00:00:00Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 260307B",
+    "sb26030704"
+  ],
+  "ra": 155.5216,
+  "dec": -20.9972,
+  "T0": "2026-03-07T13:45:26Z",
+  "T0_ref": "GCN 43940（SVOM/ECLAIRs 触发通告）：At 2026-03-07T13:45:26 UTC (T0), SVOM/ECLAIRs triggered and located the gamma-ray burst GRB 260307B (SVOM burst-id sb26030704)；GCN 43953 精化分析同认 T0=2026-03-07T13:45:26 UTC；external/ 无 SVOM 触发仪器目录快照、无亚秒可照录，按①级通告整秒原值",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "SVOM/ECLAIRs",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 43.83,
+  "pos_ref": "GCN 43940（SVOM/MXT onboard，90% C.L. radius 43.83 arcsec）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "T0 原值 2026-03-07T00:00:00Z 系 bot ETL 日期占位（t0_basis=meta_trigger 不可信，Issue #68 家族；原 t0_note「t0 为 meta trigger-time（真实触发时刻）」）→ 改为触发时刻 2026-03-07T13:45:26Z。VT 通告反算亚秒与整秒值一致（GCN 43942 13:51:31−364.31s→13:45:26.69；GCN 43945 13:50:41−315.5s→13:45:25.5；均受起点整秒截断 ±0.5s 限制，差 <1s 不写 T0_offset）。定位原值 ra=155.5129 dec=-21.0067 系 GCN 43942 VT_ID 245 光学候选体（0.5″），该候选被 GCN 43945 X-band 复核否认为非真实源（we conclude that the VT-VHF candidate is not a real source）弃用 → 改用 SVOM/MXT 星载 X 射线定位 ra=155.5216 dec=-20.9972（90% C.L. 半径 43.83″，GCN 43940，pos_error_confidence=90 照原文口径）；ECLAIRs 星载位 155.5760 -21.0620（8.01′ 90% C.L.，GCN 43940）备查；NOT 可能对应体 155.51104 -21.000722（~0.5″，GCN 43946，原文声明 cannot securely claim，Legacy 存档 z=23.27±0.22）备查。sub_tag=lgrb 依据：SVOM/ECLAIRs 精化分析 burst duration 约 580 s（4-120 keV，GCN 43953，按通告持续时间判 lgrb），GCN 44133 亦称 the long GRB 260307B。Fermi/GBM sub-threshold 探测起点 13:45:30.6 UTC=T0+4.6s（GCN 43948）备查。同日另有独立事件 GRB 260307A（Fermi/GBM 触发 11:27:59 UTC，GCN 43939）与本源不同暴勿混淆。alias 证据：GCN 43940 原文用名 GRB 260307B 与 SVOM burst-id sb26030704；external/mpe_greiner 目录名 GRB 260307B。测光检索（2026-12-11）：仓内 gcn/archive 全文命中 10 篇（43940/43941/43942/43943/43945/43946/43947/43948/43953/44133，其中 7 篇含光学或射电测光数值）全部核对；external/rssgrbag、external/grbsn_webtool 无记录；external/mpe_greiner 仅目录级参数（trigger_time 空、ECLAIRs 位 155.575 -21.0667 8′）；SciX 检索（api.scixplorer.org）q=GRB 260307B / 260307B / sb26030704 命中 1 篇=GCN 44133 通告自身（2026GCN.44133....1C），无研究论文；TNS 检索 260307 无条目 → 新增 ATCA 8GHz 上限 3 行（GCN 44133），并按各通告原文中点锚重算全表（无 X 射线行）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gcn_notice_trigger",
+    "t0_note": "T0=2026-03-07T13:45:26Z 为 SVOM/ECLAIRs 触发时刻（GCN 43940 整秒精度；旧值 2026-03-07T00:00:00Z 系 meta_trigger 日期占位）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [],
   "host_galaxy": null
