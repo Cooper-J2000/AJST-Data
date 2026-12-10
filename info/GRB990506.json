@@ -1,10 +1,10 @@
 {
   "transient_id": "GRB990506",
   "alias": [],
-  "ra": 178.67083,
-  "dec": -26.75,
+  "ra": 178.70875,
+  "dec": -26.67638889,
   "T0": "1999-05-06T11:23:30.937000Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 306 (BATSE trigger 7549, 1999 May 6.474664); HEASARC batsegrb trigger 7549 time=1999-05-06T11:23:30.937Z",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "CGRO/BATSE",
@@ -12,11 +12,11 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "catalog:minaev2020",
-  "comment": "catalog-only: Minaev & Pozanenko 2020 (MNRAS 492, 1919) Type I/II sample",
+  "pos_error": 0.8,
+  "pos_ref": "Taylor et al. 2000 (ApJ 537, L17) radio afterglow VLA J115450.1-2640.6: alpha=11h54m50.13s(+/-0.02s), delta=-26d40'35.0\"(+/-0.4\") J2000, 1-sigma Gaussian fit (combined May 8+9 images); GCN 350 quotes +/-0.04s / +/-0.8arcsec",
+  "redshift_type": "spec",
+  "redshift_ref": "Bloom et al. 2003 (AJ 125, 999): Keck II/ESI host-galaxy spectrum, resolved [O II] doublet, z=1.30658+/-0.00004",
+  "comment": "审核（2026-12-10，Rusty-Harpoon@Zcode(R)）：身份=CGRO/BATSE trigger 7549（GCN 306：1999 May 6.474664 即 11:23:30.97 UT；HEASARC batsegrb 快照 trigger_time=11:23:30.937Z；BeppoSAX/GRBM 目录 GRB 990506A trigger 11:23:31Z；Minaev+2020 Type II），多路互证同一事件。T0 保留 BATSE 触发时刻（GCN 306 的 .97 与 batsegrb 的 .937 仅亚秒不同，按触发仪器目录值取 .937，不自行补亚秒）。坐标：原库 178.67083/-26.75 为 GRBM+IPN 混合目录位（角分级级）；按 2026-11-30 定位优先级裁定改用射电余辉 VLA J115450.1-2640.6 已发表天体测量位置（Taylor+2000, ApJ 537, L17：RA=11h54m50.13s±0.02s、Dec=-26d40'35.0\"±0.4\"，1σ；GCN 350 给 ±0.04s/±0.8arcsec），即 ra=178.70875、dec=-26.67638889、pos_error=0.8arcsec（1σ 光学/射电口径，pos_error_confidence 留空；来源未标注置信水平）。旧值 178.67083/-26.75 备查。红移 z=1.30658±0.00004（Bloom+2003 Keck/ESI 宿主光谱 [O II]，spec-z；Minaev+2020/Konus 目录同值转引）。sub_tag=lgrb：Minaev+2020 与 Konus-Wind 目录均记 Type II；BATSE t90=130.05±0.09s、Konus t90=128.6s，按目录 t90 判 lgrb。测光检索（2026-12-10）：GCN 站按 990506 检索命中 21 篇（290-308、327、342、350-353、731）全部实读；GCN 342-353 与 700-734 逐篇扫描无漏。Taylor+2000（astro-ph/0005379，VoR=ApJ 537 L17）表 1（13 历元射电）与表 2（8 历元光学上限/探测）全量入库；Bloom+2003 无宿主测光表。原库 19 行均有口径问题（time 未按中点、GCN299/300 两晚混入一行、GCN342/352 同夜数据双记、上限未置 upperlimit、部分行 time 与 mjd 不自洽），已逐行重建为 29 行；GCN300 发现的 Rc=22.0 天体经 GCN301/302/303 证认为不变化恒星（误认，与 GRB 无关），其测光行保留并注明。原 comment「catalog-only: Minaev & Pozanenko 2020 (MNRAS 492, 1919) Type I/II sample」为导入期说明，已由本审核覆盖。",
   "sub_tag": [
     "lgrb"
   ],
@@ -60,7 +60,12 @@
         "v": 55.8
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(R)",
+      "date": "2026-12-10"
+    }
   },
   "articles": [
     {
@@ -78,9 +83,16 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
     },
     {
+      "bibtex": "@ARTICLE{2000ApJ...537..L17T,\n       author = {G. B. Taylor and J. S. Bloom and D. A. Frail and S. R. Kulkarni and S. G. Djorgovski and B. A. Jacoby},\n       title = {The Rapidly Fading Afterglow from the Gamma-Ray Burst of 1999 May 6},\n       journal = {ApJ Letters 537 L17 (2000)},\n       year = {2000},\n       doi = {10.1086/312773},\n       eprint = {astro-ph/0005379},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2000ApJ...537L..17T/abstract},\n}",
+      "name": "Taylor+2000",
+      "source": "Rusty-Harpoon@Zcode(R)",
+      "title": "The Rapidly Fading Afterglow from the Gamma-Ray Burst of 1999 May 6",
+      "url": "https://ui.adsabs.harvard.edu/abs/2000ApJ...537L..17T/abstract"
+    },
+    {
       "bibtex": "@ARTICLE{2003AJ.....12....5B,\n       author = {J. S. Bloom and E. Berger and S. R. Kulkarni and S. G. Djorgovski and D. A. Frail},\n       title = {The redshift determination of GRB 990506 and GRB 000418 with the Echellete Spectrograph Imager on Keck},\n       journal = {Astron.J. 125 (2003) 999-1005},\n       year = {2003},\n       doi = {10.1086/367805},\n       eprint = {astro-ph/0212123},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2003AJ.....12....5B/abstract},\n}",
       "name": "Bloom+2003",
-      "source": "bot",
+      "source": "Rusty-Harpoon@Zcode(R)",
       "title": "The redshift determination of GRB 990506 and GRB 000418 with the Echellete Spectrograph Imager on Keck",
       "url": "https://ui.adsabs.harvard.edu/abs/2003AJ.....12....5B/abstract"
     }
