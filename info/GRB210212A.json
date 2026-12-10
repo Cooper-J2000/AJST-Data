@@ -1,28 +1,39 @@
 {
   "transient_id": "GRB210212A",
-  "alias": [],
+  "alias": [
+    "BAT 1032183"
+  ],
   "ra": 72.2666,
   "dec": 7.2693,
-  "T0": "2021-02-12T04:27:01Z",
-  "T0_ref": null,
+  "T0": "2021-02-12T04:25:18Z",
+  "T0_ref": "GCN 29487（Swift/BAT 触发通告原文：At 04:25:18 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 210212A, trigger=1032183）；GCN 29491（BAT 精化分析）同值；external/swift_bat 快照 trigger_time=2021-02-12T04:25:18.019800Z 亚秒备查（整秒一致，T0 只写来源整秒精度）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 3.7,
   "pos_ref": "GCN 29489",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核 Rusty-Harpoon@Zcode(R)（2026-12-08，续审完成）。(1) 身份与 T0：Swift/BAT 于 2021-02-12 04:25:18 UT 触发（trigger 1032183，GCN 29487 原文实取；GCN 29491 精化分析同值；external/swift_bat 目录 trigger_time=2021-02-12T04:25:18.019800Z、t90=80.0±35.77709 s（15-350 keV）、XRT_detection=Yes 互证）。原库 T0=2021-02-12T04:27:01Z（extra_data.t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time」）实为 bot 误把 REM 通告（GCN 29527）中「observations were performed starting on 2021 February 12 at 04:27:01 UT（=触发后 103 s，XRT/REM 开始观测时刻）」当触发时刻（Issue #84 族锚定错误），偏晚 103 s，现改锚 BAT 触发时刻 04:25:18Z；原 extra_data 的 t0_note/t0_basis 已改写、原值留此备查。T0_offset 不适用（>1 s 的差即本 T0 改正本身）。(2) 定位：ra/dec=72.2666/7.2693 为 GCN 29489 XRT enhanced 位（RA,Dec=72.26662,+7.26968，3.7″ radius，90% confidence，原值小数截断），pos_error_confidence=90 按原文口径补填；GCN 29487 文内初报 XRT 位 72.2666,7.2693（3.8″，90%）与之一致，BAT on-board 位 72.261,+7.234（3′，90%）备查。(3) 分类：BAT t90=80.0±35.8 s（GCN 29491 原文，15-350 keV；external/swift_bat 快照 t90=80.0±35.77709 s 同值）→ 按目录 t90 判 sub_tag=lgrb（§3.9 先例）。(4) 时间轴：原库 24 行 lc 的 mjd 全部按 04:27:01（=T0+103 s，XRT/REM 开始观测时刻）历元换算、系统性偏晚 103 s（24/24 行实测恒差 103.000 s）；本次 T0 改正后按「mjd 是来源观测绝对时刻、time 随新 T0 重算」逐行重排：各行 time 改为来源原文口径相对真 T0 的值（UVOT 窗口行取窗口中点、单帧行取起点+半曝光，MITSuME 取 MID-UT 13:05:08、AZT 取原文 t-T0(mid)=0.44527 d、NOT/Gemini/DFOT 取起点+总曝光/2、LDT 原文只给起测时刻故 time=起测、BOOTES 取 coadd 窗口中点、MASTER 取原文 Tmid−T0=53764 s），mjd 不动的行保持来源绝对时刻；AZT/Gemini/DFOT 三行原 mjd 系起点时刻（非中点），按 §3.2 time=曝光中点口径重算 mjd=T0+time（7 位小数）；新增 BOOTES-4（GCN 29494）与 MASTER-SAAO（GCN 29497）2 行上限。全表 26 行 mjd=T0+time 自洽（容差 1 s）经程序验证。(5) 红移：无任何红移测量（全部 15 篇相关通告与 SciX 检索均无），redshift 保持 null。(6) 宿主：NOT（GCN 29498）、Gemini South（GCN 29507）、LDT（GCN 29540）均探测到扩展源候选宿主（GCN 29498 估偶然符合概率 P_chance=0.09，未定论），按 §3.10 候选宿主不建立 host_galaxy，备查。(7) 测光检索（2026-12-08）：GCN 站按源名与 trigger 1032183 检索共 15 篇通告（29487/29489/29491/29492/29494/29495/29496/29497/29498/29507/29510/29522/29527/29540 及事件页聚合），全部逐篇读取；SciX（api.scixplorer.org，token 实测可用）「GRB 210212A」精确命中 14 篇全为 GCN Circular，非 GCN 命中 1 篇（2024PASJ...76..841S，Swift/XRT FRB 搜索文，非本源测光）；按 trigger 1032183 检索无新增研究文献；TNS 对象页 404/搜索 API 403（未登录）无记录，GRB 类通常不入 TNS。结论：该源仅有 GCN 通告层级观测记录、无已发表研究论文给出新测光；本次补入 2 行有明确时间锚点的光学上限（GCN 29494 BOOTES-4 clear >19.7、GCN 29497 MASTER-SAAO C >18.1），余 13 篇通告中 29489（XRT 位）、29491（BAT 精化）、29495（无测光数值）不产生 lc 行。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "trigger_instrument_gcn",
+    "t0_note": "T0 为 Swift/BAT 触发时刻（GCN 29487 原文 04:25:18 UT）；原 bot 值 2021-02-12T04:27:01Z 系误取 XRT/REM 开始观测时刻（T0+103 s），已改正，原 t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」留本段备查",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(R)",
+      "date": "2026-12-08"
+    }
   },
   "articles": [],
   "host_galaxy": null
