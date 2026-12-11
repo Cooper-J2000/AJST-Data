@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB090621A",
-  "alias": [],
-  "ra": 10.987,
-  "dec": 61.938,
-  "T0": "2009-06-21T04:22:43Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 090621",
+    "GRB 090621A",
+    "BAT 355303",
+    "GRB090621185"
+  ],
+  "ra": 11.0215,
+  "dec": 61.9411,
+  "T0": "2009-06-21T04:22:43.155300Z",
+  "T0_ref": "GCN 9540（Swift/BAT trigger 355303：2009-06-21T04:22:43 UT 整秒）；亚秒按 §3.2 只差亚秒直接改进 T0：external/swift_bat（Swift/BAT 官方目录快照）trigger_time=2009-06-21T04:22:43.155300Z（全值）；external/swift_grb（HEASARC SwiftGRB）trigger_time 同值互证。不写 T0_offset（亚秒级差异）。",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +21,17 @@
   "pos_ref": "GCN 9567",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。审核 2026-12-11，Rusty-Harpoon@Zcode(A)，PR #1721。定位：原 ra=10.987, dec=61.938 系 Swift/BAT ground 位（GCN 9546，1.7′ radius, sys+stat, 90% containment），而原 pos_error=1.4″/pos_ref=GCN 9567 系 XRT enhanced 口径（radius 90% confidence），坐标与误差原本不一致；本源无任何已发表光学对应体（UVOT GCN 9544、GRT GCN 9564、MAGIC GCN 9763 均未探测到余辉；同日 090621B 另有 Gemini 光谱候选 GCN 9559，属另一事件不相干），按 §3.1 优先级②采用 GCN 9567 XRT enhanced 位 RA(J2000)=11.02150, Dec(J2000)=+61.94110（1.4″ radius, 90% confidence，故 pos_error_confidence=90）；备查（同址 <0.6″）：UKSSDC XRT live catalog 11.02121,61.94101（0.59″）、HEASARC SwiftGRB 11.021333,61.941083（0.29″）（external/swift_xrt_live）、HEASARC SwiftGRB 11.021333,61.941083（external/swift_grb）；旧值 ra=10.987, dec=61.938 留档备查。T0：原整秒 2009-06-21T04:22:43Z（GCN 9540 原文 At 04:22:43 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 090621 (trigger=355303)）→ 按 §3.2「只差亚秒直接改进 T0」取触发仪器官方目录亚秒 2009-06-21T04:22:43.155300（external/swift_bat trigger_time=2009-06-21T04:22:43.155300Z；external/swift_grb HEASARC SwiftGRB 同值互证），δ=+0.1553 s，亚秒差异不写 T0_offset；lc 全表 time 与其余列不动、mjd=T0+time 重算（9 位小数），199 行 10keV（UKSSDC Burst Analyser，time 本系 BAT 触发历元）同样只动 mjd、source 恒空保持（#1186/#1463/#1478/#1415 不变量），行数行序不变。bot ETL 时标家族排查通过：T0 与同日 090621B（BAT 355359 @ 22:07:25.649220Z）、090621C（GBM 267271254 @ 10:00:52.10 UT）、090621D 无整秒吻合；GBM bn090621185 触发 04:26:34.488Z 系 BAT 重触发 355304 同事件第二峰（GCN 9556 原文），非错锚；T0_offset 无 >1 s 证据。sub_tag=lgrb：t90=219.236±72.378 s（external/swift_bat，15-350 keV，按目录 t90 判 lgrb）；备查 GCN 9556 GBM T90≈294 s（8-1000 keV，含首弱峰）、external/fermi_gbm t90=106.754±14.373 s（50-300 keV，仅覆盖 GBM 触发后第二峰窗口）、GCN 9546 原文 T90 is not possible（当时缺完整 event-by-event 数据，目录值系其后补，晚于通告按官方目录取值）。alias：GRB 090621（GCN 9540 原文 triggered and located GRB 090621 (trigger=355303)，GCN 9543/9544/9556 同用此名）；GRB 090621A（GCN 9546 原文 BAT GRB 090621A (trigger #355303)）；BAT 355303（external/swift_bat name_alt 官方目录名）；GRB090621185（external/fermi_gbm name_alt 官方目录别名；GCN 9556 原文用名 trigger 267251196 / 090621185）。lc 非X射线行（1 行修正 + 7 行新增）：R>17.9 行（GCN9564）原 time=2252.0 系观测窗口起点，原文 100×30 s 曝光（剔 5 帧，净 2850 s）窗口 05:00:15–05:56:22 UT 只给观测窗口，按 §3.8 改窗口中点 time=3935.3447 s、time_err=半宽 1683.5 s 并重算 mjd；USNO-B1 定标原文未声明星等系统→mag_system 留空；原文无银消改正声明→Gext_corr=n；telescope 补 GRT。新增 7 行 UVOT 3σ 上限（GCN 9544，wh/v/b/u/uw1/um2/uw2），time=原文 T_start–T_stop 窗口中点、time_err=半宽（原文只给窗口，中点/半宽为约定口径），mag_system=Vega（原文 using the UVOT photometric system (Poole et al. 2008)，UVOT 光度系统=Vega），Gext_corr=n（原文 not corrected for the Galactic extinction, E(B-V)=0.02, Schlegel+1998），telescope=Swift/UVOT。检索留证（2026-12-11）：仓内 gcn/archive 全文检索含「090621」共 27 篇，其中本源相关 8 篇逐篇读文（9540 检测 / 9543 XRT refined / 9544 UVOT 上限 / 9546 BAT refined / 9556 GBM / 9564 GRT / 9567 XRT enhanced / 9763 MAGIC VHE 上限——末者 GeV 能串行属 X 射线范围外不入库），其余 19 篇属同日 090621B/C/D 与 090618；external/rssgrbag 0 行、external/grbsn_webtool 无本源事件、external/uvot_grb、swiftgrbba、swift_grb、mpe_greiner、heasarc_grbcat 仅有目录级参数无光变表；文献：ADS/SciX API 无凭据（api.scixplorer.org 实测 WAF challenge，已登记 audit/unverified.tsv search-limited），经 Web 检索定位并核读 arXiv 全文——Cui+2018（MNRAS 473,5142，ROTSE-III 样本）明确将 090621A 排除在 Table 5 之外、无可用测光值；Dado & Dar 2010（ApJ 712,1172）仅为 X 射线耀发模型图；Xin+2026（arXiv:2608.07060）为 XRT jet-break 样本，X 射线暂不处理；TNS 不适用（GRB 类，无 AT/SN 命名）→ 光学始终未探测到，无更多可用测光，本 PR 新增 7 行、修正 1 行、删除 0 行、弃用 0 行。articles[]：本次审核未从任何研究论文取值（入库数值全部来自 GCN 通告与官方目录快照），articles 保持空。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "status": "reviewed",
+    "auditor": "Rusty-Harpoon@Zcode(A)",
+    "date": "2026-12-11"
+  },
   "articles": [],
   "host_galaxy": null
 }
