@@ -1,26 +1,37 @@
 {
   "transient_id": "GRB130514B",
-  "alias": [],
-  "ra": 147.604,
-  "dec": -18.969,
-  "T0": "2013-05-14T13:26:32Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 130514B",
+    "INTEGRAL 6843"
+  ],
+  "ra": 147.60846,
+  "dec": -18.96518,
+  "T0": "2013-05-14T13:26:32.530Z",
+  "T0_ref": "fermi_gbm 官方目录（external/fermi_gbm 快照）bn130514560 trigger_time=2013-05-14T13:26:32.530Z，与触发仪器 INTEGRAL/IBAS 官方通告 GCN 14638 整秒值 13:26:32 UT 同整秒一致；同事件证认＝GCN/INTEGRAL 6843 通告注记 temporally coincident with the FERMI_GBM event trignum=390230795（通告页 gcn.gsfc.nasa.gov/other/6843.integral，2026-12-11 实读）。按「GCN 通告只给整秒、目录快照给亚秒→直接取目录亚秒写进 T0」（§3.2 查表行「只差亚秒的 T0」；维护者 2026-12-06 commit d8da5ea6 修 PR #1499 GRB210905A 同口径）；不写 T0_offset。其余来源备查值（互相矛盾、差 ≥60 ms 已报 PR）见 comment【T0】",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/BAT",
+  "Trigger_Instrument": "INTEGRAL/IBIS",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 14651",
+  "pos_error": 2.4,
+  "pos_ref": "swift_xrt_live（UKSSDC Swift-XRT enhanced position，Evans+2007,2009；external/swift_xrt_live 快照与在线版 2026-12-11 核对一致：RA 09h50m26.03s Dec -18° 57′ 54.7″，Err90=2.4″）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "【导入记录留底】由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。原 bot 值留底：T0=2013-05-14T13:26:32Z（整秒，全表 mjd 按此换算）；Trigger_Instrument=Swift/BAT（误配：触发当晚 Swift 处预规划 slew，BAT 仅 slew-survey 探测未触发，见 GCN 14659）；ra=147.604/dec=-18.969（INTEGRAL/IBAS 地面位 3′ 90%）；pos_error=null；pos_ref=GCN 14651（错挂：该坐标实出自 GCN 14638）。【身份】GRB130514B＝INTEGRAL/IBAS（IBIS/ISGRI）trigger 6843（GCN 14638；GCN/INTEGRAL 自动通告 gcn.gsfc.nasa.gov/other/6843.integral 2026-12-11 实读：Wakeup/Offline 位 147.6074/-18.9743 2.73′，Offline 精化 147.6040/-18.9689 3.00′ 90% c.l.）。多仪器同事件证认：fermi_gbm 官方目录 bn130514560（name_alt GRB130514560/GRB 130514.560；trigger_time=13:26:32.530Z；RA=147.6 Dec=-18.97）与 INTEGRAL 6843 时刻/位置互证（INTEGRAL Refined 通告原文 temporally coincident with the FERMI_GBM event trignum=390230795）。Swift-XRT 在 INTEGRAL 误差圆内检出衰减点源（α=0.98(+0.27,-0.15)，GCN 14651/14695，ObsID 00020275）＝X 射线余辉。同日划界：GRB130514A＝Swift/BAT trigger 555821（07:13:41.063 UT，swift_bat/konus_wind 快照，z=3.6），与本事件时刻/位置/仪器均不同；bot ETL 时标家族「同日另一事件触发时刻」排查通过。swift_bat/swift_grb/konus_wind/uvot_grb 快照均无本源条目（非 Swift 触发）。alias 留证：「GRB 130514B」＝GCN 14638/14651/14657/14665 subject 原文用名；「INTEGRAL 6843」＝GCN 14657 原文 INTEGRAL trigger 6843＋GCN/INTEGRAL 自动通告 TRIGGER_NUM=6843；GBM 目录名 bn130514560（GRB130514560，9 位伪形普查口径）不入 alias，其同事件证认见本段与 T0_ref。【T0】原整秒 13:26:32Z→13:26:32.530Z（δ=+0.530 s，fermi_gbm 目录亚秒，依据见 T0_ref）；T0_offset 无 >1 s 证据不写。改 T0 后全表 25 行 time 与其余列不动、mjd:=T0+time 重算（行序不变；13 个 10keV X 射线行同样只动 mjd、source 恒空——2026-12-06 维护者 commit d8da5ea6 口径）。备查（互相矛盾、≥60 ms 已报 PR）：INTEGRAL Wakeup/Offline 通告 GRB_TIME=13:26:34.63 UT（Time_Error=±2.0 s，亚秒位无意义）、Refined 13:26:40.52 UT（±8.0 s）；Swift-XRT 团队 GCN 14651 自用 T0=13:26:29.510 UT（未注来源）；GROND GCN 14657 由 23:11:33.7 UT 起测反推其 IBAS 历元≈13:26:33.7；MASTER GCN 14644 由 14:30:06.562 UT 反推其 alert 历元≈13:26:34.56。heasarc_grbcat 快照不覆盖 2013 年、仓内无 INTEGRAL 目录快照，故无触发仪器自家目录亚秒可用。【定位】ra=147.60846, dec=-18.96518, pos_error=2.4″、pos_error_confidence=90（UKSSDC enhanced XRT position，swift_xrt_live 快照＝在线版 2026-12-11 一致；2 overlap、1475 s PC 数据）。按 §3.1 优先级②从触发仪器地面位升级（无光学/NIR 对应体检出，GROND/RATIR/MASTER 仅上限）。备查并列：GCN 14651 通告时 enhanced 位 147.60859/-18.96517（1.8″ radius 90% confidence，2013 年管线值）；INTEGRAL/IBAS 147.604/-18.969（3′ 90%，GCN 14638＝旧库值）。【分类】sub_tag=lgrb：fermi_gbm 目录 t90=17.408±3.434 s（50-300 keV，按目录 t90 判 lgrb）、t50=4.608±0.572 s；GCN 14638 原文 a long GRB；GCN 14659 BAT slew 单 FRED 峰 ~7±1 s。GROND（GCN 14657）判 probably dark GRB（g'>24.7 未检出＋X 射线强吸收 NH=3.6(+1.2,-1.1)e21 cm^-2 超 Galactic 值 3.6e20，GCN 14651）——tags.json 无 dark 类目，不入 sub_tag、留此备查。【红移】无测量（GROND 5 波段 3σ 上限未检出对应体，无光谱），redshift=null。【逐行核对】（2026-12-11，Rusty-Harpoon@Zcode(A)，逐行明细见 lc 行 comment）13 个 10keV X 射线行（UKSSDC BA，Evans+2007,2009）不改不删不参与去重，仅 mjd 随 T0 平移 δ、source 恒空；GROND 5 行（GCN 14657）：bot 误用观测起点 23:11:33.7 UT（time=35101.0 s），原文给中心 0.42572 d after trigger、g'r'i'z' 1500 s/JHK 1200 s 积分，已按原文中心改 time=36782.208 s、time_err=半积分（g/r 750 s，J/H/K 600 s）；原文 all in AB system 且 not corrected for Galactic foreground extinction（E(B-V)=0.03，Schlegel+1998）→ mag_system=AB、Gext_corr=n 有据；原文笔误：正文引 GCN 14561 应为 14651（14561 系 GRB 130504B IPN 通告）。RATIR 6 行（GCN 14665）：bot 误用窗口起点（May 15.15 线＝time 50968.0 s），原文窗口 14.12–14.55 h after trigger（50832–52380 s）与总曝光（r'i' 0.20 h、ZYJH 0.08 h）无逐曝时刻，按 §3.8 改 time=窗口中点 51606.0 s、time_err=半窗宽 774.0 s（约定口径，真实曝光中点不可恢复）；原文 AB system、not corrected for Galactic extinction → AB、n 有据；原文「BAT trigger」系 RATIR 通告模板惯用语，实指 INTEGRAL 触发（GCN 14638）。新增 MASTER 1 行（GCN 14644）：2013-05-14 14:30:06.562 UT 起 180 s 曝光、5σ 上限 16.5 mag，无滤光片未声明系统（band=G、mag_system 空）、Gext_corr=n（无改正声明，全文无银消表述）、time=3904.032 s（起点+90 s）、time_err=90.0 s；原文「3812 sec after GRB time」与其 UT 值差 ~2 s（MASTER 自收 alert 历元≈13:26:34.56），取绝对 UT 为准并留注；原文 「90 sec after GRB time」指向但首像被暮光过曝弃用，不入库。【测光检索留证】（2026-12-11）仓内 gcn/archive 46198 篇全文检索「130514」命中 17 篇，其中 GRB130514B 相关 7 篇（14638/14644/14651/14657/14659/14665/14695），3 篇含光学/NIR 数值（14644 MASTER、14657 GROND、14665 RATIR）全部入库；external/rssgrbag、grbsn_webtool、uvot_grb 无本源记录；GCN/INTEGRAL 自动通告页已核（无测光）；ADS/SciX 无凭据（API 401，search-limited 已登记 audit/unverified.tsv）、arXiv 元数据 API「GRB 130514B」0 篇、web 检索无专文、TNS 不适用（GRB 非 TNS 对象）→ 除 MASTER 上限补 1 行外无其他可用测光。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
