@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB051117A",
-  "alias": [],
-  "ra": 228.3920440673828,
-  "dec": 30.870193481445312,
-  "T0": "2005-11-17T10:51:20Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 051117A",
+    "BAT 164268",
+    "Swift 164268"
+  ],
+  "ra": 228.39204167,
+  "dec": 30.87019444,
+  "T0": "2005-11-17T10:51:20.091280Z",
+  "T0_ref": "external/swift_bat（Swift BAT 官方目录快照）trigger_time=2005-11-17T10:51:20.091280Z（trigger 164268）；external/swift_grb 同值（target_id 164268）；GCN 4280 通告给整秒「At 10:51:20 UT, Swift-BAT triggered」——亚秒取触发仪器目录值（2026-12-06 契约裁定）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -13,14 +17,22 @@
     "grb"
   ],
   "pos_error": 0.5,
-  "pos_ref": "SGA (UVOTGRB)",
+  "pos_ref": "GCN 4301",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)",
-  "sub_tag": [],
+  "comment": "身份：Swift/BAT 触发（trigger 164268；GCN 4280「At 10:51:20 UT, Swift-BAT triggered and located GRB 051117 (trigger=164268)」）。同日 13:22:54 UT 另有 GRB 051117B（trigger 164279），两者独立，不得混同（Goad+2007 对两触发分别处理）。alias「GRB 051117A」为 GCN 4289/4292/4300 通告原文用名（<GCN 4292> GRB 051117A 原文用名）；「BAT 164268」为 external/swift_bat 目录 name_alt；「Swift 164268」为 external/swift_grb 目录 name_alt。T0：原导入整秒 2005-11-17T10:51:20Z → 按触发仪器目录亚秒值改为 2005-11-17T10:51:20.091280Z（external/swift_bat trigger_time=2005-11-17T10:51:20.091280Z；external/swift_grb 同值；GCN 4280 整秒一致；2026-12-06 契约裁定「只差亚秒的 T0 直接取目录亚秒值」），δ=+0.091280 s；lc 全表 mjd 已按 mjd=T0+time 重算（保 time、重算 mjd：BA 行与 NOC 行时间轴均为 BAT 触发历元），仅 GCN 4292 两行与 GCN 5025 一行保来源给定 mjd、time 平移 −0.09128 s；行数行序不变。定位：原 ra/dec=228.3920440673828,+30.870193481445312（bot 自 UVOTGRB noc-db 导入，pos_ref「SGA (UVOTGRB)」，含 float32 残差；SGA 即 Swift UVOT GRB Catalog 的位置来源之一，Roming+2017 VoR 表6），旧值留此备查；现按 GCN 4301 更正通告的 UVOT 光学对应体位置 RA=15:13:34.09, Dec=+30:52:12.7（±0.5″，通告明示 1-sigma → pos_error_confidence=1sigma）= 228.39204167,+30.87019444；GCN 4300 原坐标 15:13:39.09 系笔误，经 GCN 4301 更正；Goad+2007 正文转引同位（15h13m34.1s +30d52m12.7s，Holland 2005）；Goad+2007b（A&A 476, 1401，UVOT astrometry 表）未含本源，无更高精度发表位。分类：t90=140.632±13.50078 s（15-350 keV，external/swift_bat）；external/swift_grb t90=136.85 s（15-150 keV）、GCN 4289「T90 is at least 140±10 sec」相互一致；按目录 t90 判 lgrb。红移：无实测红移，redshift 保持 null。Goad+2007 §5.1 由 Amati |Γγ|–(1+z) 经验关系估 z=0.73(+0.17/−0.21)，并据 UVOT 全滤光片探测给出 z<1.4（取 λ2200Å 为 UVW2 长波端）；两者均非实测，采纳与否列待决①。宿主：GCN 4300 称 3.5 d 时 White ~21.5 且「weak evidence that the source is extended, … may be associated with the host galaxy」；GCN 5025 Tautenburg R>24（3σ）与 SDSS DR4 均未在 UVOT 位置探测到源（标题「Bright host galaxy not confirmed」）→ 候选宿主未证实，host_galaxy 保持 null。Gext_corr 逐行依据：GCN 4300 明言 V=20.01「has not been corrected for Galactic extinction」（A_V=0.08）；GCN 5025 明言 R 限未改正（E(B−V)=0.024）；Goad+2007 表4 全文检索无银消改正声明（正文仅述 A_V=0.08 及 SED 拟合的宿主过剩吸收 E(B−V)~0.12，均非表4 改正声明）；Roming+2017 VoR 表5：NOC db MAG 系 UVOT 系统原始值（由 RATE 直接计算），无银消改正步骤；射电/VLA 行银消改正不适用 → 全表 n。noc-db 归一化伪星等（系统性问题）：Roming+2017 NOC db 本源 27 行 NORM_TO=V，16 行非 V 波段 SCALE_FACT≠1.0（UVM2 1.0687/UVW1 0.6332/U 0.2121/White 0.06316/UVW2 1.1371），其 MAG 系按光变斜率归一化到 V 波段的等效值而非原生滤光片星等（VoR 表5 列 19/20 定义），已逐行 discard=y + 行注；11 行 V（SCALE_FACT=1.0）为真 V 星等，保留 discard=n。noc-db 数值核对：27 行已与 MAST HLSP uvotgrb noc-db.fits（v1）逐行 1:1 核对一致（TIME/MAG/MAG_ERR/SIGMA 全部相符；https://archive.stsci.edu/missions/hlsp/uvotgrb/hlsp_uvotgrb_swift_uvot_all_multi_v1_noc-db.fits，取数 2026-12-11）。GCN 4300 两行时间语义更正：原 time=109.0/530.0 为曝光起点语义，按通告原文「200 s exposure starting at 110 s」「50 s exposure starting 531 s」改为中点 210.0/556.0、time_err=半曝光 100/25 s（详见行注）。GCN 4292 两行更正：Nov 18.48 UT + 40 µJy rms 一行实属 GRB 051117B → discard=y；Nov 18.51 UT 行原导入 0.056 mJy 系 rms 噪声误作上限值，按原文 3σ = 3×56 µJy 改为 0.168 mJy（Goad+2007 正文转引同判据）。测光检索留证（2026-12-11）：仓内 gcn/archive 全文检索（051117/164268/164279）命中 22 篇，其中本源相关 7 篇（4280 alert、4287 XRT refined、4289 BAT refined、4292 VLA、4300 UVOT + 4301 更正、5025 Tautenburg）逐篇读取；external/rssgrbag 无本源记录、grbsn_webtool 无本源；SciX API（自带 token）题录与全文检索「GRB 051117A」命中 8 篇（研究论文仅 Goad+2007，其余为本源 GCN 与 X 射线 flare 样本文献，无可用光学/射电测光表；Goad+2007b 亦经全文检索并已打开 arXiv 版核对，无本源定位条目）；本 PR 新增 39 行（Goad+2007 表4），语义/标记修正 21 行（GCN 4300 两行时间语义、GCN 4292 两行错挂与上限值、GCN 5025 一行补注、noc-db 16 行弃用标记），其余原有行仅随 T0 重算 mjd，X 射线 1593 行仅动 mjd 一列。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "1sigma",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2007A&A...468..103G,\n       author = {{Goad}, M.~R. and {Page}, K.~L. and {Godet}, O. and {Beardmore}, A. and {Osborne}, J.~P. and {O'Brien}, P.~T. and {Starling}, R. and {Holland}, S. and {Band}, D. and {Falcone}, A. and {Gehrels}, N. and {Burrows}, D.~N. and {Nousek}, J.~A. and {Roming}, P.~W.~A. and {Moretti}, A. and {Perri}, M.},\n        title = \"{Swift multi-wavelength observations of the bright flaring burst GRB 051117A}\",\n      journal = {\\aap},\n     keywords = {gamma rays: bursts, gamma rays: observations, Astrophysics},\n         year = 2007,\n        month = jun,\n       volume = {468},\n       number = {1},\n        pages = {103-112},\n          doi = {10.1051/0004-6361:20066874},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0612661},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2007A&A...468..103G},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
@@ -28,6 +40,13 @@
       "source": "bot",
       "title": "Swift multi-wavelength observations of the bright flaring burst GRB 051117A",
       "url": "https://ui.adsabs.harvard.edu/abs/2007A&A...468..103G"
+    },
+    {
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {{Roming}, P.~W.~A. and {Koch}, T.~S. and {Oates}, S.~R. and {Porterfield}, B.~L. and {Bayless}, A.~J. and {Breeveld}, A.~A. and {Gronwall}, C. and {Kuin}, N.~P.~M. and {Page}, M.~J. and {de Pasquale}, M. and {Siegel}, M.~H. and {Swenson}, C.~A. and {Tobler}, J.~M.},\n        title = \"{A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution}\",\n      journal = {\\apjs},\n         year = 2017,\n        month = feb,\n       volume = {228},\n       number = {2},\n        pages = {13},\n          doi = {10.3847/1538-4365/228/2/13},\narchivePrefix = {arXiv},\n       eprint = {1701.03713},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2017ApJS..228...13R},\n}",
+      "name": "Roming+2017",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13"
     }
   ],
   "host_galaxy": null
