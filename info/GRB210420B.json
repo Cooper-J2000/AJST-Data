@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB210420B",
-  "alias": [],
-  "ra": 254.320833,
-  "dec": 42.566667,
-  "T0": "2021-04-20T18:20:50Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 210420B",
+    "BAT 1044382",
+    "MASTER OT J165718.23+423411.8"
+  ],
+  "ra": 254.3227,
+  "dec": 42.5696,
+  "T0": "2021-04-20T18:34:37.120380Z",
+  "T0_ref": "GCN 29854（Swift 团队遥测修正：trigger time = 2021-04-20T18:34:37 UTC）；亚秒按 §3.2 默认动作取触发仪器目录 external/swift_bat trigger_time=2021-04-20T18:34:37.120380Z（与 GCN 29854 整秒一致）。原值 2021-04-20T18:20:50Z 为 GCN 29844 初步估计，已废弃",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -14,14 +18,14 @@
   ],
   "pos_error": 3.5,
   "pos_ref": "GCN 29876",
-  "redshift_type": null,
+  "redshift_type": "spec",
   "redshift_ref": "GCN 29853",
-  "comment": null,
+  "comment": "审核 2026-12-11/12，Rusty-Harpoon@Zcode(A)，PR #1717（claim #1717，基线 2a077909）。\n【定位】改 GCN 29876 Swift-XRT refined RA,Dec=254.3227,+42.5696（3.5″，radius，原文明示 90% containment→pos_error_confidence=90）；旧值 ra=254.320833,dec=42.566667（bot 取整值 16:57:17.0 +42:34:00.0，距 XRT refined 位实算 11.66″，大于其 3.5″ 误差半径）留此备查。光学对应体位置备查（均为 GCN 级、未达 §3.1 优先级①\"已发表文献\"）：MASTER OT J165718.23+423411.8 ±1″（GCN 29845）、Hankasalmi 16:57:18.0 +42:34:12.6（GCN 29846）、Montarrenti 16h57m18.05s±0.14s +42°34′12.0″±0.13″（GCN 29851）、NOT/Gaia 16:57:18.00 +42:34:12.1 ±0.3″（GCN 29852）、DDOTI 16:57:17.97 +42:34:12.3（GCN 29858）。无已发表文献对应体坐标→维持 XRT refined（§3.1 ②）。\n【红移】z=1.400（GTC/OSIRIS 吸收线 FeII/MgII/MgI 同一红移，GCN 29853）→redshift_type=spec。\n【T0】GCN 29844 因遥测缺口只给\"triggered before 18:50 UT / most likely 18:20–18:50 UT\"，MASTER GCN 29845 转述 18:20-50；bot 原值 2021-04-20T18:20:50Z 即取自该初步估计。Swift 团队 GCN 29854 修正触发时刻=2021-04-20T18:34:37 UTC；亚秒按 §3.2 默认动作直接取触发仪器目录 external/swift_bat trigger_time=2021-04-20T18:34:37.120380Z 写进 T0（GCN 只给整秒、目录给亚秒→取目录亚秒）。全表 δ=827.12038 s 重对齐：bot GCN 行（旧历元锚）平移 time、mjd 不动；Dainotti+2024 目录行（目录历元本就是 18:34:37）保 time、重算 mjd；5 行按原文显式 UTC/窗口重算 time+mjd（UVOT u 第二历元、NOT、RATIR、Koshka、AZT-20，逐行行注）。本源无 X 射线 keV 行（0 行）。Dainotti 目录 time 列证实其历元=18:34:37（如 Hankasalmi 起点 4221 s=19:44:58−18:34:37），与 GCN 29854 互证。T0_offset：无 >1 s 真偏移证据，不写。\n【分类】lgrb：swift_bat 目录 t90=158.16±29.6897 s（15-350 keV，external/swift_bat）+GCN 29879 t90=158.8±29.5 s（15-350 keV）互证；按目录 t90 判 lgrb（§3.9）。\n【其他物理量】BAT：T90(15-350 keV)=158.8±29.5 s、fluence(15-150 keV)=1.5±0.2×10⁻⁶ erg/cm²、T_{1s} 峰值光子流量 0.5±0.2 ph/cm²/s（GCN 29879，90% 置信）；XRT：光变 α=2.23(+0.11/−0.12)→T+425 s 拐折→α=1.13±0.07，NH 超出 9(+11/−9)×10²⁰ cm⁻²@z=1.4（GCN 29876）；光学拐折：Tautenburg tb=0.091±0.017 d、α1=0.35±0.33→α2=0.99±0.04（GCN 29863）、jet break 1.14±0.29 d、α=2.3±0.9（GCN 29890）、Montarrenti 衰减 1.02±0.35（GCN 29872）、Ondrejov α=0.69±0.17（GCN 29866，无数值测光）、文献 XRT 拟合 tb=6.05(+2.69/−1.86)×10³ s（Xin+2026 arXiv:2608.07060 表1）。\n【alias】「GRB 210420B」（GCN 29844 通告原文用名）；「BAT 1044382」（Swift trigger #1044382，GCN 29879 原文写法；external/swift_bat 目录 name_alt）；「MASTER OT J165718.23+423411.8」（GCN 29845 原文用名）。\n【去重】lc 中 Dainotti+2024 目录行与 bot GCN 行同值同源成对（同一测量双转录）：保留 GCN 原始行、目录转引行 discard=y+行注（新置 29 行，bot 已弃 5 行补注，共 34 行）；34 行 BOOTES 密集序列与 u_fc/BOOTES29847/KAIT 3 行为目录唯一转录→保留（37 行）。X 射线行不参与去重——本源 0 行。GCN 29848 两值被更正通告 GCN 29884 取代（程序错误）、DDOTI 21.47 被 GCN 29867 更正为 20.47（转录错误）→reference 指向含值的更正通告，弃点行保留备查。\n【Gext_corr】全表 n：GCN 29862（UVOT）与 GCN 29864（RATIR）原文明示未做银消改正（E(B-V)=0.022）、GCN 29851（Montarrenti）明示 \"not corrected for galactic dust extinction\"，其余通告全文检索无改正声明；Dainotti+2024 目录（grbLC data/mag_files/210420B_mag.txt）extcorr 列 71 行全 n（脚本核对）。无 y 行。\n【mag_system】UVOT=Vega（GCN 29862 引 UVOT photometric system/Breeveld+2011）；NOT/Konkoly 明示 AB；RATIR/DDOTI 明示 AB；SDSS/PS1 定标→AB（推定）；USNO-B1/B2 定标行未声明系统→留空（Montarrenti/Koshka/Simeiz/BOOTES29847）；BOOTES 密集序列 R=Vega、g/r/i/z=AB 照录 Dainotti+2024 目录 System 列。\n【测光检索留证（§3.3，2026-12-12）】仓内 gcn/archive 全文检索命中 26 篇（30263 系他源通告笔误提及本源名，实际 25 篇全部通读）；external/rssgrbag 0、grbsn_webtool 0、uvot_grb 0、swift_grb 0、heasarc_grbcat 0、swift_xrt_live 有目录行 1 条（谱拟合参数，无逐点测光，不入库；swift_bat 1=目录参数快照，无光变表）；GCN 站即本地同源语料库。文献检索（arXiv 全文，ADS/SciX API 无凭据 401，见 audit/unverified.tsv search-limited 行）命中 4 篇：Sun+2022（Universe 8,303，§4.3 仅为叙述与图 12，无数值表，不入库）、Dainotti+2024（arXiv:2405.02263v2，71 行目录源，逐行对账 1:1）、Xin+2026（arXiv:2608.07060，仅拟合参数入 comment）、Rhodes+2026（AMI-LA 射电目录 arXiv:2608.13697v2，图例含本源但逐 epoch 机读表未随文发布，不入库，已登记 unverified.tsv missing 行）；TNS 网页检索无该 OT 条目。结论：GCN 29845 MASTER m_OT~19 @20:05:23 UT 为仓内漏收→本 PR 补 1 行；其余通告测光均已入库并逐行核对。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -47,7 +51,12 @@
         "v": 65.9
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [
     {
@@ -56,6 +65,24 @@
       "source": "bot",
       "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
       "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+    },
+    {
+      "name": "Sun+2022",
+      "url": "https://doi.org/10.3390/universe8060303",
+      "title": "Antarctic Survey Telescope 3-3: Overview, System Performance and Preliminary Observations at Yaoan, Yunnan",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Xin+2026",
+      "url": "https://arxiv.org/abs/2608.07060",
+      "title": "Constraining Circum-burst Environments of GRBs with Jet Break Features in X-ray Afterglows",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Rhodes+2026",
+      "url": "https://arxiv.org/abs/2608.13697",
+      "title": "The second Arcminute Microkelvin Imager - Large Array Gamma-ray burst radio afterglow catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
