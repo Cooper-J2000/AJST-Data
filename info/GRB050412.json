@@ -1,28 +1,41 @@
 {
   "transient_id": "GRB050412",
-  "alias": [],
-  "ra": 181.12,
-  "dec": -1.252,
-  "T0": "2005-04-12T05:45:40Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "alias": [
+    "GRB 050412",
+    "BAT 114485",
+    "Swift 114485"
+  ],
+  "ra": 181.1052759535,
+  "dec": -1.2001457008,
+  "T0": "2005-04-12T05:44:02.894760Z",
+  "T0_ref": "GCN 3237（Swift/BAT 触发通告：At 05:44:03 UT Swift-BAT triggered, trigger=114485，整秒）；亚秒取触发仪器官方目录 external/swift_bat 快照 summary_general.txt Trig_time_UTC=2005-04-12T05:44:02.894760（external/swift_grb 快照同值双证；external/swiftgrbba=05:44:03.000Z、external/uvot_grb=05:44:02Z 同秒互证）。bot 原值 2005-04-12T05:45:40Z 系 GCN 3249 的 UVOT 观测起点（Issue #84 家族），已改正",
+  "T0_offset": -8.284,
+  "T0_offset_ref": "Swift/BAT 官方目录 T100_start=-8.284 s（external/swift_bat 快照 summary_general_info/summary_burst_durations.txt，trigger 114485），辐射早于自动触发；GCN 3237 原文 a complex multi-peaked emission from 9 seconds before the trigger、GCN 3251 原文 16-second main peak starting ~8 seconds before the trigger 同向佐证",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": "GCN 3237",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 4.0,
+  "pos_ref": "UKSSDC Swift-XRT 增强定位（external/swift_xrt_live 快照：RA=181.1052759535, Dec=-1.2001457008, Err90=4.0″）；GCN 3253 精化 XRT 位（5″ 90%）与 Mineo+2007 天测精化位（RA 12:04:25.2 Dec -01:12:00.4，约 4″.2）一致佐证",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "由 GCN LLM 抽取导入（bot_created）。审核 Rusty-Harpoon@Zcode(A)（2026-12-11）。①身份：Swift/BAT trigger 114485（GCN 3237 原文 At 05:44:03 UT, trigger=114485；external/swift_bat 与 external/swift_grb 快照同名 GRB 050412）。2005-04-12 当日仅此 1 例 Swift 触发（04-10～18 窗口另有 050410/050416A/B/050418 四例，均非同日），无同日异事件混淆；注意 GCN 3241 原始 Subject 误写 050406（GCN_OPS_NOTE 已更正为 050412），检索勿与 GRB 050406 混淆。alias 出处：「GRB 050412」为 GCN 3237 原文用名；「BAT 114485」为 external/swift_bat 快照 name_alt（GCN 3237 原文 trigger=114485）；「Swift 114485」为 external/swift_grb 快照 name_alt。②T0：原 bot 值 2005-04-12T05:45:40Z = GCN 3249 的 UVOT 观测起点（原文 the Swift UVOT observed the field ... starting at 05:45:40 UT；Issue #84 观测窗口起点当 T0 家族；原 t0_note「t0 为 meta trigger-time（真实触发时刻）」、t0_basis=meta_trigger 留此备查），比触发晚 97.10524 s；现改触发仪器官方目录亚秒值 2005-04-12T05:44:02.894760Z（δ=-97.10524 s，见 T0_ref）。T0_offset=-8.284 s 记辐射早于自动触发（见 T0_offset_ref），纯元数据不改写光变时间轴。③定位：原库 ra/dec=181.12/-1.252 系 GCN 3237 BAT 星上位（<4′），现改 UKSSDC XRT 增强位（Err90=4.0″，见 pos_ref；GCN 3241 初步 XRT 位 RA 12:04:25.3 Dec -01:12:02.2（5″ 90%）与 GCN 3253 精化位 12:04:25.5/-01:12:00.2（5″ 90%）备查）。无已发表光学对应体精位可优先（XRT 位西南 9″ 候选体已被 GCN 3255/Mineo+2007 论证为不衰减星系、疑无关；Subaru 7.2 h Rc=26.0±0.5 边际候选体无精确发表坐标），按 §3.1 取 XRT 增强位。④分类：t90=27.572±3.504715 s（15-350 keV，external/swift_bat 快照 summary_general.txt）；GCN 3251 原文 T90=26±2 s（15-350 keV）、GCN 3237 称 bright long burst；按目录 t90 判 lgrb。fluence=6.498318e-07 erg/cm2（15-150 keV，external/swift_bat）。红移无测定：Mineo+2007 §4.2 的 z~0.4 系 Amati 关系反推的黑暗度讨论假设值（est 性质），非实测，不填。⑤测光检索（2026-12-11）：仓内 gcn/archive 全文检索（GRB050412/GRB 050412/trigger 114485）命中 24 篇并逐篇读取（3235/3236/3237/3238/3239/3240/3241/3242/3243/3244/3245/3247/3248/3249/3250/3251/3252/3253/3255/3256/3259/3263/3277/3291），其中给出可用测光限/测光值者 15 篇（对应入库 32 行；其余 9 篇为触发/定位/撤回/无锚点通告）；external/rssgrbag 仅目录级 11 h 光学 <0.2 μJy（R）与标志位（opt_ag_flag=N、radio_ag_flag=N，lightcurve.jsonl 无本源行，目录级参数不入库）；external/grbsn_webtool 无本源；external/swift_bat/swift_grb/uvot_grb 仅目录参数（触发时刻/T90/位置），作身份与 T0 互证。外部：GCN 站与 archive 同集合；INSPIRE 题录+摘要检索「GRB 050412」仅命中 Mineo+2007 一篇研究论文（另 Jarvis+2010 ApJ 722,862 STACEE >~50 GeV 限系能量车道、不入 lc；Tanvir+2008 MNRAS 388,1743 仅转引 Kosugi 限）；TNS 无 2005 年 GRB 条目。共补 3 行（REM R~18、ROTSE 17.5、ROTSE 19.1），其余 29 行逐行回原文改锚重推 time/mjd。⑥银消：24 篇相关 GCN 全文正则检索 extinct|E(B-V)|reddening|Galactic absorption|N_H，光学/射电通告 0 命中（GCN 3253 的 Galactic absorption 系 X 射线 N_H），全部行 Gext_corr=n。⑦其余不入库项：PAIRITEL（GCN 3235，05:48:37 UT 起，仅称 no new sources to 2MASS detection levels，未量化）；Pi of the Sky（GCN 3240，11m/11.5m 限无时间锚点）；Chandra X 射线限 2.5e-4 cts/s ≈ 3.6e-15 erg/cm2/s（GCN 3291，X 射线车道暂不处理）；GCN 3247 UVOT 瞬变源已被 GCN 3248 撤回（ANU R=21 限行相应置 discard=y）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "T0=Swift/BAT 官方目录亚秒触发时刻 2005-04-12T05:44:02.894760Z（Rusty-Harpoon@Zcode(A) 2026-12-11 审核改定；原 bot 值 2005-04-12T05:45:40Z 为 GCN 3249 UVOT 观测起点，原值与机制见 comment ②）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [
     {
