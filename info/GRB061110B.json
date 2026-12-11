@@ -1,22 +1,26 @@
 {
   "transient_id": "GRB061110B",
-  "alias": [],
-  "ra": 323.9,
-  "dec": 6.883333,
-  "T0": "2006-11-10T21:58:45Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 061110B",
+    "BAT 238174",
+    "Swift 238174"
+  ],
+  "ra": 323.9183333,
+  "dec": 6.8760861,
+  "T0": "2006-11-10T21:58:45.541260Z",
+  "T0_ref": "触发仪器官方目录 external/swift_bat trigger_time=2006-11-10T21:58:45.541260Z（name_alt BAT 238174）；external/swift_grb 同值、external/konus_wind 45.541 s 互证；GCN 5800 原文整秒 21:58:45 UT",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 3.44,
+  "redshift": 3.4344,
   "tag": [
     "grb"
   ],
-  "pos_error": 180.0,
-  "pos_ref": "GCN 5800",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": null,
+  "pos_ref": "Hjorth+2012 TOUGH Table 3 host coordinates 21:35:40.400 +06:52:33.91 J2000（DOI 10.1088/0004-637X/756/2/187）",
+  "redshift_type": "spec",
+  "redshift_ref": "Fynbo+2009（ApJS 185, 526，DOI 10.1088/0067-0049/185/2/526）",
+  "comment": "审核（2026-12-11，Rusty-Harpoon@Zcode(A)）。【T0 亚秒改锚】旧 T0=2006-11-10T21:58:45Z（整秒，GCN 5800 原文值）→ 新 T0=2006-11-10T21:58:45.541260Z，取触发仪器官方目录 external/swift_bat（name_alt BAT 238174）trigger_time 亚秒值（维护者 2026-12-06 commit d8da5ea6 裁定：查表行「只差亚秒的 T0 → 直接改进 T0」），δ=+0.541260 s；external/swift_grb（Swift 238174）trigger_time 同为 45.541260 s、external/konus_wind 为 45.541 s 互证；GCN 5801（TAROT）自算 t0=21:58:45.120 与目录差 0.421 s，亚秒差按触发仪器目录取值。lc 全表 time 不动、mjd:=新 T0+time（整体平移 δ；含 9 行 10keV X 射线行——只动 mjd、source 恒空），行数行序不变。【定位改锚】旧 ra,dec=323.9,6.883333（GCN 5800 BAT 船上位 323.901,+6.877 的导入残留，旧 dec 与通告原文亦不自洽）、pos_error=180″（3′ 90% 半径）→ 新 ra,dec=323.9183333,6.8760861＝21:35:40.400 +06:52:33.91（J2000），取 Hjorth+2012（TOUGH，DOI 10.1088/0004-637X/756/2/187）Table 3 host coordinates（已发表光学对应体宿主位置，§3.1 优先级①）；该表未给坐标误差与置信水平，pos_error/pos_error_confidence 留空。备查：GCN 5804 OT 位 21:35:40.4 +06:52:34.1（0.5″）；GCN 5811 XRT refined 21:35:40.42 +06:52:34.0（4.2″ 90%）；Hjorth+2012 Table 2（引 Evans+2009 enhanced XRT）21:35:40.46 +06:52:32.9（1.7″）。【红移】GCN 5809 VLT/FORS1 首测 z=3.44（DLA＋OI/SiII/CII/SiIV）；定值 z=3.4344（Fynbo+2009 ApJS 185, 526 Table 2 与附录 A.35；其 Table 3 印 3.433 系舍入笔误；Hjorth+2012 Table 3 同 3.4344，note A*=afterglow absorption+fine-structure transitions；external/swift_bat、external/swift_grb 目录 redshift 同 3.4344，z_ref 引 Fynbo+2009）。redshift_type=spec。【分类】sub_tag=lgrb：t90=135.248±17.592 s（external/swift_bat，15-350 keV），按目录 t90 判 lgrb；GCN 5810 给 T90≥128±5 s（观测被 slew 截断的下限，不冲突）。【alias】「GRB 061110B」← GCN 5800 subject 原文用名「GRB 061110B」；「BAT 238174」← external/swift_bat name_alt（官方目录）；「Swift 238174」← external/swift_grb name_alt（官方目录）。【测光检索留证（2026-12-11）】仓内 gcn/archive 全文检索（061110B/50228/238174）命中 14 篇，其中 13 篇为本暴通告（5800/5801/5803/5804/5805/5807/5808/5809/5810/5811/5814/5816/5899；5806 属 GRB061110A）；external/rssgrbag 0 行、external/grbsn_webtool 0 事件；SciX 检索「061110B」共 11 命中（1 篇 GCN Report＋10 篇 GCN，无以该暴为题的期刊论文；期刊数据逐篇核对多目标样本：Jelinek+2010、Hjorth+2012、Fynbo+2009、Roming+2009、Dainotti+2024、Schulze+2015）。本次补入 6 行（Crni Vrh 单帧×2＋co-add、GCN 5803 FC White、Jelinek+2010 BOOTES-1B 组合×2）、修复 14 行、discard 14 行（13 行 Dainotti2024 转引重复＋1 行 GCN5804 无出处 2700 s）；9 行 X 射线行只随 T0 平移 mjd。宿主 host_galaxy 数值已回 Hjorth+2012 VoR Table 3 逐项复核（坐标、R=26.04±0.29、Ks>21.24、z=3.4344 A*；R/Ks 为观测 Vega 星等、未做银消改正，表注明示）。",
   "sub_tag": [
     "lgrb"
   ],
@@ -79,7 +83,12 @@
         "v": 30.461261261261264
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [
     {
@@ -95,6 +104,34 @@
       "source": "bot",
       "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
       "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+    },
+    {
+      "name": "Jelinek+2010",
+      "url": "https://doi.org/10.1155/2010/432172",
+      "title": "Four Years of Real-Time GRB Followup by BOOTES-1B (2005-2008)",
+      "bibtex": "@article{Jel_nek_2010,\n  title={Four Years of Real-Time GRB Followup by BOOTES-1B (2005-2008)},\n  volume={2010},\n  DOI={10.1155/2010/432172},\n  journal={Advances in Astronomy},\n  publisher={Wiley},\n  author={Jel{\\'i}nek, Martin and Castro-Tirado, Alberto J. and de Ugarte Postigo, Antonio and Kub{\\'a}nek, Petr and Guziy, Sergey and Gorosabel, Javier and Cunniffe, Ronan and V{\\'i}tek, Stanislav and Hudec, Ren{\\'e} and Reglero, Victor and Sabau-Graziati, Lola},\n  year={2010},\n  pages={432172},\n  note={eprint 1001.2147}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Hjorth+2012",
+      "url": "https://doi.org/10.1088/0004-637X/756/2/187",
+      "title": "The Optically Unbiased Gamma-Ray Burst Host (TOUGH) Survey. I. Survey Design and Catalogs",
+      "bibtex": "@article{Hjorth_2012,\n  title={THE OPTICALLY UNBIASED GAMMA-RAY BURST HOST (TOUGH) SURVEY. I. SURVEY DESIGN AND CATALOGS},\n  volume={756},\n  DOI={10.1088/0004-637X/756/2/187},\n  number={2},\n  journal={The Astrophysical Journal},\n  publisher={American Astronomical Society},\n  author={Hjorth, Jens and Malesani, Daniele and Jakobsson, P{\\'a}ll and Jaunsen, Andreas O. and Fynbo, Johan P. U. and Gorosabel, Javier and Kr{\\\"u}hler, Thomas and Levan, Andrew J. and Micha{\\l}owski, Micha{\\l} J. and Milvang-Jensen, Bo and M{\\o}ller, Palle and Schulze, Steve and Tanvir, Nial R. and Watson, Darach},\n  year={2012},\n  pages={187}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Fynbo+2009",
+      "url": "https://doi.org/10.1088/0067-0049/185/2/526",
+      "title": "Low-Resolution Spectroscopy of Gamma-ray Burst Optical Afterglows: Biases in the Swift Sample and Characterization of the Absorbers",
+      "bibtex": "@article{Fynbo_2009,\n  title={LOW-RESOLUTION SPECTROSCOPY OF GAMMA-RAY BURST OPTICAL AFTERGLOWS: BIASES IN THE SWIFT SAMPLE AND CHARACTERIZATION OF THE ABSORBERS},\n  volume={185},\n  DOI={10.1088/0067-0049/185/2/526},\n  number={2},\n  journal={The Astrophysical Journal Supplement Series},\n  publisher={American Astronomical Society},\n  author={Fynbo, J. P. U. and Jakobsson, P. and Prochaska, J. X. and Malesani, D. and Ledoux, C. and de Ugarte Postigo, A. and Nardini, M. and Vreeswijk, P. M. and Wiersema, K. and Hjorth, J. and others},\n  year={2009},\n  pages={526-573}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Roming+2009",
+      "url": "https://doi.org/10.1088/0004-637X/690/1/163",
+      "title": "The First Swift Ultraviolet/Optical Telescope GRB Afterglow Catalog",
+      "bibtex": "@article{Roming_2008,\n  title={THE FIRST SWIFT ULTRAVIOLET/OPTICAL TELESCOPE GRB AFTERGLOW CATALOG},\n  volume={690},\n  DOI={10.1088/0004-637X/690/1/163},\n  number={1},\n  journal={The Astrophysical Journal},\n  publisher={American Astronomical Society},\n  author={Roming, P. W. A. and Koch, T. S. and Oates, S. R. and Porterfield, B. L. and Vanden Berk, D. E. and Boyd, P. T. and Holland, S. T. and Hoversten, E. A. and Immler, S. and Marshall, F. E. and Page, M. J. and Racusin, J. L. and Schneider, D. P. and Breeveld, A. A. and Brown, P. J. and Chester, M. M. and Cucchiara, A. and De Pasquale, M. and Gronwall, C. and Hunsberger, S. D. and Kuin, N. P. M. and Landsman, W. B. and Schady, P. and Still, M.},\n  year={2009},\n  pages={163-188},\n  note={机读表 VizieR J/ApJ/690/163/table3}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
