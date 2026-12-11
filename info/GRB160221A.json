@@ -1,13 +1,18 @@
 {
   "transient_id": "GRB160221A",
-  "alias": [],
-  "ra": 232.0818,
-  "dec": -28.4337,
+  "alias": [
+    "GRB 160221A",
+    "GRB160221A",
+    "GRB160221993",
+    "GRB 160221.993"
+  ],
+  "ra": 232.0895,
+  "dec": -28.4551,
   "T0": "2016-02-21T23:49:42Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 19046（INTEGRAL/IBAS 官方通告）原文：a gamma ray burst lasting about 10 s has been detected by IBAS in the IBIS/ISGRI data at 23:49:42 UT of February 21, 2016（通告只给整秒）；互证 external/swiftgrbba 快照 trigger_time=2016-02-21T23:49:42.000Z（trigger_obs=INTEGRAL）。亚秒处置（§3.2 硬规则 2）：触发仪器 INTEGRAL 无目录快照（仓内无 INTEGRAL 目录、external/mpe_greiner trigger_time=null、external/heasarc_grbcat 无该源条目），故按①级通告原值保留整秒、不自行补亚秒；external/fermi_gbm 目录 trigger_time=2016-02-21T23:49:45.218Z（trigger 477791389/160221993，GCN 19056）为 GBM 自身触发时刻（+3.218 s），非触发仪器锚、不作 T0",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/BAT",
+  "Trigger_Instrument": "INTEGRAL/IBAS (IBIS/ISGRI)",
   "redshift": null,
   "tag": [
     "grb"
@@ -16,11 +21,26 @@
   "pos_ref": "GCN 19073",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "身份：INTEGRAL/IBAS 触发（GCN 19046，IBIS/ISGRI，持续约 10 s，峰值流量 1 ct/cm²/s（20-200 keV）、fluence 约 5×10⁻⁷ erg/cm²）；IBAS 精化位 RA=232.0818、DEC=-28.4337（2.5 arcmin、90% c.l.）。Trigger_Instrument 原记 Swift/BAT 系导入误记：Swift/BAT 未触发（external/swift_bat 目录无该源、Swift GRB 表无 160221A），Swift 仅按 INTEGRAL 误差盒做 ToO XRT 观测（obsID 00020600，GCN 19047），改记 INTEGRAL/IBAS (IBIS/ISGRI)，旧值 Swift/BAT 留此备查。定位：Swift-XRT Source 1 变暗 3σ、判为 likely afterglow（GCN 19073：RA,Dec=232.0895,-28.4551，误差 4.1 arcsec（radius、90% confidence）、距 INTEGRAL 位 80 arcsec）；无已发表光学/NIR 对应体（GROND GCN 19054 与 MASTER GCN 19049 均仅上限）→ 按 §3.1 优先级取 XRT 位；原 ra/dec=232.0818/-28.4337 实为 INTEGRAL 精化位（却挂 XRT 误差 4.1 与 GCN 19073），系 bot 混记，统一改为 XRT 位，旧值与 2.5 arcmin（90% c.l.）留此备查；pos_error_confidence=null→90（GCN 19073 原文明确 90% confidence）；external/swiftgrbba 快照（xrt_ra=232.0895、xrt_dec=-28.45511、xrt_error_radius=4.1）一致（末位舍入）；UKSSDC ToO 页 https://www.swift.ac.uk/ToO_GRBs/00020600/index_1.php（2026-12-11 实取）确认无 enhanced 更新位（源已人工确认，产品停止更新）。T0：维持 INTEGRAL 触发 2016-02-21T23:49:42Z 整秒（依据见 T0_ref）；全表 time 历元未变、mjd=T0+time 自洽未破坏，X 射线行未动。alias：「GRB 160221A」← GCN 19046/19047/19050/19054/19056/19073 通告原文用名；「GRB160221A」← GCN 19049 MASTER 原文用名（was pointed to the GRB160221A）；「GRB160221993」「GRB 160221.993」← external/fermi_gbm 目录 name_alt（GBM trigger_name 形态：trigger 477791389/160221993，GCN 19056 亦载 160221993）。时标分类：t90=11.52±0.92 s（50-300 keV，Fermi GBM 目录 external/fermi_gbm 快照）；INTEGRAL 约 10 s（GCN 19046；Higgins+2017 附录表 A1 记 IBAS T90=10 s）→ 按目录 t90 判 lgrb。GBM 目录 fluence=1.75218×10⁻⁶ erg/cm²（10-1000 keV）、Epeak=64.84 keV（CPL）；GCN 19056：fluence (1.55±0.14)×10⁻⁶ erg/cm²（10-1000 keV）、Epeak 67±7 keV。红移/宿主：无任何已发表红移与光学对应体 → redshift/host_galaxy 留 null。测光检索留证（2026-12-11）：仓内 gcn/archive 46,198 篇全文检索（GRB160221A/160221A/160221993/477791389）命中 9 篇、其中 7 篇相关（19046/19047/19049/19050/19054/19056/19073）逐篇读取，含光学数值者仅 GCN 19049（MASTER-SAAO 上限）与 GCN 19054（GROND 上限）；external/rssgrbag、external/grbsn_webtool、external/uvot_grb 均无该源记录；external/swiftgrbba 仅有 X 射线 BA 行（本库 lc 已有，不在审核范围）；SciX/ADS API 无凭据（api.scixplorer.org HTTP 401，2026-12-11 实测，search-limited，已登记 audit/unverified.tsv）、arXiv API 题录检索「GRB 160221A」命中 0 篇、Web 检索命中 Higgins+2017（MNRAS 470, 314，VoR 全文已读：附录表 A1 该暴仅 GCN 转引 fluence≈5×10⁻⁷ erg/cm² 与 IBAS T90=10 s、无测光表）与 MPE Greiner 目录页（www.mpe.mpg.de/~jcg/grb160221A.html，2026-12-11 实取，无新测光）；结论：该源全部已知测光＝MASTER 1 行上限 + GROND 7 行上限 + X 射线 BA 行（不在审核范围），本 PR 补 MASTER 1 行（GCN 19049 coadd 上限）。本源由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
+  },
+  "articles": [
+    {
+      "name": "Higgins+2017",
+      "url": "https://doi.org/10.1093/mnras/stx1163",
+      "title": "Investigating the nature of the INTEGRAL gamma-ray bursts and sub-threshold triggers with Swift follow-up",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
