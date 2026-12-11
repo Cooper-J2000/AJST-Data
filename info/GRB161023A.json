@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB161023A",
-  "alias": [],
-  "ra": 311.033333,
-  "dec": -47.666667,
-  "T0": "2016-10-23T22:39:12.321000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 161023A",
+    "GRB161023.94"
+  ],
+  "ra": 311.021549,
+  "dec": -47.663311,
+  "T0": "2016-10-23T22:38:40Z",
+  "T0_ref": "GCN 20103（INTEGRAL/IBAS 官方通告：触发时刻 2016-10-23 22:38:40 UT；触发仪器锚定，§3.8 ①级）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "INTEGRAL/IBIS",
@@ -12,11 +15,11 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.5,
-  "pos_ref": "GCN 20112",
-  "redshift_type": null,
-  "redshift_ref": "GCN 20104",
-  "comment": null,
+  "pos_error": 0.005,
+  "pos_ref": "deUgartePostigo+2018（ALMA 星际测量位 RA 20:44:05.1718±0.0003s, Dec −47:39:47.921±0.005″, J2000）",
+  "redshift_type": "spec",
+  "redshift_ref": "deUgartePostigo+2018",
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-11）。[T0] 旧 T0=2016-10-23T22:39:12.321000Z 实为 Konus-Wind 触发时刻（GCN 20111：T0=81552.321 s UT）；本源触发仪器为 INTEGRAL/IBIS（IBAS 于 2016-10-23 22:38:40 UT 触发，GCN 20103），按 §3.2/§3.8 ①级改锚，δ=−32.321 s；deUgartePostigo+2018 正文明言 Konus 晚于 INTEGRAL 触发系灵敏度差异。行级：非 X 射线行保 time（INTEGRAL 历元原文值）、mjd:=T0+time；X 射线 Burst Analyser 15 行（10keV）同样保 time、重算 mjd（BA 目录 trigger_time=2016-10-23T22:38:40.000Z 注 INTEGRAL: GCN 20103，external/swiftgrbba），行数行序不变、source 恒空。[定位] 旧值 ra=311.033333, dec=−47.666667（Swift XRT 初定位；原 pos_ref=GCN 20112 与值不符——GCN 20112 enhanced 位实为 311.02161,−47.66348，1.5″ 90% c.l.）；新值取 deUgartePostigo+2018 ALMA 星际测量位（§3.1 已发表对应体天测位优先）：RA 20:44:05.1718±0.0003s、Dec −47:39:47.921±0.005″（J2000）→ 311.021549,−47.663311，pos_error=0.005″（取 Dec 分量），置信水平原文未标注（留空）。[红移] GCN 20104 X-shooter 吸收光谱 z=2.708；deUgartePostigo+2018 精化 z=2.710（spec，本字段取值）。[别名] 「GRB 161023A」＝GCN 20103 标题原文用名；「GRB161023.94」＝GCN 20102 MASTER 原文用名（证据串：<GCN 20102> pointed to the GRB161023.94）。[分类] lgrb：deUgartePostigo+2018 long gamma-ray burst、Minaev+2020 type II；t90≈80 s（IBIS，deUgartePostigo+2018）/44 s（AstroSat CZTI，GCN 20114）/~50 s（Konus-Wind，GCN 20111）。[测光处置] 原 256 行重建为 250 行：GCN 原文块（MASTER GCN 20102、Zadko GCN 20109、TAROT GCN 20110、GROND coadd GCN 20113）与 deUgartePostigo+2018 Table A.1（arXiv v2 longtable，213 行；VoR 因 A&A DataDome 整站反爬不可达、CDS VizieR 镜像整站不可达，按 §3.3 以 arXiv v2 为值源并登记 audit/unverified.tsv）逐字段核对重建；确证重复删除 16 行（FTS GCN 20107 两帧＝Table A.1 r′/i′@0.44539/0.45296 d 同帧精化值、Watcher GCN 20108 文字两点＝Table A.1 峰帧 12.77±0.03@223.8 s 与末帧 14.35±0.02@893.4 s、Dainotti/grbLC 转引 Zadko×1/TAROT×3/GROND×7＝GCN 保留行）；修复 grbLC 时间转录错误 8 行（原文日值 14.09933/14.09937 d、519.431 d 被写成 1220000/44900000 s）；band 改正 11 行（Clear(r′)→G×4、R_special(r′)→R×5、MASTER 白光无滤光片→G×2）；X-shooter acquisition 行仪器误挂 FORS2 已改（VLT UT2 Kueyen，GCN 20104）；新增 ALMA Band 3/7 九行（Table 1，频率串车道二）＋Spitzer/IRAC 3.6 μm 上限 1 行（T0+291.792 d，>25.3 AB／<0.28 μJy，band=Spitzer-IRAC.I1——filters.json 既有键（SVO Spitzer/IRAC.I1，3.6 μm 有效波长，库内 GRB100418A 等已在用），原待决①「缺键」前提不成立、撤销）。[mag_system] MASTER/TAROT/Zadko 的 GCN 值原文未声明系统（grbLC 记 Johnson/NOMAD-1/SDSS，不采），留空；GROND GCN 20113 明言 all in AB system；Table A.1 表注明言 AB。[Gext_corr] 全表=n：GCN 20108/20109/20110/20113 原文明言未做银消改正；Table A.1 表注明言星等未改正；GCN 20102 无改正声明；ALMA 射电银消改正不适用。[检索留证] 测光检索（2026-12-11）：仓内 gcn/archive 46198 篇全文命中 13 篇（GCN 20102–20114 共 12 篇相关，另 1 篇数字巧合），已逐篇核对；external/rssgrbag（Chandra & Frail 2012）与 external/grbsn_webtool 无本源记录；external/mpe_greiner、swiftgrbba、minaev2020 用于身份与 T0 互证；SciX/ADS API 无凭据（HTTP 401/404，通道受限，不据此下「无文献」结论）；关键文献 deUgartePostigo+2018（A&A 620, A119）经 arXiv:1806.07393v2 TeX 源取全表；Dainotti+2024 目录经 grbLC 仓库 161023A_mag.txt 核对（220 行）。补入 ALMA 9 行＋Spitzer/IRAC 3.6 μm 上限 1 行；其余探测/上限均已在库并按原文修正。",
   "sub_tag": [
     "lgrb"
   ],
@@ -47,7 +50,12 @@
         "v": 13.5
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [
     {
