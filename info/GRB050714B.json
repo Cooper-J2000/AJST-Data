@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB050714B",
-  "alias": [],
-  "ra": 169.691,
-  "dec": -15.547,
-  "T0": "2005-07-14T22:40:32Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 050714B",
+    "BAT 145994",
+    "Swift 145994"
+  ],
+  "ra": 169.69882083333331,
+  "dec": -15.546947222222222,
+  "T0": "2005-07-14T22:40:32.377900Z",
+  "T0_ref": "swift_bat 目录 trigger_time=2005-07-14T22:40:32.377900Z（Swift trigger 145994；GCN 3613 整秒 22:40:32 UT 一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,23 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 180.0,
-  "pos_ref": "GCN 3613",
-  "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": null,
+  "pos_ref": "Hjorth+2012 (TOUGH I) Table 3（识别宿主星系天体测量位，J2000）",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Krühler+2015, A&A 581, A125 (DOI 10.1051/0004-6361/201425561)",
+  "comment": "【导入记录留底】由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)；原 bot T0=2005-07-14T22:40:32Z（整秒），改 T0 后 45 个 X 射线 BA 行保 time、仅动 mjd（每行 +0.3779 s；BA 原生 BAT 触发纪元），R/VLA 两行保原文绝对时刻、仅动 time。\n【身份】GRB050714B = Swift/BAT trigger 145994（swift_bat 目录 name_alt「BAT 145994」，swift_grb name_alt「Swift 145994」同号）。GCN 3613：2005-07-14 22:40:32 UT 触发，64 s image trigger（10.1σ）；GCN 3615 精化分析判为真实 GRB（软端）；GCN 3618 XRT 行为（陡降+再增+缓降）支持 GRB。撞名排除：GRB 050714A 为另一次触发（GCN 3608-3612），与本源无关。\n【T0】2005-07-14T22:40:32.377900Z = 触发仪器官方目录 swift_bat trigger_time 照录亚秒（batch33 硬规则 2；GCN 3613 整秒 22:40:32 UT 一致，δ=+0.3779 s）；swift_grb 目录同值、swiftgrbba/uvot_grb 整秒一致。T0_offset：无 >1 s 偏移证据，不写。\n【定位】ra/dec 改为 Hjorth+2012 (TOUGH I, ApJ 756, 187) Table 3 识别宿主星系的天体测量位 169.69882083333331/-15.546947222222222（11:18:47.717 -15:32:49.01 J2000）；原文未给坐标误差，pos_error/pos_error_confidence 留空（不沿用 XRT 90% 口径）。原库 ra=169.691/dec=-15.547（GCN 3613 BAT 地面位，3′，90%）留档备查。本暴光学余辉从未确证：GCN 3614 候选体被 GCN 3616 撤回（不衰减）、后经 Jakobsson+2012 (TOUGH III) 光谱证认为 M 星，Ovaldsen+2007 确认四个候选源均不衰减 → 按 §3.1 采用已发表文献的宿主天体测量位；XRT enhanced 位并列备查：UKSSDC swift_xrt_live 169.69835/-15.54704（1.4″，90%）、TOUGH I Table 2 11:18:47.71 -15:32:49.0（1.5″）、swiftgrbba/uvot_grb SGA 位 169.69879/-15.54694（1.5″）、Butler+2006 11:18:47.75 -15:32:49.3（2.1″），与所采宿主位一致。宿主为 ERO（R-Ks≈5.06，Hjorth+2012 TOUGH I 正文明确两组 ERO 之一）。\n【红移】z=2.4383 spec-host：Krühler+2015 (A&A 581, A125) X-shooter 宿主发射线光谱（[OIII]λ5007、Hα，观测 2013-03-19），redshift_ref 由 catalog:mpe_greiner 改挂该文；mpe_greiner 目录值同 2.4383。swift_grb 目录 z=3.5（type SL，ref Jakobsson+2012）实为 TOUGH III 的 z≲3.5 上限（按 X 射线过剩柱密度 N_H≈10^23 cm^-2 推断，且光谱未探测到发射线/连续谱），目录误录为测量值——外部快照不改动，报 PR 报告。\n【分类】sub_tag=lgrb：t90=49.364±11.29 s（swift_bat 目录，15-350 keV），按目录 t90 判 lgrb；并列：swift_grb/swiftgrbba/uvot_grb 目录 t90=46.7-46.9 s（15-150 keV）、GCN 3615 BAT 包络 T+15-T+70 s——均远大于 2 s，分类无冲突；GCN 3615/3618 提示能谱偏软（Γ≈2.6；早期 XRT Γ≈6），但按 GCN 3618 判「most likely a GRB」。fluence=6.5±1.4e-7 erg/cm^2（15-350 keV，GCN 3615，90%）。\n【逐行核对】47 行中 45 行 X 射线（band=10keV，BA 单色 Fν，契约冻结不审核）仅随 T0 机械平移 mjd、source 恒空。R 行（GCN 3616）：原 time=5805.0 无原文依据，按原文区间 56-137 min 中点重锚 5790 s、time_err=2430 s（半窗），mjd=T0+time 重算；该行 discard=y（候选体不衰减、光谱证认 M 星，非余辉，详见行 comment）；mag_system 留空（原文未声明，USNO 星定标）；Gext_corr=n（GCN 3616 全文无银消改正声明）。VLA 行（GCN 3651）：mjd=53570.98 照录 Jul 19.98、time 平移 -0.3779 s、补 time_err=432 s（0.01 d 量化半宽）；Gext_corr=n（射电不适用、无改正声明）。两行 telescope/instrument 规范化（VLT(8.2m)/FORS1、VLA）。UVOT（GCN 3620）仅给源 B 坐标无星等、VLT 第二历元（GCN 3644）只报坐标无数值，均无行可入。X 射线行不参与去重，0 行删除。\n【检索留证】测光检索（2026-12-11）：仓内 gcn/archive 全文检索命中 8 篇（3613/3614/3615/3616/3618/3620/3644/3651，含数值的 3616/3651 已在库）；external/rssgrbag 有目录行但无光变（opt/radio_ag_flag=N）、grbsn_webtool 无该源、uvot_grb 为目录级参数；GCN 站与仓内一致；arXiv API 元数据检索「050714B」命中 1 篇（Butler+2007，X 射线）；ADS/SciX API 无凭据（HTTP 401/端点 404，已登记 audit/unverified.tsv search-limited）。文献 VoR 核对：Hjorth+2012（TOUGH I）、Jakobsson+2012（TOUGH III）、Ovaldsen+2007、Schulze+2015（TOUGH VII）四篇 IOP VoR 页面/PDF 2026-12-11 直接打开逐值核对（Table 3 宿主位/R/Ks、M 星光谱证认段、候选源测光表、UV 属性表互证）；Krühler+2015 A&A VoR 整站 DataDome 403（已登记 unverified.tsv substituted），按渠道分级走补充入口 CDS 机读表 J/A+A/581/A125（96 行主表 GRB050714B z=2.4383）＋arXiv v1 TeX（发射线证认 [OIII]λ5007/Hα）。五篇均只给宿主星系测光/光谱、无余辉测光表 → 新增 0 行。宿主测光（R=25.45±0.20、Ks=20.39±0.17 Vega，Hjorth+2012 Table 3；Schulze+2015 VoR R=25.51±0.20 互证）在 host_galaxy.photometry，不入 lc。\n【alias 证据】「GRB 050714B」：GCN 3614/3616/3618/3620 题名原文用名（GCN 3613 题名形「GRB 050714B?」同源）；「BAT 145994」：external/swift_bat name_alt；「Swift 145994」：external/swift_grb name_alt。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2007ApJ...656.1001B,\n       author = {{Butler}, N.~R.},\n        title = \"{On the Early-Time X-Ray Spectra of Swift Afterglows. I. Evidence for Anomalous Soft X-Ray Emission}\",\n      journal = {\\apj},\n     keywords = {Gamma Rays: Bursts, Stars: Supernovae: General, X-Rays: General, Astrophysics},\n         year = 2007,\n        month = feb,\n       volume = {656},\n       number = {2},\n        pages = {1001-1018},\n          doi = {10.1086/510548},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0604083},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2007ApJ...656.1001B},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
@@ -28,6 +40,30 @@
       "source": "bot",
       "title": "On the Early-Time X-Ray Spectra of Swift Afterglows. I. Evidence for Anomalous Soft X-Ray Emission",
       "url": "https://ui.adsabs.harvard.edu/abs/2007ApJ...656.1001B"
+    },
+    {
+      "name": "Hjorth+2012",
+      "url": "https://doi.org/10.1088/0004-637X/756/2/187",
+      "title": "The Optically Unbiased GRB Host (TOUGH) Survey. I. Survey Design, Afterglow Follow-Up, Catalog, and Observations",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Krühler+2015",
+      "url": "https://doi.org/10.1051/0004-6361/201425561",
+      "title": "GRB hosts through cosmic time. VLT/X-Shooter emission-line spectroscopy of 96 γ-ray-burst-selected galaxies at 0.1 < z < 3.6",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Jakobsson+2012",
+      "url": "https://doi.org/10.1088/0004-637X/752/1/62",
+      "title": "The Optically Unbiased GRB Host (TOUGH) Survey. III. Redshift Distribution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Ovaldsen+2007",
+      "url": "https://doi.org/10.1086/517962",
+      "title": "A Search for Host Galaxies of 24 Gamma-Ray Bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
