@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB080605A",
-  "alias": [],
-  "ra": 262.129167,
-  "dec": 4.0,
-  "T0": "2008-06-05T23:48:02.336000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 080605",
+    "BAT 313299"
+  ],
+  "ra": 262.12522,
+  "dec": 4.01555,
+  "T0": "2008-06-05T23:47:57.859480Z",
+  "T0_ref": "Swift/BAT 触发仪器目录亚秒值（§3.2 多仪器规则）：external/swift_bat trigger_time=2008-06-05T23:47:57.859480Z（external/swift_grb 同值）；GCN 7828 通告整秒 23:47:57 UT（trigger 313299），与目录差 0.859 s <1 s。旧 T0=23:48:02.336 为 Konus-Wind 触发（GCN 7854），误锚已纠",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,17 +15,22 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 7832",
-  "comment": null,
+  "pos_error": 0.5,
+  "pos_ref": "GCN 7844 refined UVOT position（0.5″）；Roming+2017 ApJS 228,13 UVOT GRB 目录位 262.1252/+4.015547 一致（external/uvot_grb 快照同）",
+  "redshift_type": "spec",
+  "redshift_ref": "Fynbo+2009 (DOI 10.1088/0067-0049/185/2/526); GCN 7832 初值 1.6398±0.0006 备查",
+  "comment": "T0 纠锚（2026-12-11 审核）：旧值 2008-06-05T23:48:02.336000Z 为 Konus-Wind 触发（GCN 7854：T0=85682.336 s UT；external/konus_wind trigger_time 同值），而触发仪器为 Swift/BAT（trigger 313299）——按 §3.2 多仪器规则改取触发仪器目录亚秒值 2008-06-05T23:47:57.859480Z（external/swift_bat=external/swift_grb trigger_time；GCN 7828 通告整秒 23:47:57 UT，与目录差 0.859 s <1 s；Roming+2017 3db 库 TRIG_UT=2008-157-23:47:57.85 互证）。δ=T0_new−T0_old=−4.476520 s。行级：全表 `time` 保持各来源 BAT 触发历元原值（310 行 X 射线为 UKSSDC Burst Analyser、time 本以 BAT 触发为纪元，已与其 qdp 逐行 1:1 核对），mjd := T0+time 重算；X 射线行只动 mjd、source 恒空、行数行序不变。定位（§3.1）：旧值 ra=262.129167 dec=+4.0（MPE 表 3′ 级低精度位）→ 新值 ra=262.12522 dec=+4.01555（GCN 7844 UVOT 精化位，0.5″；Roming+2017 ApJS 228,13 UVOT GRB 目录位 262.1252/+4.015547、external/uvot_grb 快照同值，一致）；来源仅称 accuracy 0.5″ 未标注置信水平，pos_error_confidence 留空。红移：z=1.6403（Fynbo+2009 ApJS 185,526 VoR 表；GCN 7832 初值 1.6398±0.0006 备查），redshift_type 改判 spec。t90=18.056±0.888 s（external/swift_bat，Swift/BAT 15–350 keV 目录值；GCN 7839 refined 给 20±1 s），按目录 t90 判 lgrb。别名：GRB 080605 ← GCN 7828 原文用名；BAT 313299 ← external/swift_bat name_alt（BAT trigger 313299）。测光检索（2026-12-11）：仓内 gcn/archive 全文命中 20 篇（GCN 7828–7864）逐篇核对；external/rssgrbag 0 行、external/grbsn_webtool 无该事件；Zafar+2012（ApJ 753,82 表 1，37 行）、Roming+2017（ApJS 228,13 NOC 库 43 行 + 目录）实际下载逐值对账，补 11 行（Zafar v/white 5 点、GCN 7836 MASTER 上限 5 点、BOOTES-2/TELMA 1 点）；GCN 7864 撤回的 ~1 d TLS 三点、noc-db WHITE 伪星等 11 行、Dainotti 重复 14 行置 discard=y；详单见 PR 正文。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    },
     "params": {
       "alpha": {
         "err": [
@@ -108,6 +116,27 @@
       "source": "bot",
       "title": "New results on the gamma-ray burst variability-luminosity relation",
       "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2012ApJ...753...82Z,\n       author = {T. Zafar and D. Watson and A. Eliasdottir and J. P. U. Fynbo and T. Kruhler and P. Schady and G. Leloudas and P. Jakobsson and C. C. Thoene and D. A. Perley and A. N. Morgan and J. Bloom and J. Greiner},\n       title = {The Properties of the 2175 {\\AA} Extinction Feature Discovered in GRB Afterglows},\n       journal = {ApJ 753 82 (2012)},\n       year = {2012},\n       doi = {10.1088/0004-637X/753/1/82},\n       eprint = {1205.0387},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2012ApJ...753...82Z/abstract},\n}",
+      "name": "Zafar+2012",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The Properties of the 2175 Angstrom Extinction Feature Discovered in GRB Afterglows",
+      "url": "https://doi.org/10.1088/0004-637X/753/1/82"
+    },
+    {
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {P. W. A. Roming and T. S. Koch and S. R. Oates and B. L. Porterfield and A. J. Bayless and A. A. Breeveld and C. Gronwall and N. P. M. Kuin and M. J. Page and M. de Pasquale and M. H. Siegel and C. A. Swenson and J. M. Tobler},\n       title = {A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution},\n       journal = {ApJS 228 13 (2017)},\n       year = {2017},\n       doi = {10.3847/1538-4365/228/2/13},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2017ApJS..228...13R/abstract},\n}",
+      "name": "Roming+2017",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13"
+    },
+    {
+      "bibtex": "@ARTICLE{2009ApJS..185..526F,\n       author = {J. P. U. Fynbo and P. Jakobsson and J. X. Prochaska and D. Malesani and C. Ledoux and A. de Ugarte Postigo and M. Nardini and P. M. Vreeswijk and K. Wiersema and J. Hjorth and others},\n       title = {Low-Resolution Spectroscopy of Gamma-Ray Burst Optical Afterglows: Biases in the Swift Sample and Characterization of the Absorbers},\n       journal = {ApJS 185 526 (2009)},\n       year = {2009},\n       doi = {10.1088/0067-0049/185/2/526},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2009ApJS..185..526F/abstract},\n}",
+      "name": "Fynbo+2009",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Low-Resolution Spectroscopy of Gamma-Ray Burst Optical Afterglows: Biases in the Swift Sample and Characterization of the Absorbers",
+      "url": "https://doi.org/10.1088/0067-0049/185/2/526"
     }
   ],
   "host_galaxy": {
