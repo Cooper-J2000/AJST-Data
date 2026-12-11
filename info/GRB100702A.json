@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB100702A",
-  "alias": [],
-  "ra": 245.693,
-  "dec": -56.549,
-  "T0": "2010-07-02T01:03:47Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 100702A",
+    "Swift 426438",
+    "BAT 426438",
+    "GRB 100702AS"
+  ],
+  "ra": 245.6967909167,
+  "dec": -56.5314218784,
+  "T0": "2010-07-02T01:03:47.206620Z",
+  "T0_ref": "Swift/BAT 官方目录 external/swift_bat（BAT trigger 426438）trigger_time=2010-07-02T01:03:47.206620Z；external/swift_grb（HEASARC swiftgrb，Swift 426438）同值；GCN 10916 仅给整秒 01:03:47 UT",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,17 +17,60 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 2.4,
-  "pos_ref": "GCN 10916",
+  "pos_error": 3.7,
+  "pos_ref": "UKSSDC Swift-XRT GRB Catalogue（external/swift_xrt_live 快照 2026-07-21）Err90=3.7″",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
+  "comment": "审核 Rusty-Harpoon@Zcode(A) 2026-12-11。(1) T0 亚秒化：external/swift_bat（BAT 426438）与 external/swift_grb 的 trigger_time 均为 2010-07-02T01:03:47.206620Z，GCN 10916 整秒 01:03:47 UT 相符；旧值 2010-07-02T01:03:47Z → 2010-07-02T01:03:47.206620Z（δ=+0.206620 s，亚秒差直接改 T0、不写 T0_offset）；全表 time 不动、mjd:=T0+time 重算（59 行 10keV X 射线行只动 mjd、source 恒空，行数行序不变）；GCN 10917 自报 t_start−tGRB=19.5 s 与亚秒 T0 算得 19.493 s 自洽。(2) 定位：旧值 ra=245.693, dec=-56.549 为 GCN 10926 BAT 地面位（1.4′），bot 误配 XRT 增强位半径 2.4″；无已发表光学/NIR 对应体（GCN 10918/10919/10921 圈内源均无变化并判为与 GRB 无关，Fong+2013 附录 B 同结论并因此不把本源计入 XRT 定位短暴样本）→按定位优先级取 XRT enhanced：ra=245.6967909167, dec=-56.5314218784，Err90=3.7″ （external/swift_xrt_live 快照 2026-07-21，即 GCN 10916 所指 latest position 服务）；备查：GCN 10916 增强位 245.6969, -56.5316 ± 2.4″（radius, 90% containment）、SGA（external/uvot_grb，POS_REF=SGA）245.69691, -56.53161 ± 2.4″。(3) sub_tag=sgrb 依据：t90=0.16±0.03 s（GCN 10926，15-350 keV，按目录/通告 t90 判 sgrb）；BAT 目录 t90=0.512±0.143 s（external/swift_bat）；GCN 10916 单峰持续约 0.3 s。(4) alias 证据：GRB 100702A ← GCN 10916 原文用名（triggered and located GRB 100702A）；Swift 426438 ← external/swift_grb name_alt；BAT 426438 ← external/swift_bat name_alt；GRB 100702AS ← external/mpe_greiner name_alt（MPE 目录短暴记法）。(5) 测光检索（2026-12-11）：仓内 gcn/archive 全文检索「100702」「426438」命中 12 篇，其中 9 篇属本源（10916/10917/10918/10919/10921/10922/10923/10924/10926；10925 为同日 Fermi GBM 触发 299767472 被撤回的他源、26477/33581 为无关天体）；external/rssgrbag 0 命中、external/grbsn_webtool 无该源；ADS/SciX API 无 token（401，登记 audit/unverified.tsv search-limited），改经 Crossref/arXiv 定位研究文献并实际打开 2 篇：Nicuesa Guelbenzu+2012（A&A 548 A101，GROND 表 2 三段 stack 3σ 上限 21 行逐值核入，VoR 反爬取 arXiv v1 并登记 unverified.tsv）与 Fong+2013（ApJ 769 56，表 2 host 候选 3 行 + 差分 3σ 上限 1 行 + IMACS i 上限 1 行，IOP VoR 机读表逐值核入）；GCN 侧补 UVOT 9 行（10922，正文误写 GRB100621A 经 10923 更正属本源）、ROTSE-IIIc coadd 上限 2 行（10917）、VLT/X-shooter 源 C 1 行（10918）——共新增 38 行；Kagawa+2015（ApJ 811 4）仅论扩展发射、无测光，不入库。(6) X 射线行：59 行 10keV（UKSSDC Swift Burst Analyser，Evans+2007,2009；BA 工具方法文 为 Evans+2010 A&A 519 A102）不改不删，本 PR 仅按 T0 重算 mjd。(7) 宿主：Fong+2013 给出两候选 S1（Pcc≈0.02）与 S4（Pcc≈0.04）无法区分、且显著污染致该文不把本源计入 XRT 定位样本→host_galaxy 不建立。",
   "sub_tag": [
     "sgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2007",
+      "url": "https://arxiv.org/abs/0704.0128",
+      "title": "An online repository of Swift/XRT light curves of GRBs",
+      "source": "bot"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://arxiv.org/abs/0812.3662",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "bot"
+    },
+    {
+      "name": "Evans+2010",
+      "url": "https://doi.org/10.1051/0004-6361/201014819",
+      "title": "The Swift Burst Analyser",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Poole+2008",
+      "url": "https://doi.org/10.1111/j.1365-2966.2007.12563.x",
+      "title": "Photometric calibration of the Swift ultraviolet/optical telescope",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Nicuesa Guelbenzu+2012",
+      "url": "https://doi.org/10.1051/0004-6361/201219551",
+      "title": "Multi-color observations of short GRB afterglows: 20 events observed between 2007 and 2010",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Fong+2013",
+      "url": "https://doi.org/10.1088/0004-637X/769/1/56",
+      "title": "Demographics of the Galaxies Hosting Short-duration Gamma-Ray Bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
