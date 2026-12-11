@@ -1,12 +1,14 @@
 {
   "transient_id": "GRB110903A",
   "alias": [
-    "GRB 110903111"
+    "GRB 110903A",
+    "GRB 110903111",
+    "Swift 20184"
   ],
-  "ra": 197.25999450683594,
-  "dec": 58.849998474121094,
-  "T0": "2011-09-03T02:39:36.420000Z",
-  "T0_ref": null,
+  "ra": 197.06546,
+  "dec": 58.98171,
+  "T0": "2011-09-03T02:39:34.422Z",
+  "T0_ref": "Fermi/GBM 目录 FERMIGBRST trigger_time=2011-09-03T02:39:34.422Z（trigger 336710376 / bn 110903111，external/fermi_gbm 快照）；GCN 12326 原文 02:39:34.42 UT 互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -14,18 +16,43 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 1.8,
+  "pos_ref": "Swift-XRT enhanced position（external/swift_xrt_live Err90=1.8″/90%，RA=197.06546 Dec=58.98171）；初报 GCN 12324（RA=197.06570 Dec=+58.98150，1.8″/90%）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)",
+  "comment": "身份：bot 由 Fermi LAT 2FLGC 光变数据导入新建（Ajello+2019，HEASARC FERMILGRB 行 GRB110903111 / gcn_name GRB110903A）。Fermi/GBM 触发 336710376（bn 110903111，GCN 12326 原文 At 02:39:34.42 UT），INTEGRAL IBAS 独立探测（GCN 12322：02:39:55 UT，RA=197.0614 Dec=+58.9852、2′/90%，称 long GRB 约 400 s）、Konus-Wind（GCN 12323：T0=02:39:33.115 UT）与 Suzaku WAM（GCN 12347：02:39:34.298 UT）同暴互证；Swift 无 BAT 触发（TOO target 20184，bat_detection=U），XRT/UVOT 跟踪观测（GCN 12324/12325）。\nT0：原值 2011-09-03T02:39:36.420000Z 系 bot 对 2FLGC trigger_met=336710376.42 按 2001-01-01 纪元直译、漏扣 2011 年 2 个闰秒（Issue #67 家族），本次照录触发仪器目录亚秒值 2011-09-03T02:39:34.422Z（external/fermi_gbm=FERMIGBRST trigger_time 全值，维护者 d8da5ea6 规则；GCN 12326 ①级原文 02:39:34.42 UT 互证）；δ=T0_new-T0_old=-1.998000 s，全表 mjd:=新 T0+time 整体平移，X 射线行仅动 mjd（source 恒空，行数行序不变）。目录换算口径差不算真实偏移，不写 T0_offset。\n定位：原值 ra=197.25999450683594 dec=58.849998474121094（float32 残渣；2FLGC/LAT 目录位，error_radius=0.07°=252″，Ajello+2019）备查 → 改挂 Swift-XRT enhanced 位 ra=197.06546 dec=58.98171、Err90=1.8″（external/swift_xrt_live 2026-07-21 快照；初报 GCN 12324 RA=197.06570 Dec=+58.98150 1.8″/90%，距 INTEGRAL 位 15.5″）；按定位优先级 §3.1② XRT 增强位优于目录位；pos_error_confidence 沿 XRT 90% 口径。\nsub_tag lgrb：按 FERMIGBRST t90=341.254±2.288 s（50-300 keV，external/fermi_gbm）判；GCN 12326 原文 T90≈339.9±2.3 s、GCN 12322 原文 long GRB 同向。Fermi-LAT：2FLGC 收录，LAT like_best_ts=48.7（fermi_lat 快照）。\nalias：「GRB 110903A」=GCN 12322-12347 与 2FLGC gcn_name 用名；「Swift 20184」=SWIFTGRB 目录 name_alt（Swift TOO target id）；「GRB 110903111」出处：GCN 12326 原文用名 110903111（trigger 336710376 / 110903111；FERMIGBRST name_alt GRB110903111、2FLGC name 列 GRB110903111，bot 记法多一空格）。\nlc：X 射线 13 行（10keV，UKSSDC Swift Burst Analyser）不改不删不新增不参与去重，仅 mjd:=新 T0+time 平移。注意：BA 时间轴纪元为 Swift TOO 触发关键字（raw MET 336710397，UKSSDC XRT 曲线 qdp 文件头原文 =2011-09-03T02:39:49.674 UT〔BA 网页本身无此声明〕，与 CALDB swclockcor v175 钟差 +7.326 s 精确一致），非 GBM 触发；受「X 射线行只动一列」约束其绝对时刻与本表 T0 系统性差 +15.252 s，留待维护者裁决（PR 待决①）。UVOT 3 行按 GCN 12325 原表 T_start/T_stop（INTEGRAL 触发 02:39:55 UT 后秒数，GCN 12322）重锚为窗口中点+半宽（原文行无 time_err），补 mag_system=Vega（UVOT 系统，Poole+2008）、Gext_corr=n（原文 E(B-V)=0.01 未做银消改正）、telescope/instrument 分列；Swift 钟差链路证据（CALDB v175、档案 00020184001 曝光日志/UVOT 图像DATE 关键字互差说明）见 PR 说明。\n测光检索（2026-12-11）：仓内 gcn/archive 全文命中 6 篇（12322/12323/12324/12325/12326/12347；仅 GCN 12325 含光学上限 3 行，已为原行重锚非新增）；external/rssgrbag（Chandra & Frail 2012）无该源；external/grbsn_webtool 无该源；SciX 检索 \"GRB 110903A\" 命中 6 篇（全部 GCN newsletter）、\"GRB 110903\"/\"GRB110903\"/\"110903111\"/\"110903.115\" 均 0 命中；TNS 不适用 → 无任何研究论文覆盖本源，无可补测光，本次新增 0 行。红移：全部来源均未给出，保持 null。宿主：无文献支持，不建立 host_galaxy。",
   "sub_tag": [
     "lgrb",
     "Fermi-LAT"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
+  },
+  "articles": [
+    {
+      "name": "Ajello+2019",
+      "url": "https://doi.org/10.3847/1538-4357/ab1d4e",
+      "title": "A Decade of Gamma-Ray Bursts Observed by Fermi-LAT: The Second Fermi GRB Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "von Kienlin+2020",
+      "url": "https://doi.org/10.3847/1538-4357/ab7a18",
+      "title": "The Fourth Fermi-GBM Gamma-Ray Burst Catalog: A Decade of Data",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
