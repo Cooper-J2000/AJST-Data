@@ -1,12 +1,16 @@
 {
   "transient_id": "GRB141130A",
-  "alias": [],
-  "ra": 222.804,
-  "dec": 47.323,
-  "T0": "2014-11-30T23:10:56Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "alias": [
+    "GRB 141130A",
+    "GRB141130",
+    "BAT 620090"
+  ],
+  "ra": 222.82159,
+  "dec": 47.31852,
+  "T0": "2014-11-30T23:10:56.070920Z",
+  "T0_ref": "Swift/BAT Trigger Catalog（external/swift_bat 快照，trigger 620090）trigger_time=2014-11-30T23:10:56.070920Z；GCN 17120 通告整秒 23:10:56 UT 与目录整秒一致，亚秒按触发仪器目录值照录（硬规则 §3.2，d8da5ea6 口径）",
+  "T0_offset": -43,
+  "T0_offset_ref": "GCN 17127（Swift/BAT 精化分析：mask-weighted 光变起于 ~T-43 s，辐射早于自动触发取负，先例 GRB151021A/GRB240516A）；Konus-Wind GCN 17148 独立给出 ~T0(BAT)-44 s 至 +41 s 互证；纯元数据，不改光变时间轴",
   "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
@@ -16,13 +20,27 @@
   "pos_ref": "GCN 17123",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-11，PR #1635）。定位：原 ra=222.804, dec=47.323 实为 GCN 17127 Swift-BAT 地面位（1.4′ 90%），却挂 GCN 17123 XRT enhanced 的 1.9″ 误差，坐标与误差不配套；现改采 GCN 17123 XRT enhanced 天体测量位 RA=222.82159, Dec=+47.31852（1.9″ radius 90% confidence，pos_error_confidence=90 从原文），旧值留此备查；备查并列：UVOT FC onboard 位 222.82199,+47.31876（1.10″ 90%，GCN 17120）、UVOT 精化位 222.82181,+47.31870（0.45″ 90%，GCN 17126），两者与 XRT enhanced 同址（互距 <1″）；已发表文献光学对应体坐标：文献检索无（见检索留证段），按 §3.1 优先级取 XRT enhanced。T0：原整秒 2014-11-30T23:10:56Z，照录触发仪器目录亚秒值 2014-11-30T23:10:56.070920Z（external/swift_bat trigger 620090，δ=+0.070920 s；硬规则 2026-12-06 d8da5ea6 口径）；全表 158 行 time 与其余列不动、mjd:=新 T0+time 整体平移（X 射线 152 行只动 mjd、source 恒空、行数行序不变；旧 mjd 基于旧整秒值）。bot ETL 时标家族排查：T0 与 Swift/BAT 触发 620090 对应（swift_bat 快照 2014-11-30 仅此 1 例），非同日另一事件锚定，家族特征（+34355 s 等）逐项排除。T0_offset=-43 s：GCN 17127 mask-weighted 光变起于 ~T-43 s（辐射早于自动触发，取负）；Konus-Wind GCN 17148 独立给出 ~T0(BAT)-44 s 至 ~T0(BAT)+41 s 互证。红移：无任何测定，留 null。sub_tag=lgrb：Swift/BAT 目录 t90=62.856±11.372 s（15-350 keV，external/swift_bat 快照，按目录 t90 判 lgrb）；备查 GCN 17127 t90=62.9±11.4 s（同口径）、GCN 17148 原文 The long GRB 141130A、Anderson+2018 Table 2 Type=L。alias：「GRB 141130A」（GCN 17120 subject 原文用名，本源全部 11 篇通告同形）；「GRB141130」（GCN 17135 寻星图 URL 原文写法 GRB141130_20141201_AZT33IK_fc.png；GCN 17126 GCN OPS NOTE(01dec14) 记字母 A 系应作者要求补加）；「BAT 620090」（external/swift_bat name_alt 官方目录名）。宿主星系：无文献认定，host_galaxy 留 null。测光检索（2026-12-11）：仓内 gcn/archive 46198 篇全文检索「141130/620090」命中 12 篇（本源 11 篇：17120/17121/17122/17123/17125/17126/17127/17129/17130/17135/17148，逐篇读文；1430 属 GRB 020531 数值撞串），含测光值 6 篇（17120/17121/17122/17126/17129/17135）；external/rssgrbag（74 源、止于 2012）、grbsn_webtool（63 事件）、uvot_grb（626 源、2005-2010）、swift_grb（872 行、止于 2012）、konus_wind（317 行、无 141130A）均无可用表；GCN 站与仓内 archive 一致；ADS/SciX（api.adsabs.harvard.edu 经典 API，SciX 凭据通用；api.scixplorer.org/v1/search/q 本机实测 404 未通）：「GRB 141130A」OR「GRB 141130」命中 10 篇全部为 GCN Circular；full:「141130A」非 GCN 命中仅 Lü+2022（ApJ 941,99，X 射线耀发样本，不入库）；full:「GRB 141130」非 GCN 0 篇、full:「620090」无相关命中 → 已发表文献无本暴光学/测光专属论文；Anderson+2018（MNRAS 473,1512）Table 2 本暴 4 历元 AMI 15.7GHz 非探测全部入库（Concat 行不入库），OUP VoR 403 反爬（2026-12-11 实测）、VizieR CfA 机读表核对 Start/RMS 一致；TNS 不适用（无 AT/SN 命名）。入库变化（2026-12-11）：新增 10 行（GCN 17126 UVOT 6 行 + Anderson+2018 AMI 4 行）；GCN 17120 white onboard 估值 18.74 行置 discard=y（同曝光 GCN 17126 精化值 18.71±0.06 取代，留链）；其余 4 行光学行（17121×2/17122/17135）补 time_err/证注并署名，17129 行复核平移；X 射线 152 行未动（仅 mjd 随 T0 平移、source 恒空），未参与去重。GCN 17129 后续 8×60s+10×90s 序列 R~18 粗比较极限无逐帧时间锚（维持 fsy 2026-10-28 不入库判定）；GCN 17130 仅 PNG 光变图链接，按 §3.3 读图不入库。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
+  },
+  "articles": [
+    {
+      "name": "Anderson+2018",
+      "url": "https://doi.org/10.1093/mnras/stx2407",
+      "title": "The Arcminute Microkelvin Imager catalogue of gamma-ray burst afterglows at 15.7 GHz",
+      "bibtex": "@ARTICLE{2018MNRAS.473.1512A,\n       author = {{Anderson}, G.~E. and {Staley}, T.~D. and {van der Horst}, A.~J. and {Fender}, R.~P. and {Rowlinson}, A. and {Mooley}, K.~P. and {Broderick}, J.~W. and {Wijers}, R.~A.~M.~J. and {Rumsey}, C. and {Titterington}, D.~J.},\n        title = \"{The Arcminute Microkelvin Imager catalogue of gamma-ray burst afterglows at 15.7 GHz}\",\n      journal = {\\mnras},\n     keywords = {gamma-ray burst: general, radio continuum: transients, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2018,\n        month = jan,\n       volume = {473},\n       number = {2},\n        pages = {1512-1536},\n          doi = {10.1093/mnras/stx2407},\narchivePrefix = {arXiv},\n       eprint = {1709.06232},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2018MNRAS.473.1512A},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
