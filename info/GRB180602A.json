@@ -1,28 +1,40 @@
 {
   "transient_id": "GRB180602A",
-  "alias": [],
-  "ra": 142.3319,
-  "dec": 32.0661,
-  "T0": "2018-06-02T11:12:09Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "alias": [
+    "GRB 180602A",
+    "BAT 835200"
+  ],
+  "ra": 142.33181,
+  "dec": 32.0671,
+  "T0": "2018-06-02T08:14:50.959800Z",
+  "T0_ref": "GCN 22752（Swift/BAT trigger 835200：2018-06-02 08:14:50 UT 触发）；亚秒按 §3.2 取触发仪器目录值直接改进 T0：external/swift_bat 目录 trigger_time=2018-06-02T08:14:50.959800Z（external/swiftgrbba 快照 08:14:50.000Z 整秒互证）；亚秒差异本身不写 T0_offset（§3.2），T0_offset 字段另记触发前 ~T-30 s 已有辐射的真实偏移，依据见 T0_offset_ref。",
+  "T0_offset": -30,
+  "T0_offset_ref": "GCN 22755（Swift-BAT refined analysis：mask-weighted light curve starts at ~T-30 s，触发发生在 slew 末尾；自动触发前已有辐射 ⇒ 负值）；备查 external/swift_bat summary_burst_durations：T90_start=−32.4 s、T100_start=−39.372 s。",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 1.8,
   "pos_ref": "GCN 22753",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核 2026-12-11，Rusty-Harpoon@Zcode(A)，PR #1683。定位：原 ra=142.3319、dec=32.0661 为 GCN 22752 下行快速增强位（enhanced position，uncertainty 2.2″ radius 90% containment），而 pos_ref=GCN 22753、pos_error=1.8″ 原本张冠李戴（坐标与误差分挂两处）；现统一为 GCN 22753 astrometrically corrected XRT 位 RA=142.33181、Dec=32.06710（1.8″ radius 90% confidence，Goad et al. 2007/Evans et al. 2009 增强），pos_error_confidence=90 按原文口径；旧坐标留此备查。备查：external/swift_xrt_live 快照 142.33181/32.06709（Err90=2.1″ 90%，Redshift 列 N/A）；BAT ground 位 142.338/32.08348（1.486′ 90%，external/swift_bat summary_general.txt）。本源无光学/NIR 对应体（MITSuME 与 UVOT 全部为上限），无 §3.1 优先级①坐标可用。T0：原 T0=2018-06-02T11:12:09Z 恰为 GCN 22757（MITSuME Akeno）正文「The observation started on 2018-06-02 11:12:09 UT」之观测起点，bot ETL 误当触发时刻（Issue #84 家族：GCN 行级错锚——观测起点当触发）；非同日另一事件（GRB 180602B 触发 22:31:05.34 UT，GCN 22759）。Swift/BAT 触发=2018-06-02T08:14:50 UT（GCN 22752，trigger=835200），亚秒按 §3.2「只差亚秒取触发仪器值」直接取 external/swift_bat 目录 trigger_time=2018-06-02T08:14:50.959800Z（external/swiftgrbba 快照 2018-06-02T08:14:50.000Z 整秒互证；HEASARC swift_grb 目录只覆盖至 2012 无本源行；fermi_gbm/batse/konus_wind/fermi_lat 快照无本源触发），δ=T0_new−T0_old=−10638.0402 s；lc 全表 time/mjd 按 GCN 各表 MID-UT 绝对时刻重算（mjd=源发布绝对中点、time=中点−新 T0），行数行序不变；本源无 band 含 keV 的 X 射线行。extra_data.t0_basis/t0_note 为 bot 失真标注（原值 t0_basis=meta_trigger、t0_note=t0 为 meta trigger-time（真实触发时刻），与本源实际锚不符），已改写、原值留此备查。T0_offset=−30 s：GCN 22755 BAT mask-weighted light curve「starts at ~T-30 s, peaks at ~T-20 s」且触发发生在 pre-planned slew 末尾（GCN 22752/22755：burst in progress during slew），即自动触发前已有辐射；备查 external/swift_bat summary_burst_durations：T90_start=−32.4 s、T100_start=−39.372 s；纯元数据，不改写光变时间轴。sub_tag=lgrb：external/swift_bat 目录 t90=53.204±10.198 s（15-350 keV，按目录 t90 判 lgrb）；GCN 22755 原文 T90=45.4±7.1 s 同判长暴。红移：无测定（external/swift_bat GRBlist_redshift_BAT 无此源、external/swift_xrt_live Redshift=N/A、GCN 全文无红移报告）。alias 证据：GRB 180602A（GCN 22752 subject/正文原文用名）；BAT 835200（external/swift_bat name_alt 官方目录名）。测光检索留证（§3.3，2026-12-11）：仓内 gcn/archive 全文检索「180602」命中 9 篇＝本源 8 篇（GCN 22752/22753/22754/22755/22756/22757/22758/22760，逐篇读取核对）＋GRB 180602B 1 篇（GCN 22759，非本源，不同坐标不同时刻）；trigger 号 835200 复检同 3 篇；external/rssgrbag 0 行、external/grbsn_webtool 0 事件；ADS/SciX API 无凭据（api.adsabs.harvard.edu HTTP 401、api.scixplorer.org 空响应 WAF 拦截，2026-12-11 实测）→ 按 search-limited 登记 audit/unverified.tsv，不据此下「无文献」结论，改用 Web 检索＋arXiv API（题录检索「180602A」0 篇；全文唯一命中 Saji+2023，ApJS 266, 34，DOI 10.3847/1538-4365/acf4ef、arXiv:2309.07224，已实取 PDF 核对：仅图 7 caption 提及本源 XRT 光变为「no data during the rise phase」示例、无数值表可入库）；TNS 站 403 未获取。检索结论：除已入库 GCN 测光外未见其他有锚点测光；本 PR 补 GCN 22758 UVOT 上限 9 行（T_start/T_stop 锚点齐全）。消光与星等系统：MITSuME 三通告（GCN 22754/22757/22760）全文无银消改正声明→Gext_corr=n（定标 GSC2.3/UCAC-4，原文未声明 AB/Vega→mag_system 留空）；GCN 22758 UVOT 原文声明「not corrected for the Galactic extinction，E(B-V)=0.02（Schlegel et al. 1998）」→Gext_corr=n，mag_system=Vega（原文「using the UVOT photometric system（Breeveld et al. 2011）」，UVOT 光度系统为 Vega）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_trigger_time",
+    "t0_note": "T0 为 Swift/BAT 触发时刻（trigger 835200，external/swift_bat trigger_time 亚秒值）；bot 原标注 t0_basis=meta_trigger、t0_note=t0 为 meta trigger-time（真实触发时刻）失真（原 T0 实为 GCN 22757 Akeno 观测起点），2026-12-11 审核改正（原值见 comment）。",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [],
   "host_galaxy": null
