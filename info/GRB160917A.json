@@ -1,30 +1,41 @@
 {
   "transient_id": "GRB160917A",
   "alias": [
-    "GRB 160917479"
+    "GRB 160917A",
+    "GRB160917479",
+    "GRB 160917.479",
+    "bn160917479",
+    "BAT 712505"
   ],
-  "ra": 295.6679992675781,
-  "dec": 46.40299987792969,
-  "T0": "2016-09-17T11:30:19.286000Z",
-  "T0_ref": "FERMIGBRST (fermi_gbm, bn160917479) trigger_time=2016-09-17T11:30:19.286Z（仓内快照，retrieved 2026-07-21），与 GCN 19932 原文 \"At 11:30:19.286 UT on 17 September 2016, the Fermi Gamma-Ray Burst Monitor\" 逐位一致；fermi_lat(2FLGC) 同源行 trigger_time=11:30:19.002Z（该表自身口径，差 0.284 s，未采用）。原值 11:30:23.286000Z 系 2FLGC trigger_met=495804623.286 s 以 2001-01-01 纪元直接换算、漏扣 2015-07-01 起生效的 4 个闰秒所致（Issue #109 同族，维护者 2026-10-24 复核）",
+  "ra": 295.665875,
+  "dec": 46.4033611,
+  "T0": "2016-09-17T11:30:19.349940Z",
+  "T0_ref": "external/swift_bat（batgrbcat summary，trigger 712505）trigger_time=2016-09-17T11:30:19.349940Z；GCN 19926 原文 'At 11:30:19 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 160917A (trigger=712505)'。多仪器触发：Fermi/GBM 触发 2016-09-17T11:30:19.286Z（GCN 19932 'At 11:30:19.286 UT'，与 FERMIGBRST bn160917479 trigger_time 逐位一致），与 BAT 仅差 0.06394 s（亚秒）——两触发仪器亚秒矛盾、有 Swift 取 Swift（§3.2；先例 GRB180418A），T0 取 BAT 目录亚秒值，Trigger_Instrument 随之由 Fermi/GBM 改为 Swift/BAT；swiftgrbba 快照与 AstroSat GCN 19942 均记 BAT 触发 11:30:19 UT（整秒）互证；2FLGC trigger_met=495804623.286 的 2001-01-01 naive 换算 11:30:23.286Z 为漏扣闰秒残留（Issue #67/#109 家族，2026-10-24 已修），仅备查",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": 2.5,
-  "pos_ref": "GCN 19927",
+  "pos_error": 0.4,
+  "pos_ref": "GCN 19929（Mondy/AZT-33IK 光学余辉天测位：19 42 39.81 +46 24 12.1（J2000）＝295.665875/46.4033611，±0.4″（两坐标各 0.4″）；置信水平未标注→留空）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)。【维护者裁定 2026-10-24（PR #130 报备的 Issue #109 同族残留）】T0 由 11:30:23.286Z 改为 11:30:19.286Z：原值＝2FLGC trigger_met 495804623.286 s 天真换算（复现逐位一致），扣 4 闰秒后与 FERMIGBRST 目录及 GCN 19932 一致；lc 20 行 time 相对量同步 +4.000 s（mjd 绝对量不变，逐行复算 Δ<1 ms）。本次只收闰秒残留，不构成完整审核（extra_data.audit 仍为空）：GCN 19926 显示 Swift/BAT 亦触发（swift_bat 快照 trigger_time=2016-09-17T11:30:19.349940Z），全审时须按 §3.2 复议触发仪器与 T0 锚点",
+  "comment": "身份：GRB160917A＝Swift/BAT trigger 712505（GCN 19926）＝Fermi/GBM trigger 495804623/160917479（GCN 19932）＝AstroSat CZTI 探测（GCN 19942，峰 11:30:25 UT、T90≈21 s）＝Lomonosov BDRG 触发 11:30:20 UT（GCN 19990）；与 GRB 160917B（Fermi trigger 495802575/GRB160917456、10:56 UT，GCN 19992）为不同事件勿混。||T0：维护者 2026-10-24 曾修闰秒残留（11:30:23.286Z→GBM 11:30:19.286Z，Issue #109 同族）；本次全审按 §3.2 改锚 BAT 11:30:19.349940Z（详见 T0_ref；δ=+0.06394 s）。lc 全表 20 行无 band 含 keV 的行（k=0），逐行回原表证据重锚 mjd/time（mjd=T0+time 恒自洽、行数行序不变），明细见各行 comment 与 PR 说明。||定位：原值 ra=295.6679992675781/dec=46.40299987792969 系 GCN 19926 XRT 快点位（295.668/46.403）的 float32 截断，且 pos_error/pos_ref 原与坐标错配（pos_ref 指向 GCN 19927 enhanced 位）；新值 295.665875/46.4033611＝Mondy/AZT-33IK 光学余辉天测位（GCN 19929：19 42 39.81 +46 24 12.1 J2000、±0.4″/两坐标、置信水平未标注→pos_error_confidence 留空；位于 XRT enhanced 圈内，GCN 19936 确认变暗 ≥1.4 mag）。备查链：XRT prompt 4.2″ 90%（GCN 19926）→ XRT enhanced 295.66637/+46.40368、2.5″ 90%（GCN 19927）→ UKSSDC xrt_live 快照 295.66641/+46.40399、2.0″ 90%（external/swift_xrt_live）→ BA 页 swiftgrbba 295.66621/46.40347、1.5″；UVOT 候选位 295.66687/46.40368（1.5″，GCN 19931）与 Mondy 位差 2.7″（在 UVOT 1.5″ 估准内）。||sub_tag：lgrb 按目录 t90 判——FERMIGBRST t90=19.456±5.638 s（50–300 keV，external/fermi_gbm）；并列 BAT 目录 t90=14.52±1.82 s（15–350 keV，external/swift_bat）、GCN 19934 t90=16±2 s、GBM GCN 19932 记 T90≈47 s（口径差异备查；各值均 >2 s、分类不冲突）。Fermi-LAT：2FLGC lle_bbbd_sig_detected=1、lle_bbbd_sig=7.10（Ajello+2019 管线 LLE 探测，external/fermi_lat 快照）。||alias 证据（伪形豁免段）：GCN 19926 原文用名 GRB 160917A；GCN 19932 原文 'trigger 495804623 / 160917479' 与官方目录 FERMIGBRST（external/fermi_gbm）name_alt 原文用名 GRB160917479、bn160917479；2FLGC（external/fermi_lat）name_alt 原文用名 GRB 160917.479；external/swift_bat name_alt 原文用名 BAT 712505（GCN 19926 原文 trigger=712505）；原 alias GRB 160917479（带空格拼接形）无出处证据、已删除。||测光检索（2026-12-11）：仓内 gcn/archive 46,198 篇全文检索（GRB160917A/GRB 160917A/160917479/712505/GRB 160917/GRB160917）命中 13 篇（19926/19927/19928/19929/19930/19931/19932/19933/19934/19936/19942/19951/19990；另 19992 系 GRB 160917B），光学/射电测光 7 篇（19926/19928/19929/19931/19933/19936/19951）数值全数在库；GCN 站 gcn.nasa.gov query=160917A 命中 12 篇与仓内一致（2026-12-11 实测）；external/rssgrbag 0 命中、external/grbsn_webtool 无此事件；arXiv API 全文检索 'GRB 160917A' 0 篇专文；Web 检索命中 3 篇样本论文（arXiv:2608.07060 X-ray jet-break 样本、arXiv:2510.05239 X-ray/γ 多波段样本、arXiv:2609.25672 GBM/BAT 样本）均无可用光学测光表（摘要页存 downloads/）；TNS 搜索 160917 无对象；ADS/SciX API 无凭据（HTTP 401/202、通道受限已登记 audit/unverified.tsv，不据此断言无文献）。结论：无新增可入库测光行（GCN 数值已全在库）；本次修正 20 行时间轴/mag_system/位置元数据并补 time_err，0 行新增、0 行删除；去重 0——GCN19926 与 GCN19931 White 两行系同一次曝光的初步/精化两级上限、数值不一致按 §3.4 均保留并互注。",
   "sub_tag": [
-    "Fermi-LAT"
+    "Fermi-LAT",
+    "lgrb"
   ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
