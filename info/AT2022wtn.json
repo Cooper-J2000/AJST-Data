@@ -8,7 +8,7 @@
   "ra": 350.849075,
   "dec": 10.685553,
   "T0": "2022-10-02T06:07:12Z",
-  "T0_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）Discovery date（发现时刻）",
+  "T0_ref": "TNS 发现报告 #160738（ZTF/ZTF_Bot1，C. Fremling，2022TNSTR2885....1F）Discovery date=2022-10-02 06:07:12.000（JD=2459854.755）；同值见 TDECat（Langis+2026, 2026A&A...707A.171L）官方补充仓库 TDE_catalogue_all.csv 行 Discovery date=2022-10-02 06:07:12.000（git blob sha1=6ff1376b7e5a0118a67b92cc64943c0173db119e 校验一致，2026-12-11 实取）与 Onori+2025（MNRAS 540, 498，DOI 10.1093/mnras/staf746）正文 MJD 59854.26；TDE 无触发时刻，取 ZTF 首探测发现时刻为 T0（首探口径，时点依据 TNS 发现报告＋TDECat 目录行＋Onori+2025 三源一致）；ALeRCE firstmjd=59854.25497689983（首探测曝光中点，较发现报告时刻早 2.0 s，ZTF 告警时标）备查",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": null,
@@ -17,17 +17,22 @@
     "tde"
   ],
   "pos_error": null,
-  "pos_ref": "TDECat（Langis+2026）坐标（J2000）",
-  "redshift_type": "value",
-  "redshift_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）",
-  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；仅基础元数据，光变待补",
+  "pos_ref": "TDECat（Langis+2026）目录行坐标 23:23:23.778 +10:41:07.99（J2000）＝TNS 对象页 RA/DEC 350.849073051 +10.6855533611（同一位 DMS 串，DMS→度换算尾差 0.007″ 量级）；Onori+2025 §1 转发体位 23:23:23.772 +10:41:07.83（TNS 发现报告 #160738 证书位，差 0.08″/0.16″）；射电位 23:23:23.79 +10:41:07.75（ATel 15972/Farley+2026，每坐标 0.04″）与光学位 Dec 差 0.24″，按 2026-11-30 定位优先级裁定保留光学对应体位置",
+  "redshift_type": "spec-host",
+  "redshift_ref": "TNS 分类报告 No. 13873（OxQUB/M. Fulton，2022TNSCR.3389....1F）Redshift=0.049，原文 \"Redshift derived from the host galaxy lines (H-alpha / [NII] and [OIII])\"；Onori+2025（MNRAS 540, 498）§1 同值 z=0.049；TDECat（Langis+2026）目录行 z=0.049",
+  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源（仅基础元数据）；2026-12-11 Rusty-Harpoon@Zcode(A) 完成单源审核（PR #1637）并补光变 5694 行（零测光→非零）。\n【身份核验（2026-12-11，TNS 对象页＋TNS 发现/分类证书＋TDECat 目录行＋spectral_classes＋Onori+2025＋Farley+2026＋ATel 15972＋ALeRCE 多源互证一致）】ra/dec 保留 350.849075/+10.685553（=23:23:23.778 +10:41:07.99）：为 TNS 对象页（350.849073051/+10.6855533611）与 TDECat 目录行共同采用的光学对应体位置（2026-11-30 定位优先级裁定）；发现报告 #160738 证书位 23:23:23.772/+10:41:07.83（350.8490513/10.6855096，差 0.08″/0.16″）为 ZTF 告警位备查；Onori+2025 §1 同证书位；射电对应体位 23:23:23.79/+10:41:07.75（ATel 15972 VLA，每坐标 0.04″；Farley+2026 §2 转引）与光学位 Dec 差 0.24″，不覆盖光学位。TNS/证书/目录均未标注定位误差半径与置信水平，pos_error 与 pos_error_confidence 留空（来源未标注）。alias 三项均有真实出处（无伪形）：ZTF22abkfhua＝TNS 发现报告 #160738 Discoverer internal name＋TDECat 目录行 ZTF name/Discovery internal name＋ALeRCE API oid；ATLAS22bikj＝TNS 对象页 internal name（ATLAS 组）＋TDECat 目录行 Alternative name；PS22jwq＝TNS 对象页 internal name（Pan-STARRS 组）＋TDECat 目录行 Alternative name。Trigger_Instrument 留空（TDE 无高能触发；光学首发现设备 ZTF/P48 g-ZTF，非设备自动触发）。\n【T0 口径】T0=2022-10-02T06:07:12Z 不变：TNS 发现报告 #160738 Discovery date=2022-10-02 06:07:12.000（JD 2459854.755）＝TDECat 目录行 06:07:12.000＝Onori+2025 正文 MJD 59854.26，三源同值且亚秒位均为 .000，无可补亚秒（§3.2 只写来源给到的精度）。发现时刻为 TDE 约定锚点非设备自动触发，T0_offset 不用。新建 lc 全表 5694 行统一以该 T0 建轴：time=(mjd−59854.255)×86400 s、mjd 按来源原值（射电行为日期中点约定值），逐行 |mjd−(T0+time)|≤0.01 s 断言通过。\n【红移】0.049 不变，redshift_type 由 value 改判 spec-host：TNS 分类报告 No. 13873（OxQUB/M. Fulton，2022TNSCR.3389....1F，分类谱 LT/SPRAT 2022-11-20 20:10:42 UT）原文 \"Redshift derived from the host galaxy lines (H-alpha / [NII] and [OIII])\"；Onori+2025 §1 同值；TDECat 目录行同值。\n【光谱分类与 sub_tag】TDE-H+He（X-ray faint N-strong）：Onori+2025（VoR MNRAS 540, 498）摘要与 §4 光谱演化分析确证；TDECat spectral_classes.csv 行 AT2022wtn=TDE-H+He（Comments=this paper，2026-12-11 实取，git blob sha1=352eda2a9650359d627a242e4df7af60e686290e）；TNS CR 13873 初判 TDE（SNID 匹配 AT2022bdw t=+33d）。tags.json 无 TDE 光谱亚型受控词，sub_tag 留空（不得自造标签）。\n【宿主星系】建立 host_galaxy：SDSS J232323.79+104107.7（z=0.049 宿主线，TNS CR 13873；Onori+2025 表 2 宿主档案测光 SDSS DR16 u′g′r′i′z′ AB＋2MASS JHKs Vega 共 8 波段；log(M*/M⊙)=10.29、BPT 复合/AGN 边界；minor merger 伴系 SDSS J232323.37+104101.7 质量比 ≈10:1，见 host_galaxy.comment 全录）。\n【测光入库 5694 行】＝①TDECat 官方补充仓库 target_AT2022wtn_photometry.csv（github.com/dlangis/TDECat Section 2，2026-12-11 经 GitHub API git/blobs base64 完整下载，295728 字节，git blob sha1=ce355843f8db99f6d1b7e5ee200aff655fa13669 校验一致；5988 数据行）5011 行：5988→剔除 ATLAS(t) 8 行＋ATLAS(H) 2 行（波段标签无法唯一判读，文献级线索卡同款待决）→ZTF 同 (MJD,Filter) 星等精确同值「误差双实现」行并入 967 行（§3.4 保留首现，行注记被并入误差）＝5011 行；族构成 ATLAS(o) 3003、ATLAS(c) 818、ZTF(zg/zr/zi) 合并后 497/550/132（1175 个 (MJD,Filter) 组＋4 组双值行并存互注；其中长精度行＝Lasair/ALeRCE magpsf_corr 口径）、SDSS u′g′r′i′z′ 各 1、PS1 g/r/i/z 各 1、NEOWISE W1/W2 各 1（MJD 60477.96，爆发段 IR）；无 99.99/−1.0 哨兵值；②TDECat UVOT 文件 AT2022wtn_uvot_lightcurve.csv（blob sha1=d87920b22ffe399943d2b423894925afc5d5b1de，45 历元）256 值；③Onori+2025 表 4（I:IO/LT＋LCOGT u′g′r′i′）26 行 83 值；④Onori+2025 表 5（Swift/UVOT 六波段）17 行 90 值；⑤TNS 对象页 photometry 1 行（PS2_GPC2 w-P1，发现前 0.98 d）；⑥ALeRCE detections 70 行（差分 magpsf±sigmapsf）；⑦ALeRCE non_detections 97 行（上限）；⑧Farley+2026 表 A1 VLA/GMRT 射电 86 行（85 探测＋1 上限 15GHz<54 μJy）。全部行 source=Rusty-Harpoon@Zcode(A)、discard=n、派生消光列全空。\n【星等系统与消光标记 Gext_corr 逐行】①TDECat 光学/红外行 AB/Vega 按 Langis+2026 §3.1（ATLAS/ZTF/Pan-STARRS=AB、NEOWISE=Vega；SDSS 该节未逐字列出，按 SDSS 定标体系 AB 推定并已在行注注明）→Gext_corr=n（全文检索无光学消光改正声明，§3.3 UVOT 节改正声明仅适用 UVOT 数据）；②TDECat UVOT 行 Vega→Gext_corr=y（Langis+2026 §3.3 原文 All magnitudes were corrected for Galactic extinction，Schlafly & Finkbeiner 2011＋Fitzpatrick 2007；同节声明 not host subtracted）；③Onori+2025 表 4 行 AB→n（§5.8 原文 host-subtracted、AB、uncorrected for foreground extinction）；④Onori+2025 表 5 UVOT 行 Vega→n（表注原文 Vega system、uncorrected for foreground extinction；宿主扣除仅用于 B/V 以外波段）——与②同历元两管线并存（§3.4，Δm~0.5–0.8 mag=消光改正＋宿主贡献差异，两表 MJD 锚差 248–1576 s 且原文均未声明起止语义，如实记录不合并）；⑤TNS 行 AB→n（表无消光声明）；⑥⑦ALeRCE 行 AB→n（差分口径无消光改正）；⑧Farley 射电行→n（银消改正物理上不适用）。\n【X 射线处置】本源 lc 无 keV 行；TDECat 侧存在 AT2022wtn_xray_lightcurve.csv（Swift/XRT 0.3–10 keV，46 历元探测/上限，blob sha1=a10ce495916236fe3e4357226c3e2910ebe2f77f，Onori+2025 §5.8 XRT 全程未探测一致），按 §3.3「文献中发现的新 X 射线测光不入库」仅留证——发现 X 射线数据，暂不处理。\n【测光检索留证（2026-12-11）】仓内 gcn/archive 46198 篇全文检索（AT2022wtn/ATLAS22bikj/ZTF22abkfhua/PS22jwq 0 命中）；external/rssgrbag（74 源射电余辉）0 记录、external/grbsn_webtool（63 GRB-SN 事件）0 记录（TDE 不在两者覆盖内）；GCN 站＝同一全库 0 篇；SciX 命中：q=\"2022wtn\" 4 篇（Onori+2025 VoR、Farley+2026 VoR、TNSCR 3389、TNSTR 2885）、q=\"ZTF22abkfhua\" 2 篇（TNSTR 2885、ATel 15972）、q=\"ATLAS22bikj\"/\"PS22jwq\" 0 篇；TNS 对象页＋发现报告 #160738＋分类报告 #13873（photometry 表 1 行已入库）；两篇 VoR 专属论文（Onori+2025 MNRAS、Farley+2026 ApJ）全文已逐表核对并入库，VoR 页 OUP Cloudflare/IOP Radware 未达，按 §3.3 以 arXiv v1 LaTeX 源实取并三方交叉（audit/unverified.tsv 已登记 3 行）。合计补入 5694 行。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "discovery_filter": "g-ZTF",
     "discovery_mag": "19.57",
-    "ingest_source": "scix_tdecat_20261104"
+    "ingest_source": "scix_tdecat_20261104",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [
     {
@@ -35,7 +40,84 @@
       "source": "bot",
       "title": "Repeating flares, X-ray outbursts and delayed infrared emission: A comprehensive compilation of optical tidal disruption events: TDECat",
       "url": "https://ui.adsabs.harvard.edu/abs/2026A&A...707A.171L"
+    },
+    {
+      "name": "Onori+2025",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The case of AT2022wtn: a tidal disruption event in an interacting galaxy",
+      "url": "https://doi.org/10.1093/mnras/staf746"
+    },
+    {
+      "name": "Farley+2026",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Radio Observations of the Unusual Tidal Disruption Event AT 2022wtn: A Fast and Highly Energetic Outflow",
+      "url": "https://doi.org/10.3847/1538-4357/ae81aa"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "ra": 350.849125,
+    "dec": 10.685472,
+    "redshift": 0.049,
+    "redshift_type": "spec",
+    "photometry": [
+      {
+        "band": "u",
+        "mag": 18.987,
+        "mag_err": 0.084,
+        "mag_sys": "AB",
+        "source": "Onori+2025 (Table 2, SDSS DR16 u′)"
+      },
+      {
+        "band": "g",
+        "mag": 17.305,
+        "mag_err": 0.008,
+        "mag_sys": "AB",
+        "source": "Onori+2025 (Table 2, SDSS DR16 g′)"
+      },
+      {
+        "band": "r",
+        "mag": 16.692,
+        "mag_err": 0.007,
+        "mag_sys": "AB",
+        "source": "Onori+2025 (Table 2, SDSS DR16 r′)"
+      },
+      {
+        "band": "i",
+        "mag": 16.301,
+        "mag_err": 0.008,
+        "mag_sys": "AB",
+        "source": "Onori+2025 (Table 2, SDSS DR16 i′)"
+      },
+      {
+        "band": "z",
+        "mag": 16.062,
+        "mag_err": 0.019,
+        "mag_sys": "AB",
+        "source": "Onori+2025 (Table 2, SDSS DR16 z′)"
+      },
+      {
+        "band": "J",
+        "mag": 15.95,
+        "mag_err": 0.15,
+        "mag_sys": "Vega",
+        "source": "Onori+2025 (Table 2, 2MASS J)"
+      },
+      {
+        "band": "H",
+        "mag": 15.451,
+        "mag_err": 0.221,
+        "mag_sys": "Vega",
+        "source": "Onori+2025 (Table 2, 2MASS H)"
+      },
+      {
+        "band": "Ks",
+        "mag": 14.79,
+        "mag_err": 0.192,
+        "mag_sys": "Vega",
+        "source": "Onori+2025 (Table 2, 2MASS Ks)"
+      }
+    ],
+    "comment": "宿主星系（核瞬变宿主，Onori+2025 确证）：SDSS J232323.79+104107.7，z=0.049（宿主星系吸收/发射线，TNS CR 13873 原文 H-alpha/[NII]/[OIII] 测得；红移误差原文未给，省略 redshift_err）；坐标 350.849125/+10.685472 由 SDSS 目标名 J232323.79+104107.7 解码（名字编码精度 ~0.1″），瞬变位距核 0.34″（核区一致）；宿主性质（Onori+2025 §4.2 Prospector SED 拟合）：log(M*/M⊙)=10.29(+0.12/−0.14)、log(Z/Z⊙)=−1.06(+0.78/−0.60)、log(sSFR/50Myr)=−11.53(+1.21/−1.30)、BPT 复合/AGN 边界区（非钝定星系、星形成窄线）；所处并合系统：与更质量伴系 SDSS J232323.37+104101.7 （log(M*/M⊙)=11.09，角距 8.7″=8.4 kpc，质量比 μ≈1/10 minor merger）；MOSFiT 拟合黑洞质量 log(M•/M⊙)=6.06(+0.08/−0.09)。photometry 8 波段取 Onori+2025 表 2 AT 2022wtn host 列（SDSS DR16 u′g′r′i′z′ AB；2MASS JHKs Vega——2MASS 原生 Vega 系统，Onori 表 2 未声明转换，按目录惯例推定并在此注明；伴系 SDSS J232323.37+104101.7 的 8 波段同表另列，不入本对象）",
+    "source": "Onori+2025（VoR MNRAS 540, 498，DOI 10.1093/mnras/staf746；OUP 未达，arXiv:2504.21686v1 表 2＋§4.2 实取）＋TNS 分类报告 13873（2022TNSCR.3389....1F）＋TDECat spectral_classes.csv（2026-12-11 检索）"
+  }
 }
