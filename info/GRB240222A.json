@@ -1,31 +1,49 @@
 {
   "transient_id": "GRB240222A",
-  "alias": [],
-  "ra": 143.2254,
-  "dec": -68.0305,
-  "T0": "2024-02-22T08:51:31Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/XRT",
+  "alias": [
+    "GRB 240222A",
+    "BAT 1216804",
+    "bn240222369"
+  ],
+  "ra": 143.2257615467,
+  "dec": -68.0304907769,
+  "T0": "2024-02-22T08:51:31.328680Z",
+  "T0_ref": "GCN 35770 原文 08:51:31 UT BAT 触发（trigger=1216804，只给整秒）；亚秒按触发仪器目录直接改进 T0：external/swift_bat trigger_time=2024-02-22T08:51:31.328680Z（§3.2 查表行「只差亚秒的 T0」；多仪器亚秒互证 Fermi GBM 08:51:31.467 / GECAM-B 08:51:31.500 同整秒，矛盾时取 Swift）",
+  "T0_offset": -2.704,
+  "T0_offset_ref": "external/swift_bat summary_burst_durations.txt T100_start=-2.704 s（T90 区间外推至 0% 流量）；GCN 35781 原文『a small precursor pulse at ~T-2.7 s』（触发前已有辐射，取负值）",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
   ],
   "pos_error": 3.5,
-  "pos_ref": "GCN 35770",
+  "pos_ref": "external/swift_xrt_live（UKSSDC Swift-XRT Catalogue，快照 2026-07-21；Err90=3.5″ 90%）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核 2026-12-11 至 2026-12-12，Rusty-Harpoon@Zcode(A)，PR #1709（claim 同号）。身份：Swift/BAT 触发 1216804（GCN 35770『At 08:51:31 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 240222A (trigger=1216804)』），Trigger_Instrument 原值 Swift/XRT 系 bot 误标，改 Swift/BAT（XRT_detection=Yes 为同星 XRT 后续探测事实，external/swift_bat）。T0：原值 2024-02-22T08:51:31Z 为 bot meta_trigger 整秒（GCN 35770 只给整秒）；按 §3.2『只差亚秒的 T0 → 直接改进 T0』默认动作取触发仪器目录亚秒，T0=2024-02-22T08:51:31.328680Z（external/swift_bat trigger_time；summary_general.txt Trig_time_UTC 同值）；互证：Fermi GBM 目录 trigger_time=2024-02-22T08:51:31.467Z（external/fermi_gbm；GCN 35778 原文 08:51:31.47 UT）、GECAM-B T0=2024-02-22T08:51:31.500（GCN 35782）、swiftgrbba 快照 08:51:31.000Z——均同一整数秒，多仪器亚秒矛盾时按 Swift 优先；非同日另一事件触发（bot ETL 时标家族逐项排查通过）。T0 改动行级处置：全表 17 行 mjd 相应 +0.328680 s（time/其余列不动，mjd=T0+time 重算 9 位小数，行数行序不变，时间轴相对不变）；本源无 band 含 keV 的 X 射线行（k=0），无 §3.3 例外行。T0_offset=-2.704 s：external/swift_bat summary_burst_durations.txt T100_start=-2.704 s（T90 区间外推至 0% 流量），GCN 35781 原文『a small precursor pulse at ~T-2.7 s』——触发前已有辐射，取负值；纯元数据不改时间轴。定位：原值 ra=143.2254, dec=-68.0305 为 GCN 35780 XRT refined 位（3.5″ radius, 90% confidence），但原 pos_ref 写 GCN 35770（其 XRT 初至位 143.22556,-68.03102 与原坐标不一致，bot 引用错挂）；现按目录晚于通告以目录为准（§4），取 external/swift_xrt_live（UKSSDC Swift-XRT Catalogue，快照 2026-07-21）ra=143.2257615467, dec=-68.0304907769、Err90=3.5″（该目录全部误差为 90% 置信，README 明示），pos_error_confidence=90；UKSSDC enhanced 位未生成（https://www.swift.ac.uk/xrt_positions/01216804 实查 2026-12-12：0 overlaps，未定），无已发表光学对应体（各处均上限未探测），故仍为 XRT 精化位层级。红移：无（无任何对应体谱；xrt_live z=N/A；XRT 谱吸收与银河值一致 GCN 35780）。sub_tag=lgrb 按 §3.9 目录 t90 判据：t90=3.944±2.335 s（15-350 keV，external/swift_bat 目录）；GCN 35781 原文 T90=3.94±2.35 s 同值；佐证 GCN 35769 GBM『likely LONG』、GCN 35792『The long-duration GRB 240222A』、Dafcikova+2026（arXiv:2607.17971）目录分类 long；GRBAlpha 自测 T90=1.5 s（GCN 35792）为单台小探测器测量值，并列备查不改变判据。alias 取证：「GRB 240222A」GCN 35770 等全部 12 篇通告原文用名；「BAT 1216804」external/swift_bat name_alt 官方目录名；「bn240222369」external/fermi_gbm name_alt 官方目录名（GCN 35769 原文 trigger 730284696.466782 / 240222369）。测光检索（2026-12-12）：仓内 gcn/archive 全文按 eventId 命中 12 篇并逐篇通读（35769/35770/35771/35774/35775/35777/35778/35780/35781/35782/35792/35801），含可用上限的为 35770/35771/35774/35775/35777/35801；external/rssgrbag 0 条、external/grbsn_webtool 0 条、external/uvot_grb 0 条、external/heasarc_grbcat/swift_grb/konus_wind/fermi_lat/batse/guidorzi2025/liang2023/minaev2020/wang2022/agile_mcal/saxgrbmgrb 均 0 条（external/mpe_greiner 1 条仅身份互证、无测光）；GCN 站检索同 12 篇（gcn.nasa.gov，与仓内档案一致）；ADS/SciX API 无凭据返回 401 → 通道受限已登记 audit/unverified.tsv（status=search-limited），改用 arXiv API 与 web 检索：GRB 240222A 仅见于上述 GCN 与 Dafcikova+2026 GRBAlpha/VZLUSAT-2 目录（含本源行：分类 long、PLAW −1.4±0.1，引 Mangan et al. 2024a=GCN 35778，无余辉测光表）；TNS 不适用（GRB 官方名，无 AT/SN 命名，无光学对应体申报）。结论：无已发表文献测光表，全部可用数据来自 GCN 通告上限——本 PR 补 12 行（GCN 35777 UVOT 7 行、GCN 35774 MASTER-SAAO 3 行、GCN 35801 ATCA 新增 16.7/21.2 GHz 2 行），并改正 2 行（UVOT FC 行 time 改曝光中点 173 s、ATCA 90GHz band 按原文改 9.0GHz）。Gext_corr 逐行处置：UVOT 行 n——GCN 35770 原文『No correction has been made for the expected extinction corresponding to E(B-V) of 0.166』、GCN 35777 原文『not corrected for the Galactic extinction due to the reddening of E(B-V) = 0.16』；REM 行 n——GCN 35771 全文无银消改正声明（全文检索确认）；MASTER/ATCA 行 n——同前述原文无声明，且射电行物理上不适用。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Dafcikova+2026",
+      "url": "https://arxiv.org/abs/2607.17971",
+      "title": "The Complete Catalog of Gamma-Ray Transients Observed by GRBAlpha & VZLUSAT-2 CubeSat Missions",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
