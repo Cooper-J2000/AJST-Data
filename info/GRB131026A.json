@@ -1,28 +1,37 @@
 {
   "transient_id": "GRB131026A",
-  "alias": [],
-  "ra": 15.5108,
-  "dec": 32.5003,
-  "T0": "2013-10-26T10:01:09Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 131026A"
+  ],
+  "ra": 15.547,
+  "dec": 32.487,
+  "T0": "2013-10-26T06:39:32Z",
+  "T0_ref": "Swift/BAT trigger 575905 触发时刻：GCN 15384（Swift 团队官方通告）记 At 06:39:32 UT；目录快照无此触发（external/swift_bat 1668 暴、external/heasarc_grbcat、external/fermi_gbm、external/konus_wind 均无 trigger 575905、与触发被撤回 GCN 15393 相符），按①级通告整秒原值",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 180.0,
+  "pos_ref": "GCN 15384 BAT onboard 位（RA,Dec=15.547、+32.487；原文 uncertainty of 3 arcmin (radius, 90% containment, including systematic uncertainty)）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "审核链（Rusty-Harpoon@Zcode(A) 2026-12-11）：[身份] Swift/BAT trigger 575905 image trigger（GCN 15384：At 06:39:32 UT、BAT onboard 位 15.547/+32.487、3′ 90% containment、图像峰 7.06σ）；仓内 gcn/archive 全文检索（131026A/575905）命中 8 篇（15384/15385/15386/15387/15388/15389/15393/15394）逐篇核读，无同日同名混淆（subject 含 131026 仅 4 篇、无 B 事件）。 | [触发撤回与独立证据排查（§3.7）] GCN 15393（Swift 团队 Cummings/D'Elia）官方结论：触发 probably due to a fluctuation in the image domain, not to any astrophysical source（7.0σ 图像峰对参数微扰不稳健）；GCN 15388 的 XRT source 2 有亮星光学对应体、其 X 射线轻度变化系正常恒星活动、与 BAT 发射无关。独立证据排查：external/fermi_gbm（覆盖 2008-07→2026-07）与 external/konus_wind（覆盖 1997→2018）2013-10-25/26/27 三日均无触发；external/swift_bat（1668 暴）、external/heasarc_grbcat 无 575905；external/mpe_greiner 仅按日期收录（无 trigger_time）；rssgrbag/grbsn_webtool 无记录；8 篇 GCN 全为本触发跟测/撤回；INSPIRE API 0 篇、arXiv 检索 0 篇、Web 检索无专文（Volnova+2021 An. Acad. Bras. Cienc. 93、DOI 10.1590/0001-3765202120200883 的 Table II 为纯 GCN 转引、文献级线索卡 papers/volnova2021.md 在档、本审核未取值）。按 §3.7「触发被撤回且无独立证据 → 报维护者删除」（先例 GRB190409A/GRB221204/GRB040606/GRB050910A），本 PR 不自行删源、行级修正与留证照常完成，tag=grb 维持入库名义（同 Swift 撤回先例 GRB190409A/GRB221204），删留见 PR 待决事项①。 | [T0] bot 原值 2013-10-26T10:01:09Z 实为 GCN 15389 MITSuME Okayama 观测起点（原文 The observation started on 2013-10-26 10:01:09 UT、~3.4 h after the burst；Issue #84 家族），改为触发时刻 2013-10-26T06:39:32Z；目录快照无此触发 → 按①级通告整秒原值、不自行补亚秒；相对锚反算备查：GCN 15384 XRT 观测起始 06:41:33.9=触发+121.1 s→06:39:32.8、GCN 15387 ROTSE 06:40:53.8=触发+81.0 s→06:39:32.8、GCN 15386 KAIT 06:42:00−148 s=06:39:32（亚秒级分歧不写 T0_offset）；MITSuME 表自带 T0+[day]=0.24326/0.30110 与新 T0 自洽（<1 s）。 | [定位] bot 原值 ra/dec=15.5108/32.5003 系 GCN 15388 XRT source 2（01h02m02.6s +32°30′00.9″、4.6″）；GCN 15393 官方结论该源为亮星对应体、与 BAT 发射无关 → 不作本事件位置；XRT source 1 为已编目 RASS 源（1RXS J010222.4+323020）亦非余辉；改采触发仪器 BAT onboard 位 ra/dec=15.547/32.487（GCN 15384、3′ 半径 90% containment），旧值留查；原文标注 90% containment → pos_error_confidence=90。 | [测光检索留证（§3.3，2026-12-11）] 仓内 gcn/archive 46,198 篇全文检索命中 8 篇并逐篇核读：含光学数值/上限 5 篇——GCN 15385 TAROT 3 上限、15386 KAIT 1 上限、15387 ROTSE 1 上限、15389 MITSuME 6 上限（原有 6 行重锚）、15394 AS-32 1 探测，全部入库（新增 7 行）；external/rssgrbag 0、external/grbsn_webtool 0；ADS/SciX API 无凭据（HTTP 401、audit/unverified.tsv 登记 search-limited），改用 INSPIRE API（0 篇）+ arXiv 检索（0 篇）+ Web 搜索（无专文）三通道交叉；UKSSDC possible_GRBs/00575905 页 403 反爬不可达（未取值）；TNS 不适用（非 TNS 对象）。 | [Gext_corr 逐行] GCN 15385 TAROT 原文明示 magnitudes are not corrected for galactic dust extinction → n；GCN 15384 UVOT 原文明示 No correction has been made for the expected extinction corresponding to E(B-V) of 0.07 → n；GCN 15386/15387/15389/15394 各自全文无银消改正声明 → n（2026-12-11 逐篇复核）。 | [X 射线行] 本源 lc 无 band 含 keV 的行（0 行），T0 改动仅涉非 X 射线行：6 行 MITSuME 原 time 系 bot 按 MID-UT−误用 T0 所写，按「time 随 T0 平移、mjd 不动」重算（mjd=MID-UT 绝对时刻未动），全表 13 行逐行断言 |mjd−(T0+time)|≤1 s 通过。 | [alias] 「GRB 131026A」为 GCN 15385/15388/15389/15394 原文用名（subject/正文）。 | extra_data 原值：t0_note=「t0 为 meta trigger-time（真实触发时刻）」、t0_basis=「meta_trigger」（bot 值与核实结果不符、已改写，原值留此备查）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    },
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gcn 15384 通告精度（external/swift_bat、external/heasarc_grbcat 等目录快照均无 trigger 575905）",
+    "t0_note": "T0 为 Swift/BAT trigger 575905 触发时刻（GCN 15384 整秒精度；触发已被 GCN 15393 撤回，bot 原值 10:01:09 系 MITSuME Okayama 观测起点）"
   },
   "articles": [],
   "host_galaxy": null
