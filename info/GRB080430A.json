@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB080430A",
-  "alias": [],
-  "ra": 165.320833,
-  "dec": 51.683333,
-  "T0": "2008-04-30T19:53:02Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 080430",
+    "BAT 310613"
+  ],
+  "ra": 165.31108,
+  "dec": 51.68567,
+  "T0": "2008-04-30T19:53:02.075640Z",
+  "T0_ref": "GCN 7647（Swift/BAT trigger 310613：2008-04-30 19:53:02 UT）；GCN 7656 与 GCN Report 139.1 同值互证；亚秒按 §3.2「只差亚秒以触发仪器给出的亚秒值为准」直接改进 T0：external/swift_bat 目录 summary_general.txt trigger_time=2008-04-30T19:53:02.075640Z（Trig_ID 310613；external/swift_grb 同值互证、external/konus_wind 19:53:02.076 互证；不写 T0_offset）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,16 +15,16 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 7654",
-  "comment": null,
+  "pos_error": 0.5,
+  "pos_ref": "GCN 7660（Swift/UVOT OT 位 165.31108,+51.68567，radius 90% confidence）；GCN Report 139.1 §1 同值（Our best position）",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 7654（HET Marcario LRS MgII/MgI 吸收线 z=0.767）",
+  "comment": "审核 2026-12-11，Rusty-Harpoon@Zcode(A)，PR #1669。||身份：Swift/BAT trigger 310613（GCN 7647，19:53:02 UT 触发；当日 Swift 唯一触发，external/swift_bat 快照当日仅此 1 条，bot ETL 时标家族逐项排查通过）。||定位：原 ra=165.320833, dec=51.683333 系 MPE Greiner 目录粗位（11h01m17s +51°41′，3′，BAT onboard 圆整，external/mpe_greiner 快照），现升级为 Swift/UVOT 光学对应体位 ra=165.31108, dec=+51.68567（0.5″，radius 90% confidence，GCN 7660 与 GCN Report 139.1 §1 'Our best position' 同值；external/uvot_grb 快照同位 165.31137,+51.68572 POS_ERR=0.5；pos_error_confidence=90 按来源原文，GCN 7647 FC 曾标 1σ 0.5″，双口径备查）；备查：XRT-UVOT enhanced 165.31104, +51.68558（1.4″ 90%，GCN 7653；GCN 7652 初版 165.31109,+51.68539 1.7″；external/swiftgrbba 同值并引 Evans et al. 2009, MNRAS 397, 1177 目录）；BOOTES 11:01:14.777 +51:41:08.61（GCN 7648）；TAROT ±3″（GCN 7646）；均在 UVOT 位 ≤1″ 内一致。||红移：z=0.767 spec（GCN 7654，HET Marcario LRS MgII/MgI 吸收线）；GCN 7650 CAHA 初报 MgII z~0.75，Aleksić+2010（A&A 517, A5）引 de Ugarte Postigo et al. in prep 修订 z=0.758（未刊，备查）；官方目录 external/swift_grb（redshift_type=S）、konus_wind、rssgrbag、uvot_grb 同采 0.767。||sub_tag=lgrb：external/swift_bat 目录 t90=13.872±1.899732 s（15-350 keV，按目录 t90 判 lgrb）；GCN 7656 原文 T90=16.2±2.4 s、Aleksić+2010 'long duration class' 同归类，备查。||alias：GRB 080430（GCN 7647 subject 原文用名；Swift/Konus/HEASARC 官方目录 name）；BAT 310613（external/swift_bat name_alt 官方目录名）。||T0：原整秒 2008-04-30T19:53:02Z 为 Swift/BAT 触发时刻，非同日另一事件触发；亚秒按 §3.2 默认动作直接改进 T0=2008-04-30T19:53:02.075640Z（external/swift_bat 目录 trigger_time；external/swift_grb 同值、external/konus_wind 19:53:02.076 互证；swiftgrbba/uvot_grb 快照仅整秒）；δ=+0.075640 s：全表 443 行time 与其余列不动、mjd:=T0+time 整体平移（含 165 行 10keV X 射线行：只动 mjd、source 恒空），行数行序不变；T0_offset 无 >1 s 证据（Konus t0_T100_start=−0.408 s 为 T100 窗定义，非触发时刻调整）。||银消口径备查：E(B−V)=0.012（Schlegel+1998，GCN 7660/Report 139.1）；GCN 7646 称 R 波段银消 0.0 mag；SDSS 预爆场 A_r=0.032（GCN 7649）——全部 GCN/目录/文献测光原文均未做银消改正 → 本源全部修改/新增行 Gext_corr=n 并逐行留证。||mag_system：UVOT 行 Vega（GCN 7660/Report 139.1 原文 UVOT flight system，Poole+2008 零点惯例）；NOT/TLS 行推定 Vega（原文 SDSS→Bessell/Cousins 标准变换，依据写行注）；USNO-B1/USNO-SA2/USNO-A2/GSC/NOMAD/SDSS 直定标行（TAROT/BOOTES/D50/Terskol/Hankasalmi/Taurus Hill/RTT150/ARIES/Banon/Vallauris/Loiano/OSN）原文未声明系统 → mag_system 置空（bot 记 Vega/AB 无出处已清）。||lc 逐行核对（原 443 行 → 424 行：删除 37、新增 18；165 行 10keV X 射线行未动，仅 mjd 随 T0 平移）：① noc-db 165 行（66 V+99 非 V）逐值核对 MAST HLSP uvotgrb noc-db FITS（MD5 484c9d35b83165eccd8240c32592e065）全部一致：99 行 FILTER≠NORM_TO(V) 且 SCALE_FACT=0.079–2.216→V 标度伪星等，按批次规则 discard=y（同 GRB060607A/GRB081008A 先例），time_err 补窗半宽、出处回改 HLSP noc-db；66 行 SCALE_FACT=1.0 真星等保留。② Oates 34 行 v 保留（溯源待决①）。③ GCN 块逐行：TAROT 初报 R~16@18.8s 被 Klotz+2009（AJ 137,4100）VoR 同帧重析取代（discard=y），按 VoR Table 2 补 3 行（CR>16.7@18.8s 上限、CR=16.65@31s 上升段、CR=15.54@48s 峰值）；GCN 7660 9 行 Tmid 原导入整体偏 +10 s 已按通告改正并补 Expo/2；GCN 7647 FC 初报 17.6±0.5 被 GCN 7660 同曝光精化 17.64±0.06@364s 取代（discard=y）；GCN 7658 五行原导入时刻含 +10~34 s 无依据偏差，原文表列为曝光起点→按起点+半曝光重算（U/B 行已在库）；GCN 7661 B 行 104338→100728 s、GCN 7681 66206→88174.3 s、GCN 7739 90807→90806.8 s、GCN 7670 6016→7456 s（24×120 s 窗口中点）均按通告历元改正；GCN 7717 8518 s（22h15 UT 当日秒）维持原值仅补 time_err；GCN 8368 bot 块 5 行 JD→MJD 少减 0.5 d（+43200 s）错值，按通告 14 行表全量重组；Taurus Hill CR=19.2±0.3（GCN 7657 独有数据）补录 1 行；Dainotti MRT 转引重复 31 行（7655×3/7658×5/7661×2/7670/7671/7672/7681/7739/7809×2/8368×14）确证同测重转引已删；TAROT/BOOTES/D50/ARIES/OSN/Banon/Vallauris 初报行的 bot 误标 upperlimit=y 改 n（原文均探测），err=0.0 目录补零清空；VLA 8.46GHz 行补 time_err=432 s（原文 May 1.17 仅 2 位日分数）。||检索留证（2026-12-11）：仓内 gcn/archive 全文检索（GRB 080430/080430A/310613）命中 28 篇（其中 26 篇属本暴并逐篇读文，另 2 篇系数字串误命中不计：'3106132'（GCN 21335 CALET 触发链接）、'WISEA J080430…'（GCN 36480 LIGO 跟随星表））（含测光值 20 篇：7646/7647/7648/7651/7655/7657/7658/7659/7660/7661/7662/7663/7670/7671/7672/7681/7717/7739/7809/8368；7649 SDSS 预爆定标场、7650/7654 光谱、7652/7653/7656 定位与 BAT 分析、GCN Report 139.1 官方报告备查/采信）；external/rssgrbag 有目录行（radio_ag_flag=N，无射电光变）、external/grbsn_webtool 无本源事件；文献：Klotz+2009 VoR PDF（IOP 直取 8 页通读，Table 2 逐行核对）、Aleksić+2010（A&A 517, A5）arXiv 1004.3665 全文（VHE 上限文，无逐点光学表）、Oates+2012（MNRAS 426, L86）arXiv 1208.1856v1（样本判据核对，无逐点表；出版社 PDF 被 OUP 反爬，已登记 unverified.tsv）、Dainotti+2024 grbLC MRT（SLAC-Gamma-Rays/grbLC color-evolution 分支 080430A_mag.txt，179 行与库内转引行全量比对）、MAST HLSP noc-db FITS（MD5 校验一致）；ADS/SciX 无 API token（search-limited，已登记 unverified.tsv）；X 射线数据为 UKSSDC Burst Analyser 产品，暂不处理。||articles[]：保留 Dainotti+2024/Tsvetkova+2021/Guidorzi+2024（bot 原登记）；Collaboration+2010 更名为 Aleksić+2010 并补 VoR 元数据（A&A 517, A5, DOI 10.1051/0004-6361/200913461）；新增 Klotz+2009 与 Roming+2017 两篇（本次实际用于数据核定）；未登记 GCN 通告（出处均在行 reference/comment）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -84,7 +87,12 @@
         "v": 0.114
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [
     {
@@ -109,11 +117,25 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
     },
     {
-      "bibtex": "@ARTICLE{2010arXiv10043665C,\n       author = { MAGIC Collaboration and J. Aleksić and H. Anderhub and L. A. Antonelli and P. Antoranz and M. Backes and C. Baixeras and S. Balestra and J. A. Barrio and D. Bastieri and J. Becerra González and J. K. Becker and W. Bednarek and A. Berdyugin and K. Berger and E. Bernardini and A. Biland and R. K. Bock and G. Bonnoli and P. Bordas and D. Borla Tridon and V. Bosch-Ramon and D. Bose and I. Braun and T. Bretz and D. Britzger and M. Camara and E. Carmona and A. Carosi and P. Colin and S. Commichau and J. L. Contreras and J. Cortina and M. T. Costado and S. Covino and F. Dazzi and A. De Angelis and E. de Cea del Pozo and R. De los Reyes and B. De Lotto and M. De Maria and F. De Sabata and C. Delgado Mendez and M. Doert and A. Domínguez and D. Dominis Prester and D. Dorner and M. Doro and D. Elsaesser and M. Errando and D. Ferenc and E. Fernández and R. Firpo and M. V. Fonseca and L. Font and N. Galante and R. J. García López and M. Garczarczyk and M. Gaug and N. Godinovic and F. Goebel and D. Hadasch and A. Herrero and D. Hildebrand and D. Höhne-Mönch and J. Hose and D. Hrupec and C. C. Hsu and T. Jogler and S. Klepser and T. Krähenbühl and D. Kranich and A. La Barbera and A. Laille and E. Leonardo and E. Lindfors and S. Lombardi and F. Longo and M. López and E. Lorenz and P. Majumdar and G. Maneva and N. Mankuzhiyil and K. Mannheim and L. Maraschi and M. Mariotti and M. Martínez and D. Mazin and M. Meucci and J. M. Miranda and R. Mirzoyan and H. Miyamoto and J. Moldón and M. Moles and A. Moralejo and D. Nieto and K. Nilsson and J. Ninkovic and R. Orito and I. Oya and R. Paoletti and J. M. Paredes and M. Pasanen and D. Pascoli and F. Pauss and R. G. Pegna and M. A. Perez-Torres and M. Persic and L. Peruzzo and F. Prada and E. Prandini and N. Puchades and I. Puljak and I. Reichardt and W. Rhode and M. Ribó and J. Rico and M. Rissi and S. Rügamer and A. Saggion and T. Y. Saito and M. Salvati and M. Sánchez-Conde and K. Satalecka and V. Scalzotto and V. Scapin and T. Schweizer and M. Shayduk and S. N. Shore and A. Sierpowska-Bartosik and A. Sillanpää and J. Sitarek and D. Sobczynska and F. Spanier and S. Spiro and A. Stamerra and B. Steinke and N. Strah and J. C. Struebig and T. Suric and L. Takalo and F. Tavecchio and P. Temnikov and D. Tescaro and M. Teshima and D. F. Torres and N. Turini and H. Vankov and R. M. Wagner and V. Zabalza and F. Zandanel and R. Zanin and J. Zapatero and A. de Ugarte-Postigo},\n       title = {MAGIC observation of the GRB080430 afterglow},\n       journal = {arXiv e-prints},\n       year = {2010},\n       doi = {10.1051/0004-6361/200913461},\n       eprint = {1004.3665},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2010arXiv10043665C/abstract},\n}",
-      "name": "Collaboration+2010",
+      "bibtex": "@ARTICLE{2010A&A...517A...5A,\n       author = {{Aleksi{\\'c}, J. and others (MAGIC Collaboration)}},\n       title = {{MAGIC observation of the GRB 080430 afterglow}},\n       journal = {Astronomy and Astrophysics},\n       year = {2010},\n       volume = {517},\n       pages = {A5},\n       doi = {10.1051/0004-6361/200913461},\n       eprint = {1004.3665},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2010A&A...517A...5A/abstract},\n}",
+      "name": "Aleksić+2010",
       "source": "bot",
-      "title": "MAGIC observation of the GRB080430 afterglow",
-      "url": "https://ui.adsabs.harvard.edu/abs/2010arXiv10043665C/abstract"
+      "title": "MAGIC observation of the GRB 080430 afterglow",
+      "url": "https://doi.org/10.1051/0004-6361/200913461"
+    },
+    {
+      "bibtex": "@ARTICLE{2009AJ....137.4100K,\n       author = {{Klotz, A. and Boer, M. and Atteia, J. L. and Gendre, B.}},\n       title = {{Early optical observations of GRBs by the TAROT telescopes: period 2001-2008}},\n       journal = {The Astronomical Journal},\n       year = {2009},\n       volume = {137},\n       pages = {4100},\n       doi = {10.1088/0004-6256/137/5/4100},\n       eprint = {0902.0898},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2009AJ....137.4100K/abstract},\n}",
+      "name": "Klotz+2009",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Early optical observations of GRBs by the TAROT telescopes: period 2001-2008",
+      "url": "https://doi.org/10.1088/0004-6256/137/5/4100"
+    },
+    {
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {{Roming, P. W. A. and Koch, T. S. and Oates, S. R. and others}},\n       title = {{A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution}},\n       journal = {The Astrophysical Journal Supplement Series},\n       year = {2017},\n       volume = {228},\n       pages = {13},\n       doi = {10.3847/1538-4365/228/2/13},\n       eprint = {1701.03713},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2017ApJS..228...13R/abstract},\n}",
+      "name": "Roming+2017",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13"
     }
   ],
   "host_galaxy": null
