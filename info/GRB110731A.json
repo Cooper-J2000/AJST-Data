@@ -1,10 +1,16 @@
 {
   "transient_id": "GRB110731A",
-  "alias": [],
-  "ra": 280.520833,
-  "dec": -28.55,
-  "T0": "2011-07-31T11:09:29.940000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 110731A",
+    "GRB110731465",
+    "bn110731465",
+    "GRB 110731.465",
+    "BAT 458448"
+  ],
+  "ra": 280.50413,
+  "dec": -28.537167,
+  "T0": "2011-07-31T11:09:29.954Z",
+  "T0_ref": "触发仪器官方目录 external/fermi_gbm（HEASARC FERMIGBRST）trigger_time=2011-07-31T11:09:29.954Z（trigger 333803371 / 110731465）；GCN 12221 通告值 11:09:29.94 UT（差 +0.014 s<60 ms）；Swift/BAT 亦触发（external/swift_bat trigger_time=2011-07-31T11:09:30.451760Z，BAT 458448）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -12,17 +18,17 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
+  "pos_error": 0.5,
+  "pos_ref": "GCN 12222（Swift/UVOT 光学余辉精化位，0.5″ 半径 90% confidence）；Ackermann+2013 §2 转引同值",
+  "redshift_type": "spec",
   "redshift_ref": "GCN 12225",
-  "comment": null,
+  "comment": "审核 2026-12-11，Rusty-Harpoon@Zcode(A)，PR #1689。定位（§3.1 优先级①）：原值 ra=280.520833, dec=-28.55 系 external/mpe_greiner 快照位（其自注 GRB X-ray position 18h42m05s −28°33′、误差 3′，口径粗旧）→升级为 Swift/UVOT 光学余辉精化位 RA(J2000)=280.50413, Dec(J2000)=-28.537167（GCN 12222，0.5″ 半径 90% 置信，UVOT 探测的余辉所在；Ackermann+2013 §2 转引同值），pos_error=0.5″、pos_error_confidence=90（来源明示 90% confidence）；备查：XRT enhanced 280.50417,−28.53748（1.4″ 90%，GCN 12219）、BAT ground 280.513,−28.536（1′ 90%，GCN 12217）、BAT onboard 280.521,−28.546（3′ 90%，GCN 12215）、Fermi-LAT 280.39,−28.53（0.2° 68%，GCN 12218）。T0（batch 规则 2/§3.2）：旧值 2011-07-31T11:09:29.940000Z 系 GCN 12221 通告值 11:09:29.94 UT；现取触发仪器目录 external/fermi_gbm（HEASARC FERMIGBRST）trigger_time=2011-07-31T11:09:29.954Z（trigger 333803371 / 110731465；与通告差 +0.014 s<60 ms→按目录亚秒值）；δ=+0.014 s，全表 mjd:=新 T0+time 已同步平移（time 与其余列不动；X 射线 keV 行只动 mjd、source 恒空）。Swift/BAT 亦触发（external/swift_bat trigger_time=2011-07-31T11:09:30.451760Z，BAT 458448，晚 0.498 s），触发仪器取先触发的 Fermi/GBM，Trigger_Instrument 不变；T0_offset 不写（无 >1 s 真偏移证据：BAT LC 自 T−1.5 s 起的峰为触发前软辐射，非设备触发时刻调整）。redshift_type=spec：Gemini-N/GMOS 吸收线谱（Lyα+O/C/Si/Al 共同 z=2.83，GCN 12225 Tanvir+2011；swift_grb 目录 redshift_type=S；Ackermann+2013/Lu+2017 沿用）。sub_tag lgrb 依据：目录 t90=7.48502±0.572433 s（external/fermi_gbm，50-300 keV，按目录 t90 判 lgrb）；研究文章分类互证：Ackermann+2013 bright, long GRB、GCN 12223/12244 long GRB；Fermi-LAT 依据 GCN 12218（>100 MeV >10σ 探测）。alias 证据（原文用名）：GRB 110731A ← GCN 12215 原文用名；GRB110731465 / bn110731465 / GRB 110731.465 ← external/fermi_gbm name_alt（HEASARC FERMIGBRST trigger_name，GCN 12221 原文 trigger 333803371 / 110731465）；BAT 458448 ← external/swift_bat name_alt（Swift/BAT 官方目录）。候选宿主（§3.10，不建立 host_galaxy）：Lu+2017 Keck I/LRIS 2015-06-15 于余辉位置未检出宿主（I≈24.9 深限，已入库 lc 行），东北 1.63″（≈13 kpc）延展源 m_I≈23.5、P_assoc≈3%，仅候选不定论。测光检索留证（§3.3，2026-12-11）：仓内 gcn/archive 全文检索 16 篇（12215-12227、12242、12244、12333；其中 12215/12216/12220/12222/12226/12242/12333 含光学测光或上限、12227 含射电上限）；external/rssgrbag 0 行、external/grbsn_webtool 0 记录；GCN 站核对一致；Dainotti+2024 grbLC 仓库 mag 文件 116 行与本库 116 行 Dainotti 转引行逐行对账（数值一致，其 extcorr/system/仪器字段问题逐行见行 comment）；Ackermann+2013 VoR（ApJ 763,71）表 4/5/6/7 逐值 1:1 核对（49 UVOT+49 MOA+7 GROND）；Lu+2017 VoR 补 Keck 深限 1 行；GCN 站之外 web 检索未发现其他含本源测光表的研究文章（ADS/SciX API 无凭据 HTTP 401，search-limited，见 audit/unverified.tsv）；本 PR 新增 2 行（EVLA 5.75GHz 上限、Keck I 深限）、discard 2 行（GCN 12215 FC 初值、NOT 的 Dainotti 转引行），原 426 行行序不变。",
   "sub_tag": [
     "lgrb",
     "Fermi-LAT"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -88,7 +94,12 @@
         "v": 0.158
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [
     {
