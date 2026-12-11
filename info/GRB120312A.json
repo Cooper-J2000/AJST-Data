@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB120312A",
-  "alias": [],
-  "ra": 251.812,
-  "dec": 23.881,
-  "T0": "2012-03-12T16:06:28Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 120312A",
+    "BAT 517566",
+    "Swift 517566",
+    "GRB 120312.671"
+  ],
+  "ra": 251.78816,
+  "dec": 23.85817,
+  "T0": "2012-03-12T16:06:28.751080Z",
+  "T0_ref": "external/swift_bat 官方目录 trigger_time=2012-03-12T16:06:28.751080Z（BAT trigger 517566）；external/swift_grb 同值互证；GCN 13049 整秒 16:06:28 UT 一致",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +21,38 @@
   "pos_ref": "GCN 13053",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "身份：Swift/BAT trigger 517566（GCN 13049：『At 16:06:28 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 120312A (trigger=517566)』）；gcn/archive 全文检索命中 10 篇（13049/13052/13053/13054/13055/13056/13057/13064/13065/13066）均属本暴；external/swift_bat、fermi_gbm 目录同日仅此一触发，无混淆事件。别名证据串：『GRB 120312A』← GCN 13049 原文用名（subject）；『BAT 517566』『Swift 517566』← external/swift_bat、external/swift_grb 官方目录 name_alt；『GRB 120312.671』← external/fermi_gbm（FERMIGBRST）官方目录原文用名（name_alt，bn120312671），trigger_time=2012-03-12T16:06:29.667Z 与 BAT 触发差 0.916 s，判为同一事件。长暴：t90=14.156±4.165 s（15-350 keV，external/swift_bat 目录），GCN 13052 亦给 T90=14.2±3.4 s 一致 → 按目录 t90 判 lgrb。T0：bot 原值整秒 2012-03-12T16:06:28Z（GCN 13049 整秒通告值、BA 导入），按维护者 2026-12-06 裁定（收尾 commit d8da5ea6 先例）改取触发仪器官方目录亚秒值 2012-03-12T16:06:28.751080Z → δ=+0.751080 s；全表 mjd := T0_new + time 重算（time 列不动；14 行 X 射线 keV 行只动 mjd、source 恒空；基线 31/31 行 mjd=T0_old+time 自洽已断言）；T0_offset 不适用（无 >1 s 真实偏移证据）。定位：bot 原值 ra=251.812/dec=23.881 为 BAT 地面位（GCN 13052，2.1′，90%），与 pos_error=1.6″/pos_ref=GCN 13053 的 XRT enhanced 口径错配；改采 GCN 13053 XRT enhanced 位 RA,Dec=251.78816/+23.85817（1.6″ radius，90% containment → pos_error_confidence=90）。备查：external/swift_grb 目录位 251.788458/+23.858028（与上差约 1.1″，无误差半径字段）；OT 候选 GCN 13055（WHT，16:47:09.23/+23:51:28.9）经 GCN 13064 Gemini z=24.35±0.12 衰变确认为余辉，与 XRT 位一致（~0.5″）；SciX 检索无已发表文献提供该 OT 天测位（见检索留证）→ 按定位优先级取②级 XRT enhanced。测光检索留证（2026-12-11）：仓内 gcn/archive 10 篇（其中 13054/13055/13056/13064/13065/13066 共 6 篇含光学数值/上限）；external/rssgrbag、external/grbsn_webtool 无记录；SciX API（api.scixplorer.org）按『GRB 120312A』检索命中 10 篇（全为上述 GCN，无研究论文给出本暴测光）；TNS 不适用（GRB 非 AT/SN 类）。本 PR 新增 8 行：GCN 13056 MASTER-II 上限 1 行 + GCN 13066 GAO NASU 底片档案上限 7 行（均有绝对时间锚，按 §3.3 入库）。杂项：GCN 13054 原文笔误『Barthelmy et al., GCN 12052』应为 GCN 13052；GCN 13049 白光 ~19.6 为同一 FC 曝光的快查值、被 GCN 13057 精化 >21.3 取代（该行 discard=y）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20077530",
+      "title": "An online repository of Swift/XRT light curves of gamma-ray bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2010",
+      "url": "https://doi.org/10.1051/0004-6361/201014819",
+      "title": "The Swift Burst Analyser. I. BAT and XRT spectral and flux evolution of gamma ray bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
