@@ -1,29 +1,53 @@
 {
   "transient_id": "GRB161004A",
-  "alias": [],
-  "ra": 263.15244,
-  "dec": -0.95061,
+  "alias": [
+    "GRB 161004A",
+    "GRB161004A",
+    "BAT 715084"
+  ],
+  "ra": 263.15236,
+  "dec": -0.95067,
   "T0": "2016-10-04T12:58:28.674640Z",
-  "T0_ref": null,
+  "T0_ref": "external/swift_bat 目录 trigger_time=2016-10-04T12:58:28.674640Z（BAT trigger 715084，name_alt BAT 715084）；GCN 19979 整秒一致（At 12:58:28 UT）；external/swiftgrbba 快照 trigger_time=12:58:28.000Z 为整秒口径，亚秒以触发仪器目录为准；T0 未改（bot t0_basis=meta_trigger 值与 swift_bat 目录亚秒逐位一致），不写 T0_offset",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 1.6,
   "pos_ref": "GCN 19983",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "审核 2026-12-11，Rusty-Harpoon@Zcode(A)，PR #1644。定位：原坐标 RA=263.15244, Dec=−0.95061 系 GCN 19979 UVOT 星上候选位（90% 半径 1.10″），但 bot pos_error=1.6/pos_ref=GCN 19983 挂 enhanced XRT，坐标与误差出处不配；现改挂 GCN 19983 enhanced Swift-XRT 位 RA,Dec=263.15236,−0.95067（1.6″ radius, 90% confidence，XRT-UVOT 对齐＋USNO-B1 天测改正；该源无已发表光学/NIR 对应体天测位——SciX 全文检索仅 Gobat+2023 与 Mu+2018 涉及、均无独立坐标，§3.1 优先级下取 XRT enhanced 位）；旧值 RA=263.15244, Dec=−0.95061（GCN 19979 UVOT 星上候选 1.10″/90%）留此备查；另备查：GCN 19984 UVOT preliminary 位 263.15224/−0.95075（0.56″/90%）、GCN 20001 BAT ground 263.127/−0.947（2.2′/90%）、GCN 19979 BAT onboard 263.171/−0.928（3′/90%）。T0：2016-10-04T12:58:28.674640Z 不变——与触发仪器 external/swift_bat 目录 trigger_time 逐位一致（BAT trigger 715084），GCN 19979 整秒一致；非同日另一事件触发（swift_bat 同日另有 GRB 161004B、trigger 715246、23:07:59.296560Z，bot ETL 时标家族排查通过），亚秒已在 T0、不写 T0_offset。Trigger_Instrument 改 Swift/BAT（GCN 19979：the Swift Burst Alert Telescope (BAT) triggered）。分类：tag=grb；sub_tag 留空待决——external/swift_bat 目录 t90=1.32±0.30 s（15-350 keV）按目录 t90 属短暴、GCN 20001 T90=1.08±0.21 s；但 GCN 20053（Swift 团队进一步分析）更新 T90=3±1.4 s 且 T90 随 binning 在 ~1.3–3 s 波动、明言「the burst nature remains ambiguous」；external/swiftgrbba 快照 t90=3.0 s（15-150 keV）；研究文章并存：Mu+2018（ApJ 858, 34）归 SGRB 样本、Gobat+2023（MNRAS 523, 775）sGRB 样本 Table A1 本源 T90 列取 3.0——目录 t90 与触发仪器官方通告结论冲突，按 §3.9 留空待维护者裁决。红移：无任何测量（GCN 19985 无 z；Mu+2018 明确本源 without redshift measurement；Gobat+2023 样本 z 列空）；宿主未证认，host_galaxy 不建。alias：GRB 161004A（GCN 19979 subject/eventId 原文用名）；GRB161004A（GCN 20053 subject 原文用名）；BAT 715084（external/swift_bat 目录 name_alt 官方目录名；GCN 19979 原文 trigger=715084）。lc 逐行核对（18 行，无 X 射线 keV 行）：GCN 19984 UVOT 7 行、GCN 19979 white 快估 1 行（同曝被 GCN 19984 官方测光 19.47±0.16 取代→discard=y 保留备查）、GCN 19980/20011 TSHAO Zeiss-1000（Tien Shan）2 行、GCN 20012 AZT-22（Maidanak/SNUCAM）1 行、GCN 19986 SAO RAS Zeiss-1000 1 行、GCN 19993 RATIR 6 行；bot 行级时间锚普遍为「观测起点/窗口起点误作中点」（Issue #84 行级家族），已按 §3.8 重锚：UVOT 行取原文 T_start–T_stop 窗口中点、IKI 四行取绝对 UT start+Exp/2、RATIR 取 13.49–16.23 h 窗口中点 53496 s，逐行补 time_err；IKI 四篇通告（19980/20011/20012/19986）原文 t−T0(mid) 列与其 UT start+Exp/2 均不自洽（差 +80.0/+24.7/−69.7/+295.1 s、正负双向无单一机制），弃用该列、锚绝对 UT（先例 GRB140102A GCN 15730；Gobat+2023 all_optical.csv 沿抄该列值未查自洽，行注备查）；RATIR 6 行 3σ 上限→upperlimit=y（复核确认，原导入已是 y，未改动该列），telescope 归位 HaroldJohnson(1.5m)；UVOT 行 mag_system=Vega（GCN 19984 明言 UVOT photometric system，Breeveld+2011 惯例）；R/Rc 行 SDSS-DR9 Lupton 定标、系统未声明→留空；RATIR AB 为原文声明；Gext_corr=n：UVOT/RATIR/Bassano 原文均明确声明未做银消改正，TSHAO/SAO RAS 四行全文检索确认无改正声明（仅 SDSS-DR9 定标表述）。新增 1 行：GCN 19981 Bassano Bresciano 25cm 上限 Vlim=18（T0+4.9–5.5 h 窗口中点 18720 s；表头 Vlim 为极限星等列、原文无滤光片口径声明→band=G，同台站 GCN 15563 unfiltered 惯例、仓内先例同记 G）。检索留证（2026-12-11）：仓内 gcn/archive 全文检索「161004A」命中 12 篇（19979/19980/19981/19983/19984/19985/19986/19993/20001/20011/20012/20053）逐篇读文，「715084」无额外命中；external/rssgrbag 140 行 0 命中、external/grbsn_webtool 无本源、external/liang2023/wang2022/minaev2020/guidorzi2025 样本 0 命中、mpe_greiner 仅目录行（OT=y 无测光表）；SciX（scixplorer.org）full-text 命中 14（11 GCN＋Mu+2018＋Gobat+2023＋arXiv 2609.00684 X 射线耀发表——后三者均无本源新光学测光；Gobat+2023 光学数据系 GCN 转录，经作者官方 GitHub dark-GRBs 仓 all_optical.csv 核实）；TNS 不适用（GRB 类）。结论：无可用新增文献测光，本 PR 新增 1 行（GCN 19981）、删除 0 行、discard 1 行。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Gobat+2023",
+      "url": "https://doi.org/10.1093/mnras/stad1189",
+      "title": "Optical darkness in short-duration gamma-ray bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Mu+2018",
+      "url": "https://doi.org/10.3847/1538-4357/aaba14",
+      "title": "Central-engine-powered Bright X-Ray Flares in Short Gamma-Ray Bursts: A Hint of a Black Hole-Neutron Star Merger?",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
