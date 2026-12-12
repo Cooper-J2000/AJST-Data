@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB090628",
-  "alias": [],
-  "ra": 237.038,
-  "dec": -15.969,
-  "T0": "2009-06-28T21:20:12Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 090628",
+    "BAT 355942",
+    "Swift 355942"
+  ],
+  "ra": 237.05272,
+  "dec": -15.98489,
+  "T0": "2009-06-28T21:20:12.029720Z",
+  "T0_ref": "Swift/BAT 目录（external/swift_bat，trigger 355942，trigger_time=2009-06-28T21:20:12.029720Z）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +20,41 @@
   "pos_ref": "GCN 9590",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。审核（2026-12-13，PR #1766）：① T0 原整秒值 2009-06-28T21:20:12Z → Swift/BAT 目录亚秒值 2009-06-28T21:20:12.029720Z（external/swift_bat trigger 355942；与 GCN 9585/Swift 报告 226.1 的整秒 21:20:12 UT 一致，δ=+0.02972 s）；全表 time 不动、mjd 整体平移 δ（8 行 10keV X 射线行同样只动 mjd、source 保持空）。② 定位原值 237.038,-15.969 实为 GCN 9593 的 BAT 地面位（1.7 arcmin，90% 包含半径），bot 错挂了 GCN 9590 的 pos_ref 与 XRT 1.9 arcsec 误差 → 按 §3.1 优先级改 GCN 9590 XRT 增强位 RA,Dec=237.05272,-15.98489（1.9 arcsec，90% 包含半径；GCN 9599 与 GCN Report 226.1 确认为 best position；UKSSDC 现行页更精化值 237.05321,-15.98467、1.8 arcsec 见快照 uvot_grb/swiftgrbba，备查），旧值备查。③ 别名取证：GRB 090628（GCN 9585 原文用名）、BAT 355942（external/swift_bat 的 name_alt）、Swift 355942（external/swift_grb 的 name_alt）。④ 分类：t90=24.944±4.053 s（15-350 keV，Swift/BAT 目录）按目录 t90 判 lgrb；GCN 9593 通告值 20.1±4.6 s（15-350 keV）并列备查，两者均>2 s、不冲突。⑤ 红移：无任何光谱/测光红移发表（光学对应体未探测，CAHA/GROND/SAO RAS/UVOT 全为上限）。⑥ 测光检索（2026-12-13）：仓内 gcn/archive 全文命中 10 篇（9585/9586/9587/9589/9590/9591/9593/9594/9596/9599，其中 9589/9591/9594/9596 含光学上限数值）+ Swift 团队 GCN Report 226.1（PDF 已下载核对，UVOT 表与 GCN 9596 一致）；external/rssgrbag 0 行、external/grbsn_webtool 无该事件；GCN 站与 archive 同集；ADS/SciX API 无凭据（HTTP 401，已登记 audit/unverified.tsv，不作无文献结论）；web 检索无专门发表文献，唯一相关已发表文献 Gorosabel+2010（doi:10.1155/2010/701534；Wiley VoR 侧反爬未通读，经 arXiv:1001.0593 PDF 核对 GRB 090628 段：CAHA 1.23m R=22 上限与 GCN 9589 一致）；TNS 403 不可达；共补 2 行（GCN 9589 CAHA 1.23m R、GCN 9594 SAO RAS Zeiss-1000 Rc），并修正 GCN 9596 UVOT 10 行与 GCN 9591 GROND 7 行的 time 语义（曝光中点/半曝光）。⑦ GCN 9587/9591 记 E(B-V)=0.18、GCN 9596/报告 226.1 记 0.05，各行按各自出处照录，不影响「未改正」语义；GCN 9591 提及的 r'~23.5 mag 源位于增强 XRT 误差圈中心东北约 5 arcsec、原文判与 GRB 关联性极低，不建立 host_galaxy。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
+  },
+  "articles": [
+    {
+      "name": "Gorosabel+2010",
+      "url": "https://doi.org/10.1155/2010/701534",
+      "title": "Recent GRBs observed with the 1.23m CAHA telescope and the status of its upgrade",
+      "bibtex": "@ARTICLE{2010arXiv1001.0593G,\n       author = {{Gorosabel}, J. and {Kub{\\'a}nek}, P. and {Jel{\\'i}nek}, M. and {Castro-Tirado}, A.~J. and others},\n        title = \"{Recent GRBs observed with the 1.23m CAHA telescope and the status of its upgrade}\",\n      journal = {Advances in Astronomy},\n         year = 2010,\n       volume = {2010},\n          eid = {701534},\n          doi = {10.1155/2010/701534},\n       eprint = {1001.0593},\n primaryClass = {astro-ph.IM}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "bibtex": "@ARTICLE{2009MNRAS.397.1177E,\n       author = {{Evans}, P.~A. and others},\n        title = \"{Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs}\",\n      journal = {Monthly Notices of the Royal Astronomical Society},\n         year = 2009,\n       volume = {397},\n        pages = {1177},\n          doi = {10.1111/j.1365-2966.2009.14913.x},\n       eprint = {0812.3662},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2009MNRAS.397.1177E}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20077530",
+      "title": "An online repository of Swift/XRT light curves of GRBs",
+      "bibtex": "@ARTICLE{2007A&A...469..379E,\n       author = {{Evans}, P.~A. and others},\n        title = \"{An online repository of Swift/XRT light curves of GRBs}\",\n      journal = {Astronomy and Astrophysics},\n         year = 2007,\n       volume = {469},\n        pages = {379},\n          doi = {10.1051/0004-6361:20077530},\n       eprint = {0704.0128},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2007A&A...469..379E}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
