@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB070420",
-  "alias": [],
+  "alias": [
+    "GRB 070420",
+    "BAT 276321"
+  ],
   "ra": 121.22987365722656,
   "dec": -45.55555725097656,
-  "T0": "2007-04-20T06:18:13Z",
-  "T0_ref": null,
+  "T0": "2007-04-20T06:18:13.522060Z",
+  "T0_ref": "Swift/BAT 目录（external/swift_bat，trigger 276321）trigger_time=2007-04-20T06:18:13.522060Z；external/swift_grb 同值；GCN 6330 通告整秒 06:18:13 UT 相符",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -13,16 +16,22 @@
     "grb"
   ],
   "pos_error": 0.20000000298023224,
-  "pos_ref": "SGA (UVOTGRB)",
-  "redshift_type": null,
-  "redshift_ref": "catalog:swift_bat",
-  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)",
+  "pos_ref": "Swift/UVOT 修订位（GCN 6336；SGA/UVOTGRB 目录同值）",
+  "redshift_type": "phot",
+  "redshift_ref": "Oates et al. 2009, MNRAS, 395, 490, Table 2（XRT-UVOT SED 测光红移 3.01 +0.96/−0.68，chi2/DOF=58/60；arXiv:0901.3597）",
+  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)。审核（2026-12-13，Rusty-Harpoon@Zcode(A)）：\n[T0] 旧 T0=2007-04-20T06:18:13Z（bot 整秒导入）→ 新 T0=2007-04-20T06:18:13.522060Z（Swift/BAT 官方目录 trigger_time 全值，external/swift_bat，trigger 276321；external/swift_grb 同值），δ=+0.522060 s；备查：Konus-Wind 自报 T0=06:18:13.706（GCN 6344）、TAROT 自估 t0=06:18:13.824（GCN 6332），触发仪器为 BAT 故取 BAT 目录值（提示词 §3.2：亚秒差异直接改进 T0，不写 T0_offset）。行级时间轴：200 行 10keV（Swift Burst Analyser，本以 BAT 触发为纪元）保 time、重算 mjd=T0+time；137 行 noc-db（历元=整数秒触发 06:18:13.000，TRIGTIME=198742693）保 mjd（原始绝对时刻）、time 平移 −0.522060 s；14 行 GCN 通告行 mjd:=T0+time，并按原文曝光窗口取中点补 time_err。\n[sub_tag] t90=77.024±5.467 s（Swift/BAT 目录，15-350 keV；GCN 6342 给 77±4 s），按目录 t90 判 lgrb。\n[定位] ra/dec 即 GCN 6336 修订 UVOT 位（08h04m55.17s, −45d33′20.0″）；pos_error=0.2″ 为该通告明示的统计 90% 包含半径（pos_error_confidence=90），原文另给约 0.5″ aspect 系统差；SGA/UVOTGRB 目录（POS_ERR=0.2, POS_REF=SGA）同值；FTS 天测位（GCN 6334，0.7″）与之一致互证；不采用：XRT enhanced 1.4″（GCN 6337）、BAT 地面位 1.0′（GCN 6342）。\n[红移] 3.01 为 Oates et al. 2009 (MNRAS 395, 490) 用 XRT-UVOT SED 拟合的测光红移（该文表 1 打 * / 表 2：3.01 +0.96/−0.68，chi2/DOF=58/60），redshift_type=phot。备查：pz=1.56±0.35（GCN 6345，Pelangeon & Atteia 由 Konus 谱参数估的 pseudo-redshift，HEASARC swiftgrb 目录同录）；Klotz+2008 §1.2 有「UVOT U 波段检测证实低红移」的定性表述。按来源优先级（已发表定量拟合 > 通告估计）取 3.01。\n[alias] 「GRB 070420」← GCN 6330 原文用名；「BAT 276321」← external/swift_bat 目录 name_alt（GCN 6342 同用 trigger #276321）。\n[消光] 该方向银纬低（l=260.87, b=−7.41）：GCN 6330/6336 明示 E(B-V)=0.52、未做银消改正（Klotz+2008 取 0.50，给 A_B=2.18/A_V=1.63/A_R=1.33/A_H=0.29）；全表非 X 射线行 Gext_corr=n均以此据；noc-db 白波段 Aλ≈2.58 与 E(B-V)=0.52 自洽。\n[lc 处置] ① noc-db 137 行与 MAST HLSP noc-db FITS（MD5 484c9d35b83165eccd8240c32592e065）逐行核对一致；31 行（WHITE/B/U/UVW1，NORM_TO=V、SCALE_FACT=0.3147184/1.0455831/3.2568741/7.813509）为归一化伪星等（维护者规则），置 discard=y；106 行 V（SCALE_FACT=1.0）真星等保留。② GCN 6332 三行 TAROT 值被 Klotz+2008 表 2（VoR）精化版取代（discard=y 留证），新增表 2 的 16 行 TAROT 测光（6 上限+10 探测；C 值按表注平移 R 系统；Δmag 原文 2σ 折半记 1σ）。③ GCN 6330 白 FC 17.3 与 GCN 6336 修订 17.4±0.1 同一曝光，合并为一行（reference=GCN6336，链条在行注）。④ GCN 6336 各行按原文 T+（曝光起点）+Exp 取窗口中点补 time_err；其白 20.8±0.1（T+7125 s）与 noc-db 白 19.28±0.16（同曝光）相差约 1.5 mag，两解并存备查。\n[测光检索留证（2026-12-13）] 仓内 gcn/archive 全文检索（源名/trigger 号双路）命中 11 篇（GCN 6330/6331/6332/6334/6336/6337/6338/6342/6344/6345/6347），其中含测光值 5 篇（6330/6331/6332/6334/6336）；6338（Mt John 0.6m B&C，1.6–6 h，V(26)/R(14)/I(1) 张图，只给衰减与 ~1 mag 重亮趋势、无绝对定标星等）与 6347（SMARTS ANDICAM，mid-exp 2007-04-21 01:15 UT、2007-04-23 00:52 UT，检测到 OT 衰减 ~1 mag、只给邻星 I~20/J~18.5）有时间锚点但无可入库数值；external/rssgrbag（射电光变 74 源）无本源；external/grbsn_webtool 无本源；6337/6342/6344/6345 为 X 射线/BAT/Konus/pseudo-z 通告（X 射线测光按契约不入库）。结论：已补 16 行（Klotz+2008 表 2），无其他遗漏的有锚点测光。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2008A&A...483..847K,\n       author = {{Klotz}, A. and {Gendre}, B. and {Stratta}, G. and {Galli}, A. and {Corsi}, A. and {Preger}, B. and {Cutini}, S. and {P{\\'e}langeon}, A. and {Atteia}, J.~L. and {Bo{\\\"e}r}, M. and {Piro}, L.},\n        title = \"{Early emission of rising optical afterglows: the case of GRB 060904B and GRB 070420}\",\n      journal = {\\aap},\n     keywords = {gamma ray : bursts, Astrophysics},\n         year = 2008,\n        month = jun,\n       volume = {483},\n       number = {3},\n        pages = {847-855},\n          doi = {10.1051/0004-6361:20078677},\narchivePrefix = {arXiv},\n       eprint = {0803.0505},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2008A&A...483..847K},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
@@ -30,6 +39,18 @@
       "source": "bot",
       "title": "Early emission of rising optical afterglows: the case of GRB 060904B and GRB 070420",
       "url": "https://ui.adsabs.harvard.edu/abs/2008A&A...483..847K"
+    },
+    {
+      "name": "Oates+2009",
+      "url": "https://arxiv.org/abs/0901.3597",
+      "title": "A statistical study of gamma-ray burst afterglows measured by the Swift Ultraviolet Optical Telescope",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://arxiv.org/abs/1701.03713",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
