@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB070913",
-  "alias": [],
-  "ra": 228.737,
-  "dec": -24.278,
-  "T0": "2007-09-13T00:36:43Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 070913",
+    "Swift 290843",
+    "BAT 290843"
+  ],
+  "ra": 228.755417,
+  "dec": -24.293056,
+  "T0": "2007-09-13T00:36:43.987920Z",
+  "T0_ref": "GCN 6782（Swift/BAT trigger 290843：At 00:36:43 UT，整秒）；亚秒按 §3.2「只差亚秒以触发仪器给出的亚秒值为准」直接改进 T0：external/swift_bat 目录 trigger_time=2007-09-13T00:36:43.987920Z（Trig_time_met=211336606.208，trigger 290843），external/swift_grb 同值互证；不写 T0_offset（<1 s 亚秒差异）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,40 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 180.0,
-  "pos_ref": "GCN 6782",
+  "pos_error": 1.0,
+  "pos_ref": "GCN 6787",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
+  "comment": "建库：由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。审核 2026-12-11，Rusty-Harpoon@Zcode(A)，PR #1729（检索执行 2026-12-12）。身份：Swift/BAT trigger 290843（GCN 6782 原文 At 00:36:43 UT 触发），T0 即本触发、非同日另一事件触发（bot ETL 时标家族逐项排查通过）。定位：原值 ra=228.737, dec=-24.278, pos_error=180″（pos_ref=GCN 6782）系 bot 混装——坐标实为 GCN 6786 BAT 精化地面位（1.7′ 半径 90% sys+stat），误差与出处却取 GCN 6782 onboard 位（3′；该半径被 GCN 6785 勘误为通告实际 ~9.97′）。现按 §3.1 优先级①升级为 GCN 6787 TAROT 光学对应体位：RA(J2000)=15h15m01.3s Dec(J2000)=-24d17′35″ 即 ra=228.755417, dec=-24.293056（1″ 半径；渐暗暂源候选；USNO-B1 定标天体测量位；来源未标注置信水平故 pos_error_confidence 留空）；备查：Swift-XRT 可能对应体 228.75715, -24.29302（6.5″ 半径 90% 含 boresight，GCN 6789，距 TAROT 候选 5.7″）、BAT 精化地面位 228.737, -24.278（1.7′ 90%，GCN 6786）。T0：整秒 2007-09-13T00:36:43Z → 触发仪器目录亚秒 2007-09-13T00:36:43.987920Z（external/swift_bat Trig_time_UTC，MET 211336606.208，trigger 290843；external/swift_grb 同值互证），δ=+0.987920 s，按 §3.2「只差亚秒以触发仪器亚秒值为准」直接改进 T0、不写 T0_offset；TAROT GCN 6783 自报 t0=00:36:44.064（非触发仪器，备查）；uvot_grb 快照 TRIGTIME=211336603.0 比 BAT 目录 MET 早 3.208 s，属系统性偏差——551 个双目录源上 uvot TRIGTIME 与 swift_bat Trig_time_met 之差中位 −3.000 s、|dev|>1 s 者 458 源，本源值与该系统差一致、非快照级异常；其 TRIG_UT=00:36:43 与整秒一致，两快照触发时刻均不参与亚秒 T0 判定。全表 8 行 mjd := 新 T0+time 重新自洽（time 除 §3.8 中点修正外不动）。lc 逐行核对（8 行=7 光学+1 X 射线）：TAROT 5 行 bot 误以窗口起点当 time，改窗口中点+半曝并按 TAROT 历元换算 +0.07608 s（行注留痕）；GCN 6783 首帧行与 GCN 6787 同帧重分析（改报候选探测 R~17.5）属同测被取代 → discard=y；GCN 6783 coadd 行测于旧 BAT 位（GCN 6785 勘误链、GCN 6787 未按新位复报该窗口）→ discard=y；ANDICAM J/I 行按 GCN 6784 通告随附 GCN OPS NOTE 实际不覆盖本暴误差区 → discard=y；X 射线 10keV 行（UKSSDC BA）只随 T0 重算 mjd，time/其余列与 source 恒不动（§3.3/§7 不变量）。红移：GCN 与文献均无测定，维持 null。sub_tag 留空待决①：t90=3.2±0.3 s（15-350 keV，GCN 6786 BAT 精化分析）与 external/swift_bat 目录 t90=2.684±0.564 s（15-350 keV；Becerra+2023 Table 3 同值）并存，跨常规 2 s 短/长暴边界、来源均未直接分类，按 §3.9 留空待维护者裁决。银消：TAROT 行 Gext_corr=n 依 GCN 6783/6787 原文 magnitudes are not corrected for galactic dust extinction；ANDICAM 行 GCN 6784 全文无改正声明 → n；X 射线行银消改正物理上不适用 → n；备查 E(B−V)=0.13 mag（Becerra+2023 Table 3，arXiv v2 版读取，VoR 403 见 unverified.tsv）、A_R=0.4 mag（GCN 6783 引 Schlegel+1998）。星等系统：各 GCN 均未声明 AB/Vega，mag_system 全部置空（USNO-B1/2MASS 邻星定标）。alias：GRB 070913（GCN 6782 原文用名）；Swift 290843（external/swift_grb HEASARC SwiftGRB 目录 name_alt）；BAT 290843（external/swift_bat Lien+2016 在线版目录 name_alt）。测光检索留证（2026-12-12）：仓内 gcn/archive 46,198 篇全文检索（源名 070913/触发号 290843）命中 7 篇并逐篇通读（6782/6783/6784/6785/6786/6787/6789；含光学数值 2 篇：TAROT 6783/6787 全部窗口已在库并修正；6784 上限不覆盖误差区；6789 仅 X 射线不入库）；external/rssgrbag 0 记录、external/grbsn_webtool 无本源事件；ADS/SciX API 无凭据（HTTP 401/搜索端点 404，search-limited 已登记 unverified.tsv，不据此下「无文献」结论），改用 arXiv 全文检索：Klotz+2009（AJ 137, 4100）e-print 无 070913 测光表、Becerra+2023（MNRAS 525, 3262）仅 Table 3 E(B−V)/T90 元数据行；GCN 站 gcn.nasa.gov/circulars/6782 与 /6787 页面 200 可达（镜像同源共 7 篇）；TNS 403 未开放（GRB 类源无 TNS 命名）→ 新增 0 行、修正既有 7 行，无可用新测光可补。articles[]：Evans+2009（doi:10.1111/j.1365-2966.2009.14913.x，BA 方法=X 射线行出处）、Lien+2016（doi:10.3847/0004-637X/829/1/7，T0 依据）、Becerra+2023（doi:10.1093/mnras/stad2513，Table 3 互证）；GCN 通告不入 articles。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Lien+2016",
+      "url": "https://doi.org/10.3847/0004-637X/829/1/7",
+      "title": "The Third Swift Burst Alert Telescope Gamma-Ray Burst Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Becerra+2023",
+      "url": "https://doi.org/10.1093/mnras/stad2513",
+      "title": "Understanding the nature of the optical emission in gamma-ray bursts: analysis from TAROT, COATLI, and RATIR observations",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
