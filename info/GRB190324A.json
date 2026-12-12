@@ -1,24 +1,28 @@
 {
   "transient_id": "GRB190324A",
   "alias": [
-    "GRB190324"
+    "GRB190324",
+    "GRB 190324A",
+    "BAT 894718",
+    "MASTER OT J031827.61-471252.6",
+    "GRB190324.95"
   ],
   "ra": 49.61571,
   "dec": -47.21503,
-  "T0": "2019-03-24T22:44:02.640000Z",
-  "T0_ref": null,
+  "T0": "2019-03-24T22:44:01.630420Z",
+  "T0_ref": "external/swift_bat（Swift/BAT 官方目录快照，trigger 894718）trigger_time=2019-03-24T22:44:01.630420Z；GCN 23993 原文 At 22:44:01 UT the Swift Burst Alert Telescope (BAT) triggered",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Konus-Wind",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 1.1715,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.5,
-  "pos_ref": "GCN 24001",
-  "redshift_type": null,
-  "redshift_ref": "catalog:guidorzi2025; GCN 23999",
-  "comment": "catalog-only: Guidorzi+2024 variability-luminosity sample (A&A 690, A261)",
+  "pos_error": 1.4,
+  "pos_ref": "Swift-XRT enhanced 终值（UKSSDC Swift 目录 external/swiftgrbba xrt_ra/xrt_dec；external/guidorzi2025 样本目录同值；同管线早期值 GCN 24001）",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 23999（VLT/X-shooter 吸收线 z=1.1715，Perley et al.）；external/guidorzi2025 样本目录同值",
+  "comment": "catalog-only: Guidorzi+2024 variability-luminosity sample (A&A 690, A261)；params 来自 external/guidorzi2025（VizieR J/A+A/690/A261，Det=BAT）。2026-12-13 审核（Rusty-Harpoon@Zcode(A)）：(1) T0 改锚：原 T0=2019-03-24T22:44:02.640000Z 为 Fermi/GBM 触发时刻（GCN 24002 通告 22:44:02.64、external/fermi_gbm 目录 bn190324947 trigger_time=22:44:02.636Z），系 bot ETL 错取 GBM 触发（B26 时标家族①触发仪器错取型）；本源触发仪器为 Swift/BAT（GCN 23993，trigger=894718），按触发仪器目录亚秒改 T0=2019-03-24T22:44:01.630420Z（external/swift_bat），δ=T0_new−T0_old=−1.009580 s，全表 mjd:=T0+time 重算（lc 无 keV 行）；其余触发仪器时刻备查：Konus-Wind 22:44:18.644（GCN 24015）、CALET/CGBM 22:44:16.902（GCN 24006）、Insight-HXMT/HE 22:44:20.500（GCN 24011）；无真实爆发时刻偏移，T0_offset 保持 null。(2) Trigger_Instrument 原值 Konus-Wind 系 bot 错挂，改 Swift/BAT（GCN 23993）。(3) 定位：ra/dec 维持 UKSSDC Swift-XRT enhanced 终值 49.61571/−47.21503（external/swiftgrbba xrt_ra/xrt_dec）；原 pos_error=1.5、pos_ref=GCN 24001 改为 1.4（快照 xrt_error_radius）与快照出处；快照未标注置信水平故 pos_error_confidence 留空（同管线 GCN 24001 原文为 1.5″ 90% 半径，备查）；光学对应体位置备查：UVOT 49.61559/−47.21462（0.43″ 90%，GCN 24014）、MASTER OT 49.61504/−47.21461（±0.7″，GCN 24003），均 GCN 级、无已发表文献精化位，维持 XRT enhanced 口径。(4) 红移 z=1.1715 为 VLT/X-shooter 吸收光谱（Ca II/Mg II/Fe II 等共吸收+Fe II* 精细结构证认，GCN 23999），redshift_type 由空改 spec；原 redshift_ref 备查：catalog:guidorzi2025; GCN 23999。(5) sub_tag=lgrb 依据 t90=28.4±11.6 s（GCN 24007，Swift/BAT 15–350 keV），按目录/通告 t90 判 lgrb；external/swift_bat 目录 t90=22.784±10.15 s、GBM T90≈26.9 s（GCN 24002）、GCN 24015 亦称 long-duration 同证。(6) alias 证据串：GRB 190324A（GCN 23993 原文用名）、BAT 894718（external/swift_bat 目录 name_alt）、MASTER OT J031827.61-471252.6（GCN 24003 原文用名）、GRB190324.95（GCN 23995 原文用名 SWIFT GRB190324.95，MASTER 日期分数命名）。(7) 测光检索（2026-12-13）：仓内 gcn/archive 全文检索「190324/894718」命中 17 篇（GCN 23992–24015；其中含光学测光 4 篇：23995/23996/24003/24014），external/rssgrbag 无该事件、external/grbsn_webtool 无该事件；ADS/SciX API 无凭据（api.adsabs.harvard.edu HTTP 401，2026-12-13 实测；已登记 audit/unverified.tsv search-limited 行），改用 WebSearch 复核：命中 2 篇样本类引用（arXiv 2608.15503 X 射线偏振样本表、arXiv 2511.14858 坐标表）均无本源专属测光；Guidorzi+2024 正文只含暂现关系、逐暴机读数据在 CDS（已入 params）；GRB 类事件无 TNS 条目；共补 3 行（GCN 24003 探测 1 行、GCN 23995 上限 2 行）；UVOT 20 行全部按 §3.2/§3.8 曝光中点/窗口中点口径重算 time/time_err 并随 T0 重算 mjd（原 time=T_start+0.36 s bot 残差、非中点）。",
   "sub_tag": [
     "lgrb"
   ],
@@ -40,7 +44,12 @@
         "v": 0.181
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [
     {
