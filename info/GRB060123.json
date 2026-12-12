@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB060123",
-  "alias": [],
-  "ra": 179.75,
-  "dec": 45.513,
+  "alias": [
+    "GRB 060123",
+    "Swift 20028"
+  ],
+  "ra": 179.69956,
+  "dec": 45.51415,
   "T0": "2006-01-23T22:22:40Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 4584（Swift/BAT 团队通告，触发时刻 22:22:40 UT Jan 23 2006）；触发仪器目录对表：external/swift_grb trigger_time=2006-01-23T22:22:40Z、external/uvot_grb TRIGTIME MET=159747760.0 整秒一致，external/swift_bat 快照 trigger_time=null（无亚秒值）→ 按通告/目录整秒原值",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +15,36 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 180.0,
-  "pos_ref": "GCN 4584",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 2.3,
+  "pos_ref": "swift_xrt_live（Swift-XRT GRB Catalogue 在线版，Evans+2009 MNRAS 397, 1177；external/swift_xrt_live 快照 2026-07-21；2026-12-13 在线页复核同值）",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 4622（Berger, Price & Fox：Gemini/GMOS 候选宿主谱，favored [OII] 解释）",
+  "comment": "【导入记录留底】由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)；原 bot T0=2006-01-23T22:22:40Z（整秒），20 个 X 射线行 mjd 即按此换算，实测残差 0 s。\n【身份】GRB060123 = Swift/BAT 地面检测（长时标 5 分钟图像触发，未产生星上触发通告；target/ObsID 00020028，external/swift_grb target_id=20028）。GCN 4584（Swift 团队官方通告）「At 22:22:40 UT, the Swift Burst Alert Telescope (BAT) located GRB 060123」，BAT 地面位 179.750,+45.513（3′）；GCN 4608 精化分析确认同源（T90=900±100 s，「very long and very gradual, having the longest duration and weakest peak flux of any BAT burst」）；swift_grb/uvot_grb/swiftgrbba/mpe_greiner 快照当日唯一条目；info/ 无孪生条目、audit/denied.tsv 无记录。GCN 7019 提及本源系 GRB 071028B 通告列举同类地面检测个例，非本源数据。\n【T0】2006-01-23T22:22:40Z：GCN 4584 触发通告整秒值，与触发仪器目录一致——external/swift_grb trigger_time=2006-01-23T22:22:40Z、external/uvot_grb TRIGTIME MET=159747760.0（=22:22:40，整秒）、swiftgrbba 22:22:40.000；external/swift_bat 快照该源 trigger_time=null（无亚秒值可用）→ 按 §3.2「目录快照无该触发亚秒值时按①级通告原值」保留整秒。T0_offset：无 >1 s 偏移证据，不写。T0 未改，全表 mjd=T0+time 不变量保持。\n【定位】ra=179.69956, dec=45.51415, pos_error=2.3″（90%，UKSSDC Swift-XRT enhanced position；external/swift_xrt_live 快照列名 Err90、2026-12-13 在线页 https://www.swift.ac.uk/xrt_positions/00020028 复核同值；Evans+2009 MNRAS 397,1177）。原库 ra=179.750, dec=45.513, pos_error=180″（90%，pos_error_confidence 本为空）系 BAT 地面位（GCN 4584），按 §3.1 优先级改用 XRT enhanced 位，旧值留此备查（两位相距 ≈127″，GCN 4584 载 XRT 位距 BAT 位 128″）。备查并列：GCN 4600 SDSS 互证精化 XRT 位 11:58:47.66,+45°30′50.55″（±3.1″, 90% conf）=179.698583,+45.514042（与 enhanced 位差 ≈2.5″）；swiftgrbba/uvot_grb SGA 位 179.69979,+45.51378（xrt_error_radius=2.4″）；GCN 4584 初值 XRT 位 11:58:47.9,+45°30′45.5″（6″, 90%）。本源无光学/IR 对应体探测（光学限值见 lc），无已发表对应体天测位可按 §3.1① 采用 → 取②类 XRT enhanced 位；其误差为 90% 口径，pos_error_confidence=90 从原文。\n【分类】sub_tag=lgrb：t90=900±100 s（GCN 4608；external/uvot_grb t90=900 s（15-350 keV，ref SGA）、swiftgrbba t90=900 s（15-150 keV）同值），按目录 t90 判 lgrb（≫2 s）。星上未触发、地面图像检测不影响长暴分类（GCN 4608：「The GRB nature of the event would be uncertain on the basis of the BAT data alone, but is highly probable given the fading XRT light curve」）。\n【红移】redshift=1.099、type=spec、ref=GCN 4622：Gemini-N GMOS 2×1500 s 谱（2006 Jan 30.60 UT 起）对 XRT 误差圆内候选宿主星系（SDSS J115847.6+453050.8，z_AB=19.87，GCN 4595）测得 7826.0 Å 强发射线，三种解释中 favored [OII]λ3727 → z=1.099；备选 Hα→z=0.193、[OIII]5007→z=0.562。全部 Swift 目录取 1.099（external/swift_grb redshift_type=S、redshift_ref=2006GCN..4622....1B；external/swift_bat z_ref=GCN 4622+Keck GRB Host Project；swiftgrbba「probable, Gemini: emission」）；mpe_greiner 快照取 0.56（=备选解释[3]），列此备查。宿主星系关联为 putative（GCN 4622 题名即「putative host galaxy」；Schaefer+2006 亦注明本源仅有 X 射线误差圈）→ 按 §3.10 候选宿主条款 host_galaxy 不建立。\n【逐行核对】非 X 射线 5 行全部溯源核对并修正：① GCN 4584 UVOT V 210 s 曝光 19:14:14 UT Jan 24 起（=T0+75094 s）→ time 由曝光起点 75094 改中点 75199 s、time_err=半曝光 105 s、mjd 重算=53759.8027662037；3σ 上限 20.0 mag 原样；mag_system=Vega 按 UVOT 惯例推定（Poole+2008 UVOT 测光系统为 Vega；原文未声明系统）。② GCN 4594 P200 LFC r′/i′ 各 300 s 曝光约 Jan 25 8:35 UT 起（原文「approximately」，≈34.2 h after burst 自洽）→ time 由起点 123140 改中点 123290 s、time_err=半曝光 150 s、mjd 重算=53760.359375；限值 r′,i′>22.0 原样，系以 GCN 4585 SDSS 定标星算出 → mag_system=AB 按 SDSS 定标推定（GCN 4585 原文「very close to AB zeropoints」）；原文 r′/i′ 按 filters.json r/i（SLOAN/SDSS）记录。③ GCN 4621 VLA 8.46 GHz 两行：原库 0.026/0.018 mJy 系原文 1σ rms（26/18 µJy）误作限值 → 按原文「4-sigma level」改 0.104/0.072 mJy；观测时刻原文 Jan 26.47/30.52 UT，time=219248/569168 s 与 T0 换算逐秒一致（mjd 按来源精度原样保留：53761.47 与原库串 53765.520000000004，数值=Jan 26.47/30.52 d），time_err=日分数量化半宽 ±0.005 d=432 s。各原文均无银消改正声明（射电银消改正物理上不适用）→ Gext_corr=n。去重：5 行分属三台仪器/不同历元，无重复；X 射线 20 行（band=10keV，Burst Analyser 单色 Fν）逐字节未动、未参与去重。GCN 4595 PAIRITEL/Keplercam i,z,J,H,Ks 与 Lick PFCam I,z′ 无数值限值（仅「to the SDSS limits」），不入库。\n【检索留证】测光检索（2026-12-13）：仓内 gcn/archive 46,198 篇全文检索「060123」命中 9 篇=本源 8 篇（4584/4585/4594/4595/4600/4608/4621/4622）+GCN 7019（071028B 通告提及，非本源数据），8 篇全读：含光学/IR/射电数值 3 篇（4584/4594/4621，全部已在库并修正）、SDSS 前期图像 1 篇（4585）、精化位 1 篇（4600）、BAT/XRT 精析 1 篇（4608）、宿主谱 1 篇（4622）、PAIRITEL/Lick 无数值限值 1 篇（4595）；触发号/target id「20028」与「22:22:40」补充检索无当代通告遗漏。external/rssgrbag（74 源射电光变）、external/grbsn_webtool（63 事件）无本源记录（rssgrbag radio_ag_flag=N，radio_telescope=VLA）。外部：arXiv API（abs/all:「GRB 060123」）0 篇专文；Web 检索确认无本源专门论文——仅样本/目录类提及（O'Brien+2006 MNRAS 371 光变图、Gendre+2008 ApJ 688 样本明确剔除、TOUGH/Hjorth+2012 ApJ 756,187 宿主未探测、Schaefer+2006 仅注 X 射线误差圈）；ADS/SciX API 无凭据（通道级 search-limited，见 audit/unverified.tsv PR 1768 行）；TNS 不适用（GRB 非 AT/SN/CV 类）。结论：非 X 射线可用测光 = UVOT 1 + P200 2 + VLA 2 共 5 行；本次 0 行新增、5 行修正。\n【alias 证据】「GRB 060123」：GCN 4584 题名与正文用名（GCN 4595/4608/4621/4622 同形）；「Swift 20028」：external/swift_grb（HEASARC Swift GRB 目录）name_alt，target_id=20028，UKSSDC 页 target id 00020028 同号互证。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Poole+2008",
+      "url": "https://doi.org/10.1111/j.1365-2966.2007.12563.x",
+      "title": "Photometric calibration of the Swift ultraviolet/optical telescope",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
