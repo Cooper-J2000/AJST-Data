@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB141212B",
-  "alias": [],
-  "ra": 250.866,
-  "dec": 31.749,
-  "T0": "2014-12-12T13:23:48Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 141212B",
+    "BAT 621234"
+  ],
+  "ra": 250.87625,
+  "dec": 31.75049,
+  "T0": "2014-12-12T13:23:48.244720Z",
+  "T0_ref": "Swift/BAT 官方目录 trigger 621234：trigger_time=2014-12-12T13:23:48.244720Z（仓内 external/swift_bat 快照 trigger_time 全值；external/swiftgrbba 快照 2014-12-12T13:23:48.000Z 整秒一致）；GCN 17159 原文 At 13:23:48 UT 整秒相符。亚秒按 §3.2「只差亚秒以触发仪器目录亚秒值为准」直接改进 T0（d8da5ea6 口径），不写 T0_offset",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +15,42 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 2.3,
-  "pos_ref": "GCN 17174",
+  "pos_error": 3.3,
+  "pos_ref": "UKSSDC Swift-XRT GRB Catalogue（swift.ac.uk/xrt_live_cat/，Evans+2009 在线版；external/swift_xrt_live 快照 2026-07-21：RA=250.87625, Dec=31.75049, Err90=3.3″，90% 包含半径）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 Rusty-Harpoon@Zcode(A)（2026-12-13），原 comment：由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。（1）T0：原值 2014-12-12T13:23:48Z 为 GCN 17159 整秒（At 13:23:48 UT triggered，trigger=621234）；改触发仪器官方目录亚秒值 2014-12-12T13:23:48.244720Z（external/swift_bat 快照 trigger_time 全值，δ=+0.24472 s）；external/swiftgrbba 快照 13:23:48.000Z 整秒一致；Konus-Wind 于 T0=48230.404 s UT（13:23:50.404，GCN 17182）触发为 Konus 自身触发时刻、晚 BAT 2.16 s，非本源 T0。全表 22 行 mjd=T0+time 自洽：X 射线 12 行（10keV，BA 导入）仅 mjd 一列机械重算、source 恒空、行数行序不变（BA time 本就以 BAT 触发为纪元，保 time 重算 mjd）；GCN 17183 MITSuME 3 行 mjd 为来源钟面值（MID-UT）不动、time 平移；GCN 17179 UVOT 行保 time 重算 mjd。T0_offset 无 >1 s 证据。bot ETL 时标家族排查：与同日 GRB 141212A（trigger 621229，12:14:01.076940 UT）无关联，T0 不与任何其他事件触发时刻吻合。（2）定位链：BAT 板载 3′（GCN 17159）→ BAT 地面 1.0′ 90%（GCN 17176：RA,Dec=250.866, 31.749＝本源原 ra/dec）→ XRT 初轨 10″（GCN 17165）→ XRT enhanced 2.3″ 90%（GCN 17174：250.87617, 31.75045）→ UKSSDC Swift-XRT GRB Catalogue 最终 enhanced 位（external/swift_xrt_live 快照 2026-07-21：250.87625, 31.75049，Err90=3.3″，本库取值）。原 ra/dec=250.866, 31.749 为 BAT 地面位而 pos_error=2.3″ 错取 GCN 17174 XRT 值（pos_ref 与坐标不自洽），按定位优先级（§3.1，XRT enhanced ＞ 触发仪器地面位）改 XRT 精化位；pos_error_confidence=90 为 xrt_live 表 Err90 列原口径（90% 包含半径），非沿用推断；无已发表光学对应体坐标（光学仅上限），优先级①不适用。（3）sub_tag=lgrb：external/swift_bat 目录 t90=10.508±0.686 s（15-350 keV，按目录 t90 判 lgrb）；GCN 17176 T90=10.5±0.7 s 同值；GCN 17182 Konus-Wind 原文 The long-duration, weak GRB 同分类。（4）alias：GRB 141212B（GCN 17159 subject 原文用名）；BAT 621234（external/swift_bat name_alt 官方目录名）。（5）光变行：X 射线 12 行仅 mjd 随 T0 重算；GCN 17179 UVOT v 行 time=3821.0 无原文依据（bot ETL 残留）改窗口中点 3897 s（T_start 3819/T_stop 3975）、补 time_err=78 s，mag_system=Vega（UVOT photometric system，Breeveld+2011）；新增 white_FC >19.8 行（窗口 403-530 s，中点 466.5 s）；GCN 17183 MITSuME 3 行 time=25638 s（MID-UT 20:31:06）核对无误、补 time_err=420 s（T-EXP 840/2）、mag_system 留空（原文未声明系统，GSC2.3 定标）；GCN 17179 原文声明未做银消改正（E(B-V)=0.03）→ Gext_corr=n；GCN 17183 全文无改正声明 → Gext_corr=n；新增 Anderson+2018 AMI 15.7GHz 非探测 5 行（Table 2 逐历元 forced-fit，Concat 行未入库，详见各行 comment）。（6）测光检索留证（2026-12-13）：仓内 gcn/archive 46,198 篇全文检索（141212B/621234 命中 9 篇：17159/17165/17166/17174/17176/17179/17181/17182/17183，除 UVOT/MITSuME 上限与 AMI 表外无其他测光）；external/rssgrbag、external/grbsn_webtool、external/uvot_grb、external/konus_wind、external/minaev2020（该表仅 GRB 141212A）均无本源；ADS/SciX API 无凭据（HTTP 401 实测，search-limited，已登记 audit/unverified.tsv），改用 Web 检索＋arXiv 全文：命中 Anderson+2018（AMI 15.7GHz 目录，本源 5 历元非探测，已入库）、Zhang+2020（arXiv:2010.12749 样本表）与 Chakraborty+2022（arXiv:2210.12972 样本表）均仅转引 T90=10.5 s、无测光；TNS 不适用（GRB 类）。共补 6 行（white_FC 1 行＋AMI 5 行）。红移：全部来源均无红移报告，保持 null。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20077530",
+      "title": "An online repository of Swift/XRT light curves",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Anderson+2018",
+      "url": "https://doi.org/10.1093/mnras/stx2407",
+      "title": "The Arcminute Microkelvin Imager catalogue of Gamma-ray Burst afterglows at 15.7 GHz",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
