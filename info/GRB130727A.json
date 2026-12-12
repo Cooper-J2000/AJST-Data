@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB130727A",
-  "alias": [],
-  "ra": 330.79,
-  "dec": -65.54,
-  "T0": "2013-07-27T16:45:19.520000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 130727A",
+    "BAT 564342",
+    "GRB130727698",
+    "Fermi bn130727698"
+  ],
+  "ra": 330.79842,
+  "dec": -65.53856,
+  "T0": "2013-07-27T16:45:19.527420Z",
+  "T0_ref": "external/swift_bat trigger_time=2013-07-27T16:45:19.527420Z（Swift/BAT trigger 564342，触发仪器官方目录亚秒值）；GCN 15046 原文 16:45:19.52 UT（整秒取整，一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +21,26 @@
   "pos_ref": "GCN 15051",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。【T0 亚秒订正 2026-12-11】旧值 2013-07-27T16:45:19.520000Z（bot 取自 external/swiftgrbba 快照 trigger_time=2013-07-27T16:45:19.520Z，即 GCN 15046 整秒取整值 16:45:19.52 UT）；按触发仪器官方目录 external/swift_bat（BAT trigger 564342）trigger_time=2013-07-27T16:45:19.527420Z 取亚秒值（维护者裁定 d8da5ea6），δ=+0.00742 s，全表 mjd:=T0+time 重算、time 及其余列不动（band 含 keV 的 43 行只动 mjd、source 恒空、行数行序不变）。【多仪器触发对表】BAT 触发 16:45:19.527420Z（T0 采纳）；Fermi GBM 触发 16:45:20.91 UT（GCN 15053 原文，trigger 396636323 /130727698；external/fermi_gbm trigger_time=2013-07-27T16:45:20.911Z）；Konus-Wind 触发 T0=60324.015 s UT=16:45:24.015（GCN 15055）——均晚于 BAT 触发，T0 取触发仪器 BAT 值，T0_offset 无 >1 s 依据不填。【定位订正 §3.1】旧 ra/dec=330.79/-65.54 为 BAT 地面位（GCN 15049：330.790/-65.540，1.0 arcmin）两位小数截断，与原 pos_ref=GCN 15051 自相矛盾；改 XRT enhanced 位 RA,Dec=330.79842/-65.53856（uncertainty 1.4 arcsec, radius, 90% confidence，GCN 15051），pos_error_confidence=90（原文口径）；同址光学对应体位备查：UVOT 330.79842/-65.53856±0.7″（GCN 15056，与 XRT enhanced 位一致）、Faulkes 光学对应体 22:03:11.66/-65:32:18.7±0.5″=330.798583/-65.538528（GCN 15050）、external/swiftgrbba 快照现行 XRT 位 330.79842/-65.53861（差 0.18″）。【分类 sub_tag】t90=13.564±0.803 s（15-350 keV，external/swift_bat；GCN 15049 一致 13.57±0.81 s），按目录 t90 判 lgrb；Greiner+2024 allgrbs 表分类 L（long）互证；GBM T90≈13.0 s（GCN 15053）。【别名证据】GRB 130727A ← GCN 15046 原文用名（Swift 官方名）；BAT 564342 ← external/swift_bat name_alt（目录名）；GRB130727698 ← GCN 15053 原文用名（原文 trigger 396636323 /130727698，Fermi GBM 目录用名 external/fermi_gbm name_alt）；Fermi bn130727698 ← SIMBAD 对象主 ID（GBM bn 编目名，2026-12-11 查询）。【测光检索留证 2026-12-11】仓内 gcn/archive 全文检索（130727A/564342）命中 14 篇（14352 为 GRB 130327A 改名注记误命中、25205 为 GRB 190728A 无关命中），数据承载 4 篇：GCN 15050 FTS R 2 行、15056 UVOT 8 行、15052 GROND 7 行、15058 Watcher C 上限 1 行；external/rssgrbag 0、external/grbsn_webtool 0；GCN 站与快照同源无额外通告；ADS/SciX API 无凭据（api.adsabs.harvard.edu 与 api.scixplorer.org 实测 HTTP 401，audit/unverified.tsv 记 search-limited，不据此下无文献结论）；替代通道：SIMBAD 对象页非 GCN 引用文献 15 篇逐篇 sim-ref 题名核对（均为 PROM 统计/目录类，无本源测光表）、arXiv API 全文检索 130727A 0 命中、Crossref 题名检索相关命中 0（返回均为其他 GRB 名模糊匹配）；TNS API 403 无凭据（GRB 无 TNS 名）。唯一相关已发表研究 Greiner+2024（A&A 691 A158，arXiv:2410.14441；GROND 样本 allgrbs 行：GROND-Start 0727-23:43:06、Δt=25066 s、OT 检测 y）已核并登记 articles。结论：可用测光共 18 行（Faulkes 2＋UVOT 8＋GROND 7＋Watcher 上限 1），本 PR 新增 2 行（UVOT white 汇总 21.35±0.24、Watcher 组合像上限 C>18.9），其余 16 行已入库并做中点/窗口订正；43 行 X 射线（Burst Analyser）不在审核范围。红移：全部来源无值，redshift=null。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
+  },
+  "articles": [
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND gamma-ray burst sample. I. Overview and statistics",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
