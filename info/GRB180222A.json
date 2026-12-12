@@ -1,28 +1,40 @@
 {
   "transient_id": "GRB180222A",
-  "alias": [],
-  "ra": 256.54119,
-  "dec": -36.80929,
-  "T0": "2018-02-22T13:10:02Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "alias": [
+    "GRB 180222A",
+    "BAT 811235"
+  ],
+  "ra": 256.54183,
+  "dec": -36.81161,
+  "T0": "2018-02-22T13:10:03.545680Z",
+  "T0_ref": "external/swift_bat 官方目录快照（trigger 811235）Trig_time_UTC=2018-02-22T13:10:03.545680Z（MET 540997824.064）；GCN 22433 原文 At 13:10:03 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 180222A (trigger=811235)（整秒，与目录差 0.545680 s 亚秒一致）；原 bot T0=2018-02-22T13:10:02Z 系 INTEGRAL/IBAS 检测时刻错锚（GCN 22434 原文 at 13:10:02 UT detected），δ=+1.545680 s",
+  "T0_offset": -8.0,
+  "T0_offset_ref": "GCN 22436（Swift/BAT 精化分析）原文 mask-weighted light curve consists of a single FRED pulse beginning at ~T-8 sec——辐射早于自动触发，依 §3.2 取负值（原文近似读数；纯元数据，不改写 lc 时间轴；先例 GRB240516A/GRB151021A/GRB181110A/GRB050528）；备查：external/swift_bat summary_burst_durations 自动 T100_start=-0.472 s（与 GCN 人工精化起点不一致，按 §3.8 取①级 GCN）",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 3.7,
-  "pos_ref": "GCN 22433",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 2.5,
+  "pos_ref": "UKSSDC Swift-XRT enhanced position（external/swift_xrt_live 快照 2026-07-21：RA,Dec=256.54183,-36.81161，Err90=2.5\" radius，90% confidence；Goad et al. 2007, A&A, 476, 1401 / Evans et al. 2009, MNRAS, 397, 1177 天测增强管线）；GCN 22435 同序列 2018-02-22 初值 256.54179,-36.81207（6.8\" 90%）备查",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-13）。【身份】GRB 180222A = Swift/BAT trigger 811235：GCN 22433 原文 At 13:10:03 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 180222A (trigger=811235)；external/swift_bat 官方目录快照同行互证（Trig_time_UTC=2018-02-22T13:10:03.545680、MET 540997824.064、RA/Dec=256.5313/-36.82098）；INTEGRAL/IBAS 同爆（GCN 22434：IBIS/ISGRI 13:10:02 UT 检测、refined 位 RA=256.5418、Dec=-36.8016、1.5' 90% c.l.，主题行明示 A long GRB detected by INTEGRAL）。【T0】原 bot T0=2018-02-22T13:10:02Z（t0_basis=meta_trigger）系 INTEGRAL/IBAS 检测时刻被错锚为触发时刻（触发仪器实为 Swift/BAT；旧值与旧 basis 备查于此），按 §3.2 查表行「只差亚秒的 T0→直接改进 T0」改取触发仪器 Swift/BAT 目录亚秒值 2018-02-22T13:10:03.545680Z（T0_new-T0_old=+1.545680 s；GCN 22433 整秒 13:10:03 与目录仅差 0.545680 s 亚秒）；lc 全表 9 行 mjd 按 mjd:=T0+time 重算（本源无 X 射线 keV 行）。【T0_offset】GCN 22436（Swift/BAT 精化分析）mask-weighted 光变 beginning at ~T-8 sec——辐射早于自动触发，依 §3.2 取 -8.0 s（原文近似读数；纯元数据，不改写 lc 时间轴）；备查：external/swift_bat 自动 T100 区间 T100_start=-0.472 s、T100_stop=+55.336 s（summary_burst_durations），与 GCN 人工精化光变起点不一致（且 T100 时长 55.81 s < GCN T90=64.0±22.6 s），按 §3.8 锚定优先级取①级 GCN 值。【位置】原 bot ra/dec=256.54119、-36.80929（pos_error=3.7\" radius，90% containment）系 GCN 22433 XRT 早期地面位，备查；GCN 22435 enhanced 初值 256.54179、-36.81207（6.8\" radius，90% confidence）备查；改取同序列最新精化 UKSSDC Swift-XRT enhanced 位（external/swift_xrt_live 快照 2026-07-21：RA,Dec=256.54183,-36.81161，Err90=2.5\"，90% confidence；Goad et al. 2007, A&A, 476, 1401 / Evans et al. 2009, MNRAS, 397, 1177 天测增强管线）；无光学/NIR 对应体发表值（UVOT 仅上限，见检索段），按 §3.1 取②X 射线增强位、置信水平照目录口径 90%。【分类】t90=64.0±22.6 s（15-350 keV，GCN 22436 精化分析）、42.304±12.743 s（15-350 keV，external/swift_bat 目录快照），均≫2 s，判 lgrb（GCN 22434 主题行 A long GRB 互证）。【别名】「GRB 180222A」为 GCN 原文用名（GCN 22433 主题行与正文）；「BAT 811235」为 external/swift_bat 目录 name_alt。【红移/宿主】无红移与宿主发表值，字段留空、host_galaxy 不建；GCN 22437 XRT 精化给出本征 N_H=1.7(+0.9/-0.8)×10^22 cm^-2、Galactic 6.6×10^21 cm^-2 备查；mpe_greiner 快照标 IPN=y 但 gcn/archive 无本源 IPN 通告（22430-22500 区间检索仅见 180223A），备查。【测光检索（2026-12-13）】入口与篇数：仓内 gcn/archive 全文 46,198 篇按「180222A／811235／180222」多路检索命中 6 篇（22433/22434/22435/22436/22437/22439），逐篇实读——仅 GCN 22439 含测光数值（UVOT 9 行 3σ 上限，已全数入库并按窗口中点口径修正 time/mjd）；external/rssgrbag 0 行、external/grbsn_webtool 无此事件、wang2022/liang2023/guidorzi2025/minaev2020 样本快照均无此源；arXiv API 全文检索「180222A」0 条（HTTP 200）；GCN 站与 Web 多路复核无额外通告；ADS/SciX API 无凭据（HTTP 401，audit/unverified.tsv 已登记 search-limited，不据此断言无文献）。结论：可达通道内除 GCN 22439 的 9 行 UVOT 上限外无新测光可补（本 PR 新增 0 行）；发现的 X 射线数据（GCN 22437、UKSSDC XRT 产品）暂不处理。【lc 行级修正】9 行 time 原 bot 值与 GCN 22439 表窗口中点不符（7 行 +1 s、w1/m2 两行 -2 s），按 §3.8 窗口中点口径改 time=(T_start+T_stop)/2、time_err=半窗宽（原文只给观测窗口，中点/半宽为约定口径，真实曝光中点不可恢复）；星等系：GCN 22439 引 UVOT photometric system（Breeveld et al. 2011, AIP Conf. Proc. 1358, 373），按 UVOT 惯例记 Vega；Gext_corr=n：GCN 22439 原文 magnitudes are not corrected for the Galactic extinction due to the reddening of E(B-V) = 1.68（Schlegel et al. 1998），原文明确未改正。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "GCN 22433 + external/swift_bat 目录 Trig_time_UTC（亚秒）",
+    "t0_note": "T0 经 Rusty-Harpoon@Zcode(A) 2026-12-13 审核修正为 2018-02-22T13:10:03.545680Z（Swift/BAT 目录 trigger 811235 亚秒触发时刻，external/swift_bat 快照；GCN 22433 整秒 13:10:03 一致）；原 bot 值 2018-02-22T13:10:02Z（meta_trigger）系 INTEGRAL/IBAS 检测时刻（GCN 22434）被错锚为触发时刻，已废弃，δ=+1.545680 s",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [],
   "host_galaxy": null
