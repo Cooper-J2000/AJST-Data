@@ -1,29 +1,58 @@
 {
   "transient_id": "GRB221201A",
-  "alias": [],
-  "ra": 266.9228,
-  "dec": -68.251,
-  "T0": "2022-12-01T12:24:45Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "alias": [
+    "GRB221201517",
+    "GRB 221201.517",
+    "bn221201517",
+    "BAT 1142847"
+  ],
+  "ra": 266.92432,
+  "dec": -68.24894,
+  "T0": "2022-12-01T12:25:05.684420Z",
+  "T0_ref": "Swift/BAT 触发仪器官方目录 external/swift_bat（trigger 1142847，trigger_time=2022-12-01T12:25:05.684420Z，name_alt BAT 1142847）；GCN 32998 整秒 12:25:05 UT 一致——原文注明 nominal trigger time 为首帧 post-slew 图像起点（图像触发发生于 pre-planned slew 期间、峰在 −13 s）；external/swiftgrbba trigger_time=2022-12-01T12:25:05.000Z 同秒互证",
+  "T0_offset": -20.36942,
+  "T0_offset_ref": "GCN 32997（GBM 于 12:24:45 UT 触发=爆发起点、MET 691590290.314944）/ GCN 33011（12:24:45.31 UT）；external/fermi_gbm trigger_time=2022-12-01T12:24:45.315Z——爆发起点早于 BAT 自动触发 20.369420 s，典型负偏移（提示词 §3.2）",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 2.1,
-  "pos_ref": "GCN 33001",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 2.0,
+  "pos_ref": "UKSSDC Swift-XRT enhanced position（The Swift-XRT GRB Catalogue，external/swift_xrt_live 2026-07-21 快照，https://www.swift.ac.uk/xrt_live_cat/，trigger 1142847；Evans+2009 方法；90% 包含半径 2.0″）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "【2026-12-13 审核 Rusty-Harpoon@Zcode(A)】\n身份：GRB221201A = Swift/BAT trigger 1142847（GCN 32998：12:25:05 UT；原文注明图像触发发生于 pre-planned slew 期间、nominal trigger time 为首帧 post-slew 图像起点、峰在 −13 s）= Fermi/GBM trigger 691590290.314944 / bn221201517（GCN 32997/33011：12:24:45.31 UT，早于 BAT 20.37 s）。\nT0：旧值 2022-12-01T12:24:45Z（bot meta_trigger 标记、实为 GBM 整秒锚）→ 新值取触发仪器 Swift/BAT 官方目录亚秒值 2022-12-01T12:25:05.684420Z（external/swift_bat trigger 1142847；GRB130427A 同族先例：触发仪器为 BAT 时 T0 取 BAT 目录值、GBM 起点写 T0_offset；t0_basis/t0_note 原 bot 标记已按 §3.10 改写）；T0_offset=-20.369420 s 记 GBM 触发=爆发起点早于 BAT 自动触发（GCN 32997 MET 691590290.314944 / GCN 33011 12:24:45.31 UT；external/fermi_gbm trigger_time=2022-12-01T12:24:45.315Z）；全表 δ=T0_new−T0_old=+20.684420 s、行级 time 还原为 BAT 历元原表值（bot 曾把 GCN 33003 表值 +20 s 平移到 GBM 锚）、mjd=T0+time 重算。\n定位：旧值 ra=266.9228、dec=−68.2510（GCN 32998 XRT 初始位、5.7″ 90%）而 pos_error=2.1/pos_ref=GCN 33001 与坐标错配（33001 增强位实为 266.92463、−68.24884±2.1″ 90%）→ 新值取 UKSSDC XRT 增强位最终值 ra=266.92432、dec=−68.24894（2.0″ 90% 包含半径；external/swift_xrt_live 2026-07-21 快照、trigger 1142847；external/swiftgrbba xrt 位 266.92442、−68.24894±2.0″ 备查）；本暴无任何已发表光学/NIR/射电对应体（SciX 全文检索 0 篇研究论文）→ 按 §3.1 优先级②采 XRT 增强位最终精化值。\n红移：无任何测量（8 篇 GCN 无 z；external/swift_xrt_live z=N/A；SciX 0 篇研究论文）→ null。\nt90=33.72±2.04 s（external/swift_bat、15-350 keV）；T90=33.71±2.03 s（GCN 33013、15-350 keV）；GBM T90=28.93±0.81 s（external/fermi_gbm、50-300 keV；GCN 33011 原文 about 29 s）——按目录 t90 判 lgrb；GCN 32997 原文「likely LONG GRB」。\nalias 取证（原文用名）：GCN 32997 原文写 trigger 691590290.314944 / 221201517、通告内 skymap 链接含 bn221201517 → GRB221201517 与 bn221201517 系 external/fermi_gbm name_alt（GBM 目录触发名）、GRB 221201.517 系 FERMIGBRST trigger_name 形态。\nalias 取证（原文用名）：GCN 32998 原文写 trigger=1142847 → BAT 1142847 系 external/swift_bat name_alt。\nGext_corr：9 行 UVOT 原文明确未做银消改正（GCN 33003 末段 not corrected for Galactic extinction E(B-V)=0.066；GCN 32998 E(B-V)=0.065）→ n；MASTER 行原文全文无改正声明 → n。\n测光检索（2026-12-13）：仓内 gcn/archive 全库 46,198 篇全文检索（221201A / 221201517 / 1142847 三路）命中 8 篇（GCN 32997/32998/33000/33001/33002/33003/33011/33013）；含可用测光 3 处：GCN 33003 UVOT 上限表 8 行（已在库、本次逐行校正）、GCN 32998 U-FC 上限 1 行（已在库、校正 time 语义）、GCN 33000 MASTER-SAAO C 滤片上限 1 行（本次新增入库）；external/rssgrbag 0 命中、external/grbsn_webtool 0 命中（不在 63 事件集）、agile_mcal/saxgrbmgrb/konus_wind/fermi_lat/uvot_grb/mpe_greiner 0 命中（仅目录参数无测光）；SciX（=ADS 同库）全文检索三路共命中 8 篇 GCN、0 篇研究论文（2026-12-13 取数）→ 无更多可用测光；GCN 站匿名检索接口不可用（返回 SPA 骨架）、以仓内 archive 为准；TNS 匿名检索 403（本源非 AT/SN/CV 类、不适用）。X 射线：本源 lc 无 keV 行；XRT/BA 产品不入库（不在审核范围）；Xin+2026（arXiv:2608.07060 表 1）含本源 X 射线喷流断点拟合（T90=33.71 s、tb=4.74 ks）、无光学测光、暂不处理。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat + GCN 32998",
+    "t0_note": "T0=2022-12-01T12:25:05.684420Z 取自触发仪器 Swift/BAT 官方目录 external/swift_bat （trigger 1142847）亚秒值，GCN 32998 整秒一致；旧 bot 标记 meta_trigger／旧值 2022-12-01T12:24:45Z（GBM 整秒锚）已按 §3.10 改写、原值见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "bibtex": "@ARTICLE{2009MNRAS.397.1177E,\n       author = {{Evans}, P.~A. and {Beardmore}, A.~P. and {Page}, K.~L. and {Osborne}, J.~P. and {O'Brien}, P.~T. and {Willingale}, R. and {Starling}, R.~L.~C. and {Burrows}, D.~N. and {Godet}, O. and {Vetere}, L. and {Racusin}, J. and {Goad}, M.~R. and {Wiersema}, K. and {Angelini}, L. and {Capalbi}, M. and {Chincarini}, G. and {Gehrels}, N. and {Kennea}, J.~A. and {Margutti}, R. and {Morris}, D.~C. and {Mountford}, C.~J. and {Pagani}, C. and {Perri}, M. and {Romano}, P. and {Tanvir}, N.},\n        title = \"{Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs}\",\n      journal = {\\mnras},\n     keywords = {methods: data analysis, catalogues, gamma-rays: bursts, Astrophysics},\n         year = 2009,\n        month = aug,\n       volume = {397},\n       number = {3},\n        pages = {1177-1201},\n          doi = {10.1111/j.1365-2966.2009.14913.x},\narchivePrefix = {arXiv},\n       eprint = {0812.3662},\n primaryClass = {astro-ph},\n       adsurl = {https://scixplorer.org/abs/2009MNRAS.397.1177E},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Breeveld+2011",
+      "url": "https://doi.org/10.1063/1.3621807",
+      "title": "An Updated Ultraviolet Calibration for the Swift/UVOT",
+      "bibtex": "@INPROCEEDINGS{2011AIPC.1358..373B,\n       author = {{Breeveld}, A.~A. and {Landsman}, W. and {Holland}, S.~T. and {Roming}, P. and {Kuin}, N.~P.~M. and {Page}, M.~J.},\n        title = \"{An Updated Ultraviolet Calibration for the Swift/UVOT}\",\n     keywords = {astrometry, spectrophotometry, gamma-ray sources (astronomical), colour, 95.55.Br, 95.75.Fg, 98.70.Rz, 98.62.Qz, Astrometric and interferometric instruments, Spectroscopy and spectrophotometry, gamma-ray sources, gamma-ray bursts, Magnitudes and colors, luminosities, Astrophysics - Instrumentation and Methods for Astrophysics},\n    booktitle = {Gamma Ray Bursts 2010},\n         year = 2011,\n       editor = {{McEnery}, J.~E. and {Racusin}, J.~L. and {Gehrels}, N.},\n       series = {American Institute of Physics Conference Series},\n       volume = {1358},\n        month = aug,\n    publisher = {AIP},\n        pages = {373-376},\n          doi = {10.1063/1.3621807},\narchivePrefix = {arXiv},\n       eprint = {1102.4717},\n primaryClass = {astro-ph.IM},\n       adsurl = {https://scixplorer.org/abs/2011AIPC.1358..373B},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
