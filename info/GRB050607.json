@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB050607",
-  "alias": [],
-  "ra": 300.18,
-  "dec": 9.139,
-  "T0": "2005-06-07T09:11:23Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 050607",
+    "BAT 132247",
+    "Swift 132247"
+  ],
+  "ra": 300.178292,
+  "dec": 9.142083,
+  "T0": "2005-06-07T09:11:22.807560Z",
+  "T0_ref": "GCN 3525（Swift/BAT trigger 132247：2005-06-07T09:11:23 UT 整秒）；亚秒按 §3.2「只差亚秒以触发仪器给出的亚秒值为准」直接改进 T0：external/swift_bat 目录 trigger_time=2005-06-07T09:11:22.807560Z（external/swift_grb 同值互证；Pagani+2006 VoR §2 原文 09:11:22.81 UT 一致；不写 T0_offset）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,38 +16,30 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 3525",
+  "pos_error": 0.5,
+  "pos_ref": "GCN 3527",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
+  "comment": "审核 2026-12-11，Rusty-Harpoon@Zcode(A)，PR #1650。定位：原值 ra=300.18, dec=9.139（pos_ref=GCN 3525，导入管线取值，口径不明：dec 介于 BAT refined ground +9.137 与 XRT 初值 20:00:42.5,+09:08:30=9.1417 之间、ra 则较两者均高）；现按 §3.1 优先级升级为光学对应体天体测量位 RA(J2000)=20:00:42.79, Dec(J2000)=+09:08:31.5（300.178292, 9.142083；Rhoads GCN 3527：4m Mayall 首帧发现，astrometry 定标至邻近 USNO 星、relative astrometry good to <0.5″），pos_error=0.5″（原文精度声明；来源未标注置信水平故 pos_error_confidence 留空）；备查：XRT refined 20:00:42.6,+09:08:26.9（6″ radius 90%，GCN 3528）、UKSSDC XRT enhanced 300.178238,9.141866（3.5″ Err90，external/swift_xrt_live 快照 2026-07-21）、Pagani+2006 VoR §3.2 系统差改正后 XRT 位 20:00:42.7,+09:08:31.4（3.8″）、BAT refined ground 300.167,+9.137（GCN 3525）。T0：由整秒 2005-06-07T09:11:23Z 改为触发仪器目录亚秒 2005-06-07T09:11:22.807560Z（external/swift_bat 目录 trigger_time，trigger 132247；external/swift_grb 同值互证；Pagani+2006 VoR §2 原文 09:11:22.81 UT 一致；GCN 3525 整秒 09:11:23 系其四舍五入；RAPTOR GCN 3534 首帧 09:11:49.97 UT=trigger+27.17 s 反推 09:11:22.80 同证），δ=−0.19244 s，按 §3.2「只差亚秒直接改进 T0」默认动作执行（维护者 2026-12-06 d8da5ea6 口径），不写 T0_offset；非同日另一事件触发（bot ETL 时标家族逐项排查通过：2005-06-07 Swift 仅此一触发）。lc 行级：全表 88 行（原 83 行 + 新增 5 行）time 与其余列不动、mjd := 新 T0 + time 重算（40 行 band=10keV 的 X 射线 BA 行 time 本以 BAT 触发为纪元，只动 mjd 列、source 恒空）。sub_tag=lgrb：GCN 3525 原文 Detection of a long GRB、T90=26.5 s（T+0–26.5 s，Swift Team BAT 地面分析）；external/swift_bat 目录 t90=48.0±22.6 s（15-350 keV，按目录 t90 判 lgrb）；external/uvot_grb 目录 t90=26.4 s 同证。红移：无测值（redshift=null）；GCN 3531 B 波段暗（~24.4±0.4）疑似 Lyman break、R 波段探测仅给粗略 z<5 上界，系非测值不入 redshift。alias：GRB 050607（GCN 3525 body 原文用名）；BAT 132247（external/swift_bat name_alt 官方目录名）；Swift 132247（external/swift_grb name_alt 官方目录名）。银消口径：20 篇相关 GCN 全文检索仅 GCN 3531（Schlegel+1998 E(B−V)=0.44 用于谱斜论证）与 GCN 3530（提及 R 波段银消 ~0.4 mag 作亮度上下文）提及银消，均未对所报星等做改正 → 全部行 Gext_corr=n；UVOT 星等系统：GCN 3537 未声明，按 UVOT 出厂定标惯例推定 Vega（依据 Breeveld+2011，行注已记）；其余 GCN 均未声明系统，mag_system 置空。lc 逐行核对（83→88 行，40 行 X 射线不改不删不新增）：RAPTOR 7 行按 GCN 3534 表列 mid-exposure 精确值（32.17/42.79/108.66/248.94/390.27/741.18/1303.89 s）替换 bot 整数化值并补半曝光 time_err（42.79 行原文 mid 与 start/end 47.79–57.79 s 不自洽，按 mid 采用、矛盾行注留痕）；KAIT 首行 49→56.5 s（15 s 曝光中点）；REM GCN 3523 H<15 快看上限被 GCN 3538 精化重分析（3σ H<16.0@216 s）取代置 discard=y 并留勘误链；GCN 3538 R/H 行按 UT 起点改中点（209/216 s，表列 Time_from_burst 207/192 与 UT−T0 差 1 s 系取整）；GCN 3527 I=22.65@563 s 系零点更正前值（GCN 3531 更正 I=21.46@640 s 同帧），置 discard=y 留勘误链；MDM GCN 3530 行（R=22.75@937 s）原文只给监测区间 16 min–2 h 内 22.5<R<23 无逐帧时刻，置 discard=y；Pi of the Sky 两行按原文单帧 10 s（中点 65 s）与 10 帧叠加（窗口 60–160 s 中点 110 s）分立锚定；Lulin 行 25357→26221 s（原文 16.14 UT 系十进制小时、与 +6.95 h 自洽，300s×8 coadd 窗口中点；原导入 16:14 系误读）；UVOT 6 行补半曝光 time_err；射电 4 行回改原文 μJy 单位（原导入已换算 mJy，按 §3.3「射电数值原样入库」回改）并补十进制日精度 time_err=432 s；新增 5 行：GCN 3541 MDM R>24.0 上限（+23 h，原导入缺）、GCN 3540 第二夜 I=23.76±0.22 叠加探测（21.46+2.3 相对测光，窗口中点）、PROMPT 全片叠加 3σ 上限 V>19.8/Rc>21.2/Ic>20.5（窗口按各滤光片首末帧起止推算，§3.8 coadd 规则）；发现未入库数据：GCN 3524 i 波段帧（无极限值）、GCN 3531 R 波段探测（无数值）、GCN 3528 XRT 谱与流量（X 射线暂不处理）、Jarvis+2010 STACEE VoR >150 GeV 积分流量上限（Table 1，非单色 Fν 不入库）；Joshi/Jarvis 论文经 Semantic Scholar 定位后已实际下载 IOP VoR PDF 核对。检索留证（2026-12-11）：仓内 gcn/archive 全文命中 22 篇（其中 2 篇系触发号 URL 误命中，有效 20 篇逐篇读文，含测光/射电数值 17 篇：3523/3524/3526/3527/3529/3530/3531/3533/3534/3535/3536/3537/3538/3539/3540/3541/3555；仅元数据 3 篇：3525/3528/3855 场定标星表）；external/rssgrbag 1 条参数级汇总行（t90=26.0 s 等，无逐历元测光表，未据其入库）、external/grbsn_webtool 无本源事件、external/uvot_grb 1 条（目录参数级，无测光）；SciX 命中 18 篇（研究论文 6 条：Pagani+2006 ApJ VoR 关键段落已核（arXiv astro-ph/0603658 全文下载）、Jarvis+2010 STACEE ApJ VoR PDF 已下载核对、Wu+2007 AdSpR 及其会议版为 X 射线耀发理论文无测光表、AAS/HEAD 摘要 2 条无表；其余 12 条为 GCN 题录）；TNS 不适用（GRB 非 AT/SN 类）。本 PR 新增 5 行、删除 0 行、discard=y 3 行。articles[]：保留 Pagani+2006（本次用于 T0 互证、XRT 位、光学综合与 R>24/H<16.0 交叉核对；source 改记审核员）；移除 bot 误挂的 Panaitescu+2006、Wu+2007（本次审核未使用其任何数据）。X 射线时间轴：40 行 10keV（UKSSDC BA）time 本以 BAT 触发为纪元，T0 亚秒化后只动 mjd 列（source 列恒空），check_t0_timebase 口径逐行自洽。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2006ApJ...645.1315P,\n       author = {{Pagani}, Claudio and {Morris}, David C. and {Kobayashi}, Shiho and {Sakamoto}, Takanori and {Falcone}, Abraham D. and {Moretti}, Alberto and {Page}, Kim and {Burrows}, David N. and {Grupe}, Dirk and {Retter}, Alon and {Racusin}, Judith and {Kennea}, Jamie A. and {Campana}, Sergio and {Romano}, Patrizia and {Tagliaferri}, Gianpiero and {Hill}, Joanne E. and {Angelini}, Lorella and {Cusumano}, Giancarlo and {Goad}, Michael R. and {Barthelmy}, Scott and {Chincarini}, Guido and {Wells}, Alan and {Giommi}, Paolo and {Nousek}, John A. and {Gehrels}, Neil},\n        title = \"{The Swift X-Ray Flaring Afterglow of GRB 050607}\",\n      journal = {\\apj},\n     keywords = {Gamma Rays: Bursts, X-rays: individual (GRB 050607), Astrophysics},\n         year = 2006,\n        month = jul,\n       volume = {645},\n       number = {2},\n        pages = {1315-1322},\n          doi = {10.1086/504518},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0603658},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2006ApJ...645.1315P},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Pagani+2006",
-      "source": "bot",
+      "source": "Rusty-Harpoon@Zcode(A)",
       "title": "The Swift X-Ray Flaring Afterglow of GRB 050607",
       "url": "https://ui.adsabs.harvard.edu/abs/2006ApJ...645.1315P"
-    },
-    {
-      "bibtex": "@ARTICLE{2006MNRAS.369.2059P,\n       author = {{Panaitescu}, A. and {M{\\'e}sz{\\'a}ros}, P. and {Burrows}, D. and {Nousek}, J. and {Gehrels}, N. and {O'Brien}, P. and {Willingale}, R.},\n        title = \"{Evidence for chromatic X-ray light-curve breaks in Swift gamma-ray burst afterglows and their theoretical implications}\",\n      journal = {\\mnras},\n     keywords = {radiation mechanisms: non-thermal: shock waves: ISM: jets and outflows: gamma-rays: bursts, radiation mechanisms: non-thermal, shock waves, ISM: jets and outflows, gamma-rays: bursts, Astrophysics},\n         year = 2006,\n        month = jul,\n       volume = {369},\n       number = {4},\n        pages = {2059-2064},\n          doi = {10.1111/j.1365-2966.2006.10453.x},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0604105},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2006MNRAS.369.2059P},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Panaitescu+2006",
-      "source": "bot",
-      "title": "Evidence for chromatic X-ray light-curve breaks in Swift gamma-ray burst afterglows and their theoretical implications",
-      "url": "https://ui.adsabs.harvard.edu/abs/2006MNRAS.369.2059P"
-    },
-    {
-      "bibtex": "@ARTICLE{2007AdSpR..40.1208W,\n       author = {{Wu}, X.~F. and {Dai}, Z.~G. and {Wang}, X.~Y. and {Huang}, Y.~F. and {Feng}, L.~L. and {Lu}, T.},\n        title = \"{X-ray flares from late internal and late external shocks}\",\n      journal = {Advances in Space Research},\n         year = 2007,\n        month = jan,\n       volume = {40},\n       number = {8},\n        pages = {1208-1213},\n          doi = {10.1016/j.asr.2007.04.027},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2007AdSpR..40.1208W},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Wu+2007",
-      "source": "bot",
-      "title": "X-ray flares from late internal and late external shocks",
-      "url": "https://ui.adsabs.harvard.edu/abs/2007AdSpR..40.1208W"
     }
   ],
   "host_galaxy": null
