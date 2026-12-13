@@ -1,27 +1,32 @@
 {
   "transient_id": "GRB180205A",
-  "alias": [],
-  "ra": 126.820833,
-  "dec": 11.55,
-  "T0": "2018-02-05T04:25:25.390000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 180205A",
+    "BAT 808625",
+    "GRB 180205.184",
+    "bn180205184"
+  ],
+  "ra": 126.81975,
+  "dec": 11.54191,
+  "T0": "2018-02-05T04:25:29.331960Z",
+  "T0_ref": "external/swift_bat 目录 summary_general.txt UTC trigger_time=2018-02-05T04:25:29.331960Z（trigger 808625）；GCN 22398（Swift 官方，telemetry gap 补发）04:25:29.3 UT；Becerra+2019（DOI 10.3847/1538-4357/ab0026）§2.2 同值",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 1.409,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.5,
-  "pos_ref": "GCN 22394",
-  "redshift_type": null,
+  "pos_error": 0.42,
+  "pos_ref": "GCN 22396",
+  "redshift_type": "spec",
   "redshift_ref": "GCN 22384",
-  "comment": null,
+  "comment": "审核 2026-12-13（Rusty-Harpoon@Zcode(A)）。T0：原 2018-02-05T04:25:25.390000Z（Fermi/GBM 触发）→ 2018-02-05T04:25:29.331960Z（Swift/BAT 触发 808625，external/swift_bat 目录 UTC 列；GCN 22398 Swift 官方补发确认 04:25:29.3 UT），δ=+3.941960 s（对旧锚 04:25:25.390 而言）；GBM 目录 trigger_time=04:25:25.393Z（trigger 539497530/180205184，GCN 22386）与 BAT 相差 3.938960 s，双星触发互矛盾取 Swift；Konus-Wind 目录 04:25:29.332Z 同 BAT（Tsvetkova+2021）；swift_bat 快照 MET 列（539497549.760000）与 UTC 列不自洽（Δ=20.428040 s，本批已立案的粗化问题），以 UTC 列为权威。行级：10keV 行 time 本为 BAT 历元（对 UKSSDC BA 原表逐值核验差 0.0 s），保 time、重算 mjd；COATLI（Becerra+2019 表 3 注）与 UVOT（GCN 22396）行 time 同为 BAT 历元，保 time、重算 mjd；UTC 锚定行 time 平移 δ，mjd 不变。定位：原 126.820833/+11.55 为 external/mpe_greiner 取整 X 射线位（08h27m17s +11°33′，旧值备查）→ UVOT 光学对应体位 126.81975/+11.54191，pos_error=0.42″（90% 包含半径，GCN 22396 原文声明；Becerra+2019 VoR §2.2 同值转引 08:27:16.74 +11:32:30.9；external/swiftgrbba uvot_ra/uvot_dec 同）；XRT enhanced 126.81966/+11.54210（1.5″ 90%，GCN 22394）备查。alias 证据：GRB 180205A ← GCN 22381 原文用名；GRB 180205.184 / bn180205184 ← external/fermi_gbm name_alt（GBM 官方目录命名）；BAT 808625 ← external/swift_bat name_alt（Konus-Wind 目录同）。sub_tag=lgrb：GBM 目录 t90=15.3603±1.44818 s（50–300 keV，external/fermi_gbm），BAT T90=15.5±3.1 s（15–350 keV，GCN 22393），按目录 t90 判 lgrb；Minaev+2020 分类 Type II。z=1.409 spec（VLT/X-shooter 吸收谱，GCN 22384）。测光检索（2026-12-13）：仓内 gcn/archive 全文命中 23 篇（22 篇属本源，14 篇含时标测光/上限，已逐篇打开核对入库或判重）；external/rssgrbag 无射电光变；external/grbsn_webtool 无该事件；arXiv 元数据检索 1 篇（即 Becerra+2019）；ADS/SciX API 无凭据（HTTP 202 空响应，通道受限，已登记 audit/unverified.tsv，不作「无文献」结论）；Web 检索未见其他已发表测光文献；TNS 不适用（GRB 类无 TNS 编号）。GCN 22390（Nickel 1m，仅光变曲线图片无数值）、GCN 22388（FORS2 偏振 P~0.9%）、GCN 22414（SEDM 光谱，fν∝ν^-0.77）无时标测光→未入库。X 射线：UKSSDC Burst Analyser 原表 wtslew 早段 3 行（162.20/165.56/168.96 s，BAT 历元）未导入库中，按「X 射线行不新增」规则未补，报告维护者。COATLI w 为天然宽波段（interim CCD BVRIw，AB 定标，Becerra+2019），与 filters.json 的 w（Pan-STARRS 5980.7 Å）不同滤光片，建议另配 COATLI-w 键（见 PR 待决）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -79,7 +84,12 @@
         "v": 6.376214196762143
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [
     {
