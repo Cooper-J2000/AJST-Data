@@ -1,28 +1,39 @@
 {
   "transient_id": "GRB260330B",
-  "alias": [],
-  "ra": 252.6363,
-  "dec": 36.8413,
-  "T0": "2026-03-30T03:40:19Z",
-  "T0_ref": null,
+  "alias": [
+    "sb26033003"
+  ],
+  "ra": 252.637034,
+  "dec": 36.841008,
+  "T0": "2026-03-30T14:19:57Z",
+  "T0_ref": "GCN 44157（SVOM/ECLAIRs 触发通告：At 2026-03-30T14:19:57 UTC (T0), SVOM/ECLAIRs triggered and located the gamma-ray burst GRB 260330B）；GCN 44210 精化分析沿用同一 trigger time；无 SVOM/ECLAIRs 目录快照可补亚秒（external/ 无 SVOM 目录），按通告整秒精度取值",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "SVOM",
+  "Trigger_Instrument": "SVOM/ECLAIRs",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 0.5,
   "pos_ref": "GCN 44205",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核（2026-12-13，Rusty-Harpoon@Zcode(A)）。①T0 改锚：旧值 2026-03-30T03:40:19Z 系 bot 同日错锚——该时刻恰为同日他事件 GRB260330A 的 Fermi/GBM 触发（GCN 44151：trigger 260330153、MET 796534824.63566 = 03:40:19.636 UT；external/fermi_gbm 快照同值 2026-03-30T03:40:19.636Z；GRB260330A 位于 RA 93.6/Dec −44.6，与本源相距约 162°，且仓内并无 GRB260330A 条目）；本源真触发为 SVOM/ECLAIRs T0=2026-03-30T14:19:57 UTC（GCN 44157 触发通告；GCN 44210 精化分析沿用同值），δ = T0_new − T0_old = +38378 s；lc 全表 time 平移、mjd 按 mjd=T0+time 重算（本源无 X 射线行）。SVOM/ECLAIRs 无亚秒目录快照（external/ 下无 SVOM 目录；external/fermi_gbm 仅含 A 的触发，GCN 44159 的 GBM 亚阈值 TTS 暂源非触发仪器），按通告整秒精度取值。②定位：旧值 ra=252.6363/dec=36.8413 为 GCN 44203 EP-FXT 源#1（X 射线余辉位，第二历元衰减约 4 倍确认，误差 10″）；新值 ra=252.637034/dec=36.841008（0.5″）为 GCN 44205 SVOM/VT 光学对应体天体测量位，按定位优先级（光学对应体＞X 射线位＞触发仪器地面位）采用，旧值留此备查；GCN 44205 只给 uncertainty 未标置信水平 → pos_error_confidence 留空；ECLAIRs 地面位备查（GCN 44157：RA 252.555/Dec 36.862，90% C.L. 6.66′ 含 2′ 系统差）。口径说明：GCN 44205 VT 位为 GCN 级来源，不构成 §3.1①『已发表文献』的对应体位；本源既无①级已发表文献对应体位，亦无②级 X 射线增强定位产品（Swift-XRT enhanced 类；EP-FXT 位同为 GCN 级），故在无①无②情形下按对应体天体测量精度取 GCN 44205（0.5″）；与本批 GRB250419A（存在②级 XRT enhanced 可回退、故不取 GCN 级光学位）情形不同、口径不冲突。③分类 sub_tag=lgrb：GCN 44157 触发通告 T90≈20.844 s、GCN 44210 精化 T90=58.7(+9.4/−4.9) s（4–120 keV），按 t90＞2 s 判 lgrb。④prompt 参数备查——GCN 44210：4–120 keV 时积谱（T0−23.0 s 至 T0+43.04 s）cutoff powerlaw，alpha=−1.21(+0.18/−0.17)、Epeak=24.9(+11.5/−8.8) keV、fluence=1.32(+0.02/−0.32)e−6 erg/cm2、光子流量 0.85(+0.01/−0.14) ph/cm2/s（68% C.L.）；GCN 44157：GRM 显著性 9.10、IMT 最佳像窗 40.96 s 自 14:19:31 起始（T0−26 s，窗起点非爆发起点）；GCN 44159：Fermi/GBM 亚阈值 TTS 暂源 MET 796573176.806 s，按闰秒 −5 s 口径换算 （与 GCN 44151 的 MET↔UT 对表一致）= 14:19:31.806 UTC，与 ECLAIRs 像窗起点一致。⑤alias：sb26033003 ← GCN 44157 原文用名 SVOM burst-id sb26033003（GCN 44205/44210/44212 同）。⑥宿主：GCN 44205 注对应体叠 Legacy Survey 暗源（g=25.00/r=23.96/z=22.16）；GCN 44212 注 VT 亮度或受该延展源污染——候选宿主未定论，host_galaxy 不建立（§3.10）。⑦测光检索留证（2026-12-13）：仓内 gcn/archive 全文检索命中 8 篇（44157/44158/44159/44168/44203/44205/44210/44212）全部通读，含测光值者仅 44158/44168/44205/44212 四篇共 9 行；external/rssgrbag 0 命中、external/grbsn_webtool 无该事件、external/fermi_gbm 仅同日 A 的触发、external/mpe_greiner 有本源条目但无测光；GCN 站事件页（gcn.nasa.gov/circulars/events/grb-260330b）2026-12-13 核对同为 8 篇、末篇 GCN 44212（2026-04-04）之后无新通告；arXiv API 检索（\"GRB 260330B\"/\"sb26033003\"）0 命中；TNS 锥形检索（RA 252.637034/Dec 36.841008、r=30″）0 命中；SciX 公开检索页无 API token 未获结果（search-limited，已登记 audit/unverified.tsv，不据此断言无文献）→ 已入库全部可得测光：4 篇 GCN 共 9 行（其中 GCN 44205 表首行为 GCN 44168 同一测量之转引、置 discard=y）；EP-FXT X 射线数据按 §3.3 暂不入库。⑧T0_offset 不设：GCN 44210 谱积分窗自 T0−23.0 s 起、GCN 44157 IMT 像窗自 T0−26 s 起，提示触发前已有辐射，但原文均未给出爆发起点时刻，无 |offset|＞1 s 的显式证据（§3.2）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "eclairs_trigger_gcn44157",
+    "t0_note": "原 bot t0=2026-03-30T03:40:19Z（t0_basis=meta_trigger）误锚同日 GRB260330A 的 Fermi/GBM 触发（GCN 44151，trigger 260330153）；2026-12-13 审核改锚为 SVOM/ECLAIRs 触发 T0=2026-03-30T14:19:57Z（GCN 44157），δ=+38378 s，旧值与处置详情见 info comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [],
   "host_galaxy": null
