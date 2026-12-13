@@ -1,30 +1,41 @@
 {
   "transient_id": "GRB250101A",
-  "alias": [],
+  "alias": [
+    "GRB 250101A",
+    "BAT 1278305",
+    "MASTER OT J022816.52+191139.9"
+  ],
   "ra": 37.06873,
   "dec": 19.19442,
-  "T0": "2025-01-01T13:22:50Z",
-  "T0_ref": null,
+  "T0": "2025-01-01T13:22:50.046640Z",
+  "T0_ref": "GCN 38752（Swift/BAT trigger 1278305：2025-01-01 13:22:50 UT，整秒）；亚秒按 §3.2「只差亚秒直接改进 T0」取触发仪器目录值：external/swift_bat 目录 trigger_time=2025-01-01T13:22:50.046640Z（不写 T0_offset）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 2.49,
+  "redshift": 2.481,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
-  "sub_tag": [],
+  "pos_error": 1.1,
+  "pos_ref": "Du+2025（ApJ 989, 19, doi:10.3847/1538-4357/adea3d）§1：UVOT FC 位 R.A.=37.06873, Dec.=+19.19442，90% 置信半径约 1.1″（同 GCN 38752）",
+  "redshift_type": "spec",
+  "redshift_ref": "Du+2025（ApJ 989, 19, doi:10.3847/1538-4357/adea3d）§1：z≈2.481 取为爆源红移（GMG-2.4m 光谱，Li et al., GCN 38776；Lyα ~4250 Å+金属吸收线）",
+  "comment": "审核 2026-12-13，Rusty-Harpoon@Zcode(A)，PR #1800。定位：ra/dec=37.06873,+19.19442 为 Swift/UVOT FC 位（GCN 38752，90% 半径约 1.10″），Du+2025 VoR §1 全文采用同坐标与 1.1″ 90% 口径（pos_error=1.1、pos_error_confidence=90 即此口径）；备查：UVOT refined 37.06864,+19.19433（0.43″ 90%，GCN 38775）、XRT enhanced 37.06921,+19.19403（2.8″ 90%，GCN 38761）、swift_xrt_live 快照 37.06879,+19.19441（2.0″ 90%）、BAT 地面位 37.057,+19.181（1.9′ 90%，GCN 38782）均同址。T0=2025-01-01T13:22:50.046640Z 为本源 Swift/BAT 触发时刻（trigger 1278305，GCN 38752 原文 13:22:50 UT 整秒；亚秒按维护者裁定直接取触发仪器目录 external/swift_bat trigger_time 亚秒值，δ=+0.046640 s，全表 mjd:=T0+time 整体平移，本源无 band 含 keV 的 X 射线行）；bot 原 t0_basis=meta_trigger、t0_note「t0 为 meta trigger-time（真实触发时刻）」（原值备查），与触发时刻语义一致、仅精度更新；T0_offset 无 >1 s 证据。红移：原 2.49（redshift_ref 为 bot 管线记号 gcn_llm:circulars_meta，无实据）与 Xinglong-2.16m z=2.49（GCN 38759）一致；GMG z≈2.481（GCN 38776），Du+2025 VoR §1 采用 z≈2.481（Lyα ~4250 Å + SiII/CII/SiIV/CIV/AlII/AlIII 多金属线），按 VoR>GCN 采用并改写 ref；Swift/XRT 折谱曾按 z=2.49 （GCN 38773）、swift_bat 目录快照 redshift=2.49（只读不改）备查。sub_tag=lgrb：external/swift_bat 目录 t90=34.216±6.198 s（15-350 keV，按目录 t90 判 lgrb）；GCN 38782 原文 T90=34.19±7.71 s 同口径互证。alias：GRB 250101A（GCN 38752 subject/eventId 原文用名）；BAT 1278305（external/swift_bat name_alt 官方目录名）；MASTER OT J022816.52+191139.9（GCN 38756 原文用名，该通告正文另把本源误写作 Swift GRB 240101A，原文笔误备查）；IceCube-250101A 为同日中微子事件（GCN 38770/38799/39048），非本源别名，不入 alias。lc 全表 201→397 行（无 X 射线行）：T0 平移 δ 后全部 mjd 重算；201 原行 time_err 列全空，已按各 GCN 原文补 time_err=半曝/半窗，并修正 start-as-mid 行 22 行（GIT/DFOT/LCOGT/SYSU/OASDG/Terskol×5/UVOT White/Mephisto×6/NUTTelA 限量×2 等，逐行 comment 注明原文矛盾）；bot 望远镜串误置 instrument 列已移回 telescope 列；NUTTelA-TAO 块补 bot ETL 漏行 3 行（g@181 s、r@256 s、r@271 s）；Mephisto 6 行（GCN 38774 初值）与 Du+2025 VoR Table 3 同曝光同值→§3.4 置 discard=y，VoR Table 3 全量 177 行（AB、未银消改正、每帧中点 MJD）以 reference=Du+2025 入库；UVOT White 行（GCN 38752 快查 18.30）与 GCN 38775 同曝光初步测光 18.03±0.05 同址→discard=y，并补 38775 全表 7 行（white/v/b/u 探测 + w1/m2/w2 上限，Vega 推定据 Breeveld+2011）；新增 HMT（GCN 38755）、BOOTES-4（GCN 38764）、SAO RAS 8.24 h（GCN 38765）、Terskol K-800（GCN 38869）、Calapai 3 行（GCN 38956）、GMRT 1.3GHz 与 VLA 3GHz 上限（GCN 39307/39604）；MASTER（GCN 38756）与 CMO RC-500（GCN 38890，仅图无表）无数值不入库；Mephisto 2025-01-22 六波段上限（VoR §2.2 仅给日期 21.15/22.01/21.96/22.38/21.12/20.73 mag，无 UT 锚点）列待决。测光检索（2026-12-13）：仓内 gcn/archive 46,198 篇全文检索命中本源相关 38 篇（GRB 35 篇全部逐篇处置，IceCube-250101A 3 篇为中微子事件非本源测光）；external/rssgrbag、external/grbsn_webtool 无本源记录；GCN 站在线检索 query=250101A 命中 36 篇（全部 ≤GCN 39048，快照外无新增）；arXiv 全字段检索命中 1 篇（2503.15805=Du+2025，已取 IOP VoR PDF+HTML 与 arXiv v2 LaTeX 三入口交叉核对 Table 3 逐格一致）",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "T0 取 Swift/BAT 目录 trigger_time 亚秒值 2025-01-01T13:22:50.046640Z（原 bot meta trigger-time 整秒 2025-01-01T13:22:50Z，δ=+0.046640 s）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [
     {
