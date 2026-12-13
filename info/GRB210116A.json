@@ -1,14 +1,16 @@
 {
   "transient_id": "GRB210116A",
-  "alias": [],
-  "ra": 103.704167,
-  "dec": 64.666667,
+  "alias": [
+    "GRB 210116"
+  ],
+  "ra": null,
+  "dec": null,
   "T0": "2021-01-16T05:53:33Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 29340（AstroSat/LAXPC 触发通告：triggered at T0 = 05h 53m 33s UT on 16 Jan 2021，整秒无亚秒）；仓内 external/ 目录无本触发快照；备查：GCN 29342（AstroSat/CZTI 单强峰 2021-01-16 05:53:37.500 UT，与 LAXPC 峰值 T0+4 s 一致）及 AstroSat CZTI 官方 GRB 在线目录第 432 号（2021-01-16 05:53:36 UT，AstroSat MET 348472416.0，与①级通告 T0 差 +3 s > 1 s，按规则维持①级通告原值）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "AstroSat/LAXPC",
-  "redshift": 0.46,
+  "redshift": null,
   "tag": [
     "grb"
   ],
@@ -16,20 +18,26 @@
   "pos_ref": null,
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "审核 Rusty-Harpoon@Zcode(A) 2026-12-14（PR #1892）。(1) 身份与高能探测：AstroSat/LAXPC（GCN 29340）于 2021-01-16T05:53:33 UT 触发长暴 GRB 210116，T90=9 s，峰值在 T0+4 s（LAXPC10 30–400 keV 峰计数率=867±37 cts/s、总计数=3219±85 cts；LAXPC20 3–100 keV 峰计数率=773±31 cts/s、总计数=2683±68 cts）；AstroSat/CZTI（GCN 29342）同步探测长暴 GRB 210116A，20–200 keV 单强峰位于 2021-01-16 05:53:37.500 UT（三象限峰计数率=781+54/−60 cts/s、总计数=3156+232/−222 cts，T90=9.5+4.1/−1.8 s），CsI Veto 100–500 keV 四象限峰计数率=3039+131/−62 cts/s、总计数=13614+475/−578 cts，T90=8.8+1.7/−1.0 s；AstroSat CZTI 官方 GRB 在线目录（https://astrosat.iucaa.in/czti/?q=grb，2026-12-14 取数）第 432 号记 GRB210116A、Trigger Time=2021-01-16 05:53:36 UT（AstroSat MET 348472416.0）、RA/Dec 均 `--`、T90=8.8 s。(2) 三源串扰澄清（核心缺陷）：原库本条目混杂了三个事件——(a) 原 ra=103.704167、dec=64.666667、redshift=0.46 实为 GRB 210104A 的参数（与仓内 external/mpe_greiner 第 771 行 GRB 210104A: 06h54m49s +64° 40', z=0.46 逐位一致；对照 info/GRB210104A.json 曾残留 z=2.514，系导入时两源串位）；(b) 原 lc/GRB210116A.csv 全部 17 行与 Dainotti+2024 引文实为孤儿余辉 ZTF21aaeyldq（AT2021any）的光学/近红外测光（GCN 29305/29307/29308/29309/29310/29312/29316/29321/29327/29330/29364），源于 MPE Greiner 页面（grb210116A.html）将 ZTF21aaeyldq 与 AstroSat GRB 210116A 归入同页、进而被 Dainotti+2024 与 IceCube GRBweb 沿用。GCN 29344 与 Gupta+2022（JApA 43, 11 VoR §3）均明确指出GRB 210116A 早于 ZTF 末次深非探测（06:39:27 UT, r>20.28）约 46 min、早于首次探测（06:59:45.6 UT, r=17.9）约 66.2 min，且 GRB 210116A 无精确定位，两者关联「unlikely… but does not rule it out」/无法证实亦无法排除；Ho+2022（ApJ 938, 85）、Xu+2023（A&A 679, A103）、Li+2025（ApJ 985, 124）均将 ZTF21aaeyldq 归为无伽马触发的孤儿余辉，且本库已有独立已审条目 ZTF21aaeyldq（PR #687，84 行已覆盖此 17 次测量并升级至 VoR）。(3) 定位与红移：原错值 ra=103.704167、dec=64.666667、redshift=0.46（属 GRB 210104A）均置 null，旧值留此备查；本暴无任何定位、对应体、宿主或红移测量。(4) T0、分类、alias 与 articles：T0 保持 2021-01-16T05:53:33Z（GCN 29340 整秒，CZTI 在线目录 05:53:36 差 +3 s >1 s 不覆盖、不设 T0_offset）；sub_tag=lgrb 依 GCN 29340/29342 明确定性 long GRB 及 T90=9 s / 9.5+4.1/−1.8 s / 8.8+1.7/−1.0 s 与 CZTI 目录 T90=8.8 s；alias 新增「GRB 210116」（GCN 29340 标题与正文原文用名「GRB 210116」），不收 ZTF21aaeyldq/AT2021any；articles 删 Dainotti+2024（其 17 行属 ZTF21aaeyldq 已全弃用，且 arXiv:2405.02263 正文 0 次提及 210116），新增 Gupta+2022（Springer VoR PDF 已实取核对 §3 对 GRB 210116A 的讨论）。(5) lc 17 行处置：全部 17 行均属 ZTF21aaeyldq 且已在 lc/ZTF21aaeyldq.csv 入库；原表同时存在多项导入错误（time 用 ZTF 发现时刻而 mjd 用 GRB 210116A T0 加算致全表 MJD 偏早 66.2 min、GROND 偏早 44 min；派生消光列按错置的 GRB 210104A 坐标计算；GCN 29305 探测误标 upperlimit=y；DOT 仪器误标 ADFOSC 应为 4Kx4K CCD Imager；KPED 误标 FLAMINGOS；GCN 29321 Rc 误标 Vega 应为 AB）。按仓内先例（GRB250521C/GRB160925A/GRB200907A）全部 17 行置 discard=y 留证，按各通告原文中点重算相对本源 T0 的 time/mjd（保持 mjd=T0+time 自洽）、修正错误列并清空全部派生消光列，是否删除交维护者裁决。(6) 测光检索（2026-12-14，§3.3）：仓内 gcn/archive（46,198 篇）全文检索「210116」命中 5 篇（排除数字误命中 GCN 20660/36865，余 3 篇为 GCN 29340/29342/29344，均无 GRB 210116A 对应体测光）；external/rssgrbag 0 条、external/grbsn_webtool 0 条，external/fermi_gbm、swift_bat、swift_grb、swiftgrbba、konus_wind、fermi_lat、heasarc_grbcat、agile_mcal、uvot_grb 均 0 条（仅 external/mpe_greiner 1 条为 ZTF21aaeyldq 混入条目）；外部检索：GCN 站检索 210116 与仓内一致（29340/29342 已核）；SciX/ADS API 全文检索「GRB 210116A / GRB210116A / GRB 210116 / 210116A」命中 6 条（GCN 29340/29342/29344、Gupta+2022 VoR 已取、Gupta 2023 论文 arXiv:2312.16265 已取、Amelino-Camelia+2026 arXiv:2501.13840 仅引用 IceCube GRBweb 样本列表），引用 GCN 29340/29342 为 0 篇；AstroSat CZTI 在线目录第 432 号确认无定位；SIMBAD 无记录；TNS 无本暴对应体 → 结论：GRB 210116A 无定位亦无确认对应体测光，本 PR 新增 0 行，既有 17 行全置 discard=y 留证。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-14"
+    }
+  },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
-      "name": "Dainotti+2024",
-      "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "bibtex": "@ARTICLE{2022JApA...43...11G,\n       author = {{Gupta}, Rahul and {Kumar}, Amit and {Pandey}, Shashi Bhushan and {Castro-Tirado}, A.~J. and {Ghosh}, Ankur and {Dimple} and {Hu}, Y.-D. and {Fern{\\'a}ndez-Garc{\\'\\i}a}, E. and {Caballero-Garc{\\'\\i}a}, M.~D. and {Castro-Tirado}, M. {\\'A}. and {Hedrosa}, R.~P. and {Hermelo}, I. and {Vico}, I. and {Misra}, Kuntal and {Kumar}, Brajesh and {Aryan}, Amar and {Tiwari}, Sugriva Nath},\n        title = \"{Revealing nature of GRB 210205A, ZTF21aaeyldq (AT2021any) and follow-up observations with the 4K{\\texttimes}4K CCD imager + 3.6m DOT}\",\n      journal = {Journal of Astrophysics and Astronomy},\n     keywords = {Gamma-ray burst: general{\\textemdash}gamma-ray burst: individual: GRB 210205A and ZTF21aaeyldq{\\textemdash}methods: data analysis{\\textemdash}telescope, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2022,\n        month = jun,\n       volume = {43},\n       number = {1},\n          eid = {11},\n        pages = {11},\n          doi = {10.1007/s12036-021-09794-4},\narchivePrefix = {arXiv},\n       eprint = {2111.11795},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2022JApA...43...11G},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Gupta+2022",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Revealing nature of GRB 210205A, ZTF21aaeyldq (AT2021any) and follow-up observations with the 4K×4K CCD imager + 3.6m DOT",
+      "url": "https://doi.org/10.1007/s12036-021-09794-4"
     }
   ],
   "host_galaxy": null
