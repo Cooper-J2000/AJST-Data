@@ -1,22 +1,25 @@
 {
   "transient_id": "GRB091029A",
-  "alias": [],
-  "ra": 60.183333,
-  "dec": -56.0,
-  "T0": "2009-10-29T03:53:22Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 091029",
+    "BAT 374210"
+  ],
+  "ra": 60.177583333,
+  "dec": -55.955555556,
+  "T0": "2009-10-29T03:53:22.595560Z",
+  "T0_ref": "GCN 10097（Swift/BAT trigger 374210：2009-10-29T03:53:22 UT）＋GCN 10103 精化分析整秒一致；亚秒按 §3.2「只差亚秒以触发仪器给出的亚秒值为准」直接改进 T0：external/swift_bat 目录 trigger_time=2009-10-29T03:53:22.595560Z（external/konus_wind 快照 03:53:22.596 互证；external/fermi_gbm 目录当日无本源触发条目，Swift 为唯一触发仪器；不写 T0_offset）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 2.75,
+  "redshift": 2.752,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 10100",
-  "comment": null,
+  "pos_error": 0.3,
+  "pos_ref": "Filgas+2012（A&A 546, A101, doi:10.1051/0004-6361/201219583）§2 GROND 对应体天测位 RA(J2000)=04:00:42.62, Dec(J2000)=-55:57:20.0（USNO-B 定标，astrometric uncertainty 0.3″）",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 10100（Chornock+2009，Gemini-South/GMOS afterglow 吸收线 Lya,CII,CIV,SiII,SiIV 共同 z=2.752）；Filgas+2012（A&A 546, A101, doi:10.1051/0004-6361/201219583）全文采用同值",
+  "comment": "审核 2026-12-13，Rusty-Harpoon@Zcode(A)，PR #1789。定位：原值 ra=60.183333, dec=-56.0（mpe_greiner 快照粗糙位，≈Swift/BAT onboard 口径 GCN 10097），pos_error/pos_ref 原为空；现按 §3.1 优先级①升级为 Filgas+2012（A&A 546, A101, doi:10.1051/0004-6361/201219583）§2 GROND 对应体天体测量位 RA(J2000)=04:00:42.62, Dec(J2000)=-55:57:20.0（USNO-B 参考场星定标，astrometric uncertainty 0.3″）→ ra=60.177583333, dec=-55.955555556，pos_error=0.3″；pos_error_confidence 留空（原文仅称 astrometric uncertainty，未标注置信水平，不沿用 XRT 90% 口径）；备查：XRT enhanced 60.17793,-55.95556（1.7″, 90%, GCN 10102）、UVOT 60.17745,-55.95557（0.55″, 90%, GCN 10108）、Stardome UCAC2 04:00:42.62,-55:57:20.2（0.18″, GCN 10137）、BAT ground 60.166,-55.954（1′, 90%, GCN 10103）。T0：原整秒 2009-10-29T03:53:22Z（GCN 10097，Swift/BAT trigger 374210）→ 2009-10-29T03:53:22.595560Z（§3.2「只差亚秒以触发仪器给出的亚秒值为准」直接改进 T0：external/swift_bat 目录 trigger_time 全值2009-10-29T03:53:22.595560Z；external/konus_wind 快照 03:53:22.596 互证；external/fermi_gbm 目录2009-10 无本源触发条目，Swift 为唯一触发仪器；GCN 10103 精化分析整秒一致；不写 T0_offset）；同日（2009-10-29）仅此一事件，无 bot ETL 时标错锚家族迹象；行级＝全表 635 行 time 与其余列不动、mjd := 新 T0+time（整体平移 δ=+0.595560 s），行数行序不变；167 行 10keV X 射线行（UKSSDC Burst Analyser，其 time 本以 BAT 触发为纪元）同样只动 mjd、source 恒空。红移：2.75 → 2.752（GCN 10100 Chornock+2009 Gemini/GMOS afterglow 吸收线 Lya/CII/CIV/SiII/SiIV；Filgas+2012 全文采用 z=2.752；swift_bat/swift_grb/uvot_grb 快照均 2.752）；redshift_type=spec。alias：GRB 091029（GCN 10097 subject 原文用名）；BAT 374210（external/swift_bat 与 external/konus_wind name_alt 官方目录名；GCN 10103 原文 trigger #374210）。sub_tag=lgrb：external/swift_bat 目录 t90=39.18±4.86 s（15–350 keV，按目录 t90 判 lgrb）；GCN 10103 原文 T90=39.2±5 s；Minaev+2020 分类 type II（params.grb_type）佐证。Gext_corr 处置：Dainotti2024;Filgas2012 块 269 行 n→y——Filgas2012 各测光表注 Corrected for Galactic foreground reddening（E(B−V)=0.016 Schlegel+1998，A_V=0.05），逐值断言 269/269 与原文表一致；其余保留行 n：GCN 10097/10098/10108 原文明示未做银消改正，GCN 10100/10104/10107/10111、Roming2017 noc-db、GCN 10137 全文检索无改正声明；被改 Filgas 行原 Gext_corr=n 时代的派生缓存列已按契约清空。mag_system：GCN10108 表 8 行＝Vega（既有 6 行补、基线漏收的 white/v 2 行本次补录并直接置值；原文 UVOT photometric system，引 Poole+2008）；GCN10111 J 行补 Vega（2MASS 定标惯例推定）、I 行留空（USNO-B1 非标准系统）；Filgas2012 块 AB（原文表注，JHK 由 2MASS Vega 转 AB）；Roming2017 noc-db V 行 Vega（UVOT 系统）；GCN10097/10100/10104/10107/10137 留空（USNO-B1/R1 定标或原文未声明）。去重（§3.4，X 射线行不参与）：GCN10097→GCN10108 white 91–240 s 精化行（同 FC 曝光 90–240/91–240 s，快速通报弃、保留精化值 20.22±0.13——该保留行本次补录入库）；Dainotti2024;10098×3→GCN10098（GCN 10098 初步值双转录；grbLC 两文件无 10098 块）；Dainotti2024;10107→GCN10107（grbLC source=10107 双转录）；Dainotti2024;10111×2→GCN10111（bot 已弃置，复核留证）；AlbertoCastroTirado×6→Filgas2012 BOOTES 行（grbLC source 双转录，值逐项相同）；GCN10104→Filgas2012 BOOTES 首行（同 24×60s 叠加，mid 差 8.6 s，USNO-B1 R2 18.5 vs AB 20.02 异定标系统取 VoR）；GCN10137×14→Filgas2012 Stardome 表（同 14 组 1800s 叠加，mid 逐点一致，R1 假设定标弃）；noc-db V 27 行与 GCN10108/Filgas2012 UVOT 表为不同 binning 的独立产品并存；UVOTGRB noc-db WHITE/U/B 115 行系归一化伪星等（FILTER≠NORM_TO=V、SCALE_FACT≠1.0）→ discard=y（待决③）；Dainotti2024;Oates 30 行来源不可溯源且与官方产品冲突（冲突起点 146.1 ks：23.2522@146.1 ks、23.7031@203.9 ks、23.5314@311.0 ks，与 Filgas2012 V 上限 >21.11@146.6/>21.77@204.3/>21.01@311.5 ks 同历元差 ≥2.14/1.93/2.52 mag、与 noc-db V 22.01@177.0/21.59@320.8 ks 近同历元差 1.24/1.95 mag，Oates 系统性偏暗；一审「1.2–2.7 mag」上端系 203.9 ks 值与 311.5 ks 上限的跨历元配对，非同历元）→ discard=y（待决③，判定不变）。新增 96 行：Filgas2012 UVOT 表 80 行（AB、表注银消已改正，其中 32 行上限）+ GCN 10137 Stardome 14 行（discard=y 同测重转引）+ GCN 10108 精化表补收 2 行（white 91–240 s→20.22±0.13、v 635–654 s→17.81±0.26，原文 8 行表基线只录 6 行，按窗口中点/半宽口径补录）。检索留证（2026-12-13）：仓内 gcn/archive 全文命中 12 篇（10097/10098/10099/10100/10102/10103/10104/10106/10107/10108/10111/10137）逐篇读文，其中含光学/NIR 数值者 8 篇（10097/10098/10100/10104/10107/10108/10111/10137），10099 无数值、10102/10103 仅定位/高能、10106 仅 X 射线；external/rssgrbag 0 行、external/grbsn_webtool 无本源事件；GCN 站与仓内同集；ADS/SciX 无 API 凭据未直接检索（audit/unverified.tsv 通道级行已登记，不据此作「无文献」结论）；UVOTGRB HLSP（Roming+2017，MAST）noc-db/image-event-3db/grb-cat 三件已取并与本源行逐值对账。Filgas+2012 VoR 未通读：aanda.org 整站 DataDome 反爬（curl 拦截页）、CDS/VizieR 主站与镜像不可达（超时/Page unavailable），按 §3.3 三方交叉（arXiv:1209.4658v1 全文表逐值 + Crossref 题录 A&A 546, A101 + 出版社页面不可达记录）处理并登记 audit/unverified.tsv（status=substituted）。X 射线时间轴：167 行 10keV（UKSSDC Burst Analyser）按契约不审核不改值，仅 mjd 随 T0 平移（保 time、重算 mjd 分支——BA time 本以 BAT 触发为纪元），source 恒空，行数行序不变；本地逐行断言 |mjd−(T0+time)|<1e-3 s 全表通过。articles[]：新增 Roming+2017（UVOTGRB noc-db 对账依据，source=Rusty-Harpoon@Zcode(A)）；其余 5 条（Dainotti+2024=lc 入库路径、Filgas+2012=测光/定位/红移、Tsvetkova+2021=params konus 量、Guidorzi+2024=params variability、Minaev+2020=params grb_type/sub_tag）均为实际使用的研究文章，source=bot 短标记不变；GCN 通告 0 条。",
   "sub_tag": [
     "lgrb"
   ],
@@ -92,7 +95,12 @@
         "v": 0.119
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [
     {
@@ -129,6 +137,13 @@
       "source": "bot",
       "title": "GRB 091029: At the limit of the fireball scenario",
       "url": "https://ui.adsabs.harvard.edu/abs/2012arXiv12094658F/abstract"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {P. W. A. Roming and T. S. Koch and S. R. Oates and B. L. Porterfield and A. J. Bayless and A. A. Breeveld and C. Gronwall and N. P. M. Kuin and M. J. Page and M. de Pasquale and M. H. Siegel and C. A. Swenson and J. M. Tobler},\n       title = {A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution},\n       journal = {The Astrophysical Journal Supplement Series},\n       year = {2017},\n       volume = {228},\n       pages = {13},\n       doi = {10.3847/1538-4365/228/2/13},\n       eprint = {1701.03713},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2017ApJS..228...13R/abstract},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
