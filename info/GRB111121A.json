@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB111121A",
-  "alias": [],
-  "ra": 154.746,
-  "dec": -46.67,
-  "T0": "2011-11-21T16:26:24Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 111121A",
+    "BAT 508161"
+  ],
+  "ra": 154.76137,
+  "dec": -46.67064,
+  "T0": "2011-11-21T16:26:24.635300Z",
+  "T0_ref": "GCN 12578/12581（Swift/BAT trigger 508161：2011-11-21T16:26:24 UT，整秒精度）；亚秒按 §3.2「只差亚秒以触发仪器给出的亚秒值为准」直接改进 T0：external/swift_bat 目录 trigger_time=2011-11-21T16:26:24.635300Z（不写 T0_offset）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +19,32 @@
   "pos_ref": "GCN 12579",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-13，Rusty-Harpoon@Zcode(A)，PR #1810。①定位：原 ra/dec=154.746,-46.67 为 Swift/BAT 地面位（GCN 12581，1.1′，radius 90% containment），而 pos_error=1.8″/pos_ref=GCN 12579 系 Swift-XRT enhanced 口径，坐标与误差原来不一致；现按 §3.1 优先级②统一为 XRT enhanced RA(J2000)=154.76137, Dec(J2000)=-46.67064（1.8″，radius 90% confidence，GCN 12579），pos_error_confidence=90（沿 XRT enhanced 原口径）；备查：UKSSDC xrt_positions 在线页（取数 2026-12-13）已精化为 154.76120,-46.67077 ±1.5″（90%，UVOT 场天测改正）；GCN 12583 Magellan/Megacam 报 XRT 圈南缘暗源 10:19:02.7,-46:40:15.6（~0.5″/坐标，USNO-B 定标），但性质不明（亮星衍射尖峰旁、原文自注无法区分延展/点源），且 Greiner+2024 分节 Notes 明确该暗源未被 GROND 确认（不探测、无变暗证据）——无已发表文献的光学对应体确定位，故不采用优先级①、不建 host_galaxy（候选宿主按 §3.10 不建立）。②T0：原 2011-11-21T16:26:24Z（整秒）即本源 Swift/BAT 触发时刻（trigger 508161，GCN 12578/12581 同值），非同日另一事件触发（swift_bat 快照 2011-11-21 仅此 1 个触发；bot ETL 时标家族逐项排查通过）；亚秒按 §3.2「只差亚秒以触发仪器给出的亚秒值为准」直接改进 T0：external/swift_bat 目录 trigger_time=2011-11-21T16:26:24.635300Z（不写 T0_offset）；行级=全表 time 与其余列不动、mjd:=T0+time 平移 δ=+0.6353 s（113 行 X 射线 keV 行同样只动 mjd、source 恒空），行数行序不变；备查：Konus-Wind 触发 16:26:22.640（GCN 12585）、Suzaku WAM 16:26:24.488（GCN 12607）均为各自仪器触发时刻而非 BAT 触发，无 |offset|>1 s 的真实爆发时刻偏移证据（GCN 12581 初始脉冲起于 T−0.3 s）。③红移：无（保持 null；Fong+2015 表 1 z 列空，8 篇 GCN 均无红移测量/上限）。④分类：sub_tag=sgrb——研究文章分类优先（§3.9）：Fong+2015 短暴样本（判据 T90≲2 s，表 1 本源 T90=0.45 s）与 Greiner+2024 allgrbs 分类 S 同证；GCN 12578 亦称 short hard burst；备查：swift_bat 目录 t90=113.332±20.42 s（15-350 keV）与 GCN 12581 T90=119±16 s 含延展发射，初始脉冲 T90≈0.45-0.6 s（GCN 12607 WAM T90≈0.45 s）；按研究文章分类判 sgrb，目录 t90 不作判据。⑤别名：GRB 111121A（GCN 12578 原文用名，Swift 系通告统一写法；external/swift_bat name）；BAT 508161（external/swift_bat name_alt，Swift BAT 官方目录触发号别名）。⑥测光检索（2026-12-13）：仓内 gcn/archive 全文检索 111121A/508161 共 8 篇（12578/12579/12581/12582/12583/12584/12585/12607）：12584 UVOT 上限 9 行（7 个 coadd 行已修、white_FC 新增、u_FC 为子集且同限值不另立行）；12583 Megacam 暗源无星等数值不入库；12585/12607 为 prompt 观测无余辉测光；external/rssgrbag（Chandra & Frail 2012）0 行、external/grbsn_webtool 无此源；Fong+2015（VoR IOP HTML + arXiv v1 TeX 实取，两版一致）表 7 本源无行、表 8 This work 射电上限 1 行已入库；Greiner+2024（A&A VoR 被 DataDome 拦截、CDS 机读表三路不可达，arXiv v1 TeX 实取）表 2 本源 1 行拆 7 波段上限已入库；ADS/SciX API 无凭据实测 401（search-limited，audit/unverified.tsv 已登记），以通用 web 检索补位（仅 Gibson+2017/Chen+2023/Lien+2016 等模型/目录类命中，无新测光）；TNS 不适用（GRB 类）。共补 9 行（white_FC + GROND 7 + VLA 1）。",
+  "sub_tag": [
+    "sgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
+  },
+  "articles": [
+    {
+      "name": "Fong+2015",
+      "url": "https://doi.org/10.1088/0004-637X/815/2/102",
+      "title": "A Decade of Short-duration Gamma-ray Burst Broad-band Afterglows: Energetics, Circumburst Densities, and Jet Opening Angles",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND GRB sample: I. Overview and Statistics",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
