@@ -1,26 +1,58 @@
 {
   "transient_id": "GRB060901",
-  "alias": [],
-  "ra": 287.15758,
-  "dec": -6.63957,
+  "alias": [
+    "GRB 060901"
+  ],
+  "ra": 287.157625,
+  "dec": -6.63525,
   "T0": "2006-09-01T18:44:00Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 5491",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/BAT",
+  "Trigger_Instrument": "INTEGRAL/IBAS",
   "redshift": 2.0,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 5495",
-  "redshift_type": null,
-  "redshift_ref": "catalog:swift_grb",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 2.2,
+  "pos_ref": "catalog:swift_grb（Swift/XRT enhanced，2.2″ 90% containment）",
+  "redshift_type": "est",
+  "redshift_ref": "GCN 5499",
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-13，PR #1825）。bot 原值：Trigger_Instrument=Swift/BAT、ra=287.15758/dec=-6.63957（GCN 5491 INTEGRAL 精化位）、pos_ref=GCN 5495、T0_ref=null、redshift_type=null、redshift_ref=catalog:swift_grb、sub_tag=[]、alias=[]、extra_data=null；本源由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。\n身份与触发仪器：本暴系 INTEGRAL/IBAS 触发（GCN 5491：IBIS/ISGRI 数据 2006-09-01 18:44:00 UT 探测、持续约 20 s、精化坐标误差 2.5′），Swift 仅为 XRT/UVOT ToO 观测（XRT 22:30 UT 起 GCN 5494、UVOT 22:33:37 起 GCN 5500），BAT 未触发（swift_bat 快照无该源）→ Trigger_Instrument 由 Swift/BAT 改 INTEGRAL/IBAS；swift_grb 快照 target_id=20039、uvot_grb 快照 DISC_BY=INTEGRAL 同证。\nT0=2006-09-01T18:44:00Z 未改：即触发时刻（GCN 5491，整秒照录＝原文精度）；仓内 swift_grb/uvot_grb/swiftgrbba 快照 trigger_time 同值（uvot_grb TRIGTIME MET=178829040.000 s＝18:44:00）；仓内无 INTEGRAL 官方目录快照、swift_bat 目录无该触发，无亚秒可照录 → 按①级触发仪器通告原值，T0_ref 填 GCN 5491。Konus-Wind 独立触发于 T0=67439.385 s UT＝18:43:59.385（GCN 5498），早 0.615 s——系另一台触发仪器自身触发时刻、非同一锚的亚秒精度，不据此改 T0、亦不写 T0_offset（<1 s）；T0 未变故全表 mjd=T0+time 自洽不变、X 射线 7 行零改动。\n定位：改用 Swift-XRT 增强位 ra=287.157625、dec=-6.63525（pos_error=2.2″、pos_error_confidence=90，XRT 90% containment 口径）。来源：external/swift_grb（HEASARC swiftgrb 快照）ra=287.157625/dec=-6.63525；external/swiftgrbba xrt_ra=287.15762/xrt_dec=-6.63525、xrt_error_radius=2.2″ 同值互证；external/uvot_grb POS_ERR=2.2、POS_REF=SGA。链条：GCN 5494 初位（287.15825/-6.635511，4.9″ 90%）→ GCN 5496 精化（287.158042/-6.635583，4.3″ 90%）→ UKSSDC 增强位。旧值（INTEGRAL GCN 5491 位 287.15758/-6.63957，2.5′＝150″）留此备查；bot pos_ref=GCN 5495（SMARTS 观测通告、非定位通告）已改 catalog:swift_grb。在线 UKSSDC xrt_positions 页（2026-12-13 取）给 19:08:37.82/-06:38:08.3（2.8″ enhanced）＝287.157583/-6.635639，与快照差约 1.4″（赤纬向 1.40″、赤经向 0.15″），按契约以仓内快照为准。GCN 6188 候选光学余辉位 19:08:37.9/-06:38:07.4（287.157917/-6.635389，保守天测误差 0.4″，tentative 证认、未见正式发表），距采用位约 1.1″——不满足 §3.1 ①级（VoR/arXiv 出版物）故不入字段、留此备查。\n红移：2.0±0.5 系 Pelangeon & Atteia 伪红移 pz（GCN 5499，由 Konus-Wind 谱参数推算，非实测）→ redshift_type 改 est、redshift_ref 改 GCN 5499（原 redshift_ref=catalog:swift_grb，该表红移字段即引自 GCN 5499 且 type 标 G＝guess）。\n分类：sub_tag=lgrb（GCN 5491 标题与正文 long GRB、持续约 20 s；GCN 5498 Konus-Wind「The long GRB 060901」单峰约 8 s＋弱尾至 T-T0 约 15 s；Higgins+2017 表 A1 T90=16 s〔IBAS 页值〕；uvot_grb 快照 t90=20.0〔T90_REF=GCN5491〕——均 >2 s，按通告分类与目录 t90 判 lgrb）。\n瞬时量备查：GCN 5493（ISGRI 遥测饱和、下限）峰值流量≥6.6 ph/cm²/s、20-200 keV 积分流量≥3.5e-6 erg/cm²；GCN 5498 Konus-Wind（20 keV-2 MeV，90% c.l.）总流量 1.51(+0.14/-0.19)e-5 erg/cm²、256 ms 峰值 3.06(+0.54/-0.61)e-6 erg/cm²/s（T-T0=2.496 s）、Ep=191(-30/+40) keV；Bošnjak+2014（A&A 561, A25 表 2）截断幂律 alpha=-1.11(+0.06/-0.05)、E0=265(+71/-49) keV、fluence=62.2(+3.5/-5.9)e-7 erg/cm²（20-200 keV）；Higgins+2017 表 A1 同 fluence 值、11 h X 射线流量 1.2e-12 erg/cm²/s。\nalias「GRB 060901」＝GCN 5491 标题原文用名（GCN 5491 GRB 060901: a long GRB detected by INTEGRAL）。\n测光检索（2026-12-13）：仓内 gcn/archive 46,198 篇全文检索「060901」命中 12 篇（GCN 5491-5501、6188，逐篇打开核对），其中含测光/上限 5 篇（5492 Watcher、5495/5497 SMARTS、5500 UVOT、5501/6188 DFOSC）；external/rssgrbag lightcurve.jsonl 0 行、grbsn_webtool SourceData 无该事件、swift_bat/heasarc_grbcat/konus_wind 快照无该源；mpe_greiner 有该源条目但 trigger_time 为空（无触发时刻可引）；arXiv API 摘要检索「GRB 060901」0 篇；外网检索命中并实际打开 3 篇样本文献——Melandri+2008（VoR PDF 自 IOP 取得，表 3「Upper Limit Parameters」给 RoboNet-1.0 LT/FTN/FTS 本暴 R 上限 2 值→已入库；arXiv:0804.0811 同值）、Bošnjak+2014（arXiv:1309.3174 PDF，仅 prompt 谱参数）、Higgins+2017（MNRAS 470, 314 OA 全文，仅 prompt/目录量）；Vianello+2009/Nava+2008 等其余命中未含本暴测光表（A&A/OUP 匿名访问 403 未通读，按可及性如实记录）；ADS/SciX API 无 token（scixplorer API 返回 202 空响应，尝试记录如实）；GCN 6188 所附 OT 页 staff.science.uva.nl/~kwrsema/grb060901/ 现已 404。结论：本暴无任何已发表测光表，测光/上限全部来自 GCN 与 Melandri+2008 表 2；本 PR 补 9 行（UVOT 6 行上限、RoboNet 2 行上限、GCN 6188 OT 检测 1 行）、改 5 行（Watcher/DFOSC 叠加限时间轴与望远镜字段、ANDICAM 3 行 time_err 与定标），未删行、X 射线 7 行零改动；GCN 5495 的 J 台疑似源经 GCN 5497 证实为伪检出、不入库。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
+  },
+  "articles": [
+    {
+      "name": "Bosnjak+2014",
+      "url": "https://doi.org/10.1051/0004-6361/201322256",
+      "title": "The spectral catalogue of INTEGRAL gamma-ray bursts: results of the joint IBIS/SPI spectra analysis",
+      "bibtex": "@ARTICLE{2014A&A...561A..25B,\n  author = {{Bo{\\v s}njak}, {\\v Z}. and {G{\\\"o}tz}, D. and Bouchet, L. and Schanne, S. and Cordier, B.},\n  title = {The spectral catalogue of INTEGRAL gamma-ray bursts: results of the joint IBIS/SPI spectra analysis},\n  journal = {Astronomy \\& Astrophysics},\n  year = 2014,\n  volume = 561,\n  eid = {A25},\n  pages = {A25},\n  doi = {10.1051/0004-6361/201322256},\n  eprint = {1309.3174},\n  archivePrefix = {arXiv}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Melandri+2008",
+      "url": "https://doi.org/10.1086/591243",
+      "title": "The Early-time Optical Properties of Gamma-Ray Burst Afterglows",
+      "bibtex": "@ARTICLE{2008ApJ...686.1209M,\n  author = {{Melandri}, A. and {Mundell}, C. G. and {Kobayashi}, S. and {Guidorzi}, C. and {Gomboc}, A. and {Steele}, I. A. and {Smith}, R. J. and {Bersier}, D. and {Mottram}, C. J. and {Carter}, D. and {Bode}, M. F. and {O{\\textquoteright}Brien}, P. T. and {Tanvir}, N. R. and {Rol}, E. and {Chapman}, R.},\n  title = {The Early-time Optical Properties of Gamma-Ray Burst Afterglows},\n  journal = {The Astrophysical Journal},\n  year = 2008,\n  volume = 686,\n  pages = {1209-1230},\n  doi = {10.1086/591243},\n  eprint = {0804.0811},\n  archivePrefix = {arXiv}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Higgins+2017",
+      "url": "https://doi.org/10.1093/mnras/stx1163",
+      "title": "Investigating the nature of the INTEGRAL gamma-ray bursts and sub-threshold triggers with Swift follow-up",
+      "bibtex": "@ARTICLE{2017MNRAS.470..314H,\n  author = {{Higgins}, A. B. and {Starling}, R. L. C. and {G{\\\"o}tz}, D. and {Mereghetti}, S. and {Wiersema}, K. and {Maccarone}, T. and {Osborne}, J. P. and {Tanvir}, N. R. and {O{\\textquoteright}Brien}, P. T. and {Bird}, A. J. and {Rowlinson}, A. and {Gehrels}, N.},\n  title = {Investigating the nature of the INTEGRAL gamma-ray bursts and sub-threshold triggers with Swift follow-up},\n  journal = {Monthly Notices of the Royal Astronomical Society},\n  year = 2017,\n  volume = 470,\n  pages = {314-323},\n  doi = {10.1093/mnras/stx1163}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
