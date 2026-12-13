@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB210210A",
-  "alias": [],
-  "ra": 262.8125,
-  "dec": 14.65,
-  "T0": "2021-02-10T02:00:27.920000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 210210A",
+    "BAT 1031728",
+    "MASTER OT J173104.99+143945.9"
+  ],
+  "ra": 262.77041,
+  "dec": 14.66257,
+  "T0": "2021-02-10T02:00:27.919820Z",
+  "T0_ref": "GCN 29444（Swift/BAT trigger 1031728：2021-02-10T02:00:27 UT）；GCN 29517 原文 T0(BAT)=02:00:27.920 UT、external/swiftgrbba 目录 2021-02-10T02:00:27.000Z 互证；亚秒按 §3.2「只差亚秒以触发仪器给出的亚秒值为准」直接改进 T0：external/swift_bat 目录 trigger_time=2021-02-10T02:00:27.919820Z（原库值 2021-02-10T02:00:27.920000Z，δ=-0.000180 s，亚秒差异不写 T0_offset）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -13,15 +17,15 @@
     "grb"
   ],
   "pos_error": 1.7,
-  "pos_ref": "GCN 29448",
-  "redshift_type": null,
+  "pos_ref": "GCN 29448（Swift-XRT enhanced，radius 1.7 arcsec 90% confidence）",
+  "redshift_type": "spec",
   "redshift_ref": "GCN 29450",
-  "comment": null,
+  "comment": "审核 2026-12-11，Rusty-Harpoon@Zcode(A)，PR #1705。定位：原值 ra=262.8125, dec=14.65（Swift/BAT onboard 位，GCN 29444 的 17h31m15s +14d39m 圆整，3′ 90% 口径）却挂 pos_error=1.7″（XRT enhanced 口径），坐标与误差不一致（#1499 同款缺陷）；现按 §3.1 优先级②统一取 GCN 29448 Swift-XRT enhanced 位 RA(J2000)=17:31:04.90 Dec(J2000)=+14:39:45.2（262.77041, +14.66257，1.7″ radius，90% confidence，XRT-UVOT 对齐+USNO-B1 匹配），pos_error_confidence=90（原文口径）；备查：GCN 29457 UVOT preliminary 位 262.77088, +14.66290（0.42″ 90%，与 XRT enhanced 位实算相距 2.02″，通告级暂不换用；external/swiftgrbba 内嵌 xrt 位 262.77033, +14.66253 距 XRT enhanced 位 0.31″）；BAT refined 位 262.764, 14.657（GCN 29467，1′ 90%）。T0=2021-02-10T02:00:27.919820Z 为本源 Swift/BAT 触发时刻（trigger 1031728），GCN 29444 原文 02:00:27 UT、GCN 29517 原文 T0(BAT)=02:00:27.920 UT、external/swiftgrbba 02:00:27.000Z 互证；亚秒按 §3.2 直接改进 T0（external/swift_bat 目录 trigger_time=2021-02-10T02:00:27.919820Z，原库值 27.920000，δ=-0.000180 s，不写 T0_offset）；全表 88 行 mjd 相应按新 T0 重算（time 与其余列不动、行序不变，mjd=T0+time 重新自洽）；本源 lc 无 X 射线 keV 行。同日他事件排查：GRB210210B 为 Fermi/GBM 触发（17:07:07.657 UT，external/fermi_gbm bn210210713，GCN 29462），IceCube-210210A 事件 11:53:55.65 UT（GCN 29454），均与本 T0 及原库行级时刻无混淆。红移：z=0.715 为 GCN 29450 OSIRIS/GTC 光谱（FeII/MgII/MgI 吸收线系+OII 发射），redshift_type=spec。sub_tag=lgrb：external/swift_bat 目录 t90=6.604±0.589 s（15-350 keV，>2 s，按目录 t90 判 lgrb）；GCN 29467 原文 T90=6.60±0.59 s、GCN 29517 原文 The long GRB 210210A、Gupta+2025 同分类（intermediate-luminosity long GRB）。alias：GRB 210210A（GCN 29444 subject 原文用名）；BAT 1031728（external/swift_bat name_alt 官方目录名）；MASTER OT J173104.99+143945.9（GCN 29447 原文用名）。lc 逐行核对（原库 23 行，无 keV 行，审核后 88 行）：UVOT 8 行（经 grbLC/Dainotti+2024 转引）逐值核对 GCN 29457 一致，补 Exp/2 半宽、reference 改指原通告；GCN 29444 FC onboard 估计 17.06 行原 time=84.08 无原文依据（原 mjd=59255.08462962963 恰为 T0+84.08 s（02:01:52.0 UT），与旧 T0 完全自洽、无 mjd 异常），按 GCN 29444 FC 起止（自 T0+85 s 起 150 s）重算中点 160 s；同一 FC 精化值 16.04±0.03 行并存（§3.4 非同值重复）；MASTER 2 上限行（GCN 29445）补 Expt/2=90 s、mag_system 置空（原文未声明）、P\\ 偏振片无滤光片口径记 G；FRAM/GTC/LCO/CAFOS 四组中 GCN 行与 Dainotti+2024 转引行为同测重转引：保留 GCN 行并把其时间语义改至原文口径（FRAM Tmid=6792 s、GTC 中点 15247.43 s、LCO 窗口中点 35162.08 s+半宽 930 s、CAFOS 100860.08 s 与 270368.15 s），5 行 Dainotti 转引置 discard=y 并注重复对象；uvot-b/v 与 LCO I 的 discard=y 承 grbLC 原表 flag（yes/X/Z、yes/X/Y），保留。新增 Gupta+2025（RMxAC 59, 115, 2025, doi:10.22201/ia.14052059p.2025.59.21；VoR PDF 实取于 CSIC 机构库并与 arXiv v2 表逐行互证）Table 1 共 65 行：UVOT 7 滤片 64 行（white 12/b 8/u 10/v 8/uvw1 9/uvw2 9/uvm2 8，其中上限 32 行）+DFOT R>21.8 上限 1 行；该表为作者自行 HEASOFT 重测（Present work），与 GCN 29457 同曝光的 8 行属独立重测、数值不同（§3.4 非同值重复）并存；Gupta+2025 Table 1 尾部 6 行 GCN R 波段汇编（0.0674-3.1294 d）与库内 GCN 行同测且历元口径粗于原文，不再另收。全表 Gext_corr=n：GCN 29444/29457/29459/29488 明文未做银消改正，GCN 29445/29450/29469/29476/29502 全文无改正声明，Gupta+2025 Table 1 明文 not corrected for galactic or host galaxy extinction（E(B-V)=0.097 Schlegel+1998）。星等系统：UVOT=Vega（GCN 29457 引 Breeveld+2011）；FRAM=Vega（GCN 29469 原文标注）；GTC r'=AB（GCN 29450 原文标注）；CAFOS Rc 按 GCN 29476/29502 原文「transforming back to AB magnitudes」记 AB（grbLC 同批 29476 行记 AB、29502 行记 Lupton、bot 记 Vega——原文表述歧义，行注备查）；MASTER/LCO/DFOT 原文未声明系统，置空（bot 记 Vega 无出处已清）。检索留证（2026-12-11）：仓内 gcn/archive（46,198 篇）检索 210210A/1031728（正文+subject）合计命中 26 份＝正文命中 24 篇（本源 GRB 通告 14 篇逐篇读文：29444/29445/29448/29450/29452/29457/29459/29467/29469/29476/29481/29488/29502/29517，含测光值 9 篇全部已入库或本 PR 收入；9 篇 IceCube-210210A 同日中微子事件（另一源）：29461/29463/29464/29473/29475/29480/29493/29501/29519；1 篇 GCN 30200 正文笔误提及，实为 GRB 210610A）+ subject-only 2 篇（GCN 29447——本源 MASTER 通告、正文将本源误写作 GRB 200210A；GCN 29454——IceCube 通告、正文日期写作 21/02/10）；external/rssgrbag 140 行 0 命中、external/grbsn_webtool 无本源事件；ADS/SciX API 无凭据 HTTP 401（Web 检索补位：命中 Gupta+2025 与 Dainotti+2024，均已实际核对），登记 audit/unverified.tsv search-limited；TNS 无凭据 403 且 15 篇 GCN 均未出现 TNS 名（不登记 TNS 别名）。Dainotti+2024 VoR（MNRAS 533, 4023）未通读（OUP 整站反爬壳页 403，2026-12-11 实测同 PR #1500；CDS VizieR 无 J/MNRAS/533/4023 目录），以作者官方 grbLC 数据仓库（SLAC-Gamma-Rays/grbLC）210210A_mag.txt 全 17 行为转引核对载体并登记 audit/unverified.tsv substituted；本源数据全部逐值核对至 GCN 原文与 Gupta+2025 VoR。articles[]：Dainotti+2024 更新为 VoR（MNRAS 533, 4023, doi:10.1093/mnras/stae1484，Crossref 题录确认）；新增 Gupta+2025。X 射线：Gupta+2025 的 XRT 分析与 GCN 29452 数据属 X 射线，暂不处理。宿主：GCN 29502 拟合 host 贡献 m_h=23.19±0.27（AB）为测光拟合值、无坐标，按 §3.10 不建 host_galaxy。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -47,15 +51,27 @@
         "v": 3.850728862973761
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution},\n       journal = {Monthly Notices of the Royal Astronomical Society},\n       year = {2024},\n       volume = {533},\n       pages = {4023-4043},\n       doi = {10.1093/mnras/stae1484},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D/abstract},\n}",
       "name": "Dainotti+2024",
       "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "title": "An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution",
+      "url": "https://doi.org/10.1093/mnras/stae1484"
+    },
+    {
+      "name": "Gupta+2025",
+      "url": "https://doi.org/10.22201/ia.14052059p.2025.59.21",
+      "title": "An Intermediate Luminosity GRB 210210A: The early onset of the external forward shock in the X-ray?",
+      "bibtex": "@ARTICLE{2025RMxAC..59..115G,\n       author = {R. Gupta and A. K. Ror and S. B. Pandey and J. Racusin and M. J. Moss and A. Aryan and N. Klingler and A. J. Castro-Tirado},\n       title = {An Intermediate Luminosity GRB 210210A: The early onset of the external forward shock in the X-ray?},\n       journal = {Revista Mexicana de Astronomia y Astrofisica Conference Series},\n       year = {2025},\n       volume = {59},\n       pages = {115-131},\n       doi = {10.22201/ia.14052059p.2025.59.21},\n       eprint = {2409.04871},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2025RMxAC..59..115G/abstract},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
