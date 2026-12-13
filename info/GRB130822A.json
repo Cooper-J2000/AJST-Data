@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB130822A",
-  "alias": [],
-  "ra": 27.94,
-  "dec": -3.219,
-  "T0": "2013-08-22T15:54:17Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 130822A",
+    "BAT 567163",
+    "GRB 130822AS"
+  ],
+  "ra": 27.92196,
+  "dec": -3.20879,
+  "T0": "2013-08-22T15:54:17.270440Z",
+  "T0_ref": "external/swift_bat 目录 trigger_time=2013-08-22T15:54:17.270440Z（trigger 567163）；GCN 15112 仅整秒 15:54:17Z（external/swiftgrbba 快照同为 15:54:17.000Z）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,45 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 2.6,
-  "pos_ref": "GCN 15117",
-  "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 3.8,
+  "pos_ref": "external/swift_xrt_live（UKSSDC Swift-XRT Catalogue，2026-07-21 快照）astrometrically corrected 位",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Fong et al. 2022（BRIGHT I，ApJ 940，56；DOI 10.3847/1538-4357/ac91d0）表 2 宿主 G1 光谱红移 z=0.154±0.001（Silver 级关联）；备查：GCN 15178（Wiersema+，WHT/Gemini 光谱）z=0.154、catalog:mpe_greiner 记 0.154",
+  "comment": "Swift 短暴（BAT trigger 567163）。定位取 UKSSDC Swift-XRT Catalogue（external/swift_xrt_live，2026-07-21 快照）astrometrically corrected 位：RA=27.92196 Dec=−3.20879、误差 3.8 arcsec（目录文档声明全部误差为 90% 置信水平 → pos_error_confidence=90）；备查：GCN 15117 enhanced 位 27.92181 −3.20865、2.6″（90%，仅 465 s PC+1 UVOT 图）、GCN 15112 BAT onboard 位 27.940 −3.219、3′（90%）——原库 ra/dec=27.94 −3.219 即 BAT onboard 位，却配 GCN 15117 的 2.6″ 口径，坐标与误差口径来源错配，旧值留此备查。T0 由 GCN 15112 整秒 15:54:17Z 改为触发仪器目录亚秒值：external/swift_bat 目录 trigger_time=2013-08-22T15:54:17.270440Z（trigger 567163；δ=+0.270440 s；external/swiftgrbba 快照与 GCN 15112 同为整秒 15:54:17.000Z）。全表 19 行按新 T0 重算 mjd=T0+time，其中 1 行 10keV X 射线行只平移 time（140.331→140.06056 s）、mjd 与其余列不动、source 保持空。红移 z=0.154 归属宿主候选 G1（redshift_type 改 spec-host、redshift_ref 改 Fong+2022；原 redshift_ref=catalog:mpe_greiner 记 0.154 一致）：GCN 15178（Wiersema+）WHT/ACAM+Gemini/GMOS 光谱 G1（SDSS DR10 01:51:42.66 −03:12:25.48）z=0.154（G 带/Mg b/Fe 4668/Ca II 吸收+Hβ 发射共同红移），G2（01:51:41.09 −03:11:07.47）z=0.045，两星系均「低偶合概率」候选（offset 58/72 kpc）；Fong+2022（BRIGHT I，ApJ 940，56）表 2 采 G1 为关联宿主（01:51:42.708 −03:12:25.447，z=0.154±0.001，r=18.248±0.063 AB，Pcc=0.086，Silver 级关联≲10% 假阳，LBT/MODS 3×600 s 谱 [O II]/Hβ/Hα，表 3；z 与 O'Connor+2022 一致〔据 Fong+2022 自述〕），表 4 XRT 位角偏 22.32″±1.82″=60.09±4.90 kpc；Ricci+2021 表 3 仍以 † 标 130822A z=0.154 为「不确定宿主证认」。按仓内先例（GRB070809/GRB130515A：Fong+2022 Silver 级关联不导入 host_galaxy），本源 Silver 级候选不建 host_galaxy，候选依据见本段（待决①）。sub_tag=sgrb：按 external/swift_bat 目录 t90=0.04399997±0.01131373 s（15-350 keV）判 sgrb（GCN 15116 原文 T90=0.04±0.01 s；GCN 15126 谱滞后 2.6 ms 与零一致、无延展辐射证据；Fong+2022 表 B1 分类 SGRB、T90=0.04 s）。别名出处：GCN 15112 原文用名 GRB 130822A（trigger=567163）；external/swift_bat 目录 name_alt：BAT 567163；external/mpe_greiner 目录 name_alt：GRB 130822AS。测光检索（2026-12-12）：仓内 gcn/archive 全文命中 12 篇（15112、15114、15116、15117、15118、15119、15120、15121、15122、15126、15137、15178，其中 15112/15114/15118/15119/15121/15122/15137 含光学/NIR/射电上限）、external/rssgrbag 与 external/grbsn_webtool 无记录；GCN 站与 archive 同源；SciX 检索「GRB 130822A」命中 12 条（全为 GCN）＋body/keyword「130822A」命中 14 条，研究文献逐篇核：Fong+2015（ApJ 815，102，VoR 已实取）表 7/8 为 GCN 15121/15122 转引（光学行 Ref=Cenko et al. 2013a；射电行 δt=15.9 写在 dy 列、5.8 GHz、<30 μJy，与 GCN 15122「15.9 hr、<30 μJy」同值同频同组（Fong/Zauderer/Berger），判为同一观测的单位误植（hr→dy），不另增行，见待决②）；Fong+2022（宿主/红移，上文）；Ricci+2021（MNRAS 500，1708，arXiv v2）表 3 新增 2 条带时间锚射电上限：ATCA 2.1 GHz <90 μJy @799 d（观测日期 2015-10-30）、VLA 6.0 GHz <9 μJy @1963 d（观测日期 2019-01-06），已入库；Rossi+2021（ApJ 916，89）附录表仅转引 Gemini i'>24.5@0.88 d；O'Connor+2022/Burns+2016/Kagawa+2015（ApJ 811,4）/Kagawa+2019（ApJ 877,147）为宿主/X 射线/gamma 样本文献，无可用光学/射电测光；TNS 不适用（GRB 类，非 AT/SN/CV）→ 新增 11 行。lc 8→19 行（X 射线 1 行仅 time 随 δ 平移；旧 uvot-u 快报行 discard）：UVOT 8 行按 GCN 15118 上限表窗口（T_start–T_stop）中点/半窗宽改 time/time_err（原库 uvot-u 行误用 T_start 且无 time_err）；GCN 15112 u 快报 19.2 与 GCN 15118 u_FC >20.7 为同一 FC 曝光（快报值被精化值取代）→ discard=y；Weihai/AZT-8/SANTEL/AS-32/VLA/Gemini 6 行原库 time 均为观测起点（或起点整秒锚）且无 time_err，分别重锚：Weihai 起点 17:05:49 UT+半窗 750 s（3×500 s 叠积）、AZT-8/SANTEL/AS-32 取 GCN 15137 自给 mid 列 0.28000/0.30332/0.36513 d（与 start+半曝差约 188/1217/785 s，系原文含机时开销的自算中点，取原文）、VLA 5.8 GHz 取 15.9 hr 起点+1 hr 窗中点（原文另一锚 Aug 23.33 UT↔57655 s 与 15.9 hr↔57240 s 互差 ~415 s，取 0.1 h 精度且被原文两处引用的 15.9 hr）、Gemini 起点 12:56 UT+300 s（600 s 总积分）；WHT r=21.9（GCN 15119，20×50 s，δt=0.365 d 起点中点语义未明、按观测历元口径、time_err=半总曝光 500 s）与 Ricci+2021 2 行为新入库上限。原库 comment（bot 导入记录，留档）：由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)——1 行 10keV 行 reference 仍为该来源。",
+  "sub_tag": [
+    "sgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-12"
+    }
+  },
+  "articles": [
+    {
+      "name": "Fong+2015",
+      "url": "https://doi.org/10.1088/0004-637X/815/2/102",
+      "title": "A Decade of Short-Duration Gamma-Ray Burst Broadband Afterglows: Energetics, Circumburst Densities, and Jet Opening Angles",
+      "bibtex": "@ARTICLE{fong2015,\n  author = {Fong, W. and Berger, E. and Margutti, R. and Zauderer, B. A.},\n  title = {A Decade of Short-duration Gamma-Ray Burst Broadband Afterglows: Energetics, Circumburst Densities, and Jet Opening Angles},\n  journal = {The Astrophysical Journal},\n  year = {2015},\n  volume = {815},\n  pages = {102},\n  doi = {10.1088/0004-637X/815/2/102}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Fong+2022",
+      "url": "https://doi.org/10.3847/1538-4357/ac91d0",
+      "title": "Short GRB Host Galaxies. I. Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets",
+      "bibtex": "@ARTICLE{fong2022,\n  author = {Fong, Wen-fai and Nugent, Anya E. and Dong, Yuxin and Berger, Edo and Paterson, Kerry and Chornock, Ryan and Levan, Andrew and Blanchard, Peter K. and Alexander, Kate D. and Andrews, Jennifer and others},\n  title = {Short GRB Host Galaxies. I. Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets},\n  journal = {The Astrophysical Journal},\n  year = {2022},\n  volume = {940},\n  pages = {56},\n  doi = {10.3847/1538-4357/ac91d0}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Ricci+2021",
+      "url": "https://doi.org/10.1093/mnras/staa3241",
+      "title": "Searching for the radio remnants of short duration gamma-ray bursts",
+      "bibtex": "@ARTICLE{ricci2021,\n  author = {Ricci, R. and Troja, E. and Bruni, G. and Matsumoto, T. and Piro, L. and O'Connor, B. and Piran, T. and Navaieelavasani, N. and Corsi, A. and Giacomazzo, B. and Wieringa, M. H.},\n  title = {Searching for the radio remnants of short duration gamma-ray bursts},\n  journal = {Monthly Notices of the Royal Astronomical Society},\n  year = {2021},\n  volume = {500},\n  pages = {1708},\n  doi = {10.1093/mnras/staa3241}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
