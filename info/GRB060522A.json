@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB060522A",
-  "alias": [],
-  "ra": 322.95,
-  "dec": 2.883333,
-  "T0": "2006-05-22T02:11:18Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 060522",
+    "BAT 211117"
+  ],
+  "ra": 322.93691,
+  "dec": 2.88611,
+  "T0": "2006-05-22T02:11:18.792140Z",
+  "T0_ref": "external/swift_bat trigger_time=2006-05-22T02:11:18.792140Z（Swift/BAT 目录，trigger 211117；external/swift_grb 同值；GCN 5150 通告整秒 02:11:18 UT 一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,16 +15,16 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 180.0,
-  "pos_ref": "GCN 5150",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 1.5,
+  "pos_ref": "UKSSDC Swift-XRT catalogue（Evans+2009），external/swift_xrt_live 快照（trigger 211117）",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 5155（Keck LRIS Lyα DLA，z=5.11±0.01）；Tanvir+2012 采用 z=5.11±0.01",
+  "comment": "2026-12-13 审核定稿（claim PR #1777，审核人 Rusty-Harpoon@Zcode(A)）。\n[定位] 旧值 ra=322.95、dec=2.883333（pos_error=180″，GCN 5150 BAT on-board 位 322.951/+2.876、3′ 90%，经 mpe_greiner 快照入库）→ 新值 ra=322.93691、dec=2.88611（pos_error=1.5″、90%），来源 UKSSDC Swift-XRT live catalogue（Evans+2009，external/swift_xrt_live 快照，trigger 211117）。已发表文献未给出对应体 RA/Dec：Tanvir+2012（ApJ 754, 46，VoR 已核）HST 天测以 TNG 图像标定（rms 0.06″）但只发表相对位置，故按《数据审核提示词》§3.1 采用第②级 XRT enhanced 位。GCN 光学位备查：UVOT 21:31:44.85 +02:53:10.8 ±0.6″（90%，GCN 5159 更正 GCN 5158 误植 +02:31:44.9）、TNG 21:31:44.8 +02:53:10.35 ±0.2″（GCN 5151）。\n[T0] 原值 2006-05-22T02:11:18Z（GCN 5150 整秒）→ 新值 2006-05-22T02:11:18.792140Z（external/swift_bat trigger_time=2006-05-22T02:11:18.792140Z，trigger 211117；external/swift_grb 同值），δ=+0.792140 s；lc 全表 mjd:=T0+time 整体平移、time 不因 T0 迁移而动（唯一例外：VLA 行 time 按原文十进制小时改正 4949082.0→4947737.20786 s，属测量时刻内容修正而非 T0 迁移，见 PR 差异第 15 条）；band 含 keV 的 X 射线行同样只动 mjd、source 恒空（BA 行本以 BAT 触发为纪元）；无 T0_offset（无 >1 s 真偏移证据）。\n[红移] z=5.11±0.01、spec（GCN 5155，Keck LRIS Lyα DLA 拟合；Tanvir+2012 采用同值）。\n[分类] t90=69.124±5.897 s（15-350 keV，external/swift_bat）按目录 t90 判 lgrb；GCN 5153 通告 T90=69±5 s 一致；Minaev+2020 分类 grb_type=II。\n[alias] 「GRB 060522」← GCN 5150 原文 triggered and located GRB 060522 (trigger=211117)；「BAT 211117」← external/swift_bat name_alt（官方目录名）。\n[宿主] 未建立：Tanvir+2012 HST F110W 在余辉位置仅得 7±4 nJy（2σ 限 F110W(AB)>28.13；VoR 与 arXiv v1/v2 Table 2 均作 2010-10-17 10:30 UT、F110W、Exp 8395 s、7±4 nJy、>28.13，三版已逐一核对一致，无版本差异）；0.6″ 孔径 12±5 nJy（AB≈28.5）边缘 excess 为候选宿主，未定论，host_galaxy 留 null，见 PR 待决①。\n[测光检索留证] 测光检索（2026-12-13）：仓内 gcn/archive 全文检索（GRB 060522/060522/211117）命中 10 篇（GCN 5150/5151/5152/5153/5154/5155/5158/5159/5232/5352，其中 6 篇含测光数值），瞬变体测光共 22 次测量全部已在库并逐值核对：UVOT 14 次（GCN 5158 表）、TNG R 1 次（GCN 5151）、REM H 2 次（GCN 5152）、PROMPT r′i′z′ 4 次（GCN 5232）、VLA 8.46 GHz 1 次（GCN 5352）、GCN 5150 White 19.7（被 GCN 5158 同曝光精化值 19.65±0.21 取代）；external/rssgrbag lightcurve.jsonl 无该源（normalized.jsonl 仅目录级行 radio_ag_flag=N）；external/grbsn_webtool 无该源；无 ADS/SciX API token，经网络检索命中研究文献 Tanvir+2012（宿主深场，非瞬变体测光）、Basa+2012（A&A 542, A94，宿主深场且浅于 HST）、Rossi+2022（仅转引宿主），无可补瞬变体测光 → 新增 0 行，去重置 discard 16 行。\n[X 射线] lc 中 band=10keV 行 30 行（Swift/XRT Burst Analyser）按契约不审核不改不删，T0 改动后仅 mjd 随 δ 平移。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -57,7 +60,12 @@
         "v": 11.313256955810145
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [
     {
@@ -73,6 +81,13 @@
       "source": "bot",
       "title": "The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method",
       "url": "https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2012ApJ...754...46T,\n       author = {Tanvir, N. R. and Levan, A. J. and Fruchter, A. S. and Fynbo, J. P. U. and Hjorth, J. and Wiersema, K. and Bremer, M. N. and Rhoads, J. and Jakobsson, P. and O’Brien, P. T. and Stanway, E. R. and Bersier, D. and Natarajan, P. and Greiner, J. and Watson, D. and Castro-Tirado, A. J. and Wijers, R. A. M. J. and Starling, R. L. C. and Misra, K. and Graham, J. F. and Kouveliotou, C.},\n        title = {Star Formation in the Early Universe: Beyond the Tip of the Iceberg},\n      journal = {The Astrophysical Journal},\n         year = 2012,\n        month = aug,\n       volume = 754,\n          eid = {46},\n        pages = 46,\n          doi = {10.1088/0004-637X/754/1/46},\narchivePrefix = {arXiv},\n       eprint = {1201.6074},\n primaryClass = {astro-ph.CO},\n   adsurl = {https://ui.adsabs.harvard.edu/abs/2012ApJ...754...46T/abstract},\n}",
+      "name": "Tanvir+2012",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Star Formation in the Early Universe: Beyond the Tip of the Iceberg",
+      "url": "https://doi.org/10.1088/0004-637X/754/1/46"
     }
   ],
   "host_galaxy": null
