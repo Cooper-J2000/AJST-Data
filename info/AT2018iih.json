@@ -8,7 +8,7 @@
   "ra": 262.016375,
   "dec": 30.692061,
   "T0": "2018-11-09T04:42:14Z",
-  "T0_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）Discovery date（发现时刻）",
+  "T0_ref": "ATLAS 发现帧 photometry（TNS 对象页行 41202，ATLAS-HKO_ATLAS-02 cyan-ATLAS 18.303±0.183 AB）UT=2018-11-09 04:42:14，与 TNS 发现报告 2018TNSTR1750....1T（Tonry, Denneau, Heinze et al.，SciX/ADSBibCode 实取，2026-12-11）Discovery date 同值，TDECat（Langis+2026, 2026A&A...707A.171L）VizieR J/A+A/707/A171 目录行 DiscDate=2018-11-09T04:42:14 同值；TDE 无触发时刻，取发现报告给到的源精度（不自行补精度），全表 time=(mjd−T0)×86400 s",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": null,
@@ -17,17 +17,22 @@
     "tde"
   ],
   "pos_error": null,
-  "pos_ref": "TDECat（Langis+2026）坐标（J2000）",
-  "redshift_type": "value",
-  "redshift_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）",
-  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；仅基础元数据，光变待补",
+  "pos_ref": "TDECat（Langis+2026）目录行坐标 17:28:03.930 +30:41:31.420（J2000）＝TNS 对象页 RA/DEC 262.016375 +30.692061（同值）；来源未给定位误差与置信水平；Yao+2023（ApJL 955:L6）表 3 位 262.0163662 +30.6920758（差 0.060″，dRA=0.027″×cosdec＋dDec=0.053″）备查",
+  "redshift_type": "spec",
+  "redshift_ref": "van Velzen+2021（ApJ 908:4，DOI 10.3847/1538-4357/abc258）样本表 TDE-He z=0.212（论文 §3 Host Galaxy Properties 原文红移取自 TDE 光谱）；TNS 分类报告 2020TNSCR2246....1D（ZTF_Bot1/Dahiwale & Fremling，附 LDT/DeVeny 分类谱）同值 z=0.212；Hammerstein+2022（ApJ 942:9）表 1 同值",
+  "comment": "【身份】AT2018iih＝ZTF18acaqdaa＝Gaia18dpo＝ATLAS18yzs（别名证据：TNS 对象页 internal names 三名并列＋vanVelzen+2021 表 1 IAU/ZTF/Other 三列＋TDECat VizieR J/A+A/707/A171 目录行 ZTFName/Gaia-alertName/AltName；TDE-He 类三源同证：vanVelzen+2021 表 1、Hammerstein+2022 表 1、Yao+2023 表 3（Spectral Subtype=TDE-He；TNS 对象页分类仅「TDE」、TNSCR 2246 报告单独页不可达，不作亚型出处））。宿主名 LEDA 1913285（TNS 对象页 GaiaAlerts remark「2 mag blue rise in the centre of a galaxy LEDA 1913285」）——仅名称级线索，无已发表宿主坐标/宿主红移测值（z=0.212 为 TDE 光谱红移），host_galaxy 不建档；已发表宿主性质备查：log M*=10.81（vanVelzen+2021 表 4）、log MBH=6.84（Hammerstein+2022 MBH_MStar 表）。【T0】值不变（原 TDECat Discovery date，2026-12-11 复核与 TNS 发现帧/发现报告同值），证据链见 T0_ref；TDE 无触发概念、无设备自动触发，T0_offset 保持 null。【红移】redshift_type value→spec：红移取自 TDE 光谱（vanVelzen+2021 §3 Host Galaxy Properties 原文「the redshift is obtained from the spectrum of the TDE」；TNSCR 2246 附分类谱）。【定位】TDECat 坐标＝TNS 对象页同值，保持不变；来源未给定位误差与置信水平（pos_error/pos_error_confidence 均 null）；Yao+2023 位（差 0.060″）备查。【分类】tag=tde 保持；TDE-He（仅 He II 发射线）无 tags.json 受控词条→sub_tag 留空，建议新词条待决（PR 事项①）。【测光入库 7725 行】lc 0→7725 行，五块口径：① TDECat(Langis+2026) 官方补充仓库 target_AT2018iih_photometry.csv（git blob sha1=9e3447de… 校验一致，8546 行）：同 (MJD,Filter,星等) 误差双实现行并入 3074 → 5472 行；总流量含宿（BHTOM 编译）；星等系统按 Langis+2026 §3.1 分设施（ZTF/PTF/PS1/SDSS/ASASSN-g=AB，CRTS/ASASSN-V/NEOWISE=Vega，Gaia=内部定标→留空；CRTS(CL)/LINEAR 型无滤光片→band=G）；Error=-1.0 缺测哨兵 1080 行→误差留空；Gext_corr=n（光学/红外编译段全文无银消改正声明）。② TDECat UVOT 文件（blob bba63ff6…，4 历元 19 值）：Vega，论文 §3.3 原文「All magnitudes were corrected for Galactic extinction … not host subtracted」→ Gext_corr=y；4 值误差=0 哨兵→留空。③ Hammerstein+2022 VoR 机读表 JorahMormont_all_lc（IOP data behind Figs 17-18，2886 行）：flux>0 行 2228 入库（ZTF forced 1958＋UVOT 7＋ATLAS 263），flux≤0 658 行未入库（forced phot 噪声值，原文未给上限值，先例 PR #900 待决③同口径）；宿主扣除瞬变流量口径（MJD 直接给定），与 TDECat 总流量行并存不互删（§3.4，先例 PR #900「差分/总流量双口径并存」）；全文无银消改正声明 → n；ATLAS 263 行 discard=y（论文 §4.3 原文本源 ATLAS 参考图像中途更换、基线不可靠未用于拟合）。UVOT 5 行与 vanVelzen+2021 同历元值系统差 ~25%（后者疑含银消改正或宿主处理差异），以较新 VoR 为准。④ Jiang+2021 表 2（IR emission of TDEs）行 22 单历元 NEOWISE 回声（IOP VoR 页 DOI 10.3847/1538-4357/abe772 表 2 行 22 页上核对同值，arXiv:2102.08044 TeX 交叉核对；表 1 行 22 MJD_peak=58442）：W1 0.040±0.008 mJy（S/N=5 探测）＋W2 0.009±0.015（S/N≈0.6，按论文 3σ 判据记上限 0.045 mJy）2 行；历元=论文 MJD_peak=58442+91 d(rest)×1.212=58552.292（整数日锚，time_err=67900 s 记锚点粒度）。⑤ TNS 对象页 photometry 唯一行 4 行：cyan 发现帧 18.303±0.183（=T0 时刻）＋orange/Gaia/ZTF-r 最后非探测 3 行（Lim 值入 flux_density，upperlimit=y）。TNS ZTF 探测 12 行未入库：与 TDECat 编译行同曝光（Δepoch<0.0005 d）、数值差为 ZTF 2018 早期告警定标与后期重定标版本差（同曝光不同定标实现，TDECat 编译行为准，PR 正文附对照）。【vanVelzen+2021 未入库】其 VoR 机读表 dbf13.txt（IOP 实取）本源 1041 行（529 探测＋32 唯一 5σ 上限，day_since_peak 为静止系、零点 t_peak=58451.09，rest 系成立经 ALeRCE 107/76 历元交叉验证、观测系假设 0 命中被否定；注：历元命中数为查询时点 ALeRCE API 快照实测值，方法＝dbf13 Time 列与探测 MJD 列表逐历元匹配，数值非精确可复现量）：ZTF/UVOT 探测行与 Hammerstein+2022 较新 VoR 同产品口径（宿主扣除瞬变流量）同曝光重叠，按 §3.4 以较新权威版本覆盖未重复入库；32 条 Flux=0 上限原文未直接给限值流量（需 err_lum 换算），先例 PR #900 待决③未入库口径——两条均列 PR 待决③供维护者复核。【去重】TDECat 同值行并入 3074；跨源双口径（总流量 vs 宿主扣除瞬变流量）并存不互删（§3.4，先例 PR #900）；X 射线行 0（本源无 X 射线行入库）。【X 射线发现未处理】Swift/XRT（Hammerstein+2022 §4.2 全样本跟踪；TDECat X-ray 文件 AT2018iih_xray_lightcurve.csv）、XMM 非探测 MJD 58558（Guolo+2024 ApJ 966:160 表）——X 射线测光暂不在审核范围，未入库，维护者管线统一处理。【测光检索留证 2026-12-11】仓内 gcn/archive 46,198 篇全文检索（AT2018iih/ATLAS18yzs/Gaia18dpo/ZTF18acaqdaa 四名，python 逐篇 subject/eventId/body）0 命中；external/rssgrbag（74 源 140 行）0；external/grbsn_webtool（63 事件）0 （唯一 2018 事件 GRB180728A-SN2018fip 无关）；GCN 站 SPA 检索 curl 不可达，仓内档案即 GCN Circular 全量镜像；SciX（=ADS）站内查询 AT2018iih 共 2 命中（均 TNS 通告：2018TNSTR1750 发现报告＋2020TNSCR2246 分类报告，无期刊论文元数据命中，scixplorer.org/search?q=AT2018iih 实测）；OpenAlex 元数据检索 29 篇含本源（api.openalex.org，其中含本源测光/关键口径者 vanVelzen+2021、Hammerstein+2022、Jiang+2021 三篇已逐篇取 VoR/官方附录实读；Langis+2026 不在该 29 篇集合内，系经其官方补充仓库 TDECat 直取补入）；TNS 对象页 1 篇（4 条 phot 报告行，phot ID 41201/41202/44625/50664 实取）。结论：本源测光可得，已补 7725 行（上限 4＋探测 7721）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "discovery_filter": "cyan-ATLAS",
     "discovery_mag": "18.303",
-    "ingest_source": "scix_tdecat_20261104"
+    "ingest_source": "scix_tdecat_20261104",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [
     {
@@ -35,6 +40,24 @@
       "source": "bot",
       "title": "Repeating flares, X-ray outbursts and delayed infrared emission: A comprehensive compilation of optical tidal disruption events: TDECat",
       "url": "https://ui.adsabs.harvard.edu/abs/2026A&A...707A.171L"
+    },
+    {
+      "name": "vanVelzen+2021",
+      "url": "https://doi.org/10.3847/1538-4357/abc258",
+      "title": "Seventeen Tidal Disruption Events from the First Half of ZTF Survey Observations: Entering a New Era of Population Studies",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Hammerstein+2022",
+      "url": "https://doi.org/10.3847/1538-4357/aca283",
+      "title": "The Final Season Reimagined: 30 Tidal Disruption Events from the ZTF-I Survey",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Jiang+2021",
+      "url": "https://doi.org/10.3847/1538-4357/abe772",
+      "title": "Infrared Echoes of Optical Tidal Disruption Events: ~1% Dust-covering Factor or Less at Subparsec Scales",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
