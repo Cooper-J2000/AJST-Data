@@ -1,27 +1,32 @@
 {
   "transient_id": "GRB110402A",
-  "alias": [],
-  "ra": 197.40225,
-  "dec": 61.25286,
-  "T0": "2011-04-02T00:12:58.490000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 110402A",
+    "BAT 450545",
+    "GRB110402009"
+  ],
+  "ra": 197.402625,
+  "dec": 61.25275,
+  "T0": "2011-04-02T00:12:57.186040Z",
+  "T0_ref": "external/swift_bat 目录 trigger_time=2011-04-02T00:12:57.186040Z（Swift BAT 触发仪器目录）；GCN 11857 原文 00:12:57 UT 整秒一致；swiftgrbba 快照 00:12:57.000Z 同",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 0.805,
+  "redshift": 0.854,
   "tag": [
     "grb"
   ],
-  "pos_error": 2.0,
-  "pos_ref": "GCN 11860",
-  "redshift_type": null,
-  "redshift_ref": "catalog:minaev2020",
-  "comment": "catalog-only: Minaev & Pozanenko 2020 (MNRAS 492, 1919) Type I/II sample",
+  "pos_error": 0.07,
+  "pos_ref": "O'Connor+2022 (MNRAS 515,4890) A1.3, doi:10.1093/mnras/stac1982",
+  "redshift_type": "spec-host",
+  "redshift_ref": "O'Connor+2022 (MNRAS 515,4890) Table 2/A1.3, doi:10.1093/mnras/stac1982",
+  "comment": "身份四路互证：Swift/BAT 触发 450545（GCN 11857，2011-04-02 00:12:57 UT）＋BAT/XRT/UVOT 位置链＋OT 位互洽（LT GCN 11858 ±0.1″＝Konkoly GCN 11868 ±0.15″＝CrAO GCN 11889 ±0.1″，与 O'Connor+2022 UVOT 位差：LT/Konkoly ~0.21″、CrAO ~0.40″）＋多仪器触发（Fermi/GBM GCN 11877 00:12:58.543 UT trigger 323395980/110402009、Suzaku/WAM GCN 11887 00:12:58.49 UT、Konus-Wind GCN 11869 T0=00781.989 s UT=00:13:01.989，均晚于 BAT 触发）；ICRANet GCN 11888/11892 理论红移估计 z=2.02–2.48→修正 0.7–1.0（非实测，不采）。T0：旧值 2011-04-02T00:12:58.490000Z 系 GCN 11887 Suzaku/WAM 触发时刻（bot 错挂触发仪器，bot ETL 时标家族·触发仪器错取型）→按 §3.2/触发仪器优先改 external/swift_bat 目录亚秒值 00:12:57.186040Z（GCN 11857 整秒一致；swiftgrbba 快照 00:12:57.000Z 同）；δ=T0_new−T0_old=−1.303960 s；lc X 射线行（band=10keV，19 行）按 §3.8 默认「保 mjd、平移 time」time+=+1.303960 s、mjd 与其余列不动、source 恒空，行数行序不变；光学行按各原文绝对时刻重锚（UVOT 用 T_start/T_stop 窗口中点、MITSuME 用原文 MID-UT、AZT-33IK 用观测窗中点 13:51:00 UT＝原文 T0+(mid,d)=0.56809 d、CrAO 用原文 T0+(mid,d)=1.79672 d 直值，并补 time_err=半曝光/半窗口）。定位：旧值 197.40225/+61.25286（Minaev+2020 表转录的 XRT enhanced 位；GCN 11860 原值 197.40226/+61.25285、2.0″/90% 置信）→按 2026-11-30 定位优先级改 O'Connor+2022（MNRAS 515,4890，VoR）附录 A1.3 UVOT wh 堆叠像余辉位 13:09:36.63 +61:15:09.9（=197.402625/+61.252750），σ_AG=0.07″（1σ 统计，原文声明未含 UVOT–USNO 系统丝）→pos_error=0.07、pos_error_confidence=1sigma；BAT 地面位 GCN 11866（197.432/61.247、1.7′/90%）备查。红移：旧值 0.805（redshift_ref=catalog:minaev2020）系 Minaev+2020 表 A1 该行（Ref 22 = Pozanenko et al. in preparation-a，未发表稿、无实测出处；表 A1 z 列脚注 b 仅以 PH 标注测光红移，本行无标）→改 O'Connor+2022 Table 2/A1.3：Keck/LRIS 2014-05-27 G1 光谱 6910 Å 单一发射线证认 [OII]3727 → z=0.854±0.001，与 prospector z_phot=0.9±0.1、UVOT 探测 z<1.5 约束一致 ⇒ spec-host（G1 putative host：Pcc=0.03、offset 0.91±0.17″、Ro/Re~1.3±0.3；G1 宿主测光 B=24.13±0.11/r=24.20±0.20/i=23.32±0.09/z=22.98±0.16 AB（原文声明已银消改正）属宿主星系测量，不入 OT lc）；mpe_greiner 快照 z=0.854（flag h）与 O'Connor 同值互证；旧 0.805 留此备查。分类：sub_tag=sgrb+EE——Minaev+2020 Type=I+EE（EHD=3.87 盲判 I）、O'Connor+2022 A1.3 五短脉冲 ~2–3 s＋软延伸 ~5–78 s 判 EE、零谱延迟（GCN 11870 lag=3.7+2.5/−2.9 ms；GCN 11879 G2−G1 +3.5±12.5 ms）；目录 t90 并列备查：60.9±6.9 s（GCN 11866，15-350 keV）/56.2±5.1 s（external/swift_bat 目录）/T90~36 s（GBM 50-300 keV，GCN 11877）——长值系含延伸发射，按研究文章分类判 sgrb+EE，非自算 T90。Gext_corr：全部=n——UVOT GCN 11871 明示未做银消改正（E(B-V)=0.02）、PAIRITEL GCN 11861 明示未做银消改正、其余各通告（11857/58/59/63/64/68/73/75/76/85/89）全文通读均无银消改正声明；派生列全空。mag_system：UVOT 行=Vega（推定：UVOT 光度系统 Poole+2008 MNRAS 383,627，原文引用）；PAIRITEL 行=Vega（原文声明 2MASS 定标）；MITSuME Okayama 行=AB（推定：原文注明 SDSS 定标）；其余行原文未声明系统，留空并在行 comment 注明。测光检索留证（2026-12-13）：仓内 gcn/archive 全文检索「110402A」命中 23 篇全部通读（11857–11892）；external/rssgrbag（Chandra & Frail 2012）、external/grbsn_webtool 无本源记录；external 目录快照 swift_bat/swift_grb/swiftgrbba/fermi_gbm/mpe_greiner/minaev2020/uvot_grb 已对表（konus_wind 无记录）；外部：O'Connor+2022 VoR（MNRAS 515,4890，OUP 经浏览器会话取得出版社 PDF）与 Minaev+2020 VoR （MNRAS 492,1919）逐表核对（VoR 表号：Table 1 成像日志/Table 2 光谱日志/Table 3 宿主性质）；O'Connor Table 1 深像行（Keck B/I、Gemini r、LDT i/z）为宿主 G1 测量不入 OT lc。行级变化：光学行 30→32（新增 2 行：Pi of the Sky 爆前窗 −6 s 3σ 限 11.0 mag〔GCN 11864 原文两窗口，旧库仅收爆后窗〕、GCN 11875 Anysllum 三帧 unfiltered 合并像探测 20.8 mag〔旧库整块漏收〕）；GCN 11857 FC 初报行（19.6）与 GCN 11859 第 3 帧单星定标行（21.17±0.04）置 discard=y（分别被 GCN 11871 专报 >20.5 与 GCN 11863 重定标值 21.15±0.06 取代）；X 射线 19 行值未动仅平移 time。alias 证据串：GRB 110402A（GCN 11857 原文用名）、BAT 450545（GCN 11857 原文 trigger=450545；external/swift_bat 目录 name_alt）、GRB110402009（GCN 11877 原文 trigger 323395980/110402009；external/fermi_gbm 目录 name_alt bn110402009）。UVOT white 行与 u 行等多次指向拼接行按 §3.8 以 T_start/T_stop 窗口中点口径入库（white_FC 行 time_err=半曝光 75 s 非半窗宽）；Konkoly GCN 11868 行原文未说明 9523 s 为起点或中点，按原值入库、time_err 取半曝光（行 comment 注明）。",
   "sub_tag": [
-    "sgrb"
+    "sgrb",
+    "EE"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "1sigma",
   "extra_data": {
     "params": {
       "eiso": {
@@ -47,7 +52,12 @@
         "v": 2.8
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [
     {
@@ -56,6 +66,12 @@
       "source": "bot",
       "title": "The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method",
       "url": "https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract"
+    },
+    {
+      "name": "O'Connor+2022",
+      "url": "https://doi.org/10.1093/mnras/stac1982",
+      "title": "A deep survey of short GRB host galaxies over z ∼ 0–2: implications for offsets, redshifts, and environments",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
