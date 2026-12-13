@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB111215A",
-  "alias": [],
-  "ra": 349.582,
-  "dec": 32.44,
-  "T0": "2011-12-15T14:04:08Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 111215A",
+    "BAT 509717",
+    "Swift 509717"
+  ],
+  "ra": 349.555475,
+  "dec": 32.494186,
+  "T0": "2011-12-15T14:04:08.321280Z",
+  "T0_ref": "Swift/BAT trigger 509717（GCN 12681/12689：14:04:08 UT 整秒）；亚秒按触发仪器目录直接改进 T0：external/swift_bat trigger_time=2011-12-15T14:04:08.321280Z（external/swift_grb 目录同值；external/swiftgrbba 即 UKSSDC Burst Analyser 自身历元为整秒 2011-12-15T14:04:08.000Z）；δ=+0.32128 s 为亚秒差，不写 T0_offset",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,23 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 0.06,
+  "pos_ref": "Zauderer+2013（ApJ 767, 161, doi:10.1088/0004-637X/767/2/161）§2.4.2：全部 21.8 GHz 探测加权均值射电对应体位 RA=23h18m13.314s(±0.004)、Dec=+32°29′39.07″(±0.06″)",
+  "redshift_type": "phot",
+  "redshift_ref": "vanderHorst+2015（MNRAS 446, 4116, doi:10.1093/mnras/stu2407）§3.3：宿主 13 滤片 SED（LePHARE）光度红移 zphot=2.06+0.10/−0.16",
+  "comment": "审核 2026-12-11，Rusty-Harpoon@Zcode(A)，PR #1718。建库：UKSSDC Burst Analyser XRT 光变导入（Evans+2007,2009；bot）。X 射线 10keV 行 845 行不改不删不新增，仅随 T0 亚秒修正将 mjd 整体平移 +0.32128 s（time 列与其余列不动，source 恒空）。定位：原 ra=349.582, dec=32.440 为 Swift/BAT 地面位（GCN 12689，4.2′ radius，sys+stat 90%）；按 §3.1 优先级①升级为 Zauderer+2013 §2.4 JVLA 21.8 GHz 探测加权均值射电对应体位 RA=23h18m13.314s（±0.004s）、Dec=+32°29′39.07″（±0.06″）=349.555475,+32.494186；pos_error=0.06″ 取原文 Dec 分量（RA 分量 ±0.004 s×cosδ≈0.05″），来源未标注置信水平，pos_error_confidence 留空；备查：XRT enhanced 349.55538,+32.49401（1.4″，90%，GCN 12690）；CARMA mm 加权均值 23h18m13.321s±0.007s,+32°29′39.04″±0.07″（Zauderer+2013 §2.5）；Gemini-N 宿主中心 23h18m13.317s,+32°29′38.77″（±0.16″/坐标，同文 §2.6）；Keck OT 23:18:13.29,+32:29:38.8（~0.2″，GCN 12734）。红移：z=2.06 为 vanderHorst+2015 §3.3 宿主 SED 光度红移 zphot=2.06+0.10/−0.16（LePHARE，13 滤片）→redshift_type=phot；另有 Keck II/NIRSPEC Hα tentative spec z=2.012（单线、仅两曝光，作者自判 tentative）；Zauderer+2013 §2.6 由宿主谱不出现限 1.8≤z≤2.7；mpe_greiner 目录 z=2.06（z_flag=ph）同值。原 redshift_ref=catalog:mpe_greiner 升级为 VoR 出处。分类：sub_tag=lgrb 按目录/通告 t90——GCN 12689（BAT refined）t90=796±250 s（15-350 keV）、external/swift_bat 目录 t90=373.82±93.22 s（15-350 keV）、external/swift_grb t90=374.27 s（15-150 keV），均为长暴量级，按目录 t90 判 lgrb；明确暗暴（vanderHorst+2015 §5：βOX<0.20、βOX−βX<−0.8；Zauderer+2013：AVhost>8.5 mag @z=2），tags.json 无 dark 受控词，仅记于此不设 sub_tag；GCN 12689/12691 曾提示不能排除非 GRB 源（BAT image trigger、MAXI/GSC 触发前后 mCrab 级信号），后经射电/mm 余辉与宿主星系证认（Zauderer+2013、vanderHorst+2015）维持 grb。alias 证据：GRB 111215A（GCN 12681 原文用名）；BAT 509717（external/swift_bat name_alt，官方 BAT 目录名）；Swift 509717（external/swift_grb name_alt，官方目录名）。宿主：host_galaxy 新建——Zauderer+2013 §2.6 Gemini-N/GMOS i 帧（2011-12-23.21 UT，δt≈7.6 d，2160 s，0.9″）2MASS 定标 30 星证认星系（与射电位差 0.30±0.26″，Pcc≈7×10⁻³），LRIS 谱无发射线限 1.8≤z≤2.7（邻星系 [OII] z=1.152 无关）；vanderHorst+2015 §3 HST （F606W/F160W，2013-05-13）复合体（knots A/B/C），photometry 录其 Table 2 全 14 行（AB，未做银河前景改正）；宿主物理参数（原文值，备查）：log(M*/M☉)=10.5+0.1/−0.2、MB=−22.0±0.2、SFR_SED=34+33/−13 M☉/yr（vanderHorst+2015 §3.3），SFR≈15–30 M☉/yr （Zauderer+2013 §2.6）。检索留证（2026-12-11）：① 仓内 gcn/archive 全文检索「111215/509717」命中本源 20 篇（12681–12697、12703、12710、12711、12734；111215B 各篇为另一暴），全部通读；原 lc 只收 12 篇 GCN，本次补 GCN 12687 MASTER 三站上限 3 行、GCN 12693 white_FC 行 1 行；GCN 12697 PTF/DeepSky 历史叠加上限（r′>22.8 于 2011-06~10 合成、i′>22.6 于 2004-2008 合成、单帧典型 r′>20.5）无相对触发的时间锚点，按 §3.3 不入库仅此备查；GCN 12691 MAXI/GSC 为 X 射线 mCrab（范围外）；GCN 12710/12711 CARMA/EVLA 初报探测原文无通量值，由 Zauderer+2013 VoR 表 3 覆盖。② external/rssgrbag（Chandra & Frail 2012，140 行）无本源；external/grbsn_webtool 无本源事件目录。③ 文献：Zauderer+2013 取 VoR（IOP HTML 可达）——其 Table 3 共 45 行（JVLA 30+CARMA 6+PdBI 8+SMA 1）全部入库，注意 VoR 与 arXiv 版同表不同值（CARMA 六历元 VoR 2300±200 等 vs arXiv 3400±290 等）且 arXiv 版缺 PdBI 8 行，一律以 VoR 为准；vanderHorst+2015 VoR（OUP）整站 Cloudflare 403 不可达、CDS VizieR J/MNRAS/446/4116 不存在（404）、INSPIRE 无 VoR 文件，按 §3.3 降级取 arXiv v2（1408.3923v2）全文表 1（34 行 WSRT/AMI 射电全部入库）与 §2.2 定稿上限（WHT Ks/J、NOT z′，取代 GCN 12696 初报），已登记 audit/unverified.tsv；SciX/ADS API 无凭据（HTTP 401/404），通道受限记 search-limited 一行，未据此下「无文献」结论；WebSearch 检索（2026-12-11）另命中两篇专用文献即上列两文，无第三篇含本源测光表的研究文章。④ 本 PR 新增 lc 行 83：GCN 补 4 + Zauderer+2013 表 3 共 45 + vanderHorst+2015 表 1 共 34。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2013ApJ...767..161Z,\n       author = {{Zauderer}, B.~A. and {Berger}, E. and {Margutti}, R. and {Levan}, A.~J. and {Olivares E.}, F. and {Perley}, D.~A. and {Fong}, W. and {Horesh}, A. and {Updike}, A.~C. and {Greiner}, J. and {Tanvir}, N.~R. and {Laskar}, T. and {Chornock}, R. and {Soderberg}, A.~M. and {Menten}, K.~M. and {Nakar}, E. and {Carpenter}, J. and {Chandra}, P. and {Castro-Tirado}, A.~J. and {Bremer}, M. and {Gorosabel}, J. and {Guziy}, S. and {P{\\'e}rez-Ram{\\'\\i}rez}, D. and {Winters}, J.~M.},\n        title = \"{Illuminating the Darkest Gamma-Ray Bursts with Radio Observations}\",\n      journal = {\\apj},\n     keywords = {dust, extinction, gamma-ray burst: general, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2013,\n        month = apr,\n       volume = {767},\n       number = {2},\n          eid = {161},\n        pages = {161},\n          doi = {10.1088/0004-637X/767/2/161},\narchivePrefix = {arXiv},\n       eprint = {1209.4654},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2013ApJ...767..161Z},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
@@ -37,5 +49,112 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2015MNRAS.446.4116V"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "ra": 349.555488,
+    "dec": 32.494103,
+    "redshift": 2.06,
+    "redshift_type": "phot",
+    "photometry": [
+      {
+        "band": "u",
+        "mag": 25.4,
+        "mag_err": 0.2,
+        "mag_sys": "AB",
+        "source": "vanderHorst+2015 Table 2 (Keck/LRIS, 2012-12-11)"
+      },
+      {
+        "band": "g",
+        "mag": 24.6,
+        "mag_err": 0.05,
+        "mag_sys": "AB",
+        "source": "vanderHorst+2015 Table 2 (Keck/LRIS, 2011-12-26)"
+      },
+      {
+        "band": "g",
+        "mag": 24.62,
+        "mag_err": 0.07,
+        "mag_sys": "AB",
+        "source": "vanderHorst+2015 Table 2 (Keck/LRIS, 2012-01-26)"
+      },
+      {
+        "band": "F606W",
+        "mag": 24.5,
+        "mag_err": 0.13,
+        "mag_sys": "AB",
+        "source": "vanderHorst+2015 Table 2 (HST/WFC3, 2013-05-13)"
+      },
+      {
+        "band": "R",
+        "mag": 24.25,
+        "mag_err": 0.06,
+        "mag_sys": "AB",
+        "source": "vanderHorst+2015 Table 2 (Keck/LRIS, 2011-12-26)"
+      },
+      {
+        "band": "i",
+        "mag": 24.08,
+        "mag_err": 0.08,
+        "mag_sys": "AB",
+        "source": "vanderHorst+2015 Table 2 (Keck/LRIS, 2012-01-26)"
+      },
+      {
+        "band": "z",
+        "mag": 23.67,
+        "mag_err": 0.17,
+        "mag_sys": "AB",
+        "source": "vanderHorst+2015 Table 2 (Keck/LRIS, 2012-12-11)"
+      },
+      {
+        "band": "Y",
+        "mag": 23.7,
+        "mag_err": 0.16,
+        "mag_sys": "AB",
+        "source": "vanderHorst+2015 Table 2 (Keck/MOSFIRE, 2013-06-20)"
+      },
+      {
+        "band": "J",
+        "mag": 22.79,
+        "mag_err": 0.15,
+        "mag_sys": "AB",
+        "source": "vanderHorst+2015 Table 2 (Keck/MOSFIRE, 2013-06-20)"
+      },
+      {
+        "band": "F160W",
+        "mag": 22.61,
+        "mag_err": 0.03,
+        "mag_sys": "AB",
+        "source": "vanderHorst+2015 Table 2 (HST/WFC3, 2013-05-13)"
+      },
+      {
+        "band": "H",
+        "mag": 22.24,
+        "mag_err": 0.17,
+        "mag_sys": "AB",
+        "source": "vanderHorst+2015 Table 2 (Keck/MOSFIRE, 2013-06-20)"
+      },
+      {
+        "band": "Ks",
+        "mag": 21.95,
+        "mag_err": 0.14,
+        "mag_sys": "AB",
+        "source": "vanderHorst+2015 Table 2 (Keck/MOSFIRE, 2013-06-20)"
+      },
+      {
+        "band": "3.6um",
+        "mag": 21.7,
+        "mag_err": 0.06,
+        "mag_sys": "AB",
+        "source": "vanderHorst+2015 Table 2 (Spitzer/IRAC ch1, 2013-01-31)"
+      },
+      {
+        "band": "4.5um",
+        "mag": 21.51,
+        "mag_err": 0.2,
+        "mag_sys": "AB",
+        "source": "vanderHorst+2015 Table 2 (Spitzer/IRAC ch2, 2013-01-31)"
+      }
+    ],
+    "comment": "宿主证认：Zauderer+2013 §2.6 Gemini-N/GMOS i 帧（2011-12-23.21 UT，δt≈7.6 d，总曝 2160 s，0.9″）对 2MASS 定标（30 共星），在 enhanced XRT 误差圈内证认星系 RA=23h18m13.317s, Dec=+32°29′38.77″（绝对定标 ~0.16″/坐标、质心 ~0.06″），与 JVLA 射电位差 0.30±0.26″，XRT 圈内 Pcc≈0.01、射电位处 Pcc≈7×10⁻³；同文 Keck I/LRIS（2012-07-15.20，δt=212.6 d）g/I 成像与 1800 s 谱：宿主无发射线（[OII] 至 10030 Å 缺失 → z>1.8；Lyman limit 至 3400 Å 不出现 → z<2.7），东北 1.5″ 处较暗源 [OII] 8019 Å z=1.152 与宿主无关。vanderHorst+2015 §3：Keck（LRIS/MOSFIRE）+Spitzer/IRAC+HST/WFC3 成像，宿主复合体（knots A/B/C），整体 F606W(AB)=24.50±0.13、F160W(AB)=22.61±0.03，最亮结点 A F606W=26.15±0.09、F160W=23.41±0.03（极红，ERO 类）；zphot=2.06+0.10/−0.16（LePHARE）；log(M*/M☉)=10.5+0.1/−0.2、MB=−22.0±0.2、SFR_SED=34+33/−13 M☉/yr、宿主消光 AhostV≈50±9（LMC 金属丰度, NH,host=(1.1±0.2)×10²³ cm⁻²，下限口径 >15/@z1.85 90%）。Table 2 测光为 AB 系、未做银河前景消光改正（E(B−V)=0.055 Schafly & Finkbeiner 2011）；GCN 12734 Keck/LRIS 2011-12-26 R~25.2（OT 初报）与 Table 2 同历元宿主 R=24.25±0.06 为同源数据不同孔径/口径（表 2 为 ≥1.1″ 孔径宿主测光），lc 保留 GCN 初报、此处录 VoR 宿主测光。",
+    "source": "vanderHorst+2015（doi:10.1093/mnras/stu2407）§3 Table 2；Zauderer+2013（doi:10.1088/0004-637X/767/2/161）§2.6"
+  }
 }
