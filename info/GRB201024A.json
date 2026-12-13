@@ -1,12 +1,15 @@
 {
   "transient_id": "GRB201024A",
   "alias": [
-    "AT2020yfl"
+    "AT2020yfl",
+    "GRB 201024A",
+    "GRB 201024.12",
+    "BAT 1001514"
   ],
   "ra": 125.95254166666665,
   "dec": 3.354111111111111,
-  "T0": "2020-10-24T02:48:59Z",
-  "T0_ref": null,
+  "T0": "2020-10-24T02:48:59.133600Z",
+  "T0_ref": "external/swift_bat 目录 trigger_time=2020-10-24T02:48:59.133600Z（trigger 1001514，summary_general_info/summary_general.txt）；GCN 28761（Marshall et al.）整秒 02:48:59 UT 一致；§3.2 亚秒直改不写 T0_offset",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,9 +19,9 @@
   ],
   "pos_error": 0.5,
   "pos_ref": "https://www.wis-tns.org/object/2020yfl",
-  "redshift_type": null,
+  "redshift_type": "spec",
   "redshift_ref": "GCN 28764",
-  "comment": null,
+  "comment": "审核 2026-12-11，Rusty-Harpoon@Zcode(A)，PR #1603。T0：原 2020-10-24T02:48:59Z（bot 整秒）改取触发仪器 Swift/BAT 官方目录亚秒值 2020-10-24T02:48:59.133600Z（external/swift_bat，trigger 1001514，summary_general trigger_time=MET 625200564.992；GCN 28761 整秒 02:48:59 UT 一致），δ=+0.1336 s，全表 52 行 mjd:=T0+time 整体平移、time 不动（§3.2 亚秒直改，不写 T0_offset）；T0_offset 无 >1 s 证据。定位：保留 TNS AT2020yfl（MASTER OT 发现位 RA=8:23:48.610 Dec=+03:21:14.8=125.952542,+3.354111；2026-12-11 TNS 页与 MASTER 库 observ.php?id=1467863 双核一致）；pos_error=0.5″ 为库内既有值，TNS 未标注误差与置信水平，pos_error_confidence 留空；备查 UVOT FC 候选体 125.95229,+3.35403（0.62″ 90%，GCN 28761）、XRT enhanced 125.95224,+3.35444（2.7″ 90%，GCN 28770）、BAT ground 125.959,3.357（1.6′ 90%，GCN 28778），三者与发现位相容。红移 z=0.999 为 GTC/OSIRIS 谱红移（MnII/FeII/FeII*/MgII/MgI 吸收+[OII] 发射，GCN 28764）→redshift_type=spec。sub_tag=lgrb：Swift/BAT 目录 t90=5.00±2.24 s（15-350 keV，GCN 28778；external/swift_bat t90=5.0±2.236 s 同值），按目录 t90 判 lgrb（GCN 28761/28778 单峰、持续约 5-6 s、谱指数 2.10±0.18 同向）。alias 新增：GRB 201024A（GCN 28761 subject 原文用名）；GRB 201024.12（GCN 28759 subject/eventId 原文用名「Swift GRB201024.12」「GRB 201024.12」，MASTER 库同用名）；BAT 1001514（external/swift_bat name_alt 官方目录名）。宿主：GCN 28764 提及 OT 位置处 SDSS/PanSTARRS 有 r~21.15 底星系及几角秒外第二个星系，均为候选、未确证，按 §3.10 不建 host_galaxy（候选列表即此备查）。lc 逐行核对（50→52 行，无 X 射线 keV 行；9 行 discard、2 行新增、35 行修改，仅 mjd 平移行不署名）：①T0 亚秒改取 swift_bat 目录值（§3.2）；②MASTER-Tavrida 行按勘误链取 GCN 28762 更正值（原 GCN 28760 表 T-Tmid=229/日期 2020-09-25/Expt=40 笔误），更正表 T-Tmid=66 与 Date/Time 02:51:20 互斥、按帧起点+半曝取 T0+146 s 并留注（GRB230116D 先例），14.9 为检出翻正 upperlimit、无滤片列改 band=G；③MASTER-IAC 171 s 上限 16.7 与 MASTER 官方发现报告（TNS AT2020yfl）同帧检出 13.7 矛盾置 discard=y，发现帧补录 1 行（02:51:40.608 UT 中点 171.6 s）；④GCN 28759 SAAO 上限表首行 16.0（49 s，P/）为 grbLC 漏收补录 1 行，既有 6 行补半曝 time_err；⑤UVOT 8 行（GCN 28774）：m2/w2 上限标注正确保留，白/V/B/U/W1 补窗口半宽 time_err，reference 改指原通告；GCN 28761 FC 初步值 17.85±0.14 与 grbLC 转引 17.94 同曝重置 discard=y（精化取代）；⑥VIRT 行 bot 误锚观测起点 13835 s→原文表列 T_mid=T+5 hrs=18000 s，grbLC 转引行 discard；⑦MITSuME 夜1 grbLC 转引锚取 GCN T0+13.78h 列（=49608 s）与自述 MID-UT 18:27:11（=56292 s）矛盾且栈中点将早于 观测起点→discard 3 行、保留 GCN 行并补半宽 5760 s；夜2 锚由取整 38.48h=138528 s 改 MID-UT 精确值 138540 s、补半宽 990 s、reference 改原通告；⑧DFOT 栈起点 65650 s→中点 67450 s（起点+半曝，栈 30×120 s）、补 mag_system=Vega（USNO-B1.0 定标推定留证）、grbLC 转引行 discard；⑨GTC r'=19.3 检出翻正、锚 0.663h 舍入 2386.8→绝对起点 2388 s、reference 改 GCN 28764；BOOTES r=14.1 检出翻正、reference 改 GCN 28763；FRAM R=14.0 序列起点 35.0→首帧中点 45.3、grbLC 转引行 discard；OSN R=18.9 补 mag_system=Vega 推定留证；BOOTES 9750.6 s 行 err=0.0 探测/上限无法确证（grbLC flag 列为离群点标记非上限标记）→按上限保留列待决①；UVOT 各行 mag_system=Vega 依 GCN 28774 原文 UVOT photometric system（Breeveld+2011）；银消：UVOT（GCN 28774 原文 not corrected，E(B-V)=0.03）、VIRT（GCN 28771 原文）、DFOT（GCN 28782 原文 not corrected for Galactic and Host）为显式 n 依据，其余行 grbLC extcorr 列 n/各 GCN 无银消声明→n。检索留证（2026-12-11）：仓内 gcn/archive 全文检索 201024A/2020yfl 命中 16 篇（28759-28782）逐篇读文，其中含光学数值/上限 11 篇（28759/28760+28762/28761/28763/28764/28766/28771/28774/28779/28782），28770/28775/28778 仅定位与高高能参数，28777/28780 为 UVOT 通报及更正无数值；external/rssgrbag 0 行、external/grbsn_webtool 无本源事件、external/uvot_grb/swift_grb/heasarc_grbcat 无本源条目；SciX（api.scixplorer.org，q=GRB 201024A/201024A/AT2020yfl/full:201024A）命中 13+16+1 篇，除上述 GCN 外仅统计样本文（Moss+2026 ApJ 1002,27 prompt 样本、Qu+2025 MNRAS 540,L6 选择效应、Hasan+2024 IJAA 红移分布，摘要核对均无本源测光表）；TNS AT2020yfl（发现记录 MASTER 2020-10-26，Discovery Mag 13.7 Clear @ 02:51:40.608 UT）→补录 1 行；Dainotti2024（MNRAS 533,4023，数据发布 grbLC 库 color-evolution 分支）41 行（数据行；文件 42 行含表头）逐值对账一致，其 P//P\\ 标签互换、49 s P/ 行漏收、Tavrida 229 s 未更正锚、MITSuME 夜1 T0+ 列锚、VIRT/white/DFOT 同测重复均按上述处置；结论：无更多可用测光；本 PR 新增 2 行。",
   "sub_tag": [
     "lgrb"
   ],
@@ -49,7 +52,12 @@
         "v": 2.501250625312656
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [
     {
