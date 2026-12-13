@@ -1,29 +1,44 @@
 {
   "transient_id": "IceCube-240327B",
-  "alias": [],
+  "alias": [
+    "IC240327B"
+  ],
   "ra": 89.21,
   "dec": 0.93,
-  "T0": "2024-03-27T16:12:00Z",
-  "T0_ref": null,
+  "T0": "2024-03-27T16:12:30.47Z",
+  "T0_ref": "GCN 35984（IceCube 触发仪器离线精化：2024-03-27 16:12:30.47 UT）；AMON 139205_9784024 rev0/rev1 DISCOVERY_TIME 58350 SOD {16:12:30.47} UT 互证；GCN 36005 千秒搜索窗 16:04:10.470–16:20:50.470 UTC 中点=16:12:30.470、GCN 36043（Fermi-LAT 转引）16:12:30.47 (T0) 同值",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/LAT",
+  "Trigger_Instrument": "IceCube",
   "redshift": null,
   "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 5049.0,
+  "pos_ref": "GCN 35984（离线精化 RA 89.21 (+1.36/−1.55)°、Dec 0.93 (+1.23/−1.47)°，90% PSF containment，J2000；四向不对称不适配圆半径，圆半径取 AMON rev1 SRC_ERROR 84.15′（stat-only）＝5049″）；AMON 139205_9784024 rev1 同位 89.2099/+0.9300、SRC_ERROR50 46.34′（50%）并列备查；rev0 初位 88.8857/+1.3239（57.42′/22.37′）备查",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "中微子告警源（IceCube ICECUBE_Astrotrack_BRONZE 轨迹型事件，AMON run 139205/event 9784024 rev1），非 GRB；无电磁对应体被确证。[身份与物理量] GCN 35984：检测 2024-03-27 16:12:30.47 UT、FAR=2.420 yr^-1、90% 区内 4FGL-DR4/3FHL 已知伽马源 5 个，最近者 4FGL J0555.9+0030（RA 89.00°/Dec 0.51°，距 best-fit 0.47°）——系候选对应体而非本源别名，不入 alias、不建 host_galaxy；AMON 通告：ENERGY=152.69 TeV、SIGNALNESS=0.3711、FAR=2.4194 yr^-1（非 SCHEMA 量，备查）。[T0] bot 原值 2024-03-27T16:12:00Z（t0_basis=meta_trigger、t0_note「t0 为 meta trigger-time（真实触发时刻）」）与全部一手证据差 −30.47 s，改判 2024-03-27T16:12:30.47Z（GCN 35984 触发仪器通告；AMON rev0/rev1 DISCOVERY_TIME 58350 SOD {16:12:30.47} UT、GCN 36005 千秒窗 16:04:10.470–16:20:50.470 UTC 中点=16:12:30.470、GCN 36043 转引 16:12:30.47 (T0) 四路同值）；GCN 36026（GRANDMA 第三方）散文写 T0=16:12:0.47 与触发仪器矛盾（疑漏「3」，不采，备查）；IceCat-1 收录止于 2023-10 不含本事件，IceCat-2（Zegarelli+2025）覆盖至 IC-250102A 但目录数据尚未公开（截至其 ICRC2025 proceedings），无可引逐事件值；旧 t0_basis/t0_note 原值见 extra_data；非触发时刻的 GCN 36005 ±500 s 中微子搜索窗未作 T0（§3.2）；T0_offset：无真实爆发时刻与设备触发时刻分离的 >1 s 证据，不写。[定位] ra/dec=89.21/0.93 为 GCN 35984 离线精化位（=AMON rev1），90% PSF containment；圆半径 pos_error 取 AMON rev1 SRC_ERROR 84.15 arcmin（stat-only、未含系统差）＝5049″，confidence=90 按 AMON 原文口径（非沿用 XRT 习惯）；SRC_ERROR50 46.34′ 与 GCN 35984 四向不对称值 (+1.36/−1.55/+1.23/−1.47)° 备查；AMON rev0 初位 88.8857/+1.3239（57.42′/22.37′）备查；ZTF/GRANDMA 均未探测到对应体、无文献天体测量位，维持触发仪器位（§3.1 ③）。[Trigger_Instrument] bot 原值 Fermi/LAT 有误——触发仪器为 IceCube；Fermi/LAT（GCN 36043）仅是后随观测（>100 MeV 无显著探测，上限 <3.6e-7 ph cm^-2 s^-1 T0 前 1 d / <3.4e-8 前 1 月）。[alias] IC240327B（GCN 36043 原文用名，两处）。[tag/redshift/host_galaxy] tags.json 无中微子主标签，沿用库内 IceCube-* 惯例留空（建议扩表新增 neutrino 主标签，见 PR 待决）；无确证对应体，redshift 与 host_galaxy 留 null。[lc 处置] 32 行光学 5σ 上限全部复核：GCN 36026 12 行、GCN 36050 18 行、GCN 35989 ZTF 2 行，与通告原表逐行 1:1 对账无缺漏（原表应有 32 行＝匹配 32 行＝未匹配 0 行）：①GCN 36050 整块 bot ETL 错锚——18 行 mjd 一致少记 1 d（恰为通告 MJD−86400 s，与通告自述 T0+1.10–4.37 d 矛盾），逐行恢复通告原表 MJD；②T0 改 16:12:30.47 后全表 time=mjd−T0 重算（各通告 MJD 列为绝对时刻锚、T−T0 列系粗化值，GCN 36026 T−T0=0.8 d 对 MJD 反算实为 0.854 d）；③补 time_err=总曝光/2；④ZTF 行 time 改取观测起点 03:32 UTC+150 s（首曝中点，起点语义，bot 旧值把起点当时刻）并补 mag_system=AB 推定依据；⑤GRANDMA 行 MJD 未注明起点/中点语义、按原值入库；⑥bot 望远镜名误挂 instrument 列（telescope 列全空），按原文 「Telescope」列身份移正、instrument 置空；⑦全部行 Gext_corr=n（GCN 35989/36026/36050 全文检索均无银消改正声明，GRANDMA 两通告仅述 Gaia DR3/PanSTARRS 定标）；X 射线行 0 行（无 keV 波段）、无去重对象；IceCube 中微子灵敏度上限（GCN 36005，GeV cm^-2）与 Fermi-LAT >100 MeV 积分流量上限（GCN 36043，ph cm^-2 s^-1）非单色流量密度、列语义不合，不入 lc。测光检索（2026-12-13）：仓内 gcn/archive 46198 篇全文检索（IceCube-240327B/IC240327B/139205 精确匹配去噪后）命中 6 篇＝GCN 35984/35989/36005/36026/36043/36050，GCN 官网事件页核验同为 6 篇（其中 35989/36026/36050 三篇含光学逐值表，已全部入库）；external/rssgrbag 0 命中、external/grbsn_webtool 0 命中；arXiv API 全文检索 IceCube-240327B/IC240327B 0 命中；SciX/ADS API HTTP 202 WAF challenge（无凭据，已登记 audit/unverified.tsv，通道受限不作为「无文献」结论）；TNS HTTP 403（中微子告警无 AT/SN 命名，不适用）→ 结论：全部已发表测光即上述 32 行上限，本 PR 不新增行、仅修订。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "AMON 139205_9784024 / GCN 35984（DISCOVERY_TIME 58350 SOD {16:12:30.47} UT）",
+    "t0_note": "T0=2024-03-27T16:12:30.47Z（触发时刻）；bot 原 t0_basis=meta_trigger、原 t0_note=「t0 为 meta trigger-time（真实触发时刻）」、原 T0=2024-03-27T16:12:00Z 已废（差 −30.47 s，机制与证据见 comment）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Zegarelli+2025",
+      "title": "IceCat-2: Updated IceCube Event Catalog of Alert Tracks",
+      "url": "https://arxiv.org/abs/2507.06176",
+      "bibtex": "@proceedings{Zegarelli+2025,\n  title       = {IceCat-2: Updated IceCube Event Catalog of Alert Tracks},\n  author      = {Zegarelli, A. and Franckowiak, A. and Sommani, G. and Valtonen-Mattila, N. and Yuan, T. and others},\n  booktitle   = {Proc. 39th International Cosmic Ray Conference (ICRC2025)},\n  year        = {2025},\n  eprint      = {2507.06176},\n  archivePrefix = {arXiv},\n  primaryClass = {astro-ph.HE}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
