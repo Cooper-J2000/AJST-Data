@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB111129A",
-  "alias": [],
-  "ra": 307.441667,
-  "dec": -52.716667,
-  "T0": "2011-11-29T16:18:14Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 111129A",
+    "BAT 508712"
+  ],
+  "ra": 307.43396,
+  "dec": -52.71293,
+  "T0": "2011-11-29T16:18:14.327920Z",
+  "T0_ref": "external/swift_bat 快照 summary_general_info/summary_general.txt Trig_time_UTC=2011-11-29T16:18:14.327920（BAT 触发 508712；MET 列 344276301.952 有缓漂，按 lane 规则以 UTC 列为准），external/swift_grb 快照 trigger_time 同值互证；GCN 12600 原文『At 16:18:14 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 111129A (trigger=508712)』整秒一致（GCN 12600 XRT 16:19:46.5 UT 起测=触发后 92.2 s，含亚秒自洽）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,16 +15,16 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.9,
-  "pos_ref": "GCN 12601",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.54,
+  "pos_ref": "GCN 12606 (Swift/UVOT afterglow position, 0.54 arcsec radius, 90% confidence)",
+  "redshift_type": "spec",
+  "redshift_ref": "Krühler+2015, A&A 581, A125 (DOI 10.1051/0004-6361/201425561), tab:newz",
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-13）。身份：GRB111129A=Swift/BAT trigger 508712（GCN 12600 原文『At 16:18:14 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 111129A (trigger=508712)』）；仓内 gcn/archive 46,198 篇全文按源名（GRB111129A/GRB 111129A）/触发号 508712/日期 111129 多路检索，命中且仅命中 6 篇本暴通告（12600/12601/12602/12604/12605/12606），无同日异事件混淆。T0：原库整秒 2011-11-29T16:18:14Z 与 GCN 12600 一致；亚秒照录触发仪器官方目录 external/swift_bat（summary_general.txt Trig_time_UTC=2011-11-29T16:18:14.327920，MET 列 344276301.952 有缓漂按 lane 规则以 UTC 列为准；external/swift_grb trigger_time 同值互证），按 §3.2 默认动作直接改进 T0（δ=+0.327920 s，非锚点改错，无 T0_offset）；GCN 12600 内部自洽互证（XRT 16:19:46.5 UT 起测=触发后 92.2 s）。T0 改动行级时间轴：全表 time 及其余列不动、mjd:=T0+time 机械重算并逐行断言；45 行 X 射线（band=10keV，UKSSDC Burst Analyser）按 §3.3 例外仅动 mjd、source 恒空，行数行序不变。定位：原库 ra/dec=307.441667/-52.716667 与所引 pos_ref=GCN 12601（307.43385,-52.71297, 1.9″）不符（疑 bot 导入残值，Issue #69 家族），按 §3.1 对应体优先改采光学对应体最终精化位——GCN 12606 Swift/UVOT 307.43396,-52.71293（原文『estimated uncertainty of 0.54 arc sec. (radius, 90% confidence)』），pos_error=0.54″、pos_error_confidence=90（从原文，非沿用 XRT 口径）；备查：GCN 12600 UVOT 找星图位 307.43395,-52.71291（0.64″，90%）、Swift-XRT enhanced 307.43385,-52.71297（1.9″，90%，GCN 12601）、HEASARC swiftgrbba 快照 uvot_ra/dec=307.43396/-52.71292（±0.54″）与 GCN 12606 同值互证、BAT 地面位 307.415,-52.722（2.3′，GCN 12602）、旧坐标留此备查。红移：z=1.0796 spec（Krühler+2015 A&A 581,A125 tab:newz：暴后 8.3 h X-shooter 余辉光谱单条 [O II] 7756 Å 5.4σ；swift_bat 快照 z_ref 同指），补 redshift_type=spec、redshift_ref=Krühler+2015。分类：sub_tag=lgrb 依据目录 t90=8.476±1.278 s（swift_bat 快照，15–350 keV；GCN 12602 原文 T90=7.6±1.4 s 同向）、Greiner+2024 allgrbs 分类列 L/S=L，按目录 t90>2 s 判 lgrb。alias：『GRB 111129A』← GCN 12600/12601/12602/12604/12605/12606 六篇通告标题原文用名；『BAT 508712』← external/swift_bat name_alt（GCN 12600 原文 trigger=508712）。测光修正（逐行证据见 lc 行 comment）：① 45 行 10keV 行仅 mjd 机械重算；② 35 行 Dainotti2024;BurstAnalyser UVOT 行：对 UKSSDC burst_analyser/00508712 官方 uvot qdp 逐值核（值=-2.5lg(F_Jy/3631 Jy) 精确成立、err=0.0 行=产品 3σ 上限 _UL.qdp 逐值核）证实为 AB 星等——mag_system 原标 Vega 系 Dainotti 管线误标，改 AB（上游误标；u 波段与 GCN 12606 同曝光 19.10+1.02=20.12 精确互证；181110A PR #794/210731A 同族先例），time_err 补产品半曝值，派生消光列按 §3.3 清空待维护者重算；其中 u@378.41 s 探测行与 GCN 12606 u 行同曝光同测确证重复 → discard=y 保 GCN 原发行；③ GCN 12600 找星图行 time 起点→中点 170±75 s、mag_system 补 Vega（UVOT 惯例 Breeveld+2011，GCN 12606 同引）；④ GCN 12606 六上限行 time 起点→窗口中点±半宽、mag_system 补 Vega，另补入该表漏导的 white 精化探测 19.11±0.1@170.5 s（与 GCN 12600 FC 行同曝光、数值不一致按非重复双行并存）；⑤ GCN 12605 GROND 7 行：UTC 锚 01:31 UT（mjd 不动）、time=mjd−T0=33165.67208 s、time_err=半曝 729/600 s，原文括注 9.25 h 与 mean time 01:31 UT 不自洽（差 134 s）取正文 mean time，Greiner+2024 allgrbs GROND 起始锚 1130-00:27:14 UT（Δt=29340 s）旁证；⑥ Dainotti2024;12605 GROND 7 行与 GCN 12605 行数值逐字一致确证同测重复 → 全部 discard=y（bot 旧标记仅 J/K/H/z）。检索留证（2026-12-13）：仓内 gcn/archive 46,198 篇全文多路检索命中 6 篇本暴通告，逐字核对、含光学数值者已全部入库（本 PR 新增 1 行 white 探测）；external/rssgrbag（140 行射电光变）与 grbsn_webtool（63 事件）均无本源；swiftgrbba/uvot_grb 等目录快照仅参数无测光；ADS/SciX API 无凭据（HTTP 401，通道受限已登记 audit/unverified.tsv），以 WebSearch（含 ATel 交叉）复核：Krühler+2015 附录 A.1 本暴小节仅红移段（无测光表）、Selsing+2019 XS-GRB 仅光谱（附录 B.36）、Greiner+2024 表 2 未含本暴（仅 allgrbs 日志行）、无其他望远镜测光通告——光学数据源 6 篇 GCN 尽列；文献中另有 X 射线数据不在审核范围。articles[]：登记 Krühler+2015、Greiner+2024（实际使用），Dainotti+2024 更新为 MNRAS VoR（DOI 10.1093/mnras/stae1484）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -47,15 +50,34 @@
         "v": 4.075783804577804
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {Monthly Notices of the Royal Astronomical Society},\n       year = {2024},\n       volume = {533},\n       pages = {4023},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       doi = {10.1093/mnras/stae1484},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D/abstract},\n}",
       "name": "Dainotti+2024",
       "source": "bot",
       "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "url": "https://doi.org/10.1093/mnras/stae1484"
+    },
+    {
+      "bibtex": "@ARTICLE{2015A&A...581A.125K,\n       author = {T. Krühler and D. Malesani and J. P. U. Fynbo and O. E. Hartoog and J. Hjorth and P. Jakobsson and D. A. Perley and others},\n       title = {GRB hosts through cosmic time: VLT/X-Shooter emission-line spectroscopy of 96 gamma-ray-burst-selected galaxies at 0.1 < z < 3.6},\n       journal = {A&A},\n       year = {2015},\n       volume = {581},\n       eprint = {1505.06743},\n       archivePrefix = {arXiv},\n       doi = {10.1051/0004-6361/201425561},\n       url = {https://doi.org/10.1051/0004-6361/201425561},\n}",
+      "name": "Krühler+2015",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "GRB hosts through cosmic time: VLT/X-Shooter emission-line spectroscopy of 96 gamma-ray-burst-selected galaxies at 0.1 < z < 3.6",
+      "url": "https://doi.org/10.1051/0004-6361/201425561"
+    },
+    {
+      "bibtex": "@ARTICLE{2024A&A...691A.158G,\n       author = {J. Greiner and T. Krühler and J. Bolmer and S. Klose and P. M. J. Afonso and J. Elliott and R. Filgas and J. F. Graham and D. A. Kann and F. Knust and others},\n       title = {The GROND GRB sample: I. Overview and Statistics},\n       journal = {A&A},\n       year = {2024},\n       volume = {691},\n       eprint = {2410.14441},\n       archivePrefix = {arXiv},\n       doi = {10.1051/0004-6361/202449659},\n       url = {https://doi.org/10.1051/0004-6361/202449659},\n}",
+      "name": "Greiner+2024",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The GROND GRB sample: I. Overview and Statistics",
+      "url": "https://doi.org/10.1051/0004-6361/202449659"
     }
   ],
   "host_galaxy": {
