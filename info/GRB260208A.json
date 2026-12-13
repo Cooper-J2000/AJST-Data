@@ -1,32 +1,45 @@
 {
   "transient_id": "GRB260208A",
-  "alias": [],
+  "alias": [
+    "GRB 260208A",
+    "GRB 260208.214",
+    "AT2026ciw",
+    "ZTF26aafswob",
+    "GOTO26aob",
+    "MASTER OT J133855.59+334806.2",
+    "MASTER OT J133855.62+334806.9"
+  ],
   "ra": 204.7315,
   "dec": 33.80112,
-  "T0": "2026-02-08T05:07:28Z",
-  "T0_ref": null,
+  "T0": "2026-02-08T05:07:28.243Z",
+  "T0_ref": "FERMIGBRST 目录（external/fermi_gbm，bn260208214）trigger_time=2026-02-08T05:07:28.243Z；GCN 43635/43673 原文 05:07:28.24 UT（trigger 792220053.24286）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi",
+  "Trigger_Instrument": "Fermi/GBM",
   "redshift": 2.36,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
+  "pos_error": 2.5,
+  "pos_ref": "GCN 43652（Swift-XRT enhanced position，2.2″ 内与 MASTER/GOTO 光学体一致）",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 43662（NOT/ALFOSC F4 光谱，4×1200 s，Lyα 与多条金属吸收线定 z=2.36）",
+  "comment": "2026-12-13 审核（Rusty-Harpoon@Zcode(A)）。①身份与触发链：Fermi/GBM trigger 792220053/260208214 触发于 05:07:28.24 UT（GCN 43635，likely LONG）；GCN 43636 曾误判为「distant particles」撤回，GCN 43642 更正确认为 GRB（MASTER/GOTO 光学余辉证实）；另有 Fermi-LAT（GCN 43645）、GECAM-B（GCN 43658）、NuSTAR（GCN 43674）、Glowbug（GCN 43675）、TERI（GCN 43896）检测；Swift 仅 ToO 观测（GCN 43643，XRT obs id 00021908，无 BAT 触发）。②T0：原 bot 整秒 2026-02-08T05:07:28Z（原 t0_basis=meta_trigger）→照录 FERMIGBRST 目录亚秒 2026-02-08T05:07:28.243Z（external/fermi_gbm bn260208214 trigger_time；GCN 43635/43673 原文 05:07:28.24，trigger 号小数 792220053.24286），δ=+0.243 s，全表 time 不动、mjd 整体平移。多仪器 onset 散布（各仪器自有 onset 口径，不构成 |offset|>1 s 真实偏移证据，故不写 T0_offset）：GECAM-B 自报 T0=05:07:30.550（GCN 43658）、Glowbug onset 05:07:25.856（GCN 43675）、NuSTAR SINGS 05:07:29.00（GCN 43674）。③定位：Swift-XRT enhanced RA=204.73150 Dec=+33.80112、误差 2.5″（90% 含半径，GCN 43652）为坐标现值（bot 原值即此，原 pos_error/pos_ref/confidence 空缺已补）；备查——MASTER OT 204.73125/+33.80172（GCN 43640）、VLA 天体测量位 13:38:55.595±0.001s +33:48:06.12±0.01″（GCN 43952）、TNS AT2026ciw 204.7316713/+33.8016816（ZTF AT-report 290778 修订位），均与 XRT 位一致（≤2.2″）；尚无已发表文献给出光学对应体天体测量坐标，维持 XRT enhanced 位。④红移：z=2.36（NOT 光谱，Lyα+O I/C II/Si IV/Si II/C IV/Fe II/Al II/Al III 吸收线，GCN 43662）。⑤sub_tag=lgrb 依据：t90=35.3287±0.72 s（FERMIGBRST bn260208214，50-300 keV），按目录 t90 判 lgrb；GCN 43635「likely LONG」、GECAM-B T90=38(+2/-1) s（GCN 43658）、GBM T90≈35.3 s（GCN 43673）互证。⑥alias 证据（§3.10）：GRB 260208A ← GCN 43635 原文用名；GRB 260208.214 ← FERMIGBRST name_alt（external/fermi_gbm bn260208214，GCN 43635 触发号 260208214 的目录名形态，原文用名变体）；AT2026ciw ← GCN 43657 原文用名（TNS 同名）；ZTF26aafswob ← GCN 43657 原文用名；GOTO26aob ← GCN 43641 原文用名；MASTER OT J133855.59+334806.2 ← GCN 43640 原文用名；MASTER OT J133855.62+334806.9 ← GCN 43694 原文用名（TNS 修订坐标后的 MASTER 名）。⑦测光检索留证（2026-12-13）：仓内 gcn/archive 该源相关 27 篇全读（其中 GCN 43637=17 条 C(Clear) 3σ 上限、43640=OT 发现 15.2 m、43641=GOTO 3 点、43702=UVOT 5 点、43952=VLA 3 点，全部入库，本 PR 新增 26 行）；external/rssgrbag 0 条、external/grbsn_webtool 0 事件、external/uvot_grb 0 条；GCN 站（gcn.nasa.gov）核对与仓内一致、无新通告；TNS AT2026ciw 对象页已核（坐标/发现时刻 05:33:36.288/15.2 m unfiltered）；ADS/SciX API 无凭据（search-limited，登记 audit/unverified.tsv），arXiv API 与 Web 检索未见已发表研究文章→articles[] 留空。⑧Gext_corr：GCN 43655/43661/43664/43665/43666/43676/43694/43770/43771 原文明确「not corrected for Galactic extinction」→n；GCN 43637/43640/43641/43657/43702 全文检索无改正声明→n；GCN 43952 射电行银消改正不适用→n。⑨物理量备查：GBM T0-3.6 至 T0+66.0 s 幂律+截止谱 Epeak=460±0.1 keV、fluence(10-1000 keV)=(1.50±0.06)E-04 erg/cm²、1 s 峰值光子流量 29.7±0.4 ph/s/cm²（GCN 43673）；GECAM-B T0-11.5 至 T0+147.5 s Epeak=651(+175/-134) keV、fluence=(1.62+0.050/-0.066)E-04 erg/cm²（GCN 43658）；LAT >100 MeV 光子流量 (2.86±0.65)E-06 ph/cm²/s（400-2500 s，GCN 43645）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "fermi_gbm_catalog",
+    "t0_note": "T0 照录 FERMIGBRST bn260208214 目录亚秒 trigger_time=2026-02-08T05:07:28.243Z（δ=+0.243 s：原 bot 整秒 2026-02-08T05:07:28Z，全表 time 不动、mjd 平移）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [],
   "host_galaxy": null
