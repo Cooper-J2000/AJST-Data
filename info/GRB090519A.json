@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB090519A",
-  "alias": [],
-  "ra": 142.291667,
-  "dec": 0.183333,
-  "T0": "2009-05-19T21:08:56Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 090519",
+    "GRB090519A",
+    "BAT 352648",
+    "Swift 352648"
+  ],
+  "ra": 142.27878,
+  "dec": 0.1802,
+  "T0": "2009-05-19T21:08:56.428660Z",
+  "T0_ref": "external/swift_bat trigger 352648: trigger_time=2009-05-19T21:08:56.428660Z（Swift/BAT 触发仪器官方目录亚秒值；仓内 swift_grb 目录同值；GCN 9400/9406 通告仅整秒 21:08:56 UT；TAROT/FARO 通告自报 t0=21:08:56.5）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -14,14 +19,14 @@
   ],
   "pos_error": 1.8,
   "pos_ref": "GCN 9405",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 9409",
+  "comment": "定位：旧值 ra=142.291667, dec=+0.183333（≈BAT on-board，GCN 9400）留此备查；按定位优先级采用 Swift-XRT enhanced 位 ra,dec=142.27878,+0.18020、误差 1.8″（radius, 90% confidence——GCN 9405 原文明示，pos_error_confidence=90 据此填）；GCN 全文与 Web 文献检索（2026-12-13）仅命中目录/样本类文章（Gruber+2011、Tsvetkova+2021 等），未发现本源专题研究文献；光学对应体位置备查：NOT/ALFOSC 候选体 RA=09:29:07.0, Dec=+00:10:49.1（~0.5″，GCN 9403，USNO 定标、未单独发表）；Swift-UKSSDC SGA 目录即采用该光学位（external/swift_grb ra=142.279167, dec=0.180306）。T0：旧值 2009-05-19T21:08:56Z（GCN 9400/9406 通告整秒）→ 2009-05-19T21:08:56.428660Z（Swift/BAT 官方目录亚秒值），全表 mjd 整体平移 δ=+0.428660 s，X 射线 21 行保 time 重算 mjd（BA 本以 BAT 触发为纪元）。红移 z=3.85：VLT/FORS2 光谱（Lyman limit/Lyman-beta/Lyman-alpha，GCN 9409，spec）；GROND 光度红移 3.9(+0.4/−0.7)（GCN 9408）与 Konus-Wind 目录 z=3.85（z_type=spectroscopic，Tsvetkova+2021）互证。sub_tag=lgrb 依据：Swift/BAT 目录 t90=58.036±8.183 s（15–350 keV，external/swift_bat），按目录 t90 判 lgrb；GCN 9406 T90=64±10 s、GBM 目录 t90=74.1773±5.17736 s（50–300 keV）同向。别名证据：「GRB 090519」← GCN 9400 原文用名（Swift team）；「GRB090519A」← Gruber+2011（A&A 531, A20）原文用名，兼与同日 GRB 090519B 区分；「BAT 352648」← external/swift_bat name_alt；「Swift 352648」← external/swift_grb name_alt。同日另事件辨析：GRB 090519B 为 Fermi/GBM 独立事件（trigger 264423929=bn090519462，11:05:27.54 UT，dec=−56.7，GCN 9412），非本源；本事件的 GBM 触发为 bn090519881（21:08:45.873 UT，位置 ra=142.28, dec=+0.18 与本源一致，早于 BAT 触发 10.56 s——GCN 9406 光变自 T−17 s 起，external/fermi_gbm）。测光检索（2026-12-13）：仓内 gcn/archive 46,198 篇全文检索 090519 命中 15 篇（有效 13 篇 = GCN 9400–9412，另 2 篇为 GRB050319/GRB260207B 误命中）；external/rssgrbag 无 090519 记录、external/grbsn_webtool 无 090519 事件；Dainotti+2024 grbLC 官方数据库机读表 23 行逐行对账（2 行望远镜误挂已按 GCN 原文修正，其余为 GCN 转引行 discard 20 行）；Web 检索确认本源无专题文献、无新增可入库测光；本 PR 新增 0 行，修正 24 行（时间锚/窗口中点/更正定标/归属），discard 20 行（重复转引+被更正值）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -79,15 +84,20 @@
         "v": 15.294288659793816
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution},\n       journal = {Monthly Notices of the Royal Astronomical Society},\n       year = {2024},\n       volume = {533},\n       pages = {4023-4043},\n       doi = {10.1093/mnras/stae1484},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D/abstract},\n}",
       "name": "Dainotti+2024",
-      "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution",
+      "url": "https://doi.org/10.1093/mnras/stae1484"
     },
     {
       "bibtex": "@ARTICLE{2021ApJ...908...83T,\n       author = {A. Tsvetkova and D. Frederiks and D. Svinkin and R. Aptekar and T. L. Cline and S. Golenetskii and K. Hurley and A. Lysenko and A. Ridnaia and M. Ulanov},\n       title = {The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT},\n       journal = {ApJ 908 83 (2021)},\n       year = {2021},\n       doi = {10.3847/1538-4357/abd569},\n       eprint = {2012.14849},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract},\n}",
@@ -95,6 +105,13 @@
       "source": "bot",
       "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
       "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2011A&A...531A..20G,\n       author = {D. Gruber and J. Greiner and A. von Kienlin and A. Rau and M. S. Briggs and V. Connaughton and A. Goldstein and A. J. van der Horst and M. Nardini and P. N. Bhat and E. Bissaldi and J. M. Burgess and V. L. Chaplin and R. Diehl and G. J. Fishman and G. Fitzpatrick and S. Foley and M. H. Gibby and M. M. Giles and S. Guiriec and R. M. Kippen and C. Kouveliotou and L. Lin and S. McBreen and C. A. Meegan and F. Olivares E. and W. S. Paciesas and R. D. Preece and D. Tierney and C. Wilson-Hodge},\n       title = {Rest-frame properties of 32 gamma-ray bursts observed by Fermi},\n       journal = {Astronomy & Astrophysics},\n       year = {2011},\n       volume = {531},\n       pages = {A20},\n       doi = {10.1051/0004-6361/201116953},\n       eprint = {1104.5495},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2011A%26A...531A..20G/abstract},\n}",
+      "name": "Gruber+2011",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Rest-frame properties of 32 gamma-ray bursts observed by Fermi",
+      "url": "https://doi.org/10.1051/0004-6361/201116953"
     }
   ],
   "host_galaxy": null
