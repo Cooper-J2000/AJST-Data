@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB160220B",
-  "alias": [],
-  "ra": 259.851,
-  "dec": -18.123,
-  "T0": "2016-02-20T11:10:53Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 160220B",
+    "BAT 674734"
+  ],
+  "ra": 259.86518,
+  "dec": -18.12401,
+  "T0": "2016-02-20T11:10:53.826540Z",
+  "T0_ref": "GCN 19029（Swift/BAT trigger 674734：2016-02-20T11:10:53 UT，仅整秒）；亚秒按「只差亚秒以触发仪器给出的亚秒值为准」直接改进 T0：external/swift_bat 目录（The Swift/BAT GRB Catalog，swift.gsfc.nasa.gov/results/batgrbcat/，快照 2026-07-21）trigger_time UTC=2016-02-20T11:10:53.826540（MET 477659469.696），不写 T0_offset",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -13,14 +16,30 @@
     "grb"
   ],
   "pos_error": 1.5,
-  "pos_ref": "GCN 19033",
+  "pos_ref": "GCN 19033（Enhanced Swift-XRT position，radius 90% confidence）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-13，Rusty-Harpoon@Zcode(A)，PR #1788。定位：原值 ra=259.851, dec=-18.123 为 BAT 地面精化位（GCN 19043，1.0′ radius, sys+stat, 90% containment），与原 pos_error=1.5″/pos_ref=GCN 19033（XRT enhanced 口径）字段不一致；现按定位优先级统一为 XRT enhanced 位 RA,Dec(J2000)=259.86518,-18.12401（GCN 19033，1.5″ radius、90% confidence，故 pos_error_confidence=90），旧 BAT 地面位留此备查。XRT 误差圈南缘 stationary source（GROND 位 259.86531,-18.12433±0.3″，GCN 19042；UVOT 位 259.86517,-18.12500±1″，GCN 19051）经复析确认非余辉（UVOT v/b 双历元 18.7±0.2/19.4±0.2 无变化，GCN 19051；GROND 复测 24 h 亮度变化 <0.1 mag，GCN 19052）→ lc 中 GROND r′=20.0 行置 discard=y；该源在误差圈内、为未定论候选宿主，host_galaxy 不建立。T0：GCN 19029 只给整秒 11:10:53 UT（trigger=674734），亚秒取触发仪器官方目录 external/swift_bat trigger_time UTC=2016-02-20T11:10:53.826540（MET 477659469.696），δ=+0.826540 s；全表 time 不动、mjd := 新 T0 + time 整体平移（X 射线 10keV 行只动 mjd、source 恒空；UKSSDC BA 的 time 本以 BAT 触发为纪元，§3.8「保 time、重算 mjd」）；Konus-Wind 触发 11:10:59.435 UT（GCN 19045）比 BAT 晚 6.6 s，系 Konus 自身触发、非 T0 候选；非同日他事件错锚（GRB 160220A = trigger 674670，GCN 19023，触发号与时刻均不同）。alias：GRB 160220B←GCN 19029 原文用名（located GRB 160220B）；BAT 674734←external/swift_bat name_alt。sub_tag=lgrb：按 Swift/BAT 目录 t90=31.116±3.017 s（15-350 keV）判；GCN 19043 通告 T90=31.4±2.6 s（15-350 keV）互证，GCN 19045 亦称 long-duration。红移：无测定（external/swift_bat GRBlist_redshift_BAT.txt 无此源；光学余辉未探测）。测光检索（2026-12-13）：仓内 gcn/archive 46,198 篇全文检索「160220|674734」命中 22 篇，本源专属 10 篇（19029/19033/19036/19037/19042/19043/19045/19051/19052/19053）逐篇读取，另 19031 仅顺带提及（其主体 trigger 674752 系另一事件）；GCN 站搜索同 10 篇；external/rssgrbag、grbsn_webtool、uvot_grb、heasarc_grbcat、konus_wind 快照均无本源（fermi_gbm 当日两触发 01:25:26.968/20:50:12.110 位置均与本源不符，Fermi 未触发本源）；arXiv API 元数据检索 0 命中；OpenAlex 全文检索 3 命中（GCN 19042、GCN 19045、Universe 8,350——后者仅参考文献列表提及本源，无测光数据）；ADS/SciX API 无凭据 401（search-limited，已登记 audit/unverified.tsv，不据此下「无文献」结论）；TNS 不适用（GRB 类，无 AT/SN 名）。结论：光学波段仅 GCN 通告级数据；本 PR 新增 GCN 19037 UVOT 3σ 上限 7 行，GROND r′ 行改记 time_err/discard；无已发表测光表可补。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
+  },
+  "articles": [
+    {
+      "name": "Breeveld+2011",
+      "url": "https://doi.org/10.1063/1.3621807",
+      "title": "An Updated Ultraviolet Calibration for the Swift/UVOT",
+      "bibtex": "@inproceedings{Breeveld_2011, title={An Updated Ultraviolet Calibration for the Swift∕UVOT}, ISSN={0094-243X}, url={http://dx.doi.org/10.1063/1.3621807}, DOI={10.1063/1.3621807}, booktitle={AIP Conference Proceedings}, publisher={AIP}, author={Breeveld, A. A. and Landsman, W. and Holland, S. T. and Roming, P. and Kuin, N. P. M. and Page, M. J. and McEnery, J. E. and Racusin, J. L. and Gehrels, N.}, year={2011}, pages={373–376} }",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
