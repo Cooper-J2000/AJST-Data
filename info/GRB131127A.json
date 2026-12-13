@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB131127A",
-  "alias": [],
-  "ra": 332.714,
-  "dec": 36.596,
-  "T0": "2013-11-27T10:11:35Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 131127A",
+    "BAT 579571"
+  ],
+  "ra": 332.73008,
+  "dec": 36.60929,
+  "T0": "2013-11-27T10:11:35.555860Z",
+  "T0_ref": "Swift/BAT trigger 579571（GCN 15516：At 10:11:35 UT the Swift BAT triggered and located GRB 131127A）；亚秒按 §3.2「只差亚秒以触发仪器给出的亚秒值为准」直接改进 T0：external/swift_bat 目录 trigger_time=2013-11-27T10:11:35.555860Z（不写 T0_offset）；互证 GCN 15516 XRT 开始观测 10:13:09.3 UT=93.8 s after trigger 与亚秒自洽",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -13,14 +16,47 @@
     "grb"
   ],
   "pos_error": 1.7,
-  "pos_ref": "GCN 15520",
+  "pos_ref": "GCN 15520（Enhanced Swift-XRT position：RA,Dec=332.73008,+36.60929，uncertainty 1.7 arcsec radius, 90% confidence）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-11，Rusty-Harpoon@Zcode(A)，PR #1609。定位：原值 ra=332.714, dec=36.596 系 Swift/BAT 地面位（GCN 15521，1.8′ radius 90% containment），而 pos_error=1.7″/pos_ref=GCN 15520 系 XRT enhanced 口径，坐标与误差/引用原不一致；现按 §3.1 优先级②统一为 XRT enhanced 位 RA,Dec=332.73008,+36.60929（GCN 15520，uncertainty 1.7 arcsec radius 90% confidence→pos_error_confidence=90）；备查：BAT onboard 332.751,+36.590（3′ 90%，GCN 15516）、BAT 地面 332.714,+36.596（1.8′ 90%，GCN 15521）。无已发表光学/NIR 对应体（RATIR XRT 位外 3.3″ 红源被 GCN 15548/15555 否证非余辉；GRB 131127A 为 dark burst，β_OX=−0.02，GCN 15570，Jakobsson et al. 2004），故不升①。T0：原 2013-11-27T10:11:35Z 为 Swift/BAT 触发时刻（trigger 579571，GCN 15516 原文 At 10:11:35 UT），亚秒按 §3.2「只差亚秒以触发仪器给出的亚秒值为准」默认动作取触发仪器目录 external/swift_bat trigger_time=2013-11-27T10:11:35.555860Z 直接改进 T0（δ=+0.55586 s，不写 T0_offset）；全表 90 行 mjd 相应 +0.55586 s（time/其余列不动，mjd=T0+time 重新自洽）；互证：GCN 15516 XRT 开始观测 10:13:09.3 UT=93.8 s after trigger，与目录亚秒自洽（按整秒 10:11:35 应为 94.3 s）；bot ETL 时标家族排查：同日另一事件（GRB 131127B=Fermi GBM 11:31:00.589Z 等三个 GBM 触发）均不吻合本值；fermi_gbm/heasarc_grbcat/swift_grb 快照无本源条目（swift_grb 止 2012、grbcat 止 2005，非数据问题）。sub_tag=lgrb：external/swift_bat 目录 t90=94.972±15.136 s（15-350 keV，按目录 t90 判 lgrb）；GCN 15521 refined T90=92.1±10.2 s 一致。红移无（dark burst 无光学对应体，无发表值）。alias：GRB 131127A（GCN 15516 subject 原文用名）；BAT 579571（external/swift_bat name_alt 官方目录名）。lc 逐行核对（90 行=66 行 band=10keV X 射线行不审核不改+24 行光学行）：全部 24 行光学行已逐行对回 GCN 原文并修正时间锚（Mondy GCN 15519/15570 原文表列 t−T0(mid) 为权威锚，bot 误用观测起点/起点+半曝；AROMA-N/OSN/RATIR/CQUEAN 按 §3.8 取观测窗口中点+半窗宽；Nanshan 原文未给曝光只保起点）；uvot-white 19.6（GCN 15516 FC 快看值）被 GCN 15527 white_FC 精化值 >21.4 取代→discard=y；RATIR 首夜（GCN 15525）XRT 误差圈上限 6 行保留（含 bot 遗漏、复查整改补收的 r>24.19）、红源测量 6 行 discard=y，GCN 15548 红源 z 1 行、GCN 15555 红源 6 行 discard=y（红源非余辉，GCN 15555 结论）；GCN 15555 块 mag_system 原文未声明置空（同团队 GCN 15525 明示 AB，备查）。新增 12 行：GCN 15527 Swift/UVOT 3σ 上限 9 行（white_FC/u_FC/white/v/b/u/w1/m2/w2，UVOT photometric system=Vega（Breeveld et al. 2011），表注未做银消改正 E(B-V)=0.14→Gext_corr=n）；GCN 15525 圈内第 6 条 3σ 上限 r>24.19 1 行（bot 遗漏，复查整改补收，同块窗口中点口径）；GCN 15517 MASTER II Tunka 5σ 上限 ~17.5（两偏振无滤光片口径→band=G）1 行；GCN 15532 Bassano Bresciano R>18.5（USNO-B1，原文明言未做银消改正）1 行。检索留证（2026-12-11）：仓内 gcn/archive 命中 15 篇（GRB 131127A；另 GRB 131127B 10 篇属另一事件不计）并逐篇读文，其中含光学测光/上限 12 篇（15516/15517/15518/15519/15522/15525/15526/15527/15532/15548/15555/15570），15520 仅定位、15521 仅 BAT 谱学、15523 仅 XRT 谱学；external/rssgrbag 0 行、external/grbsn_webtool 无本源事件；SciX（api.scixplorer.org，token 认证）：q=GRB 131127A 15 篇（全为 GCN）、full:131127A 18 篇（15 GCN + Littlejohns+2014 AJ 148,2 正文一句提及无表 + Ershova+2020 ARep 64,126 + 1 篇无关全文误命中 2005nap..book11280I［Institute of Medicine《WIC Food Packages: Time for a Change》，非天文文献］）、abs:131127A 15 篇（全为 GCN）；Ershova+2020 VoR PDF 已打开（doi:10.1134/S1063772920020018），其表 20 本源行「Swift UVOT 102 WF 40 503 GCN 15517 Tunka P 17.5 (100)」与 GCN 15517 逐项一致、纯转引无新数值；Littlejohns+2014 VoR PDF 已打开（doi:10.1088/0004-6256/148/1/2），仅正文一句提及红源候选史、无测光表；TNS 不适用（Swift GRB，无 AT/SN 命名）；本 PR 新增 12 行、删除 0 行。X 射线时间轴：T0 亚秒改定属同历元（BAT 触发）精化，全表含 66 行 keV 行按「保 time、重算 mjd」对齐，X 射线行 source 恒空。articles[]：登记 Evans+2007/Evans+2009（UKSSDC XRT 产品与 enhanced 位方法文献，lc.reference 引）、Ershova+2020/Littlejohns+2014（本次检索实际打开核对）；GCN 通告 0 条。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20077530",
+      "title": "An online repository of Swift/XRT light curves of γ-ray bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Littlejohns+2014",
+      "url": "https://doi.org/10.1088/0004-6256/148/1/2",
+      "title": "Identifying High-redshift Gamma-Ray Bursts with RATIR",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Ershova+2020",
+      "url": "https://doi.org/10.1134/S1063772920020018",
+      "title": "Early Optical Observations of Gamma-Ray Bursts Compared with Their Gamma- and X-Ray Characteristics Using a MASTER Global Network of Robotic Telescopes from Lomonosov Moscow State University",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
