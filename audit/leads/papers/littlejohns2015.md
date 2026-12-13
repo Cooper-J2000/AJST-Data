@@ -35,3 +35,55 @@ RATIR（1.5m Harold L. Johnson Telescope, OAN-SPM）对 Swift GRB 的光学消�
 - Table 4 堆叠历元的锚定方式（本 PR 对 GRB130701A 采用 delay+duration 中点±半宽并在 comment 声明堆叠真实历元不可恢复）
   是否作为该表入库的统一口径，请维护者裁定；
 - 部分源的 RATIR 通道记号（Z/Y）与库内 filters.json 键（Z=UKIRT/UKIDSS、Y=UKIRT/UKIDSS）为近似对应，接手者需在 comment 声明。
+
+## 2026-12-13 更新（Rusty-Harpoon@Zcode(A)，PR #1814，GRB140614B 审核）
+
+### 版本状态补充
+
+- 2026-12-13 下载 **arXiv v1 与 v2** 两版 TeX 源码 + v2 PDF 交叉核对：本源（GRB140614B）堆叠行
+  两版逐值一致（v1 ms.tex:866 ＝ v2 ms.tex:918 ＝ v2 PDF 表 3：>22.71/>22.56/>21.66/>21.09/>21.05/>20.52）；
+  v2 PDF 由 pdftotext -layout 解析、列序经 GRB140614B/GRB130215A/GRB130606A 与库内行交叉验证。
+- **表号勘误**：arXiv v1 与 v2 渲染编号一致——Table 1=响应率（tab:response_times）、
+  **Table 2=快样本（tab:fast_sample）**、**Table 3=首夜堆叠（tab:first_night_phot）**、
+  Table 4=AV 拟合（tab:av_model）、Table 5=K-S、Table 6=N_HI（tab:optical_nh；
+  v1/v2 两版同在）。本卡原文的
+  「Table 1 快样本 / Table 4 首夜堆叠 / Table 6 消光拟合」记号系旧版误记，两版 TeX 渲染均不支持；
+  后续引用以 tab: 标签＋caption（"Stacked photometry obtained during the first night…"）为准。
+  已入库行中的旧表号（PR #715/#1031 comment）由维护者酌情回修，不在本数据 PR 范围内。
+- VoR 仍 403（OUP DataDome）；CDS 网络不可达；本卡数值继续绑定 arXiv（v1/v2 同值，
+  已在 PR #1814 audit/unverified.tsv 登记）。
+
+### 源级卡（本次新增 15 张、并入 2 张，均 status=extracted，见 audit/leads/GRB<id>.md）
+
+- GRB130215A（新建）
+- GRB130418A（新建）
+- GRB130420A（新建）
+- GRB130502A（新建）
+- GRB130504A（新建）
+- GRB130514A（新建）
+- GRB130609A（新建）
+- GRB130610A（新建）
+- GRB130612A（新建）
+- GRB131004A（并入既有卡（Fong+2015, ApJ 815, 102（DOI 10.1088/0004-637X/815/2/102；arXiv:1509.02922）表 7（光学/NIR 目录）、表 8（射电目录）））
+- GRB131030A（并入既有卡（Ershova+2020, Astronomy Reports 64, 126（DOI 10.1134/S1063772920020018）Table 20））
+- GRB140129A（新建）
+- GRB140215A（新建）
+- GRB140318A（新建）
+- GRB140331A（新建）
+- GRB140518A（新建）
+- GRB140709A（新建）
+
+- **GRB140614B（本 PR 直接处理，不开源级卡）**：表 3 堆叠限值为同一首夜观测的正式发表版，
+  与 GCN 16399 快报值差 +0.01~0.03 mag（定标更新、非转引），6 行 RATIR 行已按发表版
+  升级数值与 reference（GCN 快报值留 comment 备查）；堆叠窗口取 GCN 16399 首夜观测窗
+  0.11–4.62 h（中点 8509±8208 s），快样本表的 delay=6.5 min、duration=43 min 系**首历元**
+  （caption 原文 "duration of the first RATIR epoch"），非堆叠全窗，分歧已记录。
+- 其余 12 源已 reviewed（GRB130327A/130427A/130606A/130701A/130907A/130925A/140114A/
+  140311A/140419A/140622A/140703A/140710A），**不开滞留卡**；回审时读本卡与本更新节即可
+  （判据不变：表 3 为可升级的正式引用）。
+
+### 增量门槛判读（补充）
+
+- 对有 RATIR GCN 快报的源（如 GRB140614B），表 3 的增量判据是 ③（正式文献引用）＋①
+  （发表版与快报差 ~0.01–0.03 mag，重新定标、非纯转引）——不属「汇总表转引 GCN」豁免类；
+- 原卡「Table 4 过门槛」判读对 v1/v2 编号下的 **Table 3** 继续成立。
