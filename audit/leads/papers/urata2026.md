@@ -1,7 +1,7 @@
 # 文献索引：Urata+2026（JCMT/SCUBA-2 中微子对应体亚毫米巡天 + HerBS/Planck PHZ 星表关联）
 
 - paper_key: urata2026
-- paper: Urata+2026, arXiv 2609.07863（Submitted to PASJ；Crossref 按标题检索无命中、无 DOI，VoR 不可得）
+- paper: Urata+2026, PASJ 在排版（DOI 10.1093/pasj/psag163，advance article；2026-12-12 IceCube-230707A 审核 PR #1749 更新：VoR 已挂 OUP 但整站反爬 403，数值仍以 arXiv 2609.07863v1 代）
 - date: 2026-10-29
 - helper: wa1kmoon@zcode
 - sources: IceCube-160731A, IceCube-190331A, IceCube-200926A, IceCube-200929A, IceCube-201007A, IceCube-210922A, IceCube-220624A, IceCube-221223A, IceCube-230707A, IceCube-230724A, IceCube-240105A, IceCube-260115A, IceCube-260712A
@@ -27,7 +27,8 @@
 
 ## 涉及源一览
 
-> `status` 一律为 `mention-only`（本卡未提取任何逐源行；`IceCube-260115A` 例外，见末行）。
+> `status` 一律为 `mention-only`（本卡未提取任何逐源行；`IceCube-260115A`〔2026-10-29 审核〕与
+> `IceCube-230707A`〔2026-12-12 PR #1749〕系各自审核 PR 的例外，见表内标注）。
 > `源级卡` 一列全部为「无」——本 PR 未新建任何源级卡。
 > 本卡不记载任何源的 `free/claimed/reviewed` 状态（契约硬性禁令）。
 
@@ -41,7 +42,7 @@
 | IceCube-210922A | Table 1、§3.1（JCMT0402−0424「Shadow Blaster」光变与 `S850`） | 无 | mention-only | 过门槛且增量最大：该场候选对应体的多历元 850/450 µm 测光，库内无同源数据 → 宜建源级卡（未建） |
 | IceCube-220624A | Table 1 | 无 | mention-only | 过门槛：首轮 rms 灵敏度 → 宜建源级卡（未建） |
 | IceCube-221223A | Table 1 | 无 | mention-only | 同上 |
-| IceCube-230707A | Table 1 | 无 | mention-only | 同上 |
+| IceCube-230707A | Table 1、GCN 34311（堆叠 rms 6 mJy） | 无（本源即 PR #1749 审核对象） | 已核（extracted 口径） | 本 PR 已核并入库：首历元 Delay=0.69 d、850 µm rms 10.5 mJy → 3σ 上限 31.5 mJy 新增 1 行；GCN 34311 堆叠 5σ=30 mJy 行修订；450 µm 无单独上限声明不入库 |
 | IceCube-230724A | Table 1 | 无 | mention-only | 同上 |
 | IceCube-240105A | Table 1、§3.3（两已知耀变体的 850/450 µm 测光） | 无 | mention-only | 过门槛：耀变体多历元亚毫米测光，库内无 → 宜建源级卡（未建） |
 | IceCube-260712A | Table 3（PHz G109.82+68.15 关联与 545 GHz 流量） | 无 | mention-only | 过门槛（新正式文献引用 + 新口径）：可作为 `articles[]`/comment 依据 → 宜建源级卡（未建） |
@@ -67,4 +68,6 @@
    分批提交，避免与各源认领冲突。
 3. **VoR 追踪**：本文状态为「Submitted to PASJ」，Crossref 无 DOI。待正式发表后，本卡 `paper:` 与各源
    `articles[]` 需按 VoR 的卷/页/DOI 更新，并核对表号是否随排版变动（当前表号依 arXiv v1 PDF 第 9 页图注
-   与正文自引「(Table 3)」逐字核定）。
+   与正文自引「(Table 3)」逐字核定）。〔2026-12-12 PR #1749 更新：VoR 已以 PASJ advance article 形式挂出
+   （DOI 10.1093/pasj/psag163），OUP 整站反爬 403 未能通读——表号随排版变动的核对仍待 VoR 可得后完成；
+   各源 `articles[]` 的更新由各源审核 PR 顺带处理（IceCube-230707A 已登记该 DOI）。〕
