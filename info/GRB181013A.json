@@ -1,29 +1,55 @@
 {
   "transient_id": "GRB181013A",
-  "alias": [],
-  "ra": 207.601,
-  "dec": 40.179,
-  "T0": "2018-10-13T02:40:23Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 181013A",
+    "BAT 866783",
+    "GRB181013.11"
+  ],
+  "ra": 207.65162,
+  "dec": 40.10843,
+  "T0": "2018-10-13T02:39:29.679300Z",
+  "T0_ref": "external/swift_bat 快照 summary_general.txt Trig_time_UTC=2018-10-13T02:39:29.679300（BAT 触发 866783）；GCN 23332 原文『At 02:39:29 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 181013A (trigger=866783)』整秒一致",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 3.9,
-  "pos_ref": "GCN 23334",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 1.9,
+  "pos_ref": "swift_xrt_live（Swift-XRT GRB Catalogue 在线版，Evans+2009 MNRAS 397, 1177；external/swift_xrt_live 快照 2026-07-21）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "身份：GRB181013A=Swift/BAT 触发 866783（GCN 23332 原文『At 02:39:29 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 181013A (trigger=866783)』；external/swift_bat 快照 Trig_ID=866783；external/swiftgrbba trigger_time=2018-10-13T02:39:29.000Z 整秒一致）。T0（2026-12-13，Rusty-Harpoon@Zcode(A)）：原 bot 值 2018-10-13T02:40:23Z（extra_data 原值 t0_basis=meta_trigger、t0_note=『t0 为 meta trigger-time（真实触发时刻）』）实为 GCN 23333 MASTER-Kislovodsk 指向时刻（原文『54 sec after trigger time at 2018-10-13 02:40:23 UT』→触发=02:39:29 UT），属 bot ETL GCN 行级错锚家族；改锚为触发仪器目录亚秒值 2018-10-13T02:39:29.679300Z（δ=-53.3207 s，全表 mjd=T0+time 重算，本源 lc 无 X 射线行）；swift_bat 快照 MET 列 561091191.424 直译=02:39:51.424、与 UTC 列差 +21.74 s，系快照 MET 粗化缺陷，以 UTC 列为权威；GCN 23332 内部自洽（XRT 于 02:41:12.7 UT 起测=触发后 103.1 s）；GCN 23333 MASTER-Tavrida『202 sec after trigger at 02:42:51 UT』反算同得 02:39:29 UT。定位：原库 ra=207.601/dec=40.179 为 GCN 23332 BAT 星载位（3′ 级）却挂 pos_error=3.9″/pos_ref=GCN 23334（XRT 圆告位 207.6518/+40.1082、3.9″ 90%），系星载位与 XRT 误差混串；改判 swift_xrt_live 增强位 ra=207.65162/dec=40.10843、pos_error=1.9″（快照 README/docs 明示全部误差 90% 置信→pos_error_confidence=90）；旧值备查。无已发表光学/NIR 对应体（GCN 23333/23336/23341 全部上限，Volnova+2021 表 II 同为上限转引），XRT 增强位为最高优先级可用定位（§3.1②）。分类：tag=grb、sub_tag=lgrb，按目录 t90=104.208±53.696 s（15-350 keV，external/swift_bat summary_general.txt；GCN 23335 原文 T90 (15-350 keV)=104.1±53.5 s 一致）判 lgrb（>2 s）。alias：『GRB 181013A』（GCN 23332/23334/23335/23336 标题原文用名）、『BAT 866783』（external/swift_bat name_alt；GCN 23335 原文 trigger #866783）、『GRB181013.11』（GCN 23333 MASTER-Tavrida 段原文用名）。测光检索（2026-12-13）：仓内 gcn/archive 46,198 篇全文检索 181013A/866783 命中 6 篇（23332/23333/23334/23335/23336/23341，含全部光学上限；另 1 篇 20651 为 createdOn 时间戳误命中，属 GRB 170208B 勘误）；external/rssgrbag、external/grbsn_webtool 无该源记录；WebSearch 命中 Volnova+2021（IKI GRB-FuN 表 II，纯转引 GCN 23341 值）与 Curtin+2023（CHIME/FRB 表 2 射电上限），均实读 VoR 后入库；ADS/SciX API 无凭据（HTTP 401 实测，audit/unverified.tsv 已登记 search-limited）；本源无 TNS 条目（无光学暂现体命名）。红移：无任何测定，保持 null；宿主：未建立。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog",
+    "t0_note": "T0 取 external/swift_bat 快照 UTC 列 2018-10-13T02:39:29.679300Z（trigger 866783）；原 bot 值 2018-10-13T02:40:23Z 为 GCN 23333 MASTER 指向时刻（错锚），旧值与机制见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Volnova+2021",
+      "url": "https://doi.org/10.1590/0001-3765202120200883",
+      "title": "IKI GRB-FuN: observations of GRBs with small-aperture telescopes",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Curtin+2023",
+      "url": "https://doi.org/10.3847/1538-4357/ace52f",
+      "title": "Limits on Fast Radio Burst-like Counterparts to Gamma-Ray Bursts Using CHIME/FRB",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
