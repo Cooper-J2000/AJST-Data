@@ -3,23 +3,26 @@
   "alias": [
     "BAT 311658"
   ],
-  "ra": 3.16583,
-  "dec": 32.56389,
-  "T0": "2008-05-15T06:01:13.817000Z",
-  "T0_ref": null,
+  "ra": 3.1625,
+  "dec": 32.578056,
+  "T0": "2008-05-15T06:01:13.816640Z",
+  "T0_ref": "external/swift_bat（Swift/BAT 官方目录 HEASARC batgrbproduct summary_general）trigger_time=2008-05-15T06:01:13.816640Z；GCN 7721（触发通告，06:01:13 UT）一致",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Konus-Wind",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 2.47,
   "tag": [
     "grb"
   ],
-  "pos_error": 3.8,
-  "pos_ref": "GCN 7762",
-  "redshift_type": null,
-  "redshift_ref": "catalog:konus_wind",
-  "comment": "catalog-only: Konus-Wind GRB Catalog with redshifts (Tsvetkova+2017/2021)",
-  "sub_tag": [],
+  "pos_error": 2.0,
+  "pos_ref": "GCN 7765",
+  "redshift_type": "spec",
+  "redshift_ref": "Tsvetkova+2021",
+  "comment": "【身份/定位】GRB080515 = Swift/BAT 触发 311658（GCN 7721：At 06:01:13 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 080515 (trigger=311658)）；Konus-Wind 系等待模式联合探测（Tsvetkova+2021 KW waiting-mode 与 BAT 联合样本表1），Trigger_Instrument 原记 Konus-Wind 系按 Konus 目录建源所致，已改 Swift/BAT。定位：bot 原值 ra=3.16583, dec=32.56389 （= Konus 目录表1 _RA/_DE，实为 BAT 地面位 GCN 7726 的 3.166/32.564，但 bot 却挂了 GCN 7762 的 XRT 误差 3.8 角秒与 pos_ref，坐标与 pos_ref 不自洽）→ 改用 NIR 对应体天体测量位 RA(J2000)=00:12:39 Dec(J2000)=+32:34:41（GCN 7765，KPNO 4m NEWFIRM J 波段衰减源，±2 角秒；HEASARC swift_grb 目录 ra=3.1625/dec=32.578056 与 uvot_grb 目录 ra=3.1624999/dec=32.5780563、POS_REF=GCN7765、POS_ERR=2.0 同采用此位）。pos_error=2 角秒按原文口径；来源未标注置信水平 → pos_error_confidence 留空；原文 RA 仅给到时秒（00:12:39），时秒圆整对应约 ±6.3 角秒天球距（0.5s×15 角秒×cos32.58 度），并列备查。备查并列：XRT 位 RA,Dec=3.16343, +32.57894（GCN 7762，3.8 角秒 90% 包含半径；NIR 位距其约 4.2 角秒，GCN 7765 自称 inside the XRT error circle；UKSSDC XRT live 目录 3.16326/32.57866/4.2 角秒）；BAT 地面位 3.166/32.564（GCN 7726，1.6 角分 90%）。\n\n【T0】bot 原值 2008-05-15T06:01:13.817000Z 照录 Konus 目录表1 Time 列（06:01:13.817，该列名义即 Swift/BAT trigger time，毫秒舍入）；按触发仪器自家目录亚秒规则（2026-12-06 d8da5ea6 收尾裁定）改 T0=2008-05-15T06:01:13.816640Z（external/swift_bat summary_general Trig_time_UTC 列原值 232524076.608 同行 MET 列与其 UTC 列自差约 2.79 s，UTC 列与 GCN 7721 的 06:01:13 UT、Swift GCN Report 141.1 图注 T0 is 06:01:13.8 UT、Konus 表1 06:01:13.817、external/swift_grb 同值一致，取 UTC 列）；δ = T0_new − T0_old = −0.000360 s，lc 全表 mjd 已按新 T0 重算（保 time，X 射线行同样只动 mjd 一列）。T0_offset 不适用（亚秒差异直接改 T0）；bot ETL 时标家族排查：0.36 ms 差即 Konus 表1 毫秒舍入，非整秒/整毫秒错锚机制。\n\n【分类】sub_tag=[lgrb, XRF]：lgrb 依目录 t90=20.864±5.166811 s（15-350 keV，external/swift_bat；GCN 7726 与 Swift GCN Report 141.1 均 T90=21±5 s 一致）按目录 t90 判；XRF 依 Tsvetkova+2021（ApJ 908,83）正文 Three bursts are X-ray flashes (XRFs: GRB 080515, GRB 091018, and GRB 120922A)，及 GCN 7726 / Report 141.1（BAT preliminary Epeak=25.0±15.6 keV <30 keV，原文 the burst can be classified as an X-ray flash）；mpe_greiner 目录名 GRB 080515X 同标记。Konus BAND 谱 Epeak=34.0±3.0 keV（obs frame，external/konus_wind table2）并列备查（略高于 30 keV 判据，从已发表分类记 XRF）。\n\n【红移】z=2.47：Tsvetkova+2021 Table 1 z=2.47、f_z=s（spectroscopic）→ redshift_type=spec，redshift_ref 改 Tsvetkova+2021；swift_bat 目录 z_method=Host Ly-apha break（原文拼写）、z_ref=Preliminary Keck GRB Host Project（preliminary 网页值，未单独成文）并列备查。Konus 表1 z 引用码 r_z=13 因 CDS refs.dat 不可达（2026-12-13 实测 cdsarc.cds.unistra.fr/vizier.cds.unistra.fr FTP 与 TAPVizieR 全部 404/超时）未能解码，见 PR 待决。\n\n【测光检索留证】（2026-12-13）：仓内 gcn/archive 46,198 篇全文按 080515/311658 双路检索，本源共 5 篇通告（7721 触发、7726 BAT 精化、7762 XRT 位、7765 KPNO NIR 探测、7766 星等更正；7729 命中系 GCN OPS 更正 080513 笔误所致，不含本源），含测光数值的 2 篇（7765/7766）逐值入库 2 行；external/rssgrbag 无本源射电记录（74 源 140 行）、external/grbsn_webtool 无本源事件、external/uvot_grb 仅目录参数（UVOT 因散光晕无法约束余辉，GCN 7762 与 Report 141.1）；其余 10 个 external 目录（heasarc_grbcat/batse/saxgrbmgrb/fermi_gbm/fermi_lat/agile_mcal/guidorzi2025/liang2023/minaev2020/wang2022）无本源行（mpe_greiner/swiftgrbba/konus_wind/swift_grb/swift_bat 六目录有本源参数行，已在上文引用）。外部：GCN 站与仓内同库；无 ADS/SciX API 凭据（api.scixplorer.org 与 api.adsabs.harvard.edu 均 401 实测）→ search-limited（audit/unverified.tsv 已登记，不得据此得出无文献结论）；Web 检索命中 Swift GCN Report 141.1（PDF 已实取核读，X 射线积分流量 2.28e-13 erg/cm2/s 与 UVOT v 波段 6262 s 无约束均为 X 射线/非测光材料）与 Perley 论文（UC Berkeley）宿主测光提及（无逐值表、无时间锚点，不入库）→ 无更多可用测光，本源补 2 行。\n\n【alias】「BAT 311658」＝external/swift_bat 与 external/konus_wind 官方目录 name_alt 原文用名（Swift/BAT trigger 311658）。\n\n【原 comment】bot 原值：catalog-only: Konus-Wind GRB Catalog with redshifts (Tsvetkova+2017/2021)——本源实际属 Tsvetkova+2021 等待模式样本表1（2017 目录 I 无本源）。",
+  "sub_tag": [
+    "lgrb",
+    "XRF"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
@@ -57,7 +60,12 @@
         "v": 29500000000000000000000000000000000000000000000000000
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [
     {
