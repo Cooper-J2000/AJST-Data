@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB100823A",
-  "alias": [],
-  "ra": 20.706,
-  "dec": 5.848,
-  "T0": "2010-08-23T17:25:35Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 100823A",
+    "BAT 432420",
+    "Swift 432420"
+  ],
+  "ra": 20.70429,
+  "dec": 5.83511,
+  "T0": "2010-08-23T17:25:35.715620Z",
+  "T0_ref": "external/swift_bat trigger_time=2010-08-23T17:25:35.715620Z（Swift/BAT 官方目录，trigger 432420；GCN 11135 通告只给整秒 17:25:35 UT，external/swift_grb 同值）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,36 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 2.1,
-  "pos_ref": "GCN 11136",
+  "pos_error": 0.9,
+  "pos_ref": "GCN 11148",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核（2026-12-13，Rusty-Harpoon@Zcode(A)）。定位：旧值 ra=20.706, dec=5.848, pos_error=2.1 arcsec（bot 误挂 GCN 11136 名下，实为 GCN 11137 BAT 地面位 1.4 arcmin 90%）；新值取 GCN 11148 UVOT coadd 光学位 20.70429 +5.83511、0.9 arcsec（radius, 90% confidence, statistical+systematic）——GCN 11148 认定该 fading 源与 enhanced XRT 位（Goad et al. GCN 11136，20.70428 +5.83510，2.1 arcsec 90%）一致，即余辉（source C：Levan et al. GCN 11145 提名 K=19.6；Suzuki et al. GCN 11146 I=17.1 位置同 C）；external/swift_grb（SGA）目录 ra/dec=20.70429/5.83511 同值。T0：旧 2010-08-23T17:25:35Z（GCN 11135 整秒）→ 新 2010-08-23T17:25:35.715620Z（external/swift_bat 目录 trigger_time=2010-08-23T17:25:35.715620Z，trigger 432420；external/swift_grb 同值），δ=+0.715620 s，全表 mjd 按 T0+time 重算（X 射线 Burst Analyser 行本以 BAT 触发为纪元，保 time 重算 mjd，source 恒空；非 X 射线行按各自行源证据修正时间锚）。t90=17.736±3.101682 s（15-350 keV，external/swift_bat）；GCN 11137 BAT 精化分析 T90=16.9±3.5 s（15-350 keV）；按目录 t90 判 lgrb。红移：无（GCN 11143 VLT/X-shooter 光谱显示 XRT 圈内源 A 为 M-dwarf 连续谱（TiO 带），无吸收系统；Bannister+2012 亦注明所列 GRB 均无确切宿主证认）。场源证认：GCN 11138（WHT z）/11140（OSN I）/11141（TNG J）/11142（WHT 二历元）/11146（MOA）/11152（AZT-22 I）各测光行中 object A（圈内 M-dwarf，GCN 11143；两历元不变，GCN 11142）与 object B（精化 XRT 圈外红色源，GCN 11141/11142 判与暴无关）对应行 discard=y；source C（GCN 11145/11146/11148）与全部 UVOT 行保留。MAXI/GSC X 射线探测（GCN 11151）与 XRT refined analysis（GCN 11144）属 X 射线数据，按契约暂不审核不入库。测光检索（2026-12-13）：仓内 gcn/archive 16 篇（含 100823/432420 的 GCN 11135–11154 全部核读）；external/rssgrbag 无该源、external/grbsn_webtool 无该事件；ADS/SciX API 无凭据（HTTP 401，通道受限，audit/unverified.tsv 已登记 search-limited）；arXiv API 元数据检索 0 命中；Web 检索命中 Greiner+2024（GROND 样本 I，A&A 691 A158，Table 2 给 7 波段 3σ 上限→lc 补 7 行）与 Bannister+2012（ApJ 757 38，prompt 射电脉冲搜索：触发后 141 s on-source、无探测、无逐源数值限→不入库）；TNS 不适用（GRB，无 AT/SN 名）。alias：GRB 100823A＝GCN 11135 原文用名（external/swift_bat、external/swift_grb 目录 name）；BAT 432420＝external/swift_bat name_alt（GCN 11137 原文 trigger #432420）；Swift 432420＝external/swift_grb name_alt。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
+  },
+  "articles": [
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND gamma-ray burst sample. I. Overview and statistics",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Bannister+2012",
+      "url": "https://doi.org/10.1088/0004-637X/757/1/38",
+      "title": "Limits on Prompt, Dispersed Radio Pulses from Gamma-Ray Bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
