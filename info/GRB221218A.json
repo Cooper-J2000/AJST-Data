@@ -1,28 +1,40 @@
 {
   "transient_id": "GRB221218A",
-  "alias": [],
+  "alias": [
+    "GRB 221218A",
+    "Integral GRB221218.34"
+  ],
   "ra": 350.6495,
   "dec": -4.2477,
   "T0": "2022-12-18T08:14:10Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 33082",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "INTEGRAL",
+  "Trigger_Instrument": "INTEGRAL/IBAS (IBIS/ISGRI)",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 60.0,
+  "pos_ref": "GCN 33082",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核链（Rusty-Harpoon@Zcode(A)，2026-12-13）。\n\n身份：INTEGRAL/IBAS 于 2022-12-18 08:14:10 UT 在 IBIS/ISGRI 数据中触发，长暴、持续约 140 s、峰值流量 1 ph/cm2/s（20-200 keV、1 s 积分）、流量约 5e-6 erg/cm2（GCN 33082，Mereghetti+ 等）；Trigger_Instrument 由 INTEGRAL 细化为 INTEGRAL/IBAS (IBIS/ISGRI)（库内 GRB040624 同形态先例）。\n\nT0：2022-12-18T08:14:10Z 即 GCN 33082（触发仪器官方①级通告）原文值，T0_ref=GCN 33082。亚秒对表（2026-12-06 维护者 d8da5ea6 同款口径：触发仪器目录有亚秒取目录、目录快照无该触发按①级通告原值）：触发仪器为 INTEGRAL、IBAS 通告仅整秒——external/swift_bat 快照 summary_general.txt 主表 1668 行 MET/UTC 双列同查（MET 列亚秒粗化、以 UTC 列为权威）2022-12-18 当日无任何 Swift 触发（最近为 GRB221216A 12-16 与 GRB221226B 12-26）；heasarc_grbcat（快照止于 2005）、mpe_greiner（仅身份行、trigger_time 空）、konus_wind、fermi_gbm、fermi_lat、agile_mcal、saxgrbmgrb、batse 等仓内目录快照均无该触发→维持整秒，不自行补亚秒、不写 T0_offset；IceCube GRBweb 本暴页（2026-12-13 实取）T0=8:14:10 UTC、MJD 59931.3431712963 互证一致。原 extra_data.t0_basis=meta_trigger（Issue #68 不可信标记家族）经核本次 T0 与①级通告逐字一致、值准确，原样保留。同日他事件划界：gcn/archive GCN 33050-33180 全文检索 2022-12-18 仅本事件（无 221218B）。\n\n定位：ra/dec=350.6495/-4.2477 为 GCN 33082 的 IBAS 精化位（J2000，原库同值不动）；pos_error=60 arcsec（原文 1 arcmin，原文明标 90% c.l.→pos_error_confidence=90）；全部后续光学观测均为上限、无光学/NIR 对应体天体测量坐标，无更高优先级定位可换；无确定宿主，host_galaxy 留 null。\n\n分类：sub_tag=lgrb——GCN 33082 标题「a long GRB detected by INTEGRAL」、正文 lasting about 140 s；仓内无收录该触发的目录 t90 值；redshift/redshift_type/redshift_ref 留 null（无对应体、无谱）。\n\nalias：新增「GRB 221218A」（GCN 33082 等 6 篇通告标题原文用名）与「Integral GRB221218.34」（GCN 33081 MASTER 通告标题/正文原文用名，正文并记 INTEGRAL trigger No 141204）；无伪形拼接。\n\nlc 核对：原 4 行逐值核对一致、保留——GCN33087 MITSuME 50cm（Akeno）g/Rc/Ic 三行：time=2233 s 按原文 MID-UT=2022-12-18 08:51:23 口径（该表 T0+=1405 s 为序列起点 08:37:35 UT、与 MID-UT 互不自洽：起点+半曝应为 T0+1975 s；按原文 MID-UT 标签取值、矛盾在行注如实记录），补 time_err=T-EXP/2=570 s；GCN33086 OSN 0.9m I 行：原文只给序列起点（Dec 19 18:02:59 UT=T0+121729 s）与 10 帧、未给单帧曝光，序列中点不可恢复——锚=起点原样保留、行注说明。T0 未改→全表 mjd 不动；逐行断言 |mjd-(T0+time)|<0.01 s 全部通过。\n\n新增 8 行（全部有明确时间锚点、全部 upperlimit=y、Gext_corr=n、discard=n、X 射线行 0 行）：MASTER-Kislovodsk 5 行（GCN33081 表列 Tmid-T0=23015/23195/23216/23417/23617 s、Expt=180/540(Coadd)/180/180/180 s、限 17.8/18.5/18.1/17.9/17.9 mag；Filter C 为 clear 无滤光片→band=G；正文散文记观测始于 14:37:57 UT（=T0+23027 s）而同句又称 22925 s after trigger、二者差 102 s——以表列 Tmid 为准并行注）；KAIT 1 行（GCN33085：burst 后 0.78 d 起、23×60 s、单帧典型极限 18.5 mag（PS1 定标）、窗口中点口径 time=68082 s/time_err=690 s、clear→band=G）；BOOTES-4/MET 1 行（GCN33086：Dec 19 12:52:50 UT 起、6×60 s 叠加 19.2 mag、中点口径 time=103300 s/time_err=180 s、clear→band=G）；DOT 1 行（GCN33090：~2.3 d、R~22.8 mag、~精度→time_err=4320 s、原文明确未做银消改正）。mag_system 除 MITSuME 三行（原文声明 AB）外均未声明→留空并行注。\n\n去重：无双仪器同刻转引重复；MASTER 五点为不同曝光/叠加的次测量各自保留；MITSuME Ic 与 OSN I 为不同仪器不同时刻非重复；X 射线行 0 行不涉及。\n\n测光检索留证（2026-12-13）：仓内 gcn/archive 46,198 篇全文检索（221218A/GRB 221218/trigger 141204/2022-12-18 多路）命中 6 篇（33081/33082/33085/33086/33087/33090）逐篇读取，GCN 站事件页同列表互证；external/rssgrbag（lightcurve.jsonl 140 行）0 命中、grbsn_webtool 无该事件目录、uvot_grb/swiftgrbba/swift_xrt_live 0 命中（与「非 Swift 事件」一致）；外部：ADS API 无 token（HTTP 401）、SciX API 整站 AWS WAF challenge（HTTP 202）、SciX 网页 JS 渲染不可抓→search-limited 已登记 audit/unverified.tsv（pr=1839）、不据此得出「无文献」结论；另以 Web 多关键词检索 + arXiv API（「221218A」0 命中）+ MPE 每暴页 + IceCube GRBweb 每暴页交叉，未发现任何已发表研究论文/预印本载本暴测光→articles 留空（GCN 通告不入 articles[]）；本 PR 新增 8 行、修改 4 行（0 行 X 射线）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [],
   "host_galaxy": null
