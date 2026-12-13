@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB061028",
-  "alias": [],
-  "ra": 97.193,
-  "dec": 46.29,
-  "T0": "2006-10-28T01:26:22Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 061028",
+    "BAT 235715"
+  ],
+  "ra": 97.22775,
+  "dec": 46.299167,
+  "T0": "2006-10-28T01:26:22.466Z",
+  "T0_ref": "GCN 5762（Swift/BAT trigger=235715，At 01:26:22 UT triggered）；亚秒取触发仪器目录 external/swift_bat trigger_time=2006-10-28T01:26:22.466000Z（external/swift_grb 同值），Butler+2007（ApJ 671, 656, doi:10.1086/522492）Table 1 给 01:26:22.46 互证；按 §3.2「只差亚秒的 T0→直接改进 T0」不写 T0_offset",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,17 +15,39 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 180.0,
-  "pos_ref": "GCN 5762",
-  "redshift_type": null,
-  "redshift_ref": "catalog:swift_grb",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
+  "pos_error": 2.2,
+  "pos_ref": "GCN 5785：Swift/XRT astrometry-corrected position RA(J2000)=06:28:54.66, Dec(J2000)=+46:17:57.0（radius, 90% containment）",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Kocevski & Butler 2008（ApJ 680, 531, doi:10.1086/586693）Table 1 z=0.76（表注 ∗：Redshifts determined through host association，宿主成协红移；候选宿主情况见 comment 与 PR 待决①）",
+  "comment": "审核 2026-12-13，Rusty-Harpoon@Zcode(A)，PR #1767。定位：原值 ra=97.193, dec=46.29, pos_error=180″/pos_ref=GCN 5762 系混挂（GCN 5762 onboard 位 97.212,+46.270 误差 3′；GCN 5765 BAT 地面位 97.193,46.290 误差 2.5′；原坐标实为 5765 地面位、误差与引用为 5762 onboard 口径）；现按 §3.1 优先级②升级为 GCN 5785 Swift/XRT astrometry-corrected 位 97.22775, 46.299167（2.2″ radius, 90% containment→pos_error_confidence=90）；备查：GCN 5767 XRT refined 位 06:28:54.53,+46:17:55.20（3.9″ 90%）、Butler+2007 (ApJ 671, 656) Table 3 位 06:28:54.61,+46:17:57.5（2.7″ 90%）；GCN 5785 自述该位距 Cenko S2（GCN 5770）1.5″、距 Bloom S1（GCN 5768）4.0″；全部 15 篇 GCN 通告均无 OT 探测（上限/非变源），无已发表光学对应体天测位可采（§3.1 优先级①不适用）。T0：整秒 2006-10-28T01:26:22Z 改为触发仪器目录亚秒 2006-10-28T01:26:22.466000Z（external/swift_bat trigger_time；external/swift_grb 同值；Butler+2007 Table 1 给 01:26:22.46 互证；§3.2/默认动作表「只差亚秒的 T0→直接改进 T0」，不写 T0_offset）；全表 50 行 time 与其余列不动、mjd:=T0+time 重算（等效整体 +0.466 s，7 位小数），行数行序不变；29 行 10keV（UKSSDC BA）行本以 BAT 触发为纪元，同口径只动 mjd、source 恒空、不改不删不参与去重；bot ETL 时标家族排查：trigger 235715 为当日唯一 Swift 触发、T0 与目录直取一致，非同日另一事件错锚；TAROT 自测 t0=01:26:22.272（GPS，GCN 5763）与目录差 0.194 s≪time_err，按触发仪器目录值取 T0。红移：z=0.76 沿用，redshift_type 由空改 spec-host——swift_grb 目录记 type=S/ref 2008ApJ...680..531K，但 Kocevski & Butler 2008 (VoR, ApJ 680, 531) Table 1 该行 z=0.76 带 ∗ 号，表注明示 Redshifts determined through host association（宿主成协红移，非余辉/宿主直接测定）；Kann+2010 (ApJ 720, 1513) z 同引 Kocevski & Butler 2008；15 篇 GCN 均无红移测量；SDSS DR18 半径 0.2′ 检索无带光谱天体（S1 对应 SDSS J062854.82+461801.5，i=21.19，无光谱）；GCN 5772 判定 S1/S2 无变化、highly unlikely related to the afterglow——候选宿主按 §3.10 不建 host_galaxy（待决①）。sub_tag=lgrb：external/swift_bat 目录 t90=105.81±36.94 s（15-350 keV，按目录 t90 判 lgrb）；GCN 5765 原文 T90=106±5 s；备查 Butler+2007b/Kann+2010 自动口径 T90=16(+3,−6) s（目录算法差异，不参与判定）。alias：GRB 061028（GCN 5762 subject 原文用名）；BAT 235715（external/swift_bat name_alt 官方目录名）。lc 逐行核对（50 行=29 行 10keV + 21 行光学/射电；新增 0 行、删除 0 行、行序不变；telescope/instrument 列维持原样）：① TAROT 4 行（GCN 5763/5764）：原 ETL 全部误用观测窗口起点当 time，按 §3.8 改窗口中点并补半窗 time_err（175.4±30、227.1±15、354.8±142.7、2718±1134 s）；GCN 5763 原文 not corrected for galactic dust extinction（A_R≈0.4, Schlegel+1998）→Gext_corr=n；Klotz+2009 (AJ 137, 4100) 表 2 同窗口互证并注明 CR=Clear 滤光片以 USNO-B1 R 星定标（band 沿 R 近似映射）、mag_system 空（未声明 AB/Vega）。② UVOT 8 行（GCN 5766 coadd 7 行 + GCN 5762 White FC 1 行）：原 ETL 全部误用窗口/曝光起点，按 §3.8 改中点并补半窗（V 3393±3203、B 3270.5±2860.5、U 3156±2770、W1 3042±2680、M2 2927.5±2589.5、W2 3489.5±3051.5、White(5766) 3271.5±3063.5、White(5762) 单次 100 s 曝光 208 s 起→258±50 s）；GCN 5766/5762 原文未做银消改正 E(B-V)=0.16→Gext_corr=n；mag_system 留空（原文未声明系统；UVOT 惯例 Vega，据 Breeveld+2011 推定，依据见行 comment）。③ SARA 1 行（GCN 5769）：I~20.1±0.4 上限出自 25 min=5×300 s 叠加（300 s 曝光自 +6h6m=21960 s 起），time 改叠加窗口中点 22710±750 s（备查：全部观测自 +4h51m=17460 s 起）；USNO B1.0 I2 定标 mag_system 空；无银消声明→n。④ MDM 2 行（GCN 5771）：45 min i′ 叠加自 06:47 UT 起，time 改中点 20587.5±1350 s；I~21.5 上限保留；I~21.0 行原文明确检出对象为场源 S1/S2（GCN 5772 判非余辉）→discard=y；band 原文 i′（RETROCAM）近似记 I（i-prime 键未配置，待决②）。⑤ P200/LFC 4 行（GCN 5770）：time 用原文 mean epoch≈12:30 UT=+39817.5 s（原 39818 系整秒 T0 换算）并补 time_err=360 s（序列半跨度约定口径）；R>~22.0/I>~22.0 两行 5σ 上限保留；R~22.4（marginal）与 I~21.0 两行为 S1 测光、非余辉→discard=y；band 原文 r′/i′（LFC）近似记 R/I（r-prime/i-prime 键未配置，待决②）。⑥ Yunnan 1 行（GCN 5779）：18:06:20 UT 起 6×300 s 合并 5σ R~20.0，time 改曝光窗口中点 147297.5±900 s（未计开销）；未声明定标/系统→mag_system 空。⑦ VLA 1 行（GCN 5775）：原文 starting at 8.58 UT 为十进制小时（=08:34:48 UT Oct 31，同团队 GCN 5680 「starting at 2.07 UT」同款记法）→time 改 284905.5 s（原 ETL 误读 08:58:00 得 286298 s，差 1392.5 s）；2σ 80 µJy 上限；观测时长未给→time_err 空。检索中发现的不可入库数值（口径/证据不足，comment 备查不入表）：MAGIC GCN 5789 四个 VHE 积分能段上限（erg/cm²/s，100–1000 GeV，T0+169–1969 s）非 Fν 通量密度口径；GCN 5768 z-band 极限仅相对表述（~0.2 mag fainter than S1，无绝对值）；GCN 5770 S2 测光 R~22.6/I~21.0 为邻域场天体（非余辉）。检索留证（2026-12-13）：仓内 gcn/archive 46,198 篇四路全文检索（061028／trigger 235715／日期 2006-10-28／坐标 97.2,46.3）命中 15 篇（5762–5772、5775、5779、5785、5789）逐篇读文，其中含光学/射电数值 9 篇（5762/5763/5764/5766/5769/5770/5771/5775/5779），现有 21 行全部对上、无漏收测光可补；external/rssgrbag 有本源目录行（opt/radio_ag_flag=N）但 lightcurve.jsonl 无本源光变行；external/grbsn_webtool 无本源事件；external/uvot_grb 为目录级参数无测光表；文献：Klotz+2009 (AJ 137, 4100, doi:10.1088/0004-6256/137/5/4100) 表 2 四行（145→205/212–242/212–497 s、0.44–1.07 h）与 CR 脚注（CR=USNO-B1 R 星定标、全表星等未做银消改正）从 IOP VoR PDF 实取核对，与 GCN 5763/5764 逐值一致（arXiv v1 同核）；Kocevski & Butler 2008 与 Butler+2007 VoR（IOP PDF）已实取核对；ADS/SciX API 无凭据（api.scixplorer.org HTTP 401 实测）→search-limited 登记，不据此得出无文献结论。articles[]：登记 Kocevski+2008/Butler+2007/Klotz+2009 三篇实际用到的研究论文，GCN 通告 0 条。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
+  },
+  "articles": [
+    {
+      "name": "Kocevski+2008",
+      "url": "https://doi.org/10.1086/586693",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Butler+2007",
+      "url": "https://doi.org/10.1086/522492",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Klotz+2009",
+      "url": "https://doi.org/10.1088/0004-6256/137/5/4100",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
