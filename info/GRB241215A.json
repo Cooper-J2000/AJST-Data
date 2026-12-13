@@ -1,28 +1,40 @@
 {
   "transient_id": "GRB241215A",
-  "alias": [],
+  "alias": [
+    "GRB 241215A",
+    "GRB241215.58"
+  ],
   "ra": 10.5861,
   "dec": 32.5188,
-  "T0": "2024-12-15T14:27:00Z",
-  "T0_ref": null,
+  "T0": "2024-12-15T13:53:15Z",
+  "T0_ref": "GCN 38573（INTEGRAL/IBAS 官方①级通告：detected by IBAS in the IBIS/ISGRI data at 13:53:15 UT of 2024 December 15）＋IBAS 官方结果页（http://ibas.iasf-milano.inaf.it/IBAS_Results.html，T_start UTC=13:53:15，2026-12-14 实取）；仓内无 INTEGRAL 目录快照，且 INTEGRAL GCN Notice trigger 11001 自动触发时刻（Sub_Num 0=13:53:24.17 / Sub_Num 1=13:53:27.88 / Sub_Num 2&3=13:53:27.17 UT）较爆发起始晚 9.17–12.88 s（>1 s），按 §3.2/§3.8 取①级通告原值整秒、不自行补亚秒",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "INTEGRAL",
+  "Trigger_Instrument": "INTEGRAL/IBAS (IBIS/ISGRI)",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 150.0,
+  "pos_ref": "INTEGRAL Offline Notice trigger 11001 Sub_Num 3 (2024-12-15 15:08:08 UT) / GCN 38573",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核链（Rusty-Harpoon@Zcode(A)，2026-12-14）。\n\n身份与瞬时辐射：INTEGRAL/IBAS 于 2024-12-15 13:53:15 UT 在 IBIS/ISGRI 数据中探测到的长伽马射线暴（trigger No 11001），持续时间约 30 s（GCN 38573，Mereghetti et al.；IBAS 官方结果页 Duration=30 s），峰值流量=0.5 ph/cm²/s（20–200 keV、1 s 积分，GCN 38573；IBAS 官方结果页同值），积分流量≈4e-7 erg/cm²（20–200 keV，GCN 38573）；IBAS 官方结果页 Other detections 列为「-」（无 Fermi/Swift 等他星联合探测，仓内 fermi_gbm/swift_bat/swiftgrbba 2024-12-14..16 均 0 条目互证）。Trigger_Instrument 由 INTEGRAL 细化为 INTEGRAL/IBAS (IBIS/ISGRI)（库内 GRB221218A/GRB160221A 同型先例）。\n\nT0 核定（改正原库 Issue #84 观测起点误置）：原库 T0=2024-12-15T14:27:00Z（原 extra_data 含失真字段 t0_basis=\"meta_trigger\"、t0_note=\"t0 为 meta trigger-time（真实触发时刻）\"，已按 §3.10 更新）实为误取 GCN 38580（AZT-33IK）观测起点「2024-12-15 14:27 UT」，较真实触发晚 +2025.00 s。现改锚为 2024-12-15T13:53:15Z（GCN 38573 原文「detected by IBAS in the IBIS/ISGRI data at 13:53:15 UT of 2024 December 15」＋IBAS 官方结果页 T_start UTC=13:53:15；官方光变曲线图 products/241215Alc.jpg 显示爆发于 13:53:15 UT 开始陡升、约 13:53:20–23 UT 达主峰并持续约 30 s；IceCube GRBweb Summary_table.txt 同载 T0=13:53:15 UTC / MJD 60659.57864583 互证；GCN 38574/38576/38580 相对触发时长亦均锚定 13:53:15 UT）。备查：INTEGRAL GCN Notice（gcn.gsfc.nasa.gov/other/11001.integral 及 MPE 页）自动触发窗在主峰附近——Sub_Num 0 (Weak) 13:53:24.17 UT、Sub_Num 1 (Wakeup) 13:53:27.88 UT、Sub_Num 2 (Refined) 与 Sub_Num 3 (Offline) 均 13:53:27.17 UT（较 13:53:15 晚 9.17–12.88 s，均 >1 s）；因仓内无 INTEGRAL 目录快照（external/mpe_greiner trigger_time=null）且 Notice 自动触发值与①级通告差 >1 s，维持整秒 13:53:15Z、不自行补亚秒；T0 已为真实爆发起始时刻，故 T0_offset 留 null（GCN 38572 表列 Tmid-T0 锚定 Sub_Num 2 的 13:53:27.17 UT，入库时已逐行换算 +12.17 s）。\n\n定位：全部 5 家光学后随观测（MASTER-Tunka/AZT-33IK/GIT/HMT-0.5m/Montarrenti）均未发现光学对应体，且无 X 射线（Swift/XRT ToO 列表无此源）与射电对应体，故维持触发仪器最高优先级离线精化位 ra=10.5861 deg、dec=+32.5188 deg（INTEGRAL Offline Notice trigger 11001 Sub_Num 3，发布于 2024-12-15 15:08:08 UT，晚于 GCN 38573 约 6 min（5 min 57 s） 且标注 refined_coordinates_after_offline_analysis；与 GCN 38575 引用的 IBAS 坐标 00h42m20.66s +32d31m07.68s 及 IBAS 官方结果页 00:42:21 +32:31:08 一致）；补 pos_error=150.0 arcsec（2.5 arcmin）、pos_error_confidence=90（GCN 38573 明标 2.5 arcmin 90% c.l.，IBAS 官方结果页脚注 2 明标 90% c.l.）。并列备查：GCN 38573（15:02:10 UT）报 RA=10.5861 deg、Dec=+32.5190 deg（仅差 0.72″）；早期自动通告位 Weak Sub_Num 0=(10.5970, +32.4560, 3.37′)、Wakeup Sub_Num 1=(10.5810, +32.4791, 3.28′)、Refined Sub_Num 2=(10.5955, +32.4914, 2.90′)；仓内 external/mpe_greiner 目录快照与 IceCube GRBweb 仍滞留在早期 Refined 近似位 00h42m23s +32°29′（10.5958, +32.4833）。无确定宿主，host_galaxy 留 null。\n\n分类与红移：tag 补 grb；sub_tag 判 lgrb（依据 GCN 38573 标题「A long GRB detected by INTEGRAL」、正文 lasting about 30 s 及 IBAS 官方结果页 Duration=30 s；仓内无收录该暴的目录 t90）。无对应体、无光谱/测光红移，redshift/redshift_type/redshift_ref 均留 null。\n\nalias：新增「GRB 241215A」（GCN 38573/38574/38575/38576/38580、IBAS 官方结果页及 external/mpe_greiner 原文用名）与「GRB241215.58」（GCN 38572 MASTER 通告标题与正文「Integral GRB241215.58」、eventId「GRB 241215.58」原文用名，trigger No 11001，按 §3.10 带证据串豁免）。\n\nlc 核对与新增（原 4 行→新 67 行，0 行 X 射线，全部 upperlimit=y、Gext_corr=n、discard=n）：原 4 行全部因旧 T0 错锚及原提取缺陷逐行修正并补 time_err/telescope/comment/source——① GCN38580 AZT-33IK R>21.3（原 bot 加了整曝光 3600 s 且用错 T0；按表列 t-T0(mid)=0.044875 d 改 time=3877.2 s、time_err=1800.0 s、mjd=60659.6235208，与 UTstart 14:27:52+1800 s=3877.0 s 仅差 0.2 s）；② GCN38574 GIT r>19.9 AB（按原文表列 MJD(mid)=60659.65319 保来源 5 位精度、改 time=6440.616 s、time_err=750.0 s；覆盖精化误差圆 71%）；③ GCN38576 Nanshan/HMT-0.5m r>19.8（原 bot 用起点未加半曝且用错 T0；无滤光片观测以 PS1 定标按 r 报值→保留 band=r、mag_system 留空；改中点 time=8876.0 s、time_err=675.0 s、mjd=60659.6813773）；④ GCN38575 Montarrenti 0.53m Rc>20.3（原文笔误：表列 MJD 60660.2680 对应 2024-12-16 06:25:55 UT，晚于通告发布时刻 2024-12-15 23:46:31 UT 6.66 h，经核同团队 2024-06..12 连续 6 篇通告系将 JD 2460660.2680−2400000 误标为 MJD 漏减 0.5 d；改正为真 MJD=60659.7680、time=16360.2 s、time_err=1600.0 s，与正文起点 17:34:42+1600 s=14887.0 s 之差及正文 3.83 h 矛盾如实留注）。新增 63 行：GCN38572 MASTER-Tunka 全部 63 行单帧无滤光上限（Filter C=clear→band=G，Expt=1 s 3 行/5 s 60 行，限 16.6–17.5 mag，原表 Tmid-T0=55..620 s 锚定 Sub_Num 2 的 13:53:27.17 UT，逐行加 +12.17 s 换算至标准 T0 得 time=67.17..632.17 s）；GCN 38572 自链 MASTER 动态实况页（observ.php?id=2710514）另载 coadd 与晚历元（达 18.8 mag），按 2026-12-14 Issue #1846 裁定不构成可离线复核出处，未入库并已登记 audit/unverified.tsv（status=missing）。全表 67 行无重复转引、0 行 X 射线。\n\n测光检索留证（2026-12-14）：仓内 gcn/archive 46,198 篇全文检索（241215/trigger 11001/坐标三路）命中 6 篇（38572/38573/38574/38575/38576/38580，其中 5 篇含光学上限、1 篇触发通告，均逐篇核读）；external/rssgrbag（140 行/74 源）0 命中、external/grbsn_webtool（62 事件）无该事件、external/mpe_greiner 仅身份目录行（1 条）、其余 16 个 external 目录快照（15 个 normalized.jsonl 目录＋swift_xrt_live） 0 命中；外部：GCN 站检索命中 6 篇（241215A 5 篇＋GRB241215.58 1 篇，与仓内逐字一致）；INTEGRAL IBAS 官方结果页与 241215A 光变页、INTEGRAL GCN Notice 11001、MPE 每暴页、IceCube GRBweb Summary_table（1 条目录行）、Swift ToO GRB 列表（0 命中）均实取核对；arXiv API（0 命中）、Crossref 精确短语（0 命中）、INSPIRE-HEP（0 命中）、TNS 5′ 锥检索（0 命中）、WebSearch（仅 GCN/MPE/IBAS，无研究论文）；ADS/SciX API 无凭据均实测 HTTP 401、OpenAlex 日额度限流、Semantic Scholar 429、SIMBAD TAP 整站不可达→通道级 search-limited 已登记 audit/unverified.tsv（pr=1893），不据此作「无文献」穷尽断言。结论：已核 5 篇光学 GCN 通告全部 67 行上限入库（修改原有 4 行、新增 63 行，0 行 X 射线），无研究论文入 articles[]。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gcn_38573_ibas",
+    "t0_note": "t0 为 INTEGRAL/IBAS 官方通告触发时刻（GCN 38573＋IBAS 官方结果页 T_start UTC）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-14"
+    }
   },
   "articles": [],
   "host_galaxy": null
