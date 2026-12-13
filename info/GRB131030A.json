@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB131030A",
-  "alias": [],
-  "ra": 345.079167,
-  "dec": -5.383333,
-  "T0": "2013-10-30T20:56:17.811000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 131030A",
+    "BAT 576238"
+  ],
+  "ra": 345.067275,
+  "dec": -5.368106,
+  "T0": "2013-10-30T20:56:18.801700Z",
+  "T0_ref": "Swift/BAT 官方目录 external/swift_bat trigger_time=2013-10-30T20:56:18.801700Z (trigger 576238)；GCN 15402 通告整秒 20:56:18 UT 同",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,16 +15,16 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
+  "pos_error": 0.08,
+  "pos_ref": "Huang+2017 (PASJ 69, 20, DOI 10.1093/pasj/psw124) §2.5 SUBARU 宿主 SDSS 天测归算（rms 0.08\"），距 UVOT 余辉位 0.07\"",
+  "redshift_type": "spec",
   "redshift_ref": "GCN 15408",
-  "comment": null,
+  "comment": "T0 机制（bot ETL 时标家族·触发仪器错取）：Trigger_Instrument=Swift/BAT（trigger 576238），bot 旧值 2013-10-30T20:56:17.811Z 实为 Konus-Wind 触发时刻（GCN 15413 原文 'triggered Konus-Wind at T0=75377.811 s UT (20:56:17.811)'），按 2026-12-06 收尾裁定（commit d8da5ea6 先例）改为触发仪器 Swift/BAT 官方目录亚秒值：external/swift_bat trigger_time=2013-10-30T20:56:18.801700Z；δ=+0.9907 s（亚秒级，直接改 T0、不写 T0_offset）；全表 mjd=time+T0 已随新 T0 重算/平移（539 行 XRT+46 行 UVOT BA 行保 time 重算 mjd——BA 本以 BAT 触发为纪元；GCN 钟时块与 King+2014 表保 mjd 平移 time；行数行序不变，X 射线行 source 恒空）。t90=39.424±3.675 s（external/swift_bat 目录，15-350 keV；GCN 15456 另给 41.1±4.0 s），按目录 t90 判 lgrb。定位：旧值 ra=345.079167, dec=-5.383333（mpe_greiner 目录位，备查）；新值取已发表天测位置（§3.1 优先级①）：Huang+2017 (PASJ 69, 20, DOI 10.1093/pasj/psw124) §2.5 SUBARU Suprime-Cam 宿主星系位置 23h00m16s.146, -05°22'05.18\"（相对 SDSS 归算，rms 0.08\"），与 UVOT 余辉位（GCN 15414: 345.06723,-5.36811, 0.5\"@90%）仅差 0.07\"，XRT enhanced 位 GCN 15416 (345.06732,-5.36845, 1.4\"@90%) 与 BAT 地面位 GCN 15456 (1.0'@90%) 均一致性符合；pos_error=0.08\"（rms），原文未标置信水平，按地面光学惯例推定 1sigma。红移：z=1.295（GTC，GCN 15408，取值）；NOT 另测 z=1.293（GCN 15407）与 Konus 目录同，列此备查；光谱型。宿主：Huang+2017 于 SUBARU 存档 Rc 像内 UVOT 误差圈内确认扩展源（IRAF centroid 345.067275,-5.368106，距余辉位 0.07\"，投影 0.6 kpc），Rc=26.23±0.11（1.0\" 口径），判定为宿主星系→host_galaxy 建立；另 ALMAJ2300-0522（0.716±0.045 mJy @345GHz，距 3.5\"）为背景 SMG 候选伴源，非本暴对应体，不入 alias。King+2014（RoboPol/Skinakas 1.3m 偏振测光）经 arXiv v1 核对（OUP VoR 整站 403 未通读，三方交叉：arXiv 全文+OUP 403+INSPIRE 元数据），补 2 条漏收行；Ershova+2020 表 20 本流行经 VoR PDF 实核为 GCN 15405 转引（m_OT=16.5、W 19.0(180)、Kislovodsk），无 GCN 之外增量，随本 PR 删其源级线索卡（文献级卡 ershhova2020.md 保留并更新本流行状态）。[alias] 新增「GRB 131030A」（GCN 15402 原文用名 GRB 131030A，subject/eventId 均此形）；新增「BAT 576238」（external/swift_bat name_alt 官方目录名）；伪形 0 项。测光检索（2026-12-11）：仓内 gcn/archive 全文 29 篇（编号 15402–15501，全部读毕；21 篇含可用光学/NIR 测光→已入库/核对，其余 8 篇无光学/NIR 测光数值：15403/15408/15413/15416/15417/15419/15430/15456）；external/rssgrbag、external/grbsn_webtool 无本源记录；Huang+2017 全文无逐点测光表（仅拟合参数表）→新增 ALMA 345GHz 上限 1 行；Master/Konus 目录与 GCN 一致。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "1sigma",
   "extra_data": {
     "params": {
       "alpha": {
@@ -83,7 +86,12 @@
         "v": 0.16
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [
     {
@@ -136,5 +144,21 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "ra": 345.067275,
+    "dec": -5.368106,
+    "redshift": 1.293,
+    "redshift_type": "spec",
+    "photometry": [
+      {
+        "band": "Rc",
+        "mag": 26.23,
+        "mag_err": 0.11,
+        "mag_sys": "",
+        "source": "Huang+2017 SUBARU Suprime-Cam (SMOKA archive)"
+      }
+    ],
+    "comment": "宿主由 Huang+2017 §2.5 确认：SUBARU 存档 Rc 像（2004-09-20 XRF040916 跟踪帧，有效曝光 2400s），SDSS 天测归算 rms 0.08\"；扩展源 23h00m16s.146,-05°22'05.18\" 距 UVOT 余辉位 0.07\"（0.6 kpc）；Rc=26.23±0.11（1.0\" 口径）。红移沿用余辉光谱 z（NOT GCN 15407 z=1.293/GTC GCN 15408 z=1.295，此处按 Huang+2017 采用 1.293），非宿主自身光谱。ALMAJ2300-0522（3.5\"，0.716±0.045 mJy）为疑似背景 SMG/伴源，不入本对象。",
+    "source": "Huang+2017 (PASJ 69, 20, DOI 10.1093/pasj/psw124)"
+  }
 }

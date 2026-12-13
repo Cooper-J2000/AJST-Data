@@ -36,7 +36,7 @@
 | GRB130102A | 表 20 | 无（2026-11-04 审核 GRB130102A 时补入，PR #872） | mention-only | 转引型：仅表 20 汇总行（GCN 14132 转引：Kislovodsk 首帧 P 17.9 (20)），已开 VoR PDF 核对，无 GCN 之外的增量 → 按新门槛不开卡 |
 | GRB130122A | 表 20 | `audit/leads/GRB130122A.md`（#120） | mention-only | 转引型：仅表 20 汇总行 → 按新门槛不开卡，接手时删卡读本卡 |
 | GRB130907A | 表 2、表 20 | `audit/leads/GRB130907A.md`（#126（同源另见 #120，按 audit/leads/README.md「冲突处理」合并保留）） | mention-only | **过门槛候选**：有专篇测光表（表 2），接手者须核专篇表是否含 GCN 拿不到的量 |
-| GRB131030A | 表 20 | `audit/leads/GRB131030A.md`（#120） | mention-only | 转引型：仅表 20 汇总行 → 按新门槛不开卡，接手时删卡读本卡 |
+| GRB131030A | 表 20 | ~~`audit/leads/GRB131030A.md`~~（#120 卡已随审核 PR #1677 删除） | 已审核（2026-12-11） | 转引型：仅表 20 汇总行，VoR PDF 实核本行＝GCN 15405 全同转引（m_OT=16.5、ΔT_trigger=3000、首帧上限 W 19.0(180)、OT 位 23:00:16.12 −05:22:05.0＝MASTER 天测位），无 GCN 之外的增量 → 按新门槛不开卡 |
 | GRB131125A | 表 20 | `audit/leads/GRB131125A.md`（#120） | mention-only | 转引型：仅表 20 汇总行 → 按新门槛不开卡，接手时删卡读本卡 |
 | GRB140103A | 表 20 | `audit/leads/GRB140103A.md`（#120） | mention-only | 转引型：仅表 20 汇总行 → 按新门槛不开卡，接手时删卡读本卡 |
 | GRB140108A | 表 20 | `audit/leads/GRB140108A.md`（#120） | mention-only | 转引型：仅表 20 汇总行 → 按新门槛不开卡，接手时删卡读本卡 |
