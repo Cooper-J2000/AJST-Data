@@ -1,28 +1,40 @@
 {
   "transient_id": "GRB251024A",
-  "alias": [],
-  "ra": 306.59743,
-  "dec": -68.57225,
-  "T0": "2025-10-24T17:48:15Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 251024A",
+    "GRB251024.74"
+  ],
+  "ra": 306.59782,
+  "dec": -68.57239,
+  "T0": "2025-10-24T17:47:02.25Z",
+  "T0_ref": "GCN 42426（Swift/BAT 触发 17:47:02.25 UT）；external/swiftgrbba trigger_time=2025-10-24T17:47:02.250Z 一致",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/UVOT",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 1.9,
-  "pos_ref": "GCN 42426",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 2.0,
+  "pos_ref": "GCN 42430（Swift-XRT enhanced）；external/swift_xrt_live（2.0″，90%）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "2026-12-11 审核改锚：原 T0=2025-10-24T17:48:15Z 系 MASTER GCN 42425 的指向时刻（原文自述 73 sec after trigger time at 2025-10-24 17:48:15 UT），非触发时刻（bot t0_basis=meta_trigger 失真，属「观测起点当触发时刻」错锚家族，δ=+72.75 s）；改取 Swift/BAT 触发 T0=2025-10-24T17:47:02.25Z（GCN 42426 原文 17:47:02.25 UT；external/swiftgrbba trigger_time=2025-10-24T17:47:02.250Z 一致；仓内 swift_bat 快照无该触发）。定位改用 GCN 42430 Swift-XRT enhanced 精化位 RA,Dec=306.59782,-68.57239（旧值 ra=306.59743,dec=-68.57225、pos_error=1.9″ 系 GCN 42426 初版 enhanced，备查）；pos_error 取 2.0″（仓内 external/swift_xrt_live 快照现值，文档明示全部误差为 90% containment；GCN 42430 报 2.2″，swiftgrbba xrt_error_radius=2.0 同值），confidence=90。Trigger_Instrument 原 Swift/UVOT 系 bot 误挂（UVOT 不触发），改 Swift/BAT（GCN 42426：the Swift Burst Alert Telescope (BAT) triggered）。别名 GRB251024.74（GCN 42425 MASTER 原文用名 Swift GRB251024.74）；别名 GRB 251024A（GCN 42426 等 7 篇通告 subject 用名）。t90=82.66±23.27 s（GCN 42444，15-350 keV，Swift-BAT refined analysis），按目录 t90>2 s 判 lgrb。测光检索（2026-12-11）：仓内 gcn/archive 全文检索「251024A」7 篇（42425/42426/42428/42430/42442/42444/42446）；external/rssgrbag 0 命中、external/grbsn_webtool 0 命中；GCN 站检索 7 篇与仓内一致；SciX（API v1/search/query）查「GRB 251024A」与「251024A OR 1406589」命中仅上述 7 篇 GCN、无研究论文；TNS 无条目 → 补 10 行（UVOT 6 + MASTER 4），既有 3 行随 T0 改锚重算时间轴。原 t0_note（「t0 为 meta trigger-time（真实触发时刻）」）与 t0_basis=meta_trigger 为 bot 失真说明，备查。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "2026-12-11 审核：原说明「t0 为 meta trigger-time（真实触发时刻）」系 bot 失真（原 T0=17:48:15Z 实为 MASTER GCN 42425 指向时刻）；现 T0=BAT 触发 2025-10-24T17:47:02.25Z（GCN 42426），原值与 δ 备查见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [],
   "host_galaxy": null
