@@ -1,29 +1,49 @@
 {
   "transient_id": "GRB120302A",
-  "alias": [],
+  "alias": [
+    "GRB 120302A",
+    "BAT 516694",
+    "GRB120302080"
+  ],
   "ra": 122.39825,
   "dec": 29.62797,
-  "T0": "2012-03-02T01:55:32.852000Z",
-  "T0_ref": null,
+  "T0": "2012-03-02T01:55:30.8Z",
+  "T0_ref": "GCN 13002（Swift-BAT refined analysis：\"the trigger time of the ground code which is 01:55:30.8 UT\"，§3.8 ①级触发仪器通告）；external/swift_bat 目录 trigger_time=2012-03-02T01:55:32.852Z 与该通告差 2.052 s（>1 s，按 §3.2/硬规则取①级通告原值并在 PR 报告差值）；Greiner+2024 allgrbs Δt=81492 s 与 01:55:30.8 自洽",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 3.2,
-  "pos_ref": "GCN 13012",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 0.2,
+  "pos_ref": "GCN 13003",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "Swift/BAT 地面触发长暴（GCN 13000/13002）；Fermi GBM 同触（trigger 352346136 / 120302080，GCN 13013）。T0 决策：原库 2012-03-02T01:55:32.852000Z＝external/swift_bat 目录 trigger_time（原 t0_basis=\"meta_trigger\"、t0_note=\"t0 为 meta trigger-time（真实触发时刻）\"，改写备查于此）；触发仪器官方 GCN 13002 明示 \"T is the trigger time of the ground code which is 01:55:30.8 UT\"（§3.8 ①级），目录值与之差 2.052 s > 1 s -> 按①级通告原值改 T0=2012-03-02T01:55:30.8Z（δ=-2.052 s，全表 time/mjd 已按新 T0 重算，本源无 X 射线行）；其余值备查：GCN 13000 初报 01:55:39、external/swift_grb 与 swiftgrbba=01:55:39、external/fermi_gbm trigger_time=2012-03-02T01:55:34.002Z（GBM 触发器自身锚）、GCN 13013=01:55:34.00、Greiner+2024 allgrbs Δt=81492 s 与 01:55:30.8 自洽（00:33:42 UT 起始-01:55:30.8=81491.2 s）；swift_bat 目录行内部不自洽（MET 352346140.8 按闰秒口径对应 01:55:38.8≈GCN 13000 值，与其 UTC 串 01:55:32.852 矛盾）已在 PR 报告，不改目录快照。T0_offset：无（GBM 峰起 T-1.5 s、BAT 首峰在 T 附近，无 >1 s 的触发前辐射证据）。定位：ra/dec=122.39825, 29.62797 即 GCN 13003 GROND 光学对应体位置 RA(2000)=08h09m35.58s Dec(2000)=+29d37'40.7\"（±0.2\"）的十进制度换算，pos_ref/pos_error 原挂 GCN 13012/3.2\"（XRT enhanced 位，90% 口径）系挂错，按 §3.1 对应体位优先改为 GCN 13003/0.2\"；原文 \"±0.2 arcsec\" 未标置信水平 -> pos_error_confidence 留空（§3.9）；备查链：GCN 13012 UVOT 对应体 122.39810, 29.62807（0.6\"，90%）、GCN 13012 XRT enhanced 122.39761, 29.62781（3.2\"，90%）、GCN 13012 BAT 精化位 122.426, 29.642（2.3'）、GCN 13000 初报位 122.4506, 29.6598（2.5'）；GROND 位与 UVOT 位相容（GCN 13012 \"consistent with the GROND position\"、GCN 13029 三源同位双证）。sub_tag=lgrb：t90=49.6±1.6 s（15-350 keV，external/swift_bat 官方目录），按目录 t90 判 lgrb/sgrb；旁证 GCN 13002 \"duration 35-40 sec\"、external/fermi_gbm t90=80.4±16.9 s（50-300 keV）、GCN 13013 T90≈70 s、Greiner+2024 tableb1 L/S=L。红移：无已发表值（GCN 全文与 Greiner+2024 均无）；GCN 13003 推测邻近 SDSS 源 J080935.14+293739.8（r'-i' 色指数暗示 z≈0.7-0.8）\"could potentially be the host galaxy\"——仅为候选宿主，不建 host_galaxy（§3.10），Greiner+2024 新宿主检测/新红移清单均不含本源。alias 证据：GRB 120302A（GCN 13000 原文用名，external/swift_bat name）；BAT 516694（external/swift_bat name_alt 官方目录名）；GRB120302080（GCN 13013 原文 \"trigger 352346136 / 120302080\"，external/fermi_gbm name_alt）。测光检索（2026-12-11）：仓内 gcn/archive 46,198 篇全文检索（GRB 120302A/120302080/352346136/516694 及赤经赤纬串）命中 8 篇（13000/13002/13003/13012/13013/13014/13029/13067）逐篇读取：3 篇含光学测光（13003 GROND 初报、13012 UVOT、13029 RTT150，均已入库或经 Greiner+2024 更新）、13014 为 1981-1992 震前底片 LimMag 无震后时间锚不入库、其余为高能/定位通告；external/rssgrbag 0 行、external/grbsn_webtool 无本源、external/heasarc_grbcat 无本源条目；GCN 站与仓内 archive 同源（另经 WebSearch 复核索引一致）；ADS/SciX API 无凭据（HTTP 401，2026-12-11 实测，search-limited 登记 audit/unverified.tsv，不据此断言无其他文献）；TNS 不适用（GRB，无 AT/SN 命名）。Greiner+2024（A&A 691, A158，514 暴 GROND 观测样本〔CDS tableb1 全表 517 行〕，本源为其 10 个新余辉认定之一）表 2 更新值 7 行改写入库＋逐暴小节第三历元 7 行新增；本 PR 净增 7 行（10->17），无 X 射线行。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gcn_13002_ground_code_trigger",
+    "t0_note": "T0=GCN 13002 BAT ground-code trigger 01:55:30.8 UT（swift_bat 目录值差 2.052 s>1 s，取①级通告值；审核改写：t0_basis/t0_note 原值已留 comment 备查。）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND gamma-ray burst sample. I. Overview and statistics",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
