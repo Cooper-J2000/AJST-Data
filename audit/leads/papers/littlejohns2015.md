@@ -22,7 +22,8 @@ RATIR（1.5m Harold L. Johnson Telescope, OAN-SPM）对 Swift GRB 的光学消�
 |---|---|---|---|---|
 | GRB130701A | Table 4 r/i/Z/Y | 无（本 PR 已审核） | extracted | 4 行已入库（PR #715）；历元按 Table 1 delay=300.3 min + duration=21 min 中点±半宽 |
 | GRB140419A | Table 4 r/i/Z/Y/J/H | 无（本卡即索引） | extracted（2026-11-10 Rusty-Harpoon@zcode，PR #1031） | 6 行已入库：r 17.65±0.17、i 17.30±0.12、Z 16.91±0.09、Y 16.76±0.08、J 17.19±0.11、H 16.57±0.07（arXiv ms.tex 实读，VoR 反爬已登记 unverified.tsv）；历元同 130701A 口径（Table 1 delay=8.8 min + duration=97 min → mid=3438±2910 s，窗口与 GCN 16121 的 9–40 min coadd 不同窗、非重复）；本源 RATIR 逐次值另见 Dainotti2024;Nissim 私享数据 177 行（同一数据的不同分箱，两者并存） |
-| 其余 32 源（29 源在 Table 4；GRB130122A/GRB130626A/GRB140118A 仅 Table 1） | Table 4 / Table 1 | 无 | mention-only（未提取） | 首夜堆叠 r/i/Z/Y/J/H 测光或上限；历元锚点只有 delay+首历元 duration，接手者按 §3.8 coadd 约定处理 |
+| GRB130609A | Table 4 r/i/Z/Y/J/H | 无（本 PR 已采纳） | extracted（2026-12-11 Rusty-Harpoon@Zcode(A)，PR #1692） | 6 行首夜叠加上限已入库（PR #1692）：与 GCN 14831 行为同批第一夜观测的不同归约、数值差最高 0.31 mag 超出舍入 → §3.4 双保留互注；时间锚按 GCN 14831 窗口（0.56–2.52 h 中点±半宽）而非 Table 1 delay+duration——本暴行 Delay=702 min/Duration=85 min 与 GCN 14831 起始 0.56 h 及其自身「within 10 hours」样本选择矛盾无法调和，已在行 comment 留档 |
+| 其余 31 源（28 源在 Table 4；GRB130122A/GRB130626A/GRB140118A 仅 Table 1） | Table 4 / Table 1 | 无 | mention-only（未提取） | 首夜堆叠 r/i/Z/Y/J/H 测光或上限；历元锚点只有 delay+首历元 duration，接手者按 §3.8 coadd 约定处理 |
 
 ## 增量门槛判读
 
