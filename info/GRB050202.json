@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB050202",
-  "alias": [],
-  "ra": 290.56,
-  "dec": -38.72,
+  "alias": [
+    "GRB 050202",
+    "BAT 104298",
+    "Swift 104298",
+    "GRB 050202S"
+  ],
+  "ra": 290.5854,
+  "dec": -38.73039,
   "T0": "2005-02-02T03:35:14.800740Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 3005（Swift-BAT 于 2005-02-02 03:35:14.79 UT 触发）；亚秒取触发仪器官方目录 trigger_time=2005-02-02T03:35:14.800740Z（external/swift_bat 快照，MET 129008114.176；external/swift_grb 快照同值）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,11 +17,11 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 240.0,
-  "pos_ref": "GCN 3005",
+  "pos_error": 133.65,
+  "pos_ref": "Swift/BAT 目录 ground 精化位（external/swift_bat 快照 RA_ground/DEC_ground，Image_position_err=2.227497'）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "Swift/BAT 触发（GCN 3005：2005-02-02 03:35:14.79 UT，'single spike, duration of ~400 msec' 短暴，on-board 位 290.560/-38.720（J2000）±4' radius 3-sigma 含系统差）。GCN 3010 精化分析定案：T90=0.080 s，GCN 3005 提到的 ~150 s 低能长变化实为 Sco X-1 视场污染；PL 光子指数 1.4±0.3；fluence 6.5e-8 erg/cm2 与 peak flux 4.8 ph/cm2/s（均 15-350 keV）；Swift/BAT 目录 fluence=3.117238e-8 erg/cm2（15-150 keV，90%，external/swift_bat 快照）。T0：保持触发时刻 2005-02-02T03:35:14.800740Z 不变；GCN 3005 给 03:35:14.79（整百毫秒），亚秒取触发仪器官方目录 trigger_time=2005-02-02T03:35:14.800740Z（external/swift_bat 快照，Trig_time_MET=129008114.176；external/swift_grb 快照同值；lc 全部行 mjd 本就按该 T0 派生、自洽）；原 bot 残留说明 t0_basis=name_date、t0_note「t0 为触发日 00:00 UT（名字日期）」与实际写入的 T0（触发时刻）矛盾，系失真残留已改写（原值留此备查）；heasarc_grbcat 快照 trigger_time=2005-02-02T00:35:14.790Z 较通告值早整 3 h（时区/换算缺陷，弃用，PR 说明报告）。定位改判（§3.1）：原 ra/dec=290.560/-38.720、pos_error=240\"（GCN 3005 on-board 位，3σ 含系统差）→ 改取 Swift/BAT 目录 ground 精化位 290.5854/-38.73039、Image_position_err=2.227497'=133.65\"（external/swift_bat 快照 RA_ground/DEC_ground；目录在线版持续更新、晚于 GCN 3010，冲突以目录为准；该列未标注置信水平，pos_error_confidence 留空，勿沿用 GCN 3005 的 3σ 口径）；备查并列：GCN 3010 refined 位 290.575/-38.735 ±4' （radius，statistical plus systematic，未标置信水平）、swift_grb 快照位 290.583/-38.733、mpe_greiner 快照位 （19h22m18s −38°44'，±4'）、heasarc_grbcat 位 290.575/-38.735。XRT/UVOT：GCN 3010 原文 'the Swift spacecraft did not slew to this burst because the burst location was within the Sun observing constraint'，swift_bat 快照 XRT_detection=No——无 XRT 增强位；全部后续光学/射电搜索均为上限、无任何对应体，亦无已发表光学/NIR 对应体天体测量位可改判，定位维持触发仪器目录精化位。sub_tag=sgrb：按目录 t90 判（§3.9）——Swift/BAT 目录 t90=0.112±0.031 s（15-350 keV，external/swift_bat）；并列：GCN 3010 T90=0.080 s、swift_grb 快照 t90=0.11 s（15-150 keV）、rssgrbag 快照 t90=0.3 s；GCN 3005 'short burst'、GCN 3010 'short Swift-BAT GRB' 同判；Donaghy+2006（arXiv-only）记该暴谱滞后当时未测、列为 SPB 分类未定例外，其表 2/3 均转引 GCN 3010。红移：无测量（Swift/BAT 目录 GRBlist_redshift_BAT.txt 不含此暴；Donaghy+2006 表 2 该项空白）。alias 证据：GCN 3005 主题行原文用名 'GRB 050202: Short burst detected by Swift-BAT'（空格形 GRB 050202）；'BAT 104298'＝external/swift_bat 快照 name_alt（Trig_ID=104298）；'Swift 104298'＝external/swift_grb （HEASARC SWIFTGRB）name_alt（target_id=104298）；'GRB 050202S'＝external/mpe_greiner 快照 name_alt。测光检索（2026-12-13）：仓内 gcn/archive 46,198 篇全文检索——'050202' 命中 6 篇（GCN 3005/3006/3007/3009/3010/3018，全部逐篇读取）；另以坐标（290.5/-38.72/-38.73/19h22m）、触发时刻（03:35:14）、trigger 号（104298）多路复查无第 7 篇；external/rssgrbag（Chandra & Frail 2012，2012ApJ...746..156C）主表含本源行（opt_ag_flag=N、radio_ag_flag=N）但 table4.dat 与 lightcurve.jsonl 无本源任何测光行；external/grbsn_webtool 无本源；uvot_grb 含本源目录行（仅伽马参数元数据，无 UVOT 测光行）；ADS/SciX 无 API 凭据（search-limited，登记 audit/unverified.tsv，不据此下「无文献/无测光」结论）；arXiv API 元数据检索 'GRB 050202' 0 命中；Crossref 题名级 0 命中；OpenAlex 全文检索 14 命中（5 篇即上述 GCN，余 9 篇逐一定性为提及/伽马参数样本：Bloom+2006、Donaghy+2006、Kann+2011、Heterogeneity in short GRBs 2011ApJ...735...23 等）；Web 检索并实取 e-print 全文核对：Bloom+2006（ApJ 638, 354，DOI 10.1086/498107）仅一句提及本暴（'owing to its proximity to the Sun at time of localization, sparse groundbased followup was undertaken'）；Donaghy+2006（astro-ph/0605570，Crossref 无 VoR）无测光；Kann+2011（ApJ 734, 96，arXiv:0804.1959 e-print 实取）全文不含 050202；ApJ 735, 23 PDF 表仅把本暴归入 'No Extended Emission' 组（伽马分类，无测光）；Chandra & Frail 2012 无本源射电测光行。TNS 不适用（无对应体、无 AT 编号）。结论：已发表测光=6 篇 GCN 的 7 条上限；本次修订 7 行（GCN 3007 两行 rms→明示 5σ 限量、GCN 3018 行曝光起点→3×300s 叠加中点、各行补 time_err 与审核署名；GCN 3009 三行照录 rms 原值），无新增行。lc 无 keV（X 射线）行，T0 未改，无时间轴对齐需求。",
   "sub_tag": [
     "sgrb"
   ],
@@ -25,9 +30,33 @@
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "name_date",
-    "t0_note": "t0 为触发日 00:00 UT（名字日期）"
+    "t0_basis": "GCN 3005 + external/swift_bat trigger_time（触发仪器官方目录亚秒）",
+    "t0_note": "T0 经审核确认为触发时刻 2005-02-02T03:35:14.800740Z 并保持不变（external/swift_bat 快照 trigger_time，MET 129008114.176；external/swift_grb 快照同值；GCN 3005 整百毫秒 03:35:14.79 UT 一致；lc 全部行 mjd 本就按该 T0 派生）；原 bot 值 t0_basis=name_date、t0_note「t0 为触发日 00:00 UT（名字日期）」与实际 T0 矛盾，系失真残留，已改写（原值留在 info comment 备查）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Bloom+2006",
+      "url": "https://doi.org/10.1086/498107",
+      "title": "Closing in on a Short-Hard Burst Progenitor: Constraints from Early-Time Optical Imaging and Spectroscopy of a Possible Host Galaxy of GRB 050509b",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Donaghy+2006",
+      "url": "https://arxiv.org/abs/astro-ph/0605570",
+      "title": "HETE-2 Localizations and Observations of Four Short Gamma-Ray Bursts: GRBs 010326B, 040802, 051211 and 060121",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Chandra+2012",
+      "url": "https://doi.org/10.1088/0004-637X/746/2/156",
+      "title": "A Radio-Selected Sample of Gamma-Ray Burst Afterglows",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
