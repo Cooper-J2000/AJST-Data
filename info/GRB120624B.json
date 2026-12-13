@@ -1,22 +1,27 @@
 {
   "transient_id": "GRB120624B",
-  "alias": [],
-  "ra": 170.941667,
-  "dec": 8.933333,
-  "T0": "2012-06-24T22:23:54.920000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 120624B",
+    "GRB 120624.933",
+    "GRB120624933",
+    "BAT 525068"
+  ],
+  "ra": 170.884583,
+  "dec": 8.928417,
+  "T0": "2012-06-24T22:19:33.661820Z",
+  "T0_ref": "Swift/BAT 触发仪器官方目录 batgrbcat（external/swift_bat 快照，trigger 525068，trigger_time=2012-06-24T22:19:33.661820Z）；GCN 13381 原文 22:19:51 UT 经 GCN OPS 勘误（9 Jul 2012）更正为 22:19:33.66 UT；旧值 2012-06-24T22:23:54.920000Z 为 Fermi/GBM 触发（GCN 13377 22:23:54.92 UT；external/fermi_gbm 目录 22:23:54.934Z），GBM 仅在第 3 脉冲触发；多仪器触发矛盾取 Swift（提示词 §3.2）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 2.1974,
   "tag": [
     "grb"
   ],
-  "pos_error": 4.2,
-  "pos_ref": "GCN 13394",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.3,
+  "pos_ref": "deUgartePostigo+2013（A&A 557 L18 §3.1：SDSS DR8 天测余辉位置 R.A.=11:23:32.30 Dec.=+08:55:42.3 J2000，±0.3″ 含统计与星表误差）；旧值 170.941667/8.933333 系 BAT 在轨位（GCN 13381），备查",
+  "redshift_type": "spec",
+  "redshift_ref": "deUgartePostigo+2013（X-shooter 宿主发射线，z=2.1974±0.0002）；Krühler+2015 z=2.1974 互证",
+  "comment": "【2026-12-11 审核 Rusty-Harpoon@Zcode(A)，基线 main 2a077909cd99】\n身份：GRB 120624B = Swift/BAT trigger 525068（GCN 13381：原文 22:19:51 UT，GCN OPS 勘误 9 Jul 2012 更正为 22:19:33.66 UT；batgrbcat/external/swift_bat trigger_time=2012-06-24T22:19:33.661820Z）= Fermi/GBM bn120624933/trigger 362269436（GCN 13377 22:23:54.92 UT；external/fermi_gbm 目录 22:23:54.934Z；GBM 因前两脉冲位于高磁纬触发禁用区、仅第 3 脉冲触发，GCN 13377）= Konus-Wind T0=80406.904 s UT=22:20:06.904（GCN 13382）= Suzaku/WAM 未触发检出 T0=22:19:30.985（GCN 13413）。\nT0 改锚：旧值 2012-06-24T22:23:54.920000Z（GBM 触发）→ 新值 2012-06-24T22:19:33.661820Z（Swift/BAT 官方目录值；多仪器触发矛盾取 Swift，提示词 §3.2；delta=T0_old−T0_new=+261.258180 s，T0_ref 含目录名+trigger_time 全值）。爆发起点早于 BAT 触发的旁证（均非「真实爆发时刻」的①级单独裁定，T0_offset 保持空）：GCN 13384「multiple overlapping episodes starting from T-25 sec」；WAM T0=22:19:30.985；GBM 首脉冲起点 t0(GBM)−270.34 s（dUP+2013 Table A.1）；batgrbcat T90 起点 −15.124 s。\n时间轴（全表 63 行；10keV X 射线 1 行只动 mjd 列、time 与其余列不动、source 恒空）：① BA/UVOT 行 21+1 行的 time 本就是 BAT 触发历元（与 swift.ac.uk/burst_analyser/00525068 qdp 逐值核对一致）→ §3.8 路径②保 time、重算 mjd（原 mjd 误按 GBM 锚、绝对时刻差 261.258 s）；② GCN 行（13385/13387/13393/13397）按原文 UTC/相对时长在 BAT 历元重锚（曝光中点+半曝光/半窗宽）；③ dUP+2013 Table B.1 行按 t−t0(day，GBM 历元，正文 §2.1「t0 hereafter」)×86400+delta 重锚（表列 t−t0 为观测中点，经 §2.2 SMA 窗口与表列 1.34/4.34 d 互证，§3.2 判定；time_err=Exp/2）；④ 9 行 Dainotti+2024 转引重复行、2 行 GCN 13391 非对应体候选行保 mjd、平移 time（路径①）。工作区逐行断言 |mjd−(T0+time)|≤1 s 全表 PASS（PR 未 push，check_t0_timebase 对认领 PR 平凡通过）。\n定位：旧值 ra=170.941667,dec=8.933333（=11:23:46 +08:56:00，BAT 在轨位 GCN 13381 170.94,8.93／MPE 库 11h23m46s +08°56′），旧 pos_error=4.2″/pos_ref=GCN 13394 与坐标不匹配（该通告 S1=170.8845,+8.9283（4.3″,90%）、S2=170.8670,+8.9319（4.2″,90%），均非旧坐标）→ 留此备查。新值取已发表文献光学/NIR 对应体天测位置（§3.1 优先级）：dUP+2013 §3.1 相对 SDSS DR8 的余辉位置 R.A.=11:23:32.30,Dec.=+08:55:42.3（J2000 ±0.3″，含统计与星表误差）=HAWKI 点源 1B（GCN 13395）=Chandra S1（GCN 13400，11:23:32.31 +08:55:42.8，0.3″）=external/konus_wind 目录坐标（J_ApJ_850_161_grbs：170.88446,8.92819）；grbhosts.org #246 同值 170.8846/8.9284。±0.3″ 未声明置信水平 → pos_error_confidence 留空（§3.9）。\n红移：z=2.1974±0.0002，spec（dUP+2013 X-shooter 宿主发射线 [O II]/[O III]/Hα；正文结论节一处写 2.1975，以摘要值 2.1974 为准）；Krühler+2015（A&A 581 A125）z=2.1974 互证。\nsub_tag：lgrb——t90=271.364±4.57955 s（external/fermi_gbm 目录，50-300 keV；GCN 13377「T90 about 271 s」、dUP+2013「~271 s」一致）按目录 t90 判（§3.9）；Fermi-LAT——GCN 13379 LLE 地面分析 10σ 检出（t0(GBM)−250 s 至 +20 s）+ external/fermi_lat（2FLGC：lle_t90=3.361、like_best_ts=774.9）。\nalias 证据：「GRB 120624B」←GCN 13381/13384 原文用名；「GRB 120624.933」「GRB120624933」←external/fermi_gbm（FERMIGBRST）name_alt；「BAT 525068」←external/swift_bat（batgrbcat）name_alt。\nUVOT mag_system 修正（提示词 §11 已知 Dainotti UVOT AB/Vega 误标家族，white 零点差 +0.80）：21 行 uvot-white（BA 编译）原标 Vega，经官方产品逐值核对证实存值为 AB（首点 flux 7.31487e-6 Jy→AB 21.74；GCN 13397 white_FC Vega 20.9+0.80=21.70 自洽）→ mag_system 改 AB、派生列清空待重算；GCN 13397 两行原文声明「UVOT photometric system（Breeveld+2011）」=Vega，照填 Vega。\n非对应体/宿主行标注：GCN 13391 两行（K~20.8 探测、K>21.6 限）系 11:23:29.67 +08:55:28.7 初选候选体，距 dUP+2013 确认余辉 40″，非 GRB 对应体 → discard=y（20.8 行原文为探测，upperlimit 改 n）；GCN 13393 的 J=20.9±0.2/H=20.4±0.2 为候选体旁 1.7″ 场星系测光 → discard=y；dUP+2013 Table B.1 的 19–277 d 行为宿主星系测光（余辉已不可见），保留在 lc 并在行 comment 区分；day 1.02/2.05/4.84/19.0 Ks 与 §3.1 纯余辉值（21.10±0.33、21.40±0.40，图像减法）并存，行 comment 已区分纯余辉/合计口径。\n宿主（host_galaxy）：旧坐标 170.88583/8.93344 备查——出自 Krühler+2015 CDS（J/A+A/581/A125 list 表 _RA/_DE 列文档「Positions from Simbad」）=BAT 地面位（GCN 13384 170.886,8.933），非星系天测，已弃用；新值取 dUP+2013 余辉赤道坐标（宿主质心距余辉 0.11″±0.04″，方向未发表，小于 ±0.3″ 天测误差）；z=2.1974 spec 不变。宿主性质：g,r,i,z,J,H,Ks 点状检出、R1/2<1.6 kpc、L~1.5L*、SFR(Hα)=91±6 M☉/yr、E(B−V)_host=0.25(Calzetti)（dUP+2013）。\n测光检索留证（2026-12-11，§3.3 四要素）：① 检索日期 2026-12-11；② 入口与篇数——仓内 gcn/archive 全文检索「120624B/525068/120624.93」命中 19 篇（GCN 13377-13474）逐篇核对，其中含测光/上限者 7 篇（13385/13387/13391/13393/13395/13397/13400）全部处理（13395 仅场星系坐标无瞬变测光；13400 为 X 射线暂不处理）；external/rssgrbag、external/grbsn_webtool、external/uvot_grb 均无该源；GCN 站与仓内 archive 同源无遗漏；ADS/SciX API 无凭据（scixplorer 网页检索 JS 渲染不可抓取）→ 改用 OpenAlex API 检索「GRB 120624B」64 命中（14 篇 GCN + dUP+2013 + 样本/目录类文献）+ Web 引擎检索，未发现其他含该源测光的文献；③ 结论——该源测光已按 GCN/原文/官方产品全量入库，无遗漏的可用测光；④ 本 PR 新增 4 行（SMA 358/230 GHz 上限、纯余辉 Ks x2），行数 59→63（X 射线 1 行不动）。射电补充：PdBI 86 GHz 1 mJy(6σ)（GCN 13421，仅给 June 28/July 2 两个日期、无逐历元流量与曝光）与 VLA 5/14 GHz 5-6σ（GCN 13474，无流量值）无可用时间锚定数值，未入库（见 PR 待决）；发现 X 射线数据（XRT/Chandra）暂不处理。",
   "sub_tag": [
     "lgrb",
     "Fermi-LAT"
@@ -83,7 +88,12 @@
         "v": 0.269
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [
     {
@@ -127,14 +137,22 @@
       "source": "bot",
       "title": "Revisiting the Spectral-Energy Correlations of GRBs with {\\it Fermi} Data I: Model-wise Properties",
       "url": "https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2015A&A...581A.125K,\n       author = {{Krühler}, T. and {Malesani}, D. and {Fynbo}, J.~P.~U. and others},\n        title = \"{GRB hosts through cosmic time: VLT/X-Shooter emission-line spectroscopy of 96 gamma-ray-burst-selected galaxies at 0.1 < z < 3.6}\",\n      journal = {\\\\aap},\n         year = 2015,\n        month = sep,\n       volume = {581},\n          eid = {A125},\n        pages = {A125},\n          doi = {10.1051/0004-6361/201425561},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2015A%26A...581A.125K},\n}",
+      "name": "Kruehler+2015",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "GRB hosts through cosmic time: VLT/X-Shooter emission-line spectroscopy of 96 gamma-ray-burst-selected galaxies at 0.1 < z < 3.6",
+      "url": "https://doi.org/10.1051/0004-6361/201425561"
     }
   ],
   "host_galaxy": {
-    "comment": "Krühler+2015: Host emission-line spectroscopy from the X-shooter sample; no per-source redshift uncertainty is stated in the CDS table. Coordinates are J2000 eq_FK5 positions from Simbad via the CDS/VizieR table, not new astrometry measured by this paper. The paper states that fluxes, spectra, and photometry are corrected for Galactic foreground reddening; incidental AB magnitudes therefore have gext_corr=true.\nKrühler+2015: Source access: CDS/VizieR J/A+A/581/A125 plus arXiv HTML for paper-only values and appendices; the A&A full-text route returned 403.\nMerged-field decision: host coordinates taken from Krühler+2015 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Krühler+2015 according to the recency/method priority rule.",
-    "dec": 8.93344,
-    "ra": 170.88583,
+    "comment": "坐标与红移按 dUP+2013 定：余辉位于宿主质心旁 0.11″±0.04″（方向未发表，小于 ±0.3″ 天测误差）→ 采用 dUP+2013 §3.1 SDSS DR8 天测余辉赤道坐标为宿主位置；宿主在 g,r,i,z,J,H,Ks 均呈点状检出（最佳 seeing 0.4″），R1/2<1.6 kpc，L~1.5 L*，SFR(Hα)=91±6 M☉/yr，SED 拟合 E(B−V)=0.25（Calzetti）（dUP+2013 §2.3/§3.2）。旧坐标 170.88583/8.93344 备查：出自 Krühler+2015 CDS（J/A+A/581/A125 list 表 _RA/_DE 列，文档注明 Positions from Simbad）=BAT 地面位（GCN 13384 170.886,8.933），非星系天测，已弃用；Krühler+2015 宿主发射线光谱 z=2.1974（CDS list 表）与 dUP+2013 一致，红移元组不变。宿主测光（dUP+2013 Table B.1 的 19-277 d 点）保留在 lc/GRB120624B.csv 并在行 comment 区分宿主/瞬变（§3.10）。\nSource access: dUP+2013 经 arXiv v1 全文（A&A 排版稿）+ DOI 摘要页核对，出版社 aanda.org 全文 403（DataDome），已登记 audit/unverified.tsv；Krühler+2015 经 CDS/VizieR J/A+A/581/A125 list 表（asu-tsv）核对，论文 PDF 未取（本次仅用 CDS 表值与题录）。\nMerged-field decision: host position taken from de Ugarte Postigo+2013 §3.1 astrometry (afterglow position, host centroid offset 0.11±0.04 arcsec unpublished); redshift tuple (z=2.1974, spec, err 0.0002) per de Ugarte Postigo+2013, corroborated by Krühler+2015 CDS.",
+    "dec": 8.928417,
+    "ra": 170.884583,
     "redshift": 2.1974,
+    "redshift_err": 0.0002,
     "redshift_type": "spec",
-    "source": "Krühler+2015"
+    "source": "deUgartePostigo+2013"
   }
 }
