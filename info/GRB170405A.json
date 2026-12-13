@@ -1,28 +1,32 @@
 {
   "transient_id": "GRB170405A",
-  "alias": [],
-  "ra": 219.808333,
-  "dec": -25.25,
-  "T0": "2017-04-05T18:39:22.890000Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "alias": [
+    "GRB 170405A",
+    "GRB170405777",
+    "BAT 745797"
+  ],
+  "ra": 219.828,
+  "dec": -25.24315,
+  "T0": "2017-04-05T18:39:48.432100Z",
+  "T0_ref": "Swift/BAT 触发仪器官方目录 batgrbcat（trigger 745797，trigger_time=2017-04-05T18:39:48.432100Z，external/swift_bat 快照 UTC 列）；GCN 20984 整秒 18:39:48 UT 一致；XRT 开机 18:41:49.0 UT=BAT+120.6 s（GCN 20984）互证；swift_bat 快照 MET 列粗化（MET 513110407.296 直译偏 +18.864 s），以 UTC 列为权威；旧值 2017-04-05T18:39:22.890000Z 为 Fermi/GBM 锚（GCN 20986：18:39:22.89 UT）",
+  "T0_offset": -25.5461,
+  "T0_offset_ref": "external/fermi_gbm 目录 trigger_time=2017-04-05T18:39:22.886Z（GCN 20986 整秒 18:39:22.89 UT 一致）——GBM 自动触发早于 BAT 触发 25.546 s；swift_bat 目录 T100 起点 −27.104 s、Konus 触发 18:39:41.254（GCN 20995）均表明爆发辐射起点早于 BAT 自动触发；文献口径 Arimoto+2020 等用 18:39:22.89 作 T0",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 3.51,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
+  "pos_error": 0.61,
+  "pos_ref": "Arimoto+2020, ApJ 891, 106, DOI 10.3847/1538-4357/ab72f7（§2 引 Swift/UVOT 光学对应体位 RA=14:39:18.72 Dec=-25:14:35.3 J2000，uncertainty 0.61″，90%；=GCN 20984 UVOT fc 位）",
+  "redshift_type": "spec",
   "redshift_ref": "GCN 20990",
-  "comment": null,
+  "comment": "【2026-12-13 审核 Rusty-Harpoon@Zcode(A)】\n身份：GRB 170405A = Swift/BAT trigger 745797（GCN 20984，18:39:48 UT）= Fermi/GBM trigger 513110367/170405777（GCN 20986，18:39:22.89 UT，早于 BAT 25.546 s）= Konus-Wind 触发 T0=67181.254 s UT=18:39:41.254（GCN 20995）= Fermi/LAT 探测（GCN 20987）。多仪器触发时刻互矛盾且有 Swift，T0 按 §3.2 取 Swift/BAT。\nT0：旧值 2017-04-05T18:39:22.890000Z（bot 按 Fermi/GBM 锚；GCN 20986 整秒、fermi_gbm 目录亚秒 .886）→ 新值 2017-04-05T18:39:48.432100Z（external/swift_bat 目录 trigger_time UTC 列；GCN 20984 整秒 18:39:48 一致；XRT 开机 18:41:49.0 UT=BAT+120.6 s（GCN 20984）与首个 BA 行 BAT+127.7 s 互证——旧锚下 BA 行 mjd=18:41:30.6 早于 XRT 开机，物理不可能）。swift_bat 快照 MET 列粗化：MET 513110407.296 直译=18:40:07.296，较 UTC 列偏 +18.864 s，且全目录 MET−UTC 偏移随年代漂移（2025 年约 −35.5 s → 2017 年约 −18.9 s），以 UTC 列为权威（对表留证）。T0_offset=-25.5461 s 记 GBM 自动触发早于 BAT 触发（external/fermi_gbm 目录 trigger_time=2017-04-05T18:39:22.886Z；LAT 触发 18:39:22.003、Konus 触发 18:39:41.254、swift_bat 目录 T100 起点 −27.104 s 均表明爆发辐射起点在 BAT 自动触发之前；文献口径 Arimoto+2020 等亦用 18:39:22.89 作 T0，先例 GRB130427A）。\n时间轴（PR 改 T0，全表 mjd=T0+time 自洽，tools/check_t0_timebase.py 阻断级；δ=T0_new−T0_old=+25.5421 s）：① 285 行 UKSSDC BA 10keV 行本以 BAT 触发为纪元（BA 产品原生 time 列已与 burst_analyser qdp 逐行 1:1 验证）——保 time、重算 mjd（只动 mjd 列，source 恒空，行数行序不变），同时修复 bot 把 BAT 纪元 time 误按 GBM 锚换算造成的 25.11 s 绝对时刻系统差；② 40 行 BA-UVOT（Dainotti2024;BurstAnalyser）与 18 行 Dainotti GCN 转录行 time 本为 BAT 触发历元（Dainotti+2024 raw 文件 mag_files/170405A_mag.txt 的 Δt 与 BA qdp time 列逐一吻合）——保 time、重算 mjd；③ 27 行 GCN 行 time 被 bot 平移至 GBM 历元（+25.11 s）而 mjd 为正确绝对中点——保 mjd、平移 time（time−=25.11 s）并补亚秒 +0.4321 s；④ 曝光中点/窗中点逐行按原文重定锚（UVOT T_start/T_stop 中点、ISON t−T0(mid) 列、SMARTS mid-exposure UT、RATIR 10.93-16.85 h 窗、LCO Mid 0.66/0.68 d、VIRT 6:15-7:29 UT、TAROT 3.84-3.97 h、NOT Apr 6.01 UT），行 comment 逐行注明。\n去重（X 射线行不参与）：GCN 20984 white fc 初步行（16.18±0.14）与 GCN 21000 UVOT 团队精测行（16.01±0.03）为同测重复，弃初步行；Watcher/TAROT/NOT/VIRT/LCO/RATIR/SMARTS 的 18 行 Dainotti 转录行与对应 GCN 直引行为同测重复，保留 GCN 行、转录行 discard=y 并注明；SMARTS/RATIR 转录行 bot 已 discard 维持；ISON 5 行值与 GCN 20992 表 1:1 一致，撤销 bot discard、reference 改指 GCN20992。\n定位：旧值 219.808333/−25.25（mpe_greiner \"GRB X-ray position\" 14h39m14s −25°15′，3′ 级粗位，无误差值）→ 新值 219.828/−25.24315 ±0.61″（Arimoto+2020 VoR 引 Swift/UVOT 对应体位 RA=14:39:18.72 Dec=−25:14:35.3，uncertainty 0.61″ 90%，§3.1 ①已发表文献对应体位）。备查：GCN 21000 UVOT 精化位 219.82805/−25.24317 ±0.42″（90%）；GCN 20985 XRT enhanced 219.82767/−25.24368 ±1.8″（90%）；GCN 20999 BAT 地面位 219.824/−25.236 ±1.3′。\n红移：3.51 spec（GCN 20990 OSIRIS/GTC z=3.510；Arimoto+2020 VoR 引一致；swift_bat 目录 z_method=ba 同值）。\nsub_tag：lgrb——按 Arimoto+2020 \"categorized as a long GRB\"（GBM T90=78.6±0.6 s，50-300 keV）与 external/swift_bat 目录 t90=165.312±32.892 s（15-350 keV）判（§3.9）；Fermi-LAT——GCN 20987 探测（>13 光子 >100 MeV，最高 900 MeV @T+445 s）。\nalias 证据：「GRB 170405A」GCN 20984 等篇原文用名；「GRB170405777」<GCN 20986> 原文 \"trigger 513110367/170405777\"，亦为 external/fermi_gbm 目录 name_alt（GBM 触发名）；「BAT 745797」external/swift_bat 目录 name_alt（Swift/BAT 触发号）。\nUVOT 星等系统（Dainotti+2024 raw 行标 Vega 的复核，复查改判）：GCN 21000 官方 UVOT 值为 UVOT photometric system（Breeveld+2011，Vega 型）。Dainotti BA-UVOT 全部 40 行实为 AB 星等，mag_system 由误标 Vega 统一改 AB（white 5/u 8/uvw1 5/uvm2 4/uvw2 8/v 6/b 4）：① BA qdp 原始 Fν 按 mAB=8.90−2.5·lg(Fν[Jy]) 机械换算与库内星等 40/40 逐值吻合（10 探测行 <0.005 mag、30 上限行 <0.02 mag，time 列逐一精确相等；b 探测行 raw−mAB +0.001/+0.003 而 raw−mVega −0.129/−0.127，不存在任何使 17.22 为 b 波段 Vega 星等的读法——Vega b 应 17.35）；② 与 GCN 21000 官方同历元比对：white 探测行差 +0.69/+0.78（16.7−16.01@204 s、18.87−18.09@872-928 s，匹配 white AB−Vega 零点 +0.78，fc 对差 0.09 系 BA 与官方定标已知差），v +0.05/b −0.12 亦逐一匹配 v/b 零点 +0.01/−0.13；③ grbLC converted 文件对全部 7 个 UVOT 波段（含 u/v/b）的 raw→converted 净平移均为纯消光 −A_λ（E(B−V)=0.09：white −0.42/v −0.29/b −0.38/u −0.45/uvw1 −0.58/uvm2 −0.84/uvw2 −0.86），不含 Vega→AB 零点项，即数据作者亦按「raw 已是 AB」处理（原「per-band 混合系统/u 按 Vega 处理」说法无交付证据支持，撤回）；④ 先例 #1818（GRB121211A）同法全转 AB 且含 b 探测行。一审「v/b 探测行差 +0.05/−0.12 确证 Vega」系方向读反（−0.12 恰=b 零点 −0.13），撤回；原待决③「UL qdp y 列与任何零点转换不成比例、疑 jsplot 渲染残差」不实（30/30 上限行 _UL.qdp Fν 机械还原），待决③已由机械定锚关闭、无需维护者终裁。GCN 21000 直引行按官方系统记 Vega；NOT/Watcher/LCO/RATIR 原文声明 AB 照录；ISON（USNO-B1.0 R2 定标）/TAROT（NOMAD1）/VIRT（原文 Johnson system）/SMARTS（USNO-B1 I + 2MASS J,K）原文未声明 AB/Vega，按星表 Vega 惯例推定记 Vega 并在行注说明。\nGext_corr：逐行 n——GCN 20984/21000（\"No correction has been made\"、E(B−V)=0.09）、20989、20991、20996、20998 明示未改正；20988/20992/20994/21003 全文检索无改正声明；Dainotti raw 文件 extcorr 列全为 n（\"initially gathered raw data\"，未做银消改正；正文 §3 的 AB+消光改正仅适用于其同质化表，非本库所录 raw 值）。\n测光检索（2026-12-13）：仓内 gcn/archive 全文检索 17 篇命中（GCN 20984-21003 区段；20984/20986/20988/20989/20991/20992/20994/20996/20998/20999/21000/21003 共 12 篇含本源数值或判定行，全部逐行核对入库）、external/rssgrbag 无记录、external/grbsn_webtool 无此事件；ADS/SciX API 无凭据（curl api.adsabs.harvard.edu 实测 401，通道记 search-limited，已登记 audit/unverified.tsv），WebSearch 元数据级检索：GRB 170405A 已发表测光专文仅 Arimoto+2020（ApJ 891, 106，VoR 已实际下载核对，其 Table 1/2 为拟合结果、无新测光表），Tanvir+2019（MNRAS 483, 5380，宿主星系光谱）与 GeV 光变研究（Hinds+2023、Maraventano+2025）无新光学测光。BA 官方产品另含 13 行 XRT wtslew X 射线行未入库（X 射线行不审核不新增）。本 PR 无新增测光行，光学行改动 90 行（63 Dainotti + 27 GCN 直引：重锚/去重/星等系统改判/撤销 bot discard）。",
   "sub_tag": [
     "lgrb",
     "Fermi-LAT"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -89,7 +93,12 @@
         "v": 0.224
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [
     {
