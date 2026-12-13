@@ -1,29 +1,55 @@
 {
   "transient_id": "GRB070805",
-  "alias": [],
-  "ra": 245.0131,
-  "dec": -59.9597,
-  "T0": "2007-08-05T19:55:45Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 070805",
+    "BAT 287088",
+    "Swift 287088"
+  ],
+  "ra": 245.057,
+  "dec": -59.957,
+  "T0": "2007-08-05T19:55:45.448360Z",
+  "T0_ref": "Swift/BAT 官方目录 trigger_time=2007-08-05T19:55:45.448360Z（trigger 287088，Lien+2016 Swift/BAT 3rd Catalog 在线版；仓内 external/swift_bat 与 external/swift_grb 快照同值互证）；GCN 6708 整秒 19:55:45 UT 一致；亚秒级差异直接改进 T0、不写 T0_offset（提示词 §3.2，维护者 2026-12-06 commit d8da5ea6 口径）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/UVOT",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 90.0,
   "pos_ref": "GCN 6711",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核 2026-12-13，Rusty-Harpoon@Zcode(A)，PR #1834。身份：Swift/BAT 触发 GRB 070805（trigger 287088，GCN 6708『At 19:55:45 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 070805』；BAT 精化分析 GCN 6711）；仓内 gcn/archive 46,198 篇全文扫描（070805/287088 双路）命中本源 7 篇（6708/6709/6710/6711/6712/6716/6763）全部核读，无误配。定位：旧值 ra=245.0131, dec=-59.9597 系 GCN 6716 的 UVOT 未编目源候选精化位（0.7″ 天测误差；该候选已被 GCN 6763 撤回——Swift UVOT 组 2007-08-07 复测『does not show any sign of decay. It is therefore unlikely that this source is the afterglow of GRB070805』，故不能按 §3.1 优先级①当对应体坐标使用），且 bot 把该候选坐标配上 GCN 6711 的 90″ 误差与 pos_ref=GCN 6711，坐标/误差/出处三者不一致；XRT 两处弱源 GCN 6716 原文『neither of these sources can be confidently associated with the GRB afterglow』，UKSSDC 亦无本源 XRT enhanced 位（xrt_positions/287088 无条目 404、external/swift_xrt_live 快照 1727 行无该源），故按 §3.1 优先级回退③触发仪器地面位：新值 ra=245.057, dec=-59.957＝GCN 6711 BAT 精化位（1.5′ 半径 sys+stat 90% 包含 → pos_error=90″、pos_error_confidence=90），external/uvot_grb（Roming+2017, ApJS 228, 13，POS_REF=SGA）快照 245.057007, -59.957000 同值互证；备查：external/swift_bat 目录精化值 245.042, -59.95901 ±1.396347′ 与 external/swift_grb（Donato+2012, HEASARC swiftgrb，bat_dettype=R（pos_flag=B），引 Sakamoto+2011）245.042, -59.959 ±1.4′，与 GCN 6711 位相距约 28″、深居 90″ 误差圆内，不构成冲突。T0：原整秒 2007-08-05T19:55:45Z（GCN 6708；bot t0_basis=meta_trigger）→ 2007-08-05T19:55:45.448360Z（触发仪器官方目录 trigger_time 全值，external/swift_bat 与 external/swift_grb 快照同值互证），δ=+0.448360 s；swift_bat 快照 MET 列（208036547.584）与 UTC 列自差 +2.136 s，按维护者裁定以 UTC 列为权威——该粗化 MET 列正是 bot 行级 +3 s 错锚机制：lc 原 7 行 time＝GCN 6712 原表 Tmid＋2.584 s（四舍五入成 +3 s，逐行可复算），本次已逐行改回原表 Tmid 并重算 mjd（§3.2 d8da5ea6 口径）。T0_offset 无 >1 s 真偏移证据。分类：sub_tag=lgrb——GCN 6711 原文 T90(15-350 keV)=31.0±1.0 s，按目录 t90 判 lgrb；备查 external/swift_bat 目录 t90=26.432±3.111 s（15-350 keV）、external/uvot_grb t90=31.0 s、external/swiftgrbba t90=31.0 s，均 ≫2 s。红移：无任何红移信息（无光学对应体、无宿主证认；external/swift_bat GRBlist_redshift_BAT.txt 531 行无该源），redshift 维持 null。候选撤回链（测光取舍依据）：GCN 6716 报 UVOT white 波段 ~3σ 源 mag≈20.1±0.2（位于 XRT 源 1 处）→ GCN 6763 撤回（稳源、无衰减）→ 该值非余辉测光、不入 lc；GCN 6709 白 FC（+1977 s 起 100 s）未给上限数值、无行可补；GCN 6710 XRT 首轨上限 2.4e-13 erg/s/cm2 为 X 射线量，按 §7 暂不入库。测光检索留证（2026-12-13）：仓内 gcn/archive 46,198 篇全文扫描（『070805』『287088』双路）命中本源 7 篇全部核读，其中仅 GCN 6712 含测光数值（7 条 UVOT 5σ 上限，已全部在库）；external/rssgrbag（Chandra & Frail 2012）零命中；external/grbsn_webtool 无该源；external/swiftgrbba 目录条目 uvot_mag=『B>19.5; U>19.2; UVW1>19.0; UVM2>18.8; UVW2>19.4; White>20.2』（HEASARC swiftgrbba 表，与 GCN 6712 逐值一致，无新点）；external/uvot_grb 行仅位置/TRIGTIME/BAT 参数、无测光条目；外部检索：OpenAlex『GRB 070805』OR『GRB070805』命中 9 条＝5 条 GCN 题录＋4 篇研究文献（Abadie+2013 LIGO 长暴-引力波符合搜索 PRD 88, 122004；ANTARES+2013 JCAP 2013.03.006 中微子符合搜索；H.E.S.S. 博士论文 2 篇 Lennarz 2012 heidok.00013846、Tam 2009 heidok.00009034）——摘要级逐条判性，均为多源统计/符合搜索，GRB 070805 仅入源表、无本源测光；ADS/SciX API 无凭据（2026-12-13 实测 api.scixplorer.org/v1/search/query HTTP 401 Missing Authorization，已登记 audit/unverified.tsv search-limited 行，不据此得出「无文献」结论），改以 arXiv 出版源直查：Sakamoto+2011（Second BAT Catalog＝BAT2，ApJS 195, 2，DOI 10.1088/0067-0049/195/1/2，arXiv:1104.4689v1 e-print 全文源码已实取解包）为 BAT 瞬时辐射目录、无余辉测光条目，不影响「无新测光」结论——BAT2 样本 2004-12-19 至 2009-12-21 共 476 例、含本源（ms.tex L150-152 摘要原文；external/swift_grb 本源行 pos_ref/trigger_ref/bat_pos_ref 三字段 bibcode 均＝2011ApJS..195....2S）；注意与 BAT1（Sakamoto+2008，237 例，覆盖 2004-12-19 至 2007-06-16，本源在其窗口外）区分；另 arXiv v1 e-print 表格仅早期截断样本（table1.tex 未注释数据行止于 050219A、注释行止于 050714B，2007-2009 年爆发不在 v1 源码表内），grep 零命中不作排除依据；Poole+2008（MNRAS 383, 627，arXiv:0708.2259v2 e-print 已实取）仅用于 UVOT Vega 系统推定依据；TNS 不适用（2007 年事件、无 AT/SN 命名）。结论：可用测光＝GCN 6712 的 7 条 UVOT 上限（已全部在库、本 PR 逐行修正 time/time_err/mjd 并补 mag_system），新增 0 行。alias：GRB 070805（GCN 6708 subject/正文原文用名）、BAT 287088（external/swift_bat name_alt 官方目录名）、Swift 287088（external/swift_grb name_alt 官方目录名）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog_utc",
+    "t0_note": "T0 取触发仪器（Swift/BAT）官方目录 trigger_time 亚秒值 2007-08-05T19:55:45.448360Z；原 bot 值 t0_basis=meta_trigger（整秒 19:55:45Z）已在 comment 留档",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Lien+2016",
+      "url": "https://doi.org/10.3847/0004-637X/829/1/7",
+      "title": "The Third Swift/BAT Gamma-Ray Burst Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Poole+2008",
+      "url": "https://arxiv.org/abs/0708.2259",
+      "title": "Photometric Calibration of the Swift Ultraviolet/Optical Telescope",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
