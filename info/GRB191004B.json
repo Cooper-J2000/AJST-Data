@@ -1,27 +1,30 @@
 {
   "transient_id": "GRB191004B",
-  "alias": [],
-  "ra": 49.175,
-  "dec": -39.616667,
-  "T0": "2019-10-04T21:33:46.990000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 191004B",
+    "GRB191004.9"
+  ],
+  "ra": 49.20398,
+  "dec": -39.63502,
+  "T0": "2019-10-04T21:33:41.682300Z",
+  "T0_ref": "GCN 25947 (At 21:33:41 UT the Swift BAT triggered); external/swift_bat BAT 927839 trigger_time=2019-10-04T21:33:41.682300Z (MET 591917645.376)",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Konus-Wind",
-  "redshift": 3.503,
+  "Trigger_Instrument": "Swift/BAT",
+  "redshift": 3.5055,
   "tag": [
     "grb"
   ],
   "pos_error": 2.0,
   "pos_ref": "GCN 25951",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "redshift_type": "spec",
+  "redshift_ref": "Vielfaure+2020, A&A 641, A30, DOI 10.1051/0004-6361/202038316",
+  "comment": "重审 2026-12-13（Rusty-Harpoon@Zcode(A)，PR #1760）。【T0】原 2019-10-04T21:33:46.990000Z 为 Konus-Wind 触发时刻（GCN 25974：T0=77626.99 s UT=21:33:46.990），属『触发仪器错取』家族；本源触发仪器为 Swift/BAT（trigger 927839，GCN 25947：At 21:33:41 UT the Swift BAT triggered），改取 external/swift_bat 目录亚秒值 2019-10-04T21:33:41.682300Z（MET 591917645.376）；Konus 与 BAT 触发差 5.3077 s 为仪器间光行时/触发判定差异（Wind 位于 L1 方向），非 T0_offset；互证：XRT 开始观测 21:34:39.3 UT=BAT+57.62 s 与 GCN 25947『57.7 seconds after the BAT trigger』及 swiftgrbba xrt_first_obs=57.66 s 一致；全表 time/mjd 已按新 T0 统一：X 射线 61 行（band=10keV）仅动 mjd、source 恒空（BA 时间轴本以 BAT 触发为纪元，Evans+2007/2009；GCN 25961『from 63 s to 102.9 ks after the BAT trigger』与首 bin 64.4663 s 互证），光学 26 行按原始 GCN 锚在 BAT 历元重定，行数行序不变。【定位】原 ra/dec=49.175/-39.616667 实为 BAT onboard 误差盒中心（GCN 25947：49.177,-39.613；MASTER GCN 25948 引作 ra=49.175 dec=-39.6125 r=0.05 deg），与 pos_error=2.0 arcsec（GCN 25951）不匹配；改按 Swift-XRT enhanced 位 49.20398/-39.63502（2.0 arcsec，90% containment），pos_error_confidence=90；UVOT 初定位 49.20459/-39.63441（0.43 arcsec 90%，GCN 25978）与 MASTER OT 位 (03:16:49.143, -39:38:03.93) 备查；已发表文献无 OA 天体测量数值坐标（Vielfaure+2020 仅图示 X-shooter r' 像 0.6 arcsec 圆，无数值位）。【红移】3.503（GCN 25956 X-shooter 吸收线，旧值）-> 3.5055（Vielfaure+2020 A&A 641 A30 VoR：C IV/Si IV 三分量 3.5028/3.5039/3.5055 取最红 C1 分量，Lyα 发射线同 z；GCN 25974 曾误引 z=1.260，GCN 25976 勘误为 3.503）。redshift_type=spec。【alias】GRB 191004B（GCN 25947 原文用名；external/swift_bat name）；GRB191004.9（GCN 25948 MASTER 原文用名）。【分类】sub_tag=lgrb 依据：GCN 25974 原文 The long-duration GRB 191004B；BAT T90=37.7±14.9 s（GCN 25955，15-350 keV 通告精化值）；注意 external/swift_bat 目录 t90=300.128±81.83 s 与通告精化值不一致（params 为维护者只读，不动，已报 PR 待决）。【宿主量备查】Vielfaure+2021 普查表/属性表（arXiv LaTeX 转录）：EW0(Lyα)=7.4±2.6 Å、F(Lyα)=1.00±0.10e-17 erg/s/cm2、L(Lyα)=1.18±0.18e42 erg/s（银消与狭缝损失改正后）；M_UV=-19.10、R>26.6、SFR=2.85±1.85、E(B-V)=0.01、logNHI=17.20±0.15；与 V2020 VoR 摘要（logNHI=17.2±0.15、AV=0.03±0.02、SFR 1-4.7、M1600>-19.5）一致。【测光检索留证 2026-12-13】仓内 gcn/archive 全文检索：『191004B』命中 13 篇 + 邻域复核『GRB191004.9』命中 GCN 25948（MASTER 原文用名），共 14 篇全部读毕；其中含光学测光/上限 8 篇（25948/25949/25954/25956/25958/25960/25977/25978）全部已有对应行（本次重定锚/去重，补行 0）；『191004』其余邻域通告（25944/25945/25950/25952/25953/25957/25959/25971/25972/25973/25975/25981/26324）均属 GRB 191004A、MASTER GRB191004.75 或 SGR 1935+2154，与本源无关；external/rssgrbag 无该源记录、grbsn_webtool 无该事件；external/swiftgrbba、uvot_grb、swift_bat、mpe_greiner 仅目录级参数（uvot_mag 行与 GCN 25978 一致）；外部：arXiv API 检索 191004B 仅命中 Vielfaure+2020（已核，宿主 Lyα 量非测光不入库）；ADS/SciX API 无凭据（实测 401），通道按 search-limited 登记、不据此下结论；TNS 不适用（GRB 非 AT/SN 类）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -47,7 +50,12 @@
         "v": 66.65067732622695
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [
     {
@@ -58,12 +66,24 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2020A&A...641A..30V"
     },
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {{Dainotti}, M. G. and {De Simone}, B. and {Mohideen Malik}, R. F. and {Pasumarti}, V. and {Levine}, D. and {Saha}, N. and {Gendre}, B. and {Kido}, D. and others},\n        title = \"{An optical gamma-ray burst catalogue with measured redshift -- I. Data release of 535 gamma-ray bursts and colour evolution}\",\n      journal = {\\mnras},\n         year = 2024,\n        month = oct,\n       volume = {533},\n          eid = {4023},\n        pages = {4023-4043},\n          doi = {10.1093/mnras/stae1484},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D/abstract},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Dainotti+2024",
-      "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "An optical gamma-ray burst catalogue with measured redshift PART I: Data release of 535 gamma-ray bursts and colour evolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2021A&A...653A..83V,\n       author = {{Vielfaure}, J.-B. and {Vergani}, S. D. and {Gronke}, M. and {Japelj}, J. and {Palmerio}, J. T. and {Fynbo}, J. P. U. and {Malesani}, D. B. and {Milvang-Jensen}, B. and {Salvaterra}, R. and {Tanvir}, N. R.},\n        title = \"{Gamma-ray bursts as probes of high-redshift Lyman-alpha emitters and radiative transfer models}\",\n      journal = {\\aap},\n         year = 2021,\n        month = sep,\n       volume = {653},\n          eid = {A83},\n        pages = {A83},\n          doi = {10.1051/0004-6361/202140355},\narchivePrefix = {arXiv},\n       eprint = {2105.09314},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2021A&A...653A..83V/abstract},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Vielfaure+2021",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Gamma-ray bursts as probes of high-redshift Lyman-alpha emitters and radiative transfer models",
+      "url": "https://ui.adsabs.harvard.edu/abs/2021A%26A...653A..83V/abstract"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "redshift": 3.5055,
+    "redshift_type": "spec",
+    "comment": "X-shooter 宿主谱 Lyα 发射（与 OA 吸收同 z）确认宿主（Vielfaure+2020 A&A 641 A30；Vielfaure+2021 A&A 653 A83 普查 Lyα Host/OA 双 yes）；宿主量：logNHI=17.2±0.15、AV=0.03±0.02、SFR 1-4.7 M⊙/yr、M1600>-19.5 mag、宿主 R>26.6（FORS2 77.2 d 成像未探测）",
+    "source": "Vielfaure+2020, A&A 641, A30; Vielfaure+2021, A&A 653, A83"
+  }
 }
