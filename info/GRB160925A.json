@@ -1,28 +1,42 @@
 {
   "transient_id": "GRB160925A",
-  "alias": [],
+  "alias": [
+    "GRB 160925A",
+    "GRB160925A",
+    "GRB160925221",
+    "GRB 160925.221"
+  ],
   "ra": 348.37,
   "dec": -20.42,
-  "T0": "2016-09-25T18:00:46Z",
-  "T0_ref": null,
+  "T0": "2016-09-25T05:18:56.451Z",
+  "T0_ref": "FERMIGBRST trigger_time=2016-09-25T05:18:56.451Z（external/fermi_gbm 快照，trigger_name bn160925221）；GCN 19938 原文亦载触发时刻 05:18:56.45 UT",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/XRT",
+  "Trigger_Instrument": "Fermi/GBM",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 5.45,
+  "pos_ref": "FERMIGBRST error_radius=5.45 deg（external/fermi_gbm 快照）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
-  "pos_error_unit": "arcsec",
+  "comment": "重审（2026-12-13，Rusty-Harpoon@Zcode(A)）。身份：GRB160925A＝Fermi/GBM 触发 496473540（bn160925221）。T0 由 bot 误值 2016-09-25T18:00:46Z 改为 FERMIGBRST 目录亚秒值 2016-09-25T05:18:56.451Z：旧值实为 MASTER-SAAO 夜间巡查起点（GCN 19938「pointed … at 2016-09-25 18:00:46 UT and automatically started inspection」，括注明确触发时刻 05:18:56.45 UT 且当时台址白天），δ=+45709.549 s，属 Issue #84「观测窗口起点误作 T0」家族；swift_bat 目录无此触发（非 BAT 暴），heasarc_grbcat/konus_wind/fermi_lat/mpe_greiner 快照亦无（heasarc_grbcat 快照覆盖至 2005 年、不含 2016 年条目，对该触发不构成排除证据，如实注明），触发仪器=GBM，其目录亚秒值为唯一权威（非「只差亚秒」情形，系错锚，不写 T0_offset）。原 t0_basis=meta_trigger、t0_note「t0 为 meta trigger-time（真实触发时刻）」已废。Trigger_Instrument 由误值 Swift/XRT 改为 Fermi/GBM（Swift 仅 XRT ToO 跟进，GCN 19940/19948）。定位：ra/dec=348.37/-20.42 保持＝FERMIGBRST 目录定位；无更高优先级定位可换——XRT ToO 3.0 ks 无 9.9″ 内对应源（3σ 上限 0.003 ct/s≈1.1e-13 erg/cm²/s，GCN 19948），MASTER OT 非对应体（见下）；补 pos_error=5.45、pos_error_unit=deg、pos_ref=FERMIGBRST（external/fermi_gbm error_radius，来源未标注置信水平，pos_error_confidence 留空）。sub_tag=lgrb 按 t90=50.944±7.7183 s（50-300 keV，FERMIGBRST bn160925221）判。红移：无（「零红移」光谱属矮新星 OT，与本 GRB 无关）。关键事实：MASTER 通告称 MASTER OT J222817.90-145657.4 位于 inside GBM error box（GCN 19941 原文「detected by MASTER inside FERMI GBM trigger 496473540 … error box」、ATel 9548 原文「inside Fermi error-box」）；按 FERMIGBRST 最终定位（348.37/-20.42±5.45 deg）对 OT 名坐标（337.0746/-14.9493）实算角距 12.07 deg≈2.2σ、居 1σ 半径外——强化非对应体结论。该 OT 经 LT/SPRAT 光谱证认矮新星爆发（Hβ/Hγ 零红移吸收、非 Fermi 触发对应体，GCN 19944，同内容见 ATel 9553；MASTER 自判似矮新星爆发、幅度>6.1 mag，GCN 19941，幅度亦见 GCN 19938 所引 ATel 9548），故 lc 现存 12 行（GCN 19946 MITSuME 3 行、GCN 20006 KAO 9 行）全部为该矮新星测光而非 GRB 余辉，逐行 discard=y 保留（time/mjd 已随 T0 重算并补半曝 time_err），GRB 本身无任何已证认对应体测光、无可新增行。检索留证（2026-12-13）：仓内 gcn/archive 46198 篇全文按「GRB160925A／GRB 160925A／496473540／222817／160925」多路检索，命中 10 篇（19938 19939 19940 19941 19944 19945 19946 19947 19948 20006）逐篇读取，29193/29194/29195 为数字段误命中已排除；external/rssgrbag、grbsn_webtool 无记录；swift_bat/swift_grb/heasarc_grbcat/konus_wind/fermi_lat/mpe_greiner 快照均无此触发；arXiv API 全文检索（\"GRB 160925A\"/\"MASTER OT J222817.90-145657.4\"/\"496473540\"）0 命中；Web 检索仅 GCN/ATel 记录；ADS/SciX API 无凭据（HTTP 401，通道级登记 audit/unverified.tsv，不作「无文献」断言）→ 无已发表研究论文可入 articles[]，无可用测光可补。alias 证据：「GRB 160925A」←GCN 19938 通告题名原文用名、「GRB160925A」←GCN 19938/19939 正文原文用名、「GRB160925221」「GRB 160925.221」←external/fermi_gbm name_alt（FERMIGBRST 官方目录名）。",
+  "sub_tag": [
+    "lgrb"
+  ],
+  "pos_error_unit": "deg",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gbm_catalog_trigger_time",
+    "t0_note": "T0=FERMIGBRST trigger_time 2016-09-25T05:18:56.451Z（trigger_name bn160925221）；原 bot 值 2016-09-25T18:00:46Z 为 MASTER-SAAO 夜间巡查起点（GCN 19938），δ=+45709.549 s",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [],
   "host_galaxy": null
