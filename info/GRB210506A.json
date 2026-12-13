@@ -1,29 +1,56 @@
 {
   "transient_id": "GRB210506A",
-  "alias": [],
-  "ra": 132.9074,
-  "dec": 4.5999,
-  "T0": "2021-05-06T00:39:48Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 210506A",
+    "I9191"
+  ],
+  "ra": 199.879,
+  "dec": -33.881,
+  "T0": "2021-05-06T00:39:48.54Z",
+  "T0_ref": "INTEGRAL/SPI-ACS trigger 9191 官方通告页 gcn.gsfc.nasa.gov/other/9191.integral_spiacs：GRB_TIME=2388.54 SOD {00:39:48.54} UT、GRB_DATE=19340 TJD（21/05/06）、NOTICE_TYPE INTEGRAL SPI ACS Trigger；GCN 29947 同值引用「T0: 2021-05-06 00:39:48.54 UTC, INTEGRAL/SPI-ACS trigger 9191」；DeLaunay+2022（ApJ 941, 169）Table 1 该事件（I9191）行触发时刻 2021-5-6 00:39:48（整秒截断）互证",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/XRT",
+  "Trigger_Instrument": "INTEGRAL/SPI-ACS",
   "redshift": null,
-  "tag": [],
-  "pos_error": 240.0,
-  "pos_ref": "GCN 29947",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 79771.0,
+  "pos_ref": "GCN 29968：IPN 初步误差盒 4 角点 (224.231,−32.736)、(175.778,−26.218)、(177.243,−30.663)、(225.586,−36.393)，面积约 160 sq deg、最大维 43 deg、最小 3.7 deg；ra/dec=盒 4 角点球面多边形质心（沿对角 AC 剖分、按球面三角面积加权），pos_error=盒外接半径近似 22.1586 deg=79771 arcsec（角点至质心最大角距，口径同库内 IPN 盒先例 GRB030217）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核链（Rusty-Harpoon@Zcode(A) 2026-12-13）。\n\n[身份] 短硬暴：INTEGRAL/SPI-ACS 于 2021-05-06 00:39:48.54 UT 触发（IBAS trigger 9191，官方通告 GRB_INTEN=12.36 sigma、Time_Scale=0.2 s、Time_Error=0.1 s），该实时通告触发 Swift GUANO 抢救 BAT event-mode 数据（T0±45 s），BAT 强检出持续约 0.2 s（GCN 29947）；Swift/BAT（rates 域）、INTEGRAL/SPI-ACS、Insight-HXMT/HE、Konus-Wind 四星联测并 IPN 三角定位（GCN 29968）。Fermi/GBM 未触发：external/fermi_gbm 快照 2021-05-06 无任何触发，与 GCN 29968「consistent with the Fermi-GBM nondetection」一致；external/swift_bat、swift_grb、heasarc_grbcat、konus_wind、uvot_grb、swiftgrbba、batse 等快照 grep「210506」均无本源条目。同日另事件 GRB210506.78（INTEGRAL IBAS trigger 9194，位置 08h27m08s +19°55′21″，GCN 29961 MASTER 上限）与本源无关，勿混。bot 原 Trigger_Instrument=Swift/XRT 错误——BAT 未船载触发（无 BAT 触发号；Swift ToO 目标号 00021430 仅为后随观测），XRT 非触发仪器，改 INTEGRAL/SPI-ACS（T0 定义源；先例 GRB070201 按定义 T0 的触发仪器填）。\n\n[T0] bot 原值 2021-05-06T00:39:48Z（extra_data.t0_basis=meta_trigger、t0_note「t0 为 meta trigger-time（真实触发时刻）」，T0_ref=null）→ 改 2021-05-06T00:39:48.54Z：照录触发仪器官方通告亚秒值（GRB_TIME=2388.54 SOD），按《数据审核提示词》§3.2 默认动作「只差亚秒的 T0 直接改进 T0」，δ=+0.54 s<1 s 不写 T0_offset。整秒互证：DeLaunay+2022 Table 1（I9191 行 2021-5-6 00:39:48）、GCN 29968（2388 s UT）、UKSSDC ToO 页 00021430（T0 00:39:48 UT）。\n\n[定位] 原 ra/dec=132.9074/+4.5999（=GCN 29960 XRT source #3 坐标）、pos_error=240″、pos_ref=GCN 29947：系 bot 将 XRT 候选源坐标与已撤回的 BAT 定位误差混拼。GCN 29969（检测团队自撤）：SNR 6.8 图像源「likely rare high-significance spurious image noise」，NITRATES 似然分析偏好视场外起源，IPN 盒与 BAT-GUANO 定位不一致且在 BAT 编码视场外；DeLaunay+2022 §9.3.2 与 Table 2 该行标注「Retracted」。改 ra/dec=199.879/−33.881（GCN 29968 IPN 盒 4 角点球面多边形质心）、pos_error=79771″=22.1586 deg（外接半径近似=角点至质心最大角距，口径同 GRB030217 先例）；盒面积约 160 sq deg（角点复算 160.2）、最大维 43.27 deg、短边 3.8/4.6 deg，与 GCN 原文「160 sq. deg、43 deg、3.7 deg」吻合。pos_error_confidence 留空：GCN 29968 未标注置信水平（原文自称 preliminary）。原值留此备查。备查矛盾条目：external/mpe_greiner 快照该源行（17h48m25s +11°39′、误差 2580*222、INTEGRAL、IPN=y）与其自家 grb210506A.html 页面所载 GCN 29968 盒矛盾（2580/222 恰为 43/3.7 deg 的角分值，疑转录错误），未采用，PR 报告；SIMBAD、UKSSDC ToO 页、Camisasca+2023 表 2 的 CDS 补充列 _RA/_DE（自 SIMBAD 补充、非原文数据）仍载已撤回位 132.853/+4.582，均不采用。\n\n[tag/sub_tag] 补 tag=grb。sub_tag=sgrb：t90=1.200±0.255 s、Type=S（Camisasca+2023 Table 2「Insight-HXMT 样本」，VizieR J/A+A/671/A112 table2 机读表，210506A=recno 216/共 231 行，按目录 t90<2 s 判 sgrb，§3.9）；旁证：DeLaunay+2022 §9.3.2「short, hard GRB with a duration of 0.2 s in the BAT TTE data」、GCN 29947「short hard burst」、GCN 29968「short-duration GRB 210506A」。备查：MVT/FWHMmin=0.034+0.012/−0.009 s、Npeaks=1（Camisasca+2023 表 2）；DeLaunay+2022 Table 1 行 T90/RA/Dec/Error 均为 L（无定位）、ΔLLHpeak=0.385、Exp=0.128 s、OFOV。无红移（无余辉/宿主证认）。\n\n[测光检索留证]（2026-12-13）：① 仓内 gcn/archive 46,198 篇全文检索「210506A」命中 7 篇（29947/29949/29955/29956/29960/29968/29969），触发号路径「00021430」命中 4 篇（同一集合子集），「9191」+「SPI」命中 29947 与 2 篇无关事件（IceCube-201130A、S250206dm）；含测光数值者仅 2 篇：GCN 29955（TNG J>20.6）、GCN 29956（NEXT r~21.7），均为 lc 既有行；GCN 29960 为 X 射线源列表（X 射线不入库）；GCN 29961 属 GRB210506.78。② external 目录 grep「210506A」：agile_mcal/batse/saxgrbmgrb/uvot_grb/liang2023/minaev2020/wang2022/guidorzi2025/swiftgrbba/rssgrbag/grbsn_webtool/swift_xrt_live/swift_bat/swift_grb/fermi_gbm/heasarc_grbcat/konus_wind 均 0 命中（按宽模式「210506」则 grbsn_webtool 2 文件/fermi_gbm 1 文件数字巧合命中——GRB190114C-SN2019jrj 光谱表数值串 5372.210506984907 与 GBM flux_1024_error=0.210506，均非本源条目；mpe_greiner 1 行矛盾条目见上），无新增测光。③ 外部入口：GCN 站逐号打开 7 篇（与仓内全文一致）；UKSSDC ToO 页 00021430（ObsID 00021430001 共 4.9 ks，页内无 UVOT 上限发布）；SIMBAD（Harvard 镜像 sim-id）：唯一标识符「GRB 210506A」，坐标 132.853/+4.582±240″ 引 2021GCN.29947（未随撤回更新）；TNS 不适用（GRB 命名源、无 AT/SN 名）。④ 文献：SIMBAD 关联研究论文 2 篇已实取核对——DeLaunay+2022（ApJ 941, 169）IOP VoR PDF 通读（§9.3.2、Table 1/2，无测光表）；Camisasca+2023（A&A 671, A112）arXiv:2301.01176 v1 全文无「210506」字样（表 2 为机读表），VoR 表 2 机读版经 VizieR CFA 镜像 asu-tsv 实取 table2 全 231 行（table1 全 1326 行无本源行）、210506A 行=recno 216，T90=1.200±0.255/Type=S 已核（CDS 主站与 EDP 页 DataDome 反爬，见 audit/unverified.tsv）；ADS/SciX 无 token（HTTP 401），通道 search-limited（unverified.tsv * 行），未据此下「无文献」结论。⑤ 结论：无可补测光，补 0 行；既有 2 行上限数值核对无误，但其目标位置（XRT source #3）随 BAT-GUANO 定位撤回、在 IPN 盒外，不约束本暴余辉，重锚 T0 亚秒并置 discard=y（详见 lc 行 comment）。",
+  "sub_tag": [
+    "sgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gcn_trigger_notice",
+    "t0_note": "T0=INTEGRAL/SPI-ACS trigger 9191 触发时刻 2021-05-06T00:39:48.54Z（官方通告 GRB_TIME=2388.54 SOD；GCN 29947 同值）；bot 原值 「t0_basis=meta_trigger / t0 为 meta trigger-time（真实触发时刻）」已留底 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "DeLaunay+2022",
+      "url": "https://doi.org/10.3847/1538-4357/ac9d38",
+      "title": "Harvesting BAT-GUANO with NITRATES (Non-Imaging Transient Reconstruction and Temporal Search): Detecting and Localizing the Faintest Gamma-Ray Bursts with a Likelihood Framework",
+      "bibtex": "@ARTICLE{2022ApJ...941..169D,\n       author = {{DeLaunay}, James and {Tohuvavohu}, Aaron},\n        title = \"{Harvesting BAT-GUANO with NITRATES (Non-Imaging Transient Reconstruction and Temporal Search): Detecting and Localizing the Faintest Gamma-Ray Bursts with a Likelihood Framework}\",\n      journal = {\\apj},\n         year = 2022,\n        month = dec,\n       volume = {941},\n       number = {1},\n          eid = {169},\n        pages = {169},\n          doi = {10.3847/1538-4357/ac9d38},\narchivePrefix = {arXiv},\n       eprint = {2111.01769},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2022ApJ...941..169D},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Camisasca+2023",
+      "url": "https://doi.org/10.1051/0004-6361/202245657",
+      "title": "GRB minimum variability timescale with Insight-HXMT and Swift: Implications for progenitor models, dissipation physics, and GRB classifications",
+      "bibtex": "@ARTICLE{2023A&A...671A.112C,\n       author = {{Camisasca}, A.~E. and {Guidorzi}, C. and {Amati}, L. and {Frontera}, F. and {Song}, X.~Y. and {Xiao}, S. and {Xiong}, S.~L. and {Zhang}, S.~N. and {Margutti}, R. and {Kobayashi}, S. and {Mundell}, C.~G. and {Ge}, M.~Y. and {Gomboc}, A. and {Jia}, S.~M. and {Jordana-Mitjans}, N. and {Li}, C.~K. and {Li}, X.~B. and {Maccary}, R. and {Shrestha}, M. and {Xue}, W.~C. and {Zhang}, S.},\n        title = \"{GRB minimum variability timescale with Insight-HXMT and Swift: Implications for progenitor models, dissipation physics, and GRB classifications}\",\n      journal = {\\aap},\n         year = 2023,\n       volume = {671},\n          eid = {A112},\n        pages = {A112},\n          doi = {10.1051/0004-6361/202245657},\narchivePrefix = {arXiv},\n       eprint = {2301.01176},\n primaryClass = {astro-ph.HE}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
