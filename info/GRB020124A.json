@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB020124A",
-  "alias": [],
-  "ra": 143.283333,
-  "dec": -11.583333,
-  "T0": "2002-01-24T12:43:12Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 020124",
+    "H1896",
+    "HETE 1896"
+  ],
+  "ra": 143.21175,
+  "dec": -11.519722,
+  "T0": "2002-01-24T10:41:15.15Z",
+  "T0_ref": "GCN 1220（HETE FREGATE/WXM 触发通告原文：At 10:41:15.15 UTC (38475.15 s UT) on 24 January）；heasarc_grbcat trigger_time 2002-01-24T10:41:15.100Z 与 Hjorth+2003「2002 January 24.44531 UT」亚秒级互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "HETE-2",
@@ -12,16 +16,16 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 1251",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.43,
+  "pos_ref": "Hjorth+2003 (2003ApJ...597..699H)：红外余辉天体测量位置 RA=09h32m50.82s Dec=-11°31′11.0″ (J2000)，绝对天体测量 rms 0.43″（1200 dpi 版面实读；external/rssgrbag 目录位 143.21179167/-11.51972222=09h32m50.83s 与本值差 0.15″ 互证）",
+  "redshift_type": "spec",
+  "redshift_ref": "Hjorth+2003 (2003ApJ...597..699H)：FORS1 光谱吸收线系统 z=3.198±0.004",
+  "comment": "身份：HETE-2（FREGATE+WXM 触发，trigger 1896 / H1896）。GCN 1220 原文：At 10:41:15.15 UTC (38475.15 s UT) on 24 January, the HETE FREGATE and WXM instruments detected and localized a long GRB→T0；heasarc_grbcat trigger_time 2002-01-24T10:41:15.100Z（亚秒差 0.05 s，取触发仪器 GCN 值）、Hjorth+2003 正文「2002 January 24.44531 UT」互证。旧 T0=2002-01-24T12:43:12Z 系 bot ETL 误锚：12:43:12=Jan 24.53 UT 恰为 GCN 1219/1221 的 MSO 50-inch MACHO 模板观测历元（「observed ... at 2002 Jan 24.53 UT」），GCN 1378 的 RIKEN 观测起点 「started at 2002/1/24 12:43 UT (122 minutes after the burst)」亦证 12:43 非触发时刻；全表 time 已按新 T0 重算（time=mjd−T0）；38 保留行 time/mjd 按来源绝对时刻重建（窗口/coadd 行取中点），弃行中 GCN 1224/1452 三行保原文绝对 mjd、仅 time 平移重算，其余 9 行 bot 弃行无绝对锚、time 原值保留而 mjd 随新 T0 平移（δ=+7316.85 s）；本源无 X 射线 keV 行。定位：ra/dec 改用 Hjorth+2003 (2003ApJ...597..699H) §2.2 红外余辉天体测量位置 RA=09h32m50.82s Dec=-11°31′11.0″ (J2000)（=143.211750°；RA 秒值 50.82 经 1200 dpi 版面渲染实读核定，pdftotext 直提「50 982」系上标 s 伪影、论文并无 50.982，勿据直提文本换算；external/rssgrbag 目录位 143.21179167/-11.51972222=09h32m50.83s 与本值差 0.15″ 互证），绝对天体测量 rms 0.43″（Ks）→pos_error=0.43 arcsec、pos_error_confidence=1sigma（原文口径 rms）；旧值 143.283333,-11.583333 系 external/mpe_greiner 目录的 HETE X 射线位（09h33m08s -11°35′，误差 19′），原 pos_ref=GCN 1251 系错挂（该通告为 Henden 场星表，未给定位）；Berger+2002 JCAM 位 09:32:50.78 -11:31:10.6（原文口径 about 0.4″ in each coordinate）为较早发表值，备查（±0.74″ 系 GCN 1224 NOT 位 USNO-A2.0 误差，属另一口径，勿与 Berger 口径混用）。红移 z=3.198±0.004 为 Hjorth+2003 FORS1 光谱（Ly 吸收线系统）→redshift_type=spec。分类：GCN 1220 原文「a long GRB」；t90=78.6 s（7-400 keV，external/heasarc_grbcat normalized.jsonl grbcat_id 5375）→按目录 t90 判 lgrb（FREGATE 时标 ~70 s 互证）。alias 证据：「GRB 020124」为 GCN 1220-1452 各通告原文用名；「H1896」为 GCN 1220 原文用名（「The burst, H1896」）；「HETE 1896」为 GCN 1219/1223 原文用名。宿主：未探测（Berger+2002：OT 1.75″ 内 R≳29.5；GCN 1452 同），host_galaxy 不建立。星等系统推定：Berger+2002/Hjorth+2003 的光学/NIR 行经 Henden (GCN 1251) Landolt 场星或 Persson+1998 NIR 标准星定标→Vega；HST/STIS 行原文未声明 AB/Vega→mag_system 留空。银消改正：Berger+2002 Table 2/3 表注与 Hjorth+2003 Table 1 表注 d 均明言未做银消改正，各 GCN 全文检索无改正声明，VLA 射电行物理上不适用→lc 全表 Gext_corr=n。测光检索留证（2026-12-12）：仓内 gcn/archive 46,198 篇全文检索（020124/20020124/H1896/HETE 1896）命中 15 篇（1219、1220、1221、1223、1224、1225、1226、1227、1228、1236、1251、1343、1378、1389、1452）全部逐篇读取；external/rssgrbag 有 GRB 020124 目录条目（目录级：ra 143.21179167、dec −11.51972222、t90=41 s、EISO、11h R 流量等，无测光表→不入 lc）；external/grbsn_webtool 无该源；SciX/ADS 检索命中 Berger+2002 与 Hjorth+2003 两篇研究文献，VoR 均经 ADS link_gateway PUB_PDF 实取并通读（2002/2003 年 PDF 无印刷 DOI，以题名+刊卷页三元组核验身份）；GCN 1225（JCAM I 波段未探测、无数值）、GCN 1251（场星测光表、非 OT 测光）不入库；Dainotti+2024 机读目录表 OUP 补充材料被 Cloudflare 拦（arXiv PDF 与 e-print 源码包均无该表、VizieR 无 J/MNRAS/533/4023）→audit/unverified.tsv 登记，未据其取任何数值。lc 行级处置（50→56 行，行序保持、X 射线行 0）：12 行置 discard=y 原位保留（GCN 1343 六窗口的 bot 重复转录 4 行——其 time 列曾被误写为窗口时长秒数；RIKEN R~18.9@7330 s 无原始出处 1 行；grbLC RIKEN 重复 1 行；CrAO 重复 1 行；P60 无时刻锚点 1 行；grbLC R~18.5 错挂历元 1 行；GCN 1224 初值被 Hjorth+2003 VoR 取代 1 行；GCN 1452 初值被 Berger+2002 Table 3 取代 2 行），新增 VLA 8.46/22.5 GHz 射电 5 行与 HST 历元 2+3 合并行 1 行，其余 38 行按 GCN/VoR 原文重建时间轴与元数据。观测窗口/coadd 行的 time=窗口中点、time_err=半窗宽为约定口径（原文只给窗口起止），逐行见 comment。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "1sigma",
   "extra_data": {
     "params": {
       "grb_type": {
@@ -39,15 +43,20 @@
         "v": 18.7
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-12"
+    }
   },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution},\n       journal = {Monthly Notices of the Royal Astronomical Society},\n       year = {2024},\n       volume = {533},\n       doi = {10.1093/mnras/stae1484},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D/abstract},\n}",
       "name": "Dainotti+2024",
       "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "title": "An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution",
+      "url": "https://doi.org/10.1093/mnras/stae1484"
     },
     {
       "bibtex": "@ARTICLE{2019arXiv191209810M,\n       author = {P. Y. Minaev and A. S. Pozanenko},\n       title = {The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method},\n       journal = {arXiv e-prints},\n       year = {2020},\n       doi = {10.1093/mnras/stz3611},\n       eprint = {1912.09810},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract},\n}",
