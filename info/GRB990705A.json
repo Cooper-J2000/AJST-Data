@@ -1,27 +1,31 @@
 {
   "transient_id": "GRB990705A",
-  "alias": [],
-  "ra": 77.383333,
-  "dec": -72.15,
+  "alias": [
+    "GRB 990705",
+    "GRB990705",
+    "GRB 990705C"
+  ],
+  "ra": 77.4771667,
+  "dec": -72.1314167,
   "T0": "1999-07-05T16:01:25Z",
-  "T0_ref": null,
+  "T0_ref": "BeppoSAX/GRBM 触发 1999-07-05T16:01:25 UT：external/saxgrbmgrb（Frontera+2009 ApJS 180,192 目录）trigger_time=1999-07-05T16:01:25.000Z（目录精度 1 s，无亚秒可取）；heasarc_grbcat 本事件行 GRB 990705C（grbcat_id 4453，BeppoSAX）MJD 51364.667650463 同秒一致；Amati+2000（Science 290, 953）正文 triggered the GRBM on 5 July at 16:01:25 UT",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "BeppoSAX/WFC",
-  "redshift": 0.842,
+  "Trigger_Instrument": "BeppoSAX/GRBM+WFC",
+  "redshift": 0.8424,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.3,
+  "pos_ref": "Masetti+2000（A&A 354, 473; astro-ph/9912423）正文：OT alpha=5h09m54.52s delta=-72d07'53.1s J2000，1-sigma accuracy 0.3arcsec",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Le Floc'h+2002（ApJ 581, L81; DOI 10.1086/346072）：VLT/FORS2 宿主光谱 [OII] 3726/3729，z=0.8424±0.0002",
+  "comment": "定位：原库 ra/dec=77.383333/-72.15 为 BeppoSAX WFC 误差圆中心（BeppoSAX mail #99/16-17；external/saxgrbmgrb ra=77.38 dec=-72.15；mpe_greiner Error 6arcmin）。2026-12-11 按 §3.1 改用已发表文献 OT 天体测量位：RA=05h09m54.52s Dec=-72d07'53.1s（J2000）＝77.4771667/-72.1314167，1σ=0.3arcsec（Masetti+2000 A&A 354,473 正文 USNO-A1.0 astrometry；此前 GCN 382 初步值 05:09:54.5/-72:07:53、0.5arcsec）；原文只给 1-σ 天测精度、无 90% 包含半径声明，pos_error_confidence=1sigma 从原文。T0：BeppoSAX GRBM+WFC 触发 1999-07-05T16:01:25 UT（Amati+2000 Science 290,953 正文；GCN 384 亦记 GRBM+WFC trigger）；触发仪器目录 external/saxgrbmgrb（Frontera+2009）trigger_time=1999-07-05T16:01:25.000Z，全表精度 1 s、无亚秒，故维持整秒（§3.2 查表行『只差亚秒的 T0』不适用——无亚秒可取）；heasarc_grbcat GRB 990705C 行 MJD 51364.667650463＝16:01:25.000 同秒一致；同日 IPN 目录行 51364.667662037＝+1.0 s 系 ipngrb ECT 口径差，不构成 T0_offset（§3.2 目录换算口径差）。alias 证据：「GRB 990705」←GCN 376 原文用名；「GRB990705」←GCN 377 原文用名；「GRB 990705C」←heasarc_grbcat 官方目录名（BeppoSAX 行 grbcat_id 4453）。sub_tag=lgrb 依据：Minaev+2020 分类 type II（external/minaev2020，info.params.grb_type）；目录 t90：GRBM 32.0±1.4 s（saxgrbmgrb/Frontera+2009）、Konus T90=33.232±1.12 s（Tsvetkova+2017，external/konus_wind J/ApJ/850/161），两目录一致判长暴。红移链：Amati+2000 由 X 射线瞬态吸收边缘首得 z~0.86±0.17；Le Floc'h+2002 VLT/FORS2 宿主 [OII] 谱 z=0.8424±0.0002（采用，spec-host）；Savaglio+2009 表1 记 0.842。待决①：extra_data.params.t90_obs=1.897±0.183 s（src=heasarc_grbcat）实为 heasarc_grbcat 同名他事件 GRB 990705A（BATSE 短暴，grbcat_id 4451，ra=194.5 dec=+49.2，其 t90=1.897 s）之值——grbcat 中本事件名实为 GRB 990705C；params 为维护者只读管线产物，审核不就地改，请维护者迁正（本事件真值：GRBM t90=32.0±1.4 s、Konus T90=33.232±1.12 s）。测光检索（2026-12-11）：仓内 gcn/archive 全文检索「990705」命中 15 篇（376/377/381/382/383/384/1010/753/378/380/373/368/390/375/886 已逐篇读，其中含 OT 光学数值者为 377/381/1010）；external/rssgrbag 无 990705；external/grbsn_webtool 无 990705 事件目录；arXiv API 两拼写变体（GRB990705/GRB 990705）检索命中 11 篇（photometry 相关：astro-ph/9912423、astro-ph/0211250、astro-ph/0012318；其余为 X 射线谱/理论/中微子类）；Masetti+2000 表1 九个历元中八个 OT 历元已全部在 lc（本 PR 补正时间轴），Jul 10.401 三条星等为宿主/视场天体不入 lc；Kann+2005（astro-ph/0509466）Table 14 仅 3 行 NTT H 且与 Masetti+2000 全同；ADS/SciX 无 API token 未检（audit/unverified.tsv 通道级 search-limited 登记）；OpenAlex 匿名检索当日限流未得；GCN 376 ATCA 射电仅给 3 个视场源位置未给流量、GCN 753/1010 为宿主星等（迁 host_galaxy）→ 无新增未入库的有锚点 OT 测光；本 PR lc 18 行全部复核：11 行补正时间轴/误差/口径，7 行弃用（5 行重复、1 行视场天体、1 行宿主星等）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "1sigma",
   "extra_data": {
     "params": {
       "e_gamma": {
@@ -75,7 +79,12 @@
         "v": 0.028555917480998914
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [
     {
@@ -93,60 +102,11 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2000Sci...290..953A"
     },
     {
-      "bibtex": "@ARTICLE{2000astro.ph.11249L,\n       author = {{LVD Collaboration}},\n        title = \"{Upper limits to low energy antineutrino flux from GRB990705}\",\n      journal = {arXiv e-prints},\n     keywords = {Astrophysics},\n         year = 2000,\n        month = nov,\n          eid = {astro-ph/0011249},\n        pages = {astro-ph/0011249},\n          doi = {10.48550/arXiv.astro-ph/0011249},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0011249},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2000astro.ph.11249L},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Collaboration+2000",
-      "source": "bot",
-      "title": "Upper limits to low energy antineutrino flux from GRB990705",
-      "url": "https://ui.adsabs.harvard.edu/abs/2000astro.ph.11249L"
-    },
-    {
-      "bibtex": "@ARTICLE{2001A&A...366..573A,\n       author = {{Aglietta}, M. and {Alyea}, E.~D. and {Antonioli}, P. and {Badino}, G. and {Bari}, G. and {Basile}, M. and {Berezinsky}, V.~S. and {Bersani}, F. and {Bertaina}, M. and {Bertoni}, R. and {Bruni}, G. and {Romeo}, G. Cara and {Castagnoli}, C. and {Castellina}, A. and {Chiavassa}, A. and {Chinellato}, J.~A. and {Cifarelli}, L. and {Cindolo}, F. and {Contin}, A. and {Dadykin}, V.~L. and {Dos Santos}, L.~G. and {Enikeev}, R.~I. and {Fulgione}, W. and {Galeotti}, P. and {Ghia}, P.~L. and {Giusti}, P. and {Grianti}, F. and {Iacobucci}, G. and {Kemp}, E. and {Khalchukov}, F.~F. and {Korolkova}, E.~V. and {Korchaguin}, P.~V. and {Korchaguin}, V.~B. and {Kudryavtsev}, V.~A. and {Luvisetto}, M. and {Malguin}, A.~S. and {Massam}, T. and {Mengotti Silva}, N. and {Morello}, C. and {Nania}, R. and {Navarra}, G. and {Periale}, L. and {Pesci}, A. and {Picchi}, P. and {Pless}, I.~A. and {Ryasny}, V.~G. and {Ryazhskaya}, O.~G. and {Saavedra}, O. and {Saitoh}, K. and {Sartorelli}, G. and {Selvi}, M. and {Taborgna}, N. and {Takahashi}, N. and {Talochkin}, V.~P. and {Trinchero}, G.~C. and {Tsuji}, S. and {Turtelli}, A. and {Vallania}, P. and {Vernetto}, S. and {Vigorito}, C. and {Votano}, L. and {Wada}, T. and {Weinstein}, R. and {Widgoff}, M. and {Yakushev}, V.~F. and {Yamamoto}, I. and {Zatsepin}, G.~T. and {Zichichi}, A.},\n        title = \"{Upper limits to low energy bar nu$_{e}$ flux from GRB 990705}\",\n      journal = {\\aap},\n     keywords = {STARS: SUPERNOVAE, GAMMA RAY BURSTS},\n         year = 2001,\n        month = feb,\n       volume = {366},\n        pages = {573-577},\n          doi = {10.1051/0004-6361:20000233},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2001A&A...366..573A},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Aglietta+2001",
-      "source": "bot",
-      "title": "Upper limits to low energy bar nu$_e$ flux from GRB 990705",
-      "url": "https://ui.adsabs.harvard.edu/abs/2001A&A...366..573A"
-    },
-    {
-      "bibtex": "@ARTICLE{2001ApJ...556..471L,\n       author = {{Lazzati}, Davide and {Ghisellini}, Gabriele and {Amati}, Lorenzo and {Frontera}, Filippo and {Vietri}, Mario and {Stella}, Luigi},\n        title = \"{On the Absorption Feature in the Prompt X-Ray Spectrum of GRB 990705}\",\n      journal = {\\apj},\n     keywords = {Gamma Rays: Bursts, Line: Formation, Radiation Mechanisms: Nonthermal, Astrophysics},\n         year = 2001,\n        month = jul,\n       volume = {556},\n       number = {1},\n        pages = {471-478},\n          doi = {10.1086/321565},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0104062},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2001ApJ...556..471L},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Lazzati+2001",
-      "source": "bot",
-      "title": "On the Absorption Feature in the Prompt X-Ray Spectrum of GRB 990705",
-      "url": "https://ui.adsabs.harvard.edu/abs/2001ApJ...556..471L"
-    },
-    {
-      "bibtex": "@ARTICLE{2001MNRAS.325L..19L,\n       author = {{Lazzati}, Davide and {Perna}, Rosalba and {Ghisellini}, Gabriele},\n        title = \"{Time-dependent photoionization opacities in dense gamma-ray burst environments}\",\n      journal = {\\mnras},\n     keywords = {LINE: FORMATION, GAMMA-RAYS: BURSTS, X-RAYS: GENERAL, X-RAYS: ISM, Astrophysics},\n         year = 2001,\n        month = aug,\n       volume = {325},\n       number = {4},\n        pages = {L19-L23},\n          doi = {10.1046/j.1365-8711.2001.04735.x},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0106202},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2001MNRAS.325L..19L},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Lazzati+2001b",
-      "source": "bot",
-      "title": "Time-dependent photoionization opacities in dense gamma-ray burst environments",
-      "url": "https://ui.adsabs.harvard.edu/abs/2001MNRAS.325L..19L"
-    },
-    {
-      "bibtex": "@ARTICLE{2002ApJ...567..441B,\n       author = {{B{\\\"o}ttcher}, M. and {Fryer}, C.~L. and {Dermer}, C.~D.},\n        title = \"{Transient Absorption Features in Gamma-Ray Bursts and Their Implications for Gamma-Ray Burst Progenitors}\",\n      journal = {\\apj},\n     keywords = {Galaxies: Active, Gamma Rays: Bursts, Gamma Rays: Theory, Astrophysics},\n         year = 2002,\n        month = mar,\n       volume = {567},\n       number = {1},\n        pages = {441-446},\n          doi = {10.1086/338496},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0110625},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2002ApJ...567..441B},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Bottcher+2002",
-      "source": "bot",
-      "title": "Transient Absorption Features in Gamma-Ray Bursts and Their Implications for Gamma-Ray Burst Progenitors",
-      "url": "https://ui.adsabs.harvard.edu/abs/2002ApJ...567..441B"
-    },
-    {
       "bibtex": "@ARTICLE{2002ApJ...581L..81L,\n       author = {{Le Floc'h}, E. and {Duc}, P.-A. and {Mirabel}, I.~F. and {Sanders}, D.~B. and {Bosch}, G. and {Rodrigues}, I. and {Courvoisier}, T.~J.-L. and {Mereghetti}, S. and {Melnick}, J.},\n        title = \"{Very Large Telescope and Hubble Space Telescope Observations of the Host Galaxy of GRB 990705}\",\n      journal = {\\apjl},\n     keywords = {Galaxies: Individual: Alphanumeric: GRB 990705 Host, Galaxies: Spiral, Galaxies: Starburst, Gamma Rays: Bursts, Astrophysics},\n         year = 2002,\n        month = dec,\n       volume = {581},\n       number = {2},\n        pages = {L81-L84},\n          doi = {10.1086/346072},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0211250},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2002ApJ...581L..81L},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "LeFloc'h+2002",
       "source": "bot",
       "title": "Very Large Telescope and Hubble Space Telescope Observations of the Host Galaxy of GRB 990705",
       "url": "https://ui.adsabs.harvard.edu/abs/2002ApJ...581L..81L"
-    },
-    {
-      "bibtex": "@ARTICLE{2003A&A...401..593W,\n       author = {{Wang}, X.~Y. and {Dai}, Z.~G. and {Lu}, T.},\n        title = \"{Possible geometries of afterglow generation in the gamma-ray burst GRB 990705}\",\n      journal = {\\aap},\n     keywords = {gamma rays: bursts, line: formation, radiation mechanism: nonthermal, Astrophysics},\n         year = 2003,\n        month = apr,\n       volume = {401},\n        pages = {593-597},\n          doi = {10.1051/0004-6361:20030094},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0207439},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2003A&A...401..593W},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Wang+2003",
-      "source": "bot",
-      "title": "Possible geometries of afterglow generation in the gamma-ray burst GRB 990705",
-      "url": "https://ui.adsabs.harvard.edu/abs/2003A&A...401..593W"
-    },
-    {
-      "bibtex": "@ARTICLE{2003ApJ...586.1250B,\n       author = {{Berezhiani}, Z. and {Bombaci}, I. and {Drago}, A. and {Frontera}, F. and {Lavagno}, A.},\n        title = \"{Gamma-Ray Bursts from Delayed Collapse of Neutron Stars to Quark Matter Stars}\",\n      journal = {\\apj},\n     keywords = {Dense Matter, Equation of State, Gamma Rays: Bursts, Stars: Neutron, Astrophysics, High Energy Physics - Phenomenology, Nuclear Theory},\n         year = 2003,\n        month = apr,\n       volume = {586},\n       number = {2},\n        pages = {1250-1253},\n          doi = {10.1086/367756},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0209257},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2003ApJ...586.1250B},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Berezhiani+2003",
-      "source": "bot",
-      "title": "Gamma-Ray Bursts from Delayed Collapse of Neutron Stars to Quark Matter Stars",
-      "url": "https://ui.adsabs.harvard.edu/abs/2003ApJ...586.1250B"
     },
     {
       "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
@@ -163,15 +123,29 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract"
     },
     {
-      "bibtex": "@ARTICLE{2021ApJ...908...83T,\n       author = {A. Tsvetkova and D. Frederiks and D. Svinkin and R. Aptekar and T. L. Cline and S. Golenetskii and K. Hurley and A. Lysenko and A. Ridnaia and M. Ulanov},\n       title = {The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT},\n       journal = {ApJ 908 83 (2021)},\n       year = {2021},\n       doi = {10.3847/1538-4357/abd569},\n       eprint = {2012.14849},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract},\n}",
-      "name": "Tsvetkova+2021",
-      "source": "bot",
-      "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
-      "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+      "name": "Tsvetkova+2017",
+      "title": "The Konus-Wind Catalog of Gamma-Ray Bursts with Known Redshifts. I. Bursts Detected in the Triggered Mode",
+      "url": "https://doi.org/10.3847/1538-4357/aa96af",
+      "bibtex": "@ARTICLE{2017ApJ...850..161T,\n       author = {{Tsvetkova}, A. and {Frederiks}, D. and {Golenetskii}, S. and {Lysenko}, A. and {Oleynik}, P. and {Pal'shin}, V. and {Svinkin}, D. and {Ulanov}, O. and {Cline}, T. and {Hurley}, K. and {Aptekar}, R.},\n        title = \"{The Konus-Wind Catalog of Gamma-Ray Bursts with Known Redshifts. I. Bursts Detected in the Triggered Mode}\",\n      journal = {\\apj},\n         year = 2017,\n       volume = {850},\n        pages = {161},\n          doi = {10.3847/1538-4357/aa96af},\narchivePrefix = {arXiv},\n       eprint = {1710.08746},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2017ApJ...850..161T},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Savaglio+2009",
+      "title": "The Galaxy Population Hosting Gamma-Ray Bursts",
+      "url": "https://doi.org/10.1088/0004-637X/691/1/182",
+      "bibtex": "@ARTICLE{2009ApJ...691..182S,\n       author = {{Savaglio}, S. and {Glazebrook}, K. and {Le Borgne}, D.},\n        title = \"{The Galaxy Population Hosting Gamma-Ray Bursts}\",\n      journal = {\\apj},\n         year = 2009,\n       volume = {691},\n        pages = {182},\n          doi = {10.1088/0004-637X/691/1/182},\narchivePrefix = {arXiv},\n       eprint = {0803.2718},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2009ApJ...691..182S},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Kann+2005",
+      "title": "A catalog of optical/near-infrared data on GRB afterglows in the pre-Swift era. I. Light curve information",
+      "url": "https://arxiv.org/abs/astro-ph/0509466",
+      "bibtex": "@ARTICLE{2005astro.ph..9466K,\n       author = {{Kann}, D.~A. and {Zeh}, A. and {Klose}, S.},\n        title = \"{A catalog of optical/near-infrared data on GRB afterglows in the pre-Swift era. I. Light curve information}\",\n      journal = {arXiv e-prints},\n         year = 2005,\n       eprint = {astro-ph/0509466},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2005astro.ph..9466K},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
-    "comment": "Savaglio+2009: GRB type in Table 1: long. Table 2 is pseudophotometry in AB magnitudes, corrected for Galactic extinction; it is not a complete list of all original observed photometry. No host coordinates, redshift uncertainty, or redshift method are reported in Tables 1-2.\nSavaglio+2009: Source access: arXiv v3 Table 1–2 TeX was used after the IOP VoR/MRT route was blocked; this is a documented substitution.\nMerged-field decision: redshift, error, and type taken as one tuple from Savaglio+2009 according to the recency/method priority rule.",
+    "comment": "Savaglio+2009: GRB type in Table 1: long. Table 2 is pseudophotometry in AB magnitudes, corrected for Galactic extinction; it is not a complete list of all original observed photometry. No host coordinates, redshift uncertainty, or redshift method are reported in Tables 1-2.\nSavaglio+2009: Source access: arXiv v3 Table 1–2 TeX was used after the IOP VoR/MRT route was blocked; this is a documented substitution.\nMerged-field decision: redshift, error, and type taken as one tuple from Savaglio+2009 according to the recency/method priority rule.\n2026-12-11 audit (PR #1680): redshift updated to 0.8424+/-0.0002 per the final published value (Le Floc'h+2002, VLT/FORS2 host [OII] spectrum, spec-host; Amati+2000 first derived z~0.86+/-0.17 from the prompt X-ray absorption edge). Host photometry appended (aperture/source per entry): V=22.8+/-0.2 (GCN 753, HST/STIS 50CCD clear, 2arcsec aperture, foreground stars subtracted, ~387 d after burst; mag_sys unstated in GCN); Rc=22.2+/-0.1 (GCN 1010, VLT UT1/FORS1 12x540s coadd 2000-12-20~28, 2arcsec aperture; GCN text notes (galactic extinction A(R)=0.2), recorded as extinction-corrected); M_AB(CL)=22.45+/-0.10 and M_AB(LP)=22.0+/-0.1 (Le Floc'h+2002, STIS 50CCD/F28X50LP, dereddened with E(B-V)=0.12 Galactic+LMC per Dutra+2001, AB); V=23.8+/-0.2 (Masetti+2000 Table 1, Jul 10.401 VLT UT1/FORS1 6x5min deep image: extended object at the OT position, authors suggest it may be the host; Table 1 footnote 1: magnitudes NOT corrected for interstellar absorption). The same table also lists a pointlike object 23.99+/-0.07 (likely unrelated to the OT per authors) and an integrated magnitude 23.14+/-0.15 of the two; not entered into host photometry.",
     "photometry": [
       {
         "band": "V",
@@ -190,9 +164,52 @@
         "mag_sys": "AB",
         "source": "Savaglio et al. 2009, Table 2",
         "upperlimit": false
+      },
+      {
+        "band": "V",
+        "gext_corr": false,
+        "mag": 22.8,
+        "mag_err": 0.2,
+        "source": "GCN 753 (Holland+2000): HST/STIS 50CCD clear, 2arcsec aperture, foreground stars subtracted, ~387 d after burst; mag_sys unstated in GCN",
+        "upperlimit": false
+      },
+      {
+        "band": "Rc",
+        "gext_corr": true,
+        "mag": 22.2,
+        "mag_err": 0.1,
+        "source": "GCN 1010 (Saracco+2001): VLT UT1/FORS1 12x540s coadd 2000-12-20~28, 2arcsec aperture; GCN text: (galactic extinction A(R)=0.2), mag_sys unstated",
+        "upperlimit": false
+      },
+      {
+        "band": "STIS-CL",
+        "gext_corr": true,
+        "mag": 22.45,
+        "mag_err": 0.1,
+        "mag_sys": "AB",
+        "source": "Le Floc'h+2002: HST/STIS 50CCD (pivot 5835A), 2arcsec aperture, dereddened E(B-V)=0.12 Galactic+LMC (Dutra+2001), 2000-07-25",
+        "upperlimit": false
+      },
+      {
+        "band": "STIS-LP",
+        "gext_corr": true,
+        "mag": 22.0,
+        "mag_err": 0.1,
+        "mag_sys": "AB",
+        "source": "Le Floc'h+2002: HST/STIS F28X50LP (pivot 7208A), 2arcsec aperture, dereddened E(B-V)=0.12 Galactic+LMC (Dutra+2001), 2000-08-25",
+        "upperlimit": false
+      },
+      {
+        "band": "V",
+        "gext_corr": false,
+        "mag": 23.8,
+        "mag_err": 0.2,
+        "mag_sys": "Vega",
+        "source": "Masetti+2000 Table 1 (Jul 10.401, VLT UT1/FORS1 6x5min): extended object at OT position, authors suggest possibly the host; footnote 1: not corrected for interstellar absorption",
+        "upperlimit": false
       }
     ],
-    "redshift": 0.842,
-    "source": "Savaglio+2009"
+    "redshift": 0.8424,
+    "source": "Savaglio+2009; LeFloc'h+2002"
   }
 }
