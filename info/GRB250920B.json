@@ -1,28 +1,41 @@
 {
   "transient_id": "GRB250920B",
-  "alias": [],
-  "ra": 187.31697,
-  "dec": 47.83732,
-  "T0": "2025-09-20T00:00:00Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 250920B",
+    "bn250920366",
+    "BAT 1351008"
+  ],
+  "ra": 187.31688,
+  "dec": 47.8375,
+  "T0": "2025-09-20T08:46:30.58Z",
+  "T0_ref": "触发仪器 Swift 飞行通告（Swift-BAT GRB Position notice，trigger 1351008）亚秒值：GRB_TIME=31590.58 SOD=08:46:30.58 UT（MPE 通告存档页 mpe.mpg.de/~jcg/grb250920B.html 实取，2026-12-13）；GCN 41898 ①级正文整秒 08:46:30 UT 与 swiftgrbba 快照 trigger_time=2025-09-20T08:46:30.000Z 同值（整秒截断）；external/swift_bat 快照无该触发条目（覆盖至 250605A）。Fermi/GBM 亦触发：2025-09-20T08:46:26.161Z（external/fermi_gbm bn250920366 trigger_time=780050791.161292 MET；GCN 41919 同值 08:46:26.16 UT），与 BAT 差 4.4 s（整秒级矛盾），按提示词 §3.2/§3.8「多触发仪器矛盾有 Swift 取 Swift」Trigger_Instrument 记 Swift/BAT、T0 取 BAT 值。GCN 41898 内部算术互证：XRT 08:48:01.1 UT 开始观测=触发后 90.6 s，与 08:46:30.58 自洽",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 2.2,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 1.9,
-  "pos_ref": "GCN 41910",
-  "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
-  "sub_tag": [],
+  "pos_ref": "GCN 41910（Swift-XRT enhanced：XRT-UVOT 对准 + USNO-B1 场源匹配；187.31688, +47.83750，1.9″ 90% 包含半径；external/swift_xrt_live 快照同值）",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 41915（UVOT UV 光栅谱 Lyα 宽吸收证认，noisy spectrum 初步结果）",
+  "comment": "身份：Fermi/GBM 与 Swift/BAT 双触发同一爆发（GBM trigger 780050791.161292 / bn250920366；BAT trigger=1351008），Swift-XRT/UVOT、SVOM/C-GFT 等后续定位与测光一致，无混淆源。T0 旧值 2025-09-20T00:00:00Z 为触发日午夜占位（bot ETL『当日 UTC 秒数』时标家族：全表 time 原为当日 UTC 秒数、mjd=午夜+秒数，t0_basis=meta_trigger 抽取残留，Issue #84 家族；原 t0_note 称『真实触发时刻』与实际不符），2026-12-13 审核改锚至 BAT 触发 08:46:30.58Z 并逐行修正起点/中点语义，见 lc 各行 comment 与 PR 说明。触发时刻备查：GBM 08:46:26.161（external/fermi_gbm bn250920366；GCN 41897 飞行通告 31586.16 SOD）；Konus-Wind T0=31587.304 s UT=08:46:27.304（GCN 41942）；Glowbug 自适应窗 onset 08:46:28.344（GCN 41937）；MASTER 反算 08:46:31（GCN 41901）。爆发起点早于 BAT 触发：Konus 光变『starts at ~T0−3.0 s』（其 T0=08:46:27.304 → ≈08:46:24.3 UT，GCN 41942，相对 BAT 约 −6.3 s），Glowbug onset 相对 BAT 约 −2.2 s——起测时刻随仪器灵敏度弥散、无唯一值，故不写 T0_offset（见 PR 待决②）。定位：旧 ra/dec=187.31697, 47.83732 系 GCN 41915 UVOT 预定位（0.42″ 90%），原导入误配 GCN 41910 的 1.9″ XRT enhanced 误差与 pos_ref；现按定位优先级②改用 Swift-XRT enhanced 位 187.31688, +47.83750（GCN 41910，1.9″ 90% 包含半径；UVOT 0.42″ 预定位留此备查）；已发表文献的光学对应体天体测量位置暂未检索到（检索证据见 PR 说明与 audit/unverified.tsv search-limited 行）。红移：z≈2.2，UVOT UV 光栅谱 Lyα 宽吸收证认（GCN 41915，noisy grism spectrum，初步）；mpe_greiner 快照 params.redshift 同记 2.2。sub_tag=lgrb 按目录 t90 判：t90=127.747±0.362 s（external/fermi_gbm bn250920366，50-300 keV；GCN 41919 同给 ~127.7 s）；Swift/BAT T90=128.44±1.00 s（GCN 41923，15-350 keV）互证（AstroSat CZTI 累积 T90=7.5 s 仅反映强峰段，GCN 41977，不影响分类）。alias 出处：「GRB 250920B」=GCN 41897/41898 原文用名；「bn250920366」=external/fermi_gbm name_alt 目录名（GCN 41897 trigger 名 250920366）；「BAT 1351008」=GCN 41898 原文 trigger=1351008（Swift/BAT 官方触发号，先例 GRB130427A alias「BAT 554620」）。Gext_corr 22 行全 n：UVOT（GCN 41915 原文明示 not corrected，E(B−V)=0.011）、C-GFT（GCN 41908 明示 not corrected for dust extinction）、FTW（GCN 41914 明示）、Kitab（GCN 41931 明示）、CrAO（GCN 41953 明示）、SAO RAS（GCN 41948 明示）、AbAO（GCN 41958 明示）均原文声明未做银消改正；Asiago（GCN 41932）、WINTER（GCN 41946）、MASTER（GCN 41901）全文核读无改正声明。测光检索（2026-12-13）：仓内 gcn/archive 46,198 篇全文检索（GRB250920B/250920/eventId）命中 53 篇，其中本源 19 篇（41897/41898/41901/41908/41909/41910/41914/41915/41919/41923/41931/41932/41937/41942/41946/41948/41953/41958/41977）逐篇读取；external 快照 rssgrbag/grbsn_webtool/swift_bat/konus_wind/heasarc_grbcat/uvot_grb 均无本源记录，mpe_greiner 有源表（z=2.2，无触发时刻），swift_xrt_live 有 enhanced 位，swiftgrbba 有整秒触发与 UVOT 星等表；外部：arXiv API all:\"250920B\" 与 abs:\"250920B\" 均 0 命中，ADS/SciX API 无 token（HTTP 401 实测，登记 audit/unverified.tsv search-limited，不得据此断言无文献），Web 检索未见专文（仅 GCN 与 MPE 汇总页，已实取核对）；GCN 41914 声明 i、J 同测检出但未给数值、GCN 41953 称取得 R,V 序列但表仅 R——均无数值不入库；本 PR 补 10 行（UVOT 7 + MASTER 2 + Kitab 1）、改 12 行",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "原 t0_note『t0 为 meta trigger-time（真实触发时刻）』系 bot 抽取残留：原 T0=2025-09-20T00:00:00Z 实为触发日午夜占位，全表 time 为当日 UTC 秒数（Issue #84 家族）。2026-12-13 审核改锚 T0=2025-09-20T08:46:30.58Z（Swift/BAT 飞行通告亚秒值，依据见 T0_ref 与 comment）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [],
   "host_galaxy": null
