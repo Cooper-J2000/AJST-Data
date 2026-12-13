@@ -1,29 +1,62 @@
 {
   "transient_id": "GRB180204A",
-  "alias": [],
-  "ra": 330.13359,
-  "dec": 30.83807,
+  "alias": [
+    "GRB 180204A",
+    "BAT 808483",
+    "GRB180204109",
+    "GRB 180204AS"
+  ],
+  "ra": 330.13329,
+  "dec": 30.83785,
   "T0": "2018-02-04T02:36:16.941560Z",
-  "T0_ref": null,
+  "T0_ref": "Swift/BAT 目录 trigger 808483 trigger_time=2018-02-04T02:36:16.941560Z（external/swift_bat）；GCN 22375",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 1.4,
   "pos_ref": "GCN 22377",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "定位更正：审核采用 Swift-XRT enhanced 位（GCN 22377：RA,Dec=330.13329、+30.83785，1.4 arcsec（radius、90% confidence），pos_error_confidence=90 按原文置信口径填写）；原库 ra/dec=330.13359、30.83807 实为 GCN 22375 的 XRT 初始定位（3.8 arcsec、90%），原库 pos_error/pos_ref 却挂 1.4 arcsec/GCN 22377，坐标与误差错配，本次统一取 GCN 22377 值，旧坐标留此备查。文献检索未见光学/NIR/射电对应体发表坐标（UVOT/MITSuME/AMI 对本源均只有上限：GCN 22375/22379/22399/22422；GCN 22379 指出 enhanced XRT 位与一颗 GSC 星位置一致、未必是余辉），故维持 XRT enhanced 位（定位优先级②级）。T0=2018-02-04T02:36:16.941560Z 与触发仪器 Swift/BAT 官方目录 trigger 808483 的 trigger_time（external/swift_bat 快照）逐位一致、未改；备查：Fermi/GBM 目录 trigger_time=2018-02-04T02:36:16.926Z（trigger 539404581/180204109，GCN 22378 通告给 02:36:16.93）、Konus-Wind 触发（GCN 22385 原文 triggered）T0=9372.902 s UT，较 BAT 早约 4.04 s，多仪器触发时刻互异按 Swift 优先（§3.2/§3.8）。短暴判据：t90=1.164±0.117 s（15-350 keV，Swift/BAT 目录 external/swift_bat），按目录 t90 判 sgrb；互证：GCN 22380 T90=1.16±0.12 s 且 lag 分析称 consistent with those of a short GRB、GCN 22378 T90≈1.2 s、GCN 22385 明言 short-duration、external/mpe_greiner short_grb=true。别名出处：GRB 180204A ← GCN 22375 原文用名；BAT 808483 ← external/swift_bat name_alt；GRB180204109 ← external/fermi_gbm 目录 trigger_name（GCN 22378 原文触发号 180204109）；GRB 180204AS ← external/mpe_greiner 目录 name_alt（其 short 标记形）。测光检索留证（2026-12-11）：仓内 gcn/archive（46,198 篇）全文检索 180204A/808483/180204109/180204_T09372 命中 9 篇（22375、22376、22377、22378、22379、22380、22385、22399、22422）并逐篇通读；含测光数值者仅 22375/22379（UVOT 上限）、22399（MITSuME 上限）、22422（AMI 射电上限）共 17 行、均已在库；external/rssgrbag（140 行/74 源）与 external/grbsn_webtool（63 事件）无本源记录；ADS/SciX API 无凭据实测 HTTP 401（已登记 audit/unverified.tsv search-limited 行、不得据此断言无文献），改用 Web 检索并实取 arXiv 全文核查命中文献 3 篇：Li+2021（ApJS 252,16；本源仅 T90=1.164 s 与主峰时变拟合、无余辉测光）、Ogino+2024（PASJ 76,365；仅脚注列名）、Lu+2024（ApJ 961,45；样本表仅 T90/坐标、红移 n/a）——三篇均无新测光可补；TNS 不适用（GRB 类源、无光学对应体故无 AT 名）；GCN 官网与仓内 archive 为同一语料（9 篇已穷尽）；UKSSDC xrt_products/00808483 页面实测在线可达、无 UVOT 上限数据。结论：无更多有明确时间锚点的测光可入库，本次补 0 行、仅对既有 17 行修正时间锚与口径（详见各行 comment）。",
+  "sub_tag": [
+    "sgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Li+2021",
+      "url": "https://doi.org/10.3847/1538-4365/abd3fd",
+      "title": "Temporal Properties of Precursors, Main Peaks, and Extended Emissions of Short GRBs in the Third Swift/BAT GRB Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Ogino+2024",
+      "url": "https://doi.org/10.1093/pasj/psae018",
+      "title": "Peak energy-isotropic luminosity correlation and jet opening angle evolution in Swift-BAT short GRBs with soft-tail emission",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Lu+2024",
+      "url": "https://doi.org/10.3847/1538-4357/ad09dd",
+      "title": "Searching for Associations Between Short Gamma-ray Bursts and Fast Radio Bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
