@@ -1,28 +1,38 @@
 {
   "transient_id": "GRB251206A",
-  "alias": [],
+  "alias": [
+    "GRB 251206A",
+    "GRB251206.86"
+  ],
   "ra": 1.843,
   "dec": -4.404,
-  "T0": "2025-12-07T11:31:36Z",
-  "T0_ref": null,
+  "T0": "2025-12-06T20:48:20.92Z",
+  "T0_ref": "GCN 43031",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "SVOM",
+  "Trigger_Instrument": "SVOM/ECLAIRs",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": "GCN 43031",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 654.0,
+  "pos_ref": "GCN 43031（ECLAIRs 离线定位，90% C.L. 10.9′，含 6′ 系统误差）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "身份：SVOM/ECLAIRs 离线检索暴（GCN 43031 v2，事件名 GRB 251206A）。T0 处置：bot 旧值 2025-12-07T11:31:36Z 实为 MASTER-Tunka 对 SVOM 实时通告误差框的观测起点（GCN 43023 原文 started inspect ... at 2025-12-07 11:31:36 UT，即通告触发后 53742 s），属观测窗口起点误置 T0 家族（Issue #84），已弃。新 T0=2025-12-06T20:48:20.92Z 取触发仪器 SVOM/ECLAIRs 官方通告原文（GCN 43031：starting at 2025-12-06T20:48:20.92 UTC (T0)），亚秒为触发仪器自报、非自行补位；SVOM 无 external/ 目录快照（mpe_greiner 快照该源 trigger_time=null），按①级通告原值入库。SVOM 实时通告 Trignum 1765053354（MASTER 库载 Trigger time 2025-12-06 20:35:54 UT、20h01m18.62s/−04d30m48.6s r=1°）与离线 T0 相差 746.92 s、位置相距约 61°，两者非同一锚点（PR 待决①），不写 T0_offset。定位：维持 ECLAIRs 离线定位 1.843/−4.404（00h07m22.32s/−04d24m16.85s），补 pos_error=654″（原文 90% C.L. 10.9′，其中含 6′ 系统误差 quadrature 合成）；无已发表光学/NIR 对应体定位（COLIBRI 仅上限、MASTER 指向另址），不适用对应体优先级；来源明确给出置信水平故 pos_error_confidence=90。Trigger_Instrument 由 bot 值 SVOM 细化为 SVOM/ECLAIRs（旧值备查）。红移：无任何来源报告（GCN/MPE/arXiv 均无）。分类：ECLAIRs 光变 asymmetric double-peaked ... lasting around 20 s（GCN 43031）为描述性陈述、无正式 T90 与研究文章分类，sub_tag 留空待决（PR 待决③）。alias：GRB 251206A 为 GCN 43031/43051 原文用名；GRB251206.86 为 GCN 43023 MASTER 原文用名（SVOM 实时通告日期-小数形）。测光检索（2026-12-13）：仓内 gcn/archive 46,198 篇全文检索命中 3 篇（43023 MASTER 上限、43031 SVOM 检测、43051 COLIBRI 上限；无 X 射线通告、无其他测光）；external/rssgrbag、grbsn_webtool、uvot_grb 无该源记录，mpe_greiner 仅目录参数（trigger_time=null）；GCN 站在线检索与 web 搜索未见 43051 之后的新通告；ADS/SciX 无 API 凭据（api.scixplorer.org POST /search 返回 202 空响应，search-limited，已登记 audit/unverified.tsv）、arXiv API 检索 251206A 命中 0 条、TNS 站 403 不可达——以上不得据此得出「该源无文献/无测光」结论。本 PR 补 1 行（MASTER-Tunka C 上限，因指向不覆盖权威误差圆置 discard=y，见行注）、修订 2 行（COLIBRI r/z 上限：time 随新 T0 平移 151224→204219.08 s、补 time_err=3180 s、Gext_corr 维持 n）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gcn_circular",
+    "t0_note": "T0 取 SVOM/ECLAIRs 官方通告（GCN 43031 v2）原文触发时刻 2025-12-06T20:48:20.92 UTC；bot 原值 2025-12-07T11:31:36Z 为 MASTER 观测起点误置，原值留于 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [],
   "host_galaxy": null
