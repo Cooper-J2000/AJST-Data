@@ -1,29 +1,48 @@
 {
   "transient_id": "GRB160412A",
-  "alias": [],
-  "ra": 33.0482,
-  "dec": -67.6266,
-  "T0": "2016-04-12T23:11:00Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "alias": [
+    "GRB 160412A",
+    "BAT 682522"
+  ],
+  "ra": 33.04586,
+  "dec": -67.62664,
+  "T0": "2016-04-12T04:23:54.702760Z",
+  "T0_ref": "GCN 19298 原文 'At 04:23:54 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 160412A (trigger=682522)'；Swift/BAT 官方目录 trigger_time=2016-04-12T04:23:54.702760（external/swift_bat 快照，summary_general.txt 行 GRB160412A；swiftgrbba 快照 trigger_time=2016-04-12T04:23:54.000Z 交叉一致）",
+  "T0_offset": -10.0,
+  "T0_offset_ref": "GCN 19301（Swift-BAT refined analysis）原文 'The mask-weighted light curves shows several overlapping peaks starting at ~T-10 sec'——触发前已有辐射取负、原文约值；swift_bat 目录 summary_burst_durations.txt T100_start=-4.308 s（PL, 15-350 keV）备查（与 GCN 约值差 5.692 s，PR 说明报告）；纯元数据不改写时间轴",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 1.8,
-  "pos_ref": "GCN 19299",
+  "pos_ref": "GCN 19299 Enhanced Swift-XRT position 原文 RA,Dec=33.04586,-67.62664（1.8 arcsec, radius, 90% confidence）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "定位改判：原 ra/dec=33.0482/-67.6266 为 GCN 19298 XRT 初定位（4.7 arcsec, radius, 90% containment），与原 pos_ref=GCN 19299/pos_error=1.8 不自洽——按 §3.1 取 GCN 19299 Enhanced Swift-XRT position 原文 RA,Dec=33.04586,-67.62664（1.8 arcsec, radius, 90% confidence），pos_error_confidence=90 原文声明；无已发表光学对应体（GROND/UVOT 均仅上限），XRT enhanced 即最高可用优先级；swiftgrbba 快照 xrt_ra/xrt_dec=33.04571/-67.62683 （1.6 arcsec）为同管线后续更新值备查。T0 改判：旧值 2016-04-12T23:11:00Z 实为 GROND 观测起点（GCN 19314 原文 'Observations started at 23:11 UT on 2016-04-12'；bot ETL 观测窗口起点当 T0，Issue #84 家族；原 extra_data t0_basis='meta_trigger'/t0_note='t0 为 meta trigger-time（真实触发时刻）' 与旧值均已失真，原值留本 comment 备查）；新 T0=触发仪器 Swift/BAT 官方目录亚秒值 2016-04-12T04:23:54.702760Z（external/swift_bat 快照 trigger_time=2016-04-12T04:23:54.702760，trigger 682522；GCN 19298 原文 'At 04:23:54 UT … (trigger=682522)' 整秒一致、差 0.702760 s <1 s，按维护者裁定直接取目录亚秒；swiftgrbba 快照 trigger_time=2016-04-12T04:23:54.000Z 交叉一致；GCN/原文观测窗口起点等一律不作 T0）；新旧 T0 差 67625.297240 s。lc 全表重算（行数 7→16；X 射线 keV 行 0 行，未动未增）：原 7 行 GROND（GCN19314）的 time=12240 s 系把原文 'mid-time 023:35 UT' 误读为次日 02:35 UT（起点 23:11+12240 s）、mjd 亦锚于该误读（04-13T02:35）；现 mid 取 2016-04-12T23:35:00 UT——判据：起点 23:11 UT =18.8 h post-trigger 与触发 04:23:54 UT 自洽；VoR Greiner+2024（A&A 691, A158）Table 4 该暴行 GROND-Start 0412-23:11:20 UT、Δt=67646 s；airmass 实算 23:35→2.26 与原文 2.3 合、02:35→4.77 排除——time=69065.297240 s、time_err=Exp/2（36 min g'r'i'z'/37 min JHK）、mjd 整体平移 −10800 s；新增 9 行 Swift/UVOT 上限（GCN 19308 表，T_start/T_stop 秒列相对 BAT 触发，time=窗口中点（含 −0.702760 s 亚秒平移）、time_err=半窗宽）。sub_tag=lgrb 判据：t90=31.6±4.0 s（GCN 19301 Swift-BAT refined analysis，15-350 keV）、目录 external/swift_bat t90=32.18±3.93 s（15-350 keV），均≫2 s，VoR Greiner+2024 Table 4 分类 L，按 t90 判 lgrb。红移无实测值：null（GCN 19303 报 XRT 吸收柱 2.6(+1.3,−1.0)e21 cm⁻² 显著超银河前向值 4.4e20，仅提示高吸收/可能高红移，不作 z 依据）。alias 证据：'GRB 160412A'（GCN 19298 原文用名）；'BAT 682522'（Swift/BAT 官方目录 name_alt/Trig_ID，external/swift_bat 快照）。测光检索（2026-12-11）：仓内 gcn/archive 全文检索 '160412' 命中 6 篇（19298 检测通告、19299 增强位、19301 BAT 精化、19303 XRT 精化、19308 UVOT 上限表、19314 GROND 上限表；后 2 篇含可用光学/IR 上限 → 19308 新增 9 行、19314 修复 7 行）；external/rssgrbag lightcurve.jsonl 140 行 0 命中；external/grbsn_webtool/SourceData 63 事件 0 命中；external/uvot_grb 626 源 0 命中；external/fermi_gbm、fermi_lat、konus_wind、batse 0 命中（单一触发仪器 Swift/BAT）；ADS/SciX API 无 token（通道受限已登记 audit/unverified.tsv search-limited 行），改经 web 检索+arXiv 核读：无该暴专文；Greiner+2024 （A&A 691, A158; DOI 10.1051/0004-6361/202449659; arXiv:2410.14441）Table 4 该暴行已核（aanda.org full_html 403 DataDome 反爬，arXiv HTML 全文核读；全文 '160412' 仅 Table 4 一见、Table 2 个源注记不含该暴；CDS J/A+A/691/A158 tablea2 于 vizier.cfa.harvard.edu 504、china-vo 镜像超时，未取得——该表为探测暴 GROND 光变，160412A 非探测不受影响）；web 命中的 Zhao+2019（ApJ 883, 97）等均为 XRT 参数转引，无新光学/IR 测光。GCN 19314 原文 'H > 29.6 mag' 照录（J/Ks≈19.7–20.2 背景下疑为笔误，未见勘误，不臆改）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog_trigger_time",
+    "t0_note": "T0=BAT 触发时刻（external/swift_bat trigger_time=2016-04-12T04:23:54.702760Z，trigger 682522）；原 bot t0_basis='meta_trigger'/t0_note='t0 为 meta trigger-time（真实触发时刻）' 所配 T0=2016-04-12T23:11:00Z 实为 GROND 观测起点（GCN 19314），已失真，本次改写，原值留 info.comment 备查",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND gamma-ray burst sample. I. Overview and statistics",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
