@@ -1,28 +1,40 @@
 {
   "transient_id": "GRB210912A",
-  "alias": [],
-  "ra": 129.89292,
-  "dec": 79.22153,
-  "T0": "2021-09-12T11:01:11Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 210912A",
+    "BAT 1072990"
+  ],
+  "ra": 129.8899,
+  "dec": 79.22148,
+  "T0": "2021-09-12T11:01:11.549600Z",
+  "T0_ref": "触发仪器 Swift/BAT 官方目录快照 external/swift_bat trigger_time=2021-09-12T11:01:11.549600Z（trigger 1072990，name=GRB 210912A）；GCN 30820（Swift/BAT 团队）整秒 At 11:01:11 UT 互证，GCN 30820 XRT 起观测 11:02:04.1 UT=触发后 52.6 s 反算 11:01:11.5 与目录亚秒一致；external/swiftgrbba 快照 trigger_time=2021-09-12T11:01:11.000Z（BA 目录整秒口径）备查。按 §3.2「只差亚秒的 T0 直接改进 T0」照录目录亚秒值，不写 T0_offset",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 2.6,
-  "pos_ref": "GCN 30830",
+  "pos_ref": "GCN 30830（Swift-XRT enhanced，astrometrically corrected：RA,Dec=129.88990,+79.22148，2.6 arcsec radius 90% containment）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核 2026-12-11，Rusty-Harpoon@Zcode(A)，PR #1678。[身份] Swift/BAT trigger 1072990，2021-09-12T11:01:11 UT（GCN 30820）；同日 GRB 210912B 为另一事件（Fermi/GBM bn210912522，2021-09-12T12:31:34.292Z，external/fermi_gbm；GCN 30821 命中为该事件，已划界）；OT 由 BOOTES-5/JGT（GCN 30823，其暴名笔误由 GCN 30844 更正 210219A→210912A，不涉数值）、Mondy AZT-33IK（GCN 30825）、Swift/UVOT（GCN 30832）、CAHA 2.2m（GCN 30834）、Tautenburg（GCN 30837）、LBT（GCN 30861）多站确认衰减。[T0] 原 2021-09-12T11:01:11Z（bot 整秒）改触发仪器目录亚秒 2021-09-12T11:01:11.549600Z（external/swift_bat，δ=+0.5496 s；依据见 T0_ref）；bot ETL 时标家族逐项排查通过（同日另一事件 GRB 210912B 触发 12:31:34.292Z，不吻合）；lc 全表 time 不动、mjd:=T0_new+time（整体平移 δ；本源 lc 无 band 含 keV 的行=0 行）。[定位] 原 ra=129.89292,dec=79.22153 系 GCN 30823 BOOTES-5 OT 位（原文 RA 08:39:34.30 Dec +79:13:17.5，未标误差），而 pos_error=2.6″/pos_ref=GCN 30830 系 XRT enhanced 口径，坐标与误差原不一致；无已发表文献对应体天测量位（检索见下），按 §3.1 优先级②统一取 XRT enhanced 位 ra=129.88990,dec=+79.22148（GCN 30830，2.6 arcsec radius 90% containment，pos_error_confidence=90）；备查：UVOT OT 位 129.89280,+79.22141（0.47″ radius 90%，GCN 30832）；BOOTES-5 旧值 129.89292,+79.22153 备查；Pan-STARRS 宿主候选 RA=129.89171813,Dec=+79.22157927（g'=23.19±0.23, r'=23.09±0.36, i'=22.48±0.13, z'=22.43±0.25，Y 波段未探测；GCN 30829 仅 candidates 性质，未确立宿主，host_galaxy 不建立）。[分类] t90=20.696±3.605 s（15-350 keV，external/swift_bat 目录快照）；GCN 30839（BAT refined）T90=28.35±14.34 s（15-350 keV）互证，swiftgrbba 快照 t90=28.35 s（15-150 keV）同；按目录 t90 判 lgrb（均远大于 2 s 界）。[测光检索留证] 2026-12-11：仓内 gcn/archive 46,198 篇全文检索（210912/1072990 两式）命中 20 篇，其中属本源 13 篇（30820/30823/30824/30825/30829/30830/30832/30833/30834/30837/30839/30844/30861）逐篇读取；external/rssgrbag 0 行、external/grbsn_webtool 0 事件、external/uvot_grb 0、external/swiftgrbba 命中 1 条（其 uvot_mag=White=18.73/U=19.56/B>18.3/UVW2>18.8 与 GCN 30832 逐值一致）；arXiv 全文检索（GRB210912A/GRB 210912A/210912A 三式）0 命中，对照式 GRB 210905A 命中 3 篇证通道有效；ADS/SciX API 无凭据 HTTP 401（audit/unverified.tsv 已登记 search-limited，不据此断言无文献）；TNS 无该源条目（13 篇 GCN 均 GRB/OT 语境，无 AT/SN 命名）。[入库处置] 原 4 行逐行核对并修正 bot 时间语义（§3.2 中点口径）：GCN30825 两行 time 6997→8737 s（bot 取曝光起点 12:57:48−T0；原表 Exp=29×120 s，中点=起点+1740 s，与原表 t−T0(mid)=0.10112 d 8736.8 s 自洽）、time_err=1740 s；GCN30834 行 time 32603→32813 s（起点 20:04:34+210 s；原文另给 0.38146 d=32958.1 s 与之差 145.1 s 不自洽，取 start+半曝口径并如实记录矛盾）；GCN30861 行 time=433129 s 本即原文 midtime（2021-09-17 11:20 UT），补 time_err=300 s；四行 mjd 均按新 T0 重算并署名 Rusty-Harpoon@Zcode(A)。新增 12 行：UVOT 5 行（GCN 30832 表，white/u 探测、b/v/w2 3σ 上限；time=窗口中点、time_err=半窗宽；UVOT photometric system（原文引 Breeveld+2011）→Vega；原文明确未做银消改正 E(B-V)=0.027→Gext_corr=n；原文 w2 按 uvot-uvw2 记录）；MASTER 4 行（GCN 30824 上限表，Tmid−T0 明确；Filter C=clear 无滤光片→band=G；前 3 行站名原文截断记 MASTER，与 Kislovodsk 行区别；原文未声明系统；无银消改正声明→n）；Tautenburg 3 行（GCN 30837，Sloan r AB 星等 Pan-STARRS 定标；原文只给 midtime 19:33/22:17/02:36 UT（hh:mm 解读）未给曝光时长→time_err 留空）。未入库：GCN 30823 BOOTES-5 R=18.5（30×1 s coadd 无时间锚点，按 §3.3 历史点规则不入库，仅此备查）；GCN 30820/30833 XRT 数据（X 射线暂不审核）；GCN 30829 宿主候选星等（静态宿主测光，非瞬变体）。银消改正检索：7 篇涉 OT 测光通告（30823/30824/30825/30832/30834/30837/30861，另 30829 宿主候选与 30820 Swift 初报全文一并查）均无银消改正声明，全部行 Gext_corr=n。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [],
   "host_galaxy": null
