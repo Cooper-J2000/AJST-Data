@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB140927A",
-  "alias": [],
-  "ra": 291.802,
-  "dec": -65.4,
-  "T0": "2014-09-27T05:15:11Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 140927A",
+    "BAT 613775"
+  ],
+  "ra": 291.79158,
+  "dec": -65.39357,
+  "T0": "2014-09-27T05:15:11.388280Z",
+  "T0_ref": "GCN 16842（Swift/BAT trigger 613775：At 05:15:11 UT the Swift Burst Alert Telescope triggered and located GRB 140927A）；亚秒按 §3.2 查表行「只差亚秒的 T0 → 直接改进 T0、不写 T0_offset」取触发仪器目录值：external/swift_bat（Lien+2016 在线版快照，获取 2026-07-21）trigger 613775 trigger_time MET=433487723.968 = 2014-09-27T05:15:11.388280Z，δ=+0.388280 s（原 bot 值整秒）；GCN 16843/16844/16845/16846 同链整秒一致",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +19,32 @@
   "pos_ref": "GCN 16843",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-13，Rusty-Harpoon@Zcode(A)，PR #1808。定位：原 ra=291.802, dec=-65.400 为 Swift/BAT 地面位（GCN 16845，2.2′ 90%），而 pos_error=1.8″ 系 XRT enhanced 口径（GCN 16843），坐标与误差口径原不一致；现按 §3.1 优先级②统一取 XRT enhanced 位 RA=291.79158, Dec=-65.39357（radius 1.8″，GCN 16843 原文 90% confidence → pos_error_confidence=90）；备查：BAT onboard 291.845,-65.388（3′，GCN 16842）、XRT 初位 291.79216,-65.39285（3.6″ 90%，GCN 16842）、BAT ground 291.802,-65.400（2.2′ 90%，GCN 16845）。误差圈内亮星备查：GCN 16846 报 DSS 源 291.79237,-65.39323（距 XRT enhanced 位 1.7″，UVOT 首 1e4 s 无伸长/衰减，OT 被其淹没）；Chrimes+2018 Table 1 候选体 291.7922,-65.3932（距 1.64″，p_chance=7.45e-4）且 Table 7 分类为恒星（Type S）、Table A1 巡天 SED APASS g=14.49±0.02/r=14.09±0.03、2MASS J=13.06±0.03/H=12.76±0.03/K=12.74±0.03、WISE W1=12.64±0.02（AB，原文未做银消改；巡天测光无时间锚点，不入库）；Greiner+2024 注 7：r′=14.1/J=13.0 mag 星 PSF 充满整个 1.7″ XRT 误差圈，GROND 测光由该星噪声主导、未给数值上限。T0：原值 2014-09-27T05:15:11Z（整秒）；按 §3.2 查表行「只差亚秒的 T0 → 直接改进 T0、不写 T0_offset」取触发仪器目录亚秒值 2014-09-27T05:15:11.388280Z（external/swift_bat，trigger 613775，trigger_time MET=433487723.968），δ=+0.388280 s；GCN 16842 整秒 05:15:11 UT 一致；lc 全表 15 行按 §3.8「保 time、重算 mjd:=新T0+time」平移 δ（XRT Burst Analyser 行本以 BAT 触发为纪元），X 射线行仅动 mjd、source 恒空，行数行序不变。sub_tag=lgrb：t90=6.26±1.43 s（GCN 16845，15-350 keV；external/swift_bat 目录 t90=6.256±1.426034 s），按目录 t90 判 lgrb。其他物理量备查：fluence=2.7±0.5×10^-7 erg/cm^2（15-150 keV，90%，GCN 16845）；1-s 峰光子流量 0.9±0.2 ph/cm^2/s（自 T+7.70 s 起，15-150 keV，GCN 16845）；BAT 时谱指数 1.82±0.30（GCN 16845）；XRT 衰减指数 α=0.76±0.05、PC 谱光子指数 1.79(+0.25/−0.23)、总柱密度 1.6(+1.0/−0.8)×10^21 cm^-2（GCN 16844）；GCN 16842 初报柱密度超出 4(+3.21/−2.72)×10^21 cm^-2、Galactic N_H=7.56×10^20 cm^-2（Willingale+2013）；无红移测量。alias：「GRB 140927A」← GCN 16842 subject 原文用名；「BAT 613775」← external/swift_bat name_alt 官方目录名。银消口径：UVOT 行原文明示未做银消改正（No correction has been made for the expected extinction corresponding to E(B-V) of 0.08，GCN 16842）→ Gext_corr=n；X 射线行银消改正物理上不适用 → n（沿用原值）。测光检索（2026-12-13）：仓内 gcn/archive 全文检索（GRB 140927A / 140927 / trigger 613775，archive 覆盖至 GCN 46319）命中 5 篇（16842–16846）逐篇读取，仅 GCN 16842 含光学值（UVOT u 3σ 上限 ~19.2 mag，已入库并按曝光中点口径改算）；external/rssgrbag、grbsn_webtool、uvot_grb、konus_wind、fermi_gbm、fermi_lat、batse、swift_grb、heasarc_grbcat 无该源记录；swiftgrbba/swift_bat/swift_xrt_live/mpe_greiner 仅目录参数无测光；Web 检索 + arXiv 实读命中 Greiner+2024（GROND 于 T0+662 s 起 09-27 05:26:13 UT 观测 4 OB，未发 GCN，亮星污染无数值上限 → 0 行入库）与 Chrimes+2018（候选体=恒星，巡天 SED 无时间锚 → 0 行入库）；ADS/SciX API 无凭据（HTTP 401，2026-12-13 实测）→ search-limited 已登记 audit/unverified.tsv，不据此下「无文献/无测光」结论；综上可入库测光仅 UVOT 1 行，本 PR 新增 0 行、修改 1 行 + 全表 mjd 平移。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
+  },
+  "articles": [
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND gamma-ray burst sample. I. Overview and statistics",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Chrimes+2018",
+      "url": "https://doi.org/10.1093/mnras/sty1043",
+      "title": "Investigating a population of infrared-bright gamma-ray burst host galaxies",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
