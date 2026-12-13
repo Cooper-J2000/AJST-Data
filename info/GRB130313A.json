@@ -1,13 +1,16 @@
 {
   "transient_id": "GRB130313A",
-  "alias": [],
-  "ra": 236.423,
-  "dec": -0.362,
-  "T0": "2013-03-13T16:08:56Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 130313A",
+    "BAT 550906"
+  ],
+  "ra": 236.41004,
+  "dec": -0.36897,
+  "T0": "2013-03-13T16:08:11.057240Z",
+  "T0_ref": "external/swift_bat trigger 550906 trigger_time=2013-03-13T16:08:11.057240Z（Swift/BAT 官方目录；GCN 14293/14296 整秒 16:08:11 UT 一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
@@ -16,18 +19,36 @@
   "pos_ref": "GCN 14300",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "T0 修正：原值 2013-03-13T16:08:56Z 为 bot ETL 错锚（＝GCN 14294 MASTER-II Blagoveschensk 指向时刻 16:08:56.268 UT 的截断；原 extra_data.t0_basis=meta_trigger、原 t0_note「t0 为 meta trigger-time（真实触发时刻）」不可信，Issue #68 家族），改取触发仪器 Swift/BAT 官方目录值 2013-03-13T16:08:11.057240Z（external/swift_bat trigger 550906；GCN 14293/14296 整秒 16:08:11 UT 一致），δ=T0新−T0旧=−44.94276 s；lc 全表 42 行 time/mjd 按 mjd=T0+time 重算（TNG 行 mjd=56365.2314 为原文 mean time，保 mjd 反推 time；全表无 band 含 keV 行）。定位修正：原 ra/dec=236.423/−0.362 为 BAT on-board 位（GCN 14293，3′，90% containment），改 XRT refined 位 ra/dec=236.41004/−0.36897（GCN 14300，4.8″ radius、原文 90% confidence -> pos_error_confidence=90；pos_error=4.8″ 与 pos_ref 不变）；X 射线余辉已由 GCN 14305 确认变暗，XRT 位为现有最高优先级定位；GTC r=26.3±0.4 候选源 S1（15:45:38.45 −00:22:03.5 ±0.5″，GCN 14302）位于 XRT 位边缘、原文自述关联待定且 TNG 未检测（GCN 14307），未达 §3.1 光学对应体改位门槛，保留 XRT 位。红移：未测（无通告/文献值）。sub_tag=sgrb 依据：t90=0.26±0.09 s（15-350 keV，Swift-BAT refined analysis，GCN 14296；Swift-BAT 目录 t90=0.172±0.036 s，external/swift_bat），按目录 t90 判 sgrb；GCN 14306 谱滞后 9.2(+11.5/−7.7) ms（15-25/50-100 keV）亦归 short burst 且无扩展发射证据；Greiner+2024 allgrbs L/S=S、Burns+2016 表 3 列为 BAT SGRB，互证一致。alias：「GRB 130313A」＝GCN 14293 原文用名（Swift 官方名）；「BAT 550906」＝external/swift_bat name_alt（trigger 550906）。X 射线：Swift/XRT 探测并确认余辉（GCN 14297/14300/14305；Fong+2015 表 6 Fx<0.013 μJy @2.1e3 s），按审核范围暂不入库、未动。测光检索（2026-12-11）：仓内 gcn/archive 全文命中 20 篇（19 篇本暴通告，其中 14 篇含光学/射电测光或上限；GCN 14289 实为 GRB 130310A 通告、正文误写 130313A——其引用 GCN 14282-14285/14288 均为 130310A、观测历元 March 12.4 UT，属原文笔误）；external/rssgrbag 0（74 源无本暴）、external/grbsn_webtool 0；external/swift_bat/swiftgrbba 快照触发参数与 UVOT 限值同 GCN 14314/14296 一致、uvot_grb 快照无本暴（覆盖止于 2010-12）；GCN 站（gcn.nasa.gov）核对命中同一 20 篇；ADS/SciX API 无凭据 401（search-limited，登记 audit/unverified.tsv）、arXiv 全文检索「GRB 130313A」/「130313A」均 0 命中、TNS API 403 无凭据（本暴无 TNS 名，未入库 TNS 行）；文献级卡核对：Fong+2015（VoR IOP HTML 实取：表 8 VLA 0.77 d 5.8 GHz <60 μJy This work＝GCN 14318 同团组同观测转引，表 7 13.4 h TNG r 1800 s <0.44 μJy＝GCN 14307 转引，均按 §3.4 保留 GCN 原发行，线索卡 audit/leads/GRB130313A.md 已删）、Greiner+2024（A&A VoR 403；arXiv v1 L522 + CDS J/A+A/691/A158 tablea2 row 86 双路逐值核对一致，表 2 GROND mid 14.50 h 七波段上限入库）、Burns+2016（表 3 Earth-occulted，无测光数值）、Volnova+2021（表 II 纯 GCN 转引，无增量）。共补 21 行（MASTER 2、CASANDRA-3 3、UVOT 9、GROND 7），弃用 GCN 14293 UVOT FC 行 1 行（被 GCN 14314 white_FC 精化值取代）。",
   "sub_tag": [
     "sgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog",
+    "t0_note": "T0＝触发仪器 Swift/BAT 官方目录 trigger_time（external/swift_bat trigger 550906＝2013-03-13T16:08:11.057240Z）；原 bot 值 2013-03-13T16:08:56Z 系 GCN 14294 MASTER-II Blagoveschensk 指向时刻（16:08:56.268 UT）截断，已废弃（详见 comment）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Fong+2015",
+      "url": "https://doi.org/10.1088/0004-637X/815/2/102",
+      "title": "A Decade of Short-Duration Gamma-Ray Burst Broadband Afterglows: Energetics, Circumburst Densities, and Jet Opening Angles",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND GRB sample: I. Overview and Statistics",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
