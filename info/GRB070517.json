@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB070517",
-  "alias": [],
-  "ra": 277.556,
-  "dec": -62.305,
-  "T0": "2007-05-17T11:20:58Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 070517",
+    "GRB070517",
+    "BAT 279494",
+    "Swift 279494"
+  ],
+  "ra": 277.62133333,
+  "dec": -62.29741667,
+  "T0": "2007-05-17T11:20:58.391320Z",
+  "T0_ref": "Swift/BAT 触发时刻：GCN 6411（At 11:20:58 UT, trigger=279494）；亚秒取触发仪器官方目录 external/swift_bat 的 trigger_time=2007-05-17T11:20:58.391320Z（HEASARC swift_grb 快照同值互证），按 §3.2「只差亚秒直接改进 T0」处理、不写 T0_offset",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +17,23 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 114.0,
-  "pos_ref": "GCN 6413",
+  "pos_error": 0.75,
+  "pos_ref": "GCN 6420（Fox+2007 光学候选体天体测量位 18:30:29.12, −62:17:50.7，原文 <0.75″/每坐标）；Rossi+2012 (A&A 545, A77) §4.9 认证该候选体为 GRB 070517 光学余辉",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。审核 2026-12-12，Rusty-Harpoon@Zcode(A)，PR #1742。T0：原 2007-05-17T11:20:58Z 为整秒，改为触发仪器官方目录亚秒值 2007-05-17T11:20:58.391320Z（external/swift_bat，δ=+0.391320 s；GCN 6411 通告 11:20:58 UT 互证），全表 time 不动、mjd:=新T0+time；X 射线 keV 行只动 mjd、source 恒空；bot ETL 时标家族排查通过（T0 非同日他事件触发）。定位：原 ra=277.556, dec=-62.305（pos_error=114″）为 swiftgrbba/SGA 目录快照位（bot 导入；原 pos_ref 记 GCN 6413 与该通告 BAT 地面位 277.603/-62.297 不符，错挂备查），现按 §3.1 优先级①取 GCN 6420 光学候选体位 ra=277.62133333, dec=-62.29741667（18:30:29.12, −62:17:50.7，原文 <0.75″/每坐标、未标置信水平故 pos_error_confidence 留空），Rossi+2012 (A&A 545, A77) §4.9 经 VLT/FORS1 晚期图像比对（r′=22.1 源已消失）认证其为光学余辉；备查：GCN 6414 XRT 精化位 277.6207/-62.2977（3.7″, 90%）、external/swift_xrt_live（Evans+2009 XRT catalog）277.620685/-62.297502（3.6″ Err90）、GCN 6413 BAT 地面位 277.603/-62.297（1.9′, 90%）、GCN 6411 BAT onboard 277.579/-62.333（3′, 90%）。红移：无（Rossi+2012 §4.9 明确未能认定可靠宿主候选，仅 object A 概率候选 p=0.04–0.10，不建 host_galaxy）。sub_tag=lgrb：external/swift_bat 目录 t90=7.824±1.635 s（15-350 keV，按目录 t90 判 lgrb）；并列 GCN 6413 T90=9.0±1 s、Rossi+2012 引 T90=7.6 s（HEASARC Swift 表）。alias 出处：GRB 070517（GCN 6411 原文用名）、GRB070517（GCN 6414 原文用名）、BAT 279494（external/swift_bat name_alt）、Swift 279494（external/swift_grb name_alt）。BAT 量值备查（GCN 6413，90% c.l.）：fluence 2.6±0.4e-7 erg/cm2（15-150 keV）、1-s 峰光子流 0.8±0.2 ph/cm2/s（T+1.65 s）；E(B−V)=0.15（GCN 6411）。测光检索留证（2026-12-12）：仓内 gcn/archive 全文命中 5 篇（GCN 6411/6412/6413/6414/6420）均已通读，6412（Mt John 1-m，burst 后 2.7 h）无数值上限不入库；external/rssgrbag、external/grbsn_webtool 无该源/事件；ADS/SciX（scixplorer API）「GRB 070517」+「GRB070517」共命中 8 条＝5 GCN＋GCN Report 56.1/56.2＋Rossi+2012（Swift 总结报告，无测光表）＋Rossi+2012；Rossi+2012 VoR（A&A 545 A77）被 A&A DataDome 反爬 403 不可得，以 arXiv:1202.1434v4 表 1/2/3/A.4 替代核对（audit/unverified.tsv 已登记），新增 2 行 VLT 晚期上限（FORS1 R_AB>26.6@2008-04-10、ISAAC K_AB>23.4@2008-08-05，余辉位置 3σ 深限，表注 Observed magnitudes 未做银消改正→Gext_corr=n）；GCN 6420 三行按两个候选体拆分注释（r′/i′=余辉，i′~24.5 行经 Rossi+2012 认证为持久星系源置 discard=y）。多目标文献已留文献级卡 audit/leads/papers/rossi2012.md（17 个库内样本暴）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-12"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2012A&A...545A..77R,\n       author = {{Rossi}, A. and {Klose}, S. and {Ferrero}, P. and {Greiner}, J. and {Arnold}, L.~A. and {Gonsalves}, E. and {Hartmann}, D.~H. and {Updike}, A.~C. and {Kann}, D.~A. and {Kr{\\\"u}hler}, T. and {Palazzi}, E. and {Savaglio}, S. and {Schulze}, S. and {Afonso}, P.~M.~J. and {Amati}, L. and {Castro-Tirado}, A.~J. and {Clemens}, C. and {Filgas}, R. and {Gorosabel}, J. and {Hunt}, L.~K. and {K{\\\"u}pc{\\\"u} Yolda{\\textcommabelow s}}, A. and {Masetti}, N. and {Nardini}, M. and {Nicuesa Guelbenzu}, A. and {Olivares}, F.~E. and {Pian}, E. and {Rau}, A. and {Schady}, P. and {Schmidl}, S. and {Yolda{\\textcommabelow s}}, A. and {de Ugarte Postigo}, A.},\n        title = \"{A deep search for the host galaxies of gamma-ray bursts with no detected optical afterglow}\",\n      journal = {\\aap},\n     keywords = {gamma-ray burst: general, galaxies: high-redshift, Astrophysics - Cosmology and Nongalactic Astrophysics, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2012,\n        month = sep,\n       volume = {545},\n          eid = {A77},\n        pages = {A77},\n          doi = {10.1051/0004-6361/201117201},\narchivePrefix = {arXiv},\n       eprint = {1202.1434},\n primaryClass = {astro-ph.CO},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2012A&A...545A..77R},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
