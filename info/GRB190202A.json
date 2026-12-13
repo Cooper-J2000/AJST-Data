@@ -1,13 +1,18 @@
 {
   "transient_id": "GRB190202A",
-  "alias": [],
-  "ra": 166.50262,
-  "dec": 9.37683,
-  "T0": "2019-02-02T01:39:26Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 190202A",
+    "GRB190202069",
+    "bn190202069",
+    "GRB 190202.069"
+  ],
+  "ra": 166.50234,
+  "dec": 9.37689,
+  "T0": "2019-02-02T01:39:30.355340Z",
+  "T0_ref": "GCN 23830（Swift-BAT 触发 887217，原文「At 01:39:30 UT, the Swift Burst Alert Telescope (BAT) triggered」）；亚秒取触发仪器官方 Swift/BAT 目录 Trig_time_UTC=2019-02-02T01:39:30.355340（external/swift_bat，MET 570764392.704）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
@@ -16,16 +21,42 @@
   "pos_ref": "GCN 23832",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "身份：GRB 190202A＝Swift BAT trigger 887217（GCN 23830），同暴多仪器探测：Fermi/GBM trigger 570764371/bn190202069（GCN 23838）、AGILE（GCN 23835）、AstroSat CZTI（GCN 23875）；无红移测量（Qu+2025 将其归入无红移 Swift LGRB 样本表，redshift 保持 null）。T0 改锚（§3.2/§3.8，bot ETL 时标家族·触发仪器错取）：旧值 2019-02-02T01:39:26Z 系 bot 误取 Fermi/GBM 触发的整秒截断（GBM 触发 01:39:26.21 UT，GCN 23838 原文；external/fermi_gbm trigger_time=2019-02-02T01:39:26.210Z），而触发仪器为 Swift/BAT；新值=Swift/BAT 触发 2019-02-02T01:39:30.355340（external/swift_bat trigger 887217，MET 570764392.704，Trig_time_UTC 全值；GCN 23830 原文「At 01:39:30 UT」整秒一致；external/agile_mcal trigger_time=2019-02-02T01:39:30Z 同值佐证），δ=T0_new−T0_old=+4.355340 s；仅就 T0 改锚而言全表 mjd 不动、time 平移 −4.355340 s（§3.8 路径②）；另按 §3.2/§3.8 将 9 行起点/窗口改取中点并把 White 行改取 GCN 23834 仪器团队表值（中点），该 10 行绝对时刻相应移至中点、其余 10 行绝对时刻不变，逐行 comment 注明；本源无 X 射线行（全表无 keV band）；亚秒与锚定差错按约不写 T0_offset。定位（§3.1）：旧值 ra=166.50262, dec=9.37683 系 GCN 23830 UVOT FC 坐标与 GCN 23832 误差的混配（0.74″ 90%，留此备查）→ 新值取 Swift-XRT enhanced（GCN 23832）：RA,Dec=166.50234,+9.37689，误差 1.7 arcsec（radius, 90% confidence，原文标注→pos_error_confidence=90）；备查：UVOT 初位（GCN 23834）166.50261/9.37687（0.42″, 90%）、BAT 地面位（GCN 23836）166.506/9.393 （1.9′, 90%）。分类：sub_tag=lgrb——AGILE GCN 23835 与 AstroSat CZTI GCN 23875 原文均称 「long GRB」，Curtin+2023（ApJ 954,154）Table 2 列 LGRB（该文按 T90 判类），Swift/BAT 目录 t90=16.0±5.3 s（15-350 keV，external/swift_bat）、GBM 目录 t90=18.4±1.1 s（50-300 keV，external/fermi_gbm），均>2 s，按目录 t90 判 lgrb。alias：GRB 190202A（GCN 23830 subject 原文用名）；GRB190202069/bn190202069/GRB 190202.069（external/fermi_gbm name_alt 官方目录形态，GCN 23838 trigger 190202069）。测光检索（2026-12-11）：仓内 gcn/archive 全文检索「190202A/887217」命中 20 篇（GCN 23830–23881，全读；新增 UVOT v/b/u/w1 4 行，White 行改取 GCN 23834 仪器团队表值）；external/rssgrbag（140 行/74 源）、external/grbsn_webtool（63 事件）无本源记录；SciX 全文检索 full:\"190202A\" 命中 26 条＝20 GCN＋Qu+2025（MNRAS L 样本表无测光，证 lgrb/无红移）＋Steeghs+2022（GOTO 文献转引 GCN 23833 无新值）＋Curtin+2023（ApJ 954,154 VoR Table 2：+30.99 ks 处 <3 Jy 400-800 MHz 99% CL 10 ms 爆发限，单位/时长口径不合本库 lc 语义→交待决不入库）＋Mathurin 2020 AAS 会议摘要（无表）＋3 条 PHAEDRA 历史底片目录误命中；Rhodes+2026 在线 AMI-LA 目录实取 1 行 15.5 GHz 上限（+3.109 d，0.165 mJy，2026-12-11 downloads-data CSV）已入库；TNS 不适用（GRB 命名源）。共补 5 行（lc 15→20 行）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog_trigger",
+    "t0_note": "T0=Swift/BAT 触发（external/swift_bat trigger 887217 Trig_time_UTC=2019-02-02T01:39:30.355340）；旧 bot 值 2019-02-02T01:39:26Z 系 GBM 触发整秒截断（GCN 23838），δ=+4.355340 s，lc 全表 time 已随新 T0 重算、mjd 不动",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Curtin+2023",
+      "url": "https://doi.org/10.3847/1538-4357/ace52f",
+      "title": "Limits on Fast Radio Burst-like Counterparts to Gamma-Ray Bursts Using CHIME/FRB",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Rhodes+2026",
+      "url": "https://arxiv.org/abs/2608.13697",
+      "title": "The second Arcminute Microkelvin Imager - Large Array Gamma-ray burst radio afterglow catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Qu+2025",
+      "url": "https://doi.org/10.1093/mnrasl/slaf022",
+      "title": "Pieces of evidence for multiple progenitors of Swift long gamma-ray bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
