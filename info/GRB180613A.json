@@ -1,28 +1,40 @@
 {
   "transient_id": "GRB180613A",
-  "alias": [],
-  "ra": 211.52004,
-  "dec": -43.07158,
-  "T0": "2018-06-13T22:51:00Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 180613A",
+    "BAT 840853"
+  ],
+  "ra": 211.52057,
+  "dec": -43.07237,
+  "T0": "2018-06-13T15:36:18.900460Z",
+  "T0_ref": "external/swift_bat 目录 trigger_time=2018-06-13T15:36:18.900460Z（Swift/BAT trigger #840853，image trigger）；GCN 22769 整秒 15:36:18 UT、MPE 源页 NOTICE GRB_TIME 56178.90 SOD=15:36:18.90 UT 一致；external/swiftgrbba 快照 2018-06-13T15:36:18.000Z 整秒互证；按 §3.2 只差亚秒以触发仪器目录亚秒为准，直接改进 T0、不写 T0_offset",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 2.0,
-  "pos_ref": "GCN 22771",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 4.9,
+  "pos_ref": "GCN 22773（Swift-XRT enhanced 位：615 s PC 数据 + 1 UVOT 图对 USNO-B1 对齐，4.9 arcsec radius, 90% confidence）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核 2026-12-14，Rusty-Harpoon@Zcode(A)，claim PR #1816（batch 43）。定位（§3.1）：原值 ra=211.52004, dec=-43.07158 系 GCN 22769 XRT ground 位（uncertainty 3.7″, radius, 90% containment），而原 pos_error=2.0″ 系 GCN 22771 enhanced 口径，坐标与误差原不配套；现改为 GCN 22773 enhanced Swift-XRT 位 RA(J2000)=211.52057, Dec(J2000)=-43.07237（uncertainty 4.9″, radius, 90% confidence → pos_error_confidence=90），旧值留此备查；备查：GCN 22771 prompt enhanced 位 211.5204, -43.0722（2.0″ 90%，UKSSDC sper 页现值一致）；GCN 22769 XRT ground 位 211.52004, -43.07158（3.7″ 90%）；external/swiftgrbba 快照 BA 页 xrt 位 211.52067, -43.07206（4.7″）；UKSSDC xrt_positions 页 _uvseq 行 14h 06m 05.17s, -43° 04′ 20.0″（7.2″）（2026-12-13 取数）；GCN 22775 HAWKI 光学对应体位 14:06:04.89, -43:04:19.6（±0.5″，来源未标注置信水平）为当前最精对应体位、系 GCN 通告级未入期刊文献，§3.1① 不可用故不入字段。T0（§3.2）：原值 2018-06-13T22:51:00Z 系 GCN 22775 HAWKI 观测起点（原文 starting on June 13, 2018, at 22:51 UT (7.25 hours after the burst)，Issue #84 家族·观测窗口起点被误作触发时刻；原 extra_data t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」不可信，一并废止、原值留此备查）；现取触发仪器 Swift/BAT 目录亚秒值 2018-06-13T15:36:18.900460Z（§3.2 只差亚秒直接改进 T0、不写 T0_offset），全表 time/mjd 按新 T0 重算（GCN 原文窗口/曝光时刻重导，整体平移 δ=−26081.09954 s 后按各原文口径取中点，mjd=T0+time 逐行 7 位小数）；本源 lc 无 X 射线 keV 行（k=0）。T90=50.8±8.4 s（15–350 keV，GCN 22776；external/swift_bat 目录 t90=50.816±8.360 s 一致），按目录 t90 判 lgrb；GCN 22776 呈现在 T+25~80 s 的弱发射系 BAT reboot 后 LTD 抬高的 image trigger 特性，无真实爆发时刻相对触发 >1 s 的偏移证据 → T0_offset 留空。触发仪器对表：external/fermi_gbm、konus_wind、fermi_lat 快照均无本源触发（无多仪器 T0 矛盾）；external/swift_bat 快照 2018-06-13 仅本触发（GRB 180614A=841548、2018-06-14T19:16:13.646380Z，相距 27.7 h 无混同）。红移：无（GCN 全库 12 篇及外部检索均无 z，redshift 三键留空）。宿主：GCN 22772 候选 Gaia DR1/2 6109389046377848320（G=19.748、视差 0.98±0.62 mas）疑前景星，GCN 22775 判 likely a foreground star → 按 §3.10 不建 host_galaxy。alias：「GRB 180613A」系 GCN 22769 subject/eventId 原文用名；「BAT 840853」系 external/swift_bat name_alt 官方目录名。lc 逐行核对（9 行 → 19 行，无 X 射线 keV 行）：GCN 22775 初步 J=22.86±0.25（2MASS 定标）被 GCN 22820 修订值取代（reference 改指含修订值的 GCN 22820，原值留证于行注）并补 H/Ks 两行；GROND r′=23.1±0.1 判明为 GCN 22777 Source #1 场源（距余辉位 ~4.3″、GROND 原文明言未探测 HAWKI 源）→ discard=y；GROND 6 行 3σ 上限为余辉位上限保留（AB、原文声明未银消改正 E(B-V)=0.08 → Gext_corr=n）；补录 UVOT 7 行上限（GCN 22779，其中 b 波段原文表列 >99.0 系占位上限照录）、LCO i′=19.3±0.6（GCN 22841，作者自警近旁 5.6 mag 星污染且与余辉衰减矛盾 → discard=y 照录）；GCN 22777 Source #2 r′=22.9±0.1（位置经 GCN 22778 勘误为 14:06:04.69, -43:04:17.7）同为误差圆内场源、不入库留证于此。测光检索留证（2026-12-13）：仓内 gcn/archive 46,198 篇全文检索「180613A」命中 12 篇（22769/22771/22772/22773/22774/22775/22776/22777/22778/22779/22820/22841）逐篇读取、「840853」命中 5 篇均为上列子集；「180613」另命中 GCN 5752（2006 年 ROTSE 通告坐标数字串，无关）；GCN 22778 为 22777 勘误（仅改 Source #2 位置，测光值不受影响）；external/rssgrbag（射电余辉 140 行）、external/grbsn_webtool（63 事件）均无本源记录；ADS/SciX 无 API 凭据（api.adsabs.harvard.edu 与 api.scixplorer.org 均 HTTP 401 无凭据，2026-12-13 实测）→ audit/unverified.tsv 通道级登记（search-limited），不作「无文献/无测光」结论；arXiv API all:\"GRB 180613A\" 0 命中（2026-12-13 实测）；Web 检索：GCN 站列表、MPE 源页（mpe.mpg.de/~jcg/grb180613A.html，已实际打开，系 Swift GCN NOTICE 镜像，GRB_TIME 56178.90 SOD 与 T0 亚秒互证）、H.E.S.S. II GRB 目录（Acharyya et al. 2026, arXiv:2603.21741 HTML 版已实际打开：本源 Swift/BAT 14h06m11s -43d04m55s 跟踪条目、VHE stereo loose 观测 121.3 s，无光学/NIR 测光与红移，未采用任何值，articles[] 不登记）。本源测光全部来自 GCN 通告（22775/22777/22779/22820/22841 五处），未使用任何 arXiv 替代数据。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_trigger_time",
+    "t0_note": "T0=external/swift_bat 目录 trigger_time=2018-06-13T15:36:18.900460Z（Swift/BAT trigger 840853）；原 bot 值 t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」、T0=2018-06-13T22:51:00Z（实为 GCN 22775 HAWKI 观测起点）已废止，原值与机制见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-14"
+    }
   },
   "articles": [],
   "host_galaxy": null
