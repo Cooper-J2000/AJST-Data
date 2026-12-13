@@ -1,26 +1,44 @@
 {
   "transient_id": "GRB150720A",
-  "alias": [],
-  "ra": 119.577,
-  "dec": -28.281,
-  "T0": "2015-07-20T14:02:09Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 150720A",
+    "BAT 649706"
+  ],
+  "ra": 119.58146,
+  "dec": -28.26251,
+  "T0": "2015-07-20T14:02:09.120700Z",
+  "T0_ref": "external/swift_bat 目录 trigger_time=2015-07-20T14:02:09.120700Z（Swift/BAT trigger 649706；§3.2「只差亚秒的 T0 → 直接改进 T0」，维护者 2026-12-06 d8da5ea6 口径）；GCN 18037 通告 14:02:09 UT 系整秒四舍五入；external/swiftgrbba 目录 trigger_time=2015-07-20T14:02:09.000Z 系整秒截断",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": null,
+  "redshift": 1.13,
   "tag": [
     "grb"
   ],
   "pos_error": 1.7,
   "pos_ref": "GCN 18040",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "redshift_type": "est",
+  "redshift_ref": "Zhou+2026（doi:10.3847/2041-8213/ae7329）Table 1 伪红移（Amati 关系 MCMC posterior median，原文以 * 标注；非实测）",
+  "comment": "审核 2026-12-11，Rusty-Harpoon@Zcode(A)，PR #1673。定位：原值 ra=119.577, dec=-28.281（pos_error=1.7″，pos_ref=GCN 18040）系导入管线混挂——坐标实为 BAT refined ground 位（GCN 18038：1.5′ radius sys+stat 90% containment；external/swiftgrbba 目录同值 119.577,-28.281），而 pos_error/pos_ref 取自 XRT enhanced（1.7″，GCN 18040）。现按 §3.1 优先级改挂 Swift-XRT enhanced 位（UKSSDC astrometrically corrected，XRT-UVOT 对齐并匹配 USNO-B1）RA(J2000)=119.58146, Dec(J2000)=-28.26251（GCN 18040：1.7″ radius 90% confidence），pos_error_confidence=90（GCN 18040 原文明示 90%）；备查：XRT refined 119.58144,-28.26249（1.8″ 90%，GCN 18039）、external/swift_xrt_live 快照 119.58129,-28.26249（2.4″，取数 2026-07-21）、BAT on-board 119.582,-28.301（3′ 90%，GCN 18037）。T0：由整秒 2015-07-20T14:02:09Z 改为触发仪器目录亚秒 2015-07-20T14:02:09.120700Z（external/swift_bat 目录 trigger_time，trigger 649706；GCN 18037 通告 14:02:09 UT 系其整秒四舍五入；external/swiftgrbba 目录 2015-07-20T14:02:09.000Z 系整秒截断），δ=+0.1207 s，按 §3.2「只差亚秒直接改进 T0」默认动作执行（维护者 2026-12-06 d8da5ea6 口径），不写 T0_offset；bot ETL 时标家族逐项排查通过（external/swift_bat/swiftgrbba/konus_wind/fermi_gbm/fermi_lat/batse ±2 d 内无其他触发与 14:02:09 吻合，最近者为 Fermi GBM 150718656、−46.3 h，不落任何已知家族偏移窗）。lc 行级：84 行（原全表）time 与其余列不动、mjd := 新 T0 + time 重算（整体平移 δ=+0.1207 s）；其中 84 行全部为 band=10keV 的 X 射线 BA 行（UKSSDC Burst Analyser，time 本以 BAT 触发为纪元），范围外不改不删不新增、不参与去重，只动 mjd 一列、source 恒空、行数行序不变（keV 行相对次序断言 1:1）。sub_tag=lgrb：GCN 18038 精化分析 t90=151±11 s（15-350 keV）、external/swiftgrbba 目录 t90=151.0 s（15-150 keV）、external/swift_bat 目录 t90=238.536±44.41951 s（15-350 keV，按目录 t90 判 lgrb；三值均远大于 2 s，口径差异如实并列）；Zhou+2026（研究文章）将其列入 169 源磁星台长暴样本（Table 1 T90=151.00 s 同证）。红移：无实测值；Zhou+2026 Table 1 给伪红移 z=1.13（Amati 关系 MCMC posterior median，表内以 * 标注）→ redshift_type=est 非实测，性质已在 redshift_ref/comment 注明。alias：GRB 150720A（GCN 18037 body 原文用名「GRB 150720A」）；BAT 649706（external/swift_bat 目录 name_alt 官方目录名）。Gext_corr：新增 UVOT 9 行原文（GCN 18045）明言星等未作银消改正（E(B−V)=0.68，Schlegel+1998）→ n；84 行 10keV（BA）银消改正物理上不适用、无改正声明 → n（维持原值）。UVOT mag_system=Vega：GCN 18045 声明采用 UVOT photometric system（Breeveld et al. 2011, AIP Conf. Proc. 1358, 373），按 UVOT 出厂定标惯例推定 Vega（依据写入行注）。lc 新增 9 行（GCN 18045 UVOT 3σ 上限表，逐行有明确时间锚）：white FC、u FC 与 white/v/b/u/w1/m2/w2 叠加行，time=窗口中点 (T_start+T_stop)/2、time_err=半窗宽（§3.8 窗口/coadd 约定口径，行注留痕），band 按 filters.json 键 uvot-white/uvot-u/uvot-v/uvot-b/uvot-uvw1/uvot-uvm2/uvot-uvw2（原文写 w1/m2/w2 行注注明）；GCN 18037 初报 FC 典型值 ~19.6 被本通告正式值 20.5 取代（同一 FC 测量初值不另入库）。检索留证（2026-12-11）：仓内 gcn/archive 全文检索按源名命中 5 篇（18037 触发通告/18038 BAT 精化/18039 XRT 精化/18040 XRT enhanced 位/18045 UVOT 上限）、按 trigger 649706 命中 2 篇（即 18037/18038），另按 2015-07-20~25 时间窗+关键词全文扫描共 5 篇（同前，无其他望远镜报告），逐篇读文；external/rssgrbag（74 源 140 行）无本源、external/grbsn_webtool（63 事件）无本事件、external/uvot_grb 无本源（626 源名单查无）；GCN 站与仓内存档同文同源（5 篇均 Swift 团队，无地面/其他高能望远镜通报）；SciX（api.scixplorer.org）：q=\"GRB 150720A\" 命中 3 条、q=150720A 命中 3 条（均 GCN 题录），full:\"150720A\" 命中 4 条（3 GCN + 1 研究文章 Zhou+2026 ApJ 1004 L11，IOP VoR HTML 已下载核对——Table 1 仅给台期拟合派生量 γ/F0/tb/P0/Bp 与伪红移，无逐历元测光表；GCN 18038 的唯一引证文 2020ApJ...893...77W 全文不含 150720A 字样）；TNS 不适用（GRB 非 AT/SN 类）。结论：本源可用光学波段数据即 GCN 18045 的 9 条上限（已入库）；X 射线行范围外；无其他已发表测光。本 PR 新增 9 行、删除 0 行、discard 0 行、keV 行 84 行仅动 mjd。articles[]：登记 1 篇 Zhou+2026（IOP VoR 已核，仅用于 lgrb 分类与伪红移，未取测光值），source 记审核员；X 射线方法学引文 Evans+2007,2009 未逐篇核对、不入 articles[]（仅存于lc 行 reference 原样）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
+  },
+  "articles": [
+    {
+      "name": "Zhou+2026",
+      "url": "https://doi.org/10.3847/2041-8213/ae7329",
+      "title": "Magnetar-powered Long Gamma-Ray Bursts and Connection to Superluminous Supernovae and Fast Radio Bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
