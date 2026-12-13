@@ -1,28 +1,42 @@
 {
   "transient_id": "GRB140906A",
-  "alias": [],
-  "ra": 252.141728,
-  "dec": 55.551437,
-  "T0": "2014-09-06T00:00:00Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 140906A",
+    "GRB140906175",
+    "GRB 140906.175",
+    "bn140906175"
+  ],
+  "ra": 248.36,
+  "dec": 49.51,
+  "T0": "2014-09-06T04:11:38.696Z",
+  "T0_ref": "external/fermi_gbm（FERMIGBRST 快照）trigger 431669501/bn140906175 的 trigger_time=2014-09-06T04:11:38.696Z；GCN 16787 给 04:11:38.70 UT（舍入一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi",
-  "redshift": 0.0838,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "Trigger_Instrument": "Fermi/GBM",
+  "redshift": null,
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 7.66,
+  "pos_ref": "external/fermi_gbm（FERMIGBRST 快照）ra=248.36 dec=+49.51 error_radius=7.66 deg（trigger bn140906175）；GCN 16787 给 RA=248.4 DEC=+49.5（7.7 deg、1-sigma 统计）",
   "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
-  "sub_tag": [],
-  "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "redshift_ref": null,
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-12）。【身份与定位】Fermi/GBM 触发 431669501/bn140906175（GCN 16787：04:11:38.70 UT、RA=248.4 DEC=+49.5、7.7 deg、1-sigma 统计；另有 2-3 deg 系统差）；定位取 FERMIGBRST（external/fermi_gbm 快照 2026-07-21）ra=248.36 dec=+49.51 error_radius=7.66 deg（目录晚于通告且逐日自动更新→取目录值；GCN 通告值为同一位置的低精度舍入）。旧 ra/dec=252.141728/+55.551437 为 iPTF 候选体 iPTF14etv 的 P48 位置（GCN 16786）——该候选未被确证为余辉（GCN 16786 明示两次触发观测仅隔约 100 s 且可能为太阳系天体），非暴本身定位→按触发仪器地面位回填（置信水平 1sigma 照 GCN 原文口径）。【红移】旧 redshift=0.0838（redshift_ref=gcn_llm:circulars_meta）实为与候选体 iPTF14etw 位置重合的星系 PGC 2429550 的红移（GCN 16786），非本暴实测红移→清空。【T0】旧值 2014-09-06T00:00:00Z（t0_basis=meta_trigger）为日期占位锚（lc 旧 time 列为按当日 00:00 UTC 起算的绝对时刻）→ 新值 2014-09-06T04:11:38.696Z（FERMIGBRST trigger_time 全值；GCN 16787 同值舍入），δ=+15098.696 s；t90=37.6326±9.69105 s（50-300 keV，FERMIGBRST）与 GCN 16787 初步值 39 s 一致；按目录 t90 判 lgrb。【alias】GRB 140906A←GCN 16786/16787 原文用名；bn140906175/GRB140906175/GRB 140906.175←external/fermi_gbm（FERMIGBRST）name_alt。【候选体】iPTF14etv（P48 252.141728/+55.551437）与 iPTF14etw（P48 240.798240/+53.013688、位置与 PGC 2429550 重合 z=0.0838）均未确证为余辉（无后续文献；SIMBAD 无记录），两候选的 P48 测光保留于 lc 并逐行注明归属。【测光检索（2026-12-12）】仓内 gcn/archive 全文检索命中 7 篇（16746/16786/16787/16790/16801/16805/16807；含本源内容的仅 16786——光学测光 5 点 + 上限 1 点、16787——仅触发/谱参数）；external/rssgrbag 0 记录、external/grbsn_webtool 无该事件、external/mpe_greiner 无 140906A（仅 140906C）、external/konus_wind/swift_bat/swift_grb/heasarc_grbcat/fermi_lat/batse/uvot_grb 快照 grep 140906 全部 0 命中；SciX API 元数据命中 2 条均为 GCN 通告（16786/16787）、无研究论文；SciX 全文检索命中 1 篇（Magnus+2025 PhRvD 112 083038、arXiv:2506.09610——样本列表提及 trigger 140906175、无本源测光）；Singer+2015 ApJ 806 52（iPTF-GBM 计划论文）VoR 表 5 P48 tiling log 止于 2014-08-08、不含本源；SIMBAD 无 iPTF14etv/14etw；TNS API 无凭据 403（本源为 GRB 非 AT/SN 类、TNS 非必查）；GCN 站在线通告与仓内 archive 同源 → 无更多可用测光、本 PR 补 1 行上限。",
+  "sub_tag": [
+    "lgrb"
+  ],
+  "pos_error_unit": "deg",
+  "pos_error_confidence": "1sigma",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "fermigbrst_trigger_time",
+    "t0_note": "T0=GBM 触发时刻：FERMIGBRST trigger 431669501/bn140906175 trigger_time=2014-09-06T04:11:38.696Z（GCN 16787 同值舍入 04:11:38.70 UT）。旧值 2014-09-06T00:00:00Z（t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」）为日期占位锚 → lc 全表改锚、δ=+15098.696 s",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-12"
+    }
   },
   "articles": [],
   "host_galaxy": null
