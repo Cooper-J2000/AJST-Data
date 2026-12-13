@@ -1,26 +1,46 @@
 {
   "transient_id": "GRB090817",
-  "alias": [],
-  "ra": 63.9659,
-  "dec": 44.1234,
+  "alias": [
+    "GRB 090817",
+    "GRB090817036",
+    "bn090817036",
+    "Swift 20108"
+  ],
+  "ra": 63.96574,
+  "dec": 44.12872,
   "T0": "2009-08-17T00:51:33Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 9815（INTEGRAL/IBAS 于 2009-08-17 00:51:33 UT 触发，整秒）；external/swift_grb / uvot_grb / swiftgrbba 三快照 trigger_time 同值互证；GBM 触发 00:51:26.206Z（GCN 9823 / external/fermi_gbm）相差 6.794 s 系触发仪器各自定义，并列备查",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/BAT",
+  "Trigger_Instrument": "INTEGRAL/IBIS（IBAS）",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": 2.0,
-  "pos_ref": "GCN 9819",
+  "pos_error": 2.1,
+  "pos_ref": "swift_xrt_live（UKSSDC Swift-XRT GRB Catalogue enhanced 位，Evans+2009 MNRAS 397, 1177；external/swift_xrt_live 快照 2026-07-21）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "建库：由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。审核 2026-12-12，Rusty-Harpoon@Zcode(A)，claim PR #1741。身份/触发：INTEGRAL/IBAS 于 2009-08-17 00:51:33 UT 在 IBIS/ISGRI 数据中触发定位（GCN 9815）——bot 原值 Trigger_Instrument=Swift/BAT 有误：Swift/BAT 未触发（external/swift_grb det_flag=O、external/uvot_grb 与 swiftgrbba DISC_BY=INTEGRAL），Swift 仅以 TOO 观测本场（target 20108、T0+11 ks 起：GCN 9819/9822/9825）；Fermi/GBM 亦星上触发于 00:51:26.21 UT（GCN 9823 原文；external/fermi_gbm 目录 trigger_time=2009-08-17T00:51:26.206Z、trigger 272163088 / 090817036）。T0：维持 2009-08-17T00:51:33Z=INTEGRAL 触发时刻（GCN 9815；INTEGRAL 无目录快照、通告只给整秒，按 §3.2 不自行补亚秒），与 GBM 触发相差 6.794 s 系两触发仪器各自触发定义（fermi_gbm 目录 t90_start=−13.4 s 表明暴起点早于两者）；全部 Swift 产品（external/swift_grb / uvot_grb / swiftgrbba trigger_time 均为 00:51:33Z）与全部后随观测（XRT/UVOT/LT/CrAO/TLS）的相对时刻均锚定该 INTEGRAL 触发，故取其为标准历元、GBM 值并列备查；bot ETL 时标家族机制逐项排查不适用（同日无第二事件、无整秒/整毫秒平移指纹）；T0 未改 → 全表 mjd 不动、11 行 X 射线行字节保持原样。定位：bot 原值 ra=63.9659 dec=+44.1234 实为 GCN 9815 INTEGRAL 精化位（2.6′ 半径 90%），但 pos_error=2.0″/pos_ref=GCN 9819 误挂 XRT 位——坐标与误差/出处混装；现按 §3.1 优先级②升级为 external/swift_xrt_live enhanced 位：ra=63.96574 dec=+44.12872、pos_error=2.1″（目录 docs 全表 90% 置信；Evans+2009 MNRAS 397, 1177 快照 2026-07-21）；备查：GCN 9819 XRT 位 63.96600 +44.12900（2.0″ 半径 90%）、GCN 9831 UVOT 源位 63.96604 +44.12902（1.0″ 90% stat+sys）、INTEGRAL 位 63.9659 +44.1234（2.6′ 90%）。对应体：XRT 误差圈内 1.3″ 处 USNO-B1.0 1341-0096763（GCN 9819；GCN 9828/9837 原文笔写 341-0096763）初被疑为宿主星系候选（GCN 9831）与晚时变亮疑 SN（GCN 9834），经恒星 PSF（GCN 9837）、Keck/LRIS 光谱（H Balmer+Ca 吸收、~A 型前景星；GCN 9841）与 TLS 恒定复测（GCN 9842）证认为无关前景恒星；GRB 本身无任何光学余辉探测（GCN 9822/9826/9827/9828 全为上限）。lc：56 行（11 行 10keV X 射线 + 45 光学）→ 98 行；X 射线行不审不改不参与去重；bot 将 GCN 9828 的 36 行恒星 R_mag 测光误作 GRB 光变（R≈19.3–19.6 恒定）→ 逐行 discard=y，另按同表 Upper_Limit 列补 36 行逐帧孤立目标上限（60 s 曝光中点）；GCN 9826 单帧上限行 time 起点→中点；LT 2 行 time 5247→5252.4（=1.459 h，原值无出处）；UVOT 4 行（GCN 9822）bot 窗口起点近似 → §3.8 窗口中点+半窗宽；新增 GCN 9831 五行 UVOT 恒星 coadd 测光（discard=y，窗口 11–284 ks 中点口径）与 GCN 9842 一行 TLS 恒星 Rc（discard=y，原文 mid-time 8.015 d）；McGraw Hill 2 行（GCN 9837）为恒星测光 → discard=y。红移：无任何测定（GCN 9831 按 LMC 类比猜测 z≈0.05 已随恒星证认作废）→ 维持 null。host_galaxy：候选（GCN 9831）已被证伪（GCN 9837/9841/9842）→ null。sub_tag=[lgrb]：GCN 9815 原文 a long GRB with duration of about 250 s；t90≈220 s（GCN 9823，8–1000 keV）；t90=52.4168±10.6573 s（external/fermi_gbm FERMIGBRST 目录，50–300 keV）——按通告分类与目录 t90 判 lgrb。银消：E(B−V)=0.66 mag（Schlegel+1998，GCN 9822/9831 原文声明未做改正）；GCN 9822/9831 明示 not corrected → Gext_corr=n；GCN 9826/9827/9828/9837/9842 全文检索无任何银消改正声明 → n；X 射线行物理上不适用 → n（bot 原值即 n）。星等系统：UVOT 行原文声明 UVOT photometric system（Poole+2008，Vega 型）→ mag_system=Vega；CrAO/LT/McGraw/TLS 行以 USNO-B1.0 邻星（1341-0096766）定标、未声明 AB/Vega → mag_system 留空。alias：GRB 090817（GCN 9815 等全部通告原文用名；external/swift_grb 与 mpe_greiner 目录 name）；「GRB090817036」（GCN 9823 原文用名 trigger 272163088 / 090817036，GBM 官方触发名；external/fermi_gbm 目录 name_alt）；bn090817036（external/fermi_gbm 目录 name_alt）；Swift 20108（external/swift_grb 目录 name_alt、UKSSDC 产品页 target ID 00020108）。测光检索留证（2026-12-12）：仓内 gcn/archive 46,198 篇全文检索（GRB090817 / GRB 090817 / 090817）命中 13 篇并逐篇通读（9815/9819/9822/9823/9825/9826/9827/9828/9831/9834/9837/9841/9842；含光学数值 5 篇：9822 UVOT 窗口上限、9826 单帧上限、9827 LT 上限、9828 逐帧上限+恒星测光、9842 TLS 恒星测光——9828 上限列与 9831/9842 已补入库）；external/rssgrbag（74 源射电光变）0 命中、external/grbsn_webtool（63 事件）无本源、uvot_grb/swiftgrbba 仅有目录级参数与早期 UVOT 限摘要（B>21.2 U>19.5 White>21.3 与 GCN 9822 一致）；ADS/SciX（api.scixplorer.org，token 自备）：标题+全文检索 GRB 090817 / GRB090817 / 090817036 / 1341-0096763 → 除 13 篇 GCN 外命中研究论文 3 篇（Tierney+2011 AIPC 1358 GBM-ISGRI 交叉定标、Maselli+2013 JEM-X X 射线行为、Xu+2026 ApJ 1008, 181 jet-break X 射线样本）均无光学测光表；TNS 不适用（无 TNS 命名）→ 新增 42 行（36 CrAO 上限+5 UVOT 9831+1 TLS）、修正既有行若干，无其他可用测光可补。articles[]：Evans+2009（doi:10.1111/j.1365-2966.2009.14913.x；XRT 目录 enhanced 位=本源定位出处、UKSSDC BA 方法=11 行 X 射线行出处）；GCN 通告不入 articles。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-12"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
