@@ -6,8 +6,8 @@
   ],
   "ra": 112.892583,
   "dec": 57.274669,
-  "T0": "2020-09-28T11:27:14Z",
-  "T0_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）Discovery date（发现时刻）",
+  "T0": "2020-09-28T11:27:14.003Z",
+  "T0_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）目录行 Discovery date=2020-09-28 11:27:14.003；同值见 TNS 发现报告 #83434（ALeRCE/ZTF，2020TNSTR2956....1F，JD 2459120.9772454，g-ZTF 首探测 19.4584）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": null,
@@ -16,17 +16,22 @@
     "tde"
   ],
   "pos_error": null,
-  "pos_ref": "TDECat（Langis+2026）坐标（J2000）",
-  "redshift_type": "value",
-  "redshift_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）",
-  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；仅基础元数据，光变待补",
+  "pos_ref": "TNS 对象页（ZTF 告警天测位 112.89258345714/57.2746683＝07:31:34.220 +57:16:28.81）与 TDECat（Langis+2026）目录行（07:31:34.220 +57:16:28.81）；发现报告 #83434 证书位 112.8925915/57.2746999 差 0.10″ 备查",
+  "redshift_type": "spec-host",
+  "redshift_ref": "TNS 分类报告 #18945（Fink，2024TNSCR5006....1R，CMO-2.5m/TDS 谱 2024-12-14）Redshift=0.066；AN 2024-379（2024TNSAN.379....1R）无发射线宿主主导谱 z=0.066；TDECat（Langis+2026）目录行同值",
+  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；2026-12-11 Rusty-Harpoon@Zcode(A) 完成单源审核（PR #1629）并补光变 6221 行（零测光→非零）。\n【身份核验（2026-12-11，TNS 对象页＋TDECat 目录行＋TNS 发现/分类证书＋ALeRCE＋AN 2024-379＋Llamas Lanza+2025＋Quintin+2025 互证一致）】ra/dec 保留 112.892583/57.274669（=07:31:34.220 +57:16:28.81）：为 TNS 对象页（112.89258345714/57.2746683，ZTF 告警天测位）与 TDECat（Langis+2026）目录行共同采用的光学对应体位置；发现报告 #83434 证书位 07:31:34.222/+57:16:28.92（112.8925915/57.2746999，差 0.10″）为 ALeRCE 报告位备查；Quintin+2025（arXiv:2511.19016v1）表 1 给 07:31:34.20/+57:16:29.04。TNS 对象页与证书均未标注定位误差半径与置信水平，pos_error 与 pos_error_confidence 留空（来源未标注）。alias 两项均有真实出处（无伪形）：ATLAS20bdjf＝TDECat 目录行 Alternative name＋TNS 对象页；ZTF20accxwrk＝TNS 发现报告 #83434 Discoverer internal name＋TDECat 目录行 ZTF name/Discovery internal name＋ALeRCE API oid。Trigger_Instrument 留空（TDE 无高能触发；光学首发现 2020-09-28 为 ALeRCE/ZTF 管道，非设备自动触发）。\n【T0 口径】原库 T0=2020-09-28T11:27:14Z（bot 整秒）→2026-12-11 改为 2020-09-28T11:27:14.003Z（Δ=+3 ms，亚秒级差异直接改进 T0、不写 T0_offset）：TDECat 目录行 Discovery date=2020-09-28 11:27:14.003 与 TNS 发现报告 #83434（ALeRCE/ZTF，2020TNSTR2956....1F）Discovery date=2020-09-28 11:27:14.003（JD 2459120.9772454）同值；毫秒位照录来源，不自行补减。发现时刻为约定锚点非设备自动触发，T0_offset 不用。lc 全表 6221 行统一 time=(mjd−59120.477245405093)×86400 s、mjd 按 7 位小数，逐行 |mjd−(T0+time)|<0.01 s 严格自洽（本 PR 建表时已按新 T0 计算，无存量行需重锚）。\n【红移】0.066 不变，redshift_type 由 value 改判 spec-host：TNS 分类报告 #18945（Fink，2024TNSCR5006....1R）以 CMO-2.5m/TDS 谱（2024-12-14）定 TDE、Redshift=0.066；AN 2024-379（Russeil+2024，2024TNSAN.379....1R）原文“spectrum roughly consistent with a passive galaxy at z=0.066, that does not contain any emission lines”（无发射线宿主主导谱定标）；TDECat 目录行同值 0.066。并列备查：Quintin+2025 表 1 与 §3.1.1 给宿主测光红移 z=0.089±0.016（P，Duncan 2022），与光谱值不同源（测光 vs 光谱），字段保留光谱值 0.066。\n【光谱分类与 sub_tag】TDE-featureless：TDECat spectral_classes.csv 行 AT2020ukj=TDE-featureless（Comments=AstroNote 2024-379）；CMO-2.5m 谱无发射线、排除 AGN（AN 2024-379）。tags.json 无 TDE 子类受控词，sub_tag 留空。另 Anilkumar+2026（arXiv:2607.28510，MNRAS 在审）机器学习分类将本源判向 AGN（nudged toward AGN），与 TNS/TDECat/Fink 正式判定（TDE）冲突，列此备查不改 tag。\n【测光入库 6221 行】＝①TDECat 官方补充仓库 target_AT2020ukj_photometry.csv（github.com/dlangis/TDECat Section 2，2026-12-11 经 GitHub API git/blobs base64 完整下载，357913 字节，git blob sha1=401a87e2c100bfc595d1e401bddc8efcc3e676df 校验一致；6931 数据行）5525 行：6931→剔除 ATLAS(H) 4 行（波段标签无法唯一判读，文献级线索卡同款待决）→同 (MJD,Filter) 组内星等精确同值「误差双实现」行并入 1397 行（§3.4 保留首现，行注记被并入误差）→同 (MJD,Filter) 近同值(|Δm|<0.001 mag) 长精度双表示行并入 5 行（§3.4 同测量保留首现；另 1 组 Δm=0.0016 mag 按双管道并存处理）＝5525 行。族构成：ATLAS(o) 1895、ATLAS(c) 621、ZTF(zr) 971、ZTF(zg) 850、ZTF(zi) 90、CRTS(CL) 334、NEOWISE W1 319/W2 318、ALLWISE W1 28/W2 28、PTF(R) 63、PTF(g) 4、PS1 g/r/i/z 各 1；无 99.99/−1.0 哨兵值。口径与星等系统按 Langis+2026 §3.1（arXiv:2506.05476v2＋官方 GitHub 机读表＋SciX 元数据三方交叉，未通读 VoR；A&A VoR 整站 403 DataDome）：ATLAS(o/c)→atlas-orange/atlas-cyan AB；ZTF(zg/zr/zi)→g/r/i AB；PTF(R/g)→R/g AB；PS1(g/r/i/z)→g/r/i/z AB；CRTS(CL)→G Vega；NEOWISE/ALLWISE W1/W2→wise-w1/wise-w2 Vega；全族总流量含宿口径、未做银消改正（Gext_corr=n）。ZTF 同曝光双管道并存 11 组互注（长精度行 mag 与 ALeRCE API magpsf_corr 逐值一致、短精度行为 BHTOM 编译管道，据 TDECat 文献级线索卡口径提示）；ZTF/ATLAS/WISE 同夜近历元双行 438 组（MJD 串前 9 位相同）＝同一时刻 342 组（源串长/短精度 float 尾数差异＝同曝光双实现：333 组双管道双值 |Δm|≥0.001——11 组同 MJD 串有行级互注〔Δm 0.0016–0.063〕、322 组跨串仅靠行长/短精度行注区分；9 组跨串近同值 |Δm|<0.001 按两管道独立值保留）＋真实异曝光 96 组（11–81 s：ZTF 27 组 38–81 s、ATLAS 12 组 34–40 s、WISE 57 组 ≈11 s 同 visit 多帧），按独立行保留（§3.4 拿不准不删）。②TNS 对象页 photometry 4 行（Exp 30 s→time_err=15 s，AB）：r-ZTF 探测 2 行（ID 160754 r=19.7321±0.163363、ID 162112 r=19.69±0.19，差分成像纯瞬变口径）＋r-ZTF 上限 2 行（ID 160752 r>19.6557＝发现报告 #83434 last non-detection；ID 162110 r>19.6982=[Last non detection]）。③ALeRCE API（ZTF20accxwrk，2026-12-11 实取）692 行：detections 456 行与 TNS 同探测去重 2 行后 454 行（差分成像纯瞬变 magpsf±sigmapsf AB；首行＝发现报告 #83434 首探测 g=19.458435±0.13894163 同一测量；与 TDECat 总流量口径不同 §3.4 并存互注）＋non_detections 240 行与 TNS 同非探测去重 2 行后 238 行（diffmaglim 差分上限，upperlimit=y）。TDECat 另有 Swift/XRT X 射线机读文件 AT2020ukj_xray_lightcurve.csv（git blob c61cde94dc23a0b6776d1f040b95285dc66ccffb），Llamas Lanza+2025 图 4 与 Quintin+2025 图 2 另示 ZTF fluxcal/NEOWISE 曲线均仅图无数表，按规则不入 lc（发现 X 射线数据，暂不处理）。\n【测光检索留证（2026-12-11）】①仓内：gcn/archive 全文 46198 篇按 2020ukj/20ukj/ATLAS20bdjf/ZTF20accxwrk/accxwrk/坐标 112.8925/57.2746＝0 命中；external/rssgrbag（140 行 74 源）与 external/grbsn_webtool（63 事件）无记录；②GCN 站：以仓内 46198 篇同一全库全文为准＝0 命中；③SciX API（token 可用）：元数据检索 q=2020ukj 命中 3 条、q=ZTF20accxwrk 命中 2 条、q=ATLAS20bdjf 命中 0 条——3 条全为 TNS 通告（AN 2024-379、TNSCR 5006、TNSTR 2956，全文已实读，无独立测光表）；ft: 全文字段语法该 API 不支持（返回 0）；另以 web 搜索补得 3 篇提及本源的研究论文并逐篇下载核对：Llamas Lanza+2025（arXiv:2507.17499v1 §4.2.2 案例节：本源 2020-12 峰值起持续衰减、WISE 2025-05 红外回声迹象，仅图 4 fluxcal 曲线无数值表）、Quintin+2025（arXiv:2511.19016v1 §3.1.1＋表 1：tde_fallback 拟合 t_rise=68.5±8.8 d、t_decay=4984.9±497.2 d、2020-12 峰值，仅图无数值表）、Anilkumar+2026（arXiv:2607.28510，MNRAS 在审，ML 分类提及，无测光表）→ 均无可入库测光表，0 行补入；④TNS 对象页 photometry 表 4 行（见②）＋发现/分类证书＋AN 2024-379 均已实取核对；Fink portal（fink-portal.org/ZTF20accxwrk）与 ALeRCE 同源同为 ZTF 告警流 magpsf 转发，按 §3.4 不重复入库。结论：非零测光，共补入 6221 行（光学/UV/IR 6221 行、射电 0 行、X 射线 0 行）。\n【其它】WISE 红外回声：Llamas Lanza+2025 称 2025-05 起有红外回声迹象，Quintin+2025 表 1 IR echo=No，两文并列备查（TDECat NEOWISE 机读行止于 2024-03，末行 MJD 60388.0012124＝2024-03-19，不含 2025 数据）；爆发段语义＝发现起持续衰减（本源为超慢衰减 TDE，无“耀发后段”），档案段＝发现前基线（Quintin+2025 §3.1.1：宿主此前在 ZTF/CRTS/WISE 光变中无活动迹象）；行级 time_err 仅 TNS 4 行按 Exp=30 s 给半曝光 15 s，其余巡天编译行原文未给曝光时长、留空。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "discovery_filter": "g-ZTF",
     "discovery_mag": "19.4584",
-    "ingest_source": "scix_tdecat_20261104"
+    "ingest_source": "scix_tdecat_20261104",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [
     {
@@ -34,6 +39,18 @@
       "source": "bot",
       "title": "Repeating flares, X-ray outbursts and delayed infrared emission: A comprehensive compilation of optical tidal disruption events: TDECat",
       "url": "https://ui.adsabs.harvard.edu/abs/2026A&A...707A.171L"
+    },
+    {
+      "name": "LlamasLanza+2025",
+      "url": "https://arxiv.org/abs/2507.17499",
+      "title": "Early Identification of Optical Tidal Disruption Events: A science module for the Fink broker",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Quintin+2025",
+      "url": "https://arxiv.org/abs/2511.19016",
+      "title": "Lost and Found - A gallery of overlooked optical nuclear transients from the ZTF archive",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
