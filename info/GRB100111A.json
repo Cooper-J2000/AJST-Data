@@ -1,26 +1,47 @@
 {
   "transient_id": "GRB100111A",
-  "alias": [],
-  "ra": 247.04833984375,
-  "dec": 15.550639152526855,
-  "T0": "2010-01-11T04:12:49Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "alias": [
+    "GRB 100111A",
+    "BAT 382399",
+    "Swift 382399",
+    "bn100111176"
+  ],
+  "ra": 247.04833,
+  "dec": 15.55064,
+  "T0": "2010-01-11T04:12:49.036100Z",
+  "T0_ref": "external/swift_bat 与 external/swift_grb 目录 trigger_time=2010-01-11T04:12:49.036100Z（Swift/BAT trigger 382399，MET 284875974.464 s）；Swift BAT 地面分析页（https://gcn.gsfc.nasa.gov/notices_s/382399/BA/ 与 https://swift.gsfc.nasa.gov/results/batgrbcat/GRB100111A/web/GRB100111A.html）同值，UKSSDC XRT flux.qdp（04:12:49.036 UT）与 Swift UVOT uproduct_lc.txt（04:12:49.04）互证；GCN 10317 报整秒 04:12:49 UT；Fermi/GBM 触发 04:12:49.695Z（GCN 10319 04:12:49.70 UT）较 BAT 晚 0.659 s，按 §3.2/§3.8 默认动作取触发仪器 Swift/BAT 目录亚秒值",
+  "T0_offset": -9.464,
+  "T0_offset_ref": "external/swift_bat/summary_general_info/summary_burst_durations.txt：T100_start=-9.464 s（T100 区间 -9.464 至 +8.536 s，T90_start=-7.464 s，相对 BAT 自动触发 MET 284875974.464 s；batgrbproduct v2.46 同值）；GCN 10322（及 GCN Report 265.1）互证主 FRED 峰起于 ~T-10 s（另在 ~T-30 s 有弱前驱峰）、external/fermi_gbm t90_start=-10.7522 s；纯元数据，不改写光变时间轴",
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": null,
+  "redshift": 1.9,
   "tag": [
     "grb"
   ],
-  "pos_error": 0.5099999904632568,
-  "pos_ref": "SGA (UVOTGRB)",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)",
-  "sub_tag": [],
+  "pos_error": 0.51,
+  "pos_ref": "GCN 10323（Swift/UVOT 精化光学对应体位；GCN Report 265.1 与 Swift GRB Table 同值）",
+  "redshift_type": "upperlimit",
+  "redshift_ref": "GCN 10323（及 GCN Report 265.1：Swift/UVOT uvw1 波段探测指示红移上限 z<1.9；无光谱红移）",
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-14）。①身份与别名：GRB 100111A = Swift/BAT trigger 382399（GCN 10317/10320/10322；external/swift_bat 记 BAT 382399、external/swift_grb 记 Swift 382399）= Fermi/GBM trigger 284875971 / 100111176（GCN 10319；external/fermi_gbm 记 bn100111176，目录另含 GRB100111176/GRB 100111.176 未入 alias 以避伪形），全部 9 篇 GCN（10317–10324、10822）与 GCN Report 265.1 身份一致，2010-01-11 无同日其他 GRB 混入。②T0 与时间基准：原库 T0=2010-01-11T04:12:49Z（uvot_grb 整秒截断），改取触发仪器 Swift/BAT 目录亚秒值 2010-01-11T04:12:49.036100Z（δ=+0.036100 s，详见 T0_ref）；并列时刻备查：external/fermi_gbm=2010-01-11T04:12:49.695Z（GCN 10319 04:12:49.70 UT，较 BAT 晚 0.659 s ≥60 ms）；external/swiftgrbba=04:12:49.000Z（整秒截断）；external/uvot_grb TRIG_UT=2010-011-04:12:49 且 TRIGTIME=284875969.0（naive MET 漏计闰秒与 UTCF，早于官方 BAT MET 284875974.464 恰 5.464 s）。依 summary_burst_durations.txt T100_start=-9.464 s 与 GCN 10322 触发前辐射记 T0_offset=-9.464 s。③定位：维持并清洗 Swift/UVOT 精化光学对应体位 RA=247.04833 deg（16h28m11.60s）、Dec=+15.55064 deg（+15d33′02.3″），误差半径 0.51″（90% confidence，GCN 10323 & GCN Report 265.1；Ackermann+2016 ApJ 822, 68 沿用该位记 0.5″），清除原库来自 uvot_grb 的 float32 残渣（原 ra=247.04833984375、dec=15.550639152526855、pos_error=0.5099999904632568、pos_ref=SGA (UVOTGRB)）。并列定位备查：UVOT 初位 247.04833,+15.55064 ±0.62″（90%，GCN 10317）；UKSSDC Enhanced Swift-XRT 终位 247.04837,+15.55071 ±1.5″（90%，9943 s，2025-07-27 更新；GCN 10321 初版增强位 247.04845,+15.55083 ±1.4″ 90%，GCN 10317 XRT 快视位 247.04766,+15.55090 ±3.8″ 90%）；Swift/BAT 地面位 247.029,+15.539 ±1.2′（90%，GCN 10322；external/swift_bat 247.0289,+15.54268 ±1.257′ 90%）；BAT 机上位 247.038,+15.557 ±3′（90%，GCN 10317）。④红移、分类、瞬时量与宿主：无光谱红移（UKSSDC/Swift GRB Table/NED 均无，Ror+2025 按 z~2 假设）；GCN 10323 与 GCN Report 265.1 由 UVOT uvw1 探测给红移上限 z<1.9（redshift=1.9, redshift_type=upperlimit）。sub_tag=[lgrb] 按目录 t90 与文献判：t90=14.0±2.236 s（15–350 keV，external/swift_bat）、T90=12.9±2.1 s（15–350 keV，GCN 10322 & GCN Report 265.1）、t90=12.88 s（15–150 keV，external/swift_grb）、t90=19.520±5.367 s（50–300 keV，external/fermi_gbm；GCN 10319 约 12 s 8–1000 keV），Guidorzi+2012 与 Ror+2025 均归入长暴样本。瞬时辐射物理量备查：BAT 15–150 keV fluence=(6.7±0.5)×10^-7 erg/cm^2、1s 峰流=1.9±0.2 ph/cm^2/s、光子指数 Γ=1.69±0.13（PL，90%，GCN 10322；external/swift_bat 15–150 keV fluence=6.77×10^-7 erg/cm^2、α=-1.745±0.13）；GBM 8–1000 keV fluence=(1.5±0.1)×10^-6 erg/cm^2、1s 峰流=3.5±0.3 ph/cm^2/s、指数=-1.66(+0.05/-0.06)（GCN 10319；external/fermi_gbm 10–1000 keV fluence=1.146×10^-6 erg/cm^2、CPL Epeak=201.0±57.4 keV）。未检索到确定宿主星系探测，host_galaxy=null。⑤lc 审核摘要（111→140 行：有效 106 行 + discard=y 34 行）：33 行 Swift/XRT 10keV 行（UKSSDC Burst Analyser，经 flux.qdp 实证 time 本以 BAT 亚秒 T0 为纪元）仅重算 mjd:=T0_new+time（δ=+0.036100 s），其余 23 列（含 source 恒空）与行数行序零改动；65 行 Roming+2017 MAST HLSP uvotgrb noc-db 行经 FITS 实下载（MD5 484c9d35b83165eccd8240c32592e065）1:1 逐值核对，因管线 naive MET 284875969.0 早于官方 BAT MET 284875974.464 恰 5.464 s（与 image-event-3db、uproduct_lc.txt 及 GCN 10323 多波段起点全线互证）统一平移 -5.464 s 并重推 mjd；其中 31 行 FILTER=U=NORM_TO（SCALE_FACT=1.000000）为真 uvot-u Vega 星等保留（discard=n），34 行 FILTER≠NORM_TO=U（WHITE 28 行 SCALE_FACT=0.287486、B 4 行 1.076888、UVW1 2 行 3.439014）为归一化伪星等置 discard=y；原 GCN10317 White FC 初报行（17.58±0.14）升级为同次曝光 GCN10323 精化值 17.62±0.05（142.0±75.0 s），全部 8 行 GCN10323 行由 T_start 改窗口中点/半宽并补 telescope=Swift 与 mag_system=Vega；GCN10318 NOT/ALFOSC 由起点 4376 s 改曝光中点 4390.96±15.0 s、mag_system 留空；GCN10324 PAIRITEL 3 行纠 time=30960.0±1111.5 s；GCN10822 Maidanak AZT-22 按表列 T0+mid=0.8687 d 改 75055.68±1200.0 s（如实记录与正文窗 00:44–01:32 UT 中点差 -255.3 s）；新增官方 Swift 2010 地面分析 swift2010_gnd_ana（uproduct_lc.txt）7 波段未归一化真 Vega UVOT 光变 29 行（22 探测 + 7 个 2σ 上限）。⑥测光检索留证（2026-12-14）：仓内 gcn/archive（46,198 篇）命中 9 篇（10317–10324、10822，5 篇含光学/NIR 测光）、external/rssgrbag 0 条、external/grbsn_webtool 0 条；GCN 站命中同一 9 篇 + GCN Report 265.1 + Swift 2010 地面分析 uproduct_lc.txt（29 行已补录）及 UKSSDC BA uvot/*.qdp（55 帧同源未分箱产品未重复入库）；SciX 浏览器全文检索（full:\"100111A\"/\"100111176\"/\"bn100111176\" 17 篇、object:\"GRB 100111A\"/\"GRB100111A\" 11 篇、天文同行评审 15 篇）与 arXiv/NED 核查：覆盖 Roming+2017（ApJS 228, 13，IOP VoR PDF 与 HLSP FITS 实取核对）、Ror+2025（MNRAS 543, 2404，arXiv:2509.07560 核读仅 LC 图与派生参数表无测光表）、Ackermann+2016（ApJ 822, 68，仅引 UVOT 位）、Virgili+2012/Guidorzi+2012/Buchner+2017/Zhao+2019（均 γ/X 射线样本无光学测光），另核 Perley+2016/Li+2012/Zaninoni+2013/Oates+2012,2015/Covino+2013/Greiner+2024/Blanchard+2016/Lyman+2017/Chrimes+2019/Sears+2024/Turpin+2016/Melandri+2014/Dainotti+2024 均无本源测光；TNS 未适用（2010 年非 SN 暴，早于 2016 上线）。结论：除 Roming+2017 与 GCN 外无已发表新光学/NIR/射电测光表，本 PR 补入官方 swift2010_gnd_ana UVOT 29 行。原 comment「由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)」留此备查。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-14"
+    }
+  },
+  "articles": [
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {{Roming}, Peter W.~A. and {Koch}, T. Scott and {Oates}, Samantha R. and {Porterfield}, Blair L. and {Bayless}, Amanda J. and {Breeveld}, Alice A. and {Gronwall}, Caryl and {Kuin}, N.~P.~M. and {Page}, Mat J. and {de Pasquale}, Massimiliano and {Siegel}, Michael H. and {Swenson}, Craig A. and {Tobler}, Jennifer M.},\n        title = \"{A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution}\",\n      journal = {\\apjs},\n     keywords = {catalogs, gamma-ray burst: general, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2017,\n        month = feb,\n       volume = {228},\n       number = {2},\n          eid = {13},\n        pages = {13},\n          doi = {10.3847/1538-4365/228/2/13},\narchivePrefix = {arXiv},\n       eprint = {1701.03713},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2017ApJS..228...13R},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
