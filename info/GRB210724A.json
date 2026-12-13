@@ -1,29 +1,50 @@
 {
   "transient_id": "GRB210724A",
-  "alias": [],
-  "ra": 227.4118,
-  "dec": -6.2911,
-  "T0": "2021-07-24T20:25:18Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "alias": [
+    "GRB 210724A",
+    "GRB210724.84",
+    "BAT 1061482"
+  ],
+  "ra": 227.41461,
+  "dec": -6.2907,
+  "T0": "2021-07-24T20:14:09.244380Z",
+  "T0_ref": "GCN 30497（Swift/BAT trigger=1061482：2021-07-24T20:14:09 UT 触发）；亚秒照录触发仪器官方目录 external/swift_bat（trigger_time=2021-07-24T20:14:09.244380Z，name=GRB 210724A、name_alt=BAT 1061482）；external/swiftgrbba trigger_time=2021-07-24T20:14:09.000Z 整秒互证",
+  "T0_offset": -33.816,
+  "T0_offset_ref": "external/swift_bat summary_general_info/summary_burst_durations.txt T100_start=−33.816 s（T100=−33.816→+15.272 s，相对触发）；GCN 30513 mask-weighted 光变 starts at ~T−40 s 一致——触发前已有辐射按 §3.2 取负；纯元数据，不改光变时间轴",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 1.9,
-  "pos_ref": "GCN 30497",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 3.0,
+  "pos_ref": "GCN 30547",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-12）。① T0 修正：原 bot 值 2021-07-24T20:25:18Z（t0_basis=meta_trigger）实为 MeerLICHT 观测序列起点（GCN 30498 原文 Observations began at 2021-07-24, 20:25:18.02 UT，比触发晚 669 s），并非触发时刻；按 §3.2 改为 Swift/BAT 触发时刻 2021-07-24T20:14:09 UT（GCN 30497，trigger=1061482），亚秒照录触发仪器官方目录 external/swift_bat trigger_time=2021-07-24T20:14:09.244380Z（summary_general_info/summary_general.txt 同值；external/swiftgrbba trigger_time=2021-07-24T20:14:09.000Z 整秒互证；external/fermi_gbm、konus_wind 无本源触发，无多仪器冲突）。行级处置：lc 全表 time 平移 +669 s（各通告发布的绝对 UT 绝对时刻不变、mjd 保持原值），Zeiss-1000/CAFOS 两行原录入误用观测起点口径，按原文明示的中点口径改（mid=0.024919 d→2153.0 s；mid=0.0482 d→4164.48 s），此两行 mjd 随新 T0 重算；全表 15 行 |mjd−(T0+time)|≤1 s 自洽（本地逐行断言通过）。T0_offset=−33.816 s：触发前已有辐射（external/swift_bat summary_burst_durations T100_start=−33.816 s、T100=−33.816→+15.272 s；GCN 30513 光变 starts at ~T−40 s 一致），按 §3.2 取负，纯元数据不改光变时间轴。② 定位修正：原 ra/dec=227.4118,−6.2911 ±1.9″（90% containment，GCN 30497 初版 XRT enhanced）因首图局部极小 bug偏离真位约 11″，GCN 30547 更正为 227.41461,−6.29070 ±3.0″（radius, 90% confidence）→ pos_error_confidence=90；备查：GCN 30515 refined 227.41131,−6.29009 ±2.0″（90%）系更正前旧解；external/swiftgrbba xrt 227.41463,−6.29069 ±3.0″ 同位互证；更正位距 GTC 光学候选体（GCN 30511，15:09:39.44 −06:17:26.0 ±0.5″，J2000）仅 1.1″，候选体与 XRT 余辉同源确认（GCN 30511 所称「在 refined 误差圈外」系针对更正前旧位）。③ 别名证据：「GRB 210724A」←GCN 30497 subject 原文用名；「GRB210724.84」←GCN 30496 MASTER 原文用名（Swift 通称 GRB+日期.日分数形）；「BAT 1061482」←external/swift_bat 目录 name_alt 官方目录名。④ 分类：t90=50.57±9.54 s（15-350 keV，GCN 30513 Swift-BAT refined analysis）→ 按 t90 判 lgrb；目录值备查 external/swift_bat t90=44.176±5.378 s（T90 区间 −31.272→+12.904 s）、t50=17.776 s，同为长暴。⑤ 物理量备查（不参与判定）：BAT fluence 1.8±0.2×10⁻⁶ erg/cm²（15-150 keV，GCN 30513；external/swift_bat 1.63×10⁻⁶）；1 s 峰值光子流量 2.5±0.8 ph/cm²/s（15-150 keV）；时谱 PL 谱指数 2.30±0.28；partial coding 34%（GCN 30513）；XRT N_H=2.08(+0.23,−0.22)×10²¹ cm⁻²、银前景 8.2×10²⁰ cm⁻²（GCN 30515）；银消 E(B−V)=0.097（GCN 30497/30529 引 Schlegel+1998）；XRT 0.3-10 keV 早期流量约 1×10⁻¹⁰ erg/cm²/s（external/swiftgrbba xrt_early_flux）。红移无实测（全程无吸收线/谱线红移通告），redshift 留空。宿主候选：XRT 误差圈内 PanSTARRS r=21.5 星系（GCN 30498 MeerLICHT 注记），仅候选、未定论，不建 host_galaxy。⑥ 测光检索留证（2026-12-12）：仓内 gcn/archive 全库全文检索（46,198 篇）命中 10 篇（GCN 30496/30497/30498/30511/30513/30515/30518/30529/30547/30551，全文读毕），含光学数值 5 篇（30496/30498/30511/30518/30551）+UVOT 上限表 1 篇（30529），纯定位/精析 4 篇；external/rssgrbag（Chandra & Frail 2012）、external/grbsn_webtool 无本源记录；external/uvot_grb 无本源条目；external/swift_xrt_live 有本源 XRT 目录行（227.41465,-6.29073 ±3.4″，cat_full 行 304），X 射线按契约不入库，仅作定位互证（与 GCN 30547 位差 0.16″）；external/swiftgrbba 为目录级参数无光变表。外部：ADS/SciX 检索（abs+fulltext，\"GRB 210724A\"/\"GRB210724A\"/触发号 1061482）命中仅同 10 篇 GCN、无研究论文（网络检索亦无专文，仅样本表转引）；TNS 无本源条目（Swift GRB 未编 TNS 号）。新增 6 行（原 9 行全保留、零删除）：UVOT white_FC/u_FC 上限 2 行（GCN 30529，T_start/T_stop 窗口中点口径）+MASTER-SAAO/Tavrida 白光上限 4 行（GCN 30496 表 Tmid−T0 锚）；GCN 30529 表内 white/u 行与 white_FC/u_FC 行 T_start/T_stop 相同、系同一 FC 曝光重复列出，按 §3.4 保留 _FC 行并留本注。Gext_corr 全表 15 行均 n：UVOT 原文明示未做银消改正（GCN 30529，E(B−V)=0.097），MeerLICHT/MASTER/Zeiss/CAFOS/GTC 各通告全文检索均无银消改正声明。⑦ mag_system：UVOT=Vega（原文声明 UVOT photometric system，Breeveld et al. 2011, AIP Conf. Proc. 1358, 373）；CAFOS=AB（原文明示 AB magnitude）；MeerLICHT/MASTER/Zeiss-1000/GTC 原文均未声明系统，mag_system 留空。⑧ 本源 lc 无 band 含 keV 的 X 射线行（0 行），T0 改动时间轴处理即上列行级处置；external/swiftgrbba 有 Burst Analyser X 射线光变产品，按契约 X 射线暂不审核、未入库。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog",
+    "t0_note": "T0 = Swift/BAT trigger #1061482（external/swift_bat trigger_time=2021-07-24T20:14:09.244380Z；GCN 30497 给 20:14:09 UT）。旧 bot 值 2021-07-24T20:25:18Z 为 MeerLICHT 观测序列起点（GCN 30498），2026-12-12 审核废弃（原 t0_basis=meta_trigger、t0_note=t0 为 meta trigger-time 均不实，原值留 info comment ①）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-12"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Breeveld+2011",
+      "url": "https://doi.org/10.1063/1.3621807",
+      "title": "An Updated Ultraviolet Calibration for the Swift/UVOT",
+      "bibtex": "@ARTICLE{2011AIPC.1358..373B,\n       author = {Breeveld, A. A. and Landsman, W. and Holland, S. T. and Roming, P. and Kuin, N. P. M. and Page, M. J. and McEnery, J. E. and Racusin, J. L. and Gehrels, N.},\n       title = {An Updated Ultraviolet Calibration for the Swift/UVOT},\n       journal = {AIP Conference Proceedings},\n       year = 2011,\n       volume = 1358,\n       pages = {373},\n       doi = {10.1063/1.3621807}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
