@@ -1,12 +1,15 @@
 {
   "transient_id": "GRB160521B",
   "alias": [
-    "GRB 160521385"
+    "GRB 160521B",
+    "GRB160521385",
+    "GRB 160521.385",
+    "bn160521385"
   ],
-  "ra": 148.0399932861328,
-  "dec": 79.0199966430664,
-  "T0": "2016-05-21T09:14:02.030000Z",
-  "T0_ref": null,
+  "ra": 147.6665,
+  "dec": 79.0305,
+  "T0": "2016-05-21T09:13:58.029000Z",
+  "T0_ref": "GCN 19443（Fermi GBM 触发通告 UT 09:13:58.03，trigger 485514842/160521385）；Fermi GBM catalog (fermigbrst) trigger_time=2016-05-21T09:13:58.029Z（原值 2016-05-21T09:14:02.030000Z 系 2FLGC trigger_met=485514842.03 s 未扣 4 闰秒的MET→UTC 直译，偏晚 4.001 s，机制见 comment）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -14,17 +17,37 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 19444",
+  "pos_error": 4.2,
+  "pos_ref": "GCN 19464（Swift-XRT 精化余辉位 147.6665、+79.0305，4.2″ radius 90% confidence；2026-12-12 UKSSDC ToO_GRBs/00020615 页复核同值）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)",
+  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)。审核 Rusty-Harpoon@Zcode(A) 2026-12-12。【身份】GRB160521B＝Fermi/GBM trigger 485514842（bn160521385）；GBM 触发通告 GCN 19443：「At 09:13:58.03 UT on 21 May 2016, the Fermi Gamma-Ray Burst Monitor triggered and located GRB 160521B (trigger 485514842 / 160521385)」；LAT 团队 GCN 19444 同秒检出高能辐射（>10 光子 >100 MeV，最高 12 GeV@+420 s；2FLGC 表 ext_emission_max_ene=13000 MeV@+422.62 s、tl100=2109.2 s）；Konus-Wind 亦触发（GCN 19462，其 T0=09:13:57.337 UT，早于 GBM 0.7 s，以各自触发为零点）；Swift ToO 观测（GCN 19445，target 00020615）。撞名排除：同日 GRB160521A 为 INTEGRAL 暴（GCN 19442，RA≈129.7、Dec≈46.9），与本源无关；GBM 当日另一触发 bn160521839（20:07:53.873Z、Dec≈−13.7）亦非本源。alias 处置：删 bot 伪形「GRB 160521385」；新增 GCN 19443 主题行原文用名「GRB 160521B」与通告正文原文用名 trigger 485514842 / 160521385（官方目录 FERMIGBRST name=GRB160521385、name_alt「GRB 160521.385」「bn160521385」）。【T0】原值 2016-05-21T09:14:02.030000Z 系 bot 将 2FLGC trigger_met=485514842.03 s 以 2001-01-01T00:00:00 纪元直接换算、漏扣 2001 年以来生效的 4 次闰秒（2005-12-31、2008-12-31、2012-06-30、2015-06-30），偏晚 4.001 s（Issue #67 家族；PR #1750 无 T0_offset：机制性错锚按规则直接改 T0）；脚本核验：485514842.03 s 天真换算＝09:14:02.030、扣 4 闰秒＝09:13:58.030，与 GCN 19443/19444 的 UT 09:13:58.03 一致；GBM 触发仪器官方目录 FERMIGBRST trigger_time=2016-05-21T09:13:58.029Z（swiftgrbba 快照 09:13:58.030Z、2FLGC 自带 UTC 列 09:13:58.002 备查）→ T0=2016-05-21T09:13:58.029000Z（δ=−4.001 s）；lc 全表 3 行 mjd 保持原文分数日历元、time=mjd−T0 重算（各 +4.001 s），本源无 X 射线行。【定位】原 ra/dec=148.04/79.02（float32 残渣）配 pos_ref=GCN 19444 系 bot 混搭：坐标实为 2FLGC LAT 似然位（表内 error_radius=0.13°=468″，LAT transient factory，90%），而 GCN 19444 原文 LAT 地面位为 RA,Dec=148.17、79.01、0.17°（90%，仅统计）——旧值两者均降备查。按定位优先级改用 Swift-XRT 确认余辉位：GCN 19448 初报 Source 1=147.6669、+79.0302（4.6″，90%）；GCN 19464 精化=147.6665、+79.0305（09:50:39.96、+79:01:49.7），4.2″（radius, 90% confidence），该源 3σ 变暗证认为余辉、距 LAT 位 5.9′；2026-12-12 抓取 UKSSDC ToO 页（swift.ac.uk/ToO_GRBs/00020615）复核同值（147.66650、+79.03048、Err90 4.2″，仍在变暗）→ ra=147.6665、dec=79.0305、pos_error=4.2、pos_error_confidence=90（原文声明口径）、pos_ref=GCN 19464；swift_xrt_live 快照（2026-07-21）147.66634、+79.03071（4.8″）与 swiftgrbba 快照（147.66688、79.031，3.1″）备查。【sub_tag】保留 Fermi-LAT（GCN 19444 LAT 探测，2FLGC 在册）；新增 lgrb：t90=2.816±0.628 s（50–300 keV，Fermi GBM catalog），按目录 t90 判 lgrb（GCN 19443「duration (T90) of about 2.8 s」、Konus-Wind GCN 19462 亦称 long-duration）。【红移】无实测红移；GCN 19456（Ruffini 团队）由 BdHN 理论推测 z>2.5 至 z∼10，非实测、不写入 redshift。【测光检索（2026-12-12）】仓内 gcn/archive 全文检索（160521B/160521385/160521.385）命中 9 篇（GCN 19443/19444/19445/19448/19449/19456/19462/19464/19563）；SciX（scixplorer.org API，q=「GRB 160521B」与 160521B）同 9 篇、无独立研究论文；external/rssgrbag 0 行、grbsn_webtool 无该事件、uvot_grb/swift_bat/konus_wind 快照均无本源；mpe_greiner 当日 2 条（160521A=INTEGRAL；160521B 位置即 Fermi 地面位 10′ 框）；TNS 不适用（GRB 类、无光学暂现源命名）。处置：GCN 19449 UVOT 五波段上限（有明确观测窗）全部入库（新增 5 行）；GCN 19563 三行 AMI 15 GHz 上限已在库（time 随 T0 重算＋补 time_err=432 s）；GCN 19448/19464 的 XRT 计数率/流量与 2FLGC 的 LAT >100 MeV 光变（LC_* 矢量列）属 X 射线/能量串车道，按契约暂不入库。",
   "sub_tag": [
-    "Fermi-LAT"
+    "Fermi-LAT",
+    "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-12"
+    }
+  },
+  "articles": [
+    {
+      "name": "Ajello+2019",
+      "url": "https://doi.org/10.3847/1538-4357/ab1d4e",
+      "title": "A Decade of Gamma-Ray Bursts Observed by Fermi-LAT: The Second GRB Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Breeveld+2011",
+      "url": "https://doi.org/10.1063/1.3621807",
+      "title": "An Updated Ultraviolet Calibration for the Swift/UVOT",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
