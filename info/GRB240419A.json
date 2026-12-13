@@ -1,31 +1,49 @@
 {
   "transient_id": "GRB240419A",
-  "alias": [],
+  "alias": [
+    "GRB 240419A",
+    "BAT 1222955"
+  ],
   "ra": 94.53404,
   "dec": -44.99925,
-  "T0": "2024-04-19T01:49:38Z",
-  "T0_ref": null,
+  "T0": "2024-04-19T01:48:01.136900Z",
+  "T0_ref": "swift_bat 目录快照（external/swift_bat，BAT 1222955）trigger_time UTC 列=2024-04-19T01:48:01.136900（MET 列 735184114.432 粗化，按 UTC 列权威）；GCN 36169：At 01:48:01 UT, BAT triggered GRB 240419A (trigger=1222955)；GCN 36255 refined 同触发号；swiftgrbba 快照 2024-04-19T01:48:01.000 整秒互证。原 T0=2024-04-19T01:49:38Z 为 GCN 36183 REM 观测起点误锚（δ=-96.8631 s）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/UVOT",
-  "redshift": 5.178,
+  "Trigger_Instrument": "Swift/BAT",
+  "redshift": 5.1777,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.9,
-  "pos_ref": "GCN 36170",
-  "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta; GCN 36200",
-  "comment": null,
-  "sub_tag": [],
+  "pos_error": 0.5,
+  "pos_ref": "Brivio et al. 2025 (A&A 703, A49) Sec.2.2：RA=06:18:08.17, Dec=-44:59:57.3（SkyMapper DR4 天体测量，原文 uncertainty 0.500″）；Schneider et al., GCN 36175",
+  "redshift_type": "spec",
+  "redshift_ref": "Brivio et al. 2025 (A&A 703, A49) Sec.3.2：VLT/UVES 吸收线 zGRB=5.1777±0.0002；首次通报 z=5.178 见 Schneider et al., GCN 36176",
+  "comment": "2026-12-13 审核（Rusty-Harpoon@Zcode(A)）。T0：原 T0=2024-04-19T01:49:38Z（bot meta_trigger）实为 GCN 36183 的 REM 观测起点（原文 starting on 2024 April 19 at 01:49:38 UT，i.e. 1.6 minutes after the event），非触发时刻；改取触发仪器 BAT 触发：GCN 36169 At 01:48:01 UT（trigger=1222955）+ swift_bat 目录快照 trigger_time UTC 列=2024-04-19T01:48:01.136900（同表 MET 列 735184114.432 粗化/换算有误，按 UTC 列权威留证；swiftgrbba 快照 01:48:01.000 整秒互证）；全表 time/mjd 已按 δ=-96.8631 s 重算（lc 各行 comment 留原值）。定位：坐标 94.53404/-44.99925 与文献天体测量位一致（RA=06:18:08.17，Dec=-44:59:57.3，SkyMapper DR4 定标，Brivio+2025 Sec.2.2；Schneider GCN 36175 同值），未改；pos_error 1.9 角秒（90%，prompt enhanced XRT，GCN 36170）→ 0.5 角秒（Brivio+2025 原文 uncertainty of 0.500″）；旧值备查：ra=94.53404/dec=-44.99925/pos_error=1.9/pos_ref=GCN 36170（RA,Dec 94.53358,-44.99999，1.9″ 90% containment）。pos_error_confidence 留空：论文未标注该 0.5″ 的置信水平。红移：z=5.1777±0.0002（VLT/UVES 吸收线主分量，Brivio+2025 Sec.3.2；首次通报 z=5.178 见 Schneider GCN 36176；另有低电离次分量 z=5.1734±0.0002，Δv~210 km/s）。redshift_type=spec。分类：T90=114.26±33.13 s（15-350 keV，swift_bat batgrbcat 目录 summary_general，Brivio+2025 正文同值引用）按目录 t90 判 lgrb；GCN 36255 精化分析初值 T90=3.00±1.41 s（其数据窗 T-60~T+243 s 未含目录 T100 起点 T0-74.04 s 起的前兆发射）；swiftgrbba 快照引 GCN 值 3.0 s——目录与通告 t90 矛盾的机制如上，按数据来源层级（已发表文章引用的目录值）取 114.26 s。其他参数：fluence(15-150 keV)=6.28e-7 erg/cm2（batgrbcat）/8.4±2.1e-8（GCN 36255 初值）；1s 峰光子流量 0.6±0.1 ph/cm2/s（GCN 36255）；Eiso=3.0e52 erg（Brivio+2025）；XRT N_H,z=1.0(+0.6/-0.3)e23 cm-2（Brivio+2025，超银河值 6.6e20 cm-2）。X 射线行：本源 lc 无 keV 行；Brivio+2025 含 Swift/XRT 光变分析（T0+117 s~162.2 ks），X 射线数据暂不入库。alias 证据：「GRB 240419A」（GCN 36169 原文用名）；「BAT 1222955」（external/swift_bat batgrbcat 快照 name_alt，GCN 36169 trigger=1222955）。宿主：未建立 host_galaxy（Brivio+2025 未给出宿主星系探测）。检索留证（2026-12-13）：仓内 gcn/archive 全库 46198 篇按 240419 检索命中 26 篇，其中本源 12 篇（36169/36170/36174/36175/36176/36182/36183/36185/36193/36200/36250/36255，均逐篇打开核对）；external/rssgrbag 0 条、external/grbsn_webtool 无 240419 事件、external/uvot_grb 0 条；ADS/SciX 无 token 未查（audit/unverified.tsv 已登记 search-limited），经 arXiv API（all:GRB 240419A 命中 1 篇）+ OpenAlex（4 条）+ Crossref 命中 Brivio et al. 2025（A&A 703, A49，唯一含本源测光表的研究论文；另 2 条 Zenodo 偏振理论存档、1 篇 2026 ApJL 1006 L34 为 SFRD 样本统计文、无本源新测光）；TNS 不适用（GRB 无 TNS 命名）。lc 由 9 行扩至 63 行：新增 55 行（Brivio+2025 表 A.1 全 45 行、GCN 36193 UVOT 官方上限 9 行、GCN 36185 MASTER 上限 1 行），原 GCN36175 的 VLT R 行确证重复删除（VoR 表 A.1 同帧取代）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog_trigger_time_utc",
+    "t0_note": "2026-12-13 审核：原 t0_basis=meta_trigger、原 t0_note=t0 为 meta trigger-time（真实触发时刻） 为 bot ETL 误锚（GCN 36183 REM 观测起点 01:49:38 UT 被当触发时刻）；已改 BAT 触发 01:48:01.136900（swift_bat 目录 UTC 列），δ=-96.8631 s，原值备查见 comment 与 T0_ref",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Brivio+2025",
+      "url": "https://doi.org/10.1051/0004-6361/202555757",
+      "title": "The most distant optically polarised GRB afterglow: GRB 240419A at z = 5.178",
+      "bibtex": "@ARTICLE{2025A&A...703A..49B,\n       author = {{Brivio}, R. and {Covino}, S. and {Ferro}, M. and {Saccardi}, A. and {Martin-Carrillo}, A. and {Kuwata}, A. and {Toma}, K. and {D'Avanzo}, P. and {Hu}, Y.-D. and {Izzo}, L. and {Kobayashi}, S. and {Laskar}, T. and {Leloudas}, G. and {Malesani}, D.~B. and {Pursiainen}, M. and {Vergani}, S. and {Wiersema}, K. and {Bloemen}, S. and {Campana}, S. and {D'Elia}, V. and {de Wet}, S. and {de Pasquale}, M. and {Groot}, P.~J. and {Jakobsson}, P. and {Mao}, J. and {Melandri}, A. and {Pugliese}, G. and {Rossi}, A. and {Salvaterra}, R. and {Schneider}, B. and {Tanvir}, N.~R. and {van Roestel}, J. and {Vreeswijk}, P.~M. and {Zafar}, T.},\n        title = {The most distant optically polarised GRB afterglow: GRB 240419A at z = 5.178},\n      journal = {Astronomy \\& Astrophysics},\n         year = 2025,\n       volume = 703,\n          eid = {A49},\n        pages = {A49},\n          doi = {10.1051/0004-6361/202555757},\n       eprint = {2511.05123},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2025A\\%26A...703A..49B}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
