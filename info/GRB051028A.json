@@ -1,27 +1,32 @@
 {
   "transient_id": "GRB051028A",
-  "alias": [],
-  "ra": 27.1625,
-  "dec": 47.816667,
-  "T0": "2005-10-28T13:36:07.159000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 051028",
+    "GRB051028.6",
+    "H3951",
+    "Swift 20020"
+  ],
+  "ra": 27.0625,
+  "dec": 47.752611,
+  "T0": "2005-10-28T13:36:01.470000Z",
+  "T0_ref": "GCN 4172(HETE FREGATE/WXM 触发 13:36:01.47 UT = 48961.47 s UT); VoR Castro-Tirado+2006 §1 与 VoR Urata+2007 §1 同值; external/swift_grb trigger_time=2005-10-28T13:36:01.47Z; external/uvot_grb TRIGTIME=152199361(2005-301-13:36:01)",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "HETE-2",
-  "redshift": 3.5,
+  "redshift": 3.7,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.2,
+  "pos_ref": "Castro-Tirado+2006(A&A 459,763) §3.2 WHT 光学对应体 USNO-B 天测位 01h48m15.00s +47°45′09.4″(0.2″, 1σ)",
+  "redshift_type": "est",
+  "redshift_ref": "Castro-Tirado+2006(A&A 459,763) §3.3 pseudo-z=3.7±1.8(Pélangeon+2006 估计量); Urata+2007 同值",
+  "comment": "审核(Rusty-Harpoon@Zcode(A), 2026-12-13)。(1)T0: 旧值 2005-10-28T13:36:07.159000Z = Konus-Wind 触发时刻(GCN 4183: T0=48967.159 s UT) —— bot ETL 触发仪器错取家族(同 GRB190106A: 取了 Konus 触发而触发仪器为 HETE-2); 改按触发仪器 HETE 官方通告 GCN 4172 取 13:36:01.47 UT(48961.47 s UT, 25-400 keV 触发); VoR Castro-Tirado+2006 §1 与 VoR Urata+2007 §1 同值; external/swift_grb trigger_time=2005-10-28T13:36:01.47Z、external/uvot_grb TRIGTIME=152199361(2005-301-13:36:01)、Swift archive target 00020020 互证; δ=T0_new−T0_old=−5.689 s; 全表保 time、mjd:=新T0+time(X射线13行只动mjd, source恒空; BA 时间轴本即触发历元: Swift archive TRIGTIME=152199361 MET=2005-301-13:36:01, BA 数据文件 xrt_flux_pc_DENSITY_incbad.qdp 的 13 行 time 逐一吻合)。(2)定位: 旧 ra=27.1625, dec=47.816667(external/mpe_greiner 快照: HETE WXM X-ray position 01h48m39s +47°49′, 误差 19.5′)→新 ra=27.0625, dec=47.752611(Castro-Tirado+2006 VoR §3.2: WHT 光学对应体 USNO-B 天测位 01h48m15.00s +47°45′09.4″, 0.2″ 1σ); GCN 4175 初步位(±1.0″)、GCN 4205 XRT 精化位(3.8″ 90%)、external/uvot_grb (ra 27.062542, dec 47.752556, POS_REF=GCN4175)备查。(3)红移: 旧值 3.5 在 GCN 全库 15 篇相关通告/两篇 VoR/Greiner 页均无出处, 废弃; 改 pseudo-z=3.7±1.8(Castro-Tirado+2006 VoR §3.3/结论, Pélangeon+2006 估计量; Urata+2007 同值; 正文另由 VRI SED 约束 z≈3-4), type=est(非实测)。(4)sub_tag: 旧 SN-lc 为 tags.json 受控词表内标签(kind=sub, supernova-light-curve), 但与本源分类不符——本源 lc 为 GRB 余辉光变(无 SN 成分), t90=16 s (GCN 4172, 30-400 keV 与 7-30 keV; VoR 明确 long-duration; external/uvot_grb t90_obs=16.0)→删除改 lgrb, 按目录 t90 判 lgrb。(5)alias: GRB051028.6←GCN 4171 原文用名(responded to HETE GRB051028.6; GCN 4173 同); GRB 051028=GCN 4172 等通告原文用名(external/swift_grb、external/uvot_grb name 同); H3951=GCN 4172 原文(=H3951, HETE trigger 3951)、external/swift_grb name_alt; Swift 20020=external/swift_grb name_alt(Swift TOO target 20020, archive sequence 00020020)。(6)lc 行级(58 行, 全部逐行溯源): 45 光学行重建+6 行 discard(GCN 4278/4171/4173/4178/4179/4176 初步值被 VoR 表 1 或更正通告 GCN 4182 取代, 同测重复), 13 条 X 射线行(10keV)只动 mjd; Castro-Tirado+2006 VoR 表 1 共 20 行全入库、Urata+2007 VoR 表 1 共 8 行全入库、GCN 4177 UVOT 4 条限、GCN 4182 MASTER 5 条限(更正链: GCN 4171/4173 的 17.0/17.9 被更正为 17.5/18.3, 更正行保留、原行 discard)、GCN 5190 WIDGET 限, 补 0 新行; MASTER 未滤波行 band R→G、WIDGET 未滤波行 band V→G(原 band 来自 Dainotti 转写), 相应派生消光列已清空待维护者重算; Dainotti outlier 标记处置: 基线仅 idx10/12 两行 Ic discard=y, VoR 表 1 均为正常探测→恢复 n, 其余 idx14/20/29/32/45 五行基线已 n、核实后维持; Urata 8 行 telescope 1m/TRIPOL 为 bot 误挂, 改 LOT(1m)/PI1300B(VoR §2)。测光检索(2026-12-13): 仓内 gcn/archive 全文检索 051028/H3951/trigger 3951 命中 15 篇(GCN 4171-4184、4205、4278、5190; 其中含光学数值 9 篇, 逐篇核对, 数值全部在表或已 discard); external/rssgrbag(74 源射电光变)与 external/grbsn_webtool 事件集均无 051028; external/uvot_grb 为目录级(T0/位置互证用, 不含光变表); ADS/SciX 无 API token 未作独立检索(已登记 audit/unverified.tsv search-limited 行, 不据此下无测光结论; 上述两篇 VoR 为该源仅有的已发表测光研究)。",
   "sub_tag": [
-    "SN-lc"
+    "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "1sigma",
   "extra_data": {
     "params": {
       "grb_type": {
@@ -34,29 +39,34 @@
         "v": 16.0
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
       "name": "Dainotti+2024",
       "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "title": "An optical gamma-ray burst catalogue with measured redshift – I. Data release of 535 gamma-ray bursts and colour evolution",
+      "url": "https://doi.org/10.1093/mnras/stae1484",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution},\n       journal = {Monthly Notices of the Royal Astronomical Society},\n       year = {2024},\n       volume = {533},\n       pages = {4023-4043},\n       doi = {10.1093/mnras/stae1484},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D/abstract},\n}"
     },
     {
-      "bibtex": "@ARTICLE{2006A&A....45....9C,\n       author = {A. J. Castro-Tirado and M. Jelinek and S. B. Pandey and S. McBreen and J. de Jong and D. K. Sahu and P. Ferrero and J. A. Caballero and J. Gorosabel and D. A. Kann and S. Klose and A. de Ugarte Postigo and G. C. Anupama and C. Gry and S. Guziy and S. Srividya and L. Valdivielso and S. Vanniarajan and A. A. Henden},\n       title = {GRB 051028: an intrinsically faint GRB at high redshift?},\n       journal = {Astron.Astrophys. 459 (2006) 763-767},\n       year = {2006},\n       doi = {10.1051/0004-6361:20054757},\n       eprint = {astro-ph/0609654},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2006A&A....45....9C/abstract},\n}",
       "name": "Castro-Tirado+2006",
       "source": "bot",
       "title": "GRB 051028: an intrinsically faint GRB at high redshift?",
-      "url": "https://ui.adsabs.harvard.edu/abs/2006A&A....45....9C/abstract"
+      "url": "https://doi.org/10.1051/0004-6361:20054757",
+      "bibtex": "@ARTICLE{2006A&A....459..763C,\n       author = {A. J. Castro-Tirado and M. Jelinek and S. B. Pandey and S. McBreen and J. de Jong and D. K. Sahu and P. Ferrero and J. A. Caballero and J. Gorosabel and D. A. Kann and S. Klose and A. de Ugarte Postigo and G. C. Anupama and C. Gry and S. Guziy and S. Srividya and L. Valdivielso and S. Vanniarajan and A. A. Henden},\n       title = {GRB 051028: an intrinsically faint GRB at high redshift?},\n       journal = {Astronomy & Astrophysics},\n       year = {2006},\n       volume = {459},\n       pages = {763-767},\n       doi = {10.1051/0004-6361:20054757},\n       eprint = {astro-ph/0609654},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2006A%26A...459..763C/abstract},\n}"
     },
     {
-      "bibtex": "@ARTICLE{2007arXiv07060561U,\n       author = {Yuji Urata and Kui-Yun Huang and Ping-Hung Kuo and Wing-Huen Ip and Yulei Qiu and Keisuke Masuno and Makoto Tashiro and Keichi Abe and Kaori Onda and Natsuki Kodaka and Makoto Kuwahara and Toru Tamagawa and Fumihiko Usui and Kunihito Ioka and Yi-Hsi Lee and Jianyan Wei and Jinsong Deng and Weikang Zheng and Kazuo Makishima},\n       title = {A multi band study of the optically dark GRB 051028},\n       journal = {arXiv e-prints},\n       year = {2007},\n       doi = {10.1093/pasj/59.4.L29},\n       eprint = {0706.0561},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2007arXiv07060561U/abstract},\n}",
       "name": "Urata+2007",
       "source": "bot",
       "title": "A multi band study of the optically dark GRB 051028",
-      "url": "https://ui.adsabs.harvard.edu/abs/2007arXiv07060561U/abstract"
+      "url": "https://doi.org/10.1093/pasj/59.4.L29",
+      "bibtex": "@ARTICLE{2007PASJ...59L..29U,\n       author = {Yuji Urata and Kui-Yun Huang and Ping-Hung Kuo and Wing-Huen Ip and Yulei Qiu and Keisuke Masuno and Makoto Tashiro and Keiichi Abe and Kaori Onda and Natsuki Kodaka and Makoto Kuwahara and Toru Tamagawa and Fumihiko Usui and Kunihito Ioka and Yi-Hsi Lee and Jianyan Wei and Jinsong Deng and Weikang Zheng and Kazuo Makishima},\n       title = {A Multiband Study of the Optically Dark GRB 051028},\n       journal = {Publications of the Astronomical Society of Japan},\n       year = {2007},\n       volume = {59},\n       number = {4},\n       pages = {L29-L33},\n       doi = {10.1093/pasj/59.4.L29},\n       eprint = {0706.0561},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2007PASJ...59L..29U/abstract},\n}"
     }
   ],
   "host_galaxy": null
