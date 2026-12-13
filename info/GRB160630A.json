@@ -1,29 +1,49 @@
 {
   "transient_id": "GRB160630A",
-  "alias": [],
-  "ra": 198.2584,
-  "dec": -56.042,
-  "T0": "2016-06-30T04:05:00Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 160630A",
+    "BAT 702252"
+  ],
+  "ra": 198.2585,
+  "dec": -56.0416111,
+  "T0": "2016-06-30T04:04:09.942380Z",
+  "T0_ref": "external/swift_bat 目录 trigger_time=2016-06-30T04:04:09.942380Z（Swift/BAT 官方目录，trigger #702252，UTC 列为权威，快照 MET 列 488952266.432 为毫秒粗化值不可作亚秒依据）；GCN 19624 整秒值 04:04:09 UT 一致；external/swiftgrbba trigger_time=2016-06-30T04:04:09.000Z 一致",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 1.7,
-  "pos_ref": "GCN 19626",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 0.3,
+  "pos_ref": "GCN 19625（GROND 光学对应体 RA=13:13:02.04 Dec=-56:02:29.8，误差 0.3″）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "T0 重锚：旧值 2016-06-30T04:05:00Z（bot meta_trigger，非触发时刻、无出处，恰为整秒触发 04:04:09+51 s）→ 新值 2016-06-30T04:04:09.942380Z（external/swift_bat 目录 trigger_time，UTC 列；该快照 MET 列 488952266.432 为毫秒级粗化值、亚秒部分与 UTC 列不自洽，以 UTC 列为权威）。GCN 19624 原文「At 04:04:09 UT, the Swift BAT triggered」整秒一致，external/swiftgrbba trigger_time=2016-06-30T04:04:09.000Z 一致。δ=T0_new−T0_old=−50.057620 s；lc 全表 time 相对触发重锚（原 5 行 time 系 bot 错锚 T0=04:05:00Z 与整秒触发链之差，均小 51 s），mjd:=T0+time 重算，行数行序不变。无 T0_offset（无 >1 s 真实偏移证据）。定位：旧 ra=198.2584, dec=-56.042（GCN 19624 XRT 初值 2.1″/90%）+ pos_error=1.7、pos_ref=GCN 19626（enhanced 位 198.25909,-56.04183，1.7″/90%）系跨通告错配，均留查；新值取 GCN 19625 GROND 光学对应体（RA=13:13:02.04, Dec=-56:02:29.8，误差 0.3″，原文称位于 1.8″ XRT 误差圈边缘，与 GCN 19626 enhanced 位相距约 1.4″）；0.3″ 为天体测量误差、原文未标注置信水平→pos_error_confidence 留空。分类：external/swift_bat 目录 t90=29.552±5.608 s（15–350 keV）、GCN 19639 精化 T90=29.50±5.51 s，Greiner+2024（GROND 样本 I，表 5）分类 L；按目录 t90 与研究文章分类判 lgrb。alias：「GRB 160630A」GCN 19624 原文用名；「BAT 702252」external/swift_bat name_alt（官方目录别名）。银消：该方向 E(B-V)=0.43 mag（GCN 19625 GROND，Schlafly&Finkbeiner 2011）/0.48（GCN 19631 UVOT，Schlegel+1998）/0.43（GCN 19636 PROMPT）；lc 各来源原文明示未做银消改正（REM 行全文无改正声明），全部行 Gext_corr=n。红移：无实测值；Deng+2023（ApJ 943,126，arXiv:2212.01990 表 2）L-T-E 相关 z_est=0.73 系伪红移估计（非实测），未填 redshift，见 PR 待决①。测光检索留证（2026-12-13）：仓内 gcn/archive 全文检索「160630A」命中 10 篇＋trigger 号「702252」命中 7 篇（并集同一批 10 篇），全部通读；external/rssgrbag 无该源、grbsn_webtool 无该事件、uvot_grb 快照无该源、swift_xrt_live/swiftgrbba/mpe_greiner 仅目录参数与 X 射线量（X 射线不入库）。文献（web 检索交叉，ADS/SciX API 无凭据 401 留痕）：Greiner+2024 表 5 仅成员行（L、GROND 起测 04:10:58、总曝光 409 s、Det=y）、Becerra+2023 表 3 仅 E(B-V)/T90、Deng+2023 仅伪红移参数，均无逐行测光表。GCN 侧新捞带时间锚测光 15 行（UVOT 上限 9、TAROT 上限 3、Zadko 上限 1、PROMPT 探测 2）全部入库；原 5 行重锚保留；lc 5→20 行。X 射线：GCN 19630 有 XRT 精化分析，本源 lc 无 X 射线行（band 含 keV 行数 0），发现 X 射线数据暂不处理。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_trigger_time",
+    "t0_note": "T0=Swift/BAT 官方目录 trigger_time（UTC 列）2016-06-30T04:04:09.942380Z；原 bot t0_basis=meta_trigger（T0=2016-06-30T04:05:00Z，非触发时刻）已改，原值留 info.comment 备查",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND gamma-ray burst sample. I. Overview and statistics",
+      "bibtex": "@article{Greiner2024A&A...691A158,\n  author = {{Greiner}, J. and {Krühler}, T. and {Bolmer}, J. and {Klose}, S. and {Afonso}, P. M. J. and {Elliott}, J. and {Filgas}, R. and {Graham}, J. F. and {Kann}, D. A. and {Knust}, F. and {Küpcü Yoldaş}, A. and {Nardini}, M. and {Nicuesa Guelbenzu}, A. M. and {Olivares Estay}, F. and {Rossi}, A. and {Schady}, P. and {Schweyer}, T. and {Sudilovsky}, V. and {Varela}, K. and {Wiseman}, P.},\n  title = {The GROND gamma-ray burst sample. I. Overview and statistics},\n  journal = {Astronomy \\& Astrophysics},\n  year = 2024,\n  volume = 691,\n  pages = {A158},\n  doi = {10.1051/0004-6361/202449659},\n  eprint = {2410.14441},\n  archivePrefix = {arXiv}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
