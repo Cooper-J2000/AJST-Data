@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB200612A",
-  "alias": [],
-  "ra": 302.7017,
-  "dec": -45.3343,
-  "T0": "2020-06-12T04:39:37Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB200612.19",
+    "bn200612201",
+    "AT2020mjl",
+    "MASTER OT J201048.64-452006.7"
+  ],
+  "ra": 302.70204,
+  "dec": -45.3355,
+  "T0": "2020-06-12T04:39:37.140020Z",
+  "T0_ref": "GCN 27915（Swift/BAT trigger 977310：2020-06-12 04:39:37 UT）；GCN 27923/27924 同历元互证（XRT/BA 分析均以 BAT 触发为纪元）；Chen+2024（RAA 24:025017、DOI 10.1088/1674-4527/ad1d2a）VoR 同以 BAT 04:39:37 UT 为 T0。亚秒按《数据审核提示词》§3.2「只差亚秒以触发仪器给出的亚秒值为准」直接改进 T0：external/swift_bat 目录 trigger_time=2020-06-12T04:39:37.140020Z（summary_general.txt Trig_time_UTC 列原值；同表 Trig_time_met=613629602.240 与 UTC 列换算不自洽、met-utc 差全表离散 -1～+35.7 s，以 UTC 列为准、与 GCN 整秒一致）。同日 Fermi/GBM 触发 613630183（bn200612201、04:49:38.683 UT，GCN 27934；external/fermi_gbm 目录同值）＝同一暴 T+601.5 s 的扩展活动（GCN 27915 明示 may be extended activity of the same source；GBM 目录 t90_start=-570.38 s 与 BAT 触发互证），非他事件、不作 T0；不写 T0_offset（亚秒级差异按 §3.2 直接改进 T0）。",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift",
@@ -16,17 +21,22 @@
   "pos_ref": "GCN 27921",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "audit 2026-12-13（Rusty-Harpoon@Zcode(A)）。（1）定位：ra/dec 旧值 302.7017/-45.3343 为 GCN 27915 初始 XRT 位（5.1″、90%），bot 误配了 GCN 27921 的 1.5″ 误差；现改为 GCN 27921 增强 XRT 位 302.70204/-45.33550（1.5″ radius、90% confidence→pos_error_confidence=90 按原文口径；pos_ref 仍 GCN 27921）。无已发表文献的对应体天体测量坐标；光学对应体 MASTER OT J201048.64-452006.7 位 302.70267/-45.33519（GCN 27917 表、MASTER 实时库，误差未标注、非文献级），距增强 XRT 位约 1.9″ 相容，备查（按 §3.1 优先级仍用 XRT 增强位）。（2）T0：旧值 2020-06-12T04:39:37Z（bot meta_trigger 整秒）→ 新值 2020-06-12T04:39:37.140020Z（external/swift_bat 目录 Trig_time_UTC 列原值），δ=+0.140020 s，lc 全表 mjd 重算（详见 T0_ref）；旧 extra_data 口径 t0_basis=meta_trigger、t0_note「t0 为 meta trigger-time（真实触发时刻）」为 bot 导入标记、已按触发仪器目录改写（旧值留此备查）。（3）sub_tag=ulgrb：Chen+2024（RAA 24:025017）标题与正文 GRB 200612A could be classified as an ultralong gamma-ray burst（按研究文章分类）；Konus GCN 27922 亦称 ultra-long GRB。t90 备查：BAT 精析 171.48±19.74 s（GCN 27924）/ BAT 目录 425.924±7.266 s（15-350 keV、external/swift_bat）/ GBM 目录 984.084±64.7 s（50-300 keV、t90_start=-570.38 s、external/fermi_gbm）/ GBM Team 通告 T90 约 88 s（50-300 keV、GCN 27934）/ Konus 四段辐射至 T0(BAT)+1020 s（GCN 27922）；prompt emission lasting up to ~1020 s（Chen+2024）。（4）红移：无实测。Chen+2024 建模用假定 z≈2.27（长暴均值、Campisi et al. 2010），非测量，redshift 保持 null。（5）别名：新增别名 GRB200612.19（GCN 27916/27917 原文用名「Swift GRB200612.19」、MASTER 对 Swift 触发的命名）；bn200612201（GCN 27934 原文「trigger 613630183/200612201」、external/fermi_gbm 目录 name_alt 同）；AT2020mjl（MASTER 官方实时库 observ.php?id=1380088 标注 AT2020mjl on TNS 2020-06-12 19:00:04 UT、TNS 名，TNS 站需 api_key 未直核）；MASTER OT J201048.64-452006.7（同页 OT 名）。（6）测光检索留证（2026-12-13）：①仓内 gcn/archive 全文检索「200612A」9 篇＋「977310」4 篇＋「613630183」3 篇＋「200612」日期宽检 12 篇（去重后同集）＋「J201048」「AT2020mjl」0 篇——命中 12 篇全部读毕（27915-27918、27919、27920、27921、27922、27923、27924、27929、27934），其中含光学数值/上限 6 篇（27916/27917/27918/27919/27920/27929）；②external/rssgrbag 光变 0 命中、grbsn_webtool SourceData 0 命中、heasarc_grbcat 快照未收录该源（zgrep 200612=0 行）、konus_wind 无该触发（waiting mode、GCN 27922）、uvot_grb/swift_xrt_live 仅目录级参数；③外部：arXiv API 元数据检索「GRB 200612A」0 命中；ADS/SciX 无 token（实测 404/HTTP 202 空响应，已记 audit/unverified.tsv search-limited、不作「无文献」结论）；TNS api 无 api_key→403；④MASTER 官方实时库 observ.php?id=1380088（GCN 27916 指向）取回全系列并存档 downloads/master_1380088.html：OAFA C 52 行、IAC C 3 行、IAC P/P− 28 行、OT 行（17.5）；Chen+2024 VoR（IOP/RAA）全文已读（downloads/chen2024_raa.pdf）。新增 57 行＝OT 探测 2＋OAFA C 上限 50＋IAC C 上限 3＋BOOTES 上限 1＋LCOGT 探测 1，详见 PR。（7）不入库行备查：GCN 27918 的 9 个检查点上限与 OAFA C 系列第 2-10 行同帧（Tmid/Exp/Limit 全同、仅检查点坐标不同且距 OT 0.2265-0.2568°（球面角距逐点自算）、系 Fermi onboard 误差盒 R=34.25° 巡查点）——按同帧测量不重复入库，数值已在 PR 说明列明；OAFA C 系列第 4、5 组（Tmid 1051/1262）为 OT 探测帧、帧限 18.7/18.8 并入对应探测行 comment；IAC P/P−（偏振片）28 行因 filters.json 无对应键暂不入库（待决①）。",
   "sub_tag": [
     "ulgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog_trigger_time",
+    "t0_note": "T0=2020-06-12T04:39:37.140020Z，取 external/swift_bat 目录 Trig_time_UTC 列原值（触发仪器 Swift/BAT 自家目录亚秒；GCN 27915 整秒同值；Chen+2024 VoR 同历元）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [
     {
