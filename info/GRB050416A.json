@@ -1,29 +1,32 @@
 {
   "transient_id": "GRB050416A",
   "alias": [
-    "GRB050416"
+    "GRB050416",
+    "GRB050416A",
+    "XRF 050416A",
+    "BAT 114753"
   ],
-  "ra": 188.475,
-  "dec": 21.05,
-  "T0": "2005-04-16T11:04:44.500000Z",
-  "T0_ref": null,
+  "ra": 188.47748333,
+  "dec": 21.05724167,
+  "T0": "2005-04-16T11:04:44.488360Z",
+  "T0_ref": "external/swift_bat（Swift/BAT GRB Catalog，Lien et al. 2016, ApJ 829, 7 在线更新版）trigger_time=2005-04-16T11:04:44.488360Z（trigger #114753）；GCN 3264/3273 通告值 11:04:44.5 UT，与目录亚秒一致",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 0.65,
+  "redshift": 0.6542,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.56,
+  "pos_ref": "Holland+2007（AJ 133, 122, DOI 10.1086/509656）§2.1 UVOT astrometric position 12h33m54.596s +21°03′26.07″（J2000）",
+  "redshift_type": "spec",
+  "redshift_ref": "Krühler+2015（A&A 581, A125，X-shooter 宿主样本；VizieR J/A+A/581/A125/list）",
+  "comment": "T0 亚秒订正（2026-12-13 审核，PR #1809）：旧 T0=2005-04-16T11:04:44.500000Z（GCN 3264/3273 通告值 11:04:44.5 UT，Swift-BAT trigger #114753）；新 T0 取触发仪器目录 external/swift_bat（Swift/BAT GRB Catalog，Lien et al. 2016, ApJ 829, 7 在线更新版）trigger_time=2005-04-16T11:04:44.488360Z（§3.2 查表行「只差亚秒的 T0→直接改进 T0」），δ=−0.01164 s；全表 time 与其余列不动、mjd:=新T0+time 整体平移，行数行序不变（10keV X 射线行 98 行同样只动 mjd、source 恒空）。定位订正（§3.1 优先级）：旧 ra/dec=188.475/21.05（无误差、无出处，BAT 级粗位）→ 新 ra/dec=188.47748333/21.05724167，取 Holland+2007（AJ 133, 122, DOI 10.1086/509656）§2.1 UVOT 对应体天体测量位 12h33m54.596s +21°03′26.07″（J2000）：统计误差 0.01″、绝对天测精度 0.56″（90% containment）→ pos_error=0.56、pos_error_confidence=90；并列备查：Soderberg+2007（ApJ 661, 982, DOI 10.1086/515562）§2.4 VLA 源位 12h33m54.594s±0.002s +21°03′26.27″±0.04″（与光学/X 射线余辉位合）、GCN 3265 P60 首测位 12:33:54.6 +21:03:26.7、GCN 3276 UVOT 位 12 33 54.56 +21 03 27.73、host_galaxy 位（Hjorth+2012）188.47751/21.05738；实算角距（球面法）：新位与 Soderberg VLA 位差 0.20″、与 host_galaxy 位差 0.51″、与 GCN 3265 P60 位差 0.63″，四个精测位两两互差 ≤0.63″；GCN 3276 UVOT 位为 100 s FC 初步 DSS 定标（原文自称 consistent with the P60 position），与四个精测位差 1.17″–1.74″，备查。红移并列（取 Krühler+2015，与 host_galaxy 同判据）：z=0.6542（X-shooter 宿主光谱，VizieR J/A+A/581/A125/list，2026-12-13 查询）；z=0.6535±0.0002（GCN 3542 Keck LRIS [OII]+Balmer 发射线，Holland+2007 沿用；SGA/uvot_grb、minaev2020 目录取此值）；z=0.6528±0.0002（Soderberg+2007 VoR 同 Keck LRIS 资料重测，swift_bat 目录取此值）。sub_tag=lgrb→XRF：按研究文章分类 XRF（Sakamoto et al. 2006, ApJ 636, L73 分类，见 Holland+2007 §1 转述 'they classify XRF 050416A as an XRF'；Ep=15.6+2.3−2.7 keV；Soderberg+2007 标题/正文同）；T90=2.4±0.2 s（Holland+2007 §1：15–150 keV；GCN 3273 通告：15–350 keV）、目录 t90=6.668±3.422 s（swift_bat/Lien+2016，params.t90_obs）、2.5 s（SGA），均与 XRF 分类不矛盾。alias 证据串：GRB 050416 ← GCN 3264 原文用名；GRB050416A ← GCN 3290 通告主题用名；XRF 050416A ← Holland+2007/Soderberg+2007 原文用名；BAT 114753 ← external/swift_bat name_alt（官方目录名）。身份注：同日另有 GRB 050416B（trigger #114797，2005-04-16T22:35:54.11 UT，RA 133.85/Dec +11.19，GCN 3279/3295），与本源无涉；本源 T0/坐标均对应 #114753。lc 审核摘要（2026-12-13，详见 PR #1809）：逐行对账 403 行；去重 discard=y 73 行（Dainotti+2024/grbLC 转录块 55 行〔soderberg07 41、holland07 10、3270 1、3287×3〕+ Roming+2017 noc-db 归一化伪星等 15 行 + GCN 3267/3318 被 VoR 取代 2 行 + GCN 3276 被 Holland+2007 取代 1 行）；补入 5 行（Kann+2010 SMARTS Ic 探测 2 行、Soderberg+2007 Table 4 射电非探测 3σ 上限 2 行、Soderberg+2007 Table 2 第 1 历元 F775W(AB) 24.35±0.02 @3189888 s 1 行——原库 AB 值漏收、仅存 grbLC 舍入 discard 转录行，修复轮按 VoR 补回并与第 3/4 历元 AB+Johnson 双行并存处置统一）；GCN 行级时间语义改正 9 行（KAIT 63.0 s、Miyazaki 440.5 s、ART 218.5 s、UVOT 3280 252 s×3、Mitsume 10335.5 s×3 等，各行 comment 留证）；修复轮另改正 GCN 3312 MAGNUM 行 upperlimit y→n（原文 'we detected…R~21.3' 为探测估计非上限）并删 3312/3286 行无出处的 mag_system=Vega（原文仅 USNO-B1 星对比、未声明系统）；kann10 15 行 Gext_corr n→y；测光检索留证见 comment 末段。测光检索（2026-12-13）：仓内 gcn/archive 全文 32 篇（源名/trigger #114753/日期多路，A 事件相关 23 篇，含测光数值的已逐行入库或核对于 lc）；external/rssgrbag 2 行（已在 lc，Chandra & Frail 2012）；external/grbsn_webtool/SourceData/GRB050416A 7 文件（UV_Optical_IR 112 行/Optical_NIR/Optical/Radio 及 *_Master 汇总表，与 lc 逐值对账完毕，漏行已补）；ADS/SciX 命中并实际打开核对 3 篇 VoR（Holland+2007 AJ 133,122；Soderberg+2007 ApJ 661,982；Kann+2010 ApJ 720,1513）+ Dainotti+2024 catalogue（grbLC）+ Roming+2017 noc-db（MAST HLSP FITS）；TNS 不适用（GRB 类）。结论：库内测光已与全部可溯来源对账，补 5 行、弃 73 行，其余逐行核对无误。",
   "sub_tag": [
-    "lgrb"
+    "XRF"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -54,7 +57,12 @@
         "v": 4.041212121212121
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [
     {
@@ -77,6 +85,36 @@
       "source": "bot",
       "title": "The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method",
       "url": "https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract"
+    },
+    {
+      "name": "Holland+2007",
+      "url": "https://doi.org/10.1086/509656",
+      "title": "Optical, Infrared, and Ultraviolet Observations of the X-Ray Flash XRF 050416A",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Soderberg+2007",
+      "url": "https://doi.org/10.1086/515562",
+      "title": "A Spectacular Radio Flare from XRF 050416a at 40 Days and Implications for the Nature of X-ray Flashes",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Kann+2010",
+      "url": "https://ui.adsabs.harvard.edu/abs/2010ApJ...720.1513K/abstract",
+      "title": "The Afterglows of Swift-era Gamma-Ray Bursts. I. Comparing Pre-Swift and Swift-era Long/Soft Gamma-Ray Bursts (Type II GRB Optical Afterglows)",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Krühler+2015",
+      "url": "https://ui.adsabs.harvard.edu/abs/2015A%26A...581A.125K/abstract",
+      "title": "GRB hosts through cosmic time. VLT/X-Shooter emission-line spectroscopy of 96 γ-ray-burst-selected galaxies at 0.1 < z < 3.6",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
