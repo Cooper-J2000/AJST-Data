@@ -1,23 +1,28 @@
 {
   "transient_id": "GRB050922C",
-  "alias": [],
-  "ra": 317.391667,
-  "dec": -8.766667,
-  "T0": "2005-09-22T19:55:54.480000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 050922C",
+    "BAT 156467"
+  ],
+  "ra": 317.387846,
+  "dec": -8.758389,
+  "T0": "2005-09-22T19:55:50.400700Z",
+  "T0_ref": "external/swift_bat trigger_time=2005-09-22T19:55:50.400700Z（Swift 官方 BAT 目录, trigger 156467; external/swift_grb 同值; GCN 4013 给 19:55:50 UT, Rykoff+2009 VoR 给 19:55:50.4 UT）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 2.2,
+  "redshift": 2.1992,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 4032; GCN 4044",
-  "comment": null,
-  "sub_tag": [],
+  "pos_error": 0.2,
+  "pos_ref": "GCN 4015",
+  "redshift_type": "spec",
+  "redshift_ref": "Piranomonte2008",
+  "comment": "T0 原值 2005-09-22T19:55:54.480000Z 为 bot 误取 Konus-Wind 触发时刻（GCN 4030: triggered Konus-Wind at T0=71754.480 s UT = 19:55:54.480；external/konus_wind trigger_time 同值），而本源触发仪器为 Swift/BAT（trigger 156467）——「触发仪器错取」时标家族；δ=-4.0793 s，全表 mjd=time+T0 自洽重算（X 射线 BA 行 129 行按 §3.8 保 time、重算 mjd，其余列/行序不动）。定位原值 ra=317.391667, dec=-8.766667（bot 沿用 external/mpe_greiner 目录坐标，BAT 地面位级别）；新值 GCN 4015 NOT 光学对应体 21:09:33.083, -08:45:30.2，原文误差 0.2\"/坐标（非径向值），置信水平原文未标注→pos_error_confidence 留空；旧值留此备查。XRT enhanced 位（external/swift_xrt_live: 317.38777, -8.75842, 1.5\", 90%）与新值一致互证。红移原值 2.2（GCN 4032; GCN 4044），新值 z=2.1992±0.0005（Piranomonte+2008 UVES 谱，spec；GCN 4029 NOT 给 2.198±0.001、GCN 4044 UVES 给 2.199，均并入备查）。t90=4.552±0.4480179 s（15-350 keV, external/swift_bat 目录），按目录 t90 判 lgrb；Minaev+2020 grb_type=II 同向互证。alias：GRB 050922C ← GCN 4013 原文用名；BAT 156467 ← GCN 4013 原文 Trigger=156467（external/swift_bat name_alt 注明目录 swift_bat）。宿主：Kann+2010 'No host galaxy is found down to deep limits'；Schulze+2015 宿主极限 R>26.29（2.199, R）——仅上限不建 host_galaxy。测光检索留证（2026-12-13）：仓内 gcn/archive 全文检索命中 22 篇（4011/4012/4013/4015/4016/4017/4018/4020/4021/4022/4023/4026/4027/4029/4030/4032/4040/4041/4044/4046/4048/4095）逐篇读取，光学数值已全量处置（补 BOOTES/GCN4015/GCN4027/GCN4095 UBV 共 28 行）；external/rssgrbag 0 命中；external/grbsn_webtool 无该源；TNS 无该源条目（2005 Swift GRB 无 TNS 名）。外部文献：Kann+2010 表1 121 行、Rykoff+2009 表 25 行、Roming+2017 noc-db 54 行均机读对账 1:1（明细见 PR 说明）；A&A VoR(Piranomonte+2008) 与 MNRAS VoR(Covino+2013) 整站反爬未通读，取值来自 arXiv e-print，已登记 audit/unverified.tsv。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
@@ -76,7 +81,12 @@
         "v": 0.071
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [
     {
@@ -127,6 +137,41 @@
       "source": "bot",
       "title": "New results on the gamma-ray burst variability-luminosity relation",
       "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2010ApJ...720.1513K,\n       author = {{Kann}, D.~A. and {Klose}, S. and {Zhang}, B. and {Malesani}, D. and {Nakar}, E. and {Pozanenko}, A. and {Wilson}, A.~C. and {Butler}, N.~R. and {Jakobsson}, P. and {Schulze}, S. and {Andreev}, M. and {Antonelli}, L.~A. and others},\n        title = \"{The Afterglows of Swift-era Gamma-Ray Bursts. I.}\",\n      journal = {\\apj},\n         year = 2010,\n       volume = {720},\n       number = {2},\n        pages = {1513},\n          doi = {10.1088/0004-637X/720/2/1513},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Kann+2010",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The Afterglows of Swift-era Gamma-Ray Bursts. I. Comparing pre-Swift and Swift era Long/Soft (Type II) GRB Optical Afterglows",
+      "url": "https://doi.org/10.1088/0004-637X/720/2/1513"
+    },
+    {
+      "bibtex": "@ARTICLE{2009ApJ...702..489R,\n       author = {{Rykoff}, E.~S. and {Aharonian}, F. and {Akerlof}, C.~W.~B. and {Ashley}, M.~C.~B. and {Barthelmy}, S.~D. and {Flewelling}, H.~A. and {Gehrels}, N. and others},\n        title = \"{Looking into the Fireball: ROTSE-III and Swift Observations of Early GRB Afterglows}\",\n      journal = {\\apj},\n         year = 2009,\n       volume = {702},\n        pages = {489},\n          doi = {10.1088/0004-637X/702/489},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Rykoff+2009",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Looking into the Fireball: ROTSE-III and Swift Observations of Early GRB Afterglows",
+      "url": "https://doi.org/10.1088/0004-637X/702/489"
+    },
+    {
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {{Roming}, P.~W.~A. and {Koch}, T.~S. and {Oates}, S.~R. and {Porterfield}, B.~L. and {Bayless}, A.~J. and {Breeveld}, A.~A. and {Gronwall}, C. and {Kuin}, N.~P.~M. and others},\n        title = \"{A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows}\",\n      journal = {\\apjs},\n         year = 2017,\n       volume = {228},\n        pages = {13},\narchivePrefix = {arXiv},\n       eprint = {1701.03713},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Roming+2017",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution (ApJS 228, 13)",
+      "url": "https://ui.adsabs.harvard.edu/abs/2017ApJS..228...13R/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2013MNRAS.432.1231C,\n       author = {{Covino}, S. and {Melandri}, A. and {Salvaterra}, R. and others},\n        title = \"{Dust extinctions for an unbiased sample of GRB afterglows}\",\n      journal = {\\mnras},\n         year = 2013,\n       volume = {432},\n        pages = {1231},\n          doi = {10.1093/mnras/stt540},\narchivePrefix = {arXiv},\n       eprint = {1303.4743},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Covino+2013",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Dust extinctions for an unbiased sample of GRB afterglows (MNRAS 432, 1231)",
+      "url": "https://doi.org/10.1093/mnras/stt540"
+    },
+    {
+      "bibtex": "@ARTICLE{2010AdAst2010E..12J,\n       author = {{Jel{\\'i}nek}, M. and {Castro-Tirado}, A.~J. and {de Ugarte Postigo}, A. and {Kub{\\'a}nek}, P. and others},\n        title = \"{Four Years of Real-Time GRB Followup by BOOTES-1B (2005-2008)}\",\n      journal = {Advances in Astronomy},\n         year = 2010,\n       volume = {2010},\n        pages = {432172},\n          doi = {10.1155/2010/432172},\narchivePrefix = {arXiv},\n       eprint = {1001.2147},\n}\n",
+      "name": "Jelinek+2010",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Four Years of Real-Time GRB Followup by BOOTES-1B (2005-2008) (Advances in Astronomy 2010, 432172)",
+      "url": "https://doi.org/10.1155/2010/432172"
     }
   ],
   "host_galaxy": null
