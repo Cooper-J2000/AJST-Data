@@ -1,29 +1,46 @@
 {
   "transient_id": "GRB250329B",
-  "alias": [],
+  "alias": [
+    "GRB 250329B",
+    "sb25032902"
+  ],
   "ra": 207.66921,
   "dec": 52.82343,
-  "T0": "2025-03-29T12:27:17Z",
-  "T0_ref": null,
+  "T0": "2025-03-29T12:10:18Z",
+  "T0_ref": "GCN 39925（SVOM/ECLAIRs 触发 Tb=2025-03-29T12:10:18 UTC，burst-id sb25032902，整秒精度；GCN 39929/39931/39935/39945/39939/40011 相对时长互证）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "SVOM/ECLAIRs",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 3.3,
   "pos_ref": "GCN 39939",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "审核 2026-12-11，Rusty-Harpoon@Zcode(A)，PR #1694。身份：SVOM/ECLAIRs 触发 sb25032902（GCN 39925）；同日 sb25032901=GRB 250329A（RA 197.44 Dec +9.50、z=2.921，GCN 39916/39918）为另一独立事件，两源相距约 43 deg，无混淆。定位：维持 Swift-XRT enhanced 位 RA,Dec=207.66921,+52.82343（GCN 39939，radius 3.3″ 90% confidence，pos_error_confidence 按原文补 90）；全程无光学对应体探测（10 篇通告均上限），无更高优先级定位可升级；ECLAIRs 地面位 207.6731,+52.8853（10.69′ 90% 含系统差，GCN 39925）与 mpe_greiner 快照 207.670833,+52.883333 备查。T0：原 2025-03-29T12:27:17Z 为 bot 误锚 GWAC-F50A 观测起点（GCN 39926 原文 12:27:17.58 UT，Issue #84 家族），非触发时刻；现改为 SVOM/ECLAIRs 触发 Tb=2025-03-29T12:10:18 UTC（GCN 39925，整秒精度，SVOM 无官方目录快照可取亚秒，按 §3.2 用①级通告原值），全表平移 δ=−1019 s；GCN 39929（~1.3 hr）、39931（~2.85 h）、39935（~40.20 min）、39945（15.9–17.66 h）、39939/40011（XRT/UVOT 7.4 ks 起）相对时长全部与 12:10:18 自洽；T0_offset 无 >1 s 证据。bot 的 t0_note 原文「t0 为 meta trigger-time（真实触发时刻）」与实际值不符，已改写（原值留此备查）。lc 重构：既有 11 行逐行按原通告绝对 UTC 重排——time=观测中点−新 T0、mjd=绝对 UTC（7 位小数）、补 time_err（半曝光/半窗宽）；bot 旧 time 锚定混乱：Mephisto×6/CAHA 为观测起点−旧 T0，C-GFT/COLIBRÍ 为中点−旧 T0，GWAC/VT 无一致锚点；均缺 time_err；GCN 39926 原文 about 7.0 min / mid 10.3 min after the burst 与官方触发相差恰 10 min（该通告内部时标矛盾），按其给出的绝对 UTC 取中点。X 射线行：本源 lc 无 keV 行（0 行），无 §3.3/§3.8 平移对象。tag=grb 依 XRT 余辉衰减确认（GCN 39971）；sub_tag 留空：无目录 t90、无文献分类（GCN 39925 的 IMT 40.96 s 为图像触发窗，非 T90）。alias：GRB 250329B（GCN 39925 subject 原文用名）；sb25032902（GCN 39925 原文 SVOM burst-id）。红移无测量（光学全程非探测、无光谱），保持 null；host_galaxy 不建立。测光检索（2026-12-11）：仓内 gcn/archive 全库 46,198 篇全文扫描，源名命中 10 篇（39925/39926/39929/39931/39935/39939/39945/39971/39983/40011；GCN 站事件页 grb-250329b 同单），全部通读；external/rssgrbag、grbsn_webtool、uvot_grb、swift_bat、swift_grb、swift_xrt_live、heasarc_grbcat、fermi_gbm、konus_wind、fermi_lat 无该源记录；mpe_greiner 仅目录参数（trigger_time 空、无 t90）；external/swiftgrbba 有本源行（trigger_time=2025-03-29T12:10:18.000Z、trigger_obs=SVOM、UVOT U>21.0 与 GCN 40011 首历元同测量——转引不新增行）；arXiv 站内检索「GRB 250329B」「sb25032902」均 0 命中；TNS 检索 250329 无条目；ADS/SciX API 无凭据（HTTP 401 / WAF challenge），已登记 audit/unverified.tsv（search-limited），不作「无文献」结论。可获研究文献仅 Li+2026（RAA 2026，DOI 10.1088/1674-4527/ae75cd，VoR PDF 已取得）Table 2 第 10 行：Mid-time 4.000 hr、VT_R>23.0，与 GCN 39931 同一测量（管线复测值与通告 23.1 差 0.1 mag，转引不新增行，保留 GCN 原始出处）。本 PR 新增 2 行（Swift/UVOT u 两历元 3σ 上限，GCN 40011 表给 T_start/T_stop 秒级锚点），既有 11 行全部逐行修订时间轴，无删行、无 discard 行。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "bot 原值 2025-03-29T12:27:17Z 为 GCN 39926 GWAC-F50A 观测起点（误锚，原 t0_note「t0 为 meta trigger-time（真实触发时刻）」失真）；审核 2026-12-11 改为 SVOM/ECLAIRs 触发 Tb=2025-03-29T12:10:18 UTC（GCN 39925），δ=−1019 s",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Li+2026",
+      "url": "https://doi.org/10.1088/1674-4527/ae75cd",
+      "title": "SVOM/VT: Overview of data processing and GRB identifications with X-band data",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
