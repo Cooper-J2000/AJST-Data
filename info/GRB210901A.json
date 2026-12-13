@@ -1,29 +1,49 @@
 {
   "transient_id": "GRB210901A",
-  "alias": [],
-  "ra": 295.2774,
-  "dec": -76.9263,
-  "T0": "2021-09-01T17:00:26Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 210901A",
+    "BAT 1071488"
+  ],
+  "ra": 295.27798,
+  "dec": -76.92662,
+  "T0": "2021-09-01T15:04:36.348320Z",
+  "T0_ref": "external/swift_bat（Swift/BAT GRB Catalog 快照 summary_general.txt，及官方 batgrbproduct 页 https://gcn.gsfc.nasa.gov/notices_s/1071488/BA/）trigger_time=2021-09-01T15:04:36.348320Z；GCN 30746（Swift/BAT trigger=1071488）报整秒 15:04:36 UT（差 0.34832 s 系整秒截断），external/swiftgrbba 与 Swift GRB Table 整秒值一致",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 1.9,
-  "pos_ref": "GCN 30746",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 2.4,
+  "pos_ref": "UKSSDC Swift-XRT enhanced position (https://www.swift.ac.uk/xrt_positions/01071488/，2025-07-25 更新，2 个 UVOT-XRT 重叠共 606 s；与仓内 external/swift_xrt_live 快照逐位一致，90% 置信)",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "【定位演变与核对】无已确认光学/NIR/射电余辉（UVOT GCN 30746/30767、MASTER GCN 30747、LCO GCN 30748、GROND GCN 30755 均在 XRT 误差圆内未见对应体）。本次将定位由旧库 GCN 30746 早期 SPER 增强位（295.2774, -76.9263, 1.9″, 90%）更新为 UKSSDC 最终 Swift-XRT 增强位（295.27798, -76.92662, 2.4″, 90%，偏离旧位 1.24″；https://www.swift.ac.uk/xrt_positions/01071488/ 与仓内 external/swift_xrt_live 快照一致）。其余备查位置：GCN 30749（295.27805, -76.92664, 2.5″ 90%，302 s PC+1 UVOT 图）、external/swiftgrbba & Swift GRB Table（295.27796, -76.92667, 2.3″ 90%）、UKSSDC SPER（295.27678, -76.92654, 1.9″ 90%）、BAT 地面精化位 GCN 30750（295.224, -76.942, 1.9′ 90%；external/swift_bat 295.225, -76.94316, 1.879′）、BAT 星上触发位 GCN 30746（295.292, -76.932, 3′ 90%）。【未定性邻源/无确认宿主】GCN 30755 报告在 XRT 误差圆西北缘外侧坐标 19:41:05.98, -76:55:33.0（295.27492, -76.92583，距最终 UKSSDC XRT 中心 3.77″、距 GCN 30749 中心 3.86″）存在 r'=21.33±0.05 AB 天体，但因视宁度差（2.3″）无法判定为恒星或星系，亦未确认为余辉或宿主，故不建 host_galaxy。【T0 修正】旧库 T0=2021-09-01T17:00:26Z（原 extra_data.t0_basis='meta_trigger'、t0_note='t0 为 meta trigger-time（真实触发时刻）'）系 bot ETL 错采 GCN 30747 MASTER-SAAO 指向起点（触发后 6950 s，属 Issue #84/#68）；已改锚 Swift/BAT 触发时刻 2021-09-01T15:04:36.348320Z（δ=-6949.65168 s，较 GCN 30746 整秒 15:04:36 UT 补目录亚秒 +0.34832 s）。T0_offset 留空：GCN 30750 述主脉冲始于 ~T+30 s（external/swift_bat T100_start=+29.736 s，系 64 s image trigger 常规延迟，非设备故障）且「~T-50 s 可能有微弱辐射（might be）」未确证。【别名】「GRB 210901A」（GCN 30746–30767、SIMBAD 主名、external/swift_bat 与 swiftgrbba）、「BAT 1071488」（external/swift_bat 目录 name_alt，对应 trigger #1071488）。【分类与瞬时/X 射线物理量】tag=grb，sub_tag=lgrb 依据三方一致：Camisasca+2023（A&A 671, A112，三方交叉，未通读 VoR：VizieR J/A+A/671/A112/table1 机读表＋arXiv:2301.01176v1 §2.1＋Crossref 题录交叉，VoR 站 aanda.org 403 反爬未通读，已登记 audit/unverified.tsv）判 Type=L，且给 FWHMmin=7.151 (+2.473, -1.838) s、Npeaks=2；t90=46.784±7.716 s（15–350 keV，external/swift_bat，按目录 t90 亦判 lgrb）、T90=46.77±7.87 s（15–350 keV，GCN 30750 / external/swiftgrbba）；T50=23.056±6.052 s（15–350 keV，external/swift_bat）；fluence(15–150 keV)=3.1±0.3×10^-6 erg/cm^2（90%，PL 谱指数 2.08±0.17，1 s 峰值光子流量 2.4±0.6 ph/cm^2/s，GCN 30750；external/swift_bat PL fluence=3.079 (+0.330/-0.325)×10^-6 erg/cm^2，alpha=-2.066 +0.169/-0.177）；XRT PC 谱（GCN 30751）：Gamma=2.0 (+0.4/-0.3)，NH=1.7 (+1.2/-0.6)×10^21 cm^-2（银河系 1.0×10^21 cm^-2，E(B-V)=0.200，Schlegel+1998）；XRT 11h/24h 流量 3.48×10^-13 / 2.12×10^-13 erg/cm^2/s（0.3–10 keV，external/swift_xrt_live）。【测光检索留证（2026-12-14）】仓内 gcn/archive（46,198 篇全文按 210901/1071488/坐标检索）命中 8 篇（GCN 30746/30747/30748/30749/30750/30751/30755/30767，其中 4 篇 30747/30748/30755/30767 含光学/NIR 上限；GCN 30746 仅 UVOT 常规模板句 ~19.6 不入库）；external/rssgrbag 0 条、external/grbsn_webtool 无记录、external/swift_bat/swiftgrbba/swift_xrt_live/mpe_greiner 均已核对（无额外光学测光）。外部检索：GCN 站 8 篇（与仓内完全一致）；ADS/SciX API 无 token 返回 HTTP 401（已按 search-limited 登记 audit/unverified.tsv，不作无文献断定）；回退检索 SIMBAD CfA 命中 9 篇（8 GCN + Camisasca+2023，无余辉测光表）、arXiv API/网页 0 篇、Crossref 精确短语 0 篇、INSPIRE-HEP 0 篇、TNS（15″ 半径）0 条、UKSSDC grb_region/BA（仅有 BAT/XRT、无 UVOT 产品，X 射线暂不处理）、Swift GRB Table 与 MPE Greiner 页均无额外光学测光；MASTER 动态实况页 observ.php?id=1706835 另载 28 行未发 GCN 上限（按 2026-12-14 Issue #1846 判例不入库，已登记 audit/unverified.tsv）。结论：原 lc 9 行全部重锚至新 T0（其中 GCN 30755 误差圆外邻源 r'=21.33 置 discard=y），新增 12 行（GCN 30767 Swift/UVOT 7 行上限 + GCN 30747 MASTER-SAAO 5 行上限），共 21 行。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog",
+    "t0_note": "原 bot 误采 GCN 30747 MASTER 观测起点 2021-09-01T17:00:26Z（+6949.65 s），审核已改锚 Swift/BAT 触发时刻 2021-09-01T15:04:36.348320Z（external/swift_bat 目录值，GCN 30746 整秒互证）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-14"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Camisasca+2023",
+      "url": "https://doi.org/10.1051/0004-6361/202245657",
+      "title": "GRB minimum variability timescale with Insight-HXMT and Swift: implications for progenitor models, dissipation physics and GRB classifications",
+      "bibtex": "@article{Camisasca2023,\n  author = {{Camisasca}, A. E. and {Guidorzi}, C. and {Amati}, L. and {Frontera}, F. and {Song}, X. Y. and {Xiao}, S. and {Xiong}, S. L. and {Zhang}, S. N. and {Margutti}, R. and {Kobayashi}, S. and {Mundell}, C. G. and {Ge}, M. Y. and {Gomboc}, A. and {Jia}, S. M. and {Jordana-Mitjans}, N. and {Li}, C. K. and {Li}, X. B. and {Maccary}, R. and {Shrestha}, M. and {Xue}, W. C. and {Zhang}, S.},\n  title = {{GRB minimum variability timescale with Insight-HXMT and Swift: implications for progenitor models, dissipation physics and GRB classifications}},\n  journal = {Astronomy \\& Astrophysics},\n  year = 2023,\n  month = mar,\n  volume = {671},\n  pages = {A112},\n  doi = {10.1051/0004-6361/202245657},\n  eprint = {2301.01176},\n  archivePrefix = {arXiv},\n  primaryClass = {astro-ph.HE}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
