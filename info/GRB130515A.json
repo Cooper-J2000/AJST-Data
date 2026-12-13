@@ -1,10 +1,17 @@
 {
   "transient_id": "GRB130515A",
-  "alias": [],
-  "ra": 283.436,
-  "dec": -54.283,
-  "T0": "2013-05-15T01:21:17Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 130515A",
+    "BAT 555880",
+    "GRB130515056",
+    "GRB 130515.056",
+    "bn130515056",
+    "GRB 130515AS"
+  ],
+  "ra": 283.44011,
+  "dec": -54.27906,
+  "T0": "2013-05-15T01:21:17.839880Z",
+  "T0_ref": "external/swift_bat 目录 trigger_time=2013-05-15T01:21:17.839880Z（trigger 555880）；GCN 14650 仅整秒 01:21:17Z",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -14,13 +21,34 @@
   ],
   "pos_error": 2.4,
   "pos_ref": "GCN 14654",
-  "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "redshift_type": "phot",
+  "redshift_ref": "Fong et al. 2022（BRIGHT I，ApJ 940，56；DOI 10.3847/1538-4357/ac91d0）表 2 宿主候选测光红移 z=0.8±0.01（Silver 级关联，VoR+机读表已核）；备查：catalog:mpe_greiner 记 0.80phh",
+  "comment": "Swift 短暴（BAT trigger 555880）。定位取 Swift-XRT enhanced 位（GCN 14654：283.44011 −54.27906，误差 2.4 arcsec、90% 含半径；原库 ra/dec=283.436 −54.283 为 BAT 地面位（GCN 14658，1.6 arcmin 90%），却配了 XRT 的 2.4″ 口径，坐标与误差口径来源错配，旧值留此备查）。T0 由 GCN 14650 整秒 01:21:17Z 改为触发仪器目录亚秒值：external/swift_bat 目录 trigger_time=2013-05-15T01:21:17.839880Z（trigger 555880；δ=+0.839880 s，全表 31 行 mjd:=T0+time 整体平移，其中 2 行 10keV X 射线行只动 mjd、time 与其余列不动、source 保持空）。备查：Fermi/GBM 触发 01:21:17.876Z（external/fermi_gbm，与 BAT 差 +0.036 s）、Suzaku/WAM 01:21:17.679（GCN 14688）、Konus-Wind 01:21:20.440（GCN 14668）。红移 z=0.8±0.01（68%）为宿主候选 G1 测光红移（原 redshift_ref=catalog:mpe_greiner 记 0.80phh 一致）：G1（18:53:45.021 −54:16:50.72，距 XRT 位 8.05″，Pcc=0.081，Silver 级关联）z=0.8±0.01、宿主测光 g/r/i/z/J/H/K=22.46/22.65/20.90/20.89/20.56/20.56/20.29（AB、未改银消；Fong+2022 表 2 与表 5 机读表）；Klose+2019 独立证认 G1≈18:53:44.98 −54:16:50.9（VLT/FORS2 RC 像）且 ATCA 5.5/9 GHz 场内无源（rms 6.2/7.3 µJy）；按仓内先例 GRB070809（Fong+2022 Silver/Bronze/Inconclusive 级关联不导入 host_galaxy），本源 Silver 级候选不建 host_galaxy，候选依据见本段（待决①）。sub_tag=sgrb：按 external/swift_bat 目录 t90=0.296±0.061 s（15-350 keV）判 sgrb（GCN 14658 原文 T90=0.29±0.06 s；Fong+2022 表亦分类 SGRB）。别名出处：GCN 14650 原文用名 GRB 130515A（trigger=555880）；GCN 14663 原文 trigger 390273680 / 130515056 原文用名 GRB130515056，external/fermi_gbm 目录 name_alt：GRB130515056、GRB 130515.056、bn130515056；external/swift_bat 目录 name_alt：BAT 555880；external/mpe_greiner 目录 name_alt：GRB 130515AS。测光检索（2026-12-12）：仓内 gcn/archive 命中 15 篇（14648、14650、14653、14654、14655、14656、14658、14660、14661、14663、14667、14668、14670、14671、14688，其中 14650/14653/14655/14656/14660/14670/14671 含光学/NIR 数值或上限）、external/rssgrbag 与 external/grbsn_webtool 无记录；GCN 站与 archive 同源；SciX 全文检索另命中研究文献 Fong+2022、Nugent+2022、Klose+2019、D'Avanzo+2014、O'Connor+2024、Mandhai+2018，均无带时间锚点的光学/NIR 余辉测光或上限 → 新增 0 行。lc 31→31 行（X 射线 2 行原样，仅 mjd 随 δ 平移）：UVOT 9 行按 GCN 14660 上限表窗口（T_start–T_stop）中点/半窗宽改 time/time_err（原库误用 T_start 且无 time_err）；GCN 14650 白光 19.6 快报典型上限与 GCN 14660 white_FC >21.2 为同一 FC 曝光（快报值被精化值取代）→ discard=y；GROND 12 行、IRSF 5 行、VLT/X-shooter 采集相机 1 行的对象 S1/S2 经 GCN 14667 光谱与成像证认为场星（S1=z=0 M 型星、S2/S3 点形，GCN 14670 两历元无变化），非 GRB 对应体 → 全部 discard=y；保留的余辉约束=UVOT 9 行＋Gemini 第一历元 R>23.7（GCN 14670）；UVOT 对 s3（DSS 场星）的白光 21.59±0.39 边缘探测非余辉测光，不入库。原库 comment（bot 导入记录，留档）：由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)——2 行 10keV 行 reference 仍为该来源。",
+  "sub_tag": [
+    "sgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-12"
+    }
+  },
+  "articles": [
+    {
+      "name": "Fong+2022",
+      "url": "https://doi.org/10.3847/1538-4357/ac91d0",
+      "title": "Short GRB Host Galaxies. I. Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Klose+2019",
+      "url": "https://doi.org/10.3847/1538-4357/ab528a",
+      "title": "Deep ATCA and VLA Radio Observations of Short-GRB Host Galaxies. Constraints on Star Formation Rates, Afterglow Flux, and Kilonova Radio Flares",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
