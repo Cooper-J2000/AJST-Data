@@ -1,12 +1,15 @@
 {
   "transient_id": "AT2020mrf",
   "alias": [
-    "ZTF20abfhyil"
+    "ZTF20abfhyil",
+    "SN 2020mrf",
+    "ATLAS20paa",
+    "SRGe J154754.2+443907"
   ],
   "ra": 236.975679,
   "dec": 44.652058,
-  "T0": "2020-06-16T04:55:50Z",
-  "T0_ref": "TNS Discovery Date（https://www.wis-tns.org/object/2020mrf，2026-11-04 取）",
+  "T0": "2020-06-15T08:55:40.800Z",
+  "T0_ref": "TNS Discovery Date（https://www.wis-tns.org/object/2020mrf，2026-12-12 实取）：ATLAS 发现帧 cyan-ATLAS 18.589±0.099 AB（phot ID 143055，JD 2459015.872→MJD 59015.372）；发现报告 2020TNSTR1802....1T（ATLAS 内名 ATLAS20paa）；Jayaraman+2026（2026ApJ..1009..171J）表 1 t0=BJD−2457000=2015.87459 同值互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": null,
@@ -15,29 +18,98 @@
     "fbot"
   ],
   "pos_error": null,
-  "pos_ref": "TNS 坐标（J2000，2026-11-04 取）",
-  "redshift_type": "spec",
-  "redshift_ref": "Yao+2022（2022ApJ...934..104Y）",
-  "comment": "2026-11-04 由 Yao+2022 建源（Ho+2023 表 2 收录为文献 FBOT）；X 射线/射电强 FBOT；红移取论文值 0.1353（TNS 分类报告 0.0588 为邻近星系误值，勿用）；仅基础元数据，光变待补",
+  "pos_ref": "TNS 坐标（ATLAS 发现帧天测，J2000）：https://www.wis-tns.org/object/2020mrf（2026-12-12 复核＝RA 15:47:54.163 DEC +44:39:07.41）",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Yao+2022（2022ApJ...934..104Y）§2.7.2 宿主发射线（[O II]/Hβ/[O III]/Hα）；TNS 分类报告 0.0588 为邻近星系误值",
+  "comment": "2026-11-04 由 Yao+2022 建源（Ho+2023 表 2 收录为文献 FBOT）；X 射线/射电强 FBOT；红移取论文值 0.1353（TNS 分类报告 0.0588 为邻近星系误值，勿用）；仅基础元数据，光变待补\n2026-12-12 审核（Rusty-Harpoon@Zcode(A)，claim PR #1724）：\n① T0 修正：bot 旧值 2020-06-16T04:55:50Z 系误取 TNS g-ZTF 探测 phot 144038 历元（2020-06-16 04:55:50，MJD 59016.2054398），非 Discovery Date 字段；现取 TNS Discovery Date 2020-06-15 08:55:40.800＝ATLAS cyan-ATLAS 发现帧（phot 143055，18.589±0.099 AB，JD 2459015.872→MJD 59015.372；发现报告 2020TNSTR1802....1T，内名 ATLAS20paa）；Jayaraman+2026（2026ApJ..1009..171J）表 1 t0=BJD−2457000=2015.87459 同值互证。Yao+2022 的 t0=59012.0 MJD（2020-06-12T00:00Z）为论文建模假设历元（介于 06-11 末非探测与 06-12 首探测之间），非仪器触发时刻，不写 T0_offset；论文 Δt 全为相对该锚的 rest-frame 口径，入库行已按 mjd=59012.0+Δt×1.1353 换算并在行注注明。\n② 定位：保留 TNS 坐标（ATLAS 发现帧天测，J2000）。备查：Yao+2022 §2.1 ZTF 全告警中位坐标 15h47m54.17s +44°39′07.34″（236.975708 +44.652039，与 TNS 值差约 0.1″）；Chandra obsID 25050/25064 Gaia 改正 X 射线位 15h47m54.18s（天测不确定 1.47″/0.82″，§2.2）；宿主 HSC 质心距瞬变 0.50″（§2.7）。两源均未发布误差半径与置信水平，pos_error / pos_error_confidence 留空（§3.9 不自行声称）。\n③ 红移：0.1353 不变，redshift_type 改 spec-host（Yao+2022 §2.7.2 宿主发射线 [O II]/Hβ/[O III]/Hα 测定；瞬变谱本身为无特征蓝连续谱）。建立 host_galaxy（Yao+2022 §2.7：HSC 质心坐标＋表 4 宿主测光 GALEX FUV/NUV 3σ 上限与 HSC grizy；原文未声明星等系统，GALEX/HSC 巡天惯例 AB 留注）。\n④ 测光补入 51 行（0→51，无 X 射线行、无 keV 行）：VLASS 爆发前 3GHz 3σ 上限 1；Yao+2022 §2.1 正文光学 2（r=20.88±0.17 首探测；o>21.73 上限）；ALeRCE 告警流 18（detections 7＋non_detections 11；mjd 59012.2598611 非探测行并入 TNS phot 144037/144043/143952 同测量，g/r 探测 3 行分别与 TNS phot 143953/144038/144039 同值双录互注）；TNS 独有 ATLAS 2（cyan-ATLAS 发现帧＝T0 历元；orange-ATLAS 上限）；Yao+2022 表 3 射电 24（VLA/uGMRT，2021-04-02～09-29，μJy，含 3σ 上限 2；时间锚 mjd=59012.0+Δt×1.1353 与表内 Date 列逐块一致）；Jayaraman+2026 表 3 TESS 深度上限 4（TESS S50–51 与 S77–78 各 200s/2h 两档；窗口中点/半宽口径）。Gext_corr 逐行：TESS 4 行 y（表注明写 reported magnitudes corrected for Galactic extinction，A_TESS≈0.6470 A_V，证据在行 reference/comment，派生列全空）；其余 47 行 n（射电物理上不适用、原文无改正声明；ZTF/ATLAS 告警流与 TNS 表无消光声明；Yao 光学两点以绝对星等式(1)无 Aλ 项佐证观测值未改正，仅 g−r 色段落另注已改正）。\n⑤ X 射线：Yao+2022 表 2（SRG/eRASS1–4 与 Chandra 的 0.3–10 keV 积分流量/上限）为 X 射线测光，按范围暂不入库；§2.3 Konus-Wind 20–1000 keV 积分流量上限（无时段级时间锚与波段流量密度）不入库，均在此备查。\n⑥ 测光检索留证（2026-12-12）：仓内 gcn/archive 46198 篇全文「AT2020mrf/ZTF20abfhyil」命中 1 篇（GCN 34837，他源 AT2023uqf 分类正文提及，无本源测光）；external/rssgrbag、external/grbsn_webtool 无记录；SciX API q=「AT2020mrf」OR「ZTF20abfhyil」9 条、q=full:「AT2020mrf」51 条，本源专属研究论文即 Yao+2022（IOP VoR 实读＋arXiv 源码交叉），其余为他源样本/理论文（AT2022tsd/AT2024wpp/环境与 Dwarf 宿主类，提及级）；TNS 对象页 photometry 7 条测量记录（10 个 phot ID，3 组双录同值） 逐值核对（4 探测＋3 非探测，3 行与 ALeRCE 同值双录、2 行 ATLAS 独有入库、发现帧行即 T0）；ALeRCE API detections 7＋non_detections 11 实取入库；Ho+2023 表 2 收录的 Mg=−20.0±0.1、t1/2=2.4±0.2 d 为衍生量，备查不入 lc；Yao+2022 图 1 的 ZTF/ATLAS 强制测光曲线仅图无数表，按规则不入库（读图＝估算）。\n⑦ 别名增补：SN 2020mrf（TNS 对象名，分类证书 SN II）；ATLAS20paa（TNS 发现报告 2020TNSTR1802....1T 原文用名）；SRGe J154754.2+443907（Yao+2022 §2.2 eRASS2 X 射线对应体名，距瞬变 0.56″ 关联）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
-    "ingest_source": "scix_yao2022_20261104"
+    "ingest_source": "scix_yao2022_20261104",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-12"
+    }
   },
   "articles": [
     {
       "name": "Yao+2022",
-      "source": "bot",
+      "source": "Rusty-Harpoon@Zcode(A)",
       "title": "The X-Ray and Radio Loud Fast Blue Optical Transient AT2020mrf: Implications for an Emerging Class of Engine-driven Massive Star Explosions",
-      "url": "https://ui.adsabs.harvard.edu/abs/2022ApJ...934..104Y"
+      "url": "https://doi.org/10.3847/1538-4357/ac7a41"
     },
     {
       "name": "Ho+2023",
-      "source": "bot",
+      "source": "Rusty-Harpoon@Zcode(A)",
       "title": "A Search for Extragalactic Fast Blue Optical Transients in ZTF and the Rate of AT2018cow-like Transients",
-      "url": "https://ui.adsabs.harvard.edu/abs/2023ApJ...949..120H"
+      "url": "https://doi.org/10.3847/1538-4357/acc533"
+    },
+    {
+      "name": "Jayaraman+2026",
+      "url": "https://doi.org/10.3847/1538-4357/ae9b05",
+      "title": "Constraints on Late-time Flaring from Luminous Fast Blue Optical Transients Using the Transiting Exoplanet Survey Satellite and the Zwicky Transient Facility",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "ra": 236.975833,
+    "dec": 44.651947,
+    "redshift": 0.1353,
+    "redshift_type": "spec",
+    "photometry": [
+      {
+        "band": "FUV",
+        "mag": 23.276,
+        "mag_err": null,
+        "mag_sys": null,
+        "source": "Yao+2022 表 4（GALEX 3σ 上限 >23.276）"
+      },
+      {
+        "band": "NUV",
+        "mag": 23.579,
+        "mag_err": null,
+        "mag_sys": null,
+        "source": "Yao+2022 表 4（GALEX 3σ 上限 >23.579）"
+      },
+      {
+        "band": "g",
+        "mag": 23.282,
+        "mag_err": 0.029,
+        "mag_sys": null,
+        "source": "Yao+2022 表 4（HSC）"
+      },
+      {
+        "band": "r",
+        "mag": 23.152,
+        "mag_err": 0.046,
+        "mag_sys": null,
+        "source": "Yao+2022 表 4（HSC）"
+      },
+      {
+        "band": "i",
+        "mag": 22.635,
+        "mag_err": 0.04,
+        "mag_sys": null,
+        "source": "Yao+2022 表 4（HSC）"
+      },
+      {
+        "band": "z",
+        "mag": 22.721,
+        "mag_err": 0.079,
+        "mag_sys": null,
+        "source": "Yao+2022 表 4（HSC）"
+      },
+      {
+        "band": "y",
+        "mag": 22.359,
+        "mag_err": 0.133,
+        "mag_sys": null,
+        "source": "Yao+2022 表 4（HSC）"
+      }
+    ],
+    "comment": "Yao+2022 §2.7：HSC-SSP PDR2 爆发前图像中距瞬变 0.50″（投影 1.19 kpc）的延展蓝源，原文「considered to be the host galaxy」；坐标为 HSC 质心 15h47m54.20s +44°39′07.01″；表 4 宿主测光 GALEX FUV/NUV 为 3σ 上限、HSC grizy 为 Kron 口径（表注 Kron radius 0.705″）；各测光原文未声明星等系统（GALEX/HSC 巡天惯例 AB，此处留空备查）。",
+    "source": "Yao+2022（2022ApJ...934..104Y）§2.7 与表 4"
+  }
 }
