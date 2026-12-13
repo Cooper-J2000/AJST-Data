@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB140818B",
-  "alias": [],
-  "ra": 271.168,
-  "dec": -1.354,
-  "T0": "2014-08-18T18:44:16Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 140818B",
+    "GRB140818B",
+    "GRB140818781",
+    "GRB 140818.781"
+  ],
+  "ra": 271.13556,
+  "dec": -1.38629,
+  "T0": "2014-08-18T18:44:16.515620Z",
+  "T0_ref": "Swift/BAT 官方目录（external/swift_bat，trigger 609885）：Trig_time_UTC=2014-08-18T18:44:16.515620（Trig_time_met=430080268.928）；GCN 16709 整秒 18:44:16 UT 一致",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +21,44 @@
   "pos_ref": "GCN 16712",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-11）。【身份】Swift/BAT trigger 609885（GCN 16709 原文 'At 18:44:16 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 140818B (trigger=609885)'；external/swift_bat Trig_ID=609885、external/swiftgrbba target_id=609885 互证）；Fermi/GBM 亦触发（GCN 16714，trigger 430080258/140818781，GBM 目录快照 trigger_time=2014-08-18T18:44:15.703Z，比 BAT 早 0.81 s；多仪器不一致有 Swift 取 Swift）。【T0】原库整秒值 2014-08-18T18:44:16Z（与 GCN 16709 一致），按维护者 2026-12-06 裁定改取触发仪器 Swift/BAT 官方目录亚秒值 2014-08-18T18:44:16.515620Z（external/swift_bat summary_general.txt：Trig_time_UTC 列=2014-08-18T18:44:16.515620、Trig_time_met=430080268.928；快照 MET 列按 2001-01-01 纪元直换算为 18:44:28.928，与 UTC 列差 12.412 s，系该快照家族已知缓漂〔GRB151031A 审核先例同款〕，以 UTC 列为准），δ=+0.515620 s<1 s，不写 T0_offset；lc 全表 mjd:=T0+time 重算（全部行 time 均为 BAT 触发历元），16 行 10keV X 射线行只动 mjd、其余列不动且 source 保持空。【定位】原库 ra/dec=271.168/-1.354 实为 GCN 16721 的 BAT refined 地面位（RA,Dec=271.168,-1.354，2.1 arcmin radius, 90% containment），被导入管线误配 GCN 16712 的 1.9 arcsec 误差——改取 GCN 16712 Swift-XRT enhanced 位 RA,Dec=271.13556,-1.38629（1.9 arcsec radius, 90% confidence，pos_ref 不变），pos_error_confidence=90（原文口径）；并列备查：GROND 光学对应体位 18:04:32.47 -01:23:09.7（±0.5\"，置信水平未标注；GCN 16713，经 GCN 16718 更正确认为余辉＝GCN 16711 OSN 候选体，与 XRT enhanced 位差约 1.35\"，因出自 GCN 未采作主值）、OSN 位 ±1\"（GCN 16711）、swiftgrbba 快照 xrt_ra/dec=271.13529/-1.38622（1.5\"）、swift_xrt_live 271.13537/-1.38626（2.2\"）。【分类】sub_tag=lgrb：t90=31.552±16.046 s（Swift/BAT refined catalog，15-350 keV，external/swift_bat），按目录 t90 判 lgrb；旁证 GCN 16721 T90=18.1±5.0 s（15-150 keV）、Fermi/GBM 目录 t90=20.992±6.527 s（50-300 keV）、Greiner+2024 allgrbs L/S=L。【红移】无测定；宿主方向高消光 E(B-V)=0.70-0.73 mag（GCN 16709/16717/16748，Schlegel+1998）。【alias】「GRB 140818B」＝GCN 16709 原文用名（主题行），「GRB140818B」＝GCN 16713 原文用名（主题行）；「GRB140818781」「GRB 140818.781」＝external/fermi_gbm name_alt（GBM 官方目录名）＋GCN 16714 原文用名（trigger 430080258 / 140818781）。【勘误链】GROND 数值行（g/r/i/z/J/H/K，reference=GCN 16713）：GCN 16713 原文把 GCN 16711 候选体与另一源误报为两个源 → GCN 16718 更正：GROND 第一组值与 OSN 候选体为同一余辉（18:04:32.47 -01:23:09.7），第二组 r'=22.4/i'=21.6/z'=20.9 属 18:04:32.78 -01:23:08.43 的另一源；数值本身不变，reference 维持含值通告 GCN 16713。【检索留证】2026-12-11：仓内 gcn/archive 全文检索命中 GRB140818B 通告 13 篇（16709/16711/16712/16713/16714/16716/16717/16718/16721/16728/16748/16757/16780，全部读取）；GCN 16717 的 7 行 Swift/UVOT 3σ 上限有明确 T_start/T_stop 时间窗，已入库。external/rssgrbag 0 命中、grbsn_webtool 无本事件、uvot_grb 无本源条目；SciX（api.scixplorer.org/v1/search/query，token 认证）检索 'GRB 140818B'/'140818B'/abs:(GRB 140818B) 各命中 11 条且全为 GCN 通告，无研究论文；TNS 不适用（GRB 命名、无 AT/SN 对应体）；GCN 16757 底片巡检在 GRB 位置无天体，其 LM=15.9/15.7/17.3 为 2.5' 区域限深而非该位置上限、V=15.0/16.5 天体系邻域场星，均不入库。Greiner+2024 （A&A 691, A158）allgrbs：本源仅观测日志行（L/S=L、GROND-Start=0818-23:43:50 UT、Δt=17974 s、Det.=y、引 GCN 16713），不在 Tab.1 未发表测光表内，经 audit/leads/papers/greiner2024.md 索引卡核对后仍以 GCN 16713 为数值出处。本 PR：新增 7 行（UVOT 上限），修改 13 行（时间锚/mag_system/勘误注/discard），X 射线 16 行未动（仅 mjd 随 T0 整体平移 δ=+5.9678241e-6 d）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Greiner+2008",
+      "url": "https://doi.org/10.1086/587032",
+      "title": "GROND—a 7-Channel Imager",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Breeveld+2011",
+      "url": "https://doi.org/10.1063/1.3621807",
+      "title": "An Updated Ultraviolet Calibration for the Swift/UVOT",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND gamma-ray burst sample: I. Overview and statistics",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
