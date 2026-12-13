@@ -1,12 +1,16 @@
 {
   "transient_id": "GRB250419A",
-  "alias": [],
-  "ra": 202.40525,
-  "dec": 7.041111,
-  "T0": "2025-04-19T00:00:00Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "alias": [
+    "GRB 250419A",
+    "sb25041901",
+    "MASTER OT J132937.28+070227.8"
+  ],
+  "ra": 202.40554,
+  "dec": 7.03987,
+  "T0": "2025-04-19T02:29:32Z",
+  "T0_ref": "GCN 40168（SVOM/ECLAIRs 触发时刻 Tb=2025-04-19T02:29:32 UTC）；external/swiftgrbba 快照 trigger_time=2025-04-19T02:29:32.000Z 一致（SVOM 无亚秒目录）；GCN 40174 观测起点 07:10:59 UT=触发后 4.69 h 反算互证",
+  "T0_offset": -118.0,
+  "T0_offset_ref": "GCN 40234（前兆脉冲 ~15 s 位于 ~Tb−120 s，谱提取窗 Tb−118 s 至 Tb−102 s；触发前已有辐射，按 §3.2 记负偏移）",
   "Trigger_Instrument": "SVOM/ECLAIRs",
   "redshift": 0.845,
   "tag": [
@@ -14,18 +18,32 @@
   ],
   "pos_error": 3.8,
   "pos_ref": "GCN 40176",
-  "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta; GCN 40212",
-  "comment": null,
-  "sub_tag": [],
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 40174（VLT/X-shooter 谱线红移 z=0.845）；Schroeder+2026 arXiv:2610.00508 沿用",
+  "comment": "2026-12-13 审核（Rusty-Harpoon@Zcode(A)）。别名证据：sb25041901 ← GCN 40168 原文用名（SVOM burst-id sb25041901）；MASTER OT J132937.28+070227.8 ← GCN 40179 原文用名（位于 SVOM VT 位置处）。T0：原 bot 值 2025-04-19T00:00:00Z 为日期占位（extra_data.t0_basis=meta_trigger 未取到时刻，原 t0_note=「t0 为 meta trigger-time（真实触发时刻）」），与真实触发差 +8972 s；改为 GCN 40168 触发时刻 Tb=2025-04-19T02:29:32 UTC；external/swiftgrbba 快照 trigger_time=2025-04-19T02:29:32.000Z 一致（SVOM 无亚秒目录，通告整秒照录）；GCN 40174 X-shooter 观测起点 07:10:59 UT=触发后 4.69 h 反算互证。T0_offset=−118 s：GCN 40234 精化分析给出前兆脉冲（~15 s，位于 ~Tb−120 s；谱窗 Tb−118 s 至 Tb−102 s），触发前已有辐射，按 §3.2 记负偏移（纯元数据，不改光变时间轴）。同日划界：2025-04-19 无其他 GRB 事件（仓内 gcn/archive 40100–40360 号段全查，GRB250419A 为当日唯一 GRB；GCN 站事件页核实共 28 篇通告、无 >40245 者）。定位：原 ra/dec=202.40525/7.041111 溯源为 GCN 40206（Virtual Telescope Project，残差 0.05″）对应体位置、而 pos_ref 标 GCN 40176，两者不符；无已发表文献的对应体天体测量位（Schroeder+2026 未给新天体测量），按 §3.1 优先级改回 Swift-XRT 官方定位（GCN 40176）：RA,Dec=202.40554, 7.03987（3.8″ 半径、90% 包含，pos_error_confidence=90 按原文口径）；GCN 级光学/射电位置备查：COLIBRÍ 202.40535, 7.04108（40169）、SVOM/VT 202.40533, 7.04106 ±0.5″（40170）、VTP 202.40525, 7.041111（40206）、VLA 202.4053125, 7.041008 ±0.2″（40212）。红移 z=0.845 为 VLT/X-shooter 谱线红移（GCN 40174；原 redshift_ref 误指 GCN 40212——该通告仅转引），redshift_type=spec。分类：XRF（GCN 40234：Epeak<4 keV、XRF 可能；Schroeder+2026 分类 XRF），sub_tag=XRF；t90=11.44 +2.85/−2.58 s（5–8 keV，GCN 40234；按研究文章/通告分类记 XRF，不自算 T90）。其他物理量：fluence(4–10 keV)=1.41 +0.37/−0.03e−7 erg/cm²（GCN 40234）；喷流拐点 tb≈2.0±0.2 d、α1=−0.52±0.02、α2=−2.4±0.3（Schroeder+2026）。测光检索留证（2026-12-13）：仓内 gcn/archive 全文检索 250419 命中 28 篇（GCN 40168–40245）逐篇读取；GCN 站事件页核实该源通告全集 28 篇、无 >40245 通告；external/rssgrbag、external/grbsn_webtool 无记录；swift_bat/fermi_gbm/konus_wind/heasarc_grbcat 快照无该触发（SVOM 触发，swiftgrbba 有且时刻一致）；ADS/SciX 无凭据（API 401/404，已登记 audit/unverified.tsv），改用 arXiv 站内+web 检索命中 Schroeder+2026（arXiv:2610.00508，ApJ 投稿中、无 VoR）并实取 PDF 全文核对其表 2/表 3；TNS 不适用（GRB，无 TNS 编号）。lc 处置：原 46 行全部按新 T0 重算 time 并补 time_err=半曝（mjd 为绝对 UTC，按 T0+time 7 位小数重算；GCN 40190/40239 四行 mjd 照录原文 MJD(mid)）；新增 59 行=KAIT 40171（1）、GOTO 40172（3，含触发前档案上限）、MASTER 40179（1）、SVOM/VT 连续 40187（2）、Calapai 40209（1）、LT 上限 40238（2）、Schroeder+2026 表 2 光学 15 行（LT 新历元 5+LDT 6+SOAR 4）与表 3 射电 34 行（VLA 7 历元 28+NOEMA 2 历元 6）；原 VLA 10 GHz 行（GCN 40212 初报 ~320 µJy、06:37 UT 起点）按论文表 3 精化值 296±8 µJy（δt=3.19 d 中点）更新；MASTER 通告表列 7 条上限为场位极限（表列坐标不在对应体位置、且与同图 m_OT=18.0 检测矛盾），不入库（理由见 PR 说明）。GCN 40202/40245 原文引用 Page et al. GCN 40111 系笔误（40111 属 GRB250407A；本源 XRT 通告为 40173/40176）。Gext_corr：原 46 行与新增行逐行填 n——原文明确声明未做银消改正的（40169/40172/40180/40182/40183/40185/40188/40189/40190/40202/40209/40238/40239/40245 及论文表 2 表注 b），与全文检索确认无改正声明者（40170/40171/40179/40181/40186/40187/40206/40210）均如实记 n，射电行不适用银消改正；派生消光列一律留空。",
+  "sub_tag": [
+    "XRF"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gcn_trigger",
+    "t0_note": "T0=GCN 40168 触发时刻 Tb=2025-04-19T02:29:32 UTC（原 bot 值 2025-04-19T00:00:00Z 为日期占位、δ=+8972 s，原值见 comment）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Schroeder+2026",
+      "url": "https://arxiv.org/abs/2610.00508",
+      "title": "X-ray Through Radio Observations and Modeling of the Soft X-ray Flash GRB 250419A",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
