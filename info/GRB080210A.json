@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB080210A",
-  "alias": [],
-  "ra": 251.270833,
-  "dec": 13.833333,
-  "T0": "2008-02-10T07:50:05Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 080210",
+    "BAT 302888"
+  ],
+  "ra": 251.26693,
+  "dec": 13.82656,
+  "T0": "2008-02-10T07:50:05.435780Z",
+  "T0_ref": "external/swift_bat 目录 trigger_time=2008-02-10T07:50:05.435780Z（Swift/BAT 触发 302888，GCN 7281 原文 07:50:05 UT）；按《数据审核提示词》§3.2 查表行「只差亚秒的 T0 → 直接改进 T0」取触发仪器目录亚秒值（维护者 2026-12-06 收尾裁定口径）；Konus-Wind 目录 trigger_time=2008-02-10T07:50:05.436Z 互证一致，无矛盾（有 Swift 取 Swift）；亚秒级差异不写 T0_offset",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -14,14 +17,14 @@
   ],
   "pos_error": 2.5,
   "pos_ref": "GCN 7285",
-  "redshift_type": null,
-  "redshift_ref": "GCN 7286",
-  "comment": null,
+  "redshift_type": "spec",
+  "redshift_ref": "DeCia+2011 (MNRAS 412, 2229, DOI 10.1111/j.1365-2966.2010.18046.x); GCN 7286",
+  "comment": "审核 2026-12-11/12，Rusty-Harpoon@Zcode(A)，PR #1725。定位：原值 ra=251.270833, dec=+13.833333（=16:45:05.0 +13:50:00.0″ 整值，与 external/mpe_greiner 目录条目逐位相同，系 3′ 级低精度位）却挂 pos_ref=GCN 7285、pos_error=2.5″（XRT enhanced 口径），坐标与误差口径原不一致；现改取 GCN 7285 XRT enhanced 位 ra=251.26693, dec=+13.82656（原文 radius 2.5″, 90% confidence → pos_error_confidence=90）；备查同址值：UVOT refined 16:45:04.01 +13:49:35.9（0.6″ 90%，GCN 7292）、TAROT 16:45:03.97 +13:49:35″（±1″，GCN 7280）、Swift-XRT live catalog 251.26648,+13.82661（external/swift_xrt_live），同址（4 点 6 对成对分离实算 0.80″–1.58″，即 0.8″–1.6″，均在各自误差内）；已发表文献（De Cia+2011）沿用 UVOT 位、未给出更高精度对应体天体测量位，按 §3.1 优先级取②XRT enhanced。T0：原整秒 2008-02-10T07:50:05Z 为本源 BAT 触发时刻（trigger 302888，GCN 7281/7289），非同日另一事件（bot ETL 时标家族逐项排查通过）；亚秒按 §3.2 查表行取触发仪器目录值，旧整秒值→新值 δ=+0.435780 s，全表 time 与其余列不动、mjd:=T0_new+time 整体平移；50 行 X 射线（band=10keV）同样只动 mjd、source 恒空，行数行序不变（§3.3/§3.8）；T0_offset 无 >1 s 证据。红移：z=2.641 保留；redshift_type=spec（VLT/FORS2 吸收系统，GCN 7286 首测；redshift_ref 改指 De Cia+2011 VoR：DLA z=2.641±0.001）；备查：HET GCN 7290 z=2.64、Voigt 双组分 z_a=2.6396±0.0003 / z_b=2.6416±0.0003（De Cia+2011）、Swift 目录系值 2.6419（external/swift_bat、uvot_grb，引 Fynbo+2009 ApJS 185, 526）。sub_tag=lgrb：external/swift_bat 目录 t90=42.264±11.367 s（15-350 keV，按目录 t90 判 lgrb，§3.9）；GCN 7289 原文 T90=45±11 s 一致；无冲突来源。alias：GRB 080210（GCN 7281 subject 原文用名，external/swift_bat name 同）；BAT 302888（external/swift_bat name_alt 官方目录名）。银消口径备查：GCN 7281/7292 原文「No/…not corrected…」E(B-V)=0.08（Schlegel+1998）；GCN 7280 A_R≈0.2；GCN 7282 SDSS Schlegel 预测 A_r=0.214 等；Klotz+2009 表2 A_R=0.223；De Cia+2011 表5 not corrected（表注）。lc 逐行核对（115 行 = 50 X 射线 + 65）：X 射线行按 §3.3 跳过（只随 T0 平移 mjd）；UVOT 按 GCN 7292 refined 表改窗口中点口径（原导入 time=窗口起点），GCN 7281 白光初值行按勘误链置 discard；Roming+2017（grbLC 转录）经 MAST UVOTGRB HLSP v1 NOC 数据库逐值核对：10 行 WHITE 为归一化伪星等（FILTER=WHITE、NORM_TO=V、SCALE_FACT=0.384）→ discard（系统性问题，PR 说明单独提出），11 行 V 为真星等（SCALE_FACT=1.000）→ 保留并补 time_err=NOC 窗口半宽；GROND/Super-LOTIS/Sayan/UVOT 上限的 grbLC(Dainotti+2024) 转录行与 GCN 原始行同值同源 → discard、保留最初出处（§3.4）；GCN 7288 行按 §3.3 反例规则取正文支持窗口中点 15131 s（原文表列起点 11166 s 与正文 UT 11:33:46.1=13421 s 自相矛盾、差 2255 s，行注如实记录）、GCN 7401 行按原文 mid 改 51321.6 s；TAROT grbLC 3 行（R=15.0-15.5 @1260-2215 s）与 Klotz+2009 表2（CR=16.62@390 s、α=1.21）差 ~3.1 mag、与同历元 FORS2 直接冲突且转录链不可达 → discard，按 Klotz+2009 新增起点实测行（CR=16.62，clear→G）；GCN 7280/7284 原文明言探测却置 upperlimit=y → 勘误为 n；FORS2 acquisition 按 De Cia+2011 表5 VoR 定值 R=18.74±0.05（GCN 7286 初报 18.8 留链）并新增第 2 点 R=19.57±0.05；Keck 2 行 reference 改指最初出处 GCN 7298（值逐字一致）；Rc 21.7±0.5 行（grbLC 转录误标 CTIO/SMARTS(1.3m)/ANDICAM）经 Kann+2010 arXiv TeX 原表实核为 Sayan 1.5m 单点（0.602300 d midtime、21.7±0.5、R_C、calibrated against the SDSS catalog）→ telescope/instrument 按原文纠正，mag_system=Vega 改以 grbLC 标 Landolt（Vega 系）为据（Kann+2011 原文无 R_C=Vega 明言），该行与 GCN7401 Sayan 行同机同夜疑同一数据两定标（mid 差 717 s、定标不同）→ §3.4 拿不准两行保留互注，出版社 VoR 未核（unverified.tsv 按实核情况改登记）；De Cia+2011 ULTRASPEC 1455 帧 1.09 s 采样 V 波段光变仅以图发表（Fig.2/Fig.7 binned×10），无数表/MRT → 按 §3.3 读图违规不入库，图注 α_V=0.74±0.07 备查。测光检索（2026-12-12）：仓内 gcn/archive 全文命中 15 篇（7280-7290、7292、7297、7298、7401；7282 SDSS 为前置场定标数据、7285/7287 XRT 定位/分析、7286/7290 光谱、7289 BAT 谱），含测光数值的 10 篇（7280/7281/7283/7284/7286/7288/7292/7297/7298/7401）已全部逐值核对；external/rssgrbag 0 行、external/grbsn_webtool 0 事件、external/uvot_grb 与 swiftgrbba 仅目录级参数（作 T0/定位互证）；GCN 站（gcn.nasa.gov）与仓内快照同内容库；ADS/SciX API 无凭据（adsabs HTTP 401、SciX 匿名 202 空响应）→ 通道受限已在 audit/unverified.tsv 登记，文献检索经 arXiv TeX 源（De Cia+2011、Klotz+2009、Roming+2017、Kann+2010/2011）+ grbLC 数据库 + Crossref 完成，不据此作「无文献」结论；TNS 不适用（Swift GRB 官方名录对象，无 AT/SN 命名）。本 PR 新增 2 行（Klotz+2009 CR=16.62@390 s；De Cia+2011 R=19.57±0.05@6070.06 s），修改 63 行（窗口中点口径、time_err、mag_system 清源、upperlimit 勘误、reference 改指最初出处、discard 置位等；其中数据字段变化 56、仅补注 7），署名共 65 行=修改 63+新增 2；置 discard 28 行，X 射线 50 行只平移 mjd（δ）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -84,7 +87,12 @@
         "v": 0.083
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [
     {
@@ -110,10 +118,38 @@
     },
     {
       "bibtex": "@ARTICLE{2010arXiv10114239C,\n       author = {A. De Cia and P. Jakobsson and G. Björnsson and P. M. Vreeswijk and V. S. Dhillon and T. R. Marsh and R. Chapman and J. P. U. Fynbo and C. Ledoux and S. P. Littlefair and D. Malesani and S. Schulze and A. Smette and T. Zafar and E. H. Gudmundsson},\n       title = {Probing GRB environments with time variability: ULTRASPEC fast imaging of GRB 080210},\n       journal = {Mon. Not. Roy. Astron. Soc. 412 (2011) 2229-2240},\n       year = {2011},\n       doi = {10.1111/j.1365-2966.2010.18046.x},\n       eprint = {1011.4239},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2010arXiv10114239C/abstract},\n}",
-      "name": "Cia+2011",
-      "source": "bot",
+      "name": "DeCia+2011",
+      "source": "Rusty-Harpoon@Zcode(A)",
       "title": "Probing GRB environments with time variability: ULTRASPEC fast imaging of GRB 080210",
       "url": "https://ui.adsabs.harvard.edu/abs/2010arXiv10114239C/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2009AJ....137.4100K,\n       author = {A. Klotz and M. Boer and J. L. Atteia and B. Gendre},\n       title = {Early optical observations of gamma-ray bursts by the TAROT telescopes: period 2001-2008},\n       journal = {AJ 137 4100 (2009)},\n       year = {2009},\n       doi = {10.1088/0004-6256/137/5/4100},\n       eprint = {0902.0898},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2009AJ....137.4100K/abstract},\n}",
+      "name": "Klotz+2009",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Early optical observations of gamma-ray bursts by the TAROT telescopes: period 2001-2008",
+      "url": "https://doi.org/10.1088/0004-6256/137/5/4100"
+    },
+    {
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {P. W. A. Roming and T. S. Koch and others},\n       title = {A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution},\n       journal = {ApJS 228 13 (2017)},\n       year = {2017},\n       doi = {10.3847/1538-4365/228/2/13},\n       eprint = {1701.03713},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2017ApJS..228...13R/abstract},\n}",
+      "name": "Roming+2017",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13"
+    },
+    {
+      "bibtex": "@ARTICLE{2010ApJ...720.1513K,\n       author = {D. A. Kann and S. Klose and B. Zhang and others},\n       title = {The Afterglows of Swift-era Gamma-ray Bursts. I. Comparing pre-Swift and Swift-era GRB/HB Optical Afterglow Light Curves},\n       journal = {ApJ 720 1513 (2010)},\n       year = {2010},\n       doi = {10.1088/0004-637X/720/2/1513},\n       eprint = {0712.2186},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2010ApJ...720.1513K/abstract},\n}",
+      "name": "Kann+2010",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The Afterglows of Swift-era Gamma-ray Bursts. I. Comparing pre-Swift and Swift-era GRB/HB Optical Afterglow Light Curves",
+      "url": "https://doi.org/10.1088/0004-637X/720/2/1513"
+    },
+    {
+      "bibtex": "@ARTICLE{2011ApJ...734...96K,\n       author = {D. A. Kann and S. Klose and B. Zhang and others},\n       title = {The Afterglows of Swift-era Gamma-Ray Bursts. II. Type I GRB versus Type II GRB Optical Afterglows},\n       journal = {ApJ 734 96 (2011)},\n       year = {2011},\n       doi = {10.1088/0004-637X/734/2/96},\n       eprint = {0804.1959},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2011ApJ...734...96K/abstract},\n}",
+      "name": "Kann+2011",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The Afterglows of Swift-era Gamma-Ray Bursts. II. Type I GRB versus Type II GRB Optical Afterglows",
+      "url": "https://doi.org/10.1088/0004-637X/734/2/96"
     }
   ],
   "host_galaxy": null
