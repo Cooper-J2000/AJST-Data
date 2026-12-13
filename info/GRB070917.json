@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB070917",
-  "alias": [],
-  "ra": 293.923,
-  "dec": 2.42,
-  "T0": "2007-09-17T07:33:56Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 070917",
+    "BAT 291292",
+    "Swift 291292"
+  ],
+  "ra": 293.918875,
+  "dec": 2.411222,
+  "T0": "2007-09-17T07:33:56.682320Z",
+  "T0_ref": "Swift/BAT 触发仪器目录 external/swift_bat（GRB 070917 行，trigger 291292，name_alt「BAT 291292」，Lien+2016 ApJ 829, 7）trigger_time=2007-09-17T07:33:56.682320Z（MET 211707238.912，含 UTCF 改正；external/swift_grb 同值互证；Swift-BAT GCN Notice 07:33:56.68 UT 互证；GCN 6791 整秒 07:33:56 UT、GCN Report 85.1 圆整 07:33:57 UT）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,17 +16,48 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 6.0,
-  "pos_ref": "GCN 6813",
-  "redshift_type": null,
-  "redshift_ref": "catalog:swift_grb",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
+  "pos_error": null,
+  "pos_ref": "GCN 6800（Palomar 60-inch 光学余辉 19:35:40.53 +02:24:40.4 J2000，经 GCN 6803 NOT 与 Greiner+2024 A&A 691 A158 §A.2.1 确证衰减，亦为 GCN Report 85.1 与 external/swift_grb 采纳之最佳位置；原文未标注定位误差与置信水平）",
+  "redshift_type": "est",
+  "redshift_ref": "GCN 6799（Pelangeon & Atteia 2007 基于 GCN 6798 Konus-Wind 瞬时辐射谱推导的谱学伪红移 pz=2.40±1.20，非实测光谱/测光红移；external/swift_grb redshift_type=G 互证）",
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-14）。【身份】Swift/BAT trigger 291292（GCN 6791 原文 At 07:33:56 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 070917 (trigger=291292)；external/swift_bat name「GRB 070917」/name_alt「BAT 291292」、external/swift_grb name_alt「Swift 291292」、GCN Report 85.1 互证；因 Swift 正在恢复常规运行自动机动禁用，无 prompt XRT/UVOT，XRT 于 T0+35 ks 起观测，UVOT 全程未运行）。【T0】旧值 2007-09-17T07:33:56Z（整秒，T0_ref 缺失）→ 改取触发仪器官方目录亚秒值 2007-09-17T07:33:56.682320Z（external/swift_bat 与 external/swift_grb 快照 trigger_time 全值，Swift BAT 3rd 目录官方页 MET 211707238.912 含 UTCF 改正；Swift-BAT GCN Notice 07:33:56.68 UT 互证；GCN 6791 整秒 07:33:56 UT、GCN Report 85.1 圆整 07:33:57 UT），δ=+0.682320 s，不写 T0_offset。其他高能触发参考：Suzaku/WAM 07:33:56.500 UT（GCN 6817，差 −0.182 s）、Konus-Wind 07:33:59.542 UT（GCN 6798，L1 传播时延差 +2.860 s），依 §3.8 有 Swift 取 Swift。BAT 3rd 目录定量 T100=[−0.104, +15.128] s（|tstart|=0.104 s < 1 s，不设 T0_offset；GCN 6792 叙述 starts at ~T-5 sec, sharp rise from T-0.1 sec 备查）。行级时间轴：UKSSDC Burst Analyser 日志 batxrtlc.log 证实 3 行 10keV X 射线行 time 本以 BAT 触发 MET 211707238.912（=新 T0）为零点，故保 time、重算 mjd:=T0+time（9 位小数，其余列不动，source 恒空，行数行序不变）；光学/NIR 行全部统一换算至新 T0。【定位】旧值 ra=293.923, dec=+2.42 实为 BAT 地面位（GCN 6792：1.0′ 90%），导入时误挂 GCN 6813 XRT 精化位的 pos_error=6.0″ 与 pos_ref=GCN 6813（原值留备查）。改采经 NOT（GCN 6803）与 GROND（Greiner+2024 A&A 691, A158 §A.2.1）双重确证衰减的光学余辉坐标：ra=293.918875, dec=+2.411222（19:35:40.53 +02:24:40.4 J2000，P60 GCN 6800，亦为 GCN Report 85.1 与 external/swift_grb 采纳之最佳位置；原文未标注定位误差半径与置信水平，故 pos_error 与 pos_error_confidence 均置 null）。备查位置：UKSSDC XRT 无 UVOT 增强位（NO POSITION DETERMINED，因 UVOT 未工作），unenhanced XRT 位 293.9195,+2.4108（19h35m40.68s +02°24′38.9″，Err=4.6″ 90%，2025-07-27 更新，距光学位 2.7″）；GCN 6813 XRT 精化位 293.91897,+2.41104（6.0″ 90%，距光学位 0.7″）；GCN 6796 XRT 初位 293.91913,+2.41055（8.0″ 90%）；BAT 3rd 目录精化位 293.9204,+2.424368（0.608′ 90%）；GCN 6791 BAT 星上位 293.925,+2.413（3′ 90%）。另注 external/uvot_grb 将本源 dec 误记为 −2.411056（符号错，不改 external/）。【分类】t90=8.72±1.72 s（15–350 keV，external/swift_bat 快照 / Lien+2016），按目录 t90 判 lgrb；并列：external/swift_grb t90=7.55 s（15–150 keV）、GCN 6792 T90=7.3±0.2 s（15–350 keV）、GCN 6798（long GRB，~6 s）、GCN 6817（long GRB，T90~2.5 s，50 keV–5 MeV）、Greiner+2024 Table B.1 分类 L，全部一致。【红移】无实测光谱红移或标准测光红移。原值 z=2.4（redshift_ref=catalog:swift_grb、类型缺失）实为 GCN 6799（Pelangeon & Atteia 2007）由 GCN 6798 Konus-Wind 谱参数推导的理论伪红移 pz=2.40±1.20（external/swift_grb redshift_type=G），按 redshift_type=est 记录并注明非实测推导性质。并列备查：Xiao & Schaefer (2011, ApJ 731, 103；CDS J/ApJ/731/103) 给光度关系估计红移 z=1.91 及测光红移上限 zph<6.68（zsp 空）。【宿主】Greiner+2024（A&A 691, A158 Table A.1 / §A.2.1）报告第一夜 r′ 未见衰减、2009 年晚期观测（0.8″ seeing，无具体日期与误差）仍在原位见暗源 r′=23.6、i′=23.3、z′=23.7 AB，提议为宿主（supporting a host interpretation）；因无独立天测坐标、光谱证认、误差及观测日期，host_galaxy 暂不建立（null），2009 年晚期宿主值不入 lc。【别名】GRB 070917 ← GCN 6791/6792/6793/6795/6796/6798/6799/6813/6817 原文用名与官方目录名；BAT 291292 ← external/swift_bat name_alt；Swift 291292 ← external/swift_grb name_alt。【物理量并列】fluence=2.115±0.060×10^-6 erg/cm^2（15–150 keV，90%，external/swift_bat）、2.0±0.1×10^-6 erg/cm^2（15–150 keV，GCN 6792）、4.90(+0.26/−2.76)×10^-6 erg/cm^2（20 keV–1 MeV，GCN 6798 Konus-Wind）、2.4±0.2×10^-6 erg/cm^2（100–1000 keV，GCN 6817 Suzaku/WAM）；Ep=211(+95/−48) keV（GCN 6798 Konus-Wind）；前景银消 E(B−V)=0.45 mag（GCN 6793/6795；Greiner+2024 §A.2.1）。【测光检索（2026-12-14）】仓内 gcn/archive 全文检索（070917/291292/坐标）命中本源全部 13 篇通告（6791/6792/6793/6794/6795/6796/6798/6799/6800/6801/6803/6813/6817），与 GCN 站（gcn.gsfc.nasa.gov/other/070917.gcn3 及 gcn.nasa.gov）13 篇一致，其中 6 篇含光学测光/上限（6793/6794/6795/6800/6801/6803）；external/rssgrbag 与 external/grbsn_webtool 无记录；GCN Report 85.1 核实 UVOT 未运行；SciXplorer 全文与 GCN 引文闭包检索命中 12 篇相关天文研究文献（剔除地球化学 87Sr/86Sr=0.70917 噪声后），仅 Greiner+2024（A&A 691, A158）给出未曾发 GCN 的光学/NIR 测光（A&A VoR Table A.2 与 CDS J/A+A/691/A158/tablea2 逐值核对，补 7 行），其余文献（Zheng+2009、Nysewander+2009、Krimm+2009、Nava+2008、Xiao+2011、Butler+2010、Yamaoka+2017 等）均为 γ 射线谱或基于 GCN 的 11 h 外推统计量无新测光；VizieR IDIA 核查 12 个主流 GRB 测光大样本目录（Dainotti+2024/Cenko+2009/Kann+2010/Li+2012/Zaninoni+2013/Chandra&Frail+2012/Roming+2009,2017 等）均无本源；TNS（403/超时，本源为 2007 年 Swift GRB 不适用）→ 共新增 16 行（KAIT clear 6 行 + P60 2 行 + ARIES 1 行 + GROND 7 行）。【lc 修订】8→24 行：既有 5 行光学（GCN 6794/6795/6801/6803）修正起点误作中点、补半曝/半窗宽、对齐新 T0 与规范望远镜列；新增 16 行（GCN 6795 clear 6 行、GCN 6800 P60 2 行、GCN 6793 ARIES 1 行、Greiner+2024 VoR Table A.2 GROND 7 行）；既有 3 行 XRT 10keV 仅随新 T0 重算 mjd、source 恒空；0 重复删行。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-14"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20077530",
+      "title": "An online repository of Swift/XRT light curves of gamma-ray bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of gamma-ray bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Lien+2016",
+      "url": "https://doi.org/10.3847/0004-637X/829/1/7",
+      "title": "The Third Swift Burst Alert Telescope Gamma-Ray Burst Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND gamma-ray burst sample - I. Overview and statistics",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
