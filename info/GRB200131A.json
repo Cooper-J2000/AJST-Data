@@ -1,29 +1,49 @@
 {
   "transient_id": "GRB200131A",
-  "alias": [],
-  "ra": 3.09403,
-  "dec": 51.11678,
-  "T0": "2020-01-31T22:42:06Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
-  "redshift": null,
-  "tag": [],
-  "pos_error": 1.5,
-  "pos_ref": "GCN 26956",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "alias": [
+    "MASTER OT J001222.56+510700.3",
+    "GRB200131.95"
+  ],
+  "ra": 3.094177,
+  "dec": 51.116724,
+  "T0": "2020-01-31T22:41:15.994140Z",
+  "T0_ref": "GCN 26953（Swift/BAT 触发 22:41:15 UT，trigger 953689）；亚秒 15.994140 取自仓内 Swift-BAT 目录快照（external/swift_bat，Lien et al. 在线目录）Trig_time_UTC 列",
+  "T0_offset": -3.452,
+  "T0_offset_ref": "swift_bat 快照 summary_burst_durations.txt T100_start=-3.452 s（相对 BAT 触发）；GCN 26967 原文 light curve starts from ~T-3.5 s（触发前已有辐射，取负值）",
+  "Trigger_Instrument": "Swift/BAT",
+  "redshift": 0.9,
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 0.2,
+  "pos_ref": "Jelinek+2025 (Acta Polytechnica 65(1):33, DOI 10.14311/AP.2025.65.0033) §2.1 Tautenburg 光学对应体天测位 3.094177/+51.116724 ±0.2″",
+  "redshift_type": "est",
+  "redshift_ref": "Jelinek+2025 (DOI 10.14311/AP.2025.65.0033) §3.1 间接估计（UVOT 检测+Amati/Ghirlanda+宿主亮度）",
+  "comment": "T0：bot 原值 2020-01-31T22:42:06Z（extra_data.t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」，原值留此备查）实为 GCN 26952（MASTER-Net）中 MASTER-Tunka 的指向时刻——原文「50 sec after trigger time at 2020-01-31 22:42:06 UT」，观测起点误锚（已知 bot ETL 时标家族缺陷）。真触发=2020-01-31T22:41:15.994140Z：GCN 26953「At 22:41:15 UT」（Swift/BAT trigger 953689），亚秒取仓内 Swift-BAT 目录快照（external/swift_bat，Lien et al. 在线目录）trigger_time/Trig_time_UTC 列；快照该行 Trig_time_met=602203300.352（naive 历元 2001-01-01 UTC 起算=22:41:40.352）与 UTC 列自差约 24.36 s——全快照 1661 行逐行实算示 MET−UTC(naive) 差随年代自 2004 年 ≈0 s 单调漂移至 2025 年中 ≈+35.7 s（OLS ≈+1.8 s/年，仅 4 行整秒化零差例外），本行 24.358 s 落在 2020-01/02 邻月分布（24.22–24.51 s，n=14）内，系快照 MET 列全目录性漂移、非该行特有，以 UTC 列为权威。多仪器互证：Konus-Wind 触发 22:41:13.507（GCN 26975，T0=81673.507 s UT）、CALET CGBM 触发 22:41:11.299（GCN 26972），与 BAT 触发同源自洽（均落在 BAT 精化光变 T-3.45~T+46.56 s 内）。T0_offset=-3.452 s：swift_bat 快照 summary_burst_durations.txt T100_start=-3.452 s（T100_stop=+46.556 s），GCN 26967 原文光变「starts from ~T-3.5 s」——触发前已有辐射（§3.2 负值，|offset|>1 s）。旧整秒 22:42:06 与新值差 -50.005860 s；lc 原 9 行 time 已随 T0 平移、mjd 保持来源绝对时刻（逐行 mjd=T0+time 断言通过；本源 lc 无 X 射线行）。定位：bot 原值 ra/dec=3.09403/51.11678（GCN 26953 UVOT FC 位，0.61″ 90%）而旧 pos_error=1.5″/pos_ref=GCN 26956 为 XRT enhanced 位（3.09439/+51.11676，1.5″ 90%），坐标与误差口径本就不一致；按 §3.1 定位优先级改取已发表文献光学对应体天测位：Jelínek+2025（VoR DOI 10.14311/AP.2025.65.0033）§2.1 以 Tautenburg 第二组图像 + Gaia-DR2 180 星解得 00:12:22.60 +51:07:00.2 ±0.2″（=3.094177/+51.116724）；论文称该 ±0.2″ 含位置测量与统计误差、未标置信水平，pos_error_confidence 留空。备查：GCN 26962 UVOT 精化位 3.09405/51.11675 ±0.42″（90%）；GCN 26956 XRT enhanced 3.09439/+51.11676 ±1.5″（90%）；GCN 26967 BAT 地面位 3.067/51.121（1.2′）。分类：GCN 26975 原文「long-duration, bright GRB」→ lgrb；Swift/BAT 目录 t90=32.74±0.88 s（15-350 keV，external/swift_bat）同判（按目录 t90 判 lgrb）；GCN 26967 谱滞后 49/43 ms 与 long GRB 一致。红移：无实测谱红移；redshift=0.9 为 est——Jelínek+2025 由 UVOT UVW2/UVM2 检测约束 z≤1.2、Amati/Ghirlanda 关系与 Pan-STARRS 宿主亮度综合判定 most likely redshift 0.9±0.1（结论 0.8<z<1.0；另一解 0.47±0.09 被论文排除），非实测。宿主：论文 Pan-STARRS 档案在余辉位置见 4σ 检测（除 g 外合并 22.99±0.27 AB；分波段 g>23.5、r=23.6±0.4、i=23.7±0.4、z>22.6、y=22.0±0.4）——候选宿主（无光谱确认），按 §3.10 不建 host_galaxy，数值留此备查。alias 出处：MASTER OT J001222.56+510700.3＝GCN 26954 原文用名「MASTER OT J001222.56+510700.3」；GRB200131.95＝GCN 26952 subject 原文用名「Swift GRB200131.95」。VIRT 值勘误链：GCN 26960 原文 R=16.8±0.2 → Jelínek+2025 §3.2 判定 off by precisely 2 mag （GCN circular 排版错误）并采用改正值 18.8±0.2（dT=5760 s）→ 取论文值，reference 指论文；16.8 与 ISON 18.35（T+3761 s）、Tautenburg VB 18.00（T+1860 s）同夜光变不符，18.8 自洽。测光检索留证（2026-12-13）：仓内 gcn/archive 46,198 篇全文多路检索（「200131A」16 篇、「GRB 200131」17 篇、trigger 953689 同批命中，17 篇逐篇读取）——含光学数值 12 篇：26952（MASTER 8 行）、26953（UVOT FC）、26954（MASTER OT 检测）、26957/26977（RATIR 3 夜 6 行）、26958（KAIT 上限）、26959（LCO R/I）、26960（VIRT）、26962（UVOT 7 波段）、26964（CDK700）、26965（ISON 1 行）、27035（Tautenburg VB 2 点）；26956/26961 仅 X 射线、26967/26972/26975 仅伽马。external/rssgrbag（140 行/74 源）无记录；external/grbsn_webtool 无该事件；external/swiftgrbba UVOT 汇总值与 GCN 26962 一致；external/swift_bat 之外 konus_wind/heasarc_grbcat 快照无该事件条目。GCN 站 API 探测未通（HTTP 404/400），以仓内共享库为权威。ADS/SciX 无 API token（api.adsabs.harvard.edu 与 api.scixplorer.org 实测 HTTP 401），已登记 audit/unverified.tsv（search-limited，不得据此得出无文献结论）；arXiv API 兜底命中 1 篇＝arXiv:2501.01893，其 VoR（Acta Polytechnica 65(1):33-39，2025，CC-BY，出版社 PDF 已实取通读）即 Jelínek+2025，表 1 逐值核对。本 PR 新增 33 行（UVOT 7、MASTER 8、KAIT 1、LCO 2、SBT 14、ISON 1）＋改值 1 行（VIRT 16.8→18.8）＋discard 1 行（GCN 26953 FC 快视，与 GCN 26962 同次 White 曝光去重）；GCN 27035 Tautenburg 2 点 VB（18.00±0.10 @mean t 23:12:15 UT=T+1859.006 s；21.85±0.30 @Feb 1 20:41:47 UT=T+79231.006 s，GCN 原文 t−T0=22h00m32s=79232 s 互证；原文自带 T0=22:41:15 UT、mean time 明确，Jelínek+2025 表 dT=1860/79232 同值）因 filters.json 无 VB/类 Gaia-GBP 键暂缓入库，见 PR 待决①（提议新键 VB）。GCN 26964/26965（Pozanenko IKI FuN）两表 t-T0(mid) 列与自身 UT start+半曝不自洽（差 5124 s/149 s），按已知缺陷家族（GRB190106A GCN 23661 同款）统一取起点+半曝口径、列值与 Jelínek+2025 表 dT 值在各行注留证。X 射线：本源 lc 无能量串行，XRT 数据按 §3.3 暂不入库。Gext_corr：本源各来源均无银消光改正声明（26953/26957/26959/26960/26962/26977/27035 原文明示 not corrected；26964/26965 基于 USNO-B1.0 定标无改正声明；Jelínek+2025 的 cr/VB 色零点改正非银消光）→ 相关行均记 n，派生列全空。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_trigger",
+    "t0_note": "T0 取 Swift/BAT 触发时刻（GCN 26953：22:41:15 UT；亚秒 15.994140 据仓内 Swift-BAT 目录快照 Trig_time_UTC 列）；bot 原值 2020-01-31T22:42:06Z 系 GCN 26952 MASTER-Tunka 指向时刻（触发+50 s）误锚，原值留 info comment 备查",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Jelinek+2025",
+      "url": "https://doi.org/10.14311/AP.2025.65.0033",
+      "title": "Early steep optical decay linked to reverse shock for GRB 200131A",
+      "bibtex": "@article{Jelinek2025GRB200131A,\n  author = {Jel{\\'i}nek, Martin and Novotn{\\'y}, Filip and Klose, Sylvio and Stecklum, Bringfried and Male{\\v{n}}{\\'a}kov{\\'a}, Al{\\v{z}}b{\\v{e}}ta and {\\v{S}}trobl, Jan},\n  title = {Early steep optical decay linked to reverse shock for {GRB} 200131A},\n  journal = {Acta Polytechnica},\n  year = {2025},\n  volume = {65},\n  number = {1},\n  pages = {33--39},\n  doi = {10.14311/AP.2025.65.0033}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
