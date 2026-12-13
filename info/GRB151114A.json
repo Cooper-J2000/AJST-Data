@@ -1,10 +1,12 @@
 {
   "transient_id": "GRB151114A",
-  "alias": [],
-  "ra": 120.947,
-  "dec": -61.033,
-  "T0": "2015-11-14T09:59:34Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 151114A"
+  ],
+  "ra": 120.94307,
+  "dec": -61.02793,
+  "T0": "2015-11-14T09:59:34.155100Z",
+  "T0_ref": "GCN 18599（Swift/BAT trigger 663490：At 09:59:34 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 151114A）；GCN 18604/18602/18606 同历元互证；亚秒按 §3.2「只差亚秒以触发仪器给出的亚秒值为准」直接改进 T0：external/swift_bat 目录 trigger_time=2015-11-14T09:59:34.155100（MET 469187989.568），不写 T0_offset",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +14,30 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.8,
-  "pos_ref": "GCN 18600",
+  "pos_error": 2.1,
+  "pos_ref": "UKSSDC Swift-XRT GRB Catalogue（swift.ac.uk/xrt_live_cat/，Evans+2009 MNRAS 397,1177）：RA=120.94307,Dec=-61.02793（J2000），Err90=2.1″（90% 置信；external/swift_xrt_live 快照 2026-07-21）；链条：GCN 18599 BAT onboard 120.937,-61.042±3′（90% 含系统差）→ GCN 18604 BAT 地面位 120.947,-61.033±1.8′（90%）→ GCN 18600 XRT enhanced 120.94305,-61.02792±1.8″（90%）→ live 目录 2.1″",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-11，Rusty-Harpoon@Zcode(A)，PR #1584。【身份】Swift/BAT trigger 663490（GCN 18599）；2015-11-14 全天 MPE 目录仅此一例 GRB，bot ETL 时标家族（同日另一事件错锚）排查通过；BAT 精化分析（GCN 18604）与 XRT/UVOT （GCN 18600/18602/18606）、LCOGT-FTS（GCN 18601）、GROND（GCN 18607）互证。【T0】原 2015-11-14T09:59:34Z（整秒）→ 2015-11-14T09:59:34.155100Z：触发仪器 external/swift_bat 目录 trigger_time（MET 469187989.568），§3.2 只差亚秒直接改进 T0、不写 T0_offset；swiftgrbba 目录 trigger_time=09:59:34.000Z（整秒口径）一致。全表 28 行 mjd := 新 T0 + time（time/其余列不动，行数行序不变），整体平移 δ=+0.1551 s；其中 12 行 band=10keV（UKSSDC Burst Analyser）为 X 射线行：不改不删不新增、不参与去重，只动 mjd、source 恒空，mjd=T0+time 重新自洽（行级时间轴处理见 PR 说明）。【定位】原值 ra=120.947, dec=-61.033 系 GCN 18604 BAT 地面位（误差口径 1.8′ 90%），而 pos_error=1.8″/pos_ref=GCN 18600 系 XRT enhanced 口径，bot 坐标与误差混装不一致；已发表文献无光学对应体位（SciX 全文检索仅 7 篇 GCN 命中、无研究论文），按 §3.1 优先级②采用 UKSSDC Swift-XRT Catalogue enhanced 位 RA=120.94307, Dec=-61.02793（2.1″，90% 置信；external/swift_xrt_live 快照 2026-07-21，Evans+2009）；备查：GCN 18600 XRT enhanced 120.94305,-61.02792±1.8″（90%）；swiftgrbba 目录 xrt 120.94304,-61.02792（1.5″）；GCN 18599 UVOT FC 120.94305,-61.02779±0.63″（90%）；GCN 18602 UVOT 初步位 120.94306,-61.02779±0.45″（90%）；GCN 18607 GROND 光学对应体 120.94299,-61.02778±0.3″（每坐标；GCN 级非已发表文献，不作①）。【分类】sub_tag=lgrb：external/swift_bat 目录 t90=4.856±0.977 s（15-350 keV），按目录 t90>2 s 判 lgrb；GCN 18604 t90=4.86±0.98 s（90% 置信）、Wang+2020 VoR 表 1 t90=4.860(+0.59,-0.59) s（1σ，系 90% 值换算）互证；T50=2.556±1.266 s 同 >2 s。红移：全源无任何红移测量（7 篇 GCN、Wang+2020 表 1 z 空、swift_xrt_live z 无）→ null。【alias】GRB 151114A（GCN 18599 subject 及 18600/18601/18602/18604/18606/18607 原文用名；swiftgrbba/mpe_greiner 目录 name 同值）。【lc 逐行】28 行 = 16 非X射线 + 12 X 射线（10keV 行不改不删不新增）。UVOT 7 行（GCN 18602）：原 time 为窗口起点，按 §3.8 改窗口中点、time_err=半宽（原文只给观测窗口，中点/半宽为约定口径）；mag_system 补 Vega（GCN 18602 原文 using the UVOT photometric system, Breeveld+2011）；Gext_corr=n（GCN 18602 原文 not corrected for the Galactic extinction, E(B-V)=0.17 Schlegel+1998）。GCN 18599 white FC 18.84±0.15（自 94 s 起 150 s 曝光）与 GCN 18602 white 18.61±0.06（95–244 s，Exp 147 s）为同一曝光同测：保留精化行（GCN18602），快报行 discard=y 留链（time 保留起点原样）。FTS R 行（GCN 18601）：time=9504 s 取原文 mid time 2.64 h 原样（原文序列起点 12:18:07 UT+600 s/2=2.39 h 与 2.64 h 不自洽，R 帧实起 ~12:32 UT，取原文 mid 权威锚并留注）；time_err 补 300 s（曝光 600 s 之半）；mag_system 留空（原文仅称 USNOB-1 R2 定标，未声明系统）；Gext_corr=n（全文无银消改正声明）。GROND 7 行（GCN 18607）：time 由曝光起点 68366 s（04:59 UT 2015-11-15；原文 19.5 hrs 与自身 04:59 UT=18.99 h 不一致系原文笔误，锚取 04:59 UT）改中点：g/r/i/z=69122 s、err=756 s（25.2 min/2），J/H/K=69131 s、err=765 s（25.5 min/2），起点+总曝光/2 约定、dither 开销不可恢复；mag_system=AB（原文 all in AB system）；Gext_corr=n（原文 not corrected for Galactic foreground extinction, E(B-V)=0.17）；原表 g'r'i'z' 按 filters.json 键 g/r/i/z 记录（仓内 GROND 行惯例）；band=K 按原文所写（GROND NIR 名义 Ks，来源写 K 记 K 不归并）；telescope 规范：UVOT 行补 Swift、GROND 行补 MPG-ESO(2.2m)。【检索留证（2026-12-11）】仓内 gcn/archive 全文检索 151114A/663490 命中 7 篇（18599/18600/18601/18602/18604/18606/18607，逐篇读文，含测光 4 篇：18599/18601/18602/18607）；external/rssgrbag 0 行、external/grbsn_webtool 无本源事件；GCN 站搜索 totalItems=7 与仓内一致；SciX（ADS 同平台）检索 \"GRB 151114A\" 精确短语与全文命中 7 篇（均 GCN）；引用 GCN 18599/18607 者 0 篇、引用 GCN 18604 者 1 篇（Wang+2020, ApJ 893,77：取 VoR 机读表 t1 解析本源行，仅触发时刻/坐标/触发号/T90=4.860 s/谱指数 2.14 等汇编参数，无测光、无红移）；TNS 不适用（无 TNS 命名）。→ 无漏收测光，本 PR 新增 0 行、删除 0 行。articles[] 登记 Wang+2020（本次实际用于 t90 互证与文献完备性核查）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
+  },
+  "articles": [
+    {
+      "name": "Wang+2020",
+      "url": "https://doi.org/10.3847/1538-4357/ab0a86",
+      "title": "A Comprehensive Statistical Study of Gamma-Ray Bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
