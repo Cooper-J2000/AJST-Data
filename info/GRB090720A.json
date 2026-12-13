@@ -9,7 +9,7 @@
   "ra": 203.680542,
   "dec": -10.334694,
   "T0": "2009-07-20T06:38:06.274Z",
-  "T0_ref": "Swift/BAT 官方目录 BAT 357811 trigger_time；GCN 9694 仅给整秒 06:38:08，Fermi/GBM GCN 9688 为 06:38:08.28 UT（不同设备时刻，不混用）",
+  "T0_ref": "external/swift_bat（Swift/BAT 官方目录）BAT 357811 trigger_time=2009-07-20T06:38:06.274Z；官方 BAT 分析页 https://swift.gsfc.nasa.gov/results/BATbursts/357811/bascript/top.html 同值（includes UTCF correction）；GCN 9694 通告仅整秒 06:38:08（事发当日地面处理初值，与目录差 1.726 s，不取）；Fermi/GBM GCN 9688=06:38:08.28、GBM 目录=06:38:08.283 为另一设备触发时刻，不混用；external/swift_grb=06:38:07.426、external/uvot_grb=06:38:08 备查",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -21,7 +21,7 @@
   "pos_ref": "GCN 9699 Gemini-North/GMOS 光学余辉位置 13:34:43.33 −10:20:04.9，0.5″",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "Fermi/GBM trigger 269764690＝bn090720276 与 Swift/BAT 357811 为同一暴；GCN 9699 的 Gemini R 波段源两历元变暗 0.84±0.05 mag，确认为光学余辉。与库内 GRB090720B（Fermi 090720710，17:02:56.9 UT，Dec≈−54.8°）相距约 44°，是同日异源。T0 采用 Swift/BAT 官方目录亚秒值 06:38:06.274；GCN 的 06:38:08/08.28 分别为 BAT 通告整秒与 Fermi 触发时刻。定位采用 GCN 9699 光学余辉 0.5″；XRT 203.68020/−10.33480°、3.0″（90%，GCN 9697）备查。FERMIGBRST/BAT 时标约 5–7 s，sub_tag=lgrb。本 PR 从 GRB090720B 的误挂行复制 8 行到新源：4 行光学恢复 discard=n，4 行 XRT 保留原值，仅按新 T0 平移 time、保持 mjd；原 B 源清理由独立单源 PR 完成。测光检索（2026-12-02）：仓内 gcn/archive 已核 GCN 9688/9694/9697/9699 四篇，光学/UV 4 行全部迁移；external/rssgrbag、grbsn_webtool 无额外记录；补/迁移 8 行。",
+  "comment": "GRB 090720（Swift/BAT ground trigger 357811）＝Fermi/GBM trigger 269764690＝bn090720276，同一暴（GCN 9688/9694；BAT/XRT 定位 Dec≈−10.33 一致）；GCN 9699 的 Gemini R 波段源两历元变暗 0.84±0.05 mag，确认为光学余辉。与库内 GRB090720B（Fermi 090720710，17:02:56.9 UT，Dec≈−54.8°）相距约 44°，是同日异源（GCN 9698/9700/9701 属 B 源）。T0 采用触发仪器 Swift/BAT 官方目录亚秒值 06:38:06.274（external/swift_bat BAT 357811；官方 BAT 分析页 includes UTCF correction 同值）；GCN 9694 整秒 06:38:08 为当日地面处理初值（与目录差 1.726 s，不取），GCN 9688/GBM 目录 06:38:08.28/06:38:08.283 为 Fermi 触发时刻不混用，swift_grb 06:38:07.426、uvot_grb 06:38:08 备查。定位采用 GCN 9699 光学余辉 13:34:43.33 −10:20:04.9，0.5″（原文未标注置信水平，pos_error_confidence 留空）；XRT enhanced 203.68020/−10.33480°、3.0″（90%，GCN 9697）备查。sub_tag=lgrb 按目录 t90 判：t90=4.8±1.6 s（external/swift_bat，15-350 keV）、4.48±1.09 s（external/fermi_gbm，50-300 keV），GCN 9688 约 7.0 s，各源一致为长暴。8 行测光自 GRB090720B 误挂行迁移入库（原 B 源清理由独立单源 PR 完成）：4 行光学、4 行 10keV XRT（XRT 行不改不删、source 恒空，时间轴已随 T0 对齐、mjd=T0+time 全表自洽）。2026-12-13 审核（PR #1793）修正：UVOT u/white 两行原 time 误取观测窗口起点（旧 mjd 55032.734502314815/55032.759999999995 系 06:38:08+T_start 旧锚），按 §3.8 窗口规则改为中点 time=51714/52864 s、time_err=半窗、mjd=T0+time 重算；Gemini R 两行补 time_err=450 s（历元 21.26/22.24 UT 按曝光中点处理，单 epoch 总曝 15 min）；GCN 9699 原文 α=1.12±0.11 与两历元（0.9835 d/1.9635 d）复算 α≈2.80 不自洽，行注照录原文。测光检索（2026-12-13）：仓内 gcn/archive 全文检索（GRB090720A/GRB 090720/bn090720276/357811/269764690 多路）命中 7 篇，GRB090720A 相关仅 9688/9694/9697/9699 四篇，光学/UV 数值已全部入库（UVOT 上限 2 行＋Gemini R 2 行），X 射线 4 行来自 Burst Analyser；external/rssgrbag、grbsn_webtool 无记录，mpe_greiner/uvot_grb 仅目录参数无光变表；ADS/SciX API 无 token 实测 401（通道受限已登记 audit/unverified.tsv），web 站外检索 2 轮未见该暴专文（仅 GBM 目录论文收录 prompt 参数），不据此断言无文献。本次补 0 行、修正 4 行光学、新增 0 删除 0。alias 出处：「GRB 090720」GCN 9688/9694/9697/9699 原文用名（GRB090720 为去空格规范形）；「GRB 090720A」external/swift_bat 目录 name；「bn090720276」external/fermi_gbm name_alt；「BAT 357811」external/swift_bat name_alt。",
   "sub_tag": [
     "lgrb"
   ],
@@ -29,8 +29,21 @@
   "pos_error_confidence": null,
   "extra_data": {
     "src": "new-source Issue #725",
-    "t0_basis": "Swift/BAT BAT 357811"
+    "t0_basis": "Swift/BAT BAT 357811",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Poole+2008",
+      "url": "https://arxiv.org/abs/0708.2259",
+      "title": "Photometric Calibration of the Swift Ultraviolet/Optical Telescope",
+      "bibtex": "@article{poole2008uvot, author = {Poole, T. S. and others}, title = {Photometric calibration of the Swift ultraviolet/optical telescope}, journal = {Monthly Notices of the Royal Astronomical Society}, year = {2008}, volume = {383}, pages = {627--645}, doi = {10.1111/j.1365-2966.2007.12563.x}, eprint = {0708.2259}}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
