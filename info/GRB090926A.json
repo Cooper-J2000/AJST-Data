@@ -1,12 +1,13 @@
 {
   "transient_id": "GRB090926A",
   "alias": [
-    "GRB090926"
+    "GRB090926",
+    "GRB090926181"
   ],
-  "ra": 353.4,
-  "dec": -66.316667,
-  "T0": "2009-09-26T04:20:26.990000Z",
-  "T0_ref": null,
+  "ra": 353.400154,
+  "dec": -66.324067,
+  "T0": "2009-09-26T04:20:26.987Z",
+  "T0_ref": "GCN 9933（Fermi/GBM 触发 2009-09-26T04:20:26.99 UT，trigger 275631628 / 090926181）；亚秒取触发仪器官方目录 external/fermi_gbm（HEASARC FERMIGBRST）trigger_time=2009-09-26T04:20:26.987Z",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -14,17 +15,17 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 9942",
-  "comment": null,
+  "pos_error": 0.11,
+  "pos_ref": "GCN 9938（Swift/UVOT 光学对应体天测位，90% r≈0.11″）；external/uvot_grb (SGA) 快照同值（POS_ERR=0.11）",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 9942; Rau+2010（z=2.1062±0.0004）",
+  "comment": "T0：原值 2009-09-26T04:20:26.990000Z（bot ETL 取 UKSSDC swiftgrbba 快照口径，即 GCN 9933 整值 04:20:26.99）；触发仪器（Fermi/GBM）官方目录 external/fermi_gbm（HEASARC FERMIGBRST，name_alt=GRB090926181 / GRB 090926.181 / bn090926181）trigger_time=2009-09-26T04:20:26.987Z，与通告差 3 ms<60 ms，按触发仪器目录亚秒改 T0=2009-09-26T04:20:26.987Z（δ=−0.003 s，全表 time 不动、mjd:=T0+time 平移；68 行 10keV X 射线行同样只动 mjd、source 恒空）。备查：Konus-Wind 触发 04:20:28.683（GCN 9959，晚 GBM 1.7 s，非锚）；Swift TOObut TRIGTIME MET 275631626=04:20:26.000（uvot_grb/SGA 快照 TRIG_UT=2009-269-04:20:26）、swift_grb 快照 04:20:27 整秒——均非触发仪器自家值，不作锚。\n定位：原 ra/dec=353.4/−66.316667 为 Fermi GBM 地面位（MPE Greiner 快照同值，角分级 arcmin 级、pos_error 未给出），按定位优先级改用 Swift/UVOT 光学对应体天测位（GCN 9938：RA=23:33:36.037=353.400154、Dec=−66:19:26.64=−66.324067（通告正文「66.324067」漏负号系原文笔误），90% r≈0.11″；external/uvot_grb (SGA) 快照同值、POS_ERR=0.11）。备查：GCN 9936 XRT enhanced（353.40070,−66.32390，1.5″ 90%）；UKSSDC swiftgrbba 快照 xrt 353.40058,−66.32383 r=1.4″。pos_error_confidence=90 按 GCN 9938 原文声明口径照录。\n红移：z=2.1062 为 GCN 9942（VLT/X-shooter，Malesani+）光谱红移，Rau+2010 精化 z=2.1062±0.0004（DLa 系统金属线共同拟合），redshift_type=spec。\nsub_tag：lgrb——按触发仪器目录 t90=13.760±0.286 s（50–300 keV，external/fermi_gbm FERMIGBRST）判，与 Konus T90=13.2±0.54 s（GCN 9959）、GCN 9933 T90=20±2 s（8–1000 keV）一致；Fermi-LAT——GCN 9934 LAT 探测（150+ 光子 >100 MeV，19.6 GeV 最高光子）。\n别名：新增「GRB090926181」（GCN 9933 原文用名：trigger 275631628 / 090926181；external/fermi_gbm name_alt 同形）。\n测光审核（2026-12-12）：68 行 10keV（UKSSDC BA）未动，仅 mjd 随 T0 平移。noc-db 块 222 行（Roming et al. 2017, ApJS, 228, 13 HLSP uvotgrb；MAST noc-db.fits OBJECT=GRB090926A 222/222 逐值核对，MAG/MAG_ERR 全合）：time 原历元 Swift TRIGTIME 275631626=04:20:26.000 UTC，:=原值−0.987 s 改锚 GBM 触发；white 114 行、u 79 行 MAG 为 V 归一标度伪星等（SCALE_FACT=0.14117974 / 0.52464145≠1、NORM_TO=V，Roming+2017 §3.2/表 NOCDD）→ discard=y（系统性缺陷家族，逐行处置）；V 29 行 SCALE_FACT=1 为真星等保留。原 Dainotti 块 142 行取自 arXiv v1 表 7（grbLC 090926A_mag.txt 逐行核对一致）；对 Cenko+2011 VoR 表 7（IOP apj385548t7_ascii，2026-12-12 实取，177 行）逐条对账：139 行匹配（130 行 v1→VoR 重定标改值，其中 6 行 v1 上限在 VoR 转为探测、upperlimit 改 n；9 行同值）、38 行 UVOT U/V 块 lc 缺失已补、3 行 7.969 d 上限仅 arXiv v1 载（保留注明「VoR 未载」）；time_err 全块补 Exp/2。派生消光缓存六列（Gext_Alambda/mag_Gextcor/mag_Gextcor_err/flux_density_Gextcor/flux_density_Gextcor_err/flux_density_Gextcor_unit）对触发列变化行（T7 改值 130 行＋GCN 9942 限转推行＝131 行）按 §3.3 契约清空待后端重算（weights 非派生列保留；noc-db 222 行、T7 同值 9 行、arXiv-only 3 行触发列未变、缓存仍有效不动）。新增：GCN 9948 六行（UVOT white/v/u 真测光，与 noc-db 同曝光不同再处理，并列不去重）、GCN 9953 两行（R 光变峰值描述值 17.8@~1 d、18.0@~27 h）、GCN 10020 一行（ATCA 5.5 GHz 非探测 −0.271±0.727 mJy，该暴唯一射电点；Cenko+2011 表 12 注 b 证实缺射电检测）、GCN 9937 三行（Skynet/PROMPT 发现帧叠加 V/I/R 首测 18.81/18.24/18.06@19.9/20.0/20.0 h，22×80/24×80 s，USNO B1/NOMAD 定标未声明星等系统，与表 7 同晚重定标行并列不去重）、GCN 9938 一行（UVOT white 18.78±0.04 本暴首个白光检测，357 s≈13 h 与 GCN 9948 white 18.71±0.04 同一曝光不同定标并列，noc-db 同曝光互证）。修正：GCN 9982/9984/10003 三行 time 锚（9982/9984 行 bot 自 04:20:00 起算丢 26.99 s：354213.01→354240、527013.01→527040 s；10003 行 bot 按 Swift TRIGTIME 04:20:26.000 锚计 11.1 d 再折回旧 T0、实差 0.99 s：959039.01→959040 s，机制不同已分别注明）；GCN 9942 行 R=17.9 为探测（ul 撤）；GCN 10049 行改中点口径并标 AB；Dainotti;10049 行与 GCN10049 行同值重复 → discard=y。跨源迁出：原 Dainotti2024;gcn.gsfc.nasa.gov/swift2009_gnd_ana.html 18 行 UVOT（time 172.9–5940.5 s）经 gnd_ana 页与 notices_s/370791/UVOT/uproduct_lc.txt 确证为 GRB 090926B（Swift target 370791，触发 21:55:48.41）逐曝光 2σ 上限——gnd_ana 页沿用 Swift 旧名「GRB 090926A」致 Dainotti 管线误归本源；已迁入 lc/GRB090926B.csv（跨源迁行例外，《数据审核提示词》§3.6，PR 正文特书）。Kann+2010 table1（VizieR J/ApJ/720/1513）无 090926 块、table4 仅为汇总参数，无增量；external/rssgrbag、external/grbsn_webtool 无本源记录。检索留证（2026-12-12）：仓内 gcn/archive 全文检索命中 29 篇（9933/9934/9936/9937/9938/9942/9948/9951/9953/9959/9961/9972/9982/9984/10003/10009/10020/10049/10113 等，光学/射电数值均已逐篇核对处置），external/rssgrbag 0 行、external/grbsn_webtool 0 事件；文献通道已实取 Cenko+2011 VoR（IOP HTML+12 个机读表）、arXiv v1（1004.2900v1 源码）、Rau+2010（arXiv 1004.3261 源码）、D'Elia+2010（arXiv 1007.5357 源码）、Roming+2017（VoR PDF，arXiv 1701.03713）。Gext_corr：全部光学/射电行=n（Cenko+2011 表注 c 明示未做银消改正 E(B−V)=0.024；GCN 9938/9948/9949 明示未改正；GCN 9937/9953/9982/9984/10003/10020/10049/9942 全文检索无改正声明；noc-db MAG 不做银消改正，改正仅见于其派生通量产品——Roming+2017 §3.4/表注）。",
   "sub_tag": [
     "lgrb",
     "Fermi-LAT"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "e_gamma": {
@@ -78,7 +79,12 @@
         "v": 0.08354259223488507
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-12"
+    }
   },
   "articles": [
     {
@@ -248,6 +254,12 @@
       "source": "bot",
       "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
       "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+    },
+    {
+      "name": "Roming+2017",
+      "title": "A Large Catalog of UV/Optical GRB Afterglows",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
