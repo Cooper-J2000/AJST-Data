@@ -1,27 +1,32 @@
 {
   "transient_id": "GRB170903A",
-  "alias": [],
-  "ra": 254.52592,
-  "dec": 34.97906,
-  "T0": "2017-09-03T12:49:07.790000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 170903A",
+    "GRB170903534",
+    "GRB 170903.534",
+    "BAT 770528"
+  ],
+  "ra": 254.52594,
+  "dec": 34.97905,
+  "T0": "2017-09-03T12:49:07.219440Z",
+  "T0_ref": "GCN 21793 (Swift/BAT trigger 12:49:07 UT, trigger=770528); 亚秒值取触发仪器官方目录 external/swift_bat (trigger_time=2017-09-03T12:49:07.219440Z, name_alt BAT 770528)",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "Trigger_Instrument": "Swift/BAT+Fermi/GBM",
   "redshift": 0.886,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.9,
-  "pos_ref": "GCN 21797",
-  "redshift_type": null,
-  "redshift_ref": "catalog:minaev2020",
-  "comment": "catalog-only: Minaev & Pozanenko 2020 (MNRAS 492, 1919) Type I/II sample",
+  "pos_error": 2.1,
+  "pos_ref": "Swift-XRT enhanced (UKSSDC www.swift.ac.uk/xrt_positions/00770528, 取数 2026-12-13, 页面标注 90% Error radius)",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 21799 (GTC/OSIRIS OT 光谱证认宿主 [OII]3727/3729 发射线, z=0.886)",
+  "comment": "T0 改锚（§3.2/§3.8，2026-12-13 审核）：旧值 2017-09-03T12:49:07.790000Z 系 Fermi/GBM 触发时刻（GCN 21812 原文 \"At 12:49:07.79 UT\"，trigger 526135752/170903534；external/fermi_gbm trigger_time=2017-09-03T12:49:07.789Z）；本源 Swift/BAT 同步独立触发（GCN 21793 原文 \"At 12:49:07 UT\"，trigger=770528），两触发仪器官方目录亚秒互相矛盾（BAT 12:49:07.219440Z vs GBM 12:49:07.789Z，差 0.570 s），按「有 Swift 取 Swift」改锚 T0=2017-09-03T12:49:07.219440Z（external/swift_bat 目录 trigger_time 全值，name_alt BAT 770528），δ=T0(新)−T0(旧)=−0.570560 s，亚秒级不写 T0_offset。swiftgrbba 目录 trigger_time=2017-09-03T12:49:07.000Z（整秒，与 GCN 21793 一致）备查。时间轴处置：本源 lc 无 X 射线行（0 行）；UVOT 8 行（GCN 21806）T_start/T_stop/Exp 本以 BAT 触发为历元→按 §3.8 路径② time 取观测窗口中点（FC 行 T_start+Exp/2）、mjd=T0+time 重算；Nanshan/MITSuME/GTC/AMI 各行为绝对 UT 历元→保 mjd、time 平移 +0.570560 s（路径①）；全表逐行断言 |mjd−(T0+time)|≤1 s 通过。定位（§3.1）：bot 旧值 ra=254.52592, dec=34.97906 系目录转引值（与 external/minaev2020 及 guidorzi2025 table1.csv recno 172 逐位一致，原 comment「catalog-only: Minaev & Pozanenko 2020」即其出处线索；pos_ref 原挂 GCN 21797 与该值不符属误挂）留此备查；新值取 UKSSDC Swift-XRT enhanced 当前值 RA=254.52594, Dec=+34.97905, 2.1 arcsec（页面标注 90% Error radius；www.swift.ac.uk/xrt_positions/00770528，取数 2026-12-13）；GCN 21797 早期值 254.52613/+34.97887（1.9 arcsec 90% confidence）与 external/swiftgrbba 快照 xrt_ra=254.526/xrt_dec=34.97908（xrt_error_radius=1.4 arcsec，HEASARC 2026-03-16 导出）备查；Web 检索未见已发表的光学/NIR 对应体天测位置，XRT enhanced 即可得最高优先级。红移：z=0.886 系 GTC/OSIRIS 在 OT 光谱中证认未分解 [OII]3727/3729 发射线而提出（GCN 21799，提出为宿主星系红移）→redshift_type=spec；目录互证 minaev2020/wang2022/mpe_greiner/swiftgrbba 均 0.886。分类依据：t90=27.724±4.507 s（15–350 keV，external/swift_bat BAT 目录）；GCN 21796 t90=29.2±4.4 s（15–350 keV）；FERMIGBRST t90=25.6±1.49 s（50–300 keV，GCN 21812 约 25 s）→按目录 t90 判 lgrb；与 Minaev & Pozanenko 2020（MNRAS 492, 1919）Ep,i–Eiso 新分类 Type II（bot 旧 comment「catalog-only」样本来源，grb_type=II 见 params）一致。alias 出处：「GRB 170903A」←GCN 21793 原文用名；「GRB170903534」与「GRB 170903.534」←官方目录 external/fermi_gbm name_alt（FERMIGBRST，GCN 21812 原文用名 trigger 526135752/170903534 的 170903534 形态）；「BAT 770528」←官方目录 external/swift_bat name_alt（Swift/BAT 触发号，GCN 21793）。测光检索（2026-12-13）：仓内 gcn/archive 全文检索（170903A/770528/170903534/526135752）命中 12 篇（GCN 21793/21794/21795/21796/21797/21799/21800/21801/21805/21806/21812/21950，其中含测光或上限的 6 篇全部逐行核入）；external/rssgrbag、external/grbsn_webtool 无本源记录；WebSearch（Google）未见 dedicated afterglow 专文与新测光表（命中均为样本论文转引 GCN/目录值：Wang+2024、Zhao+2025、Cao+2022 等，仅经检索摘要确认、未逐篇打开取值）；ADS/SciX API 无凭据、通道受限（直连 api.adsabs.harvard.edu 与 api.scixplorer.org 均 404/未授权响应），已登记 audit/unverified.tsv→本 PR 补 SANTEL-650 上限 1 行（GCN 21805，原表缺失），其余 GCN 数值 17 行逐行核对修订。备注：extra_data.params.lp_iso 经复核与 external/guidorzi2025 快照一致（v=2.897343587701345e+51，err±6.0e50/5.0e50；normalized.jsonl 同值，table1.csv recno 172 logLiso=51.462⇒10^51.462 同值），params 只读未动；guidorzi2025 src 短标记对应 A&A 690, A261 (2024)（external/guidorzi2025/README 注明系任务指派短名）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "grb_type": {
@@ -47,7 +52,12 @@
         "v": 0.257
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [
     {
