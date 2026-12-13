@@ -1,27 +1,34 @@
 {
   "transient_id": "GRB121211A",
-  "alias": [],
-  "ra": 195.545833,
-  "dec": 30.166667,
-  "T0": "2012-12-11T13:47:03.590000Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "alias": [
+    "GRB 121211A",
+    "Swift 541200",
+    "BAT 541200",
+    "GRB121211574",
+    "GRB 121211.574",
+    "bn121211574"
+  ],
+  "ra": 195.53328,
+  "dec": 30.14849,
+  "T0": "2012-12-11T13:47:02.795260Z",
+  "T0_ref": "external/swift_bat（The Swift/BAT GRB Catalog）trigger 541200，Trig_time_UTC=2012-12-11T13:47:02.795260（UTC 列权威，MET 列亚秒粗化弃用）；GCN 14057（At 13:47:02 UT triggered）；GCN 14067（trigger #541200）",
+  "T0_offset": -5.0,
+  "T0_offset_ref": "GCN 14067（mask-weighted 光变第一峰 starts at ~T-5 sec，自动触发前已有辐射取负，原文约值）",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 1.023,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 14059",
-  "comment": null,
+  "pos_error": 0.52,
+  "pos_ref": "GCN 14063（Swift/UVOT preliminary position，0.52″ radius, 90% confidence）",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 14059（Perley+2012，Keck/LRIS 吸收线 z=1.023）",
+  "comment": "【审核 2026-12-13，Rusty-Harpoon@Zcode(A)】\n1) 身份与 T0：GRB 121211A＝Swift/BAT trigger 541200，2012-12-11T13:47:02.795260 UT 触发（external/swift_bat summary_general_info/summary_general.txt Trig_time_UTC 列，UTC 列为权威；GCN 14057 记 At 13:47:02 UT triggered；GCN 14067 trigger #541200）。Fermi/GBM 亦自主触发（trigger 376926426 / 121211574，13:47:03.590 UT，GCN 14078），两触发仪器目录值差 0.795 s，按「互相矛盾且有 Swift 取 Swift」取 BAT 值。旧 T0=2012-12-11T13:47:03.590000Z（bot ETL 取 GBM 触发值），δ=T0_new−T0_old=−0.794740 s，全表 mjd 按 T0+time 重算（9 位小数）、行数行序不变；X 射线 10keV 行 343 行只动 mjd、source 恒空。swift_bat 快照 MET 列（Trig_time_met=376926432.768）与 UTC 列自差约 10 s 且亚秒粗化（.768 对 .795260），弃用。\n2) T0_offset=−5.0 s：GCN 14067（触发仪器精化分析①级原文）「mask-weighted light curve shows a peak starting at ~T-5 sec」——自动触发前已有辐射，取负，原文约值；备查：external/konus_wind t0_T100_start=−2.776 s、external/swift_bat summary_burst_durations T100 区间 −0.356～+196.772 s、GCN 14075 RAPTOR「from ~T-5 s to ~T+200 s」。\n3) 分类 lgrb：Swift/BAT 目录 t90=182.696±38.731 s（15-350 keV，external/swift_bat summary_general.txt；GCN 14067 记 182±39 s），按目录 t90 判 lgrb；GBM 侧 T90=5.632 s 仅覆盖首脉冲（GCN 14078），不影响 BAT 口径。\n4) 定位：ra/dec 改为 Swift/UVOT 初步定位 195.53328/+30.14849（GCN 14063，0.52″ radius, 90% confidence，pos_error_confidence=90 从原文）；旧值 195.545833/+30.166667（bot 导入 mpe_greiner 表 X 射线位 13h02m11s +30°10′）留作备查；备查 GCN 14060 XRT enhanced 195.53315/+30.14869（1.6″ 90%）、GCN 14057 UVOT onboard 195.53339/+30.14858（1.10″ 90%）、BAT 地面位 195.575/+30.173（GCN 14067，4.9′ 90%）。OpenAlex 全文检索 69 命中逐一排查，未见已发表文献的光学对应体天体测量位。\n5) 红移 z=1.023：Keck/LRIS FeII 吸收线（GCN 14059，Perley+2012），redshift_type=spec；external/swift_bat 目录 z_ref 同指 GCN 14059（z_method=ba）。\n6) alias 出处：「GRB 121211A」←GCN 14057 原文用名；「Swift 541200」←external/swift_grb name_alt；「BAT 541200」←external/swift_bat name_alt 且 GCN 14067 原文「BAT GRB 121211A (trigger #541200)」；「GRB121211574」「GRB 121211.574」「bn121211574」←external/fermi_gbm name_alt 且 GCN 14078 原文「trigger 376926426 / 121211574」。\n7) 光变行（466 行，行序不变）：343 行 10keV（UKSSDC Burst Analyser，BAT 历元）只重算 mjd；75 行 Dainotti2024;BurstAnalyser UVOT 逐行对 https://www.swift.ac.uk/burst_analyser/00541200/uvot/<band>[_UL].qdp 核对一致（2026-12-13 实取 12 个 qdp），mag_system Vega→AB（VoR 机读表误标：BA 值=流量 AB 换算，与 GCN 14063 Vega 值差恰为 AB 零点差 u+1.02/white+0.80/uvw2+1.69）、time_err 补 qdp 半曝光列；GCN14057/14058/14063/14062/14077/14080 共 28 行时间锚按原文改中点/窗口中点（BAT 历元；旧值系导入 GBM 历元或起点锚，逐行 comment 留旧值）；19 行 Dainotti2024;14058/14062/14077/14080 转录行与 GCN 原始行同测，discard=y 去重（其中 14062 转录行 VoR 时间多加半曝 3180 s，原文 MID-UT 列可证）；Gext_corr 全表维持 n（UVOT/RATIR 原文明言未改正，MITSuME/FTN/RAPTOR 原文无改正声明，BA 机读表 extcorr=n，X 射线行不适用）。\n8) 测光检索（2026-12-13）：仓内 gcn/archive 全文检索源名+trigger 号+日期，命中相关通告 12 篇（14057/14058/14059/14060/14061/14062/14063/14067/14075/14077/14078/14080）全文逐读；external/rssgrbag、external/grbsn_webtool、external/uvot_grb 无本源记录；OpenAlex 全文检索命中 69 篇（GCN 通告与样本论文，无本源专文、无新增光学表）；Dainotti+2024 VoR（MNRAS 533, 4023）机读数据（grbLC GitHub 数据发布库）95 条目全部对账：75 入库（BA）+19 去重（GCN 转录）+1 RAPTOR。无新增行。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -79,15 +86,20 @@
         "v": 2.7839841819080577
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An optical gamma-ray burst catalogue with measured redshift -- I. Data release of 535 gamma-ray bursts and colour evolution},\n       journal = {Monthly Notices of the Royal Astronomical Society},\n       year = {2024},\n       volume = {533},\n       pages = {4023-4043},\n       doi = {10.1093/mnras/stae1484},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D/abstract},\n}",
       "name": "Dainotti+2024",
-      "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "An optical gamma-ray burst catalogue with measured redshift -- I. Data release of 535 gamma-ray bursts and colour evolution",
+      "url": "https://doi.org/10.1093/mnras/stae1484"
     },
     {
       "bibtex": "@ARTICLE{2021ApJ...908...83T,\n       author = {A. Tsvetkova and D. Frederiks and D. Svinkin and R. Aptekar and T. L. Cline and S. Golenetskii and K. Hurley and A. Lysenko and A. Ridnaia and M. Ulanov},\n       title = {The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT},\n       journal = {ApJ 908 83 (2021)},\n       year = {2021},\n       doi = {10.3847/1538-4357/abd569},\n       eprint = {2012.14849},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract},\n}",
