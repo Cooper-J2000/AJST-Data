@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB250602A",
-  "alias": [],
+  "alias": [
+    "GRB 250602A",
+    "GRB250602128",
+    "bn250602128"
+  ],
   "ra": 111.9,
   "dec": 56.9,
-  "T0": "2025-06-02T03:04:31Z",
-  "T0_ref": null,
+  "T0": "2025-06-02T03:04:31.307Z",
+  "T0_ref": "GCN 40602（Fermi/GBM 触发通告：At 03:04:31 UT on 2 Jun 2025，trigger 770526276.307432 / 250602128，MET↔03:04:31.307432）；亚秒照录触发仪器官方目录 external/fermi_gbm（HEASARC FERMIGBRST）trigger_time=2025-06-02T03:04:31.307Z（仓内快照优先）；GECAM-A 2025-06-02T03:04:31.310（GCN 40637）与 LAT 通告 T0=03:04:31.31（GCN 40611）亚秒互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -12,19 +16,27 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
+  "pos_error": 1440.0,
   "pos_ref": "GCN 40611",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "身份核验：Fermi/GBM 触发 GRB 250602A（trigger 770526276.307432 / 250602128，GCN 40602）＝Fermi-LAT 探测（GCN 40611）＝GECAM-A 探测（GCN 40637）；同日他事件划界：external/fermi_gbm 目录 2025-06-02 仅 bn250602128 一个触发（最近的他事件为 GRB 250603A，Swift/BAT 2025-06-03T01:10 与 Fermi bn250603426 2025-06-03T10:13），T0 与本事件 GCN 40602 触发时刻一致，非他事件时标。T0：bot 整秒值 2025-06-02T03:04:31Z → 照录触发仪器官方目录 external/fermi_gbm（FERMIGBRST）trigger_time=2025-06-02T03:04:31.307Z，δ=+0.307 s（GCN 40602 MET 770526276.307432 ↔ 03:04:31.307432，快照截至毫秒 .307，照录快照值）；GECAM-A .310（GCN 40637）、LAT .31（GCN 40611）互证；|偏移|<1 s 不写 T0_offset。定位：维持 LAT on-ground 位 RA=111.9, Dec=56.9（GCN 40611），本审核补 pos_error=0.4 deg=1440 arcsec、pos_error_confidence=90（原文 90% containment, statistical error only）；Fermi/GBM 地面位 RA=111.7, Dec=67.8（统计 4.9 deg，GCN 40602）线性误差约 12 倍（误差圆面积约 150 倍）未采用，备查；GCN 全 6 篇无 Swift/XRT 增强位、无已发表光学对应体。分类：lgrb——t90=14.592±0.810 s（50-300 keV，FERMIGBRST 目录 external/fermi_gbm），按目录 t90 判 lgrb；GCN 40602 likely LONG GRB、GCN 40612 T90≈14.6 s、GECAM-A T90≈8.68 s（70-6000 keV，GCN 40637）互证；Fermi-LAT 有显著探测（GCN 40611）→ sub_tag 加 Fermi-LAT。alias：GRB 250602A＝GCN 40602 等全部 6 篇原文用名；GRB250602128、bn250602128＝FERMIGBRST 目录 name_alt（external/fermi_gbm），GCN 40602 原文 trigger 770526276.307432 / 250602128。lc 两行 DDOTI 上限逐行复核：首夜（GCN 40610，T+1.01-3.02 h）视场为 Fermi/GBM 误差区域，GCN 40620 明言 the Fermi/LAT error region was not included in the field observed on the night of 2025-06-02 UTC，对本源采用位（LAT 111.9+56.9）无约束 → discard=y；次夜（GCN 40620，T+24.7-25.9 h）覆盖 LAT 误差区域，保留。测光检索（2026-12-13）：仓内 gcn/archive 46,198 篇全文检索 250602A 命中 6 篇（40602/40610/40611/40612/40620/40637，逐篇通读；含测光数值的仅 DDOTI 两夜 w>20.0 AB 上限）；external/rssgrbag、external/grbsn_webtool 无该源记录；GCN 站事件页（gcn.nasa.gov/circulars/events/grb-250602a）同 6 篇无遗漏；arXiv API GRB 250602A / 250602A 均 0 命中；Web 检索无专文；IceCube GRBweb 对象页仅目录级参数（t90=14.592 s、t_trigger=03:04:31.307）；ADS/SciX API 无凭据 HTTP 401（search-limited，已登记 audit/unverified.tsv，不得据此断言无文献）；TNS HTTP 403 不可达；结论：可用测光已全部入库，本 PR 新增 0 行、修订 2 行",
+  "sub_tag": [
+    "Fermi-LAT",
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-13"
+    }
   },
   "articles": [],
   "host_galaxy": null
