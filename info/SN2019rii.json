@@ -1,40 +1,63 @@
 {
   "transient_id": "SN2019rii",
   "alias": [
-    "ZTF19acayojs"
+    "ZTF19acayojs",
+    "ATLAS19wqu"
   ],
   "ra": 320.674458,
   "dec": 22.881889,
   "T0": "2019-10-01T04:19:12Z",
-  "T0_ref": "Ho+2023（2023ApJ...949..120H）表 1 Peak MJD（峰值时刻）",
+  "T0_ref": "Ho+2023（2023ApJ...949..120H）表 2（tab:sources_all）Peak MJD 58757.18（峰值时刻；bot 骨架原写「表 1」系表号笔误，行已逐字核对：19acayojs＝SN 2019rii，MJD 58757.18，Pmag g=18.75±0.02）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "ZTF",
+  "Trigger_Instrument": null,
   "redshift": 0.1234,
   "tag": [
     "fbot",
     "sn"
   ],
   "pos_error": null,
-  "pos_ref": "Ho+2023（2023ApJ...949..120H）表 1 坐标（J2000）",
+  "pos_ref": "Ho+2023（2023ApJ...949..120H）表 2 坐标（J2000，21:22:41.87 +22:52:54.8；与 TNS 320.6744558 +22.881898 一致至 ~0.03″）",
   "redshift_type": "spec",
-  "redshift_ref": "Ho+2023（2023ApJ...949..120H）表 1",
-  "comment": "2026-11-04 由 Ho+2023 ZTF FBOT 金样本（表 1）建源；仅基础元数据，光变待补",
+  "redshift_ref": "Ho+2023（2023ApJ...949..120H）表 2；附录 A.10——2019-10-03 P200+DBSP 谱由宿主星系窄发射线测得 z=0.1234（表 11 第一行）；SIMBAD 0.1234、表 9 宿主行 0.123 交叉一致",
+  "comment": "2026-11-04 由 Ho+2023 ZTF FBOT 金样本（表 1）建源；仅基础元数据，光变待补。2026-12-11 审核（Rusty-Harpoon@Zcode(A)）：（1）身份：Ho+2023 表 2（tab:sources_all）行 19acayojs＝SN 2019rii（RA 21:22:41.87 Dec +22:52:54.8 → 本库坐标 320.674458/+22.881889 逐字一致；CDS 机读 J/ApJ/949/120/table2 与 IOP VoR HTML 三方一致），Peak MJD 58757.18、Pmag g=18.75±0.02、t½,g=10.0±0.4 d、g−r=−0.1、z=0.12340、Nsp=2、Class=Ibn、Ref=19、Np=120、Host=1；论文附录 A.10 给出三名并存「SN 2019rii / ZTF19acayojs / ATLAS19wqu」；TNS 对象页（2026-12-11 取）坐标 320.6744558 +22.881898 一致至 ~0.03″，ATLAS19wqu＝ATLAS_Bot1 发现报告 48932 Internal name（J. Tonry, L. Denneau, A. Heinze et al.，received 2019-10-07 21:03:17；发现帧 cyan-ATLAS 19.134，2019-09-29 08:09:36.000）；SIMBAD（simbad.harvard.edu 镜像 2026-12-11 查证）三 identifiers （SN 2019rii / ATLAS 19wqu / ZTF19acayojs）、z=0.1234、otype=SN*、spectral type SNIbn 交叉一致；别名 ATLAS19wqu 按 §3.10 加入（出处：Ho+2023 附录 A.10 标题＋TNS 报告 48932 Internal name）。建源 comment 所称「金样本（表 1）」实为表 2（38 行 ZTF Phase-1 候选表，表题 tab:sources_all；表 1 为选样步骤表），T0_ref/pos_ref/redshift_ref 表号已更正。（2）T0：维持 Peak MJD 口径 58757.18（=2019-10-01T04:19:12Z，自核换算一致）。本源为巡天发现的 SN，无触发仪器、无触发时刻——T0 亚秒须照录触发仪器目录值的维护者裁定（2026-12-06 d8da5ea6）不适用，仓内 swift_bat/fermi_gbm/konus_wind 等触发仪器目录快照均不含本源（已 grep 0 命中）。备选口径并列备查：TNS Discovery Date 2019-09-28 06:39:34.000（ZTF 警报流发现帧 g=19.2332，ALeRCE 报告 2019TNSTR1934....1F）；Farias+2026 MOSFiT 拟合 t_peak=58757.1±0.1 与本库 T0 一致。Peak-MJD-vs-Discovery-Date 两口径并存的统一与同批 AT2020aexw PR 待决①同源，仍待维护者裁决，本 PR 维持现值。（3）分类/tag：fbot 成立（t½,g=10.0±0.4 d 过表 1 选样判据 1<t½,g<12 d，Ho+2023 将其计入 Figure 6 的五颗 FBOT）但须记录正文 caveat：「not strictly an FBOT because its peak-light color is g−r=−0.1 mag」（AT2020bot 同款；先例 SN2020jmb 保留 fbot+sn，本 PR 维持）；Ibn 双证（Ho+2023 表 2 Class=Ibn；TNS 分类证书 Report No. 9487＝2021TNSCR1315....1H，Anna Ho (UC Berkeley)、Erik Kool (OKC)、Avishay Gal-Yam (Weizmann)、Jesper Sollerman (OKC)、Christoffer Fremling (Caltech)，Type SN Ibn、Redshift 0.1234，分类谱 Keck I+LRIS 2019-10-27 07:49:44，证书原文注明 tentative「we do not have a high-quality late-time spectrum」）→ sub_tag=[Ibn] 维持；正文 §5 光谱注记照录：He i λλ 3389,4471,5876 具窄发射（v=0）与窄吸收（λ5876 于 900 km/s、λλ4471 与 3889 于 600 km/s），无 λ6678/λ7065，晚时谱被宿主星光主导，作者自注「this classification is not fully secure」。（4）Trigger_Instrument 置 null：ZTF 为巡天发现（ALeRCE 警报流，2019-09-28 报 TNS），无触发设备，与库内已审 FBOT 源一致（bot 骨架误填 ZTF）。（5）红移：z=0.1234 不变（Ho+2023 表 2；附录 A.10：2019-10-03 P200+DBSP 谱由宿主星系窄发射线测得；表 11 两行 TType 均=Transient——瞬变体指向谱含宿主窄线、无专门宿主谱，故 redshift_type 维持 spec 不改 spec-host）；并列备查：表 9 宿主行 z=0.123、SIMBAD 0.1234 一致。（6）pos_error/pos_error_confidence：表 2 与 TNS 均未给定位误差与置信水平 → 均留空（来源未标注置信水平）。（7）宿主：host_galaxy 建档——TNS 对象页 Host Name=GALEXASC J212241.96+225253.4（与瞬变体坐标偏移 ~1.9″）；Ho+2023 表 13 宿主 SED 拟合确证宿主（χ²/ndf=4.23/10、M_B=−19.81、log M*=10.27(+0.18/−0.31)、log SFR=0.67(+0.37/−0.20)、log Age=9.84(+0.17/−0.63)、E(B−V)=0.28(+0.15/−0.06)），详见 host_galaxy.comment。（8）测光检索（2026-12-11）：仓内 gcn/archive 46198 篇全文 grep「2019rii」「ZTF19acayojs」「SN 2019rii」均 0 命中；坐标检索窄格式「21:22:41」命中 1 篇（GCN 8407＝GRB 081024B Fermi-LAT 通告内时刻字符串）、「+22:52」命中 2 篇（S190718y KAIT、S200114f WHT 星表内他源坐标）、「22.881」命中 4 篇（G298048 GLADE 星表行）——抽验均为无关巧合；external/rssgrbag（table4.dat 140 行/74 源，distinct name 逐行实测；主表 304 GRB、74 列——两个「74」同值系巧合）、external/grbsn_webtool（63 事件）0 命中。外部：SciX 题录 (2019rii OR ZTF19acayojs OR ATLAS19wqu) 命中 2 篇＝2021TNSCR1315....1H 与 2019TNSTR1934....1F（通告，不入 articles）；全文检索 full:(同串) 命中 4 篇＝Ho+2023、该 2 篇 TNS 通告、Khakpash+2024；另 SIMBAD bibcode 表揭 Farias+2026（2026A&A...708A.270F，SciX 全文索引未及）——逐一查核：Khakpash+2024（2024ApJS..275...37K，arXiv HTML 全文实取）本源仅表 1 汇总行（JD_max 58755.9、z=0.123，模板拟合样本成员），其长时基 ZTF 光变仅以图呈现、无机读表；Farias+2026（arXiv:2511.12362 HTML 全文实取）本源仅表 7 r 波段汇总行（z=0.123、MJD_max=58757.1±0.1、M_peak=−19.95±0.03、γ=−0.204±0.016 mag/d，References=29（表 7 注 ††：[29]＝Ho et al. 2021, arXiv:2105.08811——非 Ho+2023）；其 MJD_max=58757.1±0.1 与 Ho+2023 表 2 Peak MJD 58757.18 数值相容）——均无新增可入库测光；ATel 站内搜索（?s=）需登录不可用（2026-12-11 实测两次查询同返回 29818 字节主页），WebSearch 交叉检索无本源 ATel 通告；GCN 站为 SPA 无服务端检索结果，以仓内 Circular 全文检索为准。TNS 对象页 phot（内嵌光变 JSON）5 个独立测量（r 限量〔＝发现证书 last non-detection〕、g 发现帧〔＝发现证书 first detection〕、ATLAS orange 限量、ATLAS cyan 发现帧〔＝ATLAS19wqu 报告 48932〕、r 探测）全部入库。（9）测光入库共 125 行：Ho+2023 表 4（tab:ztf-lc）力测光机读 120 行（P48 g53/r58/i5＋LT/IO:O g/r/i/z 各 1；非探测 55 行＝原文 5σ 限量），与表 2 Np=120 计数自洽；取数路径＝CDS VizieR J/ApJ/949/120/table4（CfA 镜像，2026-12-11；IOP VoR HTML 2026-12-11 可达并已取，但其 suppdata 无 t2/t4/t9 机读文件——表 4 机读表以 CDS 归档为唯一正式载体，表 2 行已与 IOP VoR HTML 三方逐字核对）逐值核对；机读表 mag 列 ReadMe 注记 「Apparent AB magnitude in Filt not corrected for Milky Way extinction」＝原始 AB、未做银消改正（论文 §3.1 管线第 8 步「corrected for Milky Way extinction」文字与发表数值矛盾——同批 AT2020aexw/AT2019esf 已核同一问题，以发表数值为准，Gext_corr=n）；TNS 5 行（band 映射：orange/cyan-ATLAS→atlas-orange/atlas-cyan、g-ZTF/r-ZTF→g/r，先例 SN2020ikq；独立 /photology 端点匿名 404（已实测），但 TNS 对象页本身匿名内嵌完整 photology 表（ID/Err/Lim/Units/Exp 列）——数值取对象页内嵌光变 JSON 的 JD+星等；3 个探测行 phot ID 92216/93852/96836 的 flux_density_err=0.122695/0.079/0.15 已据该表回填、各行 Exp=30 s；2 个限量行（phot ID 92215/93851）表内 Err 列为空、flux_density_err 如实留空；time_err 因 TNS JD 未注明为中点或曝时起点维持留空；mag_system=AB 依据：ZTF 行与表 4 同仪器同口径（机读表 ReadMe 注记 AB）、ATLAS 行据其官方 forced-phot 文档「all mags quoted are in the AB system」（Tonry+2018）；TNS 发现证书（Report No. 48106＝2019TNSTR1934....1F，received 2019-09-28 13:42:06）对发现帧与 last non-detection 源内声明 ABMag——ZTF 两行 mag_system=AB 直接照录；同帧重复上报（g 发现帧 ALeRCE 48106＝19.2332 vs AMPEL_COMPLETE 50284＝19.23；r 限量在 JSON 中重复 3 次）按 §3.4 去重保留发现证书值）；表 4 力测光行与 TNS 警报流行同日并存为两管线独立测量（§3.4）不互删；表 5/6/7（UVOT/XRT/射电）与表 8（VLASS/RACS/VAST）VoR 附属表 ascii 已核（2026-12-11 直下）：均不含本源。正文 A.10 所称首探测「2019-09-25 g=20.30±0.21（high-cadence 巡天）」为日期级锚点且与表 4 同日 g 行（JD 2458746.64，5σ 限量 <20.91、flux 0.24±3.13 μJy）张力明显，未入库、照录备查。（10）派生量备查（不入库）：表 10（tab:lc-properties）g：峰 18.75±0.02、M_g=−20.00±0.02、t½ rise=4.36±0.16 d、fade=5.61±0.38 d；r：峰 18.89±0.03、M_r=−19.86±0.03、rise=3.96±0.96 d、fade=5.37±1.61 d；Farias+2026 表 7 r 波段：M_peak=−19.95±0.03、γ=−0.204±0.016 mag/d；Khakpash+2024 表 1：JD_max 58755.9。",
   "sub_tag": [
     "Ibn"
   ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
-    "ingest_source": "scix_ho2023_tab1_20261104"
+    "ingest_source": "scix_ho2023_tab1_20261104",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
   },
   "articles": [
     {
       "name": "Ho+2023",
       "source": "bot",
       "title": "A Search for Extragalactic Fast Blue Optical Transients in ZTF and the Rate of AT2018cow-like Transients",
-      "url": "https://ui.adsabs.harvard.edu/abs/2023ApJ...949..120H"
+      "url": "https://doi.org/10.3847/1538-4357/acc533"
+    },
+    {
+      "name": "Khakpash+2024",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Multifilter UV to Near-infrared Data-driven Light-curve Templates for Stripped-envelope Supernovae",
+      "url": "https://doi.org/10.3847/1538-4365/ad7eaa"
+    },
+    {
+      "name": "Farias+2026",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Characterization of Type Ibn Supernovae",
+      "url": "https://doi.org/10.1051/0004-6361/202555954"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "redshift": 0.1234,
+    "redshift_type": "spec",
+    "source": "Ho+2023（2023ApJ...949..120H）表 13（宿主 SED 拟合）＋表 9（宿主测光，z=0.123）；TNS 对象页 Host Name（GALEXASC J212241.96+225253.4）",
+    "comment": "确定宿主：Ho+2023 对本源做了宿主 SED 拟合（表 13：χ²/ndf=4.23/10、M_B=−19.81、log M*/M☉=10.27(+0.18/−0.31)、log SFR=0.67(+0.37/−0.20)、log Age/yr=9.84(+0.17/−0.63)、E(B−V)=0.28(+0.15/−0.06)），非仅坐标接近；TNS 对象页（2026-12-11 取）Host Name=GALEXASC J212241.96+225253.4，与瞬变体坐标偏移 ~1.9″。红移 0.1234 来自 DBSP 瞬变体指向谱中的宿主星系窄发射线（附录 A.10；表 11 两行 TType 均=Transient，无专门宿主谱），宿主自身光谱未单独发表。宿主坐标原文未单独给出，暂缺。表 9 宿主多波段测光（GALEX FUV 0.015560±0.005376 / NUV 0.03417±0.0040690；SDSS u 0.049980±0.005814、g 0.1378000±0.0166700、r 0.2772000±0.0420300、z 0.44020±0.0471200；PS1 g 0.12370±0.0092380、r 0.20780±0.0237800、i 0.28420±0.0714100、z 0.31570±0.0950000，单位 mJy、AB、未改红化）在 CDS 机读表 J/ApJ/949/120/table9 中列标 *mag 实为 mJy 流量（先例 SN2018bcc 行对照核实），按先例（AT2020aexw/AT2019esf）不自行换算星等、暂不入 photometry，需要时从 CDS 取用。"
+  }
 }
