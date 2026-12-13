@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB110319B",
-  "alias": [],
-  "ra": 326.088,
-  "dec": -56.774,
-  "T0": "2011-03-19T19:34:02Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 110319B",
+    "BAT 00449578001",
+    "Swift 20158",
+    "GRB 110319.815"
+  ],
+  "ra": 326.0949,
+  "dec": -56.7824,
+  "T0": "2011-03-19T19:33:59.597Z",
+  "T0_ref": "Swift/BAT GRB Catalog（Lien+2016 在线版，external/swift_bat 快照）：GRB110319B／BAT 00449578001，trigger_time=2011-03-19T19:33:59.597Z（MET 322256046.368，'ground detected during slew'）。触发仪器官方通告 GCN 11813/11818 均未给出 BAT 绝对触发时刻；GCN 11813 开头 'At 19:34:02 … Fermi GBM detected' 为 Fermi/GBM 触发时刻（GBM 目录 bn110319815 = 2011-03-19T19:34:02.295Z），旧 T0 2011-03-19T19:34:02Z 系触发仪器错取（bot ETL 时标家族①：T0 取了 GBM 触发而触发仪器为 Swift/BAT，同族先例 GRB190106A）；多仪器触发互相矛盾且有 Swift → 取 Swift/BAT 目录亚秒值（§3.2/§3.8）。差值 Δ=旧−新=+2.403 s>1 s：因两值属不同仪器的触发时刻（非同一触发的亚秒精化），不写 T0_offset、直接改 T0；全表 11 行保 mjd、time 平移 +2.403 s（含 X 射线 10keV 2 行只动 time 一列，source 恒空），见 lc 各行 comment",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -13,14 +18,30 @@
     "grb"
   ],
   "pos_error": 2.4,
-  "pos_ref": "GCN 11814",
+  "pos_ref": "GCN 11814（Swift-XRT enhanced：XRT-UVOT alignment + USNO-B1 对标）：RA(J2000) 21h44m22.77s = 326.09490 deg，Dec(J2000) −56d46′56.5″ = −56.78240 deg；uncertainty 2.4 arcsec (radius, 90% confidence)——置信口径为原文声明",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "Swift/BAT 地面分析发现（Swift slew 期间，GCN 11813 'found in ground analysis of Swift-BAT data'）；与同日 GRB110319A（trigger=449578，02:16:41 UT，GCN 11807）无关：本源为当晚独立第二事件（相隔约 17.3 h、位置相距约 17°），BAT 目录号 00449578001 系触发 449578 的 slew 数据复面子条目；Fermi GBM 同晚自主触发（bn110319815／GRB 110319.815，2011-03-19T19:34:02.295Z）与本源为同一事件（GCN 11813/11815 原文互证）。T0 沿革：bot 原值 2011-03-19T19:34:02Z 为 Fermi/GBM 触发时刻（GCN 11813 原文 'At 19:34:02 … Fermi GBM detected'；Swift DB／HEASARC SWIFTGRB 同记 2011-03-19T19:34:02 且 trigger_ref=GCN 11813；UKSSDC Burst Analyser 管线日志 t0=MET 322256042 即 naive UTC 19:34:02，2026-12-11 实取 batxrtlc.log）→ 触发仪器错取机制（bot ETL 时标家族①），本版改取触发仪器 Swift/BAT 官方目录亚秒值 2011-03-19T19:33:59.597Z（external/swift_bat 快照），Δ=+2.403 s；全表 11 行保 mjd、time 平移 +2.403 s：X 射线 2 行（10keV，UKSSDC Burst Analyser）只动 time 一列（29141.105→29143.508、34749.7→34752.103），其余列含 source/comment 逐字节不动、不参与去重（§3.3/§7）；UVOT 3 行另改曝光窗中点＋半窗＋mag_system=Vega、GROND 6 行另改 time=mjd−T0＋半积分，逐行见 lc comment。t90（多来源并列）：28.472±4.81 s（15-350 keV，Swift/BAT Catalog Lien+2016，external/swift_bat）；14.5±2 s（15-350 keV，GCN 11818 BAT refined analysis）；13.95±0.52 s（GBM 波段，Virgili+2012 表 3 联合 BAT-GBM 样本）；GCN 11813 原文 'a long GRB with a T90 about 18 seconds' → 按目录／研究文章 t90 判 lgrb。定位沿革：bot 原值 ra=326.088/dec=-56.774 实为 BAT 精化位（GCN 11818，1.0 arcmin radius，90% containment），而原 pos_error=2.4/pos_ref=GCN 11814 挂的是 XRT enhanced 位——字段不一致 → 本版按 §3.1 ②改采 GCN 11814 XRT enhanced 位 326.09490/-56.78240（2.4″ radius，90% confidence，原文声明），旧坐标留此备查；备查：UKSSDC/SWIFTGRB 精化增强位 326.094792/-56.782417 ±2.3″（external/swift_grb，Goad+2008 方法）；无光学/NIR 对应体（UVOT GCN 11817、GROND GCN 11815 均仅上限）→ §3.1 ①级位不存在；红移：全链路（GCN 6 篇／Swift/BAT 目录红移表 GRBlist_redshift_BAT／SWIFTGRB）均无 z 测量 → null。银消：GCN 11817/11815 原文均声明未做银消改正（E(B−V)=0.03，Schlegel+1998）→ 光学行 Gext_corr=n 留证。alias 证据：『GRB 110319B』<GCN 11813> 原文用名（subject/正文）；『BAT 00449578001』＝Swift/BAT GRB Catalog（Lien+2016，external/swift_bat）触发号名；『Swift 20158』＝HEASARC SWIFTGRB（Donato+2012，external/swift_grb）name_alt（target_id 20158）；『GRB 110319.815』＝Fermi/GBM 官方目录（external/fermi_gbm，bn110319815）name_alt 原文用名，即 GCN 11813/11815 所报同一 GBM 触发（trigger 322256044，19:34:02 UT；Virgili+2012 表 3 GBM ID 亦作 GRB110319815）。测光检索留证（2026-12-11）：仓内 gcn/archive 46,198 篇全文检索（110319B／322256044／449578001／110319.815）命中 6 篇（11813/11814/11815/11817/11818/11820）逐篇打开，其中含测光 2 篇（11815 GROND 6 上限、11817 UVOT 3 上限）均已入库；external/rssgrbag 140 行无本源；external/grbsn_webtool 无本源；external/uvot_grb 无本源；GCN 站（gcn.nasa.gov）实时检索 6 篇，与仓内一致，无新通告；SciX（api.scixplorer.org）\"GRB 110319B\" 6 命中（即上述 6 篇 GCN），full:110319B 8 命中＝6 GCN＋Virgili+2012（MNRAS 424,2821，表 3 仅 γ 段 T90，无测光）＋Gorbovskoy+2013（ARep 57,233，Springer VoR PDF 已核：其表 3 为首批指向纯汇总转引 GCN 11815『GROND 12 h』，无新数据）；TNS 不适用（GRB 类，非 AT/SN/CV）。结论：无新增可入库测光，本 PR 补 0 行；X 射线测光（GCN 11814/11820 计数率）不入库。源由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-11"
+    }
+  },
+  "articles": [
+    {
+      "name": "Virgili+2012",
+      "url": "https://doi.org/10.1111/j.1365-2966.2012.21411.x",
+      "title": "Spectral and temporal analysis of the joint Swift/BAT-Fermi/GBM GRB sample",
+      "bibtex": "@ARTICLE{2012MNRAS.424.2821V,\n       author = {{Virgili}, F.~J. and {Qin}, Y. and {Zhang}, B. and {Liang}, E.-W.},\n        title = \"{Spectral and temporal analysis of the joint Swift/BAT-Fermi/GBM GRB sample}\",\n      journal = {\\mnras},\n     keywords = {gamma-rays: general, Radiation mechanisms: non-thermal, Astronomical data bases: miscellaneous},\n         year = 2012,\n        month = aug,\n          day = 21,\n       volume = {424},\n        pages = {2821-2831},\n          doi = {10.1111/j.1365-2966.2012.21411.x},\narchivePrefix = {arXiv},\n       eprint = {1112.4363},\n primaryClass = {astro-ph.HE},\n   adsurl = {https://ui.adsabs.harvard.edu/abs/2012MNRAS.424.2821V},\n  adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
