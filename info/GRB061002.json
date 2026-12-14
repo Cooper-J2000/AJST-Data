@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB061002",
-  "alias": [],
-  "ra": 220.356,
-  "dec": 48.726,
-  "T0": "2006-10-02T01:03:30Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 061002",
+    "BAT 231974",
+    "Swift 231974"
+  ],
+  "ra": 220.34838,
+  "dec": 48.74129,
+  "T0": "2006-10-02T01:03:29.592060Z",
+  "T0_ref": "Swift/BAT trigger=231974；亚秒取触发仪器官方目录 external/swift_bat trigger_time=2006-10-02T01:03:29.592060Z（external/swift_grb 同值；GCN 5675/5676 通告整秒 01:03:29 UT）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,23 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 180.0,
-  "pos_ref": "GCN 5675",
+  "pos_error": 2.8,
+  "pos_ref": "UKSSDC Swift-XRT Catalogue enhanced 位（external/swift_xrt_live 快照 2026-07-21；Err90=2.8″，90% 置信；Evans+2009）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "身份：Swift/BAT trigger=231974（GCN 5675/5676，trigger 时刻 01:03:29 UT），BAT T90≈17.6 s，XRT 独立定位，身份无歧义。定位：旧值 ra=220.356, dec=48.726, pos_error=180″（pos_ref 标 GCN 5675 系 ETL 误挂：5675 机载位实为 220.346,+48.736 ±3′，该坐标实为 GCN 5678 BAT 地面位 ±1.7′=102″ 90%），旧值备查；新值取 UKSSDC Swift-XRT Catalogue enhanced 位 ra=220.34838, dec=48.74129，Err90=2.8″（external/swift_xrt_live 快照 2026-07-21，README 明示全部误差 90% 置信；Evans+2009 在线目录）；无光学/NIR 余辉对应体发现（UVOT/MASTER 均未探测）→ 按定位优先级取②XRT enhanced 位。备查：GCN 5681 XRT 团队精化位 14:41:23.29 +48:44:30.5（7.5″，90%）；GCN 5676 XRT 地面位 14:41:23.62 +48:44:23.4（15″，90%）；external/uvot_grb 同源增强位 220.347917, 48.741417、POS_ERR=2.2″（Roming+2017，POS_REF=Goad，该目录未标注置信水平）。T0：BAT 触发 01:03:29 UT（GCN 5675/5676），亚秒按触发仪器官方目录取 01:03:29.592060Z （external/swift_bat trigger_time=2006-10-02T01:03:29.592060Z，external/swift_grb 同值）；旧值 01:03:30.000Z 与 external/swiftgrbba（UKSSDC Burst Analyser）目录 trigger_time 整秒快照一致（同快照 ra/dec=220.356/48.726 亦与旧值一致，基线 comment 明言 BA 导入建源，此为病灶主证）；MASTER GCN 5677「97 s after…at 01:05:07 UT」反推同得 01:03:30，两路同值互证而非机制主因；δ=−0.40794 s（<1 s 不写 T0_offset）；lc 全表按 §3.8「保 time、重算 mjd := T0+time」（含 10keV X 射线 4 行，只动 mjd 一列、行数行序与 time/其余列不动）。分类：t90=17.628±1.96 s（external/swift_bat，15–350 keV）→ 按目录 t90 判 lgrb；GCN 5678 t90=17.6±1 s、T+10 s 峰一致。红移：无光谱红移（GCN 5679：SDSS 6′ 内无 SDSS 光谱）；Chrimes+2018 报 WISE 红外亮候选宿主（WISE 位 220.3478, 48.7413，与 XRT 位偏 0.65″，FAP=3.02e-4，Type PG；MAGPHYS photo-z 0.10+0.45−0.10 不约束，改用 SDSS photo-z 0.564 定扎；WHT/ACAM g=22.27±0.06）——候选宿主未达确定宿主标准 → 不建 host_galaxy，redshift 留空。测光检索（2026-12-14）：仓内 gcn/archive 全文检索命中 7 篇（5675/5676/5677/5678/5679/5681/5683）全部通读：5676 为 5675 的更正通告（UVOT UL 18.5→18.7），据 5676 V FC 行 1 行（5675 原行 discard 留链）+ 5683 六波段汇和上限 6 行 + 5677 MASTER 汇和上限 1 行入库，5679 SDSS 仅场星/比较图像数据（无源位时刻上限，不入库），5681 仅 X 射线（X 射线行不新增）；external/rssgrbag 0 行、external/grbsn_webtool 无该源目录；swift_bat/swift_grb/uvot_grb/swift_xrt_live/mpe_greiner 快照已核（身份/T0/定位互证）；ADS/SciX 无 API 凭据 → search-limited（已登记 audit/unverified.tsv），WebSearch 渠道复核：Chrimes+2018 实取arXiv v1 全文（OUP VoR 403 反爬，已登记 unverified.tsv），Ershova+2020（ARep 64,126 MASTER 汇总日志，Springer 页核实仅覆盖 2011–2017，无本源），arXiv 1305.1620 MASTER-II 已撤稿。本次新增 7 行（5677×1 + 5683×6），全表 6→13 行，X 射线 4 行未动（仅 mjd 随 T0 重算）。去重：GCN 5675 FC 18.5 与 GCN 5676 FC 18.7 为同一测量（同 400 s V FC），更正通告取代原值 → 18.5 行 discard=y 留链；GCN 5683 汇和 v 限与 FC 首图限为不同产品非同一测量，均保留；X 射线行不参与去重。Gext_corr：5676/5683 行 n（原文明示未做银消改正：5676『No correction has been made…about 0.1 magnitudes』、5683『not corrected…E(B-V)=0.046』）；5677 MASTER 行 n（全文无改正声明）；星等系统：UVOT 行推定 Vega（UVOT 出厂惯例，据 Breeveld+2011），MASTER 行原文未声明 → mag_system 留空。alias：GRB 061002（GCN 5675 原文用名『the Swift Burst Alert Telescope (BAT) triggered and located GRB 061002』）；BAT 231974（external/swift_bat 官方目录 name_alt）；Swift 231974（external/swift_grb 官方目录 name_alt）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-14"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2018MNRAS.478....2C,\n       author = {{Chrimes}, Ashley A. and {Stanway}, Elizabeth R. and {Levan}, Andrew J. and {Davies}, Luke J.~M. and {Angus}, Charlotte R. and {Greis}, Stephanie M.~L.},\n        title = \"{Investigating a population of infrared-bright gamma-ray burst host galaxies}\",\n      journal = {\\mnras},\n     keywords = {gamma-ray burst: general, infrared: galaxies, galaxies: statistics, galaxies: star formation, dust, extinction, Astrophysics - Astrophysics of Galaxies, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2018,\n        month = jul,\n       volume = {478},\n       number = {1},\n        pages = {2-27},\n          doi = {10.1093/mnras/sty1043},\narchivePrefix = {arXiv},\n       eprint = {1804.08971},\n primaryClass = {astro-ph.GA},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2018MNRAS.478....2C},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
