@@ -1,29 +1,93 @@
 {
   "transient_id": "GRB060728",
-  "alias": [],
-  "ra": 16.694,
-  "dec": -41.386,
-  "T0": "2006-07-28T22:26:35Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 060728",
+    "BAT 221627",
+    "Swift 221627"
+  ],
+  "ra": 16.63916,
+  "dec": -41.38822,
+  "T0": "2006-07-28T22:24:30.654180Z",
+  "T0_ref": "Swift/BAT 官方目录（external/swift_bat 快照，Lien+2016 系列持续更新）trigger_time=2006-07-28T22:24:30.654180Z；HEASARC SWIFTGRB（external/swift_grb 快照，Donato+2012，trigger_ref=2011ApJS..195....2S）同值互证；GCN 5360 触发整秒 22:24:30 UT（及 UVOT 起测 22:26:31.7 UT = 触发后 121.1 s 反推 22:24:30.6 UT）、BAT Position Notice 22:24:30.65 UT（Butler+2007 表 1 同值）均互证",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 180.0,
-  "pos_ref": "GCN 5360",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 194.4,
+  "pos_ref": "Lien+2016 (ApJ 829, 7, Table 9; Swift/BAT 官方目录 external/swift_bat 快照与 batgrbcat 网页精化地面位 16.63916, -41.38822 ± 3.239972′ = 194.4″, estimated 90% radius based on SNR)",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核 2026-12-14，Rusty-Harpoon@Zcode(A)，PR #1905。【身份】Swift/BAT 64 s 图像触发事件 GRB 060728（trigger=221627，GCN 5360/5363）；全波段均无余辉探测（XRT 17.8+13.2 ks 零探测、UVOT/SMARTS 零探测），GCN 5363 记「can not rule out the possibility that this is a hard x-ray transient, but is most likely a burst」、Lien+2016（external/swift_bat summary_general.txt）标 Tentative detection（Image SNR=5.67）、Xiao+2011 标 Questionable Burst，但从未被官方撤回，持续收录于 BAT1/BAT2/BAT3、HEASARC SWIFTGRB、swiftgrbba、Roming+2009/2017、SIMBAD 与 H.E.S.S. II 目录。同日 GCN 5426 所列 060728 30102 s UT（08:21:42 UT，Konus-A）系 SGR 1806-20 软暴，与本源无关。【T0 修正（Issue #84 观测起点错锚）】原库 T0=2006-07-28T22:26:35Z（原 extra_data t0_basis='meta_trigger'、t0_note='t0 为 meta trigger-time（真实触发时刻）'，已失真故改写并将原值留此备查）实为 XRT 起测时刻（GCN 5360/5361/5393：22:26:35 UT, 124 s after BAT trigger），偏晚 +124.345820 s；现改取触发仪器 Swift/BAT 官方目录亚秒值 2006-07-28T22:24:30.654180Z（external/swift_bat 与 external/swift_grb 双路逐微秒一致；batgrbcat 网页明示含 UTCF 改正，目录 MET 列 175818272.000 未扣 UTCF 弃用；备查 external/swiftgrbba 与 external/uvot_grb 整秒舍入值 22:24:31 UT、Sakamoto+2008 22:24:30.654、Butler+2007 与 BAT Notice 22:24:30.65 UT）。GCN 5363 掩膜加权光变始于 T_zero（约至 T+70 s）、BAT3 T100=0.0–64.0 s，无 |T0_offset|>1 s 触发前偏移证据，T0_offset 留空。【定位演变（§3.1 优先级③）】本源无光学/NIR/射电对应体（优先级①无）、无 XRT 探测（优先级②无，UKSSDC SPER 记 No source found，external/swift_xrt_live 0 条），采用触发仪器地面精化位：旧值 ra=16.694, dec=-41.386（±3′=180″，90%，GCN 5360 BAT 星载位）→ 新值 ra=16.63916, dec=-41.38822（pos_error=194.4″=3.239972′，pos_error_confidence=90，Lien+2016 ApJ 829, 7 表 9 / external/swift_bat 快照及 batgrbcat 网页 2014-01-22 重处理精化地面位，网页明示 estimated 90% radius based on SNR，另给 formal 1-sigma fit error 1.984348′=119.1″）；新旧位置相距 2.47′（batgrbcat 网页记 2.453′）。并列备查：GCN 5363 BAT 初版地面精化位 16.646, -41.390（±3.0′=180″, sys+stat 90%，Roming+2009 表 2 与 SIMBAD 沿用，距新位 19.6″）；Sakamoto+2008 BAT1 / external/swiftgrbba / external/uvot_grb 16.644, -41.390（±3.0′）；Sakamoto+2011 BAT2 / external/swift_grb 16.639, -41.388（±3.2′=192″）；external/mpe_greiner 16.6917, -41.3833（01h06m46s -41°23′, ±3′，沿用 GCN 5360 星载位）。【物理量与分类】tag=grb，sub_tag=lgrb,XRR：lgrb 依 t90=60±10 s（15–350 keV，GCN 5363；external/swiftgrbba 15–150 keV 与 external/uvot_grb 15–350 keV 均给 t90=60.0 s；按目录 t90 判 lgrb），独立互证：Butler+2007 VoR 表 1 给 T90=39±5 s、T50=19±7 s（burst region 17.850→62.850 s），GCN 5393 明称 long GRB，Nysewander+2009（J/ApJ/701/824）标长暴 n_GRB=l；BAT1/BAT2/BAT3 因 battblocks 失败未给 T90（T100=0–64 s）。XRR 依 Bi+2018（ApJ 866, 97 表 2，VoR MRT apjaadcf8t2_mrt.txt 与 VizieR J/ApJ/866/97/table2 实核，ID=XRR 060728）：基于 Lien+2016 CPL 拟合得 fluence 比 SR=S(25–50 keV)/S(50–100 keV)=0.79±0.59 ∈ (0.72,1.32]（Epeak=64.6±12.8 keV；备查 BAT3 最优模型 PL 的 25–50/50–100 keV 比值为 5.34e-8/7.88e-8=0.68 且误差较宽）。瞬时辐射参数并列：fluence(15–150 keV)=(2.23±0.69)×10^-7 erg cm^-2、PL 光子指数 Γ=1.44±0.44（90%，Lien+2016/BAT3 与 Sakamoto+2011）；(2.29±0.70)×10^-7、Γ=1.44±0.44（Sakamoto+2008/swiftgrbba/uvot_grb）；(2.4±0.7)×10^-7、Γ=1.40±0.45（GCN 5363）。XRT 未探测：0.3–10 keV 未吸收流量 3σ 上限 4.0×10^-14（第 1 访 17.8 ks）、4.8×10^-14（第 2 访 13.2 ks）、合并 3.7×10^-14 erg cm^-2 s^-1（GCN 5393；X 射线暂不入 lc）。H.E.S.S. 甚高能观测延迟 249.9 min、曝光 0.4 h，260 GeV 处积分流量上限 2.1×10^-12 cm^-2 s^-1（α=-2.5，Acharyya+2026，非光学/射电不入 lc）。【非余辉候选】GCN 5360 报 UVOT 地面快视 V=16.93 未编目稳源（距 BAT 星载位 58″，原文明确 non-fading），GCN 5364 随后核实精化 BAT 误差圆内相对 DSS 无任何新源，故该稳源非余辉、不入 lc。【红移与宿主】全链路目录与文献均无红移测量及宿主证认，redshift 与 host_galaxy 维持 null。【别名出处】GRB 060728（<GCN 5360>/5362/5363/5364/5393 原文用名，SIMBAD main_id 及各目录同形）；BAT 221627（external/swift_bat 官方目录 name_alt）；Swift 221627（external/swift_grb 官方目录 name_alt）。【lc 修订】全表 6 行光学/UV 上限（0 行 X 射线）全部校正：GCN 5364 五行原 time 既受错误 T0 偏移 −125 s 影响，又将 4 个 coadd 窗口误取为起点/终点甚至超窗（偏差达 −3196 至 +5822 s），现全按原表 Midpoint/T_range 改回相对新 T0 的中点与半宽（§3.8 coadd 口径）、补 mag_system=Vega（UVOT 惯例，Poole+2008）与 telescope=Swift/instrument=UVOT，Gext_corr=n（GCN 5364 明示未扣 E(B-V)=0.012）；GCN 5362 SMARTS/ANDICAM I 行按 2006-07-29 05:13 UT 相对新 T0 重算 time=24509.346 s（6.81 h，吻合原文 ~6.8 h）、补半曝光 time_err=450.0 s（总叠加 15 min）、mag_system 留空（USNO-B1.0 比对未声明系统）、Gext_corr=n（原文全文无改正声明），全部 6 行 mjd 按新 T0 重算至 7 位小数。【测光检索留证（2026-12-14）】仓内 gcn/archive 46,198 篇全文检索（060728/221627 双路）命中 7 篇，排除无关 SGR 1806-20 通告 GCN 5426 后实涉本源 6 篇（5360/5361/5362/5363/5364/5393）全部核读，含光学/UV 数值 2 篇（5362 1 行、5364 5 行）已全在库；external/rssgrbag（140 行）、external/grbsn_webtool（63 源）、external/swift_xrt_live 均 0 命中；MAST UVOTGRB HLSP（Roming+2017）grb-cat.fits 测光列全空、noc-db.fits 0 行；外部检索：GCN 站（gcn.nasa.gov）命中相同 6 篇本源通告（+5426 无关）无新通告；MPE Greiner 源页同列 6 篇 GCN、0 篇 IAUC；TNS 名称与 5′ 锥检索 0 命中；Dainotti+2024 grbLC 仓 0 文件；ADS/SciX API 无凭据实测 HTTP 401（已登记 audit/unverified.tsv search-limited，不据此得出「无文献」结论），经 SIMBAD Harvard 完整题录（22 条 bibcode = 6 篇 GCN + 16 篇研究论文）、VizieR CfA Harvard 多目录核查、Crossref/arXiv API 及 IOPscience VoR PDF/MRT 实取核对：Roming+2009 VoR 表 2 明确因无 XRT/光学位置将 GRB060728 排除出 UVOT 数据库（VizieR J/ApJ/690/163/table4 42 行系 5″ 孔径在 180″ BAT 中心自动提取的 0.03–0.6σ 纯噪声，e_mag 2–42 mag，不入库）；HEASARC SWIFTGRB（Donato+2012）归档 grb060728_uuvetsrab.lc.gz 含 10 行 uvotgrblc v1.2 流水线在 180″ BAT 中心以 5″ 孔径自动计算的 3σ 上限（含第 1 帧仍在 settling 的 V 曝光及后两轨 5″ 单点上限），因未覆盖 3′ BAT 误差圆且属自动流水线产物（§4），不替代/混入经 UVOT 团组全误差圆核验的 GCN 5364 测光；Nysewander+2009（J/ApJ/701/824 表 2）所列 11 h R 波段光学上限 <13.9 μJy 为模型外推至 11 h 的派生量而非独立观测（其 VoR MRT 光学引文 474 误注为 Malesani et al. 2006 / GCN 5821，属上游引文笔误）；其余 14 篇 SIMBAD 研究论文均为 BAT 瞬时辐射/XRT 统计/H.E.S.S. 甚高能样本，无光学/射电测光。结论：可用光学/UV 测光为 GCN 5364（5 行）+ GCN 5362（1 行）共 6 行（原库已全覆盖），本 PR 修订全部 6 行、新增 0 行。",
+  "sub_tag": [
+    "lgrb",
+    "XRR"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog_utc",
+    "t0_note": "T0 取触发仪器 Swift/BAT 官方目录 trigger_time 亚秒值 2006-07-28T22:24:30.654180Z（external/swift_bat 与 external/swift_grb 同值互证）；原 bot 值 2006-07-28T22:26:35Z（原 t0_basis='meta_trigger'、t0_note='t0 为 meta trigger-time（真实触发时刻）'）实为 XRT 起测时刻（触发后 +124.35 s，GCN 5360/5361/5393），已废弃并在 comment 留档",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-14"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Lien+2016",
+      "url": "https://doi.org/10.3847/0004-637X/829/1/7",
+      "title": "The Third Swift Burst Alert Telescope Gamma-Ray Burst Catalog",
+      "bibtex": "@ARTICLE{2016ApJ...829....7L,\n       author = {{Lien}, Amy and {Sakamoto}, Takanori and {Barthelmy}, Scott D. and {Baumgartner}, Wayne H. and {Cannizzo}, John K. and {Chen}, Kevin and {Collins}, Nicholas R. and {Cummings}, Jay R. and {Gehrels}, Neil and {Krimm}, Hans A. and {Markwardt}, Craig B. and {Palmer}, David M. and {Stamatikos}, Michael and {Troja}, Eleonora and {Ukwatta}, Tilan N.},\n        title = \"{The Third Swift Burst Alert Telescope Gamma-Ray Burst Catalog}\",\n      journal = {\\apj},\n         year = 2016,\n        month = sep,\n       volume = {829},\n       number = {1},\n          eid = {7},\n        pages = {7},\n          doi = {10.3847/0004-637X/829/1/7}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Bi+2018",
+      "url": "https://doi.org/10.3847/1538-4357/aadcf8",
+      "title": "Statistical Study of the Swift X-Ray Flash and X-Ray Rich Gamma-Ray Bursts",
+      "bibtex": "@ARTICLE{2018ApJ...866...97B,\n       author = {{Bi}, Xiongwei and {Mao}, Jirong and {Liu}, Chuanxi and {Bai}, Jin-Ming},\n        title = \"{Statistical Study of the Swift X-Ray Flash and X-Ray Rich Gamma-Ray Bursts}\",\n      journal = {\\apj},\n         year = 2018,\n        month = oct,\n       volume = {866},\n       number = {2},\n          eid = {97},\n        pages = {97},\n          doi = {10.3847/1538-4357/aadcf8}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Butler+2007",
+      "url": "https://doi.org/10.1086/522492",
+      "title": "A Complete Catalog of Swift Gamma-Ray Burst Spectra and Durations: Demise of a Physical Origin for Pre-Swift High-Energy Correlations",
+      "bibtex": "@ARTICLE{2007ApJ...671..656B,\n       author = {{Butler}, Nathaniel R. and {Kocevski}, Daniel and {Bloom}, Joshua S. and {Curtis}, Jason L.},\n        title = \"{A Complete Catalog of Swift Gamma-Ray Burst Spectra and Durations: Demise of a Physical Origin for Pre-Swift High-Energy Correlations}\",\n      journal = {\\apj},\n         year = 2007,\n        month = dec,\n       volume = {671},\n       number = {1},\n        pages = {656-677},\n          doi = {10.1086/522492}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Sakamoto+2011",
+      "url": "https://doi.org/10.1088/0067-0049/195/1/2",
+      "title": "The Second Swift Burst Alert Telescope Gamma-Ray Burst Catalog",
+      "bibtex": "@ARTICLE{2011ApJS..195....2S,\n       author = {{Sakamoto}, T. and {Barthelmy}, S. D. and {Baumgartner}, W. H. and {Cummings}, J. R. and {Fenimore}, E. E. and {Gehrels}, N. and {Krimm}, H. A. and {Markwardt}, C. B. and {Palmer}, D. M. and {Parsons}, A. M. and {Sato}, G. and {Stamatikos}, M. and {Tueller}, J. and {Ukwatta}, T. N. and {Zhang}, B.},\n        title = \"{The Second Swift Burst Alert Telescope Gamma-Ray Burst Catalog}\",\n      journal = {\\apjs},\n         year = 2011,\n        month = jul,\n       volume = {195},\n       number = {1},\n          eid = {2},\n        pages = {2},\n          doi = {10.1088/0067-0049/195/1/2}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Donato+2012",
+      "url": "https://doi.org/10.1088/0067-0049/203/1/2",
+      "title": "The HEASARC Swift Gamma-Ray Burst Archive: The Pipeline and the Catalog",
+      "bibtex": "@ARTICLE{2012ApJS..203....2D,\n       author = {{Donato}, D. and {Angelini}, L. and {Padgett}, C. A. and {Reichard}, T. and {Gehrels}, N. and {Marshall}, F. E. and {Sakamoto}, T.},\n        title = \"{The HEASARC Swift Gamma-Ray Burst Archive: The Pipeline and the Catalog}\",\n      journal = {\\apjs},\n         year = 2012,\n        month = nov,\n       volume = {203},\n       number = {1},\n          eid = {2},\n        pages = {2},\n          doi = {10.1088/0067-0049/203/1/2}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Roming+2009",
+      "url": "https://doi.org/10.1088/0004-637X/690/1/163",
+      "title": "The First Swift Ultraviolet/Optical Telescope GRB Afterglow Catalog",
+      "bibtex": "@ARTICLE{2009ApJ...690..163R,\n       author = {{Roming}, P. W. A. and {Koch}, T. S. and {Oates}, S. R. and {Porterfield}, B. L. and {Vanden Berk}, D. E. and {Boyd}, P. T. and {Holland}, S. T. and {Hoversten}, E. A. and {Immler}, S. and {Marshall}, F. E. and {Page}, M. J. and {Racusin}, J. L. and {Schneider}, D. P. and {Breeveld}, A. A. and {Brown}, P. J. and {Chester}, M. M. and {Cucchiara}, A. and {de Pasquale}, M. and {Gronwall}, C. and {Hunsberger}, S. D. and {Kuin}, N. P. M. and {Landsman}, W. B. and {Schady}, P. and {Still}, M.},\n        title = \"{The First Swift Ultraviolet/Optical Telescope GRB Afterglow Catalog}\",\n      journal = {\\apj},\n         year = 2009,\n        month = jan,\n       volume = {690},\n       number = {1},\n        pages = {163-188},\n          doi = {10.1088/0004-637X/690/1/163}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Poole+2008",
+      "url": "https://arxiv.org/abs/0708.2259",
+      "title": "Photometric calibration of the Swift ultraviolet/optical telescope",
+      "bibtex": "@ARTICLE{2008MNRAS.383..627P,\n       author = {{Poole}, T. S. and {Breeveld}, A. A. and {Page}, M. J. and {Landsman}, W. and {Holland}, S. T. and {Roming}, P. and {Kuin}, N. P. M. and {Brown}, P. J. and {Gronwall}, C. and {Hunsberger}, S. and {Koch}, S. and {Mason}, K. O. and {Schady}, P. and {Vanden Berk}, D. and {Blustin}, A. J. and {Boyd}, P. and {Broos}, P. and {Carter}, M. and {Chester}, M. M. and {Cucchiara}, A. and {Hancock}, B. and {Huckle}, H. and {Immler}, S. and {Ivanushkina}, M. and {Kennedy}, T. and {Marshall}, F. and {Morgan}, A. and {Pandey}, S. B. and {de Pasquale}, M. and {Smith}, P. J. and {Still}, M.},\n        title = \"{Photometric calibration of the Swift ultraviolet/optical telescope}\",\n      journal = {\\mnras},\n         year = 2008,\n        month = jan,\n       volume = {383},\n       number = {2},\n        pages = {627-645},\n          doi = {10.1111/j.1365-2966.2007.12563.x}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
