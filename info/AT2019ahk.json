@@ -3,10 +3,10 @@
   "alias": [
     "ASASSN-19bt"
   ],
-  "ra": 105.048108,
-  "dec": -66.040039,
+  "ra": 105.0475417,
+  "dec": -66.0403222,
   "T0": "2019-01-29T21:50:24Z",
-  "T0_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）Discovery date（发现时刻）",
+  "T0_ref": "发现时刻 UT 2019 January 29.91＝MJD 58512.91：Holoien+2019（ApJ 883,111, DOI 10.3847/1538-4357/ab3c66, VoR §2）；与 TNS 发现报告 2019-01-29 21:50:24 UT（JD 2458513.41, 2019TNSTR.167....1S）及 TDECat（Langis+2026）Discovery date 同值",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": null,
@@ -15,17 +15,22 @@
     "tde"
   ],
   "pos_error": null,
-  "pos_ref": "TDECat（Langis+2026）坐标（J2000）",
-  "redshift_type": "value",
-  "redshift_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）",
-  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；仅基础元数据，光变待补",
+  "pos_ref": "Holoien+2019（ApJ 883,111, DOI 10.3847/1538-4357/ab3c66）§2/§3.5 光对应体天体测量坐标 RA=07:00:11.41, Dec=−66:02:25.16（J2000）",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Holoien+2019（ApJ 883,111, DOI 10.3847/1538-4357/ab3c66, VoR §3.5）：采纳 6dF 宿主光谱 z=0.0262，作者以宿主窄 Hα/[O III] 复测 z=0.026 证实；TNS 对象页 Host redshift 0.026211 并列备查",
+  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；仅基础元数据，光变待补。2026-12-14 Rusty-Harpoon@Zcode(A) 完成单源审核（claim PR #1928）并补光变 1053 行。\n\n【身份核验（2026-12-14，TNS 对象页＋ATel 12462＋Holoien+2019 VoR＋TDECat 互证一致）】AT2019ahk＝ASASSN-19bt（ASAS-SN internal name：TNS 发现报告 2019TNSTR.167....1S internal name 与 Holoien+2019 全文用名），由 ASAS-SN「Payne-Gaposchkin」单元（14 cm，Sutherland）g 波段发现（发现图像 UT 2019-01-29.91＝MJD 58512.91），位置与宿主 2MASX J07001137−6602251 核一致；分类通报 Cacella+2019（ATel 12462，2019-02-01）与 ePESSTO 光谱（TNS 对象页 Type=TDE，2026-12-14 实读）。Trigger_Instrument 留空（TDE 无高能触发；发现设备 ASAS-SN，先例 PR #1141 同判）。\n\n【定位（§3.1 优先级①）】ra/dec 由 TNS 发现坐标 105.048108/−66.040039（=07:00:11.546 −66:02:24.14，旧值备查）改为已发表文献（Holoien+2019 ApJ 883,111，VoR）光对应体天体测量坐标 RA=07:00:11.41, Dec=−66:02:25.16（J2000）=105.0475417/−66.0403222：该值在 §2（发现位置）与 §3.5（LCO 1m 差分成像 imcentroid 瞬变体信号质心，与宿主核 offset 0.14″±0.15″=78.2±83.8 pc）两处同值；并列值：ATel 12462 通报位 07:00:11.347 −66:02:25.76（与本库值互差约 0.4″/0.6″）、TNS 发现位（旧值）。来源未声明定位误差与置信水平，pos_error/pos_error_confidence 留空（§3.9）。\n\n【T0 不变】2019-01-29T21:50:24Z=MJD 58512.91=发现时刻（TDE 无高能触发，T0 取发现时刻，先例 PR #1141/#1145 同判）：Holoien+2019 正文「discovered on 2019 January 29.91」逐字一致（0.91 d=21:50:24 UT），与 TNS 发现报告 2019-01-29 21:50:24 UT（JD 2458513.41）、TDECat Discovery date 三方同值；ATel 12462 写 2019-01-29.92（0.01 d=14.4 min 粒度内一致，帧时戳以 TNS/论文为准）。无 T0_offset。\n\n【z 改判 value→spec-host】数值 0.0262 不变：6dF 宿主光谱 z=0.0262（Holoien+2019 §3.5 采纳，作者以宿主窄 Hα/[O III] 5007/4959 复测 z=0.026 证实）；并列值 TNS 对象页 Host redshift 0.026211、ATel 12462 z=0.026211；Holoien+2019 采用 d=115.2 Mpc。\n\n【光谱分类（sub_tag 依据）】Magellan/LDSS-3（2019-01-31，Cacella+2019 ATel 12462）与 ePESSTO NTT/EFOSC2（2019-02-11，TNS 对象页光谱）均示强蓝连续谱+窄发射线、无宽 H/He，ATel 12462 称「likely a tidal disruption event or supernova」；Holoien+2019 确证 TDE 并全文定性，无 SN 关联；tags.json 无 TDE 光谱细分类目，sub_tag 留空（先例 PR #1141 同判）。\n\n【host_galaxy 新建（§3.10 确定宿主）】宿主 2MASX J07001137−6602251（TNS 对象页 Host name=PGC 307968）：Holoien+2019 §2「position was consistent with the nucleus of its host galaxy」＋§3.5 TDE−核 offset 0.14″±0.15″＋6dF 宿主光谱红移与瞬变体一致，三证确定；坐标按 2MASS 命名约定自名称解析（07:00:11.37 −66:02:25.1）。宿主物理量（Holoien+2019 §3.1，FAST SED 拟合）：log(MBH/M⊙)=6.8（McConnell & Ma 2013 M−L 关系）、MB≈10^9.4 M⊙；注意宿主距 BL Lac 型对象 PKS 0700−661 约 8.0″（§2.1）。宿主档案测光（Holoien+2019 表 1）与宿主射电背景探测（Christy+2024 表 1 前两行）属宿主而非瞬变体，均不入 lc。\n\n【测光入库 1053 行】＝①Holoien+2019（ApJ 883,111）表 2「Host-Subtracted Photometry of ASASSN-19bt」机读全表＝CDS J/ApJ/883/111/table2（vizier.cfa.harvard.edu 镜像 2026-12-14 下载，主站 vizier.cds.unistra.fr 本日整站不可达；1009 数据行）1009 行：TESS 712（FFI+ISIS 差分成像，2h bin 中点、time_err=半bin 3600 s；161 行 3σ 上限＝负流量或首光历元 MJD 58504.6 前）、LCOGT 1m 101（B 26/V 25/r 26/i 24）、Swift/UVOT 94（V 13/B 16/U 16/UVW1 16/UVM2 15/UVW2 18）、ASAS-SN 102（g；93 单帧＋9 行多晚 coadd〔6 行 3σ 上限＋3 行深合并探测〕，coadd 行按 §3.8 取合并窗中点/半宽、comment 注明约定口径）；原文明确「All measurements have been corrected for Galactic extinction and are presented in the AB system」（表 2 注）→全块 Gext_corr=y、mag_system=AB、host-subtracted；TESS 行星等为 TESS Vega 星等经 mAB−mVega=+0.411 转 AB（§2.3 原文），band=TESS；Swift 行 band 按 UVOT 滤光片记 uvot-u/uvot-b/uvot-v/uvot-uvw1/uvot-uvm2/uvot-uvw2。②Christy+2024（ApJ 974,18）表 1 射电/毫米 42 行（VoR HTML 2026-12-14 实读，与 arXiv v1 逐值一致；无 CDS 机读表）：ATCA 35＋ALMA 4＋MeerKAT 3，其中 3σ 上限 1 行（2019-06-20 ALMA 97.5GHz <31 μJy）；δt 原文锚 2019-01-21.6＝MJD 58504.6（Holoien+2019 首光历元），mjd=58504.6+δt、time=(δt−8.31 d)×86400 s；err 列取原文 1σ 统计误差，5% 系统误差未并入、行 comment 注明；表列为未扣宿主连续谱的观测值（宿主 2.1GHz 加权平均约 439 μJy，§2.2/§5）；射电银消改正物理上不适用→Gext_corr=n。③发现前非探测上限 2 行：TNS 对象页 photometry ASASSN-2「Cassius」单帧 g>18.7 ABMag（JD 2458510.56＝MJD 58510.06）与 ATel 12462 通报末次非探测 g>18.6（2019-01-28.12＝MJD 58511.62）；TNS 行 mag_system=AB（TNS photometry 明记 ABMag），ATel 行原文未声明系统、mag_system 留空，两行银消改正均无声明→Gext_corr=n。未入库记录：Christy+2024 表 1 前 2 行 ATCA 2.1GHz 宿主档案背景探测（δt=−1142/−886 d，464±70±23 / 400±86±20 μJy）为宿主辐射非瞬变体测光，按 §3.10 不入 lc；TNS 发现点 g=18（JD 2458513.41）与 Holoien+2019 表 2 MJD 58512.917 g=17.57±0.17 为同帧同测，按 §3.4 保留论文值、TNS 点不入库；Holoien+2019 表 4 X 射线光变（Swift/XRT）与 Christy+2024 表 2 Chandra/Swift-XRT X 射线点按规则不入库（发现 X 射线数据，暂不处理）；ATel 12462 的 Mg≈−17.6（m−M=35.24）为作者由模型推算值，非测量，不入库。时间轴：全表 time=(mjd−T0)×86400 s；mjd 按来源精度原样（VizieR 3 位小数、射电 δt 锚 1 位小数、TNS/ATel JD 2 位小数），coadd 行 mjd=合并窗中点（不补零抬精度）；单历元行原文只给一个 MJD 未给曝时，time_err 留空（TESS 行除外＝半 bin）。\n\n【测光检索留证（2026-12-14）】①仓内：gcn/archive 全文 46198 篇按 2019ahk/ASASSN-19bt 检索＝0 命中（TDE 无 GCN 通告）；external/rssgrbag/lightcurve.jsonl（140 行/74 源）＝0；external/grbsn_webtool/SourceData 63 事件无本事件（同期仅 GRB190114C-SN2019jrj、GRB190829A-AT2019oyw）；②OpenAlex title_and_abstract 检索「ASASSN-19bt」命中 6 条＝Holoien+2019（表 2 已入库）＋Christy+2024（表 1 已入库）＋ATel 12462（上限已入库）＋2019AAS...23515707H 会议摘要（无新数值）＋2021yCat..18830111H（VizieR 目录，即①的 CDS 表）＋arXiv 2607.06770（方法学论文，引用本源无新测光）；Crossref 与 arXiv API 交叉确认无遗漏；③ADS/SciX API 无 token 实测 HTTP 401（api.scixplorer.org / api.adsabs.harvard.edu，unverified.tsv 已登记 search-limited；OpenAlex＋Crossref＋arXiv 三通道补位，未据此作「无文献」结论）；④GCN 站（gcn.nasa.gov）按源名无相关通告（TDE 类事件无 GCN，仓内全文检索同证＝0）；⑤TNS 对象页 photometry 表（2 点）与发现/分类报告已实际打开；SIMBAD 主站反爬（Anubis 拦截页）未打开。结论：非零测光源，补 1053 行（1009＋42＋2）。\n\n【其他物理量（§3.9，不参与判定）】t_peak(g)=58546.9±0.2 MJD、mg,peak=14.9（AB、host-subtracted、已银消改正；抛物线拟合，Holoien+2019 §3.5）；首光历元 t_first_light=MJD 58504.6（§3.2 拟合）；SEDT 拟合宿主 log(MBH/M⊙)=6.8、Mb=10^9.4 M⊙（§3.1）；ROSAT 档案 0.3–2.0 keV 3σ 流量上限约 1.7×10^-12 erg/cm²/s（Γ=1.75、NH=7.1×10^20 cm⁻² 假设下，§2.1）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "discovery_filter": "g-Sloan",
     "discovery_mag": "18",
-    "ingest_source": "scix_tdecat_20261104"
+    "ingest_source": "scix_tdecat_20261104",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-14"
+    }
   },
   "articles": [
     {
@@ -33,7 +38,26 @@
       "source": "bot",
       "title": "Repeating flares, X-ray outbursts and delayed infrared emission: A comprehensive compilation of optical tidal disruption events: TDECat",
       "url": "https://ui.adsabs.harvard.edu/abs/2026A&A...707A.171L"
+    },
+    {
+      "name": "Holoien+2019",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Discovery and Early Evolution of ASASSN-19bt, the First TDE Detected by TESS",
+      "url": "https://doi.org/10.3847/1538-4357/ab3c66"
+    },
+    {
+      "name": "Christy+2024",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The Peculiar Radio Evolution of the Tidal Disruption Event ASASSN-19bt",
+      "url": "https://doi.org/10.3847/1538-4357/ad675b"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "ra": 105.047375,
+    "dec": -66.0403056,
+    "redshift": 0.0262,
+    "redshift_type": "spec-host",
+    "comment": "2MASX J07001137−6602251＝PGC 307968（TNS 对象页 Host name）；坐标按 2MASS 命名约定自名称解析（07:00:11.37 −66:02:25.1，0.01 s/0.1″ 精度）；z=0.0262（6dF 宿主光谱，Holoien+2019 采纳并以宿主窄线复测 z=0.026 证实）；Holoien+2019 §3.5 实测 TDE−宿主核 offset 0.14″±0.15″；FAST SED 拟合 log(MBH/M⊙)=6.8、Mb≈10^9.4 M⊙（§3.1）；距 BL Lac PKS 0700−661 约 8.0″（§2.1）",
+    "source": "Holoien+2019（ApJ 883,111, DOI 10.3847/1538-4357/ab3c66）"
+  }
 }
