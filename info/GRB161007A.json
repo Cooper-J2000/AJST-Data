@@ -1,29 +1,54 @@
 {
   "transient_id": "GRB161007A",
-  "alias": [],
-  "ra": 103.40706,
-  "dec": 23.30639,
+  "alias": [
+    "GRB 161007A",
+    "BAT 716127"
+  ],
+  "ra": 103.40904,
+  "dec": 23.30673,
   "T0": "2016-10-07T21:25:43.026220Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 20008（Swift/BAT trigger 716127：At 21:25:43 UT，整秒）；亚秒按触发仪器目录值 external/swift_bat trigger_time=2016-10-07T21:25:43.026220Z（external/swiftgrbba 21:25:43.000 整秒互证）；bot 原值即该亚秒值、本次未改（审核 2026-12-14）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 2.1,
-  "pos_ref": "GCN 20010",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 2.0,
+  "pos_ref": "UKSSDC Swift-XRT live catalogue（external/swift_xrt_live 2026-07-21 快照；Evans+2009 在线更新版）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核 2026-12-14，Rusty-Harpoon@Zcode(A)，claim PR #1926。身份：Swift/BAT trigger 716127（GCN 20008/20014/20017 原文；external/swift_bat name_alt=BAT 716127 互证）。定位（§3.1）：原值 ra=103.40706, dec=+23.30639 系 GCN 20008 的 XRT 初始位（4.3″ radius 90% containment），与原 pos_error=2.1″（GCN 20010 prompt enhanced 位 103.4092, 23.3068 的口径）错配；现按优先级②升级为 UKSSDC Swift-XRT live catalogue（external/swift_xrt_live 2026-07-21 快照，Evans+2009 在线更新版，晚于并精化 GCN 20010/20013）：RA,Dec=103.40904, 23.30673、2.0″（目录文档声明全部误差为 90% 置信 → pos_error_confidence=90）；备查：GCN 20010 prompt enhanced 103.4092, 23.3068（2.1″）、GCN 20013 天测改正式（XRT-UVOT 对准+USNO-B1）103.40903, +23.30704（2.2″）、external/swiftgrbba 103.40896, 23.30681（1.5″）；已发表文献无更优光学/NIR 对应体天测位——GTC 可能对应体 06:53:38.10 +23:18:24.6（=103.40875, 23.30683）仅有 GCN 20014，Chrimes+2018 Table 1 仅匹配 ALLWISE 源 103.4087, 23.3064（该文自述按非探测处理），均不足以按优先级①采用。T0：未改——bot 原值 2016-10-07T21:25:43.026220Z 与触发仪器目录亚秒值逐位一致（external/swift_bat trigger_time；external/swiftgrbba 21:25:43.000 整秒互证；GCN 20008 给 21:25:43 UT），t0_basis=meta_trigger 经核为真实触发时刻；bot ETL 时标家族逐项排查通过（同日 fermi_gbm bn161007009 trigger 00:13:21.732Z 坐标 unrelated 系另一事件；本 T0 不与其余目录任何整秒/整毫秒自差吻合）；T0_offset 无 >1 s 证据。本源 lc 无 X 射线行（band 含 keV 0 行），不涉时间轴平移；T0 未改故 check_t0_timebase 未触发、全表 mjd=T0+time 逐行自洽（构建脚本断言 <1 ms）。红移：null——Selsing+2019（A&A 623 A92 附录 B.115）明确无法给出可靠红移：z~4.6（Lyα 截止）方案已被 VoR 新增的 VLT/FORS2 B=25.48±0.13 Vega 宿主探测排除（B 波段在 z=4.6 完全位于 Lyman 极限蓝侧）、z=0.71（4000Å break）不满意；VoR 测光拟合（FORS2 B + GTC i + Pan-STARRS + WISE W1=19.72±0.15）仅得 0.47<z<1.34；候选对应体 chance alignment ~1% 不可排除——redshift 留 null、区间写本 comment 备查。宿主：候选未定论 → host_galaxy 留空；GTC 延展源（GCN 20014）+ NOT 确认延展且 +5.3 hr 无变化（GCN 20020，宿主解释）+ X-shooter +155 hr 对准该源（Selsing+2019 Table 1 脚注 c 宿主谱）+ Chrimes+2018 ALLWISE 候选；FORS2 B=25.48±0.13、WISE W1=19.72±0.15、Pan-STARRS 值原文均未给观测历元 → 不入库、本 comment 备查。分类：t90=157.692±40.524 s（15-350 keV，Swift/BAT 目录 external/swift_bat）→ 按目录 t90 判 lgrb；GCN 20017 给 T90=201.7±40.3 s（15-350 keV）备查。alias：「GRB 161007A」← GCN 20008 原文用名；「BAT 716127」← external/swift_bat 目录 name_alt（trigger 716127）。lc 逐行核对（原 14 行全部修订 + 新增 4 行，详见各行 comment 与 PR 正文）：UVOT 7 行按 GCN 20016 表 T_start–T_stop 改窗口中点+半窗宽（uvw1 原导入 690.974 s 与原文 T_start=671 s 不符一并修正）、mag_system=Vega（GCN 20016 明示 UVOT photometric system，Breeveld+2011）；GCN 20008 white FC 150 s/19.6 与 GCN 20016 white coadd 411 s/20.79 为不同深度两次测量、两行并存（非同次转引）；AZT-33IK R 行原导入把 UT 起点 21:51:45 当中点（已知 bot 缺陷家族），按原文 t−T0 (mid)=0.03025 d 改 2613.6 s；AMI 4 行补日期精度 0.01 d 的 time_err=432 s；GTC i 行按原文 0.2228 d 改 19249.92 s。新增 4 行（均有明确时间锚点）：GCN 20009 MASTER-Tunka/Kislovodsk 20 s 曝光 5σ 上限 17.0（band=G 无滤光片）；GCN 20019 AS-32 CR（按 Rc 键）3σ 上限 22.4（原文 mid 列与 UT+半曝自相矛盾差 955 s、取 UT+半曝留注）；Selsing+2019 Table 1 Magacq R>24（acquisition 像占位上限 §4.4；原文 Δt 列 323 hr 与其自身 Obs Date=2016-10-14 矛盾、判笔误，采 ESO 存档 obs_id 1435912 t_min=57675.35210591 → +155.022 hr）。测光检索（2026-12-14）：仓内 gcn/archive 全文命中 12 篇（20008/20009/20010/20013/20014/20015/20016/20017/20018/20019/20020/20083，全部打开核对——含可用上限 5 篇已全部入库，20010/20013/20015/20017/20020 为定位与高能分析无测光）；external/rssgrbag、external/grbsn_webtool 与 external/uvot_grb（HLSP 覆盖 2005-01-17–2010-12-25，无 2016 源）均无该源；external/swift_xrt_live、swiftgrbba、mpe_greiner 仅目录级参数（身份/T0 互证）；文献侧：ADS/SciX API 无凭据（HTTP 401 Missing Authorization，通道受限已记 audit/unverified.tsv），arXiv API 全文检索命中并核对 Selsing+2019（1802.07727，VoR 编译版因 A&A DataDome/HAL Anubis 不可达，经作者 final tex 逐值核对+Crossref 互证，已记 unverified.tsv）、Chrimes+2018（1804.08971，OUP VoR Radware 拦截，arXiv+Crossref 替代，已记 unverified.tsv）、Augustine+2024（2408.00406 硬 X 射线统计、无测光表、无 VoR、不入库不登记 articles）；结论：新增 4 行、修订 14 行、无 discard。GCN 通告 12 篇均无勘误链。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-14"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Selsing+2019",
+      "url": "https://doi.org/10.1051/0004-6361/201832835",
+      "title": "The X-shooter GRB afterglow legacy sample (XS-GRB)",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Chrimes+2018",
+      "url": "https://doi.org/10.1093/mnras/sty1043",
+      "title": "Investigating a population of infrared-bright gamma-ray burst host galaxies",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
