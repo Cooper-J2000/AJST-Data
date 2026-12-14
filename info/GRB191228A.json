@@ -1,28 +1,41 @@
 {
   "transient_id": "GRB191228A",
-  "alias": [],
-  "ra": 5.34755,
-  "dec": -8.68313,
-  "T0": "2019-12-28T01:22:23Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 191228A",
+    "BAT 946476",
+    "GRB191228.00"
+  ],
+  "ra": 5.34686,
+  "dec": -8.68275,
+  "T0": "2019-12-28T00:01:19.837560Z",
+  "T0_ref": "external/swift_bat（Swift/BAT 官方目录快照）trigger_time=2019-12-28T00:01:19.837560Z（trigger 946476）；GCN 26601 整秒 00:01:19 UT 一致",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 1.4,
   "pos_ref": "GCN 26606",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "身份核验：GRB191228A＝Swift/BAT trigger 946476（GCN 26601 原文 At 00:01:19 UT ... the Swift Burst Alert Telescope (BAT) triggered and located GRB 191228A (trigger=946476)）；仓内 gcn/archive 全文查证 2019-12-28 当日 Swift GRB 触发仅此一例（前一日 191227A 为 trigger 946435 一类独立事件、 946234/946256/946257 均判非 GRB），无同日混淆。别名证据：GRB 191228A ←GCN 26601/26603/26604 等 原文用名（external/swift_bat 目录 name 同形）；BAT 946476 ←external/swift_bat name_alt（官方目录别名）； GRB191228.00 ←GCN 26600 MASTER-Net 原文用名 Swift GRB191228.00。 T0 修正：bot 原 T0=2019-12-28T01:22:23Z 并非触发时刻，实为 GCN 26604 EFOSC2/NTT 观测起点 （原文 starting on 2019 Dec 28 at 01:22:23 UT (i.e. 1.35 hr after the burst)）被 bot 误锚为触发 （δ=+4863.162440 s；bot 原 t0_basis=meta_trigger、t0_note=t0 为 meta trigger-time（真实触发时刻） 均与事实不符，已改写、原值留本段备查）。标准 T0 取触发仪器官方目录亚秒值：external/swift_bat trigger_time=2019-12-28T00:01:19.837560Z（trigger 946476），GCN 26601 整秒 00:01:19 UT、 external/swiftgrbba 00:01:19.000Z、GCN 26600 146 sec after trigger time at 00:03:46 UT 三方自洽； lc 整表 16 行 time/mjd 已按新 T0 重算（bot 原 3 行 time 以 NTT 起点为纪元：0.0/11739.0/35566.0 s； 本源 lc 无 X 射线 keV 行）。 定位修正：bot 原 ra/dec=5.34755/-8.68313 为 GCN 26601 初始 XRT 位（3.7″，radius，90% containment）， 而 bot 的 pos_error=1.4 却引自 GCN 26606——坐标与误差曾错配；现统一取 GCN 26606 enhanced Swift-XRT 位 RA,Dec=5.34686/-8.68275（1.4″，radius，90% confidence，故 pos_error_confidence=90）； external/swiftgrbba 快照 xrt_ra/dec=5.34683/-8.68283（UKSSDC 现行 enhanced 位，数据晚于 26606）备查， 坐标差 0.11″/0.29″ 远小于 1.4″；该暴全部后续光学/NIR 观测均为上限、无已发表对应体天测位， 按 §3.1 优先级取 XRT enhanced 位。 分类：t90=166.9±10.2 s（GCN 26607 Swift-BAT refined analysis，15-350 keV）→ lgrb； external/swift_bat 快照 t90=193.816±29.875 s（15-350 keV）互证，两值均远大于 2 s、分类无冲突 （精化分析通告优先，目录值备查），按目录 t90 判 lgrb。 测光检索（2026-12-14）：仓内 gcn/archive 命中 11 篇并全部通读（26600/26601/26603/26604/26606/26607/ 26609/26611/26615/26630/26653），其中 8 篇含光学/UV 上限共 16 行全部入库（MASTER-IAC 3 行、Swift/UVOT 7 行、 FRAM-CTA 1 行、LCO 2 行为新增；NTT/UKIRT/AZT-33IK 3 行为 bot 原行重算），GCN 26607/26609 为 BAT 精析与 XRT 精析（X 射线/能谱内容）按契约不入库；external/rssgrbag、external/grbsn_webtool 无该源记录； external/swiftgrbba、swift_bat、mpe_greiner 快照仅目录级参数无测光表；ADS/SciX API 无凭据实测 HTTP 401 ＝通道受限（audit/unverified.tsv 通道级行 PR #1797 2026-12-13 已登记，不据此下无文献结论）， Web 补充检索仅命中 Abbott+2022（LIGO/Virgo O3b GW-GRB 联合搜索，无该源测光）与 FRB 191228A （ASKAP 快射电暴，不同天体，已排除）；TNS 不适用（GRB 非 AT/SN 类）。结论：该暴无任何已发表光学检出， 16 行全部为上限（3σ 或原文未注明显著度者逐行注明），本 PR 新增 13 行、重算 3 行。 Gext_corr 逐行处置：GCN 26611 原文明确未改正（No correction has been made ... E(B-V)=0.04）→ UVOT 7 行 n； GCN 26600/26603/26604/26615/26630/26653 六篇通告全文检索均无银消改正声明 → 对应 9 行 n （检索依据见 PR 正文）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_trigger",
+    "t0_note": "T0 为 Swift/BAT 真实触发时刻：GCN 26601 整秒 00:01:19 UT，亚秒取触发仪器官方目录 external/swift_bat trigger_time=2019-12-28T00:01:19.837560Z（trigger 946476）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-14"
+    }
   },
   "articles": [],
   "host_galaxy": null
