@@ -1,26 +1,67 @@
 {
   "transient_id": "GRB131018B",
-  "alias": [],
-  "ra": 304.41,
-  "dec": 23.11,
-  "T0": "2013-10-18T16:08:39Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 131018B",
+    "bn131018673"
+  ],
+  "ra": 304.53533,
+  "dec": 23.18669,
+  "T0": "2013-10-18T16:08:39.181Z",
+  "T0_ref": "GCN 15360（Fermi/GBM 触发通告：At 16:08:39.181 UT on October 18 2013，trigger 403805322/131018673）；external/fermi_gbm（HEASARC FERMIGBRST bn131018673）trigger_time=2013-10-18T16:08:39.181Z（原库整秒 2013-10-18T16:08:39Z 系 GCN 15357/swiftgrbba 舍入，δ=+0.181 s）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/BAT",
+  "Trigger_Instrument": "Fermi/GBM",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": 4.9,
-  "pos_ref": "GCN 15361",
+  "pos_error": 5.6,
+  "pos_ref": "UKSSDC Swift-XRT enhanced position (https://www.swift.ac.uk/xrt_positions/00020308/; external/swift_xrt_live; Evans+2009)",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-14，Rusty-Harpoon@Zcode(A)，PR #1913。原备注：由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。身份与触发仪器：原 Trigger_Instrument=Swift/BAT 误植（Swift/BAT 未触发，external/swift_bat 无记录，UKSSDC batxrtlc.log 记 ISBATBURST=0；Swift 系响应 Fermi-LAT GCN 15357 提交的 ToO 请求，于 T0+83 ks 开始观测），更正为 Fermi/GBM（GCN 15360 trigger 403805322/131018673；Fermi-GBM 实时通告页 GRB_TIME=58119.18 SOD 互证；Swift Target ID 00020308）。定位（§3.1）：原值 ra=304.41, dec=23.11 实为 Fermi-LAT 地面位（GCN 15357，误差 0.13° 68% stat），却错挂 GCN 15361 Swift-XRT 误差 4.9″ 与 pos_ref（与 XRT 增强位相距 498.3″）；本源无光学/NIR/射电余辉对应体，现按优先级②改采 UKSSDC Swift-XRT UVOT 场天体测量增强位 RA(J2000)=20h18m08.48s (304.53533°), Dec(J2000)=+23°11'12.1\" (+23.18669°)，90% 误差半径 5.6″（2025-07-28 HEASOFT 6.35.2 更新，与仓内 external/swift_xrt_live 行 950 一致）；备查：GCN 15361 初版 refined XRT 位 304.53693, +23.18759（4.9″, 90%，与增强位相距 6.21″，后经 GCN 15431 确认 1081–1100 ks 处由 5.7±1.8e-3 cts/s 衰减至 3σ 上限 1.1e-3 cts/s，确证为 X 射线余辉）、GCN 15357 Fermi-LAT 位 304.41, +23.11（0.13°, 68% stat）；另 external/mpe_greiner 行 1697 误录 304.525, +23.06667（对应 GCN 15361 排除源 Source #3 304.52361, +23.06517）。T0（§3.2/§3.8）：由原整秒 2013-10-18T16:08:39Z 改为触发仪器亚秒值 2013-10-18T16:08:39.181Z（δ=+0.181 s，GCN 15360 原文与 external/fermi_gbm 毫秒完全一致；Bhat+2016 3rd GBM 目录 J/ApJS/223/28 记 16:08:39.1814）；已排查同日另一暴 GRB131018A（BAT 12:47:48.834540Z，相隔 3.35 h），非同日串源错锚；δ 为亚秒级直接改进 T0 且无触发前 >1 s 先兆辐射证据（FERMIGBRST t90_start=-1.024 s 仅单时阶宽度，GCN 15360 报单脉冲 FRED 自 T0+0 s 拟合），故 T0_offset 留空。红移与宿主：无红移测定；GCN 15362 提及 XRT 误差圆内 USNO-B1 光学源（WISE 304.5361, +23.1876，距增强位 4.15″），已由 Chrimes+2018（MNRAS 478, 2，VizieR J/MNRAS/478/2/table1 及 arXiv:1804.08971 Table 7，Oxford VoR 403 已登记 audit/unverified.tsv）经 PSF-Kron/W1-J 与恒星 SED 拟合判为前景恒星（Type=Ps/S），排除宿主星系，故 host_galaxy 留空。sub_tag=[lgrb, Fermi-LAT]（§3.9）：t90=39.936±12.3306 s（50–300 keV，external/fermi_gbm；von Kienlin+2020 Table 5 记 39.936±12.331 s；GCN 15360 初步 ~38 s），按目录 t90 判 lgrb，且 Tang+2015（ApJ 806, 194 VoR Table 1）与 Chrimes+2018（VizieR J/MNRAS/478/2/table1）均直接分类为 L；Fermi-LAT 依据 GCN 15357 探测通告（>10 光子 >100 MeV，最高能量 13 GeV 位于 T0+250 s，~6σ）与 von Kienlin+2020 Table 4 Other=L,S，同时注记 Ajello+2019（2FLGC，ApJ 878, 52 VoR）统一重分析中因低显著度/少光子未收为 2FLGC 正式表条目。其他物理量备查：t50=13.312±2.28973 s（50–300 keV，external/fermi_gbm）；fluence=(2.7298±0.1175)×10^-6 erg/cm^2（10–1000 keV，external/fermi_gbm；GCN 15360 初步 (2.14±0.16)×10^-6 erg/cm^2）；peak_flux_64ms=3.9147±1.2880 ph/cm^2/s（10–1000 keV，external/fermi_gbm；GCN 15360 1 s 峰值 2.2±0.3 ph/cm^2/s）；Epeak=93.5±6.3 keV（CPL，external/fermi_gbm；GCN 15360 初步 77±7 keV，Index=-0.25±0.30；Tang+2015 VoR Table 2 Band 联合拟合 α=-0.20±0.41、β=-3.77±2.61、Ep=77.7±10.8 keV）；银河系红化 E(B-V)=0.58（GCN 15362，Schlegel+1998）。alias（§3.10）：GRB 131018B（GCN 15357/15360/15361/15362/15431/15437 原文用名及 swiftgrbba/swift_xrt_live 目录名）；bn131018673（GCN 15357 原文用名及 external/fermi_gbm 官方 trigger_name，von Kienlin+2020 主键）；另备查 external/fermi_gbm name_alt 拼接名 GRB131018673/GRB 131018.673 及 trigger 403805322（未作伪形写入 alias）。lc 12 行逐行核对：1 行 X 射线 10keV（第 4 行，UKSSDC BA xrt_flux_pc_DENSITY_incbad.qdp）仅随 T0 亚秒重算 mjd（+0.181 s）、time 与其余列不动且 source 恒空；GCN 15362 UVOT 3 行（uvot-u/white/v）修正误用 T_start 且 uvot-u 错抄 88961→88969 之误，改为窗口中点与半宽、补 mag_system=Vega（Breeveld+2011）、telescope=Swift 与 Gext_corr=n 留证；GCN 15437 RATIR 8 行（第 1 晚 Z/J、第 2 晚 r/i/Z/Y/J/H）改采原文更高精度小时窗（33.94–38.36 h 与 57.93–62.34 h）中点与半宽，补 telescope=HaroldJohnson(1.5m) 与 Gext_corr=n 留证；全表无重复行、0 行弃用。测光检索（2026-12-14）：仓内 gcn/archive 46,198 篇命中 6 篇（GCN 15357/15360/15361/15362/15431/15437，其中 2 篇含光学/NIR 上限：15362 3 点与 15437 8 点，均已在库）、external/rssgrbag 0 行、external/grbsn_webtool 无记录；GCN 官网（gcn.nasa.gov 与 gcn.gsfc.nasa.gov/other/131018B.gcn3）同为 6 篇；TNS 60″ 锥形检索 0 命中；SIMBAD Harvard 镜像检索命中全部 14 条 bibcode（6 篇 GCN + 8 篇论文：von Kienlin+2020/Bhat+2016 GBM 目录、Wang+2020 统计汇编、Tang+2015 VoR γ 谱、Ajello+2019 VoR 2FLGC 排除说明、Chrimes+2018 前景星排除、Augusto+2015 VoR 地面 μ 子、Cora+2018 系 SIMBAD 卷号 478→479 误链），逐篇核查均无新余辉测光；VizieR（cfa 镜像）命中 GBM 第 3/4 目录、Wang+2020、2SXPS 与 Chrimes+2018（仅前景恒星测光，非余辉/宿主），Roming+2017 UVOT 目录与 Dainotti+2024 目录均无本源；arXiv API / Crossref / INSPIRE-HEP / Web 检索另见 Arkhangelskaja+2025（仅 γ 射线统计）；ADS/SciX API 因审核端无 token 返回 HTTP 401 且 OpenAlex 返回 429（已登记 audit/unverified.tsv search-limited，不作绝对无文献断言）→ 未发现新余辉测光，本 PR 新增 0 行、删除 0 行、修订 11 行光学/NIR 并对齐 1 行 X 射线 mjd。",
+  "sub_tag": [
+    "lgrb",
+    "Fermi-LAT"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-14"
+    }
+  },
+  "articles": [
+    {
+      "name": "von Kienlin+2020",
+      "url": "https://doi.org/10.3847/1538-4357/ab7a18",
+      "title": "The Fourth Fermi-GBM Gamma-Ray Burst Catalog: A Decade of Data",
+      "bibtex": "@article{vonKienlin2020, author = {von Kienlin, A. and Meegan, C. A. and Paciesas, W. S. and others}, title = {{The Fourth Fermi-GBM Gamma-Ray Burst Catalog: A Decade of Data}}, journal = {ApJ}, year = {2020}, volume = {893}, pages = {46}, doi = {10.3847/1538-4357/ab7a18}}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Tang+2015",
+      "url": "https://doi.org/10.1088/0004-637X/806/2/194",
+      "title": "Measuring the Bulk Lorentz Factors of Gamma-Ray Bursts with Fermi",
+      "bibtex": "@article{Tang2015, author = {Tang, Qing-Wen and Peng, Fang-Kun and Wang, Xiang-Yu and Tam, Pak-Hin Thomas}, title = {{Measuring the Bulk Lorentz Factors of Gamma-Ray Bursts with Fermi}}, journal = {ApJ}, year = {2015}, volume = {806}, pages = {194}, doi = {10.1088/0004-637X/806/2/194}}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Chrimes+2018",
+      "url": "https://doi.org/10.1093/mnras/sty1043",
+      "title": "Investigating a population of infrared-bright gamma-ray burst host galaxies",
+      "bibtex": "@article{Chrimes2018, author = {Chrimes, A. A. and Stanway, E. R. and Levan, A. J. and Davies, L. J. M. and Angus, C. R. and Greis, S. M. L.}, title = {{Investigating a population of infrared-bright gamma-ray burst host galaxies}}, journal = {MNRAS}, year = {2018}, volume = {478}, pages = {2-27}, doi = {10.1093/mnras/sty1043}}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Ajello+2019",
+      "url": "https://doi.org/10.3847/1538-4357/ab1d4e",
+      "title": "A Decade of Gamma-Ray Bursts Observed by Fermi-LAT: The Second GRB Catalog",
+      "bibtex": "@article{Ajello2019, author = {Ajello, M. and Arimoto, M. and Axelsson, M. and others}, title = {{A Decade of Gamma-Ray Bursts Observed by Fermi-LAT: The Second GRB Catalog}}, journal = {ApJ}, year = {2019}, volume = {878}, pages = {52}, doi = {10.3847/1538-4357/ab1d4e}}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
