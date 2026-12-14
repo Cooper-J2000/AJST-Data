@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB080328",
-  "alias": [],
+  "alias": [
+    "GRB 080328",
+    "BAT 307931"
+  ],
   "ra": 80.48279571533203,
   "dec": 47.51094436645508,
-  "T0": "2008-03-28T08:03:04Z",
-  "T0_ref": null,
+  "T0": "2008-03-28T08:03:04.588480Z",
+  "T0_ref": "Swift/BAT 目录（external/swift_bat，trigger 307931）trigger_time=2008-03-28T08:03:04.588480Z；external/swift_grb 同值；GCN 7525/7533 通告整秒 08:03:04 UT 相符（亚秒按触发仪器目录值直接改进 T0，不写 T0_offset）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -13,16 +16,30 @@
     "grb"
   ],
   "pos_error": 0.6000000238418579,
-  "pos_ref": "SGA (UVOTGRB)",
-  "redshift_type": null,
-  "redshift_ref": "catalog:swift_grb",
-  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)",
+  "pos_ref": "Swift/UVOT 修订位（GCN 7530；GCN Report 123.1 与 external/swift_grb 目录同值）",
+  "redshift_type": "upperlimit",
+  "redshift_ref": "GCN 7534（Fatkhullin+2008, BTA 6m：R~22.5 暗源、光谱无强发射线，红移上限 ~2.5）；external/swift_grb 目录 z=2.5（flag PL）同值",
+  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)。审核（2026-12-14，Rusty-Harpoon@Zcode(A)）：\n[T0] 旧 T0=2008-03-28T08:03:04Z（bot 整秒导入）→ 新 T0=2008-03-28T08:03:04.588480Z（Swift/BAT 官方目录 trigger_time 全值，external/swift_bat，trigger 307931；external/swift_grb 同值；GCN 7525/7533 通告整秒 08:03:04 UT 相符；GCN 7525 反算互证：XRT began observing 08:04:44.0 UT = T0+99.4 s → T0=08:03:04.6 与目录亚秒一致），δ=+0.588480 s；备查：Konus-Wind 自报 T0=08:03:02.306（GCN 7548，较 BAT 早 2.282 s，非触发仪器）、Suzaku WAM 自报 08:03:14 UT（GCN 7551，WAM 自有触发），触发仪器为 BAT 故取 BAT 目录值（提示词 §3.2：亚秒差异直接改进 T0，不写 T0_offset）。行级时间轴：全表保 time、重算 mjd=T0+time（整体平移 δ；10keV BA 232 行本以 BAT 触发为纪元、noc-db/GCN 通告行历元同源），keV 行只动 mjd、source 恒空，行数行序不变；唯一删行为 GCN 7525 V FC 行（同测重复发布，见 [lc 处置]③）。\n[sub_tag] t90=91.108±1.682 s（Swift/BAT 目录，15-350 keV，external/swift_bat；GCN 7533 与 GCN Report 123.1 给 90.6±1.5 s），按目录 t90 判 lgrb。\n[定位] ra/dec 即 GCN 7530 UVOT 修订位（05h21m55.87s, +47d30'39.4\"），坐标值未改（原导入的 float32 显示残差属 Issue #69 普查项，不在本 PR 清理）；pos_error=0.6″ 为该通告明示 error radius 0.6 arcsec（90% confidence）→ pos_error_confidence=90；GCN Report 123.1「Our best position is the UVOT location RA=80.482792 Dec=47.510944，0.6 arcsec 90% confidence」同值同口径；external/swift_grb 目录（ra=80.482792, dec=47.510944）同值；原 pos_ref「SGA (UVOTGRB)」即该目录位。不采用（备查）：XRT enhanced 80.48231,+47.51063（1.7″ 90%，GCN 7527；GCN Report 123.1 用全部数据更新为 80.482542,+47.510556，1.4″）、BAT 地面位 80.490,47.523（1.0′，GCN 7533）、BAT onboard 80.479,+47.524（3′，GCN 7525）——UVOT 光学对应体天测位 0.6″ 优先级最高（§3.1 定位裁定）。\n[红移] 2.5 为上限：GCN 7534（Fatkhullin+2008，BTA 6m SAO-RAS）在 UVOT 位探测到 R~22.5 暗源且光谱（2×900 s）无强发射线，「thus implying an upper limit of about 2.5 for the GRB 080328 redshift」→ redshift_type=upperlimit、redshift_ref=GCN 7534；external/swift_grb 目录 z=2.5（flag PL=photometric limit，redshift_ref 2008GCN..7534....1F）同值同性质。\n[alias] 「GRB 080328」← GCN 7525 原文用名（GCN 7526 写 GRB080328 无空格同形）；「BAT 307931」← external/swift_bat 目录 name_alt（GCN 7533 同用 trigger #307931）。\n[消光] GCN 7530 原文明示「The values quoted above are not corrected for Galactic extinction corresponding to a reddening of E(B-V) = 0.58 mag（Schlegel et al. 1998）」；GCN 7525 亦明示未改正；noc-db 产品无改正声明（Roming+2017 该库逐值核对于 MAST HLSP noc-db.fits）；FTN/BTA/RIMOTS/GAO 各通告全文均无银消改正声明 → 非X射线行 Gext_corr 全表=n；noc-db 白波段 Aλ≈2.90 与 E(B-V)=0.58 自洽。\n[lc 处置] ① noc-db 41 行与 MAST HLSP uvotgrb noc-db.fits v1（MD5 484c9d35b83165eccd8240c32592e065）逐值核对一致（TIME/TSTART/TSTOP/EXPOSURE/MAG/MAG_ERR/FILTER/NORM_TO/SCALE_FACT/SIGMA）；11 行 WHITE（NORM_TO=V、SCALE_FACT=0.3226602≠1、ALPHA≈-1.36）为归一化伪星等（维护者规则11），置 discard=y，同时刻原生真值见 GCN 7530（white Tstart 110 s → 17.84±0.05；Tstart 867 s → 20.43±0.27）；30 行 V（FILTER=NORM_TO=V、SCALE_FACT=1.0）真星等保留，SIGMA 2.0-4.1 均达 Roming+2017 §3.1 的 2σ 发表判据（<2σ 报上限）故 upperlimit=n。② GCN 7530 十一行按原文 Tstart+Exp 取曝光中点补 time_err（§3.8）；星等系统照原文「UVOT photometric system（Poole et al. 2008, MNRAS 383, 627）」=Vega。③ GCN 7525 V FC 快看估计 17.7±0.5（nominal 400 s 自 T+216 s 起）与 GCN 7530 首个 V 窗口（Tstart 217 s Exp 399.8 s）为同一次曝光两次发布，按 §3.4 同测取 UVOT 团队精化值合并（先例：GRB070420 审 GCN 6330/6336 同款合并），GCN 7525 行删除、链条留 GCN 7530 行注。④ GCN 7526 三行 R（FTN）按 Tstart+10 s/2 取中点；定标 USNO-B1 R2（原文），非 AB/Vega 故 mag_system 留空；原文另注 ~0.3 mag 系统差。⑤ GCN 7534 BTA R~22.5：原文 Mar 28.76 UT 与括号 12.4 hr after the onset 不自洽（后者=T0+44640 s），取绝对 UT 锚 Mar 28.76 UT=T0+36680 s，time_err=432 s（日分数 0.01 d 精度约定口径）。⑥ GCN 7557 RIMOTS 无滤光片 CCD（band=G）：两行按原文观测窗口取中点/半宽（11:10:49-11:11:07 UT→11274±9 s；11:10:59-12:58:24 UT→14497.5±3222.5 s）；原文 30 s 曝光与首行 18 s 窗口不自洽按窗口列留注；对比 USNO-A2.0 故 mag_system 留空。⑦ GCN 7562 GAO Rc 极限 20.7：原文明示中间时刻 10:08 UT（meantime）=T0+7496 s 照录，time_err=1140 s=中间时刻−起点 09:49 UT（两锚反推，序列含间隙）；USNO-B1 R2 定标故 mag_system 留空。\n[测光检索留证（2026-12-14）] 仓内 gcn/archive 全文检索（「GRB 080328」/「GRB080328」/「307931」三路）命中 11 篇（GCN 7525/7526/7527/7530/7532/7533/7534/7548/7551/7557/7562），全部逐篇读过：含光学数值 6 篇（7525/7526/7530/7534/7557/7562，均已在库或本 PR 处置），其余 5 篇为 XRT/BAT/Konus/WAM 通告（X 射线按契约不入库）；external/rssgrbag（74 源射电光变）无本源；external/grbsn_webtool（63 事件）无本源；external/uvot_grb、swift_bat、swift_grb、mpe_greiner、heasarc_grbcat、konus_wind、liang2023、wang2022、guidorzi2025、minaev2020 快照均无本源测光行（uvot_grb/swift_bat/swift_grb 仅目录参数，已用于身份与 T0 互证）。外部：ADS/SciX 无 API 凭据（通道受限，audit/unverified.tsv 已登记 search-limited，不据此下「无文献」结论）；改用开放网络+arXiv 检索：「GRB 080328」无专文——Evans+2009（arXiv:0812.3662）XRT 样本、Xiao & Schaefer 2011 红移表、Deng+2023 pseudo-z（10.3847/1538-4357/acaefd）仅收录 X 射线量或派生量，无可入库光学测光；GCN Report 123.1 表 1 与 GCN 7530 同值（Swift 团队汇编报告）；TNS 不适用（无 AT/SN 编号）。结论：光学测光已尽 = noc-db 41 行 + GCN 六篇；本 PR 新增 0 行、删 1 行（同测重复发布），无遗漏的有锚点测光。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-14"
+    }
+  },
+  "articles": [
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {{Roming}, Peter W. A. and {Koch}, T. Scott and {Oates}, Samantha R. and {Porterfield}, Blair L. and {Bayless}, Amanda J. and {Breeveld}, Alice A. and {Gronwall}, Caryl and {Kuin}, N. P. M. and {Page}, Mat J. and {de Pasquale}, Massimiliano and {Siegel}, Michael H. and {Swenson}, Craig A. and {Tobler}, Jennifer M.},\n        title = \"{A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution}\",\n      journal = {\\apjs},\n         year = 2017,\n       volume = {228},\n        pages = {13},\n          doi = {10.3847/1538-4365/228/2/13},\narchivePrefix = {arXiv},\n       eprint = {1701.03713},\n primaryClass = {astro-ph.HE},\n      adsurl = {https://ui.adsabs.harvard.edu/abs/2017ApJS..228...13R}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
