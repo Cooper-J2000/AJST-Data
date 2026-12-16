@@ -111,6 +111,20 @@ https://raw.githubusercontent.com/Cooper-J2000/AJST-Data/main/%E6%95%B0%E6%8D%AE
 
    （解压目标为 `gcn/archive/`，每个 circular 一个 JSON。）
 
+## 数据审核与扩充计划
+
+数据审核与扩充计划分多个阶段进行：
+
+1. **目标源与光学/射电数据审核（当前正在进行）**：审核目标源时刻、坐标以及光学、射电等数据。
+
+   ![第一阶段数据审核进度](https://raw.githubusercontent.com/Cooper-J2000/AJST-Data/main/audit/progress.svg)
+
+   进度按 `info/*.json` 中标记为 `reviewed` 的源统计，每日自动更新。
+
+2. **X 射线余辉数据统一导入**：以 Swift/XRT 数据为主，统一导入 X 射线余辉数据。
+3. **宿主星系信息处理**：整理并完善宿主星系信息。
+4. **……**：后续阶段仍在规划中。
+
 ## 数据质量免责声明
 
 **重要**：本数据库的数据批量抓取自已公开发表的文章与 GCN 通告，并继承了 [Dainotti 2024](https://academic.oup.com/mnras/article/533/4/4023/7697178?login=true) 等研究项目的既有数据。目前**尚未完成逐条人工审核**，作者计划用约一年时间完成全部条目的质量审核。**在此之前，请勿将本数据直接用于严肃科学研究。**
