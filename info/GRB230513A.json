@@ -1,28 +1,42 @@
 {
   "transient_id": "GRB230513A",
-  "alias": [],
-  "ra": 160.7,
-  "dec": 27.9,
-  "T0": "2023-05-13T22:17:19Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 230513A",
+    "GRB230513929",
+    "GRB 230513.929",
+    "bn230513929"
+  ],
+  "ra": 160.72,
+  "dec": 27.86,
+  "T0": "2023-05-13T22:17:19.429Z",
+  "T0_ref": "external/fermi_gbm（HEASARC FERMIGBRST 官方触发目录，trigger 705709044 / bn230513929）trigger_time=2023-05-13T22:17:19.429Z；GCN 33793 原文 22:17:19 UT（整秒）、触发号 705709044.428824 亚秒互证（0.18 ms 内一致）；旧值 2023-05-13T22:17:19Z（bot 整秒截断）→ δ=+0.429 s",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 7.54,
+  "pos_ref": "external/fermi_gbm（FERMIGBRST 快照）ra=160.72 dec=+27.86 error_radius=7.54 deg（trigger 705709044/bn230513929）；GCN 33793 同位低精度舍入 RA=160.7 Dec=27.9、7.5 deg statistical uncertainty",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
-  "pos_error_unit": "arcsec",
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-18）。【身份】Fermi/GBM trigger 705709044 / bn230513929（GCN 33793：likely SHORT GRB、22:17:19 UT、RA=160.7 Dec=27.9、statistical uncertainty 7.5 deg）；GCN 33801/33812 为 ZTF 后续巡测同一事件。FERMIGBRST（external/fermi_gbm 快照）2023-05-13 全天仅此一触发，无同日混淆；仓内 gcn/archive 全文检索 230513/705709044 仅命中 GCN 33793/33801/33812（GCN 34855 标题虽写 Trigger 705709044 系其 subject 笔误，正文为 GRB 231012A trigger 718781545，非本源）；external/swift_bat、swift_grb、konus_wind、fermi_lat、mpe_greiner 快照均无本触发（GBM-only；heasarc_grbcat 快照止于 2005 年、对本触发不构成排除证据，如实注明）；external/swift_xrt_live 无命中（无 Swift/XRT 观测）。【T0】旧值 2023-05-13T22:17:19Z（bot 整秒截断）→按触发仪器官方目录亚秒值改为 2023-05-13T22:17:19.429Z（external/fermi_gbm，FERMIGBRST trigger_time；GCN 33793 触发号 705709044.428824 按 Fermi MET 纪元 2001-01-01T00:00Z 扣 5 跳秒换算=22:17:19.428824 UT，互证一致 0.18 ms）；δ=+0.429 s：lc 全表 5 行 time 不动、mjd:=T0+time 整体平移（本源无 keV 行）。【定位】旧 ra/dec=160.7/27.9（GCN 33793 舍入值）→FERMIGBRST 目录值 ra=160.72 dec=+27.86、error_radius=7.54 deg（同一 GBM 地面定位的高精度全值；目录晚于通告且逐日更新）；置信水平来源未标注（原文仅称 statistical uncertainty，系统误差另含于 HEALPix 天图）→pos_error_confidence 留空。无更高优先级定位可用：无光学对应体证认（GCN 33812 两次历元复测 no source showed a photometric evolution consistent with a GRB afterglow，明确含 GCN 33801 所列 5 个 ZTF 候选；TNS 2026-12-18 查 AT 2023ilp/2023ilq 均未分类）、无 Swift/XRT 观测。【分类】sub_tag=sgrb 取触发仪器官方表述「likely SHORT GRB」（GCN 33793，以来源分类为准；GRB230511D 同款先例）；物理量并列备查：t90=4.8±1.24 s、t50=1.41±0.69 s（均 50–300 keV，FERMIGBRST）——t90>2 s 与短暴分类存在张力（t50<2 s、t90/t50≈3.4 近似短暴伴延展发射形态），如维护者认为构成实质冲突可改留空（PR 待决①）；fluence=6.21e-07±5.34e-08 erg/cm²（10–1000 keV）、peak_flux=5.04±1.14 ph/cm²/s（64 ms）、Epeak=77.4±10.6 keV（BAND，obs frame，FERMIGBRST）。【别名】「GRB 230513A」为 GCN 33793/33801/33812 原文用名；「GRB230513929」「GRB 230513.929」「bn230513929」为 FERMIGBRST 官方目录 name_alt（external/fermi_gbm 快照，trigger 705709044）。【红移】无测量（GBM-only、无宿主证认、无专属文献）。【测光检索（2026-12-18）】仓内 gcn/archive 全文检索命中 3 篇（33793 仅触发通告；33801 含 5 个 ZTF/P48 候选探测、已入库；33812 无新测光，仅 29 h/77 h 两历元复测与无余辉演化结论）；external/rssgrbag 0 命中、external/grbsn_webtool 无本源条目；GCN 站检索同 3 篇；ADS/SciX API 无凭据 HTTP 401（登记 audit/unverified.tsv search-limited）、Web 检索未发现本暴专属研究论文；TNS 候选均未分类→无可用新增测光，补 0 行。lc 5 行逐行核对与 GCN 33801 表一致（星等/误差/波段/告警时刻）；mag_system=AB 按 ZTF 标准 AB 口径推定（Masci+2019 PASP 131, 018003，doi:10.1088/1538-3873/aae8ac）；Gext_corr=n：GCN 33801 全文无银消改正声明（2026-12-18 全文检索）；候选未证认→5 行均 discard=y（GRB150404A/GRB161119A 先例）。",
+  "sub_tag": [
+    "sgrb"
+  ],
+  "pos_error_unit": "deg",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gbm_catalog_trigger_time",
+    "t0_note": "T0=FERMIGBRST trigger 705709044/bn230513929 trigger_time=2023-05-13T22:17:19.429Z（external/fermi_gbm 快照；GCN 33793 整秒 22:17:19 UT、触发号 705709044.428824 亚秒互证）。原 bot 值 2023-05-13T22:17:19Z（t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」）为整秒截断 → δ=+0.429 s，lc 全表 time 不动、mjd:=T0+time 平移",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [],
   "host_galaxy": null
