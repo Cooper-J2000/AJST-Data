@@ -1,26 +1,57 @@
 {
   "transient_id": "GRB070107",
-  "alias": [],
-  "ra": 159.422,
-  "dec": -53.202,
-  "T0": "2007-01-07T12:05:18Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "alias": [
+    "GRB 070107",
+    "BAT 255029",
+    "Swift 255029"
+  ],
+  "ra": 159.40198,
+  "dec": -53.21321,
+  "T0": "2007-01-07T12:05:18.316420Z",
+  "T0_ref": "Swift/BAT 官方目录（trigger 255029）trigger_time=2007-01-07T12:05:18.316420Z（external/swift_bat summary_general_info/summary_general.txt 全值；external/swift_grb 同值互证）；GCN 5999/6001 通告 12:05:18 UT 整秒一致",
+  "T0_offset": -12.31642,
+  "T0_offset_ref": "GCN 6016（Suzaku WAM 于 12:05:06 UT(=T0) 触发本源，早于 BAT 自动触发 12.316420 s；通告仅整秒精度）+ GCN 6001（BAT mask-weighted 光变自 ~T-32 s 起上升、爆发始于 BAT 进 FOV 之前）；按 §3.2 取负值，纯元数据不改光变时间轴",
   "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": 66.0,
-  "pos_ref": "GCN 6001",
+  "pos_error": 1.4,
+  "pos_ref": "UKSSDC Swift-XRT enhanced（external/swift_xrt_live 快照 2026-07-21：RA=159.40198 Dec=-53.21321 Err90=1.4″）；方法论文 Goad+2007 （A&A 476, 1401，Table 1 GRB 070107 = 10:37:36.49,-53:12:47.5 ±1.6″）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。审核 2026-12-18，Rusty-Harpoon@Zcode(A)，PR #1943。T0：原 2007-01-07T12:05:18Z（GCN 5999 整秒）改为触发仪器官方目录亚秒值 2007-01-07T12:05:18.316420Z（external/swift_bat summary_general_info trigger 255029 行 Trig_time_UTC 全值；external/swift_grb 同值互证；δ=+0.316420 s），全表 time 不动、mjd:=新T0+time 整体平移；X 射线 keV 行只动 mjd、source 恒空。bot ETL 时标家族排查：swift_bat 目录 2007-01-07 当日触发仅本源（trigger 255029），T0 非同日他事件触发时刻（最近邻 GRB070103 于 01-03，相距约 3.64 d，无已知家族偏移模式）。T0_offset=-12.316420 s：GCN 6016 Suzaku WAM 于 12:05:06 UT 触发本源，早于 BAT 自动触发 12.316420 s（WAM 通告仅整秒精度 ±0.5 s）；GCN 6001 BAT mask-weighted 光变自 ~T-32 s 起上升、爆发始于 BAT 进 FOV 之前（swift_bat 目录 T100_start=-20.508 s 备查，且该目录 GRBlist_incomplete_burst_durations 标记起始截断，真实起点未定）；按 §3.2 记负偏移，纯元数据不改光变时间轴（跨仪器触发差先例 GRB170607A）。定位链：BAT 板载 159.408,-53.208 3′ 90%（GCN 5999）→ BAT 地面 159.422,-53.202 66″ 90%（GCN 6001，原库值留查）→ XRT 初位 10″ 90%（GCN 6000）→ XRT 精化 159.4016,-53.2131 3.7″ 90%（GCN 6003）→ UVOT 天测增强 159.40198,-53.21321 1.4″ 90%（本库取值；UKSSDC Swift-XRT enhanced 在线目录 external/swift_xrt_live 快照 2026-07-21，晚于各通告；方法论文 Goad+2007 A&A 476, 1401 Table 1 本源=10:37:36.49,-53:12:47.5 即 159.402042,-53.213194 ±1.6″，与快照值差 ≈0.15″；该文 2008 勘误 A&A 492, 873 在线版 DataDome 反爬未取到全文，本库未从论文取值故不涉）。UVOT 光学候选体 GCN 6002=10:37:36.35,-53:12:47.5（159.401458,-53.213194，~1″ 1σ；距本取值 1.1″；GCN 6003 称距 XRT 精化位 0.4″）备查；GCN 级对应体位可否按 §3.1① 采纳见 PR 待决①。红移无任何测量（swift_xrt_live z=N/A；swift_bat GRBlist_redshift_BAT 无本源；MPE Greiner 无 z）。sub_tag=lgrb 按 Swift/BAT 官方目录 t90=370.3±45.6 s（15-350 keV，external/swift_bat，Lien+2016 在线版）判 lgrb；备查 external/swift_grb t90=333.76 s、uvot_grb T90=347.3 s、GCN 6016 Suzaku WAM 原文称 The long GRB 070107；GCN 6001 因爆发起始截断未给 T90、目录 GRBlist_incomplete_burst_durations 有标记，t90 应视为下限级但远超 2 s、无碍分类。其余 prompt 备查：fluence 下限 5.2±0.3e-6 erg/cm2（15-150 keV，GCN 6001 原文明示 lower limit，爆发起始截断所致）；WAM fluence 1.57±0.13e-5 erg/cm2（100-1000 keV）、时长约 92 s（GCN 6016）。UVOT 测光版本裁决（§3.4）：GCN 6002 首报 White ~19.5（183 s 起、~4σ、无误差、未扣近旁 V=15.9 星）→ GCN 6006 UVOT 团队正式表 9 历元（扣除亮星孔径贡献、给误差与显著性，White FC TSTART=181 Exp=98 与 GCN 5999 一致）——同一曝光采纳正式表并档入库；GCN 6006 原文声明未做银消改正。Roming+2017 UVOTGRB 目录（MAST HLSP）2026-12-18 实查：noc-db.fits 0 行（本源无质量受控的 NOC 共加点）；image-event-3db.fits 本源 342 行（V42/WHITE11/UVM246/UVW165/U82/B40/UVW256，T+166–815525 s）为 3″ 孔径混合测光，65% CROWDED_FLAG=T（与 V=15.9 星混合，White FC 行 18.27±0.36 对 GCN 6006 扣星后 19.5±0.3），晚历元点多由恒星主导（如 T+220544 s U=18.10±0.35 9.3σ crowded=T；grb-cat PEAK V=16.0±0.29 于 T+244560 s 亦为恒星伪峰）——均不入库，逐条统计见 PR 待决②。alias 证据：GRB 070107=GCN 5999 subject/eventId 原文用名；BAT 255029=external/swift_bat name_alt；Swift 255029=external/swift_grb name_alt。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20077530",
+      "title": "An online repository of Swift/XRT light curves",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Goad+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20078436",
+      "title": "Accurate early positions for Swift GRBs: enhancing X-ray positions with UVOT astrometry",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
