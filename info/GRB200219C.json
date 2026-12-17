@@ -1,12 +1,14 @@
 {
   "transient_id": "GRB200219C",
   "alias": [
-    "GRB 200219998"
+    "GRB 200219C",
+    "GRB 200219998",
+    "bn200219998"
   ],
-  "ra": 262.6700134277344,
-  "dec": 10.449999809265137,
-  "T0": "2020-02-19T23:57:15.330000Z",
-  "T0_ref": null,
+  "ra": 262.50899,
+  "dec": 10.53933,
+  "T0": "2020-02-19T23:57:10.333Z",
+  "T0_ref": "FERMIGBRST trigger_time=2020-02-19T23:57:10.333Z（bn200219998，trigger 603849435.33311；external/fermi_gbm 快照）；GCN 27155 原文 23:57:10.33 UT、GCN 27151 T0=23:57:10.3 UT 同锚",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -14,17 +16,38 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 27151",
+  "pos_error": 2.1,
+  "pos_ref": "GCN 27157",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)",
+  "comment": "审核 Rusty-Harpoon@Zcode(A) 2026-12-18。(1) 身份与同日暴消歧：本源=Fermi/GBM trigger 603849435.33311（bn200219998），2020-02-19T23:57:10.33 UT 触发（GCN 27145/27155）；Fermi-LAT 高能探测（GCN 27151：>100 MeV 光子流量 2.2±0.8e-6 ph/cm2/s（0-1500 s）、最高光子 1.17 GeV @ +344.6 s；2FLGC 快照 ext_emission_max_ene=1200 MeV @ 344.62 s）。同日另有两起独立事件与一次 GW 警报，均已消歧：GRB 200219A=Swift/BAT 957271（07:36:49.14 UT）+Fermi/GBM bn200219317；GRB 200219B=Fermi/GBM bn200219413（09:54:14.7 UT）；GW S200219ac 与 GBM 事件未确证成协（GCN 27144）。(2) T0 机制：bot 旧值 2020-02-19T23:57:15.330000Z 系 Fermi MET 603849435.33311 自 2001-01-01 纪元直译漏扣 5 闰秒之 +5.000 s 伪值（Issue #67 家族，同 GRB200412B 实锤）；按触发仪器目录改锚 FERMIGBRST trigger_time=2020-02-19T23:57:10.333Z（naive 直译 23:57:15.333110 − 5 闰秒 = 23:57:10.333110，与 GCN 27155 原文 23:57:10.33 UT 一致）；external/fermi_lat 快照 trigger_time=2020-02-19T23:57:09.999Z 与其自身 trigger_met=603849435.33（=GBM MET 同锚）不自洽（差 −0.334 s），疑目录 MET→UTC 翻译算法伪值，弃用（同快照 GRB 200219A 行同款，见 PR 待决③）；Konus-Wind 触发 23:57:09.162（GCN 27228）、CALET/CGBM 触发 23:57:10.630（GCN 27163）为各航天器自身触发时刻，与 GBM 锚差 <1 s，不构成 T0_offset。T0 改动 δ=−4.997 s：全表 6 行（无 X 射线行）mjd 保来源绝对时刻、time=mjd−T0 重算（保 mjd、平移 time，§3.8）。(3) 定位：改判 Swift-XRT enhanced 位 RA=262.50899 Dec=+10.53933（2.1 arcsec radius, 90% confidence；XRT-UVOT alignment/USNO-B1，GCN 27157；external/swiftgrbba 快照 xrt_ra/xrt_dec 同值互证）；旧值 262.6700134277344/+10.449999809265137（2FLGC/Fermi-LAT 地面位 error_radius=0.24 deg=90%，bot float32 残渣）留档备查；光学对应体位（GCN 27162，±0.3 arcsec）与 VLA 射电位（GCN 27298，±0.011 arcsec）均为 GCN 级、非已发表文献，按定位优先级未越过 ② 级 enhanced 位，记录备查。(4) 分类：GBM T90=21.6324±0.729732 s（FERMIGBRST，50-300 keV）按目录 t90 应判 lgrb；GCN 27145 likely LONG、GCN 27163/27228 称 long；但 Chang+2024（ApJS 275, 9，DOI 10.3847/1538-4365/ad7eaf）将本源列入 36 个 SEE（short GRB with extended emission）样本（ME 0-9 s + EE 9-28 s）——分类来源冲突，lgrb 留空待决（PR 待决①）；GBM 参数备查：fluence=(1.74636±0.00799308)e-05 erg/cm2（10-1000 keV）、Epeak=203.27±6.58 keV（CPL，bcat）、GCN 27155 Band Epeak=181±12 keV、1 s 峰光子流量 24.8±0.4 ph/cm2/s（T0+3.7 s 起）。(5) alias 证据：GCN 27145 原文用名「GRB 200219998」（trigger 603849435.33311 / 200219998）；GRB 200219C 为 GCN 27151/27155 subject 原文用名；bn200219998 为 FERMIGBRST trigger_name（external/fermi_gbm 快照 name_alt）。(6) 宿主：PanSTARRS 暗弱延展源 r=22.70±0.15 @ 17:30:02.21 +10:32:22.69（GCN 27161）为宿主候选，与 XRT enhanced/光学/VLA 位置一致；无光谱红移与正式文献确认，host_galaxy 不建立、候选留档。(7) 测光检索（2026-12-18）：仓内 gcn/archive 全文检索 200219 命中 54 篇，其中本源相关 14 篇（27145/27151/27152/27155/27156/27157/27161/27162/27163/27166/27180/27228/27298/30949）全部通读；external/rssgrbag 0 行、grbsn_webtool 0 事件、mpe_greiner/swiftgrbba/uvot_grb 仅目录参数无测光；外部：无 ADS/SciX API token（search-limited，audit/unverified.tsv 已登记 * 行），arXiv API 直连失败（响应 0 字节），Web 引擎 3 轮检索命中 Chang+2024（SEE 样本，无测光表）、Insight-HXMT 首个 GRB 目录（blind 检测，无测光表）、Blazek 格拉纳达学位论文（OAJ 确认=GCN 27166 同源数据）；结论：无已发表测光表，GCN 测光共 6 条全部入库（5 条改锚/修正 + 补录 GCN 27166 OAJ r' 1 条）；Swift/XRT tiled 发现 X 射线余辉（GCN 27157/27180），X 射线数据暂不处理。bot 导入链路：Fermi LAT 2FLGC（Ajello+2019）光变导入新建。",
   "sub_tag": [
     "Fermi-LAT"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
+  "articles": [
+    {
+      "name": "Chang+2024",
+      "url": "https://doi.org/10.3847/1538-4365/ad7eaf",
+      "title": "The Thermal Emission in Short Gamma-Ray Bursts with Extended Emission Observed by Fermi/GBM",
+      "bibtex": "@ARTICLE{2024ApJS..275....9C,\n       author = {Chang, Xue-Zhao and L{\\\"u}, Hou-Jun and Yang, Xing and {Chen}, Jia-Ming and {Liang}, En-Wei},\n        title = {The Thermal Emission in Short Gamma-Ray Bursts with Extended Emission Observed by Fermi/GBM},\n      journal = {The Astrophysical Journal Supplement Series},\n         year = 2024,\n       volume = {275},\n       number = {1},\n        pages = {9},\n         month = {November},\n          doi = {10.3847/1538-4365/ad7eaf}\n}\n",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Ajello+2019",
+      "url": "https://arxiv.org/abs/1906.11403",
+      "title": "A Decade of Gamma-Ray Bursts Observed by Fermi-LAT: The Second GRB Catalog",
+      "bibtex": "@ARTICLE{2019ApJ...878...52A,\n       author = {Ajello, M. and others},\n        title = {A Decade of Gamma-Ray Bursts Observed by Fermi-LAT: The Second GRB Catalog},\n      journal = {The Astrophysical Journal},\n         year = 2019,\n       volume = {878},\n        pages = {52},\n          doi = {10.3847/1538-4357/ab1d4e},\n       eprint = {1906.11403}\n}\n",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
