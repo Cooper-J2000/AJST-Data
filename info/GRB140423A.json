@@ -1,27 +1,33 @@
 {
   "transient_id": "GRB140423A",
-  "alias": [],
-  "ra": 197.291667,
-  "dec": 49.816667,
-  "T0": "2014-04-23T08:32:38.540000Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "alias": [
+    "GRB 140423A",
+    "BAT 596901",
+    "GRB140423356",
+    "GRB 140423.356",
+    "bn140423356"
+  ],
+  "ra": 197.28544,
+  "dec": 49.84152,
+  "T0": "2014-04-23T08:31:53.262020Z",
+  "T0_ref": "Swift/BAT 触发仪器官方目录 external/swift_bat（trigger 596901，trigger_time=2014-04-23T08:31:53.262020Z）；GCN 16142 报 08:31:53 UT 整秒一致；Li+2020（ApJ 900,176，正文明示 T0=BAT trigger）、UKSSDC Burst Analyser 产品、Konus GCN 16213（记 T0(BAT)）均以 BAT 触发为历元。旧值 2014-04-23T08:32:38.540000Z 为 bot 按 Fermi/GBM 通告所取整秒锚（GCN 16152：08:32:38.54 UT；GBM 官方目录 external/fermi_gbm=08:32:38.541，备查）——双触发矛盾按提示词 §3.2/§3.8 有 Swift 取 Swift（GRB130427A/GRB210731A 先例）",
+  "T0_offset": -50.832,
+  "T0_offset_ref": "external/swift_bat summary_burst_durations：T90_start=−50.832 s（触发仪器目录自测爆发起点）；GCN 16161（BAT mask-weighted light curve \"starting ~T-50 sec\"）；GCN 16213（Konus-Wind：\"started at ~T0(BAT)-46 s\"）——辐射起点早于 BAT 自动触发，典型负偏移（提示词 §3.2）；纯元数据，不改写光变时间轴",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 3.26,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 1.4,
+  "pos_ref": "GCN 16155（Swift-XRT enhanced position，1.4 arcsec radius, 90% confidence）",
+  "redshift_type": "spec",
+  "redshift_ref": "Tanvir et al., GCN 16150（Gemini-N/GMOS 吸收线 Lyα,SiII,OI,CII,SiIV,CIV 共同红移 z=3.26）；Li+2020 引同一值",
+  "comment": "【2026-12-18 审核 Rusty-Harpoon@Zcode(A)，claim PR #1979】身份：GRB 140423A = Swift/BAT trigger 596901（GCN 16142，08:31:53 UT，首发现通告） = Fermi/GBM trigger 419934761/140423356（GCN 16152，08:32:38.54 UT，晚 BAT 45.28 s） = Konus-Wind waiting mode（GCN 16213）；IPN/MPE 备查。T0：旧值 08:32:38.540Z（bot 按 GBM 通告整秒锚）→ 新值取触发仪器 Swift/BAT 官方目录亚秒值 08:31:53.262020Z（external/swift_bat；GCN 16142 整秒一致；仓内 BA 行源既定约定），δ=T0_new−T0_old=−45.277980 s；T0_offset=−50.832 s 记爆发起点早于 BAT 自动触发（external/swift_bat T90_start；GCN 16161 ~T−50 s；GCN 16213 ~T0(BAT)−46 s）。时间轴（PR 改 T0，全表 mjd=T0+time 自洽，tools/check_t0_timebase.py 阻断级）：① 88 行 UKSSDC BA 10keV 行 time 本以 BAT 触发为纪元（逐值对 burst_analyser/00596901 xrt qdp 核对 88/88 一致）——保 time、重算 mjd（只动 mjd 列，9 位小数；source 恒空）；② 39 行 UVOT BA 行同理（uvot qdp 逐值核对 39/39；m=−2.5lg(F_Jy/3631) 精确成立→AB，旧标 Vega 系误标已改）；③ 144 行 Li+2020 表 1 行（原 reference=Dainotti2024;arXiv2008.02445）逐值核对 VoR 表 1 144/144 一致——time 本为 BAT 历元 mid 值，保 time、重算 mjd；④ 64 行 GCN 原发行：28 行 mjd 本为来源真 UTC（保 mjd、平移 time）、36 行原 mjd 误取曝光起点或杂散值（两列同改原文中点：UVOT 16157 七行、P60 16153 一行、pODI 16165 三行、pODI 16175 两行、NOT 16169 三行、UVOT 16147 一行、RATIR 16170/16174 十二行、Mondy/Tien Shan/AS-32 七行）——保真值行平移 time、起点/杂散行两列同改曝光中点；⑤ 64 行 Dainotti MRT 转引行：8 行独有测量回改 GCN 出处（其中 ROTSE 16145、MITSuME-Okayama 16160 g′/Rc 共 3 行系两列同改原文中点），56 行确证转引重复 discard=y（56 行中被 Li+2020 表 1 VoR 取代的含 GCN 同测量早版），逐行 comment 注明重复对象与失真机制（MRT 时间锚家族性失真：把已给中点再加半曝 MITSuME +3870/+3780 s、HCT 日期错 +1 天、NIC 小时值取整、16176 采纳原文自相矛盾的 T0+=44700 列、pODI 16165 取起点非中点；16175 两行 MRT 值恰为中点整秒舍入，不属此族）。定位（§3.1 优先级②）：旧值 ra=197.291667,dec=49.816667（bot 按 MPE 目录 BAT onboard 圆整值，13h09m10s +49°49′，无误差字段）留此备查；新值取 Swift-XRT enhanced 位 RA,Dec=197.28544,+49.84152（GCN 16155，1.4″ radius，90% confidence→pos_error_confidence=90 照录口径）；备查：UVOT 精化位 197.28558,+49.84150（0.48″ 90%，GCN 16157）、ISON 发现位 13 09 08.50 +49 50 29.4（~1″，GCN 16143）、ROTSE 位 13:09:08.08 +49:50:26.5（GCN 16145）、BAT ground 位 197.276,49.838（1′ 90%，GCN 16161）；Li+2020 未给光学对应体新天测位。红移：z=3.26 光谱型（Gemini-N/GMOS 吸收线，GCN 16150 Tanvir et al.；Li+2020 引同值），redshift_type=spec。sub_tag=lgrb：GCN 16213 原文 \"The long GRB 140423A\"；GBM 目录 t90=95.2332±11.5854 s （external/fermi_gbm，50-300 keV）与 BAT t90=134.1±23.1 s（15-350 keV）均 ≫2 s，一致。alias：GRB 140423A（GCN 16142 起各通告原文用名）、BAT 596901（external/swift_bat name_alt，GCN 16142 \"trigger=596901\"）、GRB140423356/GRB 140423.356/bn140423356 系 GCN 16152 原文用名（\"trigger 419934761 / 140423356\"）及 external/fermi_gbm 目录 name_alt（官方 GBM 目录别名）。测光普查（2026-12-18）：仓内 gcn/archive 全文检索 \"140423A/596901/419934761\" 命中 39 文件（宽松子串 \"140423\" 口径 40）：本暴通告 35 篇（GCN 16142–16318）＋真误命中 2 篇（16171=DG CVn、16451=GRB 140623A，正文实际提及 GRB 140423A）＋createdOn 毫秒时间戳子串假命中 3 篇（28231=GRB 200808A、29550=GRB 210222B、42115=GRB 251005C，createdOn 含 596901/140423 子串，正文均无引用；39 口径含 28231/42115，宽松口径再加 29550），本暴 35 篇中 25 篇含光学测光/上限，全部已入库或逐行处置（弃用理由见各行 comment）；external/rssgrbag、external/grbsn_webtool 无该源记录；external/swiftgrbba/uvot_grb 供 BA 产品互证；文献侧 Li+2020（ApJ 900,176，VoR 已下载通读）表 1 为该暴唯一已发表光学测光汇编（144 行逐值核对入库，检索 SciX/WebSearch 无其他含测光论文——Tsvetkova+2021/Guidorzi+2024/Minaev+2020 仅为 PROM 目录/统计引用）；本 PR 新增 0 行、弃用 70 行、修订 241 行（X 射线 88 行仅 mjd 随 T0 重算）。已发现并留证的 MRT/bot 系统性问题：① T0 错取 GBM 通告锚（本源）；② GCN 原发行 mjd 误取曝光起点（pODI 16165/16175、NOT 16169、Mondy 16247、Tien Shan 16318、UVOT 16147）；③ MRT 把已给中点再加半曝（MITSuME 16173/16176）；④ MRT HCT 日期错 +1 天（16272）；⑤ MRT 采纳 GCN 16176 自相矛盾的 T0+=44700 s 列（与 MID-UT 差 18.7 h）；⑥ bot 把 ROTSE 探测 14.2 误标 upperlimit=y、把 USNO/Lupton/GSC 定标行标成 Vega/AB；⑦ MRT Kanata J 误差 0.3（GCN 原文 0.2）。均逐行 comment 留证，PR 正文汇总。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -84,7 +90,12 @@
         "v": 0.114
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [
     {
