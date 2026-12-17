@@ -1,12 +1,15 @@
 {
   "transient_id": "GRB140518A",
-  "alias": [],
-  "ra": 227.229167,
-  "dec": 42.4,
-  "T0": "2014-05-18T09:17:46Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "alias": [
+    "GRB 140518A",
+    "BAT 599287"
+  ],
+  "ra": 227.25249,
+  "dec": 42.41821,
+  "T0": "2014-05-18T09:17:46.630720Z",
+  "T0_ref": "external/swift_bat normalized.jsonl（trigger 599287）trigger_time=2014-05-18T09:17:46.630720Z；GCN 16298/16306 整秒 09:17:46 UT 一致",
+  "T0_offset": -3.98,
+  "T0_offset_ref": "external/swift_bat summary_general_info/summary_burst_durations.txt（trigger 599287）T100_start=-3.980 s",
   "Trigger_Instrument": "Swift/BAT",
   "redshift": 4.707,
   "tag": [
@@ -14,14 +17,14 @@
   ],
   "pos_error": 1.5,
   "pos_ref": "GCN 16305",
-  "redshift_type": null,
-  "redshift_ref": "GCN 16301",
-  "comment": null,
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 16301；Littlejohns+2015（MNRAS 449, 2919）表2 同值确证",
+  "comment": "定位（2026-12-18 审核，PR #1972）：旧值 ra=227.229167 dec=42.4 系 bot 转录的舍入 Swift-XRT 位（15h08m55s +42°24′，external/mpe_greiner 同值、误差 3″），与 pos_ref=GCN 16305 声明的 enhanced 位不符；改 XRT enhanced RA,Dec=227.25249,+42.41821（GCN 16305，1.5″ radius、90% confidence → pos_error_confidence=90）；KAIT 光学对应体（GCN 16299，15:09:00.62 +42:25:05.9，~1″，USNO B1.0 定标）位于其内互证；暂无已发表文献给出更高精度对应体天测位（Littlejohns+2015 表2 不含逐源坐标）。T0 亚秒对表（2026-12-18）：旧整秒 2014-05-18T09:17:46Z（GCN 16298）→ 直接取触发仪器目录 external/swift_bat normalized.jsonl trigger_time=2014-05-18T09:17:46.630720Z（trigger 599287；external/konus_wind 同事件 09:17:46.631Z 互证），δ=+0.630720 s，lc 全表 mjd:=新T0+time 整体平移（time 与其余列不动；70 行 10keV 行同样只动 mjd、source 恒空；该快照 MET 列 422097478.656 较 UTC 值系统性偏 +12.03 s，同 GRB140614B 快照 +12.14 s 缺陷家族，以 UTC 值为权威）。T0_offset=-3.980 s：external/swift_bat summary_general_info/summary_burst_durations.txt（trigger 599287）T100_start=-3.980 s（触发前已有辐射，取负；纯元数据，不改写光变时间轴）；GCN 16306「The first main pulse starts at ~T-4 s」一致；Konus 目录 t0_T100_start=-4.632 s（Tsvetkova+2021）并列备查。t90=60.524±2.482 s（external/swift_bat，15-350 keV；GCN 16306 通告值 60.5±2.4 s 一致）→ 按目录 t90 判 lgrb；Minaev+2020 分类 type II 同向。红移 z=4.707：Gemini-N/GMOS 吸收谱（GCN 16301，DLA + S II/Si II/Si II*/O I/O I*/Si IV/C II/C IV/Fe II/Al II 精细结构线共同红移判定为 GRB 红移），Littlejohns+2015 表2 同值确证 → spec。alias 证据：「GRB 140518A」← GCN 16298 原文用名；「BAT 599287」← GCN 16298/16306 原文 trigger=599287、external/swift_bat name_alt。注意 Fermi/GBM 触发 GRB140518709（bn140518709，2014-05-18T17:00:43.425Z，RA 244.04 Dec -77.86，external/fermi_gbm）系同日另一事件（别名日分数直译伪形），非本源别名，不收。测光检索（2026-12-18）：仓内 gcn/archive 全文命中 10 篇（GCN 16298-16309，逐篇读毕）；external/rssgrbag / grbsn_webtool / wang2022 / liang2023 / guidorzi2025 / heasarc_grbcat 无记录；external/swiftgrbba、swift_bat、konus_wind 仅目录级参数（UVOT 上限值与 GCN 16303 同值）；arXiv 元数据检索 0 篇；SciX/ADS API 无 token 401（search-limited，未据此下「无文献」结论）；Semantic Scholar 限流 429。文献增补：Littlejohns+2015 表3 RATIR 首夜堆叠 6 行；GCN 16299 KAIT coadd R~19.0、GCN 16304 GORT Ic=16.8 两行漏收补录；本 PR 净增 8 行（249→257，X 射线 70 行仅 mjd 随 T0 平移）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -79,7 +82,12 @@
         "v": 10.605221657613457
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [
     {
@@ -102,6 +110,13 @@
       "source": "bot",
       "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
       "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2015MNRAS.449.2919L,\n       author = {{O. M. Littlejohns} and {N. R. Butler} and {A. Cucchiara} and {A. M. Watson} and {O. D. Fox} and {W. H. Lee} and {A. S. Kutyrev} and {M. G. Richer} and {C. R. Klein} and {J. X. Prochaska} and {J. S. Bloom} and {E. Troja} and {E. Ramirez-Ruiz} and {J. A. de Diego} and {L. Georgiev} and {J. Gonz{\\'a}lez} and {C. G. Rom{\\'a}n-Z{\\'u}{\\~n}iga} and {N. Gehrels} and {H. Moseley}},\n        title = {A detailed study of the optical attenuation of gamma-ray bursts in the Swift era},\n      journal = {\\mnras},\n         year = 2015,\n        month = may,\n       volume = 449,\n        pages = {2919},\n          doi = {10.1093/mnras/stv479},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2015MNRAS.449.2919L/abstract},\n      adsnote = {Accepted Article},\n       eprint = {1412.6530},\n archivePrefix = {arXiv},\n primaryClass = {astro-ph.HE}\n}",
+      "name": "Littlejohns+2015",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A detailed study of the optical attenuation of gamma-ray bursts in the Swift era",
+      "url": "https://doi.org/10.1093/mnras/stv479"
     }
   ],
   "host_galaxy": null

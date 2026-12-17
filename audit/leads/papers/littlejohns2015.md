@@ -88,3 +88,15 @@ RATIR（1.5m Harold L. Johnson Telescope, OAN-SPM）对 Swift GRB 的光学消�
 - 对有 RATIR GCN 快报的源（如 GRB140614B），表 3 的增量判据是 ③（正式文献引用）＋①
   （发表版与快报差 ~0.01–0.03 mag，重新定标、非纯转引）——不属「汇总表转引 GCN」豁免类；
 - 原卡「Table 4 过门槛」判读对 v1/v2 编号下的 **Table 3** 继续成立。
+
+## 2026-12-18 更新（Rusty-Harpoon@Zcode(A)，PR #1972，GRB140518A 审核）
+
+- 源级卡 `audit/leads/GRB140518A.md` 已采纳并删除：表 3（tab:first_night_phot）本暴行
+  r 20.52±0.32 / i 19.00±0.08 / Z 18.60±0.06 / Y 18.20±0.05 / J 18.12±0.04 / H 17.80±0.03
+  六行已入库（arXiv v2 ms.tex 实读 + v2 PDF 逐值核对，VoR 403 已登记 unverified.tsv #1972）。
+- 堆叠历元：按 GRB140614B（PR #1814）同口径——窗口取 GCN 16302 首夜观测窗
+  2014/05 18.41–18.46 UTC（0.60–1.75 h 触发后，两种表述分钟级互差）→ mid=4118±2160 s；
+  表 2（tab:fast_sample）delay=36.3 min / duration=43 min 系首历元口径（caption: duration of
+  the first RATIR epoch），非堆叠全窗，行 comment 留档。
+- 同暴 GCN 16302 快报堆叠行（r 20.50±0.04 等 6 行）按 §3.4 判定被发表版再定标取代 → discard=y；
+  同日 Dainotti2024;Nissim 逐次 139 行（grbLC/140518A_mag.txt）逐值核对无误，与堆叠行并存不合并。
