@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB180913A",
-  "alias": [],
+  "alias": [
+    "GRB 180913A",
+    "GRB180913783",
+    "GRB 180913.783",
+    "bn180913783"
+  ],
   "ra": 350.85,
   "dec": 44.37,
-  "T0": "2018-09-14T03:06:00Z",
-  "T0_ref": null,
+  "T0": "2018-09-13T18:48:07.540Z",
+  "T0_ref": "external/fermi_gbm（HEASARC FERMIGBRST，2026-12-18 读取仓内快照）trigger_time=2018-09-13T18:48:07.540Z（bn180913783，MJD 58374.783420604）；GCN 23324 原文「beginning at 3:06 UT on 2018 September 14 (8:18 hours after the burst trigger time)」反算触发=2018-09-13T18:48 UT 互证；GCN 所报整数 trigger 号 558557292＝触发 MET（自 2001-01-01 纪元扣 5 闰秒=18:48:07.540 UTC，与目录逐位一致）；旧库 T0=2018-09-14T03:06:00Z（bot 误锚 GCN 23324 的 ZTF 观测起点，备查）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -12,22 +17,35 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 6.73,
+  "pos_ref": "external/fermi_gbm（HEASARC FERMIGBRST，2026-12-18 读取仓内快照）GBM 自动定位 error_radius=6.73 deg（ra=350.85、dec=44.37 同该目录条目 bn180913783；ZTF/KPED/LCO 搜索未发现对应体、Swift 未触发→无更高优先级定位，维持触发仪器目录位）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "身份：Fermi/GBM trigger 558557292（GCN 23324 原文「the short GRB 180913A (trigger 558557292) detected by the Gamma-Ray Burst Monitor (GBM) on the Fermi satellite」）；仓内 external/fermi_gbm（HEASARC FERMIGBRST，2026-12-18 读取）条目 bn180913783 trigger_time=MJD 58374.783420604=2018-09-13T18:48:07.540Z、ra=350.85、dec=44.37、t90=0.768±0.143108 s（50–300 keV）与本条一致，身份互证。T0（2026-12-18 改正）：旧库 T0=2018-09-14T03:06:00Z 系 bot ETL 误取 GCN 23324 的 ZTF 观测窗口起点（原文「beginning at 3:06 UT on 2018 September 14 (8:18 hours after the burst trigger time)」自证 03:06 UT 为观测起点——Issue #84「观测窗口起点当 T0」家族；旧 extra_data 标记 t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」同样失真，原值备查），改正为触发时刻 2018-09-13T18:48:07.540Z——取触发仪器官方目录亚秒值（FERMIGBRST trigger_time，§3.2/§3.8 目录亚秒优先口径）；GCN 只报整数 trigger 号 558557292＝触发 MET（558557292.540 s 按 2001-01-01 纪元扣 5 闰秒=18:48:07.540 UTC，与目录逐位一致）；δ=T0_new−T0_old=−29872.46 s，lc 全表 6 行 time 相应平移、mjd（来源绝对时刻）不动；本源 lc 无 band 为能量串的 X 射线行，不涉 §3.8 时间轴二选一。定位（2026-12-18）：ZTF/KPED/LCO 搜索未发现对应体（GCN 23324；Ahumada+2022）、无 X 射线增强位（Swift 未触发；external/swift_bat、swift_grb、swiftgrbba、swift_xrt_live、uvot_grb、mpe_greiner 均无该源）→维持触发仪器 GBM 目录位 ra=350.85、dec=44.37，补 pos_error=6.73 deg（FERMIGBRST error_radius，来源未标注置信水平→pos_error_confidence 留空）。分类 sub_tag=sgrb：external/fermi_gbm 目录 t90=0.768±0.143108 s（50–300 keV）按目录 t90 判 sgrb；VoR Ahumada+2022 Table 1 独立同判（T90=0.8±0.1 s、P_SGRB=0.99；其 Ep=508±90 keV 转引自 GBM 目录）。alias 出处：GRB 180913A（GCN 23324 原文用名，subject/eventId 同）；GRB180913783、GRB 180913.783、bn180913783（external/fermi_gbm name_alt，HEASARC FERMIGBRST 目录名；伪形豁免依据＝同段 GCN 23324 原文用名+目录背书）。红移：无对应体、无宿主、无谱线索→null。宿主：未发现→host_galaxy 留空。测光复核（2026-12-18，原 6 行全部溯源 GCN 23324 逐值一致）：全表随 T0 平移 time（+29872.46 s）；Sept 15 两行 g/r 取值按原文「g > 21.9 and g > 22.1」笔误解读（第二个 g 为 r，见行注与 PR）；该两行归属矛盾按 VoR Ahumada+2022 §4.5/Table 3 归本源保留（PR 待决①）；LCO 两行原文只给日期→改窗口中点口径 mjd=58384.5、time_err=43200 s（旧库 mjd=58384.0 与 time=766440 s 差 360 s 不自洽，已修）；mag_system 全表留空（原文未声明）；Gext_corr 全表=n（GCN 23324 全文无银消改正声明，检索依据见 PR 说明；派生列全空）；VoR Table 3 战役级「r >22.2」中位限与 GCN 逐夜值相容、不另立行。测光检索留证（2026-12-18）：仓内 gcn/archive 46198 篇全文检索「180913」「180913B」「558557292」仅命中 GCN 23324 一篇（已入库数值之唯一出处）；external/rssgrbag、external/grbsn_webtool 均无该源（0 行）；external/konus_wind、fermi_lat、swift_bat、swift_grb、swiftgrbba、uvot_grb、mpe_greiner、heasarc_grbcat 均无该事件（GBM 独触发、无 IPN 通告）；arXiv API 全字段检索「GRB 180913A」「180913A」0 命中（2026-12-18）；WebSearch 补充检索确认唯一专文=Ahumada+2022（ApJ 932, 40，VoR PDF 已实读；候选体 ZTF18abvzfgy 经 LDT 谱判 SN Ic z=0.04 排除）；TNS：无对应体发现记录→无 TNS 条目。结论：除 GCN 23324 与 Ahumada+2022 外无其他可用测光，行数 6→6（行内修订，无新增）。",
   "sub_tag": [
     "sgrb"
   ],
-  "pos_error_unit": "arcsec",
+  "pos_error_unit": "deg",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "fermigbrst_trigger_time",
+    "t0_note": "T0=触发仪器官方目录 trigger_time 亚秒值 2018-09-13T18:48:07.540Z；旧标记 meta_trigger 的 T0=2018-09-14T03:06:00Z 实为 GCN 23324 ZTF 观测起点，已改正（原值备查于 comment）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Ahumada+2022",
+      "url": "https://doi.org/10.3847/1538-4357/ac6c29",
+      "title": "In Search of Short Gamma-Ray Burst Optical Counterparts with the Zwicky Transient Facility",
+      "bibtex": "@ARTICLE{2022ApJ...932...40A,\n       author = {{Ahumada}, Tom{\\'a}s and {Anand}, Shreya and {Coughlin}, Michael W. and {Andreoni}, Igor and {Kool}, Erik C. and {Kumar}, Harsh and {Reusch}, Simeon and {Sagu{\\'e}s-Carracedo}, Ana and {Stein}, Robert and {Cenko}, S. Bradley and {Kasliwal}, Mansi M. and {Singer}, Leo P. and {Dunwoody}, Rachel and {Mangan}, Joseph and {Bhalerao}, Varun and {Bulla}, Mattia and {Burns}, Eric and {Graham}, Matthew J. and {Kaplan}, David L. and {Perley}, Daniel and {Almualla}, Mouza and {Bloom}, Joshua S. and {Cunningham}, Virginia and {De}, Kishalay and {Gatkine}, Pradip and {Ho}, Anna Y. Q. and {Karambelkar}, Viraj and {Kong}, Albert K. H. and {Yao}, Yuhan and {Anupama}, G. C. and {Barway}, Sudhanshu and {Ghosh}, Shaon and {Itoh}, Ryosuke and {McBreen}, Sheila and {Bellm}, Eric C. and {Fremling}, Christoffer and {Laher}, Russ R. and {Mahabal}, Ashish A. and {Riddle}, Reed and {Rosnet}, Philippe and {Rusholme}, Ben and {Smith}, Roger and {Sollerman}, Jesper and {Bissaldi}, Elisabetta and {Fletcher}, Corinne and {Hamburg}, Rachel and {Mailyan}, Bagrat and {Malacaria}, Christian and {Roberts}, Oliver},\n        title = \"{In Search of Short Gamma-Ray Burst Optical Counterparts with the Zwicky Transient Facility}\",\n      journal = {\\apj},\n         year = 2022,\n        month = jun,\n       volume = {932},\n          eid = {40},\n        pages = {40},\n          doi = {10.3847/1538-4357/ac6c29},\narchivePrefix = {arXiv},\n       eprint = {2203.11787}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
