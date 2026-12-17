@@ -17,6 +17,7 @@
 """
 import csv
 import json
+import math
 import os
 import re
 import sys
@@ -50,6 +51,10 @@ TIME_UNIT_FACTOR = {'s': 1.0, 'sec': 1.0, 'm': 60.0, 'min': 60.0,
                     'h': 3600.0, 'hour': 3600.0, 'd': 86400.0, 'day': 86400.0}
 MJD_OFFSET = 40587.0          # datetime.timestamp()/86400 → MJD
 MJD_CONSIST_TOL_S = 1.0       # 与三层验收 L3 不变量同一容差
+GRB_ALIAS_RE = re.compile(r'^\s*GRB\s*\d{6}[A-Z]?\s*$', re.IGNORECASE)
+HIGH_ENERGY_INSTRUMENT_RE = re.compile(
+    r'fermi|swift|konus|integral|agile|hete|batse|suzaku|nustar|hxmt|maxi|astrosat|gbm|bat',
+    re.IGNORECASE)
 # 数值列（非空时必须能被 float() 解析）：库侧 lightcurves 的这些列都是数值型，
 # 行里写 '~15'、'>21'、'15±0.2' 这类原文写法会在 ETL 的 INSERT 时报错，并让整批
 # 同步回滚（2026-10-31 维护者裁定）。近似/批注写法放 comment，数值列只写数字。
@@ -60,7 +65,7 @@ LC_NUM_COLS = ('time', 'time_err', 'mjd', 'flux_density', 'flux_density_err',
 LC_NUM_COL_IDX = tuple((c, LC_HEADER.index(c)) for c in LC_NUM_COLS)
 # flux_density_unit 的合法取值（SCHEMA.md §3 表格 + §3.1 的 X 射线 Jy；库列 NOT NULL，
 # 空值会让 ETL 整批回滚）。Jy 是库内 X 射线行的事实标准（142k 行），SCHEMA §3 表格原先漏列。
-LC_UNITS = ('mJy', 'uJy', 'Jy', 'cgs', 'magnitude')
+LC_UNITS = ('mJy', 'uJy', 'nJy', 'Jy', 'cgs', 'magnitude')
 UNIT_COL = LC_HEADER.index('flux_density_unit')
 
 # audit/leads/：多目标文献线索卡（人工维护，不参与审核状态机；契约见 audit/leads/README.md）
@@ -79,6 +84,22 @@ LEAD_KEYS = ('source_id', 'status', 'paper', 'pr', 'helper', 'date')
 PAPER_KEYS = ('paper_key', 'paper', 'date', 'helper', 'sources', 'out_of_repo')
 LEAD_STATUS = {'extracted', 'mention-only'}
 LEAD_KEY_RE = re.compile(r'^\s*[-*]?\s*([A-Za-z_]+)\s*[:：]\s*(.+?)\s*$')
+
+
+def orphan_semantic_flags(d):
+    """Return cross-field orphan-afterglow combinations that require human review."""
+    if 'orphan-afterglow' not in (d.get('tag') or []):
+        return []
+    flags = []
+    if any(isinstance(a, str) and GRB_ALIAS_RE.match(a) for a in (d.get('alias') or [])):
+        flags.append('GRB 形别名')
+    instrument = d.get('Trigger_Instrument')
+    if isinstance(instrument, str) and HIGH_ENERGY_INSTRUMENT_RE.search(instrument):
+        flags.append(f'高能/后随仪器 {instrument}')
+    ed = d.get('extra_data') if isinstance(d.get('extra_data'), dict) else {}
+    if ed.get('t0_basis') == 'meta_trigger':
+        flags.append('t0_basis=meta_trigger')
+    return flags
 
 
 def t0_to_mjd(iso):
@@ -174,7 +195,7 @@ def warn(msg):
 
 
 def _is_num(v):
-    return isinstance(v, (int, float)) and not isinstance(v, bool)
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
 
 
 def check_info(path):
@@ -335,7 +356,8 @@ def check_lc(path, band_keys, t0_by_id=None):
             n_bad_width += 1
             continue
         try:
-            float(row[TIME_COL])
+            if not math.isfinite(float(row[TIME_COL])):
+                raise ValueError('non-finite time')
         except ValueError:
             n_bad_time += 1
         # mjd ↔ T0+time 自洽（《数据审核提示词》§3.2 / SCHEMA.md §3；警告级、按文件聚合）
@@ -385,7 +407,8 @@ def check_lc(path, band_keys, t0_by_id=None):
             if not v or col == 'time':      # time 的数值性已在上面单独检查（警告级）
                 continue
             try:
-                float(v)
+                if not math.isfinite(float(v)):
+                    raise ValueError('non-finite value')
             except ValueError:
                 if col == 'flux_density':
                     n_bad_flux_val += 1
@@ -395,7 +418,7 @@ def check_lc(path, band_keys, t0_by_id=None):
                     n_bad_num += 1
                     if len(bad_num_ex) < 3:
                         bad_num_ex.append(f'行{i}({col}={v!r})')
-        # flux_density_unit 是 NOT NULL 列（SCHEMA.md §3 必填，取值 mJy/uJy/Jy/cgs/magnitude）：
+        # flux_density_unit 是 NOT NULL 列（SCHEMA.md §3 必填，取值 mJy/uJy/nJy/Jy/cgs/magnitude）：
         # 空值会让 ETL 写库时抛 NotNullViolation 并让整批同步回滚（2026-11-01 实测 GRB241209A
         # 两行 GOTO 上限漏填 unit 导致 54 源整批回滚）。有 flux_density 就必须有合法 unit。
         if row[FLUX_COL].strip():
@@ -429,7 +452,7 @@ def check_lc(path, band_keys, t0_by_id=None):
     if n_bad_unit:
         err(f'{name}: {n_bad_unit} 行 flux_density_unit 缺失或不在允许值内 —— 库侧 '
             f'lightcurves.flux_density_unit 是 NOT NULL 列（SCHEMA.md §3 必填：'
-            f'mJy/uJy/Jy/cgs/magnitude），空值会让 ETL 写库时报错并使整批同步回滚'
+            f'mJy/uJy/nJy/Jy/cgs/magnitude），空值会让 ETL 写库时报错并使整批同步回滚'
             f'｜示例：' + '；'.join(bad_unit_ex))
     if n_bad_num:
         warn(f'{name}: {n_bad_num} 行数值列写了非数字 —— 其余数值列（time_err、mjd、误差列、'
@@ -770,6 +793,7 @@ def main():
     t0_by_id = {}
     reviewed_ids = set()
     auditors = set()
+    orphan_reviews = []
     for f in info_files:
         p = os.path.join(info_dir, f)
         check_info(p)
@@ -778,6 +802,9 @@ def main():
             with open(p, encoding='utf-8') as fh:
                 d = json.load(fh)
             t0_by_id[sid] = d.get('T0')
+            flags = orphan_semantic_flags(d)
+            if flags:
+                orphan_reviews.append(f'{sid}（{"、".join(flags)}）')
             audit = (d.get('extra_data') or {}).get('audit') or {}
             if isinstance(audit, dict) and audit.get('auditor'):
                 auditors.add(str(audit['auditor']))
@@ -839,6 +866,11 @@ def main():
         warn(f'tag/sub_tag 越出受控词表：{len(tagvocab_bad)} 项（例：{", ".join(tagvocab_bad[:3])} …）'
              f'——只能用 tags.json 里的 name；表格占位符（`--`、`UB^` 之类）一律留空，'
              f'否则 ETL 会把它们注册成垃圾 tag（见 AGENTS.md 2026-11-04 条）')
+
+    if orphan_reviews:
+        warn(f'orphan-afterglow 跨字段语义复核：{len(orphan_reviews)} 源（{"；".join(orphan_reviews)}）——'
+             f'标签窄义为无已接受成协高能触发；grb+orphan 本身可表示独立发现后成协，'
+             f'以上组合须回原始证据人工裁决，不得自动互斥或删标签')
 
     if gcn_articles:
         warn(f'articles 含 GCN 通告：{len(gcn_articles)} 条（例：{", ".join(gcn_articles[:3])} …）——'

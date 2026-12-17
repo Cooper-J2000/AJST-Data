@@ -16,7 +16,7 @@
 5. PR 正文按 `.github/PULL_REQUEST_TEMPLATE.md` 填（对应提示词 §5 七要素）；
 6. **[硬要求] 开 PR 之前必须 `git fetch origin main && git pull --rebase origin main`**：本 PR 的 head
    必须包含当前 base，且**必须包含 base 上最近一次改动契约文件（`SCHEMA.md` / `数据审核提示词.md` /
-   `tools/validate.py`）的提交**。CI 的 `check_branch_freshness.py --strict` 会拦：契约基线过期
+   `tools/validate.py` / `tools/check_photometry_semantics.py`）的提交**。CI 的 `check_branch_freshness.py --strict` 会拦：契约基线过期
    （分支不含那次提交）或落后 base > 400 个提交 → **红**，红着不能合。修法只有一条：rebase 后重推
    （2026-11-14 维护者裁定；背景：11-14 批次 10 个 PR 用 v2.39 的 25 列表头、135 行 `Gext_corr=y`
    旧语义，全是「基线早于契约定版」的机械缺陷，只能二次打回）。
@@ -41,14 +41,20 @@
 4. **X 射线行（`band` 为能量串，如 `10keV`）不改、不删、不新增、不参与去重**（§3.3 / §3.4 / §7）。
 5. **一源一 PR**（CI 的 `check_pr_scope.py` 会拦：一个 PR 只能碰一个 `info/lc` 源）。**唯一放行形态是跨源迁行**（提示词 §3.6）：一个源带 `info/<id>.json` 承载审核结论，其余源只出现 `lc/<id>.csv`；两个源都改 `info` 仍违规。旧的「§3.7 源级处置也要拆成两个 PR」说法已作废，迁行本身跨源、无法拆开。不动别人的源、不动 `spectra/` `tmplibrary/` `external/` `tools/`；不手改 `audit/state.tsv`；
    库外新源用 `new-source` Issue，不擅自新建 `info/<id>.json`。
-6. **提交前 `python3 tools/validate.py` 必须 0 错误**（含新增的「每行 `flux_density` 非空」ERROR）；`--strict` 的告警看「相对基线是否新增」，
+6. **提交前 `python3 tools/validate.py` 必须 0 错误**（含新增的「每行 `flux_density` 非空」ERROR）；PR 另受 `tools/check_photometry_semantics.py --strict` 增量语义守卫约束（不可区分行、非正上限）；`--strict` 的告警看「相对基线是否新增」，
    不要用退出码当唯一判据（main 上本来就有历史告警）。
 7. **分支基线必须跟得上契约**（2026-11-14 起 CI 阻断，`tools/check_branch_freshness.py --strict`）：
    开 PR 前、每次推之前 `git pull --rebase origin main`。判据是「head 是否包含 base 上最近一次改
-   `SCHEMA.md` / `数据审核提示词.md` / `tools/validate.py` 的提交」＋「落后 > 400 提交」。
+   `SCHEMA.md` / `数据审核提示词.md` / `tools/validate.py` / `tools/check_photometry_semantics.py` 的提交」＋「落后 > 400 提交」。
    拿旧契约写数据（25 列表头、`Gext_corr=y` 旧语义、`catalog_data` 键）一律红，不要指望维护者替你 rebase。
 
 ## 最近更新（外部 agent 请注意版本）
+
+- **2026-12-17**：`flux_density_unit` 新增 `nJy`（`1 nJy = 1e-6 mJy`），24 列不变；数值列支持科学计数法，但必须是完整有限数值，`NaN` / `Infinity` 非法。前端小流量与误差改为三位有效数字自适应显示，不改存储精度。
+
+- **2026-12-17**：`orphan-afterglow` 固定为「无已接受成协高能触发」的窄义；独立发现后成协的历史写 `comment`，不与 orphan 标签混用。校验器对 orphan + GRB 形别名 / 高能或后随仪器 / `meta_trigger` 给聚合警告，必须回原始证据人工裁决，不设置 `grb + orphan` 硬互斥。后随仪器不得冒充触发设备；改 T0 时保持 MJD 不变并重算 time。
+
+- **2026-12-17**：保持 24 列契约不变，新增版本裁决与限值语义：同观测的 GCN→VoR 修订只留一个默认有效版，早期版置 `discard=y` 留证，不得无依据写“不同管线”；`upperlimit=y` 的 `flux_density` 必须是正的权威限值，ATLAS 非显著强制测光按官方 `3×duJy` 存 3σ 上限、原测量留 `comment`，30 s 曝光起点统一加 15 s。PR 新增 `tools/check_photometry_semantics.py` 阻断不可区分行与非正上限，历史存量不批量判红。详见提示词 §3.3/§3.4 与 SCHEMA §3/§5。
 
 - **2026-12-14**：**补录类 PR 允许轻量正文**（提示词 §5 第 4b 项、PR 模板首行例外条款）：对已 reviewed 源的同源增量、≤3 行、不动 `T0`/定位/红移/分类/`alias` 时，标题写 `data: 补录 <源ID> …`、正文首节 `Close #<Issue>`，用六节轻量结构（改动清单 / 原文→库内值对照 / 时间锚算式 / 去重说明 / 判据实录 / 出处取件方式）替代七要素，并以「原文→库内值逐格对照表」替代独立子代理核查；涉及 `T0`/定位/分类/多源时仍按 §6 强制子代理核查。本批 #1851–#1854 为首例。
 

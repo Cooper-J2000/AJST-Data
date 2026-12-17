@@ -15,6 +15,12 @@ jobs:
           python-version: '3.x'
       - name: Validate data files
         run: python3 tools/validate.py
+      # 阻断级守卫：只判本 PR 新增的不可区分行与非正上限；历史存量不批量判红。
+      - name: Photometry semantic guard (new rows only)
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+          python3 tools/check_photometry_semantics.py --base "origin/${{ github.base_ref }}" --head HEAD --strict
       # 警告级守卫：PR 改到维护者自留源（audit/reserved.tsv）只打 ::warning:: 注解，永不失败。
       - name: Reserved-source guard (warning only, never fails)
         if: github.event_name == 'pull_request'
@@ -25,7 +31,8 @@ jobs:
       # 背景：2026-11-14 批次的 #911–#922 用 v2.39 的 25 列表头（v2.40 已撤销）、#913/#918/#919
       # 沿用 `Gext_corr=y` 旧语义，全是「分支基线早于契约定版」的机械缺陷（科学内容本身没问题），
       # 只能靠维护者二次打回；另一个维度是「基于三周前 main」（当时 18 个 PR 基于 10-24）。
-      # 判据：① head 不含 base 上最近一次改 SCHEMA.md / 数据审核提示词.md / tools/validate.py 的提交
+      # 判据：① head 不含 base 上最近一次改 SCHEMA.md / 数据审核提示词.md / tools/validate.py /
+      #       tools/check_photometry_semantics.py 的提交
       #       → 契约漂移，红；② 落后 > 400 提交 → 红。400 对应「两三周前」，批次合并后的几百落后不拦。
       # 修法唯一：`git pull --rebase origin main` 后重推。
       - name: Branch freshness vs base (contract baseline + behind count)

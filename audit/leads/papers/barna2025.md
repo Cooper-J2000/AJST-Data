@@ -4,7 +4,7 @@
 - paper: Barna T., Fremling C., Ahumada T. et al. 2025, PASP 137, 084105, "IIb or not IIb: A Catalog of ZTF Kilonova Imposters", DOI 10.1088/1538-3873/adf578（arXiv:2506.15900，OA；VoR HTML 与官方数据仓库 github.com/tylerbarna/IIb-or-not-IIIb 均于 2026-12-03 实取核对）
 - date: 2026-12-03
 - helper: Rusty-Harpoon@Zcode(A)
-- sources: AT2019esf, AT2019kyw, AT2019van, AT2020bdh, AT2020bot, AT2023fhn, AT2023hkw, GRB170817A, GRB201103B, SN2018bcc, SN2018ghd, SN2018gjx, SN2019deh, SN2019ehk, SN2019qav, SN2019rsq, SN2019rta, SN2020ano, SN2020ikq, SN2020jji, SN2020jmb, SN2020rsc, SN2020vyv, SN2020xlt, ZTF20aajnksq, ZTF20abtxwfx, ZTF21aaeyldq, ZTF21aagwbjr, ZTF21aahifke, ZTF22aaajecp, ZTF22aabjpxh, ZTF22acaruqr, ZTF23aabmzlp, ZTF23aaoohpy
+- sources: AT2019esf, AT2019kyw, AT2019van, AT2020bdh, AT2020bot, AT2023fhn, AT2023hkw, GRB170817A, GRB201103B, SN2018bcc, SN2018ghd, SN2018gjx, SN2019deh, SN2019ehk, SN2019qav, SN2019rsq, SN2019rta, SN2020ano, SN2020ikq, SN2020jji, SN2020jmb, SN2020rsc, SN2020vyv, SN2020xlt, ZTF20aajnksq, ZTF20abtxwfx, ZTF21aaeyldq, GRB210204A, ZTF21aahifke, ZTF22aaajecp, ZTF22aabjpxh, ZTF22acaruqr, ZTF23aabmzlp, ZTF23aaoohpy
 
 ## 为什么是文献级卡
 
@@ -34,7 +34,7 @@ ZTF 6 年（2018–2024）千新星冒充者（Kilonova Imposters）样本研究
 | SN2020vyv | ZTF20acigusw | 表 1＋仓库 7 行 | 无 | mention-only | 库内待审零测光源，需与 Ho+2023 表 4 核对去重 |
 | SN2020xlt | ZTF20aclfmwn | 表 1＋仓库 21 行 | 无 | mention-only | 已审源但仅 3 行 TNS（Ho+2023 表 4 尚待补），仓库 21 行为潜在真增量 |
 | SN2018bcc / SN2018gjx / AT2019esf / AT2019kyw / SN2019qav / SN2020ikq / SN2020jmb | ZTF18aakuewf 等 | 6–118 行 | 无 | mention-only | 多已审并收录 Ho+2023 表 4 或专文光变；仓库 ZTF 警报点与强迫测光须仔细去重 |
-| GRB170817A / GRB201103B / ZTF20aajnksq / ZTF20abtxwfx / ZTF21aaeyldq / ZTF21aagwbjr / ZTF21aahifke / ZTF22aaajecp / ZTF22aabjpxh / ZTF22acaruqr / ZTF23aabmzlp / ZTF23aaoohpy | AT2017gfo / ZTF* | 1–35 行 | 无 | mention-only | 多已有 GRB/余辉专文或 ZTFReST 光变，仓库可作新文献引用及漏点核查 |
+| GRB170817A / GRB201103B / ZTF20aajnksq / ZTF20abtxwfx / ZTF21aaeyldq / GRB210204A / ZTF21aahifke / ZTF22aaajecp / ZTF22aabjpxh / ZTF22acaruqr / ZTF23aabmzlp / ZTF23aaoohpy | AT2017gfo / ZTF* | 1–35 行 | 无 | mention-only | 多已有 GRB/余辉专文或 ZTFReST 光变，仓库可作新文献引用及漏点核查 |
 
 ## 增量门槛判读
 

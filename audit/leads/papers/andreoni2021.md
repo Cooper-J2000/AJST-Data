@@ -4,7 +4,7 @@
 - paper: Andreoni et al. 2021, ApJ 918, 63（DOI 10.3847/1538-4357/ac0bc7；arXiv:2104.06352——本卡依据 arXiv v1 PDF 实取通读，2026-10-31；VoR 被 IOP/Radware 整站反爬拦截未通读，见 audit/unverified.tsv）
 - date: 2026-10-31
 - helper: Rusty-Harpoon@zcode（审核 ZTF21aaeyldq 时通读）
-- sources: ZTF20aajnksq, GRB201103B, ZTF21aahifke, ZTF21aagwbjr
+- sources: ZTF20aajnksq, GRB201103B, ZTF21aahifke, GRB210204A
 - out_of_repo: ZTF21aapkbav（new-source Issue #692）
 
 ## 为什么是文献级卡
@@ -13,14 +13,14 @@
 
 ## 涉及源一览
 
-> `status` 全部 `mention-only`（本卡只做索引，未提取任何行的数值；表 3–7 的测光行数未逐行清点）。
+> 除 GRB210204A 已于 2026-12-17 完成 Table 6 逐值复核并标为 `extracted` 外，其余 `status` 均为 `mention-only`（本卡只做索引，未提取任何行的数值）。
 
 | 源 | 表号 | 源级卡 | status | 增量判读 |
 |---|---|---|---|---|
 | ZTF20aajnksq（AT2020blt） | 表 3（Forced PSF photometry，P48+ZTF） | 无（该源已 reviewed，PR 内未见引用本表；wa1kmoon@zcode 审核用的是 Ho+2020 表 1） | mention-only | 强制测光 vs Ho+2020 表 1 是否有增量，接手者自行比对 |
 | ZTF20acozryr（AT2020yxz） | 表 4（Forced PSF photometry，P48+ZTF）；表 2 分类行（GRB 201103B，衰减 0.75/0.78 mag/d） | 无（表 4 全部 45 行已由 GRB201103B 审核 PR #1168 逐值核对收录，勿再重复取值） | mention-only | 过条件 1（ZTF 巡天测光非 GCN 所载）；该源已 tag=grb/lgrb |
 | ZTF21aahifke（AT2021clk） | 表 5（Forced PSF photometry，P48+ZTF、GIT、LCO 1-m Sinistro）；表 2 分类行（Unknown，衰减 0.96 mag/d） | 无 | mention-only | 过条件 1 |
-| ZTF21aagwbjr（AT2021buv） | 表 6（Forced PSF photometry，P48+ZTF）；表 2 分类行（GRB 210204A，r 衰减 2.34 mag/d） | 无 | mention-only | 过条件 1；该源已 tag=grb |
+| GRB210204A（ZTF21aagwbjr/AT2021buv） | 表 6（Forced PSF photometry，P48+ZTF）；表 2 分类行（GRB 210204A，r 衰减 2.34 mag/d） | 无（Table 6 已于 2026-12-17 逐值复核） | extracted | 29 行原始记录已入库；同值行补直接出处，6 条 Kumar 转引旧版置 discard 留证 |
 
 ## 增量门槛判读
 

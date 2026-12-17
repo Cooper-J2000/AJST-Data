@@ -52,7 +52,7 @@
 | `pos_error_unit` | string | 默认 `"arcsec"` | 定位误差单位 |
 | `pos_ref` | string\|null | `null` | 定位引用 |
 | `comment` | string\|null | `null` | 备注 |
-| `tag` | string[] | `[]` | 主标签（如 `grb`、`sn`；受控词表见 `tags.json`） |
+| `tag` | string[] | `[]` | 主标签（如 `grb`、`sn`；受控词表见 `tags.json`）。`orphan-afterglow` 采用窄义：无已接受成协的高能触发；光学独立发现后确认成协的历史写 `comment`，不与该标签混用 |
 | `sub_tag` | string[] | `[]` | 副标签（如 `lgrb`、`snii`） |
 | `extra_data` | object\|null | `null` | 自由扩展字段（入库来源、抓取标记等），不做 schema 约束；其中 `params` 子键为规格统一物理量（`{"<key>": {"v","err","src"}}` 平铺结构，键注册表在代码仓库 `backend/params_registry.json`），其余子键自由扩展不变。**`catalog_data` 与 `derived` 两个键已于 v2.37（2026-11-04）全库删除，禁止再写回**（见 §2.1a） |
 | `articles` | object[] | `[]` | 研究文章，见 §2.1 |
@@ -127,12 +127,12 @@
 | `time_unit` | str | 是 | `s`/`sec`、`m`/`min`、`h`/`hour`、`d`/`day` |
 | `mjd` | float | 否 | 权威绝对时间（T0 + time 换算；T0 为空时为空）；**换算时计算并保留 7 位小数**（见 §1 顶部说明）；若直接来自来源则按来源精度写。**2026-11-03 起 CI 阻断级**：同一 PR 改了 `T0` 时，全部行的 `mjd` 必须与 `T0 + time` 自洽（容差 1 s），见《数据审核提示词》§3.8 与 `tools/check_t0_timebase.py` |
 | `band` | str | 是 | 波段标识，见 §3.1（`filters.json` 键，或频率 / 能量串） |
-| `flux_density` | float | 是 | 原始流量密度值（或星等值）。**2026-10-29 起由 `validate.py` 以 ERROR 强制**：上限行的限度、探测行的测量值都必须写进本列，数值只写在 `comment` 里同样算违规；**2026-10-31 起同时强制「必须是纯数字」**：`~15`、`>21`、`15±0.2` 这类原文写法会让 ETL 写库时报错并使整批同步回滚，近似/上限语义写进 `comment` 与 `upperlimit` |
+| `flux_density` | float | 是 | 原始流量密度值（或星等值）。**2026-10-29 起由 `validate.py` 以 ERROR 强制**：上限行的限度、探测行的测量值都必须写进本列，数值只写在 `comment` 里同样算违规；**2026-10-31 起同时强制「必须是纯数字」**：`~15`、`>21`、`15±0.2` 这类原文写法会让 ETL 写库时报错并使整批同步回滚，近似/上限语义写进 `comment` 与 `upperlimit`。`upperlimit=y` 时本列是**权威限值且必须为正**，不得直接填带符号的非显著强制测光；原测量值与误差可留 `comment` 备查 |
 | `flux_density_err` | float | 否 | 原始误差（1σ） |
-| `flux_density_unit` | str | 是 | `mJy`、`uJy`、`Jy`、`cgs`(erg/cm²/s/Hz)、`magnitude`（`Jy` 为 X 射线/射电行常用，见 §3.1） |
+| `flux_density_unit` | str | 是 | `mJy`、`uJy`、`nJy`、`Jy`、`cgs`(erg/cm²/s/Hz)、`magnitude`（`1 nJy = 1e-6 mJy`；`Jy` 为 X 射线/射电行常用，见 §3.1） |
 | `mag_system` | str | 条件必填 | `AB`/`Vega`；`flux_density_unit=magnitude` 时必填；**原文未声明星等系统时留空**并在 `comment` 注明（惯例可推定时须写明推定依据）。2026-10-12 修订 |
 | `Gext_corr` | str | 是 | `y`/`n`：该行**录入的权威数值**是否已做银河系消光改正（2026-11-06 维护者裁定，只标记录入值状态、与后续是否处理无关）。`y` = 原文/来源已改正——本库**永不**对该行计算任何消光改正，派生列必须全空，且必须在 `reference` 或 `comment` 留证（`tools/validate.py` 按 ERROR 强制）。`n` = 原文明确未改正，或全文检索确认没有改正声明——用户点击改正/行编辑/坐标或滤光片变动时引擎计算改正量并写入右侧派生列，**本列保持 `n` 不变**，检索依据写入 PR 说明或维护者报告。**新审核/修改行必须明确填 `y` 或 `n`，空值不得机械补 `n`**；无法确认时列待决，既有空值逐行复核，不做全库批量填充。v2.39 的 `extra_data` 行级守卫列已删除 |
-| `upperlimit` | str | 否 | `y`/`n`，是否上限（非探测），缺省 `n` |
+| `upperlimit` | str | 否 | `y`/`n`，是否上限（非探测），缺省 `n`。`y` 行的 `flux_density` 必须是正的权威限值；ATLAS 等非显著强制测光若采用 3σ 上限，按官方定义存 `3×duJy`，原始带符号通量及误差写 `comment`，不得把原始通量直接当限值 |
 | `Gext_Alambda` | float | 否 | 银河系消光量，由后端消光程序给出 |
 | `mag_Gextcor` | float | 否 | 消光改正后 AB 星等（Vega 先转 AB 再减 Aλ） |
 | `mag_Gextcor_err` | float | 否 | 改正后星等误差（1σ），等于原星等误差 |
@@ -150,7 +150,7 @@
 **数值列解析（2026-10-31 起由 `validate.py` 逐行检查）**：`time`、`time_err`、`mjd`、
 `flux_density`、`flux_density_err`、`mag_Gextcor`、`mag_Gextcor_err`、
 `flux_density_Gextcor`、`flux_density_Gextcor_err`、`Gext_Alambda`、`weights` 在库内都是
-数值型列，非空时必须能被 `float()` 解析：`flux_density` 违规记 **ERROR**（ETL 阻断，
+数值型列，非空时必须能被 `float()` 完整解析且为有限值（科学计数法如 `2.72225e-4` 合法，`NaN`/`Infinity` 非法）：`flux_density` 违规记 **ERROR**（ETL 阻断，
 见上表），其余列记 **WARN**。空值放行（`time_err`、`weights`、派生列等非必填列允许留空），
 但**写了内容就必须是纯数字**——`weights=n` 这类串列错位会在这里直接报 WARN（`flux_density_Gextcor_unit` 是字符串列，本检查兜不住，仍需按 `mJy`/空 的值域人工核）。
 
@@ -206,3 +206,6 @@ python3 tools/validate.py --strict   # 值域警告也算失败
     L3 不变量（`test_time_agrees_with_mjd_and_t0`）一致，把问题拦在 PR 阶段而不是入库之后。
 - GitHub Actions 会对每个 push / PR 自动运行同一脚本（`.github/workflows/validate.yml`），
   跑的是非 `--strict` 模式 —— 因此 band 越界会直接让 PR 变红。
+- PR 另跑 `tools/check_photometry_semantics.py --strict`：只阻断本 PR 新增的 24 列不可区分重复行、
+  以及新增/修改的非正上限；历史存量只作基线，不因该守卫批量判红。同历元/设备/文献的活跃行
+  同时含探测与上限时给出警告，要求按来源块完成版本裁决。

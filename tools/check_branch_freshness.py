@@ -8,7 +8,7 @@
 
 判据（硬闸只认这两条）：
   1. **契约漂移**：本 PR 的 head 若不包含 base 上最近一次改动「契约文件」的提交
-     （`SCHEMA.md` / `数据审核提示词.md` / `tools/validate.py`），即本分支基于旧契约 → 失败。
+     （`SCHEMA.md` / `数据审核提示词.md` / `tools/validate.py` / `tools/check_photometry_semantics.py`），即本分支基于旧契约 → 失败。
      这条不依赖提交数，直接对准真正的故障模式（契约改了、分支没跟上）。
   2. **落后提交数**：`behind > --max-behind`（默认 50）→ 失败；`0 < behind <= 50` → 只警告。
      目的不是消灭落后，而是拦住「基于三周前 main」那种（2026-11-14 有 18 个 PR 基于 10-24）。
@@ -37,7 +37,8 @@ MAX_LIST = 10
 # rebase 即转绿；真正的硬伤由「契约漂移」那条判据兜。
 DEFAULT_MAX_BEHIND = 400
 # 「契约文件」：改了它们就等于改了所有 PR 必须遵守的口径。
-CONTRACT_FILES = ('SCHEMA.md', '数据审核提示词.md', 'tools/validate.py')
+CONTRACT_FILES = ('SCHEMA.md', '数据审核提示词.md', 'tools/validate.py',
+                  'tools/check_photometry_semantics.py')
 API = 'https://api.github.com'
 
 
