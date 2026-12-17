@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB100725B",
-  "alias": [],
-  "ra": 290.029,
-  "dec": 76.955,
-  "T0": "2010-07-25T11:24:34Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 100725B",
+    "BAT 429969"
+  ],
+  "ra": 290.0332,
+  "dec": 76.95642,
+  "T0": "2010-07-25T11:24:34.494340Z",
+  "T0_ref": "Swift/BAT 触发仪器官方目录 swift_bat（trigger 429969，trigger_time=2010-07-25T11:24:34.494340Z，external/swift_bat 快照；external/swift_grb 快照同值；swiftgrbba 11:24:34.000、uvot_grb/GCN 10983 11:24:34 为整秒舍入）；按 §3.2 只差亚秒直接取目录亚秒值（PR #1499 GRB210905A/commit d8da5ea6 先例）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +15,23 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 1.5,
+  "pos_ref": "swift_xrt_live（Swift-XRT GRB Catalogue 在线版，Evans+2009 MNRAS 397, 1177；external/swift_xrt_live 快照 2026-07-21）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "【导入记录留底】由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)；原 bot T0=2010-07-25T11:24:34Z（整秒）、ra/dec=290.029/76.955（系 BAT 精化地面位）。\n【身份】GRB100725B＝Swift/BAT trigger 429969：GCN 10983（BAT 团队官方触发通告）原文「triggered and located GRB 100725B (trigger=429969)」（别名 GRB 100725B 之出处）；swift_bat 快照 name_alt「BAT 429969」（别名 BAT 429969 之出处）、swift_grb 快照 name_alt「Swift 429969」、swiftgrbba target_id=429969、uvot_grb TRIGTIME=301749874（=11:24:34 UT）同刻互证；同日 GRB 100725A＝trigger 429954（07:12:52 UT）为另一事件不相混（mpe_greiner 当日两条目分立）；audit/denied.tsv 无记录。GCN 10983 XRT 起测 11:25:52.4 UT＝触发后 77.9 s，证通告相对时刻锚定于亚秒真触发（整秒口径为 78.4 s）。\n【T0】2010-07-25T11:24:34.494340Z＝触发仪器官方目录 swift_bat trigger_time（trigger 429969；external/swift_grb 快照同值；swiftgrbba 11:24:34.000、uvot_grb/GCN 10983 11:24:34 为整秒舍入）；按 §3.2「只差亚秒的 T0 直接改进 T0」取目录亚秒值（维护者强制，PR #1499 GRB210905A/commit d8da5ea6 先例）。旧 bot 整秒值 2010-07-25T11:24:34Z，δ＝+0.494340 s：全表 372 行 mjd := T0+time 整体平移重算——X 射线 353 行只动 mjd 一列（source/comment 恒空，行数行序不变），19 个非 X 射线行同时按下行级时间锚修正并重算 mjd（见【逐行核对】）。T0_offset：无 >1 s 偏移证据，不写。\n【定位】ra=290.0332, dec=76.95642, pos_error=1.5″（swift_xrt_live＝Swift-XRT GRB Catalogue 在线版，Evans+2009 MNRAS 397,1177；external/swift_xrt_live 快照 2026-07-21，其 docs 明示全表误差为 90% 置信，pos_error_confidence=90 即据此）。备查并列：GCN 10986 增强位 290.03298/+76.95643（1.8″，90%）；swiftgrbba xrt 位 290.03337/76.95644（1.4″）、swift_grb 290.033375/76.956444（同源 UKSSDC/HEASARC 产品）；BAT 精化地面位 290.029/76.955（GCN 10993，1.2′，90% 含系统差）；BAT 星上位 290.026/+76.955（GCN 10983，3′）。原 bot 值 290.029/76.955 即 BAT 精化地面位（swiftgrbba ra/dec 同值），按 §3.1 定位优先级（本源无已发表光学对应体坐标）升级为 XRT 增强位，旧值留此备查。\n【分类】sub_tag=lgrb：t90=173.696±20.157 s（15-350 keV，external/swift_bat BAT 目录快照），按目录 t90 判 lgrb；并列：GCN 10993 T90(15-350 keV)=200±30 s（一致）、swift_grb 199.76 s 与 swiftgrbba 200.0 s（15-150 keV 口径）、uvot_grb 200.0 s（15-350 keV）——均远大于 2 s，分类无冲突。\n【红移】无实测红移：swift_xrt_live z=N/A，GCN 10 篇均未报 z，文献检索亦无光谱/测光红移。Deng+2023（ApJ 943,126 表 2）给 L–T–E 相关伪红移 zest=5.13（统计估计、非实测），redshift 维持 null，是否按 est 型入字段列 PR 待决①。\n【逐行核对】353 个 X 射线行（10keV＝UKSSDC Burst Analyser 10 keV 单色 Fν）不在审核范围，仅 mjd 随 T0 平移、source 恒空。19 个非 X 射线行全部溯源 GCN 10983/10984/10990/10997/11030/11149/11150 原文逐值核对：UVOT 8 行 time 由窗口起点改窗口中点、time_err=半跨（§3.8，GCN 10990 表给 T_start/T_stop/Exp）；补 bot 漏录的 u 波段全程 coadd 行 >20.2（T 300-6498 s；swiftgrbba「U>20.2」互证）；GCN 10983 快报 white FC ~19.6 与 GCN 10990 white(FC) >20.8 为同一曝光，被官方精化值取代置 discard（§3.4）；Faulkes 4 行 delta_T 为曝光起点（正文响应 104 s 与首行 delta_T=105 s 相合）→time=起点+半曝、time_err=半曝；MITSuME 3 行取表 MID-UT 锚（与 T0+0.13892 d 自洽；与正文起点+半曝矛盾差 1479 s 已如实行注）、time_err=T-EXP/2=3810 s；Maidanak t-t0=0.24295 d 与窗口 16:36:55-17:51:54 UT 中点自洽→time_err=半窗跨 2249.5 s；Mondy 改锚表值 0.31128 d=26894.592 s（bot 原值 25346 s 系窗口中点非表值）；TELMA 187×60 s coadd 原文只给 20:41 UT 单一时刻，按同团队 GCN 11301「started ... UT」起点报法取中点 38996 s、time_err=半跨 5610 s 覆盖两读。mag_system：UVOT=Vega（GCN 10990 引 Poole+2008 UVOT photometric system）；Faulkes/MITSuME/Maidanak/Mondy/TELMA 原文未声明→留空（各行注说明定标信息）。Gext_corr：UVOT=n（GCN 10990/10983 原文声明未做银消改正，E(B-V)=0.09 Schlegel+1998）；其余非 X 射线行=对应 GCN 全文检索无改正声明→n；X 射线行维持 n（银消改正物理上不适用）。\n【测光检索留证】检索（2026-12-18）：仓内 gcn/archive 46,198 篇全文检索命中 10 篇（10983/10984/10986/10990/10992/10993/10997/11030/11149/11150，全部通读；光学内容均为上限值）、external/rssgrbag 0 行、external/grbsn_webtool 无该事件、external/uvot_grb/swiftgrbba 仅目录级参数（swiftgrbba uvot_mag「White>21.4;B>20.5;U>20.2;UVW1>20.3;UVM2>20.1;UVW2>20.1」与 GCN 10990 coadd 行一致，并证 u coadd 行漏录）；OpenAlex 全文检索命中 24 条＝8 篇 GCN＋16 篇研究论文，逐条按题录甄别并实际抽查 Wang+2025（arXiv:2510.17323 HTML 全文，prompt 联合谱分析）与 Deng+2023（IOP 页，Table 2 伪红移 z_est=5.13），其余均为 X 射线耀发/瞬变辐射谱/目录/统计样本类（Jia+2016 ApJS 225,17、Yi+2015 ApJ 803,10、Peng+2014 ApJ 795,155、Chang+2021 ApJ 等），未发现含本源光学测光表或对应体坐标的文献；ADS/SciX API 无凭据实测 401（audit/unverified.tsv 已记 search-limited，不据此断言无文献）。结论：该源已发表光学数据仅 GCN 上限集；本次补 1 行（u coadd）＋修正 19 行。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
