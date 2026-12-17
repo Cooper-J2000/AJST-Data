@@ -1,12 +1,13 @@
 {
   "transient_id": "GRB220107B",
   "alias": [
-    "GRB 220107793"
+    "GRB220107793",
+    "GRB 220107.793"
   ],
-  "ra": 216.47000122070312,
-  "dec": 19.899999618530273,
-  "T0": "2022-01-07T19:01:38.520000Z",
-  "T0_ref": null,
+  "ra": 216.40672,
+  "dec": 20.17062,
+  "T0": "2022-01-07T19:01:33.520000Z",
+  "T0_ref": "GCN 31414（Fermi GBM：At 19:01:33.52 UT on 7 January 2022, triggered and located GRB 220107B, trigger 663274898 / 220107793）；external/fermi_gbm trigger_time=2022-01-07T19:01:33.520Z",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -14,17 +15,24 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 31409",
+  "pos_error": 2.7,
+  "pos_ref": "Swift-XRT enhanced（UKSSDC TILED_GRB00103 Source 1，UVOT astrometry；https://www.swift.ac.uk/xrt_products/TILED_GRB00103/Source1.php，取数 2026-12-18）；初报 GCN 31411",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)",
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-18）。(1) T0：原值 2022-01-07T19:01:38.520000Z 系 bot 由 2FLGC trigger_met=663274898.52 按 2001-01-01 纪元 naive 直译、漏扣 2001→2022 年间闰秒增量，恰 +5.000000 s（Issue #67 家族，同 GRB200412B 先例），改为触发时刻 2022-01-07T19:01:33.520000Z——依据 GCN 31414（Fermi GBM 团队官方通告：At 19:01:33.52 UT on 7 January 2022, triggered and located GRB 220107B, trigger 663274898 / 220107793）与 external/fermi_gbm（FERMIGBRST）trigger_time=2022-01-07T19:01:33.520Z；GCN 31409（Fermi LAT）同值 19:01:33.52 UT；Konus-Wind（GCN 31430）触发 T0=68494.81 s UT=19:01:34.810 为非触发仪器值、备查；2FLGC（external/fermi_lat）trigger_time=19:01:33.004 与其 trigger_met=663274898.52 自差 0.516 s 系目录换算口径差，备查。(2) 定位：原值 216.47000122070312/+19.899999618530273 为 2FLGC bot float32 坐标（2FLGC ra/dec=216.47/+19.90、error_radius=0.24 deg；LAT 地面位 GCN 31409 RA,Dec=216.5,+20.0 误差 0.22 deg 90%），旧值备查；改采 Swift-XRT enhanced 最终精化位 RA,Dec=216.40672,+20.17062，误差 2.7 arcsec（90%，UVOT astrometry enhanced，UKSSDC TILED_GRB00103 Source1，人工确认为余辉后冻结，取数 2026-12-18）；初报 GCN 31411=216.40652/+20.17064/3.4 arcsec(90%)，同一对应体随数据积累精化，取最终发表值。(3) 分类：lgrb 按目录 t90 判——t90=24.83±0.36 s（FERMIGBRST，50-300 keV，external/fermi_gbm）；GCN 31414 T90≈25 s（50-300 keV）；AstroSat CZTI GCN 31412 分类 long GRB（T90=19(+3−1) s，20-200 keV）；Konus GCN 31430 长时标 ~26.4 s；Fermi-LAT 副标签保留（GCN 31409 LAT 探测）。(4) alias：「GRB220107793」← GCN 31409/31414 原文用名「trigger 663274898 / 220107793」（GBM 触发名，external/fermi_gbm name_alt 同形）；「GRB 220107.793」← external/fermi_gbm name_alt 原文用名（FERMIGBRST 目录别名形态），MASTER GCN 31405 原文亦写作 GRB220107.79；删除 bot 无证据串伪形「GRB 220107793」（日期+触发序列空格拼接形，§3.10）。(5) 红移：无光谱/确证测光红移，redshift 留空；GCN 31417 报 Legacy Survey 候选宿主 14:25:37.66 +20:10:17.01（g~24.62、r~24.51、z~23.32，photo-z=1.13±0.23，位于 XRT 误差圈边缘），仅候选、不建 host_galaxy。(6) 测光检索（2026-12-18）：仓内 gcn/archive 全文检索（源名/触发号 663274898/220107793/220107.79/220107_T68494）命中 10 篇（GCN 31405/31407/31409/31411/31412/31414/31417/31418/31427/31430），其中含光学数值 3 篇——GCN 31418 MITSuME g/Rc/Ic 3 条（已在库）、GCN 31417 NEXT r/z 2 条（已在库）、GCN 31405 MASTER-Tavrida 误差框瓦片上限 14 条（其中 2 片瓦片覆盖 XRT 位：瓦片中心距 enhanced 位 dRA≤0.66 deg、dDec≤0.29 deg，MASTER II 单相机视场约 2×2 deg——MASTER-Net 官方站点口径「Twin telescopes with 8 square degrees FOV per one observatory」；其余 12 片 RA 偏移 ≥2.69 deg 或 Dec 偏移 ≥1.62 deg、超出视场，不入库）→ 补 2 行；external/rssgrbag 无 220107 记录、external/grbsn_webtool 无 220107 事件、uvot_grb/swift_bat/swift_grb 无本源触发（本源无 BAT 触发）；GCN 站事件页（gcn.nasa.gov/circulars/events/grb-220107b）与仓内一致 10 篇；OpenAlex（含 fulltext.search）命中 1 篇＝arXiv 2609.14411（Fermi GBM prompt 谱截止样本预印本，mention-only，未取数），arXiv API（GRB 220107B / GRB220107B / 220107793）0 篇，web 检索无专文；ADS/SciX API 无凭据未跑（audit/unverified.tsv 已登记 search-limited，不据此断言无文献）。Swift-XRT/Burst Analyser 有本源 X 射线数据（external/swiftgrbba 快照），X 射线行按契约暂不处理，本源 lc 无既有 keV 行。(7) mag_system/消光：MITSuME AB 为原文声明；NEXT 原文未声明系统、按 Pan-STARRS 定标惯例推定 AB（依据写行注）；MASTER 未声明、留空；三篇通告全文均无银消改正声明 → 各行 Gext_corr=n。(8) 导入史：由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)。",
   "sub_tag": [
+    "lgrb",
     "Fermi-LAT"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
