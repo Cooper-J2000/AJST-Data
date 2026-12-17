@@ -8,7 +8,7 @@
   "ra": 60.104,
   "dec": 56.48,
   "T0": "2019-10-25T18:42:09.10Z",
-  "T0_ref": "GCN 26081（subject=GRB 191025B；正文 A 为通告内部笔误，后续 GCN 26086/26089/26106 均为 B）",
+  "T0_ref": "GCN 26081（触发仪器 Insight-HXMT/HE 官方通告原文 T0=2019-10-25T18:42:09.10；subject=GRB 191025B，正文「GRB 191025A (trigger ID: HEB191025779)」为通告内部笔误，后续 GCN 26086/26089/26106 均为 B）；Song+2022（ApJS 260，DOI 10.3847/1538-4365/ac4d22）Table 3 同值 2019-10-25T18:42:09.10 互证（触发仪器团队已发表目录；external/ 各目录快照均无该触发：konus_wind 样本止于 2018、heasarc_grbcat 数据止于 2005-03-09（末行 GRB 050309）、fermi_gbm 未触发本源，故按①级通告原值并以 VoR 目录对表）；备查：GCN 26086 IPN「at about 67329 s UT (18:42:09)」同秒；GCN 26089 Konus 触发 T0=67331.034 s UT（18:42:11.034）为 Konus 自身触发时刻（+1.934 s 触发链路延迟，非本库 T0）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Insight-HXMT/HE",
@@ -20,7 +20,7 @@
   "pos_ref": "GCN 26086（IPN 3σ error box 中心；误差盒非圆形，pos_error 留空）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "真实 Insight-HXMT/HE 事件 trigger HEB191025779，INTEGRAL/SPI-ACS trigger 8394；GCN 26081 T90=0.145 s，GCN 26089 Konus 总时长约 0.2 s，按来源分类为 sgrb。IPN 3σ 误差盒角点：(61.751,+54.782)、(60.165,+56.600)、(58.207,+58.177)、(60.041,+56.360)。与 audit/denied.tsv 中 Swift 假警报 GRB191025A（GCN26080 判噪声）严格分开，不复用 A 的坐标或 FRAM 上限。当前无可核实光学数值，按 SCHEMA 建 info-only，不建 lc CSV。",
+  "comment": "真实 Insight-HXMT/HE 事件 trigger HEB191025779（GCN 26081；Song+2022 ApJS 260 Table 3 同行确认：BLIND 搜索、NG 增益、IRON 样本——IRON=HXMT 数据饱和未进详分析样本，与 GCN 26081「suffers saturation in the brightest part」一致），INTEGRAL/SPI-ACS trigger 8394（GCN 26081），Konus-Wind 与 AstroSat/CZTI 亦探测（GCN 26089/26106）。T90 并列：HXMT 0.145 s（GCN 26081，自 T0+0.03 s 起）；Konus 单脉冲总时长约 0.2 s（GCN 26089）；CZTI 累积计数法 6.9 s（GCN 26106，共 567 counts，低计数累积法时长易被统计涨落拉长）；IPN 通告标题即标注 (short)（GCN 26086）。按 §3.9 以触发仪器 T90=0.145 s 判 sgrb（Konus 0.2 s 与 IPN (short) 相容；CZTI 6.9 s 并列备查，见 PR 待决①）。IPN 3σ 误差盒角点：(61.751,+54.782)、(60.165,+56.600)、(58.207,+58.177)、(60.041,+56.360)（GCN 26086，面积 1261 sq.arcmin，最大维 3.9°/最小维 10.3′）。Song+2022 Table 3 目录位 RA 60.1/Dec 56.5/err 3.9°（盒最大维）即同一 IPN 盒；Xiao+2025（ApJS 278,60，HXMT 联合定位 sGRB 目录 72 源）未含本源（饱和样本未入选），无可升级定位，pos 维持 GCN 26086 盒中心。与 audit/denied.tsv 中 Swift 假警报 GRB191025A（GCN 26080 判噪；触发 2019-10-25T02:46:47 UT、BAT 位 RA 320.755/Dec -48.330，与本源 IPN 盒无重叠）严格分开，不复用 A 的坐标或 FRAM 上限：FRAM-Auger r'(AB)>19.1（GCN 26073）针对 A 的 Swift 位（30 s—585 s @2019-10-25 02:47 UT 起），不适用于本源。测光检索留证（2026-12-18，Rusty-Harpoon@Zcode(A)）：①仓内 gcn/archive 46,198 篇全文检索（源名/HEB191025779/SPI-ACS 8394/UT 秒 67329、67331/18:42:09 多模式），命中 7 篇：本源 4 篇（26081/26086/26089/26106）均为伽马射线探测通告、无任何光学/NIR/射电测光或上限；另 3 篇属 191025A（26072/26073/26080，已判噪 Swift 事件，见上）。②external/rssgrbag 无记录；external/grbsn_webtool 无本源事件；external 目录快照 konus_wind、heasarc_grbcat、mpe_greiner、swift_bat、swift_grb、fermi_gbm、fermi_lat、batse、saxgrbmgrb、agile_mcal 均无本源触发或测光行。③外部：ADS/SciX API 无凭据 HTTP 401（2026-12-18 实测，audit/unverified.tsv 已留 source_id=* search-limited 行，不据此得出「无文献/无测光」结论）；替代通道 OpenAlex 全文检索命中 2 条（即 GCN 26081/26089 本身）、arXiv API 摘要短语检索 0 篇、Crossref 无相关、Web 检索仅 GCN 站与聚合页；另实取通读 Song+2022（arXiv:2203.00878v3 PDF，本源仅 Table 3 一行伽马目录信息、无 T90 行）与Xiao+2025（IOP PDF 全文）核对；TNS 无本源条目（无光学对应体、无 AT 命名）。结论：全渠道无任何波段可用测光，补 0 行，lc 维持 info-only、不建 CSV。",
   "sub_tag": [
     "sgrb"
   ],
@@ -28,8 +28,26 @@
   "pos_error_confidence": null,
   "extra_data": {
     "src": "维护者建源（2026-12-09 外部缺源反馈）",
-    "t0_basis": "GCN26081"
+    "t0_basis": "GCN26081",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Song+2022",
+      "url": "https://doi.org/10.3847/1538-4365/ac4d22",
+      "title": "The First Insight-HXMT Gamma-Ray Burst Catalog: The First Four Years",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Xiao+2025",
+      "url": "https://doi.org/10.3847/1538-4365/add5ee",
+      "title": "The First Insight-HXMT Localization Catalog of Short-duration Gamma-Ray Bursts: The First Six Years",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
