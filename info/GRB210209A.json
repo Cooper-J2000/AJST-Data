@@ -1,29 +1,49 @@
 {
   "transient_id": "GRB210209A",
-  "alias": [],
-  "ra": 328.12298,
-  "dec": 43.55745,
-  "T0": "2021-02-10T08:49:41Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "alias": [
+    "GRB 210209A",
+    "BAT 1031636"
+  ],
+  "ra": 328.12225,
+  "dec": 43.55698,
+  "T0": "2021-02-09T21:39:44.528860Z",
+  "T0_ref": "触发仪器 Swift/BAT 官方目录（external/swift_bat 快照，BAT trigger 1031636）trigger_time=2021-02-09T21:39:44.528860Z（目录名+trigger_time 全值）；GCN 29442 原文 At 21:39:44 UT the Swift Burst Alert Telescope (BAT) triggered 整秒相符；external/swiftgrbba 快照 trigger_time=2021-02-09T21:39:44.000Z 同秒互证",
+  "T0_offset": -40.336,
+  "T0_offset_ref": "Swift/BAT 官方目录 T100 区间（best model PL）：T100_start=−40.336000 s（external/swift_bat 快照 summary_T100/summary_pow_energy_fluence.txt，相对自动触发；GCN 29479 原文时均谱区间 from T-40.34 to T+134.72 sec 同值）——GCN 29479 又记 mask-weighted 光变 running from roughly T-35 sec（近似读数互证）；辐射早于自动触发按 §3.2 取负；纯元数据，不改写 lc time 轴",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 1.5,
-  "pos_ref": "GCN 29443",
+  "pos_ref": "GCN 29443（Enhanced Swift-XRT position）：RA,Dec=328.12225,+43.55698，1.5″（radius, 90% confidence）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核 2026-12-18，Rusty-Harpoon@Zcode(A)，PR #1956。定位：原值 ra=328.12298, dec=43.55745 系 GCN 29442 初始 XRT 位（3.5″ radius 90%），与原 pos_error=1.5″/pos_ref=GCN 29443（enhanced 位）坐标与误差原不一致；无已发表光学对应体（本次测光全为上限），按 §3.1 优先级②统一为 GCN 29443 enhanced Swift-XRT 位 RA,Dec=328.12225,+43.55698（1.5″，radius，原文明示 90% confidence→pos_error_confidence=90）；备查：GCN 29442 初始位 328.12298,+43.55745（3.5″）；external/swift_xrt_live 快照 328.12223,+43.55705（2.0″）；external/swiftgrbba xrt 位 328.12233,+43.557（1.4″）。T0：原值 2021-02-10T08:49:41Z 系 GCN 29455 MITSuME 观测系列起点（原文 The observation with a series of 60 sec exposures started at 2021-02-10 08:49:41 UT (11.2 hour after the Swift BAT trigger)）被 bot 误作触发（Issue #84 观测窗口起点家族；非同日另一事件触发时刻，已按 bot ETL 时标家族逐项排查）；现按 §3.2 取触发仪器 Swift/BAT 官方目录亚秒值（见 T0_ref），δ=T0_new−T0_old=−40196.47114 s，MITSuME 3 行 time 由原 1500 s（按误 T0 的 MID 起点差）改为按原文 MID-UT 2021-02-10 09:14:41 UT 重算 41696.47114 s（mjd 59255.385196759 不变，绝对时刻未动）。T0_offset=−40.336 s：GCN 29479 原文 mask-weighted light curve shows a double-peaked structure running from roughly T-35 sec to T+140 seconds（近似读数）——触发前已有辐射，按 §3.2 取负（先例 GRB151021A −50 s／GRB141130A −43 s／GRB240516A −5 s）；触发仪器目录精确值 T100_start=−40.336000 s（external/swift_bat 快照 summary_T100，best model PL，GCN 29479 时均谱区间 T-40.34~T+134.72 s 同值）取为字段值；纯元数据，不改写 lc time 轴（δ 为换算锚差，与 T0_offset 无关）。extra_data 原 t0_basis=meta_trigger、t0_note=t0 为 meta trigger-time（真实触发时刻）已按 §3.10 改写，原值留此备查。红移：无实测值；Deng+2023（ApJ 943, 126，DOI 10.3847/1538-4357/acaefd）Table 2 给 L–T–E 关系伪红移 zest=0.72（由 XRT 平台参数推得，非本源实测/光谱红移）→ redshift 字段保持 null，此处备查。sub_tag=lgrb：external/swift_bat 目录 t90=139.408±21.51339 s（15-350 keV，按目录 t90 判 lgrb）；GCN 29479 原文 T90 (15-350 keV) is 139.4 +- 21.5 sec 同值；external/swiftgrbba t90=139.4 s（15-150 keV）同阶。alias：GRB 210209A（GCN 29442 subject 原文用名）；BAT 1031636（external/swift_bat name_alt 官方目录名）。银消口径备查：E(B-V)=0.285（GCN 29442）/0.286（GCN 29453，Schlegel+1998）；XRT NH=3.67e21 cm^-2 与银河系前景 3.7e21 一致（GCN 29449）。lc 逐行核对（原 3 行，无 X 射线 keV 行）：MITSuME g/Rc/Ic 5σ 上限 17.2/17.6/17.1、AB system（PS1 定标）数值与原文一致；补 UVOT 9 行（GCN 29453 表 9 行全收，Vega，T_start/T_stop 窗口中点+半宽）、MASTER-Tavrida 1 行（GCN 29458，Tmid−T0=66416 s 原文明示，Filter C clear→G）、BOOTES-4/MET 1 行（GCN 29460，15×60 s clear 自 12:13 UT 起窗中点），共 14 行全为上限；GCN 29442 UVOT FC 初报 ~19.6 mag 与 29453 white_FC >20.3 为同帧曝光的早/精化版本，按 VoR 精化版收 29453。Swift/XRT/BA X 射线数据存在（external/swiftgrbba 快照），按 §3.3 X 射线不入库。检索留证（2026-12-18）：仓内 gcn/archive 全文检索 46198 篇命中 8 篇（29442/29443/29449/29453/29455/29458/29460/29479）逐篇读文，含测光上限 4 篇（29453/29455/29458/29460；另 29442 模板化 FC 初报 ~19.6 经版本裁决由 29453 white_FC 取代，不计）；external/rssgrbag 0 行、external/grbsn_webtool 无本源事件、external/uvot_grb/swift_grb/heasarc_grbcat 快照无本源条目；GCN 站同 corpus 无遗漏；文献检索 web 引擎命中 Deng+2023（VoR HTML 实读，无光学测光）；ADS/SciX API 无凭据实测 HTTP 401（通道受限，登记 audit/unverified.tsv status=search-limited，不作「无文献」结论）；TNS web 检索无对应 AT（无光学对应体检出）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog",
+    "t0_note": "T0=Swift/BAT trigger 1031636 触发时刻（external/swift_bat 目录亚秒值 2021-02-09T21:39:44.528860Z；GCN 29442 整秒 21:39:44 UT 相符）；原 bot 值 2021-02-10T08:49:41Z 系 GCN 29455 MITSuME 观测系列起点被误作触发（Issue #84 家族），2026-12-18 审核改正，δ=−40196.47114 s",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Deng+2023",
+      "url": "https://doi.org/10.3847/1538-4357/acaefd",
+      "title": "Pseudo-redshifts of Gamma-Ray Bursts Derived from the L–T–E Correlation",
+      "bibtex": "@article{Deng2023,\n  author = {Deng, Chen and Huang, Yong-Feng and Xu, Fan},\n  title = {Pseudo-redshifts of Gamma-Ray Bursts Derived from the {L--T--E} Correlation},\n  journal = {The Astrophysical Journal},\n  year = {2023},\n  volume = {943},\n  number = {2},\n  pages = {126},\n  doi = {10.3847/1538-4357/acaefd}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
