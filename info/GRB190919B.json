@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB190919B",
-  "alias": [],
-  "ra": 311.8875,
-  "dec": -44.716667,
+  "alias": [
+    "GRB 190919B",
+    "GRB190919B",
+    "Integral GRB190919.99",
+    "INTEGRAL trigger 8377"
+  ],
+  "ra": 311.8775625,
+  "dec": -44.6952861,
   "T0": "2019-09-19T23:46:40Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 25788（INTEGRAL/IBAS 触发 2019-09-19 23:46:40 UT，IBAS trigger 8377，精化位 1.5′ 90% c.l.）；Jelinek+2022（A&A 662, A126）§1 摘要同值；GCN 25794（FRAM 23:47:16 UT = 36 s post trigger）同历元互证；external/swiftgrbba 快照 trigger_time=2019-09-19T23:46:40.000Z（trigger_obs=INTEGRAL）同值。触发仪器 INTEGRAL 无亚秒级目录快照（仓内无 integral 目录；konus_wind/fermi_gbm/batse 均无本源触发条目），按通告整秒精度保留、不自行补亚秒，T0_offset 不写。",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "INTEGRAL/IBIS",
@@ -13,16 +18,22 @@
     "grb"
   ],
   "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_ref": "Jelinek+2022（A&A 662, A126, doi:10.1051/0004-6361/202143010）§1：光学对应体位 alpha=20:47:30.615, delta=-44:41:43.03 (J2000)（转引 Bolmer 2019 GCN 25789 GROND NIR 对应体）；按提示词 §3.1 优先级①采用；来源未声明误差与置信水平。",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 25792（Pugliese+2019：VLT/X-shooter 多条窄吸收线系统 z=3.225）；Jelinek+2022（A&A 662, A126）§1 转引同值，按 VoR 采用",
+  "comment": "审核 2026-12-18，Rusty-Harpoon@Zcode(A)，PR #2021。定位：原值 ra=311.8875, dec=-44.716667（bot 取自 external/mpe_greiner 目录行 20h47m33s -44°43'，与 INTEGRAL GCN 25788 精化位 311.8862,-44.7029（1.5′ 90% c.l.）同 INTEGRAL 系口径）；现按提示词 §3.1 优先级①升级为 Jelinek+2022（A&A 662, A126, doi:10.1051/0004-6361/202143010）§1 光学对应体位 RA=20:47:30.615, Dec=-44:41:43.03 (J2000)=311.8775625,-44.6952861（GROND NIR 对应体，转引 Bolmer 2019 GCN 25789；arXiv 2203.11059 源码内注 311.8775617,-44.6952864 同点）；备查：MASTER OT 位 311.877333,-44.695139（GCN 25791，Error 0.3″）、Swift-XRT enhanced 311.87783,-44.69542（2.1″, 90%, GCN 25793）、INTEGRAL 精化位 311.8862,-44.7029（1.5′ 90%, GCN 25788）；来源未标注置信水平故 pos_error/pos_error_confidence 留空。T0=2019-09-19T23:46:40Z 未改（依据见 T0_ref；bot ETL 时标家族排查通过：fermi_gbm 同日条目 GRB190919764 trigger_time=2019-09-19T18:20:02.656Z、RA/Dec 357.36/-21.82 为 GRB 190919A 非本源，无已知偏移家族命中）。T0_offset 无 >1 s 证据。红移 z=3.225 不变，type 补 spec（GCN 25792 VLT/X-shooter 多条窄吸收线系统 z=3.225；Jelinek+2022 §1 转引同值，按 VoR 采用）。sub_tag=lgrb：Jelinek+2022 §2.1 原文 relatively faint and soft long GRB、T90=28.5±0.6 s（ISGRI 20-200 keV，研究文章值）；GCN 25788 标题 A long GRB 同分类（按研究文章分类判 lgrb；t90 值与目录名已在本句）。alias：GRB 190919B（GCN 25788 subject 原文用名）；GRB190919B（GCN 25794 正文原文用名）；Integral GRB190919.99（GCN 25787 MASTER 原文用名）；INTEGRAL trigger 8377（GCN 25789 原文用名 INTEGRAL trigger 8377）。lc 逐行核对（63 行原库 → 86 行：60 行编辑〔44 修改 + 16 置 discard〕、23 行新增 MASTER 上限、3 行 X 射线 keV 行未动；行序不变，X 射线行 1:1 断言）。〔银消口径，全部测光行 Gext_corr=n〕GCN 25789 E(B-V)=0.10（Schlafly & Finkbeiner 2011）not corrected；GCN 25795 E(B-V)=0.03（Schlegel+1998）not corrected；GCN 25798/25796 原文 not corrected for Galactic (Ext)inction；Jelinek+2022 Table 4 脚注仅列各波段银消量 Eflt（Schlegel+1998，r=0.087）供改正用、表值未改正；Jelinek+2022 正文仅对 SED 图（Fig 7）流量做银消改正，不涉及入库星等；GCN 25794/25787 无改正声明。〔星等系统〕FRAM 行 AB 按同团队 GCN 25794 原文 r'(AB) 推定（VoR Table 2 未声明系统，推定依据已写行注）；GROND 行 AB（GCN 25789 原文 preliminary AB magnitudes）；VLT 采集相机行 AB（GCN 25792 原文 r=20.10±0.02 AB，SkyMapper 定标）；UVOT 行 Vega（GCN 25795 原文 using the UVOT photometric system, Breeveld et al. 2011）；BOOTES/LCO/MASTER 行原文仅声明 USNO-B1 定标或未声明系统，mag_system 置空（bot 记 Vega/AB 无出处已清）。〔时间轴〕bot ETL「−16 s 家族」：GCN 相对时刻行整体被减 16 s 共 12 行（GCN 25789 三行 407→391、GCN 25795 七行 T_start、GCN 25798 两行中点），按 GCN 原值改正并补 time_err（窗口半宽或半曝，约定口径已写行注）；FRAM 前两行 bot 56.9/84.1 与 VoR Table 2 的 46.9/74.1 不符（疑 Dainotti 目录/ETL 误加半曝光 10 s），按 VoR 改正；FRAM/BOOTES 行补 time_err=Expt/2；UVOT GCN 行按原文窗口中点+半窗宽（§3.8）；VLT 行 FORS1 系 bot 错挂（本源无 FORS 数据，GCN 25792 实为 VLT/UT2 X-shooter 采集相机 30 s 图像），time 15609→15594（VoR Table 4 值；GCN 绝对时刻 Sep 20.1714 UT 反算=15608.96 s，与 VoR 差半曝 15 s，原文未明示起止口径，从 VoR，矛盾留行注）；LCO 行 65480→67640±2160 s（GCN 25796 原文 UT 窗口 17:58-19:10=65480/69800 的中点/半宽；GCN 自给小时数 18.27-19.47 h 与该窗口矛盾（隐含 T0 早 5 min），VoR Table 4 的 67932 系按取整小时数反算，均留行注、从 UT 窗口）。〔去重〕16 行同测转引置 discard=y 并留链（GROND 3、UVOT 7、BOOTES 2、LCO 2、GCN25794 峰值粗值 1、X-shooter 光谱中点伪行 1——GCN 25792 仅一个测光值，Dainotti 目录把采集相机星等错挂光谱中点 17547 s，#1495/#1497 同族列错位）；X 射线 keV 行不参与去重、保持原样。Jelinek+2022 VoR Table 2 全 28 行（FRAM 22 + BOOTES-5 4 + BOOTES-3 2）与 Table 4 全 6 行均已逐值核对：原表行数=入库行数，未匹配 0。〔新增〕GCN 25787 MASTER-OAFA 上限表 C 滤光 23 行入库（原文 Tmid-T0/Expt 齐备：time=原表中点、time_err=Expt/2、band=G〔原文 Filter C is a clear (unfiltred) band〕、上限照录）；同表 P|/P−/P\\（MASTER 偏振片）70 行无 filters.json 键，未入库，列 PR 待决。〔检索留证〕2026-12-19：仓内 gcn/archive 命中含本源通告 11 篇并逐篇读全文（25787 MASTER 上限表、25788 INTEGRAL、25789 GROND、25790 Swift ToO、25791 MASTER OT、25792 VLT/X-shooter、25793 XRT、25794 FRAM、25795 UVOT、25796 LCO、25798 BOOTES；同日其余命中属 GRB 190919A）；external/rssgrbag 0 行、external/grbsn_webtool 无本源事件、external/uvot_grb/swift_bat/swift_grb/heasarc_grbcat/konus_wind/fermi_gbm 均无本源条目，external/swiftgrbba 快照有本源（trigger_time+XRT/UVOT 汇总，lc 中 3 行 10keV BA 行即其产物，X 射线行不动）；SciX 网页检索（精确短语 \"GRB 190919B\"）命中 12 条=Jelinek+2022+勘误+10 篇上述 GCN，无其他研究论文（宽词 190919B 同集）；Jelinek+2022 VoR 经真实浏览器实读（aanda.org full HTML+T1-T4 表页；curl/WebFetch 被 DataDome 403，未走三方交叉降级），勘误 A&A 670 C1 实读=仅作者名单更正、无数据改动；Dainotti+2024 目录机读数据未单独重取（其行均按原始出处 VoR/GCN 逐值核对并做去重裁决）。〔原文矛盾备查〕Jelinek+2022 §2 FRAM 段 23:46:58.0 UT–34.6 s/53.5 s 隐含历元 23:46:23.4，与其自身摘要 23:46:40 及 Table 2 首行 46.9 s（=36.9+10，按 23:46:40）矛盾；取摘要+GCN 25788/25794 的 23:46:40 锚，矛盾如实记录不改原文。GCN 25796 原文把本源写作 Fermi GRB 190919B 系笔误（其引用与坐标均为 INTEGRAL 事件）。articles[]：新增 Jelinek+2023（A&A 670 C1 勘误，核验 VoR 数值未被勘误改动）；保留 bot 的 Jelinek+2022/Dainotti+2024。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2022A&A...662A.126J,\n       author = {{Jel{\\'\\i}nek}, Martin and {Topinka}, Martin and {Karpov}, Sergey and {Male{\\v{n}}{\\'a}kov{\\'a}}, Al{\\v{z}}b{\\v{e}}ta and {Hu}, Y.-D. and {Rigoselli}, Michela and {{\\v{S}}trobl}, Jan and {Ebr}, Jan and {Cunniffe}, Ronan and {Thoene}, Christina and {Ma{\\v{s}}ek}, Martin and {Jane{\\v{c}}ek}, Petr and {Fernandez-Garc{\\'\\i}a}, Emilio and {Hiriart}, David and {Lee}, William H. and {V{\\'\\i}tek}, Stanislav and {Hudec}, Ren{\\'e} and {Tr{\\'a}vn{\\'\\i}{\\v{c}}ek}, Petr and {Castro-Tirado}, Alberto J. and {Prouza}, Michael},\n        title = \"{GRB 190919B: Rapid optical rise explained as a flaring activity}\",\n      journal = {\\aap},\n     keywords = {techniques: photometric, gamma-ray burst: individual: GRB190919B, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2022,\n        month = jun,\n       volume = {662},\n          eid = {A126},\n        pages = {A126},\n          doi = {10.1051/0004-6361/202143010},\narchivePrefix = {arXiv},\n       eprint = {2203.11059},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2022A&A...662A.126J},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
@@ -37,6 +48,13 @@
       "source": "bot",
       "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
       "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+    },
+    {
+      "name": "Jelinek+2023",
+      "url": "https://doi.org/10.1051/0004-6361/202143010e",
+      "title": "GRB 190919B: Rapid optical rise explained as a flaring activity (Corrigendum)",
+      "bibtex": "@ARTICLE{2023A&A...670C1J,\n       author = {{Jel{\\'\\i}nek}, Martin and {Topinka}, Martin and {Karpov}, Sergey and {Male{\\v{n}}{\\'a}kov{\\'a}}, Al{\\v{z}}b{\\v{e}}ta and {Hu}, Y.-D. and {Rigoselli}, Michela and {{\\v{S}}trobl}, Jan and {Ebr}, Jan and {Cunniffe}, Ronan and {Thoene}, Christina and {Ma{\\v{s}}ek}, Martin and {Jane{\\v{c}}ek}, Petr and {Fernandez-Garc{\\'\\i}a}, Emilio and {Castro-Tirado}, Alberto J. and {Prouza}, Michael},\n        title = \"{GRB 190919B: Rapid optical rise explained as a flaring activity (Corrigendum)}\",\n      journal = {\\aap},\n         year = 2023,\n        month = feb,\n       volume = {670},\n          eid = {C1},\n        pages = {C1},\n          doi = {10.1051/0004-6361/202143010e},\narchivePrefix = {arXiv},\n       eprint = {2203.11059},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2023A%26A...670C1J},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
