@@ -1,10 +1,16 @@
 {
   "transient_id": "GRB090621B",
-  "alias": [],
-  "ra": 313.455,
-  "dec": 69.034,
-  "T0": "2009-06-21T22:07:25Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 090621B",
+    "BAT 355359",
+    "GRB090621922",
+    "GRB 090621.922",
+    "GRB 090621BS"
+  ],
+  "ra": 313.47159,
+  "dec": 69.0282,
+  "T0": "2009-06-21T22:07:25.649220Z",
+  "T0_ref": "Swift/BAT 官方目录 external/swift_bat（trigger 355359）trigger_time=2009-06-21T22:07:25.649220Z；external/swift_grb（HEASARC）同值互证；GCN 9545 通告整秒 22:07:25 UT 一致；external/fermi_gbm 快照 trigger_time=22:07:25.701Z（GCN 9562 原文为 22:07:25.70 UT）交叉验证（对快照值差 +0.052 s）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,17 +18,48 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 4.0,
-  "pos_ref": "GCN 9550",
+  "pos_error": 5.5,
+  "pos_ref": "UKSSDC Swift-XRT live catalogue（Evans et al. 2009；external/swift_xrt_live 快照 2026-07-21，Err90=5.5″）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
+  "comment": "重定位（§3.1）：旧 ra=313.455, dec=69.034 实为 GCN 9551 BAT 地面位（1.7′ 90%），旧 pos_error=4.0″/pos_ref=GCN 9550 系 XRT 精化位误差，坐标与误差混挂；改用 UKSSDC Swift-XRT 增强位 RA=313.47159, Dec=+69.0282, Err90=5.5″（external/swift_xrt_live 快照 2026-07-21，Evans et al. 2009, MNRAS 397, 1177 在线目录），pos_error_confidence=90 按目录 Err90 口径；GCN 9550 精化位 313.47049/+69.02845（4.0″ 90%）与旧 BAT 地面位留作备查。T0（§3.2/硬规则 2）：旧 T0=2009-06-21T22:07:25Z（GCN 9545 通告整秒）→ 2009-06-21T22:07:25.649220Z，取触发仪器官方目录 external/swift_bat（trigger 355359，Lien et al. 2016 基座在线目录）trigger_time；external/swift_grb（HEASARC swiftgrb）同值互证；external/fermi_gbm 快照 22:07:25.701Z（GCN 9562 原文为 22:07:25.70 UT）交叉验证（对快照值差 +0.052 s）一致；δ=+0.649220 s 全表重锚：X 射线 3 行（10keV，Burst Analyser，time 即 BAT 触发历元）保 time 重算 mjd、source 恒空，GCN 相对锚行（UVOT/MTM）保 time 重算 mjd，绝对 UT 锚行（RTT150/GRT/P60/VLA）保 mjd 平移 time；T0_offset 不适用（|δ|<1 s）。分类 sub_tag=sgrb：按 t90=0.14±0.04 s（GCN 9551，BAT 15-350 keV；external/swift_bat 目录 t90=0.14 s）判 sgrb，GCN 9562 GBM T90≈0.128 s 同证；GCN 9551 另报 T+150–240 s 2.5σ 延展辐射迹象、未获后续确认，不设 EE 标签。候选体史：WHT i 波段候选（GCN 9547，RA 20:53:53.07 +69:01:40.8 ±0.5″）→ Gemini/GMOS 光谱为早 M 矮星、与 GRB 无关（GCN 9559）；P60 I~22.9（GCN 9557）、CAHA I~22.5 与 I~20.6（GCN 9561；Gorosabel+2010, Adv. Astron. 701534）均为候选体测光、已证与本源无关，相应 lc 行置 discard=y、不新增行。宿主候选（不建立 host_galaxy）：Klose et al. 2019（ApJ 887, 206）VLA 5.5 GHz 场内 58±6 μJy 源（RA 20:53:53.70 Dec +69:00:55.7，XRT 圆心南 ~45″；投影距离 ~280/340/360 kpc @ z=0.5/0.8/1.0），CAHA 2.2m BUSCA i（2012-07）见延展对应体；红移未知，z 留空。MAGIC VHE 差分流量上限（GCN 9764，125–1000 GeV，erg/cm2/s）非单频 Fν、无对应 band 车道，不入库。测光检索留证（2026-12-18）：仓内 gcn/archive 按 GRB090621B/355359/267314847/090621922/坐标名 关键词全文命中 14 篇（9545,9547,9549,9550,9551,9552,9555,9557,9559,9561,9562,9565,9656,9764）；另经『引用 GCN 9545』引用链检索补获 GCN 10001（Skynet/Dolomiti DAO-16，通篇用名 short-duration GRB 090621 无 B 后缀、未给坐标，两次引用 GCN 9545 确证属本暴）——教训：关键词检索外须辅以 GCN 引用链检索（本源 GCN 10001 无 B 后缀无坐标，仅靠引用链命中）；合计 15 篇全部逐篇精读，其中 8 篇含光学/射电测光数值；external/rssgrbag、external/grbsn_webtool 0 命中；ADS/SciX 无 API 凭据（HTTP 401，已登记 audit/unverified.tsv search-limited 行，不据此作『无文献』结论）；改用 arXiv e-print 源码级核对 Fong+2015（表 A2/A3 转引 GCN 9549/9555 原值，VoR 交叉验证、不另立行）、Klose+2019、Gorosabel+2010；WebSearch 核 Kann+2011（ApJ 734, 96，仅『排除列表』叙述提及、无数值）。结论：新增入库 1 行（GCN 10001 Skynet/DAO-16 R 3σ 上限 19.9，插于 MTM 与 RTT150 行之间），本 PR 16→17 行，既有 16 行全部逐行重锚/复核。别名出处：GRB 090621B 为 GCN 9545 原文用名；BAT 355359 系 external/swift_bat 目录 name_alt（BAT 触发号）；GRB090621922、GRB 090621.922 系 Fermi GBM 目录（external/fermi_gbm）name_alt，GCN 9562 原文用名 090621922；GRB 090621BS 系 external/mpe_greiner 目录 name_alt。",
   "sub_tag": [
     "sgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Gorosabel+2010",
+      "url": "https://doi.org/10.1155/2010/701534",
+      "title": "Recent GRBs Observed with the 1.23 m CAHA Telescope and the Status of Its Upgrade",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Fong+2015",
+      "url": "https://doi.org/10.1088/0004-637X/815/2/102",
+      "title": "A Decade of Short-duration Gamma-ray Burst Broad-band Afterglows: Energetics, Circumburst Densities, and Jet Opening Angles",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Klose+2019",
+      "url": "https://doi.org/10.3847/1538-4357/ab528a",
+      "title": "Deep ATCA and VLA Radio Observations of Short-GRB Host Galaxies. Constraints on Star Formation Rates, Afterglow Flux, and Kilonova Radio Flares",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
