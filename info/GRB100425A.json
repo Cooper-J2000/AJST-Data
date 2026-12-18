@@ -1,12 +1,15 @@
 {
   "transient_id": "GRB100425A",
-  "alias": [],
-  "ra": 299.1875,
-  "dec": -26.433333,
-  "T0": "2010-04-25T02:50:45Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "alias": [
+    "GRB 100425A",
+    "BAT 420398"
+  ],
+  "ra": 299.19651,
+  "dec": -26.43069,
+  "T0": "2010-04-25T02:50:45.077880Z",
+  "T0_ref": "Swift/BAT 目录（external/swift_bat）trigger_time=2010-04-25T02:50:45.077880Z；GCN 10673 整秒 02:50:45 UT 一致",
+  "T0_offset": -2.064,
+  "T0_offset_ref": "Swift/BAT T100 快照（external/swift_bat/summary_T100）T100_start=-2.064 s（best model PL，T100=41.49 s）",
   "Trigger_Instrument": "Swift/BAT",
   "redshift": 1.755,
   "tag": [
@@ -14,14 +17,14 @@
   ],
   "pos_error": 1.5,
   "pos_ref": "GCN 10686",
-  "redshift_type": null,
-  "redshift_ref": "GCN 10684",
-  "comment": null,
+  "redshift_type": "spec",
+  "redshift_ref": "Selsing+2019 (A&A 623, A92)；首测 GCN 10684",
+  "comment": "T0 照录触发仪器目录亚秒（硬规则 2）：Swift/BAT 目录（external/swift_bat）trigger_time=2010-04-25T02:50:45.077880Z，GCN 10673 通告整秒 02:50:45 UT 一致；旧值 2010-04-25T02:50:45Z，δ=+0.077880 s。全表时间轴：X 射线 84 行（BA，BAT 触发纪元）保 time 重算 mjd，UVOT/GCN/noc-db 行保 time 重算 mjd，GROND/X-shooter 绝对时刻行保 mjd、time 平移 -0.077880 s（§3.3/§3.8）。T0_offset=-2.064 s：BAT T100 快照（external/swift_bat/summary_T100，best model PL）T100_start=-2.064 s、T100=41.49 s；GCN 10685 另提及 ~T-45 s 前兆峰（定性，仅备查）。定位（§3.1 优先级）：旧值 ra=299.1875, dec=-26.433333 系 bot 取 mpe_greiner(GRBOX) arcmin 级 X 射线位（19h56m45s -26°26′）却错挂 pos_ref=GCN 10686；现改 XRT enhanced 位（GCN 10686）：299.19651, -26.43069，1.5″（radius，原文声明 90% confidence → pos_error_confidence=90）；external/uvot_grb（Roming+2017）grb-cat 同值互证；GCN 10680 光学对应体候选源 B（299.196375, -26.430583，无发表文献版，仅通告）距 enhanced 位 0.6″，备查。红移 z=1.755：GCN 10684 X-shooter 吸收线（Mg II、Fe II）首测；VoR Selsing+2019（A&A 623, A92，同一光谱的 legacy 归约）附录索引表同值 1.755，其附录 B.13 标题/正文的 z=1.1755 为该文排版笔误（原文笔误：应为 1.755；其 Table 4 Lyα 样本亦含本源，z=1.1755 时 Lyα ≈2644.7 Å 在 X-shooter 覆盖外）；redshift_type=spec。lgrb：Swift/BAT 目录 t90=38.968±2.314 s（15-350 keV）与 GCN 10685 T90=37.0±2.4 s 一致，按目录 t90 判 lgrb（§3.9）。alias：「GRB 100425A」← GCN 10673 通告原文用名；「BAT 420398」← external/swift_bat 目录 name_alt（官方目录出处）。测光检索留证（2026-12-18，§3.3）：仓内 gcn/archive 全档 46198 篇按 100425A/420398 全文检索命中 8 篇（10673/10680/10683/10684/10685/10686/10689/10691，逐篇通读，无射电/毫米/其他台站通告）；external/rssgrbag 0 行；external/grbsn_webtool 无记录；external/uvot_grb（Roming+2017 HLSP）grb-cat 1 行＋noc-db 41 行逐值核对（23 行归一化伪星等 discard=y，18 行真 u 波段保留、与 GCN 10689 无探测结论的口径冲突列待决③）；WebSearch 命中 Selsing+2019（VoR 光谱样本，无测光表）、Cucchiara+2015（不含本源）、Dainotti+2024（已知编译源，其 GROND/X-shooter 值已逐值对回 GCN 10683/10680）；ADS/SciX API 无凭据（实测 401，search-limited，已登记 audit/unverified.tsv）；TNS 不适用（GRB 源，非 AT/SN/CV）。结论：无可补入库的新测光，本 PR 145→145 行（X 射线 84 行仅 mjd 随 T0 平移）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -47,7 +50,12 @@
         "v": 14.144464609800364
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [
     {
@@ -56,6 +64,20 @@
       "source": "bot",
       "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
       "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://arxiv.org/abs/1701.03713",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {Roming, P. W. A. and Koch, T. Scott and Oates, S. R. and Porterfield, B. L. and Bayless, A. J. and Breeveld, A. A. and Gronwall, C. and Kuin, N. P. M. and Page, M. J. and de Pasquale, M. and Siegel, M. H. and Swenson, C. A. and Tobler, J. M.},\n       title = {A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution},\n       journal = {The Astrophysical Journal Supplement Series},\n       year = {2017},\n       volume = {228},\n       number = {1},\n       pages = {13},\n       eprint = {1701.03713},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2017ApJS..228...13R/abstract},\n}"
+    },
+    {
+      "name": "Selsing+2019",
+      "url": "https://doi.org/10.1051/0004-6361/201832835",
+      "title": "The X-shooter GRB afterglow legacy sample (XS-GRB)",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "bibtex": "@ARTICLE{2019A%26A...623A..92S,\n       author = {Selsing, J. and Malesani, D. and Goldoni, P. and Fynbo, J. P. U. and Kruehler, T. and Antonelli, L. A. and Arabsalmani, M. and Bolmer, J. and Cano, Z. and Christensen, L. and Covino, S. and D'Avanzo, P. and D'Elia, V. and De Cia, A. and de Ugarte Postigo, A. and Flores, H. and Friis, M. and Gomboc, A. and Greiner, J. and Groot, P. and Hammer, F. and Hartoog, O. E. and Heintz, K. E. and Hjorth, J. and Jakobsson, P. and Japelj, J. and Kann, D. A. and Kaper, L. and Ledoux, C. and Leloudas, G. and Levan, A. J. and Maiorano, E. and Melandri, A. and Milvang-Jensen, B. and Palazzi, E. and Palmerio, J. T. and Perley, D. A. and Pian, E. and Piranomonte, S. and Pugliese, G. and Sanchez-Ramirez, R. and Savaglio, S. and Schady, P. and Schulze, S. and Sollerman, J. and Sparre, M. and Tagliaferri, G. and Tanvir, N. R. and Thoene, C. C. and Vergani, S. D. and Vreeswijk, P. and Watson, D. and Wiersema, K. and Wijers, R. and Xu, D. and Zafar, T.},\n       title = {The X-shooter GRB afterglow legacy sample (XS-GRB)},\n       journal = {Astronomy and Astrophysics},\n       year = {2019},\n       volume = {623},\n       pages = {A92},\n       doi = {10.1051/0004-6361/201832835},\n       eprint = {1802.07727},\n       archivePrefix = {arXiv},\n}"
     }
   ],
   "host_galaxy": null
