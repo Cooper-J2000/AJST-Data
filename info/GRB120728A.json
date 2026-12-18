@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB120728A",
-  "alias": [],
-  "ra": 137.085,
-  "dec": -54.437,
-  "T0": "2012-07-28T22:25:11Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 120728A",
+    "Swift 529021",
+    "GRB120728934"
+  ],
+  "ra": 137.09425,
+  "dec": -54.437361,
+  "T0": "2012-07-28T22:25:11.035380Z",
+  "T0_ref": "GCN 13525（Swift/BAT trigger 529021：22:25:11 UT，整秒）；亚秒按 §3.2 触发仪器目录值直改 T0：external/swift_bat summary_general_info Trig_time_UTC=2012-07-28T22:25:11.035380（官方 BAT ground-analysis 通告页 gcn.gsfc.nasa.gov/notices_s/529021/BA 同值，注明 includes UTCF correction；同页 MET=365207120.512 为航天器钟原值，其亚秒 .512 与 UTC 列不互洽，采 UTC 列）；互证：GCN 13525 算术 22:27:38.8 UT − 147.8 s = 22:25:11.0（XRT 开阔）、external/swift_grb trigger_time=2012-07-28T22:25:11Z（HEASARC，整秒同值）。不写 T0_offset。",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,31 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.7,
-  "pos_ref": "GCN 13528",
+  "pos_error": 0.8,
+  "pos_ref": "GCN 13542（GROND 光学对应体）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "定位沿革：旧值 ra=137.085, dec=-54.437（bot 导入；实为 GCN 13535 BAT ground-calculated position，1.4′ 90% 包含半径；pos_ref 原标 GCN 13528 系错挂）。2026-12-18 审核改采 GROND 光学对应体位置（GCN 13542：RA(J2000)=09:08:22.62, Dec(J2000)=-54:26:14.5，误差 0.8″；该源经图像减法确认变源、第二历元消失，被 GROND 团队提名为光学余辉）。更高优先级来源无（无文献对应体天测位）；备查：GCN 13528 enhanced XRT 位 137.09469, -54.43760（1.7″, 90%）。GCN 13542 未标注置信水平，pos_error_confidence 留空。T0 亚秒：Swift/BAT 目录 MET 列 365207120.512（航天器钟）与 UTC 列 2012-07-28T22:25:11.035380（含 UTCF clock 改正）不互洽，采 UTC 列；旧整秒值 2012-07-28T22:25:11Z，δ=+0.035380 s，全表 mjd:=T0+time 重算（X 射线行保 time 只动 mjd，9 位小数）。另被 Fermi/GBM 触发证认（GCN 13595：22:25:13.737 UT，trigger 365207115/120728934，较 BAT 晚 2.701 s，系他仪触发时刻、非本源真实偏移，不写 T0_offset）。同日 GRB 120728B 为独立事件（GBM 10:25:24.24 UT，GCN 13553；Konus-Wind GCN 13552；IPN GCN 13549），无时标混淆。t90=20.976±2.059 s（external/swift_bat summary_general_info，15–350 keV）；GCN 13535 t90=22.06±2.59 s（15–350 keV）；GBM 目录 t90=32.768±2.43 s（50–300 keV，external/fermi_gbm）：按 Greiner+2024 Table 5 L 分类与 BAT 目录 t90 判 lgrb。红移无实测（GCN 13529 XRT 谱吸收与 Galactic 值一致，无 z 证据；网传 z=1.08 无一手出处，不采）。银消光 E(B-V)=0.57（GCN 13526）/0.53（GCN 13533，均 Schlegel+1998），全部测光行未做银消光改正（Gext_corr=n 均有原文证据）。测光检索（2026-12-18）：仓内 gcn/archive 46,198 篇全文检索命中本源 8 篇，逐篇实读（13525/13526/13528/13529/13533/13535/13542/13595；含测光数值者 13526 七波段上限、13533 UVOT 七条上限、13542 r'=20.80 探测）；external/rssgrbag 0、external/grbsn_webtool 0；arXiv API 元数据 0 命中；OpenAlex search 8 命中（7 条为 GCN 通告、1 条 Connaughton+2015 ApJS 216, 32 GBM 定位目录，无光学测光表）；WebSearch 命中 Greiner+2024（A&A 691, A158：Table 5 本源样本行 GROND-Start=0728-23:05:38、dt=2427 s、Det.=y、L；Table 2 无本源即无新测光）与 Yi+2016（arXiv:1603.07429，仅 X 射线耀发，不入库）；ADS/SciX 无凭据通道受限，已登记 audit/unverified.tsv（search-limited，不以空检索下结论）。→ 新增 8 行（GCN 13533 UVOT 上限 7 + GCN 13542 r' 探测 1），GCN 13526 七行起点改按 Greiner+2024 精化并修中点口径。alias 证据：「GRB 120728A」（GCN 13525 原文用名）、「Swift 529021」（external/swift_grb name_alt 官方目录名）、「GRB120728934」（external/fermi_gbm name_alt 官方目录名；GCN 13595 原文 trigger 365207115 / 120728934）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
+  "articles": [
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND gamma-ray burst sample. I. Overview and statistics",
+      "bibtex": "@ARTICLE{2024A&A...691A158G,\n       author = {{Greiner}, J. and {Kr{\\\"u}hler}, T. and {Bolmer}, J. and {Klose}, S. and {Afonso}, P.~M.~J. and {Elliott}, J. and {Filgas}, R. and {Graham}, J.~F. and {Kann}, D.~A. and {Knust}, F. and {K{\\\"u}pc{\\\"u} Yolda{\\c{s}}}, A. and {Nardini}, M. and {Nicuesa Guelbenzu}, A.~M. and {Olivares Estay}, F. and {Rossi}, A. and {Schady}, P. and {Schweyer}, T. and {Sudilovsky}, V. and {Varela}, K. and {Wiseman}, P.},\n        title = {{The GROND gamma-ray burst sample. I. Overview and statistics}},\n      journal = {A\\&A},\n         year = {2024},\n       volume = {691},\n         eid = {A158},\n        pages = {A158},\n          doi = {10.1051/0004-6361/202449659},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024A\\&A...691A.158G}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
