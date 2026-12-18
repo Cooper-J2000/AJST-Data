@@ -1,27 +1,33 @@
 {
   "transient_id": "GRB100728B",
-  "alias": [],
-  "ra": 44.054167,
-  "dec": 0.283333,
-  "T0": "2010-07-28T10:31:54.970000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 100728B",
+    "BAT 430172",
+    "GRB100728439",
+    "GRB 100728.439",
+    "bn100728439"
+  ],
+  "ra": 44.0562,
+  "dec": 0.2812,
+  "T0": "2010-07-28T10:31:55.829200Z",
+  "T0_ref": "Swift/BAT 目录 trigger_time=2010-07-28T10:31:55.829200Z（trigger 430172，external/swift_bat；GCN 11009 触发 10:31:55 UT、GCN 11023 refined 同锚；GBM 触发 2010-07-28T10:31:54.974Z（GCN 11015 给 10:31:54.97）差 0.8552 s<1 s，亚秒差异直接改进 T0；UKSSDC XRT/UVOT 与本表时刻均以 BAT 触发为纪元",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "Trigger_Instrument": "Swift/BAT+Fermi/GBM",
   "redshift": 2.106,
   "tag": [
     "grb"
   ],
   "pos_error": 2.0,
   "pos_ref": "GCN 11017",
-  "redshift_type": null,
+  "redshift_type": "spec",
   "redshift_ref": "GCN 11317",
-  "comment": null,
+  "comment": "定位：旧 bot 值 ra=44.054167/dec=0.283333 与 GCN 11017 坐标（44.05620,+0.28120，2.0″）不符、疑为 BAT onboard（44.053,+0.280）混合残留 → 改为 GCN 11017 enhanced XRT 位；备查：UVOT refined 44.05611,+0.28116 ±0.52″ 90%（GCN 11026，坐标经 GCN 11028→11029 两级勘误）、PROMPT 02:56:13.51,+00:16:52.16（GCN 11011）、ISON-NM 02:56:13.48,+00:16:51.4（GCN 11012）。T0：原 2010-07-28T10:31:54.970000Z（GBM GCN 11015 整值、T0_ref 空）→ 改 Swift/BAT 目录亚秒值 10:31:55.829200Z（§3.2 多触发矛盾有 Swift 取 Swift；δ=T0_new−T0_old=+0.8592 s；亚秒级差异直接改进 T0、不写 T0_offset）。X 射线行：34 行 10keV（UKSSDC Burst Analyser，本以 BAT 触发为纪元）→ 保 time、重算 mjd=T0_new+time（§3.8；每行 mjd 恒 +0.8592 s），time/source/其余列与行序不动。非 X 射线行：GCN 通告时刻均以 BAT 触发（10:31:55 UT）为纪元，time 保留通告相对值、mjd 一律重算；Dainotti 目录行时间口径见行注与 PR。触发：Swift/BAT trigger 430172（GCN 11009/11023）+ Fermi/GBM trigger 302005916（GCN 11015）。分类 lgrb：fermi_gbm 目录 t90=10.2402±1.84608 s（50-300 keV，按目录 t90 判）+ BAT refined t90=12.1±2.4 s（15-350 keV，GCN 11023）；Minaev+2020 分类 Type II（grb_type=II）→ lgrb。红移 z=2.106（GCN 11317 VLT/X-shooter DLA+MgII 吸收，原文自述 tentative）→ spec；备查：UVOT UV 滤片非探测提示 photometric z~2.8（GCN 11026），与 X-shooter 值冲突、以后者为准。银消改正：全部来源均无「已做改正」声明（GCN 11009/11013/11026 明确未改正，E(B−V)=0.07），lc 各行 Gext_corr=n。别名证据：GRB 100728B ← GCN 11013 原文用名；BAT 430172 ← external/swift_bat name_alt；GRB100728439 / GRB 100728.439 / bn100728439 ← external/fermi_gbm name_alt（trigger 302005916）。测光检索（2026-12-18）：仓内 gcn/archive 46,198 篇全文检索 100728 命中 29 篇（GRB 100728B 相关 17 篇：11009-11013、11015、11017、11022-11029、11045、11317，全部逐篇实读；另 11007/11008（eventId 记 100728A）内容经 11010/11011 勘误归属本源入库）；external/rssgrbag 无记录、external/grbsn_webtool 无该事件；官方 UVOT ground-analysis 产品（gcn.gsfc.nasa.gov/notices_s/430172/UVOT/ uproduct_lc.txt 与 qdp，实取）逐行核对并补 3 行；MAST UVOTGRB noc-db HLSP FITS（实取）逐行核对，18 行中 16 行为 NORM_TO=U/SCALE_FACT=1.890 归一化伪星等 → 置 discard；Dainotti+2024 grbLC 数据版（GitHub SLAC-Gamma-Rays/grbLC，100728B_mag.txt 56 行）逐条对账，同值转引行 27 行（KAIT 13、Nickel 7、GROND 3、ISON 4）置 discard 并修正其 +150 s/+5 s 时间口径；GCN 11007/11008 勘误归属行补 5 行；本 PR 新增 8 行、discard=y 共 52 行（noc-db 伪星等 16＋Dainotti 转引 27＋预备值 8＋GCN 11007 原文自陈不可靠 1）、X 射线 34 行仅重算 mjd。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -88,7 +94,12 @@
         "v": 0.046
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [
     {
@@ -125,6 +136,13 @@
       "source": "bot",
       "title": "Revisiting the Spectral-Energy Correlations of GRBs with {\\it Fermi} Data I: Model-wise Properties",
       "url": "https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {P. W. A. Roming and T. S. Koch and S. R. Oates and B. L. Porterfield and A. J. Bayless and A. A. Breeveld and C. Gronwall and N. P. M. Kuin and M. J. Page and M. de Pasquale and M. H. Siegel and C. A. Swenson and J. M. Tobler},\n       title = {A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution},\n       journal = {The Astrophysical Journal Supplement Series},\n       year = {2017},\n       volume = {228},\n       pages = {13},\n       doi = {10.3847/1538-4365/228/2/13},\n       eprint = {1701.03713},\n       archivePrefix = {arXiv},\n}",
+      "name": "Roming+2017",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13"
     }
   ],
   "host_galaxy": null
