@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB121209A",
-  "alias": [],
-  "ra": 326.8,
-  "dec": -8.25,
-  "T0": "2012-12-09T21:59:11Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 121209A",
+    "BAT 540964"
+  ],
+  "ra": 326.787333,
+  "dec": -8.235083,
+  "T0": "2012-12-09T21:59:11.377440Z",
+  "T0_ref": "external/swift_bat 触发仪器官方目录（trigger 540964，trigger_time=2012-12-09T21:59:11.377440Z 快照）；GCN 14045 通告整秒 21:59:11 UT 一致；MAXI/GSC GCN 14084 同时刻；external/swift_grb 整秒一致",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,11 +15,11 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.5,
-  "pos_ref": "GCN 14051",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.5,
+  "pos_ref": "GCN 14049（Krühler, Nicuesa Guelbenzu & Greiner 2012）：GROND 光学对应体天体测量位 RA(J2000)=21:47:08.96, Dec(J2000)=-08:14:06.3（±0.5″/坐标）",
+  "redshift_type": "phot",
+  "redshift_ref": "Krühler+2015（A&A 581, A125, doi:10.1051/0004-6361/201425561）App. A.5：宿主 VLT/FORS2+HAWK-I 晚期测光 SED 拟合 zphot=2.1±0.3（Balmer break）",
+  "comment": "审核 2026-12-18，Rusty-Harpoon@Zcode(A)，PR #1969。定位：原值 ra=326.8, dec=-8.25, pos_error=1.5″, pos_ref=GCN 14051——坐标实为 bot 取 external/swift_bat 目录值 (326.7949, -8.25018) 四舍五入，距 XRT enhanced 位约 60″，与所标 pos_ref/pos_error 口径不符；现按 §3.1 光学对应体坐标优先升级为 GCN 14049 GROND 光学对应体天体测量位 RA(J2000)=21:47:08.96, Dec(J2000)=-08:14:06.3（=326.787333, -8.235083，±0.5″/坐标；来源未标注置信水平→pos_error_confidence 留空）；备查：XRT enhanced（GCN 14051）326.78723, -8.23545（1.5″ r, 90%）、external/swift_grb 326.78719, -8.2353、BAT ground（GCN 14052）326.800, -8.232（1.7′, 90%）；已发表文献未给出对应体坐标（Krühler+2015 App A.5 仅确认宿主识别未发表坐标；SHOALS I=Perley+2016 ApJ 817,7 不含本源）。T0：原整秒 2012-12-09T21:59:11Z → 触发仪器目录亚秒值 2012-12-09T21:59:11.377440Z（external/swift_bat trigger_time，trigger 540964；GCN 14045 通告整秒一致；MAXI/GSC GCN 14084 同时刻探测；external/swift_grb 整秒一致），δ=+0.377440 s；全表 136 行 mjd:=T0_new+time（time 与其余列不动，行数行序不变；82 行 keV 行同样只动 mjd、source 恒空）；T0_offset 无 >1 s 证据。红移：z=2.1±0.3 为测光红移（Krühler+2015 App A.5，Balmer break SED 拟合；redshift_type=phot）；备查 external/swift_grb z≥1.7 光谱下限（GCN 14056 无谱线）。sub_tag=lgrb：external/swift_bat 目录 t90=42.92±1.43 s（15-350 keV，按目录 t90 判 lgrb）；GCN 14052 refined T90=42.7±2.0 s、Greiner+2024 Table 1 长暴分类一致。alias：GRB 121209A（GCN 14045 subject 原文用名）；BAT 540964（external/swift_bat name_alt 官方目录名）。lc 逐行核对（134→136 行；X 射线 82 行仅 mjd 平移）：UVOT 8 行 reference 改指 GCN14086（数值逐值一致）并补 time_err=半窗宽（GCN 14086 coadd 窗口 T_start-T_stop）；GCN 14046 初报 FC white ~19.6 增补为 discard=y 行（同一 FC 曝光被 GCN 14086 white_FC >21.4 取代，§3.4）；Dainotti2024 转引行 21 行确证与 GCN 原始行同测置 discard=y（14047×3、14048×2、14049×7、14050×6、14087×2、14056×1）；GCN 行时间锚按原文纠正：Gemini 14509→9720 s（原文限值历元 2.7 h）、PAIRITEL 13578→13248 s（原表 t_mid=3.68 h）、RATIR 15289→15192 s（窗口 3.72 h 起跨约 1 h 的中点）、EVLA 8089→7860 s（原文 131 min），并补 time_err；GROND GCN 行 time_err 补半有效积分（griz 792 s / JHK 720 s）；CARMA 93GHz 行 time_err 补半窗宽 840 s；Keck I=23.2±0.2 确认 Vega（原文括注 AB 等值 23.6），Dainotti 行 AB 系误标；LOAO 值被 Dainotti2024 误挂 SAAO SHOC 已澄清；GROND r'/i'/z' 探测与 Keck I 探测实为宿主星系贡献（GCN 14056/Krühler+2015 A.5/Greiner+2024 A.26 判源不衰减为宿主），保留行、行内 comment 区分；新增 GCN 14055 CARMA ~85 GHz 0.5 mJy 3σ 上限 1 行。银消口径：GCN 14047/14048/14049/14050/14086 原文均声明未做银消改正→Gext_corr=n；GCN 14046 原文 No correction has been made→n；GCN 14056/14087 无改正声明→n；射电 14054/14055/14081 不适用→n；Krühler+2015 'All fluxes, spectra, and photometry are corrected for the Galactic foreground reddening (Schlafly & Finkbeiner 2011)'→host_galaxy R_AB=24.1 行 gext_corr=true 维持；Greiner+2024 'All GROND magnitudes (incl JHK) in AB and not corrected for foreground extinction'→2016 宿主四点 gext_corr=false。测光检索（2026-12-18）：仓内 gcn/archive 全文检索命中 16 篇（该暴全部 Circular，其中 11 篇含光学/NIR/射电测光或上限：14046-14050、14054-14056、14081、14086、14087）；external/rssgrbag 0 条；external/grbsn_webtool 无该事件；GCN 站与仓内一致；ADS/SciX API 无凭据（HTTP 401 实测，audit/unverified.tsv search-limited，未据其下'无文献'结论）；TNS 不适用（GRB）。新增 2 行（GCN 14055 上限行 + GCN 14046 早期版本留证行）；其余命中已全部在库。X 射线：MAXI/GSC 探测（GCN 14084，T0+0~5 s，2-20 keV 600±140 mCrab）属 X 射线数据，按约不入库。文献版本：Krühler+2015 以 A&A VoR（LJMU 机构库出版版副本，DOI 10.1051/0004-6361/201425561）核对；Greiner+2024 A&A 691 A158 VoR HTML 403（DataDome），经 arXiv:2410.14441（A&A accepted proofs）取值并登记 audit/unverified.tsv；Dainotti+2024 online materials 未公开（论文注明出版后提供），其目录行均按 GCN 原文逐值核对。",
   "sub_tag": [
     "lgrb"
   ],
@@ -47,7 +50,12 @@
         "v": 13.845161290322581
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [
     {
@@ -56,10 +64,24 @@
       "source": "bot",
       "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
       "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2015A&A...581A.125K,\n       author = {T. Krühler and D. Malesani and J. P. U. Fynbo and O. E. Hartoog and J. Hjorth and P. Jakobsson and D. A. Perley and A. Rossi and P. Schady and S. Schulze and N. R. Tanvir and S. D. Vergani and K. Wiersema and P. M. J. Afonso and J. Bolmer and Z. Cano and S. Covino and V. D'Elia and A. de Ugarte Postigo and R. Filgas and M. Friis and J. F. Graham and J. Greiner and P. Goldoni and A. Gomboc and F. Hammer and J. Japelj and D. A. Kann and L. Kaper and S. Klose and A. J. Levan and G. Leloudas and B. Milvang-Jensen and A. Nicuesa Guelbenzu and E. Palazzi and E. Pian and S. Piranomonte and R. Sánchez-Ramírez and S. Savaglio and J. Selsing and G. Tagliaferri and P. M. Vreeswijk and D. J. Watson and D. Xu},\n       title = {GRB hosts through cosmic time. VLT/X-Shooter emission-line spectroscopy of 96 {$\\gamma$}-ray-burst-selected galaxies at 0.1 < z < 3.6},\n       journal = {A&A},\n       year = {2015},\n       volume = {581},\n       pages = {A125},\n       doi = {10.1051/0004-6361/201425561},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2015A&A...581A.125K/abstract}\n}",
+      "name": "Krühler+2015",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "GRB hosts through cosmic time. VLT/X-Shooter emission-line spectroscopy of 96 gamma-ray-burst-selected galaxies at 0.1 < z < 3.6",
+      "url": "https://doi.org/10.1051/0004-6361/201425561"
+    },
+    {
+      "bibtex": "@ARTICLE{2024A&A...691A158G,\n       author = {J. Greiner and T. Krühler and J. Bolmer and S. Klose and P. M. J. Afonso and J. Elliott and R. Filgas and J. F. Graham and D. A. Kann and F. Knust and A. Küpcü Yoldaş and M. Nardini and A. M. Nicuesa Guelbenzu and F. Olivares Estay and A. Rossi and P. Schady and T. Schweyer and V. Sudilovsky and K. Varela and P. Wiseman},\n       title = {The GROND gamma-ray burst sample. I. Overview and statistics},\n       journal = {A&A},\n       year = {2024},\n       volume = {691},\n       pages = {A158},\n       doi = {10.1051/0004-6361/202449659},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024A&A...691A158G/abstract}\n}",
+      "name": "Greiner+2024",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The GROND gamma-ray burst sample. I. Overview and statistics",
+      "url": "https://doi.org/10.1051/0004-6361/202449659"
     }
   ],
   "host_galaxy": {
-    "comment": "Krühler+2015: Appendix A.5 identifies the host and gives photometric redshift z=2.1±0.3. This source is absent from the 96-row CDS spectral table. The appendix R_AB=24.1±0.1 magnitude is included with gext_corr=true because the paper states that its photometry is corrected for Galactic foreground reddening.\nKrühler+2015: Source access: CDS/VizieR J/A+A/581/A125 plus arXiv HTML for paper-only values and appendices; the A&A full-text route returned 403.\nMerged-field decision: redshift, error, and type taken as one tuple from Krühler+2015 according to the recency/method priority rule.",
+    "comment": "Krühler+2015: Appendix A.5 identifies the host and gives photometric redshift z=2.1±0.3. This source is absent from the 96-row CDS spectral table. The appendix R_AB=24.1±0.1 magnitude is included with gext_corr=true because the paper states that its photometry is corrected for Galactic foreground reddening.\nKrühler+2015: Source access: CDS/VizieR J/A+A/581/A125 plus arXiv HTML for paper-only values and appendices; the A&A full-text route returned 403.\nMerged-field decision: redshift, error, and type taken as one tuple from Krühler+2015 according to the recency/method priority rule.\nGreiner+2024（A&A 691, A158, doi:10.1051/0004-6361/202449659）App. A.26：2016-10-28 GROND 该宿主候选 g'=24.79±0.14, r'=24.04±0.10, i'=24.10±0.24, z'=23.63±0.24 mag（与首夜探测亮度相当，PSF 较同亮度恒星大约 50%，判为宿主候选），已入 photometry（AB、未做银消改正，gext_corr=false；依据论文总声明 All GROND magnitudes are in the AB system and not corrected for foreground extinction）；VoR 全文 403（DataDome），经 arXiv:2410.14441（A&A accepted proofs）通读取值，audit/unverified.tsv 已登记。另核：Table 1 观测日志给本源 GROND 首次观测起始 2012-12-10 00:19:47 UT（T0+8436 s），与 GCN 14049 所记 00:24 UT 差约 4 min（备查）；本源不在其 Table 2（无新增余辉测光）。",
     "photometry": [
       {
         "band": "R",
@@ -68,6 +90,42 @@
         "mag_err": 0.1,
         "mag_sys": "AB",
         "source": "Krühler+2015 Appendix A.5",
+        "upperlimit": false
+      },
+      {
+        "band": "g",
+        "gext_corr": false,
+        "mag": 24.79,
+        "mag_err": 0.14,
+        "mag_sys": "AB",
+        "source": "Greiner+2024 (A&A 691, A158) App. A.26：2016-10-28 GROND 宿主候选测光（未消光改正）",
+        "upperlimit": false
+      },
+      {
+        "band": "r",
+        "gext_corr": false,
+        "mag": 24.04,
+        "mag_err": 0.1,
+        "mag_sys": "AB",
+        "source": "Greiner+2024 (A&A 691, A158) App. A.26：2016-10-28 GROND 宿主候选测光（未消光改正）",
+        "upperlimit": false
+      },
+      {
+        "band": "i",
+        "gext_corr": false,
+        "mag": 24.1,
+        "mag_err": 0.24,
+        "mag_sys": "AB",
+        "source": "Greiner+2024 (A&A 691, A158) App. A.26：2016-10-28 GROND 宿主候选测光（未消光改正）",
+        "upperlimit": false
+      },
+      {
+        "band": "z",
+        "gext_corr": false,
+        "mag": 23.63,
+        "mag_err": 0.24,
+        "mag_sys": "AB",
+        "source": "Greiner+2024 (A&A 691, A158) App. A.26：2016-10-28 GROND 宿主候选测光（未消光改正）",
         "upperlimit": false
       }
     ],
