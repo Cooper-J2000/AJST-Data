@@ -8,7 +8,7 @@
   "ra": 158.495446,
   "dec": 14.688108,
   "T0": "2024-12-02T11:35:38Z",
-  "T0_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）Discovery date（发现时刻）",
+  "T0_ref": "TDECat（Langis+2026, 2026A&A...707A.171L, DOI 10.1051/0004-6361/202554882）目录行 Discovery date 2024-12-02 11:35:38.000（g-ZTF 19.7619 AB，ZTF24abwsfdk）；同值三方互证：TNS ALeRCE AT 报告 #235204（2024TNSTR4779....1M）discovery date、TNS phot ID 451420（JD 2460646.9830787）、ALeRCE API detections 首点 candid 2892483075315015013（mjd 60646.48307870）。TDE 无高能触发，按 TDECat 全目录约定以发现时刻为时间锚",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": null,
@@ -17,17 +17,22 @@
     "tde"
   ],
   "pos_error": null,
-  "pos_ref": "TDECat（Langis+2026）坐标（J2000）",
-  "redshift_type": "value",
-  "redshift_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）",
-  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；仅基础元数据，光变待补",
+  "pos_ref": "TDECat（Langis+2026）目录行坐标 10:33:58.907 +14:41:17.19（J2000）＝TNS ALeRCE AT 报告 #235204 位（ZTF astrometry）；ATLAS #237231 位差 0.39″、GOTO #235500 位差 0.19″；来源未标注定位误差半径与置信水平",
+  "redshift_type": "spec",
+  "redshift_ref": "TNS ZTF 协作分类报告 #20348（2025TNSCR.532....1C，SOAR/Goodman 2025-01-03 谱，TDE-He z=0.11）；TDECat（Langis+2026, 2026A&A...707A.171L）目录行 Redshift=0.11 同值；并列备查 FLEET 分类报告 #20560（2025TNSCR.960....1G）z=0.1105（Ca H&K 吸收线）",
+  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；仅基础元数据，光变待补。\n\n2026-12-18 Rusty-Harpoon@Zcode(A) 完成单源审核并补光变 5409 行（光学/IR，无 X 射线行、无射电行）；2026-12-18 独立复查发现一审 TDECat 下载为 curl 超时截断残片，已全量重取重建（见测光段③）。\n\n【身份核验（2026-12-18，TNS 对象页直连实读＋TDECat 目录行互证）】ra/dec 保留 158.495446/+14.688108（=10:33:58.907 +14:41:17.19）：TDECat（Langis+2026, 2026A&A...707A.171L）目录行与 TNS ALeRCE AT 报告 #235204（2024TNSTR4779....1M）共同采用的光学对应体位置（ZTF astrometry），按 2026-11-30 定位优先级裁定保留；来源未标注定位误差半径与置信水平，pos_error 与 pos_error_confidence 留空。交叉位置互差均 <0.4″：TNS AT 报告 #237231（ATLAS 位 10:33:58.892 +14:41:16.86，差 0.39″）、#235500（GOTO 位 10:33:58.894 +14:41:17.19，差 0.19″）、#235204（ALeRCE/ZTF 位，即现值）。宿主 SDSS J103358.88+144117.0（AT 报告 #235204 Host name 栏＋TDECat 目录行 Host name 同值）；本源为核瞬变（TDE），宿主唯一且两处权威记录一致，但宿主单独测光未在本 PR 处理，host_galaxy 维持 null、宿主名暂记本 comment。alias 三项均有真实出处：ATLAS24rvz＝TNS AT 报告 #237231（ATLAS_Bot1，发现 2024-12-26 12:51:47.808 UT orange-ATLAS 19.378 AB）＋TDECat 目录行 Alternative name；GOTO24ixe＝TNS AT 报告 #235500（GOTO_bot，发现 2024-12-09 05:56:57.696 UT L-GOTO 19.51 AB）＋TDECat 目录行 Alternative name；ZTF24abwsfdk＝TNS AT 报告 #235204（ALeRCE，发现 2024-12-02 11:35:38.000 UT g-ZTF 19.7619 AB，内部名栏）＋TDECat 目录行 ZTF name 栏。\n\n【T0（未改）】本源为 TDE，无高能触发（Trigger_Instrument=null），时间锚按 TDECat 全目录约定取发现时刻：T0=2024-12-02T11:35:38Z（=MJD 60646.4830787，g-ZTF 首探测）。TDECat 目录行 Discovery date=2024-12-02 11:35:38.000（g-ZTF 19.7619）与 TNS ALeRCE AT 报告 #235204 discovery date 同值；TNS phot ID 451420（JD 2460646.9830787）与 ALeRCE API detections 首点（candid 2892483075315015013，mjd 60646.48307870）再证；三方同刻度、无亚秒级分歧来源，T0 与 T0_offset 均维持原值，全表 5409 行 mjd=T0+time 复算自洽（逐行断言 |mjd−(T0+time)|<0.001 s）。\n\n【红移与分类】redshift 保留 0.11、redshift_type 由 value 改 spec：TNS ZTF 协作分类报告 #20348（2025TNSCR.532....1C，SOAR/Goodman 2025-01-03 谱，Carney/Stein/Hammerstein/Andreoni 等 ZTF AGN/TDE 工作组）报 TDE-He z=0.11；TDECat 目录行 Redshift=0.11 同值（已发表目录，按来源优先级取作字段值）。并列备查：FLEET 分类报告 #20560（2025TNSCR.960....1G，MMT/BINOSPEC 2025-01-23 谱，Gomez/Blanchard/Hiramatsu/Kumar/Berger/Gezari）报 z=0.1105（宿主 Ca H&K 吸收线）。分类 TDE-He＝强 He、可能宽 Hα、与已知 TDE 2018dyb 谱相近（FLEET 报告原文）；TDECat spectral_classes.csv 注 TDE-He（引 AstroNote 2025-50，2025-02-07 发布，坐标即本源）。tags.json 无 TDE 次类受控词，sub_tag 留空，PR 待决提议新增 tde-he。\n\n【测光入库 5409 行】＝①ALeRCE API（api.alerce.online/ztf/v1/objects/ZTF24abwsfdk/lightcurve，2026-12-18 实取）54 行：detections 38（fid=1→g、fid=2→r，magpsf 差分 PSF AB 星等，isdiffpos 全=1，candid 逐行入库，30 s 曝光 time_err=15 s；含发现告警 candid 2892483075315015013=T0 锚点行 time=0）＋non_detections 16（diffmaglim 5σ 差分上限）；其中 4 行与 TNS phot ID 451420/451421/451422/451423 同 epoch 同值（同一 ZTF 公共流告警，TNS 转引并标 Data provided by ZTF）→按 §3.4 单行保留、TNS phot 号写入行注；②TNS 对象页 photometry 表（2026-12-18 直连实读）5 行：ZTF r 最后非探测 ID 451419（lim 19.1541 AB，2024-11-29，不在 ALeRCE non_detections 内→独行保留）＋GOTO-N GOTO-2 非探测 ID 452012（lim 19.5 AB，180 s）＋GOTO-N GOTO-1 探测 ID 452013（19.51±0.13 AB，360 s，与 AT 报告 #235500 发现同刻度）＋ATLAS-02 非探测 ID 455489（lim 19.34 AB）＋ATLAS-02 探测 ID 455490（19.378±0.187 AB，与 AT 报告 #237231 发现同刻度）；③TDECat 官方补充仓库逐源测光表 target_AT2024admt_photometry.csv（github.com/dlangis/TDECat，论文 Data availability 指定入口；实际路径 Section 2: Photometry/Optical and Infrared/，git blob sha1=021ffe0b6a4f837939673fa9142244827bf72654，256564 B）5350 行。2026-12-18 全量重取：一审快照经 HTTP Range 逐字节证实为 curl 两次超时截断残片（恰为上游前 42153 B/878 数据行，末行「...CRTS;CRT」半行截断；残片 blob 34e8fd5ea8fa27d9cd9561124e61b06ff9372743 即该残片自身的哈希，已留档 downloads/tdecat_target_AT2024admt_photometry.truncated.bak，全量文件前 42153 B 与残片逐字节相等）；raw CDN 本机反复超时，改经 api.github.com contents API（base64）单发取全量，jsdelivr CDN 第二通道 sha256（dcdee7a35ffb32d8eed0534fe4efd954076bb7cbe144c54a60a0e7697c99f90f）逐字节一致；下载三断言全过：字节数=256564、git hash-object=021ffe0b6a4f837939673fa9142244827bf72654、csv 数据行=5350（每行恒 6 字段，半行即截断指纹，build_lc.py 以断言硬闸）。构成（文件按 MJD 升序）：LINEAR(CL) 323、SDSS u5/g6/r6/i6/z6、PS1 g/r/i/z 各 1、PTF(R) 42、PTF(g) 36、ALLWISE W1 24/W2 1、NEOWISE W1 202/W2 50、CRTS(CL) 672、ATLAS(o) 2473＋(c) 806、ZTF zg207/zr426/zi55——MJD 52614.48~60712.45（2002-11~2025-02）：档案段（耀发前宿主基线，总流量含宿）为基线主体（ATLAS 2772 行 MJD 57323~60399、ZTF 611、NEOWISE 241、CRTS 672，LINEAR/SDSS/PS1/PTF/ALLWISE 全部），爆发段 MJD 60400 起（上游数据天然间隙：ATLAS 60399.16→60400.37、ZTF 60398.36→60403.25、NEOWISE 60275.31→60432.46）有 ATLAS 507 行（60400~60712.45）、ZTF 77、NEOWISE 11。一审注记修正：残片末行 mjd 56329.42298 原注「原文 Filter=CRT 未滤光、BHTOM Observer 列缺失」系截断伪影，全量文件该行实为 Filter=CRTS(CL)、Observer=CRTS，已按原文改正（全量文件无 Filter=CRT 行）。系统口径按 Langis+2026 §3.1（arXiv:2506.05476v2 HTML 实读：ZTF/ATLAS/iPTF/Pan-STARRS g=AB，CRTS/ASAS-SN V/Swift/NEOWISE=Vega，Gaia 内部定标；原文声明其分析统一转 AB 但 CSV 值未转，故 CSV 原生系统照录）：LINEAR(CL)→G＋mag_system 留空（原文未声明 LINEAR 系统）、CRTS(CL)→G Vega、PTF(R)→R AB、PTF(g)→g AB（§3.1 iPTF=P48 同机 AB；仓内先例 AT2024as/AT2020ksf 同口径）、SDSS→u/g/r/i/z AB（SDSS 官方 asinh/AB 定标）、PS1→g/r/i/z AB（§3.1）、ATLAS(o/c)→atlas-orange/atlas-cyan AB（§3.1；TDECat Observer 列无站点号→telescope/instrument=ATLAS/ATLAS，仓内先例 AT2019teq 同）、ZTF(zg/zr/zi)→g/r/i AB（TDECat 未给望远镜/相机列→telescope/instrument=ZTF/空，仓内 TDECat 先例 AT2018zr/ASASSN-14ae 同）、ALLWISE→wise-w1/wise-w2 Vega（§3.1 WISE/NEOWISE；telescope/instrument=WISE/ALLWISE 既有口径不变）、NEOWISE→wise-w1/wise-w2 Vega（telescope/instrument=NEOWISE/NEOWISE-R，与既有 ALLWISE 25 行分 telescope/instrument 并存；仓内先例 AT2017eqx（telescope 拆分）＋AT2022bdw 等（instrument=NEOWISE-R）同）。未做银消改正（Langis+2026 §3.1 无消光改正声明→Gext_corr=n 全表有据；§3.3 的 UVOT 银消改正声明仅适用 UVOT 段，本源无 UVOT 文件）。跨源交叠处置（§3.4 同历元逐对判定，本批同值转引并入 0 组）：ALeRCE×TDECat ZTF 同历元 39 组（38 探测＋1 非探测，mjd 精确同刻）全部异值（差 0.38~2.56 mag；ALeRCE magpsf 差分告警口径 vs TDECat/BHTOM psf 编译口径，两管线非转引）→并存、双侧行注互指（其中 mjd 60708.252153 一组 ALeRCE 判未探测 lim 21.2452 AB 而 TDECat 值 18.687 AB 为探测，判存分歧→并存备查）；TNS ATLAS phot 455489/455490 与 TDECat ATLAS(o) 同历元（dmjd≈1e-5 d）异值（TDECat 18.497±0.089/18.480±0.089 vs TNS 上限 19.34 AB/探测 19.378±0.187 AB，差 0.84/0.90 mag）→并存、双侧行注互指；TNS ZTF r 非探测 451419 与 GOTO 两行无 TDECat 对应历元。TDECat 内部同历元异值并存 15 组（§3.4 无法判定是否同一次测量→并存不删、逐行注记）：SDSS 双管线对 14 组（11 组差 <0.005 mag、其余差 0.011/0.032/0.82 mag，其中 MJD 52998.45282 u 两值 22.911±0.348/22.096±0.167 差 0.82 mag）＋CRTS 1 组（MJD 54850.43165 两值 19.14±0.06/21.86±0.42，差 2.72 mag，机制 BHTOM/TDECat 未说明）；论文 §3.1 原文自承「BHTOM 光变可能含 artifacts（如 AT2019teq）」一并备查。TDECat 另有本源光谱 ascii（Section 3 AT2024admt_ascii_files，即上述两条 TNS 分类谱），无本源 UVOT/X 射线文件。\n\n【其他文献线索（2026-12-18）】Mukhopadhyay+2026（arXiv:2601.20934v2，PDF 实读）表 1 列本源 Bayesian-block 峰值时刻 tpeak=60670.4315（g–ZTF，ZTF 公共流分段分析派生量）——非测光点，不入 lc，仅备查；该文无本源其他测光。arXiv 元数据检索 AT2024admt 0 命中、无本源专文；GCN 全文库与 GCN 相关站点均无记录（TDE 预期内）。\n\n【测光检索留证（2026-12-18）】①仓内：gcn/archive 46198 篇全文按 AT2024admt/ATLAS24rvz/GOTO24ixe/ZTF24abwsfdk 逐名 grep -rl 全文检索＝0 命中；external/rssgrbag（140 行/74 源）与 external/grbsn_webtool（63 事件）无记录（源为 TDE，预期内）；②TNS 对象页 2024admt（直连实读）：photometry 表 9 行全部处置（4 探测并入 ALeRCE 行、1 探测+4 非探测独立入库——探测为 GOTO 452013/ATLAS 455490）、AT 报告 3 条、分类报告 2 条；③ALeRCE API：detections 38＋non_detections 16 全收；④ADS/SciX：本机无 API 凭据（403）→search-limited 登记 audit/unverified.tsv，但 TDECat 论文/官方机读表已从 arXiv＋GitHub 取得、TNS/ALeRCE 已覆盖耀发测光，未据此下「无文献」结论；⑤CDS/VizieR J/A+A/707/A171：vizier.cds.unistra.fr、cdsarc.cds.unistra.fr、vizier.u-strasbg.fr 三镜像 qcat 均 HTTP 404（2026-12-18 实测，网络可达而目录页不存在）→search-limited 登记；论文 Data availability 指定 GitHub 仓库已覆盖主目录＋逐源测光机读表，CDS 侧增量未知、不作「不存在」解读；⑥GCN 站（gcn.nasa.gov）API 本机 400（Unexpected Server Error），以仓内 46198 篇全文库检索为准（0 命中，覆盖等效）。结论：非零测光，共补 5409 行（光学/IR；无射电；X 射线 0 行）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "discovery_filter": "g-ZTF",
     "discovery_mag": "19.7619",
-    "ingest_source": "scix_tdecat_20261104"
+    "ingest_source": "scix_tdecat_20261104",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [
     {
@@ -35,6 +40,12 @@
       "source": "bot",
       "title": "Repeating flares, X-ray outbursts and delayed infrared emission: A comprehensive compilation of optical tidal disruption events: TDECat",
       "url": "https://ui.adsabs.harvard.edu/abs/2026A&A...707A.171L"
+    },
+    {
+      "name": "Mukhopadhyay+2026",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Constraining high-energy neutrinos from tidal disruption events with IceCube high-energy starting events",
+      "url": "https://arxiv.org/abs/2601.20934"
     }
   ],
   "host_galaxy": null
