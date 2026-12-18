@@ -1,33 +1,50 @@
 {
   "transient_id": "GRB260226A",
-  "alias": [],
+  "alias": [
+    "GRB260226443",
+    "GRB 260226.443",
+    "LAT GRB260226.44"
+  ],
   "ra": 41.93,
   "dec": 7.73,
-  "T0": "2026-02-26T10:37:55Z",
-  "T0_ref": null,
+  "T0": "2026-02-26T10:37:55.958Z",
+  "T0_ref": "external/fermi_gbm（FERMIGBRST）trigger_time=2026-02-26T10:37:55.958Z（触发 793795080.95811 MET / bn260226443；GCN 43840 整秒 10:37:55 UT 一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi",
+  "Trigger_Instrument": "Fermi/GBM",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
+  "pos_error": 396.0,
   "pos_ref": "GCN 43850",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "定位维持 GCN 43850 refined LAT 位置 RA=41.93, Dec=+7.73（0.11 deg = 396 arcsec，原文 90% containment、statistical error only -> pos_error_confidence=90）；备查：GCN 43840 GBM 地面位 RA=45.3, Dec=+15.7（stat 1.0 deg）；GCN 43843 BALROG RA=43.6, Dec=+9.6（1sigma stat 0.2 deg + sys 2 deg）；GCN 43844 LAT on-board RA=42.050, Dec=+8.033（0.5 deg, 90% containment, systematic only）。T0 旧值 2026-02-26T10:37:55Z（bot 整秒，extra_data.t0_basis=meta_trigger）改为 2026-02-26T10:37:55.958Z：external/fermi_gbm trigger_time 全值（FERMIGBRST，触发 793795080.95811 MET / bn260226443；GCN 43840 整秒 10:37:55 UT 一致），整表平移 delta=+0.958 s（照录触发仪器目录亚秒，2026-12-06 d8da5ea6 裁定）；GCN 43851 正文 At 10:39:05 UT triggered 与其自引触发号 793795080 / GCN 43840 矛盾，不采（原文笔误备查）。Trigger_Instrument 旧值 Fermi 改 Fermi/GBM（触发号 793795080 即 GBM 触发）。分类 lgrb：GCN 43840 likely LONG GRB；GCN 43851 T90 约 173 s（50-300 keV）；FERMIGBRST t90=173.06+/-72.7128 s（50-300 keV），按目录 t90 判 lgrb。红移无（截至 2026-12-18）：gcn/archive 18 篇全文无红移；arXiv API 命中 2 篇均无红移；Banerjee+2026（arXiv:2607.26129）明言 the redshift of GRB 260226A is not known。alias 依据：GRB260226443、GRB 260226.443 <- external/fermi_gbm name_alt（FERMIGBRST 官方目录）；LAT GRB260226.44 <- GCN 43848 subject/正文 MASTER 原文用名（明言 trigger No 793795080 即本源）。测光检索（2026-12-18）：仓内 gcn/archive 18 篇全文通读（GCN 43847/43848/43852 含未入库光学上限，43853/43858/43859/43878 已在库）；external/rssgrbag、external/grbsn_webtool 无该源记录；GCN 站事件页列 17 篇（archive 18 篇覆盖无遗漏）；ADS/SciX API 401 无凭据（search-limited，audit/unverified.tsv 登记，不据此下无文献结论）；arXiv API 全文检索命中 2 篇（arXiv:2607.26129 Banerjee+2026、arXiv:2607.27650 Huang+2026，均仅伽马谱学，无光学测光表）；TNS 不适用（GRB，非 AT/SN/CV）。-> 补录 MASTER（GCN 43847 56 行 + GCN 43848 98 行）与 LAST（GCN 43852）1 行，共 155 行上限。本源无 X 射线行（lc 无 keV 行；无 Swift/XRT 观测通告）。Gext_corr 依据：GCN 43853 not corrected for Galactic extinction、GCN 43858 not corrected for galactic extinction、GCN 43859 not corrected for Galactic extinction（原文明示未改正）-> 相关行 n；GCN 43878/43852/43847/43848 全文检索无银消改正声明 -> n。IPN：external/mpe_greiner 该行 IPN=y 备查（无 IPN GCN 通告，未改变定位优先级）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "fermigbrst_trigger_time",
+    "t0_note": "T0 为触发仪器 Fermi/GBM 目录亚秒值（原 t0_basis=meta_trigger、整秒 2026-02-26T10:37:55Z，旧值留 info.comment 备查）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Banerjee+2026",
+      "url": "https://arxiv.org/abs/2607.26129",
+      "title": "The ultra-fast afterglow of GRB 260226A",
+      "bibtex": "@article{Banerjee2026ultrafast, author = {Banerjee, Biswajit and Mei, Alessio and Ierardi, Annarita and Macera, Samanta and Oganesyan, Gor and Mohnani, Shraddha and Kammoun, Elias and Tiwari, Pawan and Ascenzi, Stefano and Ronchini, Samuele and Chopra, Ansh and De Santis, Alessio Ludovico and Covino, Stefano and D'Avanzo, Paolo and Melandri, Andrea and Piranomonte, Silvia}, title = {The ultra-fast afterglow of GRB 260226A}, journal = {arXiv e-prints}, year = {2026}, eid = {arXiv:2607.26129}, doi = {10.48550/arXiv.2607.26129}}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
