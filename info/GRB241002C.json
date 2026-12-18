@@ -1,28 +1,41 @@
 {
   "transient_id": "GRB241002C",
-  "alias": [],
-  "ra": 62.45,
-  "dec": -7.91,
+  "alias": [
+    "GRB 241002C",
+    "sb24100203",
+    "EI Eri",
+    "1RXS J040940.8-075327",
+    "4XMM J040940.8-075332"
+  ],
+  "ra": 62.42089,
+  "dec": -7.89196,
   "T0": "2024-10-02T09:20:48Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 37674（SVOM/ECLAIRs 触发通告）：「SVOM/ECLAIRs telescope triggered and located a long soft transient, labelled GRB 241002C (sbsb24100203) at 2024-10-02T09:20:48 UT (Tb)」；H.E.S.S. GRB 观测日志（hess-experiment.eu/science/hess-grb-obs）同记 2024-10-02 09:20:48 UTC 互证。触发时刻仅给到整秒、external/ 无 SVOM 触发目录快照，按①级通告原值取整秒（§3.2）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "SVOM/ECLAIRs",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": "GCN 37674",
+  "tag": [
+    "stellar-flare"
+  ],
+  "pos_error": 2.5,
+  "pos_ref": "Swift-XRT enhanced position（UKSSDC ToO 页 https://www.swift.ac.uk/ToO_GRBs/00021720 Source 1，UVOT 场天测量增强、2 次重叠共 1960 s；GCN 37698 开启 ToO、GCN 37702 认证该源即 EI Eri）：RA(J2000)=62.42089, Dec(J2000)=-7.89196，90% error radius=2.5″",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "重分类：GRB → 恒星耀发（RS CVn 型活动双星 V* EI Eri 的 X 射线耀发被误判为 GRB），依据 GCN 37702（Swift-XRT team 官方裁定：XRT 于 ECLAIRs 误差框内 T0+113.0~114.8 ks 仅检出该已知 RS CVn 变星、1.51±0.06 ct/s、无其他未编目 X 射线源，「We therefore conclude that GRB 241002C is not a GRB, but was instead due to EI Eri (also known as 1RXS J040940.8-075327 and 4XMM J040940.8-075332)」）。审核链（Rusty-Harpoon@Zcode(A) 2026-12-18）：[身份] SVOM/ECLAIRs 调试期触发长软暂现源（GCN 37674：Image Trigger 5-8 keV、best Alert SNR=8.9、时间窗 655.36 s）；同日划界：GRB 241002A（Swift/BAT，external/swift_bat trigger_time=2024-10-02T00:50:22.875360Z）与 GRB 241002B（Fermi/GBM trigger 749542463.76265）为同日独立事件，本源 T0 与它们均不相合，无 bot ETL 时标家族特征。[T0] 原库 2024-10-02T09:20:48Z 即 GCN 37674 触发时刻（Tb），数值不变、补 T0_ref；原 extra_data.t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」系 bot 导入残留表述，已改写（原值串保留于 t0_note，此处再留档）。[定位] 按 §3.1 定位优先级升级：旧值 ra=62.45, dec=-7.91（ECLAIRs 地面位，GCN 37674，统计 9.5′＋建议平方和叠加 10′ 系统误差≈13.8′，未标注置信水平）留此备查；中间值 SVOM/MXT 62.410/-7.896（90% c.l. 1′，GCN 37690）备查；新值 Swift-XRT enhanced position 62.42089/-7.89196（90% error radius 2.5″，UVOT 场天测量，UKSSDC ToO_GRBs/00021720 Source 1），pos_error_confidence=90 按原文「90% Error radius」；该位距 SIMBAD 源 V* EI Eri 3.6″、距 4XMM J040940.8-075332 1.6″（同页 Source 1 notes）。CDS（SIMBAD/VizieR）本轮全网不可达，未能取得优先级①的恒星天体测量坐标（Hipparcos 级），XRT enhanced 位与恒星光度位置一致（3.6″），留待后续精化。[分类] tag=[stellar-flare]、不保留 grb：重分类先例 GRB141029A/sb25041603（后者 GCN 40158「likely not a GRB but a flare from the M4V star」同型裁定）；sub_tag 留空——GCN 37674「long soft transient」的初始长暴定性已被 GCN 37702 否定、不得据此判 lgrb，tags.json 亦无恒星耀发细分类目；银河系内源红移不适用（保持 null）。[alias] 全部带出处：GRB 241002C（GCN 37674 原文用名）；sb24100203（GCN 37706 原文用名，SVOM 触发号；GCN 37674 同位置写作 sbsb24100203，sb 前缀重复排版）；EI Eri、1RXS J040940.8-075327（GCN 37690/37702 原文用名）；4XMM J040940.8-075332（GCN 37702 原文用名）。[测光] lc 6 行全为光学上限、已逐行复核（明细见各行 comment）：MITSuME Akeno 3 行 time 修正 22226.0→22226.67 s（GCN 37688 表 MID-UT 口径）、C-GFT 3 行 time 修正 22585.0→24205.0 s（GCN 37706 coadd 窗口中点口径），均补 time_err=1620 s、mjd 按 T0+time 重算保留 7 位小数；Gext_corr 六行均填 n（GCN 37688/37706 全文均无银消改正声明）。[测光检索（2026-12-18）] 仓内 gcn/archive（46,198 篇全文）检索「GRB241002C/GRB 241002C/sb24100203/EI Eri」命中 6 篇（GCN 37674/37688/37690/37698/37702/37706；其中 37688、37706 含光学测光即现有 6 行出处，37690/37698/37702 仅 X 射线内容）；external/rssgrbag 0 命中、external/grbsn_webtool 无该源、external 各 GRB 目录（swift_bat/swift_grb/heasarc_grbcat/mpe_greiner/fermi_gbm/konus_wind/batse）均无 GRB241002C 条目（旁证非 GRB）；GCN 新站直链已核（gcn.nasa.gov/circulars/37702 可达、正文与仓内存档一致）；arXiv API「GRB 241002C」0 命中、EI Eri 无本事件相关新论文、SVOM/ECLAIRs 近期论文（含 arXiv 2607.01091 全文检索）均未提及本事件；ADS/SciX API 无凭据（无 token 实测 HTTP 401，通道受限已登记 audit/unverified.tsv，不据此下「无文献」结论）；H.E.S.S. GRB 观测日志（hess-experiment.eu）列有本源 ToO（2024-10-02 23:22:18 UT~10-03 03:25:18 UT = T0+14.03~18.08 h）但未公布探测或上限数值；TNS 坐标检索（62.42089/-7.89196，半径 10″）「No results found」→ 无可补测光，lc 维持 6 行、补 0 行。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "GCN 37674（SVOM/ECLAIRs 触发通告 Tb=2024-10-02T09:20:48 UT）；H.E.S.S. 观测日志 2024-10-02 09:20:48 UTC 互证",
+    "t0_note": "T0 数值与 bot 原值一致（2024-10-02T09:20:48Z，GCN 37674 触发时刻 Tb；H.E.S.S. 观测日志互证），本次仅补 T0_ref 与判读依据；原 t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」系 bot 导入残留表述、已改写（Rusty-Harpoon@Zcode(A) 2026-12-18）；原值：t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [],
   "host_galaxy": null
