@@ -1,28 +1,41 @@
 {
   "transient_id": "GRB240511A",
-  "alias": [],
-  "ra": 336.67568,
-  "dec": 8.51315,
-  "T0": "2024-05-11T18:06:20Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
-  "redshift": 0.416,
-  "tag": [],
-  "pos_error": 1.9,
-  "pos_ref": "GCN 36431",
+  "alias": [
+    "GRB 240511A",
+    "GRB240511754",
+    "GRB 240511.754",
+    "bn240511754",
+    "BAT 1227767"
+  ],
+  "ra": 336.67584,
+  "dec": 8.51267,
+  "T0": "2024-05-11T18:06:53.226840Z",
+  "T0_ref": "Swift/BAT 触发仪器官方目录 batgrbcat（trigger 1227767，trigger_time=2024-05-11T18:06:53.226840Z，external/swift_bat 快照；MET 737143646.656）；GCN 36430 整秒 18:06:53 UT 一致；swiftgrbba trigger_time=2024-05-11T18:06:53.000Z 互证",
+  "T0_offset": -32.963358,
+  "T0_offset_ref": "Fermi/GBM 触发早于 BAT 自动触发 32.96 s：GCN 36428（GBM trigger MET 737143585.263482=18:06:20.263482 UT；FERMIGBRST 目录 MJD 60441.754401198 同值）；GCN 36460（GBM 团队：18:06:20.26 UT）；GCN 36459（BAT 主脉冲自 T−50 s 起，GBM 触发位于该脉冲结构内）——双仪器触发互相矛盾有 Swift 取 Swift（GRB130427A 同款先例），典型负偏移（提示词 §3.2）",
+  "Trigger_Instrument": "Swift/BAT",
+  "redshift": null,
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 2.0,
+  "pos_ref": "UKSSDC Swift-XRT enhanced position（external/swift_xrt_live 快照 2026-07-21：RA,Dec=336.67584,+8.51267，Err90=2.0″ radius 90% confidence；Goad et al. 2007, A&A, 476, 1401 方法、Evans et al. 2009, MNRAS, 397, 1177 管线）；旧值 ra=336.67568/dec=8.51315（bot 混取 GCN 36431 prompt 增强位 ra 与 GCN 36430 机上位 dec，1.9″）备查",
   "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
-  "sub_tag": [],
+  "redshift_ref": null,
+  "comment": "审核记录（Rusty-Harpoon@Zcode(A)，2026-12-18）。\n【身份】GRB 240511A = Swift/BAT 触发 1227767（GCN 36430：18:06:53 UT 触发并立即 slews；BAT 机上位 336.664/+8.514，3′；地面精化位 336.669/8.515±1.0′ 90%，GCN 36459；batgrbcat 目录 336.6685/8.514165）= Fermi/GBM 触发 737143585 / bn240511754（GCN 36428：18:06:20 UT；GCN 36460：18:06:20.26 UT；FERMIGBRST 目录 336.676/8.51317，error_radius 1.9″）。mpe_greiner 目录（GRB 240511A，Swift，OT=y）与 UKSSDC xrt_live 目录（trigger 1227767）同源互证，身份无疑。\n【T0】旧值 2024-05-11T18:06:20Z（bot 按 Fermi/GBM 触发整秒锚；extra_data 旧 t0_basis=\"meta_trigger\"、t0_note=\"t0 为 meta trigger-time（真实触发时刻）\"，已废弃）→ 新值取 Swift/BAT 官方目录触发时刻 2024-05-11T18:06:53.226840Z（batgrbcat trigger 1227767，external/swift_bat 快照同值；GCN 36430 整秒一致）。双仪器触发（GBM 18:06:20.263482 = BAT−32.963358 s；BAT 18:06:53.226840），按「互相矛盾有 Swift 取 Swift」及 GRB130427A 同款裁定取 BAT 纪元；GBM 精确值 18:06:20.263482（GCN 36428 MET 737143585.263482 按闰秒−5 s 换算；FERMIGBRST 目录 MJD 60441.754401198 同值）记入 T0_offset=−32.963358 s（BAT 主脉冲 T−50 s 起、GBM 触发位于该结构内，GCN 36459；典型负偏移，§3.2）。lc 全表 time/mjd 已按新 T0 重算（time=原文绝对时刻−新 T0，mjd=T0+time；本源无 keV 行；旧行 time 为曝光起点/窗口起点的语义错误一并修正，逐行见 lc comment）。\n【定位】旧值 ra=336.67568/dec=8.51315（bot 混用 GCN 36431 的 ra 与 GCN 36430 的 dec，pos_error=1.9″/GCN 36431）→ 新值取 UKSSDC XRT live 目录最终增强位 ra=336.67584/dec=8.51267，Err90=2.0″（external/swift_xrt_live 快照 2026-07-21，trigger 1227767；晚于 GCN 36431 增强位 336.67568/8.51317±1.9″ 90% 与 GCN 36446 天测改正位 336.67595/8.51273±2.4″ 90%，按「目录晚于通告取目录」）；GCN 36442 NOT 光学对应体位 22:26:42.23/+08:30:46.6（0.5″）系通告级、暂不满足 §3.1①「已发表文献」门槛，备查。pos_error_confidence=90（目录 Err90 口径）。\n【红移】旧值 0.416（bot 自 GCN 36498 邻近星系提取，redshift_ref=gcn_llm:circulars_meta）已废弃——GCN 36498 明示 z=0.416 系余辉东南 10.4″ 星系（[OII]+Hβ 定红移，投影 58 kpc），西北 5.9″ 另一候选若其发射线亦为 [OII] 则 z=0.420（33 kpc），原文结论「likely unrelated to the GRB」；余辉谱痕仅见于红于 4700 Å → GRB 自身红移下限 z>4.1（Lyman 极限约束）。受控词表无「下限」型，redshift 置 null、两候选星系列此备查；host_galaxy 不建立（候选未定论，§3.10）。\n【tag/sub_tag】tag=grb；sub_tag=lgrb——t90=94.978±3.557 s（FERMIGBRST 目录，50–300 keV；GBM 通告 T90≈95 s，GCN 36460）与 148.55±20.07 s（Swift-BAT，GCN 36459；batgrbcat 目录 148.536±17.066 s，15–350 keV），均远小于 1000 s，按目录 t90 判 lgrb（§3.9）；GCN 36428 亦称 likely LONG GRB。Epeak=250±20 keV（GCN 36460，T0−2.0–104.5 s CPL 拟合）；fluence=2.54±0.07e-5 erg/cm²（10–1000 keV，GCN 36460）。\n【alias】GRB 240511A（GCN 36430 原文用名；mpe_greiner 目录同）；GRB240511754、GRB 240511.754、bn240511754（external/fermi_gbm name_alt，FERMIGBRST 官方目录名，与 GCN 36428 trigger 240511754 同源）；BAT 1227767（external/swift_bat name_alt，batgrbcat 官方目录名，GCN 36459 用 trigger #1227767）。\n【测光检索（2026-12-18）】仓内 gcn/archive 全文检索（240511A/1227767/737143585/240511754/bn240511754/240511.754）命中 15 篇（36428/36430/36431/36435/36436/36442/36443/36445/36446/36452/36459/36460/36489/36498/38095），其中 9 篇含可用光学/射电测光或上限（36430/36435/36436/36442/36445/36452/36489/36498/38095）；external/rssgrbag（140 行/74 源）0 条、external/grbsn_webtool（63 事件）无本源、external/uvot_grb 与 konus_wind/fermi_lat/heasarc_grbcat/saxgrbmgrb/agile_mcal/wang2022/liang2023/guidorzi2025/minaev2020 无本源条目（swift_bat/swiftgrbba/fermi_gbm/mpe_greiner/swift_xrt_live 有目录参数行，仅用于身份/T0/定位互证，非测光）；GCN 站与仓内 archive 同集（archive 收至 circular 46319）；TNS 无本源条目（各通告均未报 AT 名）；ADS/SciX API 无 token 且 scixplorer.org 整站 WAF 拦截，记 search-limited（audit/unverified.tsv），改经 web 检索：未发现含本源测光表的已发表研究论文——Rhodes+2026（arXiv:2608.13697，AMI-GRB-2 射电目录）正文仅提及本源「radio counterpart 单次观测」并引 GCN 36489，其机读表「will be available」未见于 arXiv 源包与 Zenodo，已记 unverified.tsv（missing）；CHIME FRB 关联搜索（arXiv:2604.10629）仅表格列坐标提及、无测光。本 PR 新增 8 行（GTC r 检测 1 行 + MASTER-SAAO 上限 7 行）并对既有 9 行逐行修正时间语义/mag_system，详见 lc comment 与 PR 正文。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [],
   "host_galaxy": null
