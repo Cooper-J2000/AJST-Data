@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB070103",
-  "alias": [],
-  "ra": 352.581,
-  "dec": 26.823,
-  "T0": "2007-01-03T20:46:39Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 070103",
+    "GRB070103",
+    "BAT 254532",
+    "Swift 254532"
+  ],
+  "ra": 352.55749,
+  "dec": 26.87623,
+  "T0": "2007-01-03T20:46:39.412140Z",
+  "T0_ref": "external/swift_bat 目录 trigger_time=2007-01-03T20:46:39.412140Z（Swift/BAT 官方目录快照）；与触发通告 GCN 5988 'At 20:46:39.41 UT, the Swift Burst Alert Telescope (BAT) triggered'（trigger=254532）一致",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +17,23 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 156.0,
-  "pos_ref": "GCN 5991",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 1.6,
+  "pos_ref": "UKSSDC Swift-XRT live catalogue（external/swift_xrt_live 快照 2026-07-21；Evans+2009 MNRAS 397,1177），enhanced position，90% 包含半径",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Krühler+2012, ApJ 758, 46（宿主星系 X-shooter 发射线 Hβ/[O III]，VoR Table 1；DOI 10.1088/0004-637X/758/1/46）",
+  "comment": "身份：Swift/BAT 触发 GRB 070103（trigger 254532，GCN 5988），2007-01-03 单日唯一 Swift 事件。定位（2026-12-18 审核改用 §3.1 优先级②）：ra/dec 由 BAT 地面位改为 UKSSDC Swift-XRT enhanced 位 352.55749/+26.87623、pos_error 1.6″（90% 包含半径，目录文档明确所有误差为 90% 置信；external/swift_xrt_live 快照 2026-07-21，Evans+2009 MNRAS 397,1177 体系）；旧值留档备查：RA=352.581,Dec=+26.823、156″（sys+stat，90%，GCN 5991 BAT refined）；XRT refined（GCN 5992）RA=352.557917/Dec=+26.876158、3.7″（90%）与 Krühler+2012（VoR）宿主关联所用 XRT 位 1.5″（90%）亦备查；光学/IR 余辉从未被探测，无已发表光学对应体天体测量坐标，宿主星系坐标见 host_galaxy（Hjorth+2012 Table 3）。T0（§3.2 硬规则，触发仪器目录亚秒照录）：旧值整秒 2007-01-03T20:46:39Z → 2007-01-03T20:46:39.412140Z（external/swift_bat 目录 trigger_time 全值；与 GCN 5988 原文 'At 20:46:39.41 UT, the Swift Burst Alert Telescope (BAT) triggered' 一致），delta=+0.412140 s；全表 lc mjd := 新 T0 + time 重算（BA/GCN 行 time 本以 BAT 触发为纪元，按 §3.8 '保 time、重算 mjd'，23 行 10keV X 射线行同样只动 mjd、source 恒空、行数行序不变）；TAROT 自记 t0=20:46:39.072（GCN 5989）备查，与 Swift 目录全值差 0.340140 s（按 GCN 5988 舍入值 39.41 计为 0.338 s；地面钟口径，取触发仪器 Swift 值）。sub_tag=lgrb：t90=18.408±1.213 s（external/swift_bat 目录，15-350 keV），按目录 t90 判 lgrb；GCN 5991 T90=19±1 s（15-350 keV）备查。红移：z=2.6208±0.0007 为宿主星系发射线（Hβ,[O III]）X-shooter 光谱红移（Krühler+2012 VoR Table 1），故 redshift_type=spec-host；宿主-暴关联基于 XRT 位置（Krühler+2012 VoR 正文：070103 关联位误差 1.5″/90%）；HEASARC swiftgrb 目录 redshift_type=S 备查；Hjorth+2012 Table 3 notes='E'（宿主发射线）一致。alias 证据串：'GRB 070103' ← GCN 5988 标题原文用名 'GRB 070103: Swift detection of a burst'；'GRB070103' ← GCN 5992 标题原文用名 'GRB070103: Swift XRT refined analysis'（GCN 5994/5996 同形）；'BAT 254532' ← external/swift_bat name_alt；'Swift 254532' ← external/swift_grb name_alt。mag_system 推定依据：UVOT 行=Vega（UVOT 出厂星等为 Vega 系统，Poole+2008/Breeveld+2011，GCN 5993 未声明系统）；KPNO J 行=Vega（2MASS 点源表定标，Skrutskie+2006）；TAROT 行（USNO-B1 邻星定标）与 NOT 行（instrumental zeropoints 定标）原文未声明系统、留空；APO 行=AB（GCN 5996 原文声明）。银消改正（§3.3，逐行据原文）：GCN 5988/5989/5993 原文明确未改正（E(B-V)=0.07/0.1 mag 量级声明），GCN 5990/5994/5996 全文无改正声明，21 行均 Gext_corr=n，无 y 行。测光检索（2026-12-18）：仓内 gcn/archive 全文检索（grep '070103'）命中 8 篇——GCN 5988（Swift 通告，White 19.5/V 18.8 极限）、5989（TAROT 3 极限）、5990（NOT R~21.2/I~21 极限）、5991（BAT refined，无测光）、5992（XRT refined，仅 X 射线）、5993（UVOT 官方 11 极限）、5994（KPNO J=21 极限）、5996（APO i'/z' 5σ 极限）——其中 6 篇含光学/IR 数值，共 21 行上限，已全部在库并逐行核对更正（补 0 行）；external/rssgrbag 0 行、grbsn_webtool/wang2022/liang2023/minaev2020/guidorzi2025 无该源；文献：Krühler+2012（IOP VoR 全文已开，z=2.6208±0.0007 与宿主性质，无暂源测光表）、Hjorth+2012 （arXiv v2 Table 1/3，宿主测光已入 host_galaxy）、Xu+2010（arXiv v1，X 射线 rebrightening 环形喷流模型应用，无新测光）；ADS/SciX API 无凭据（api.scixplorer.org 与 api.adsabs.harvard.edu 均返回 401，已登记 audit/unverified.tsv search-limited 一行，不据此下'无文献'结论）；TNS 不适用（Swift GRB 编号，非 AT/SN/CV 命名）→ 无可用新增测光。X 射线行时间轴：本 PR 改 T0 后 23 行 10keV（UKSSDC Burst Analyser）保 time、mjd := T0+time 重算，整表平移 delta=+0.412140 s（check_t0_timebase 口径），X 射线行未参与去重、未增删、source 恒空。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2010A&A...523A...5X,\n       author = {{Xu}, M. and {Huang}, Y.~F.},\n        title = \"{Early rebrightenings of X-ray afterglows from ring-shaped GRB jets}\",\n      journal = {\\aap},\n     keywords = {gamma-ray burst: general, ISM: jets and outflows, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2010,\n        month = nov,\n       volume = {523},\n          eid = {A5},\n        pages = {A5},\n          doi = {10.1051/0004-6361/201014352},\narchivePrefix = {arXiv},\n       eprint = {1008.1686},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2010A&A...523A...5X},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
@@ -28,6 +41,18 @@
       "source": "bot",
       "title": "Early rebrightenings of X-ray afterglows from ring-shaped GRB jets",
       "url": "https://ui.adsabs.harvard.edu/abs/2010A&A...523A...5X"
+    },
+    {
+      "name": "Krühler+2012",
+      "url": "https://doi.org/10.1088/0004-637X/758/1/46",
+      "title": "The optically unbiased GRB host (TOUGH) survey. V. VLT/X-shooter emission-line redshifts for Swift GRBs at z~2",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Hjorth+2012",
+      "url": "https://doi.org/10.1088/0004-637X/756/2/187",
+      "title": "The optically unbiased GRB host (TOUGH) survey. I. Survey design and catalogs",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
