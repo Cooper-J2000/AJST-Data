@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB140709A",
-  "alias": [],
-  "ra": 304.666,
-  "dec": 51.222,
-  "T0": "2014-07-09T01:13:41Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 140709A",
+    "BAT 603810",
+    "GRB 140709.051"
+  ],
+  "ra": 304.66235,
+  "dec": 51.22497,
+  "T0": "2014-07-09T01:13:41.167180Z",
+  "T0_ref": "Swift/BAT 官方目录 external/swift_bat：BAT 603810 trigger_time=2014-07-09T01:13:41.167180Z（GCN 16546 整秒一致；触发仪器 Swift/BAT 优先，多仪器值 GBM 01:13:41.38=GCN 16555 备查）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +20,32 @@
   "pos_ref": "GCN 16548",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "Swift/BAT 触发 603810（GCN 16546：01:13:41 UT 整秒）；Fermi/GBM 同触发（trigger 426561224 / 140709051，GCN 16555）。T0 亚秒修正（2026-12-06 维护者 d8da5ea6 裁定，触发仪器目录值）：2014-07-09T01:13:41Z -> 2014-07-09T01:13:41.167180Z（external/swift_bat 目录 BAT 603810 trigger_time；δ=+0.167180 s），全表 mjd:=T0+time 重算（BA/XRT 行以 BAT 触发为纪元，保 time 动 mjd，行数行序不变）。定位（§3.1）：旧 304.666/+51.222（BAT 地面位，GCN 16553，1.0′，90%）-> 新 304.66235/+51.22497（UVOT-enhanced XRT 位，GCN 16548，1.6″，90%）；无已发表文献光学对应体坐标（OSN GCN 16554 ±0.5″、Virtual Telescope GCN 16559 残差 0.2″ 均为通告级候选位，与 XRT 位一致，不取代 XRT enhanced 位）。sub_tag=lgrb：t90=105.192±7.385 s（external/swift_bat，15-350 keV）；GCN 16553 T90=98.6±7.7 s；GBM 约 70 s（GCN 16555，50-300 keV），按目录 t90 判 lgrb。别名证据：GCN 16546 原文用名「GRB 140709A」；BAT 603810=external/swift_bat name_alt（官方 BAT 目录）；GRB 140709.051=external/fermi_gbm name_alt（FERMIGBRST trigger_name，bn140709051）。无红移测量（GTC i′ 衰减 21.3->22.0 确认候选余辉，GCN 16564；Littlejohns+2015 表 2 z 空；E(B-V)=0.40，Schlegel+1998）。检索留证（2026-12-18）：仓内 gcn/archive 全文命中 GRB140709A 通告 13 篇（16546/16547/16548/16549/16550/16553/16554/16555/16559/16564/16575/16595/16650）逐篇读取；external/rssgrbag、external/grbsn_webtool、external/uvot_grb、external/konus_wind、external/fermi_lat 无本源记录（swift_bat、fermi_gbm 有，作 T0 互证）；arXiv API 元数据 0 命中；Semantic Scholar+WebSearch 复核 -> 无本源专文，测光入库自 GCN 原文 + VoR（Anderson+2018 AMI 表 1；Littlejohns+2015 RATIR 表 3，经线索卡 #1814 接手复核）。本 PR 新增 20 行（BOOTES-2 R>16.5×1、RATIR/Littlejohns 表 3 上限×2、AMI 15.7 GHz×12、底片档案 V 上限×5）；discard=y 12 行（圈外源×6、AMI 被 VoR 取代×3、GCN16546 FC 被 16549 取代×1、RATIR e1 探测被 VoR 取代×2）",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
+  "articles": [
+    {
+      "name": "Anderson+2018",
+      "url": "https://doi.org/10.1093/mnras/stx2407",
+      "title": "The Arcminute Microkelvin Imager catalogue of gamma-ray burst afterglows at 15.7 GHz",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Littlejohns+2015",
+      "url": "https://doi.org/10.1093/mnras/stv479",
+      "title": "A detailed study of the optical attenuation of gamma-ray bursts in the Swift era",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
