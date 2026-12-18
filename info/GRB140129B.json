@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB140129B",
-  "alias": [],
-  "ra": 326.764,
-  "dec": 26.215,
-  "T0": "2014-01-29T12:51:09Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 140129B",
+    "GRB140129B",
+    "BAT 585149",
+    "GRB 140129BS"
+  ],
+  "ra": 326.756958,
+  "dec": 26.206361,
+  "T0": "2014-01-29T12:51:09.445Z",
+  "T0_ref": "Swift/BAT trigger 585149；GCN 15765（12:51:09 UT，整秒）；触发仪器官方目录 external/swift_bat trigger_time=2014-01-29T12:51:09.445000Z（亚秒值，直接采纳）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +17,23 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.7,
-  "pos_ref": "GCN 15770",
-  "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 0.61,
+  "pos_ref": "Ershova+2020 Table 20 OT coordinates（21:47:01.67 +26:12:22.9 J2000）= GCN 15765 Swift/UVOT white FC position（0.61″ radius, 90%）",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Fong+2022（Keck/DEIMOS 宿主光谱 [O II]λ3727/Hβ/[O III]λ5007 检出，Table 3；z=0.43±0.003）",
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。2026-12-18 审核（Rusty-Harpoon，PR #1948）：① T0 整秒 2014-01-29T12:51:09Z → 12:51:09.445Z（触发仪器官方目录 external/swift_bat trigger_time=2014-01-29T12:51:09.445000Z，BAT 触发号 585149；GCN 15765 整秒 12:51:09 UT 与目录整秒一致；δ=+0.445 s；lc 20 行 10keV X 射线行保 mjd、time 平移 −0.445 s，光学行 mjd:=T0+time 重算，行数行序不变）。② 定位按 §3.1 优先级改用已发表 OT 位：旧值 ra/dec=326.764/26.215 系 Swift-BAT 地面位（GCN 15774，2.1′ 90%；external/swiftgrbba 同值），且原 info 曾把 XRT 增强位误差 pos_error=1.7″/pos_ref=GCN 15770 错挂在该 BAT 坐标上（1.7″ 属 XRT 增强位 326.75708/26.20648）；新值 326.756958/26.206361=Ershova+2020 Table 20 OT 位（21:47:01.67 +26:12:22.9 J2000，即 GCN 15765 UVOT 白光 FC 位，该位 90% 误差 0.61″）。备查：XRT 增强位 326.75708/26.20648（GCN 15770，1.7″ 90%）；UVOT 精化位 326.75691/26.20638（GCN 15780，0.50″ 90%）；MASTER-Tunka 7 帧天测 21:47:01.71 +26:12:22.8 ±0.5″（GCN 15776）；Fong+2022 宿主 326.756871/26.206464（Table 2，Gold，与 OT 位差 ~0.5″）。③ 红移 z=0.43±0.003 取 Fong+2022 宿主 DEIMOS 光谱（redshift_type=spec-host）；mpe_greiner 目录同值 0.43（z_flag=h 宿主红移，原 redshift_ref=catalog:mpe_greiner）备查。④ sub_tag=sgrb：Fong+2022 Table B1 分类 SGRB（T90=1.36 s 取自 Swift BAT3 目录，分类依 Lien et al. 2016）；Swift/BAT 目录 t90=1.36±0.21 s（GCN 15774 与 external/swift_bat 一致）；GCN 15774 曾按软谱疑为长暴（probably not a short burst，早期通告判读，级别低于 VoR 研究文章，未采纳）；O'Connor+2022 附录 A1.6 同引 T90=1.35±0.21 s。⑤ alias 依据：「GRB 140129B」（GCN 15765 原文用名）、「GRB140129B」（GCN 15766/15776 原文用名）、「BAT 585149」（external/swift_bat name_alt 官方目录名）、「GRB 140129BS」（external/mpe_greiner name_alt 官方目录名）。⑥ 测光检索（2026-12-18）：仓内 gcn/archive 46,198 篇全文检索命中本源 8 篇（15765/15766/15770/15774/15776/15777/15780/16055，全部逐篇读取，含光学测光值的 15765/15776/15780/16055 已入库或据其修正）；external/rssgrbag、grbsn_webtool 无该事件记录；ADS/SciX API 无凭据（HTTP 401，见 audit/unverified.tsv search-limited 行），改用 OpenAlex（命中 24 条）+ Web 核查：命中研究文献 Ershova+2020（VoR Table 13 已入库 9 行）、Fong+2022（宿主/redshift/分类）、O'Connor+2022（附录仅宿主内容，无新余辉测光，未入库）、Volnova+2021 IKI GRB-FuN（Table II 仅转引 GCN 16055 同值，未另立行）。本 PR 新增 16 行：MASTER-Tunka 9（Ershova+2020 Table 13=GCN 15776 同值）+Swift/UVOT 7（GCN 15780）；GCN 15765 旧行 discard=y（被 15780 精化值取代）；GCN 16055 行时间锚按原文 mid 改正（9160→9459.936 s）。",
+  "sub_tag": [
+    "sgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2020ARep...64..126E,\n       author = {{Ershova}, O.~A. and {Lipunov}, V.~M. and {Gorbovskoy}, E.~S. and {Tyurina}, N.~V. and {Kornilov}, V.~G. and {Zimnukhov}, D.~S. and {Gabovich}, A. and {Gress}, O.~A. and {Budnev}, N.~M. and {Yurkov}, V.~V. and {Vladimirov}, V.~V. and {Kuznetsov}, A.~S. and {Balanutsa}, P.~V. and {Rebolo}, R. and {Serra-Ricart}, M. and {Buckley}, D. and {Podesta}, R. and {Levato}, H. and {Lopez}, C. and {Podesta}, F. and {Francile}, C. and {Mallamaci}, C. and {Yazev}, S.~A. and {Vlasenko}, D.~M. and {Tlatov}, A. and {Senik}, V. and {Grinshpun}, V. and {Chasovnikov}, A. and {Topolev}, V. and {Pozdnyakov}, A. and {Zhirkov}, K. and {Kuvshinov}, D. and {Balakin}, F.},\n        title = \"{Early Optical Observations of Gamma-Ray Bursts Compared with Their Gamma- and X-Ray Characteristics Using a MASTER Global Network of Robotic Telescopes from Lomonosov Moscow State University}\",\n      journal = {Astronomy Reports},\n         year = 2020,\n        month = feb,\n       volume = {64},\n       number = {2},\n        pages = {126-158},\n          doi = {10.1134/S1063772920020018},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2020ARep...64..126E},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
@@ -28,10 +41,17 @@
       "source": "bot",
       "title": "Early Optical Observations of Gamma-Ray Bursts Compared with Their Gamma- and X-Ray Characteristics Using a MASTER Global Network of Robotic Telescopes from Lomonosov Moscow State University",
       "url": "https://ui.adsabs.harvard.edu/abs/2020ARep...64..126E"
+    },
+    {
+      "bibtex": "@ARTICLE{2022ApJ...940...56F,\n       author = {{Fong, W. and Nugent, A. E. and Dong, Y. and Berger, E. and Paterson, K. and Chornock, R. and Levan, A. and Blanchard, P. and Alexander, K. D. and Andrews, J. and Cobb, B. E. and Cucchiara, A. and Fox, D. and Fryer, C. L. and Gordon, A. C. and Kilpatrick, C. D. and Lunnan, R. and Margutti, R. and Miller, A. and Milne, P. and Nicholl, M. and Perley, D. and Rastinejad, J. and Escorial, A. R. and Schroeder, G. and Smith, N. and Tanvir, N. and Terreran, G.}},\n        title = \"{Short GRB Host Galaxies. I. Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets}\",\n      journal = {The Astrophysical Journal},\n         year = 2022,\n        month = nov,\n       volume = {940},\n          eid = {56},\n        pages = {56},\n          doi = {10.3847/1538-4357/ac91d0},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2022ApJ...940...56F},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Fong+2022",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Short GRB Host Galaxies. I. Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets",
+      "url": "https://doi.org/10.3847/1538-4357/ac91d0"
     }
   ],
   "host_galaxy": {
-    "comment": "Fong+2022: Fong+2022 Table 2 Gold host association; Silver, Bronze, and Inconclusive associations were not imported. Host J2000 coordinates are from Table 2; Table A1 supplies the photometry. All magnitudes are AB and explicitly uncorrected for Galactic extinction in the burst direction. The table does not unambiguously identify the redshift method; redshift_type is null unless explicitly marked D. Host upper limits have no single uniformly stated confidence level; no 3-sigma label was invented.\nMerged-field decision: host coordinates taken from Fong+2022 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Fong+2022 according to the recency/method priority rule.",
+    "comment": "Fong+2022: Fong+2022 Table 2 Gold host association; Silver, Bronze, and Inconclusive associations were not imported. Host J2000 coordinates are from Table 2; Table A1 supplies the photometry. All magnitudes are AB and explicitly uncorrected for Galactic extinction in the burst direction. The table does not unambiguously identify the redshift method; redshift_type is null unless explicitly marked D. Host upper limits have no single uniformly stated confidence level; no 3-sigma label was invented.\nMerged-field decision: host coordinates taken from Fong+2022 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Fong+2022 according to the recency/method priority rule.\n2026-12-18 audit: all host values re-verified against the Fong+2022 VoR (IOP PDF) and its machine-readable tables (apjac91d0t2_mrt.txt Table 2; apjac91d0t5_mrt.txt Table A1): Table 2 row 140129B = 21:47:01.649 +26:12:23.270, z=0.43±0.003, r=23.55±0.07, Pcc=8.7e-04, Gold, This work; Table A1 photometry g/r/i/z/Y/J/H/K all match the values above (AB, uncorrected for Galactic extinction). redshift_type=spec-host set at info level from Table 3 spectroscopic log (Keck/DEIMOS 3x1800 s; lines identified: [O II] lambda3727, Hbeta, [O III] lambda5007).",
     "dec": 26.206463888888887,
     "photometry": [
       {
