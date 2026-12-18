@@ -1,28 +1,40 @@
 {
   "transient_id": "GRB230911C",
-  "alias": [],
-  "ra": 226.804167,
-  "dec": -41.330833,
+  "alias": [
+    "GRB 230911C",
+    "BAT 1191188"
+  ],
+  "ra": 226.7985,
+  "dec": -41.33017,
   "T0": "2023-09-11T08:47:25.515160Z",
-  "T0_ref": null,
+  "T0_ref": "Swift/BAT 官方目录 trigger_time=2023-09-11T08:47:25.515160Z（external/swift_bat 快照 trigger 1191188）；GCN 34655 给 08:47:25 UT（整秒）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 2.1,
   "pos_ref": "GCN 34658",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "定位改判（§3.1）：原库 ra/dec=226.804167/-41.330833 实为 GCN 34843 ATCA 第四历元（2023-10-16 UT）射电源拟合位 15:07:13\"±8\"/-41:19:51\"±1\"，与 pos_ref 所引 GCN 34658 XRT enhanced 位不符（bot 导入错挂）；按优先级取 GCN 34658 XRT enhanced 位 226.79850/-41.33017（2.1 arcsec, radius, 90% confidence，原文声明），旧值留此备查；该射电源距 XRT 位实算 15.5\"（原文自述 ~18\" 系粗写）、在 XRT 误差圆之外，原文自称 possible radio counterpart，成协性未确证，其位置不写入 ra/dec，仅在 lc 的 GCN34843 两行 comment 备注。无已发表光学/NIR 对应体文献，XRT enhanced 位即本源当前最高优先级定位，pos_error_confidence=90 沿用 GCN 34658 原文口径。T0 核验（2026-12-18）：2023-09-11T08:47:25.515160Z 与触发仪器 Swift/BAT 官方目录 trigger_time（external/swift_bat 快照 trigger 1191188）逐位一致，未改；GCN 34655 原文 \"At 08:47:25 UT\"（整秒）；external/swiftgrbba 快照 trigger_time=2023-09-11T08:47:25.000Z（整秒）互证；bot 的 t0_basis=meta_trigger 标记经核与 BAT 目录触发时刻为同一值，原键保留。Trigger_Instrument 由 Swift 细化为 Swift/BAT（GCN 34655：the Swift Burst Alert Telescope (BAT) triggered）。alias：新增「GRB 230911C」（GCN 34655 原文用名）与「BAT 1191188」（external/swift_bat 官方目录 name_alt）。sub_tag=lgrb 判据：GCN 34843 原文 \"long GRB 230911C\"；t90=16.21±2.89 s（15-350 keV，GCN 34675）与 t90=14.488±2.859 s（15-350 keV，external/swift_bat 目录）并列，均 >2 s，按目录 t90 判 lgrb。红移：未检索到任何红移测量，维持 null。测光检索留证（2026-12-18）：仓内 gcn/archive 全文检索命中 10 篇（34655/34658/34662/34665/34667/34671/34673/34675/34676/34843，其中 6 篇含光学/射电数值）；external/rssgrbag lightcurve.jsonl 0 命中、external/grbsn_webtool/SourceData 无此事件；IceCube GRBweb 页面同列这 10 篇 GCN、无额外通告；文献侧无 ADS/SciX API 凭据（已登记 audit/unverified.tsv status=search-limited），走 arXiv API （\"GRB 230911C\" 0 命中）+ OpenAlex（1 条：Tiwari+2026 A&A X-ray flares 样本文，正文无该源、X 射线样本超出审核范围）+ WebSearch 回退链，未见本源专文；ATCA PanRadio 协作首文 Leung+2026 （arXiv 2511.07644）仅含 GRB 230815A。结论：全部可用测光即上述 6 篇 GCN，本次入库 13 行新增（GOTO 3 + Swift/UVOT 7 + MASTER-OAFA 3）并修正原 6 行（BOOTES/LCOGT 中点化、ATCA 日期级锚定）；Swift/XRT 与 Burst Analyser X 射线数据（swiftgrbba 快照 xrt_11hr_flux 等）按契约暂不处理不入库。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [],
   "host_galaxy": null
