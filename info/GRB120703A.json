@@ -1,10 +1,16 @@
 {
   "transient_id": "GRB120703A",
-  "alias": [],
-  "ra": 339.353,
-  "dec": -29.726,
-  "T0": "2012-07-03T17:25:22Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 120703A",
+    "Swift 525671",
+    "BAT 525671",
+    "GRB120703726",
+    "363029120"
+  ],
+  "ra": 339.3567083,
+  "dec": -29.72325,
+  "T0": "2012-07-03T17:25:22.198180Z",
+  "T0_ref": "external/swift_bat trigger_time=2012-07-03T17:25:22.198180Z（触发仪器 Swift/BAT 官方目录；GCN 13408 通告整秒 17:25:22 UT 与之整秒一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +18,30 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.4,
-  "pos_ref": "GCN 13415",
+  "pos_error": 0.5,
+  "pos_ref": "Kohn+2015 Tab.2 = GCN 13411",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "定位改判：原 ra/dec=339.353/-29.726 为 Swift-BAT 地面位（GCN 13414、60″/90%）且与原 pos_ref=GCN 13415 的 XRT enhanced 位（339.35690/-29.72350、1.4″/90%）内部不一致；按 §3.1 优先级改取已发表文献光学对应体位 ra/dec=339.3567083/-29.7232500（Kohn+2015 MNRAS 448 1494 表 2、转录 Xu et al. 2012 GCN 13411 的 NOT StanCam OT 位、0.5″、该表列名 90 per cent error 而原始 GCN 13411 未标置信水平→按所采表口径填 90）；XRT enhanced 位（GCN 13415、1.4″/90%）与 UVOT 初步位（GCN 13418、339.35694/-29.72327、0.52″/90%）备查。T0 改判：整秒 2012-07-03T17:25:22Z（GCN 13408）→ 亚秒 2012-07-03T17:25:22.198180Z（触发仪器 Swift/BAT 官方目录 external/swift_bat 的 trigger_time、照录目录亚秒）；δ=T0_new−T0_old=+0.198180 s；Konus-Wind 触发 17:25:23.578（GCN 13412）与 GBM 目录触发 17:25:17.032（external/fermi_gbm）为各自仪器触发时刻、非本源标准 T0。行级时间轴：band=10keV 的 77 行为 UKSSDC Burst Analyser 数据、本以 BAT 触发为纪元 → 保 time、重算 mjd=T0+time（只动 mjd 列、行数行序不变、source 恒空）；ANDICAM 3 行为绝对时刻锚（07:07 UT）→ 保 mjd、time 平移 −0.198180 s。sub_tag=lgrb：external/swift_bat t90=51.704±21.396 s（15-350 keV）、external/swift_grb t90=47.51 s（15-150 keV）、external/fermi_gbm t90=8.96±1.38 s（50-300 keV）、GCN 13414 精化 T90=25.2±4.3 s（15-350 keV）、GCN 13412 Konus 原文分类 The long GRB——各源一致远大于 2 s、按目录 t90 与原文分类判 lgrb。alias 证据：GRB 120703A 为 GCN 13408 原文用名；GBM 目录触发名 GRB120703726 原文用名见 GCN 13417（trigger 363029120 / 120703.726）且同形于 external/fermi_gbm name_alt；Swift 525671 与 BAT 525671 分别为 external/swift_grb 与 external/swift_bat 的 name_alt；363029120 为 external/swift_grb name_alt（GBM 触发号）。宿主：Kohn+2015 报本源位置处 Herschel FIR 仅 ~2.7σ tentative 探测（表 3、100 µm 33±13 mJy 等）、表 2 红移栏空白——宿主未确证、不建 host_galaxy、该批 FIR 位置流量为宿主性质、不入 lc。测光检索（2026-12-18）：仓内 gcn/archive 全文命中 9 篇（13408/13411/13412/13414/13415/13416/13417/13418/13420、其中含光学数值 4 篇）；external/rssgrbag、external/grbsn_webtool、external/uvot_grb 均无该源；OpenAlex 全文检索（审核端无 ADS/SciX token、回退通道）命中 11 条=7 GCN+4 研究（Kohn+2015/Deng+2023/Oguri+2019/Connaughton+2015、仅 Kohn+2015 含可用光学对应体位、其余无入库级测光）；本 PR 新增 8 行光学测光（GCN 13418 七行+GCN 13411 一行）、GCN 13408 FC 白光行置 discard=y",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
+  "articles": [
+    {
+      "name": "Kohn+2015",
+      "url": "https://doi.org/10.1093/mnras/stv088",
+      "title": "Far-infrared observations of an unbiased sample of gamma-ray burst host galaxies",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
