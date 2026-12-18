@@ -1,26 +1,37 @@
 {
   "transient_id": "GRB150626B",
-  "alias": [],
-  "ra": 187.627,
-  "dec": 66.794,
-  "T0": "2015-06-26T20:22:52Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "alias": [
+    "GRB 150626B",
+    "BAT 646786"
+  ],
+  "ra": 187.63344,
+  "dec": 66.77183,
+  "T0": "2015-06-26T20:22:52.787720Z",
+  "T0_ref": "GCN 17966 原文 'At 20:22:52 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 150626B (trigger=646786)'；亚秒 .787720 照录触发仪器目录快照 trigger_time=2015-06-26T20:22:52.787720Z（external/swift_bat，2026-07-21 快照，trigger 646786，同表 MET 列与 UTC 列不一致，按规则一律以 UTC 列为准）；GCN 17966 独立互证：XRT 于 20:24:58.9 UT 开始观测＝触发后 126.1 s → 触发时刻 20:22:52.8",
+  "T0_offset": -15.56,
+  "T0_offset_ref": "Swift/BAT 官方目录快照 external/swift_bat summary_general_info/summary_burst_durations.txt：T100_start=-15.560 s（T100 区间 -15.560～32.440 s，相对 BAT 触发，trigger 646786；爆发辐射早于自动触发取负）；GCN 17981 精化分析原文 'starts at ~T-15 s' 同向印证；库内先例 GRB230123A/GRB240218A/GRB170810A（T100_start→T0_offset）同口径；纯元数据，不改写光变时间轴",
   "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.8,
-  "pos_ref": "GCN 17968",
+  "pos_error": 2.3,
+  "pos_ref": "external/swift_xrt_live（UKSSDC Swift-XRT Catalogue 快照 2026-07-21，trigger 646786 行：RA 187.63344, Dec +66.77183, Err90=2.3 arcsec，90% confidence）；GCN 17968 增强位 187.63331/+66.77177（1.8″，90%）互证",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-18，Rusty-Harpoon@Zcode(A)，PR #1951。定位：原 ra/dec=187.627/66.794 为 Swift/BAT 地面计算位（GCN 17981，1.9 arcmin，90% containment），而 pos_error=1.8″ 原系 XRT enhanced 口径（GCN 17968），坐标与误差原本不匹配；现按 §3.1 优先级②改取 XRT enhanced 位 187.63344/+66.77183、Err90=2.3″（pos_error_confidence=90，external/swift_xrt_live 快照 2026-07-21 trigger 646786 行；莱斯特在线实时页 12h30m32.03s/+66°46′18.6″ 同值互证）。备查：GCN 17968 增强位 187.63331/+66.77177（1.8″，90%，591 s PC 数据）；GCN 17966 快报增强位 187.6342/+66.7722（2.4″，90%）；GCN 17981 BAT 地面位 187.627/+66.794（1.9′，90%，旧值）。T0：旧值 2015-06-26T20:22:52Z（整秒，GCN 17966）；按触发仪器目录亚秒照录裁定（先例 GRB210905A/GRB230123A，维护者 2026-12-06 commit d8da5ea6 口径）改 T0=2015-06-26T20:22:52.787720Z（external/swift_bat trigger_time，2026-07-21 快照，按 UTC 列为准），δ=+0.78772 s；全表 mjd:=T0+time 重算（7 位小数），X 射线 10keV 行 82 行只动 mjd、time 及其余列不动、source 恒空，行数行序不变（BA 行本以 BAT 触发为纪元）；GCN 17966 独立互证：XRT 起始观测 20:24:58.9 UT＝触发后 126.1 s → 触发时刻 20:22:52.8。T0_offset=-15.56 s：external/swift_bat summary_burst_durations.txt T100_start=-15.560 s（T100 区间 -15.560～32.440 s，相对 BAT 触发，trigger 646786；触发前已有辐射取负）；GCN 17981 原文 'starts at ~T-15 s' 同向印证；库内先例 GRB230123A/GRB240218A/GRB170810A（T100_start→T0_offset）同口径；纯元数据，不改写光变时间轴。sub_tag=lgrb：t90=48.0±22.6 s（15-350 keV，GCN 17981 Swift-BAT 精化分析原文 'T90 (15-350 keV) is 48.0 ± 22.6 sec'；external/swift_bat 快照 t90=48.0 s 同值），按目录/通告 t90 判 lgrb。红移：无（UVOT/NOT/MASTER 全部仅上限、无光学对应体；external/swift_xrt_live Redshift 列 N/A）；无确定宿主，不建 host_galaxy。alias：'GRB 150626B'（GCN 17966 题名与 eventId 原文用名）、'BAT 646786'（external/swift_bat name_alt/Trig_ID，Swift-BAT 官方目录别名）。测光检索（2026-12-18）：仓内 gcn/archive 全文命中 8 篇（GCN 17966/17967/17968/17969/17970/17974/17981/17997，全部实读）：UVOT 上限 10 行（17970 表 9 行 + 17966 FC，含同曝光版本裁决 discard 1 行）、NOT r/z 上限 2 行（17969）、AMI-LA 16GHz 3 历元（17997）、MASTER-II 上限 1 行（17967）全部核入；external/rssgrbag（140 行/74 源）、external/grbsn_webtool、external/uvot_grb（626 源）均无本源；swift_bat/swiftgrbba/swift_xrt_live/mpe_greiner 仅目录级参数（身份与 T0 互证用，非测光）；GCN Circulars 官方全集（仓内 archive 46,198 篇）之外 GCN 站无更多本源通告；ADS/SciX API 无凭据（HTTP 401，已登记 unverified.tsv search-limited），改用 arXiv API + 网络检索：AMI 目录论文 Anderson+2017（arXiv:1709.06232）与 Rhodes+2026（arXiv:2608.13697v2）样本均不含本源、无本源专项文献；Saji+2023（ApJS，doi:10.3847/1538-4365/acf4ef）仅用本源 XRT 光变（X 射线行不处理）；TNS 无本源条目（GRB 非 AT/SN）。本 PR 补 MASTER-II 上限 1 行；MASTER-IAC 于 T0+90 s（20:24:22 UT）指向但图像过曝（evening sky），无可用上限，不入库（GCN 17967）。GCN 17997 首历元原文自相矛盾（UT 日期 06.85 vs '0.01 days post-burst'），行注如实记录并取 0.01 d=864 s。源条目由 UKSSDC Burst Analyser XRT 光变导入新建（bot，Evans+2007,2009 方法）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
