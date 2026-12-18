@@ -1,26 +1,73 @@
 {
   "transient_id": "GRB130608A",
-  "alias": [],
-  "ra": 24.597,
-  "dec": 41.492,
-  "T0": "2013-06-08T23:14:21Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "alias": [
+    "GRB 130608A",
+    "BAT 557771"
+  ],
+  "ra": 24.61111,
+  "dec": 41.50289,
+  "T0": "2013-06-08T23:14:21.348120Z",
+  "T0_ref": "GCN 14827（Swift/BAT 官方触发通告：At 23:14:21 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 130608A (trigger=557771)）；亚秒取触发仪器官方目录 external/swift_bat trigger_time=2013-06-08T23:14:21.348120Z（§3.2 亚秒级差异直接改进 T0，不写 T0_offset；GCN 14833/14850 同整秒互证，external/swiftgrbba 记 23:14:21.000）",
+  "T0_offset": -150.0,
+  "T0_offset_ref": "GCN 14850（Swift-BAT further analysis：『precursor emission from ~T-150 sec to ~T-90』，前驱发生于 BAT slew 期间未触发——真实辐射起始早于自动触发 >1 s，取负（§3.2；T0_offset 为纯元数据不改光变时间轴）；同型先例 GRB060211A（GCN 4757）、GRB061121A（GCN 5831）",
   "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
   ],
   "pos_error": 1.7,
-  "pos_ref": "GCN 14832",
+  "pos_ref": "GCN 14832（Enhanced Swift-XRT position：RA,Dec=24.61111,+41.50289，1.7 arcsec radius，90% confidence）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-18，Rusty-Harpoon@Zcode(A)，PR #2022。T0：旧值 2013-06-08T23:14:21Z（bot 整秒导入）→新值 2013-06-08T23:14:21.348120Z（触发仪器官方目录 external/swift_bat 的 trigger_time 全值；GCN 14827 原文整秒 23:14:21 UT、trigger=557771 同证，GCN 14833/14850 同整秒互证）；δ=+0.348120 s，全表 time 不动、mjd:=T0+time（9 位小数），X 射线行同样只动 mjd、source 恒空（硬规则 2 亚秒裁定，d8da5ea6 先例）。T0_offset=−150 s：GCN 14850『precursor emission from ~T-150 sec to ~T-90』（slew 期间未触发的前驱，触发前已有辐射）；纯元数据，不改时间轴。定位（§3.1）：旧值 ra=24.597、dec=41.492 系 GCN 14850 BAT ground 位（2.5′，sys+stat，90% containment），而旧 pos_error=1.7″ 与 pos_ref=GCN 14832 系 XRT enhanced 口径——坐标与误差/引用混配；新值取 GCN 14832 XRT enhanced：RA,Dec=24.61111,+41.50289（1.7″，radius，90% confidence）→pos_error_confidence=90（按原文声明，非沿用推定）；备查：UKSSDC 当前位（external/swiftgrbba）24.61112,+41.503（1.5″）；本源光学对应体从未被探测、无已发表对应体天测位，XRT enhanced 为最高可用级。红移：无任何测量值（9 篇 GCN 与文献检索均无光谱/测光红移），保持 null。sub_tag=lgrb：t90=151.852±10.612 s（15-350 keV，external/swift_bat 目录）按目录 t90 判 lgrb（§3.9）；互证 GCN 14850 T90=151.38±10.84 s（14850 声明 supersede GCN 14833 的 44.4±8.0 s，旧值弃用）。alias 证据串：新增『GRB 130608A』←GCN 14827 subject 原文用名；新增『BAT 557771』←external/swift_bat name_alt 官方目录名（GCN 14827 原文 trigger=557771 同证）。lc 处置（39 行→53 行）：33 行 10keV（Swift/XRT，UKSSDC Burst Analyser）不改不删不新增、不参与去重，仅随 T0 平移重算 mjd、source 恒空；RATIR 6 行（GCN 14836，r/i/Z/Y/J/H）数值逐值核对不变，时间锚由窗口起点（圆整日分数 2013/06 9.46 直接换算的 42483.0 s）改为 §3.8 窗口中点 42660 s（原文窗口 11.70–12.00 h after BAT trigger）、time_err=半窗 540 s，mjd 重算、comment 重写、source 署名；新增 14 行上限（均有明确时间锚）：Swift/UVOT 11 行（GCN 14870 表，TSTART/TSTOP 相对 BAT 触发换窗口中点/半窗；UVOT 光度系统=Vega 据原文引 Breeveld et al. 2011；未银消 E(B-V)=0.05 原文声明→Gext_corr=n；white FC 行另注 GCN 14827 初报『typical 3σ ~19.6 mag』系管线典型灵敏度描述、以 14870 精化值 >21.0 入库）、BOOTES-2/TELMA 2 行（GCN 14829：11×60 s 合成 >18.8、22×60 s 合成 >19.5，USNO-B1 R2 定标非 AB/Vega→mag_system 留空；原文钟时系 UTC+1 本地时误标 UT——钟时−1h 后与括注 136/142/165/176 min 全部自洽，且 Jelínek+2016（Adv. Astron. 2016:1928465）表 2 VoR 行 ∆T=2.3 h、C>18.8 证实，时间锚取真 UT 01:31:45–01:44:21/02:00:11–02:22:08 换中点/半窗；arXiv v1 表 2 已核、Wiley VoR 被 Cloudflare 拦、已登记 audit/unverified.tsv）、ISON-Kislovodsk 1 行（GCN 14861，SANTEL-400AN 960 s 合成 >18.1，time=起点 00:01:42 UT+Exp/2=+3321 s；原文表列 T0+mid=0.04170 d 与 start+Exp/2 差 282 s 的矛盾已按 §3.2 在行注如实记录；USNO-B1 R2→mag_system 留空）。新增行序插于首个 X 射线块与 RATIR 块之间、按 time 升序；既有行相对次序不变。测光检索留证（2026-12-18/2026-12-19 复核）：仓内 gcn/archive 46,198 篇全文检索『130608A/557771』命中 9 篇（14827/14829/14832/14833/14836/14838/14850/14861/14870）逐篇核对，上限全部入库；external/rssgrbag 无该源、external/grbsn_webtool 无该事件；GCN 站事件页与仓内一致（9 篇）；ADS/SciX API 无 token（HTTP 401，search-limited，已登记 unverified.tsv 通道行），回退 Crossref bibliographic（20 条模糊命中无本源专文）、INSPIRE『130608A』0 条、arXiv API 0 条、OpenAlex 免费额度拒（IP 共享额度耗尽）、WebSearch：无本源专文，仅 Jelínek+2016 表 2 转引（其 BOOTES 行已按上纳入库）与 Grupe+2013（ApJS 209, 20）X 射线量提及（超出审核范围，不入库）；TNS 不适用（无光学对应体、无 AT 名）。结论：文献仅 GCN 通告与 Jelínek+2016 一处转引，本 PR 新增 14 行。Gext_corr 逐行处置：UVOT/RATIR 行原文明确声明未做银消改正→n（留证于行注）；BOOTES/ISON 行全文检索确认无改正声明→n；X 射线行既有 n 不动；无 y 行（本源无已银消改正文献值）。articles 登记 5 篇实际使用的研究论文（Evans+2007 XRT BA 在线库方法、Evans+2009 XRT 自动分析/增强位方法、Goad+2007 XRT enhanced 位方法、Breeveld+2011 UVOT Vega 系统依据、Jelínek+2016 BOOTES 锚仲裁）；GCN 通告 0 条不入 articles，出处写在行 reference/comment。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20077530",
+      "title": "An online repository of Swift/XRT light curves of gamma-ray bursts",
+      "bibtex": "@ARTICLE{2007A&A...469..379E,\n       author = {{Evans}, P.~A. and {Beardmore}, A.~P. and {Page}, K.~L. and {Tyler}, L.~G. and {Osborne}, J.~P. and {Goad}, M.~R. and {O'Brien}, P.~T. and {Vetere}, L. and {Racusin}, J. and {Morris}, D. and {Burrows}, D.~N. and {Capalbi}, M. and {Perri}, M. and {Gehrels}, N. and {Romano}, P.},\n        title = \"{An online repository of Swift/XRT light curves of {\\ensuremath{\\gamma}}-ray bursts}\",\n      journal = {\\aap},\n     keywords = {gamma rays: bursts, gamma rays: observations, methods: data analysis, catalogs, Astrophysics},\n         year = 2007,\n        month = jul,\n       volume = {469},\n       number = {1},\n        pages = {379-385},\n          doi = {10.1051/0004-6361:20077530},\narchivePrefix = {arXiv},\n       eprint = {0704.0128},\n primaryClass = {astro-ph},\n       adsurl = {https://scixplorer.org/abs/2007A&A...469..379E},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "bibtex": "@ARTICLE{2009MNRAS.397.1177E,\n       author = {{Evans}, P.~A. and {Beardmore}, A.~P. and {Page}, K.~L. and {Osborne}, J.~P. and {O'Brien}, P.~T. and {Willingale}, R. and {Starling}, R.~L.~C. and {Burrows}, D.~N. and {Godet}, O. and {Vetere}, L. and {Racusin}, J. and {Goad}, M.~R. and {Wiersema}, K. and {Angelini}, L. and {Capalbi}, M. and {Chincarini}, G. and {Gehrels}, N. and {Kennea}, J.~A. and {Margutti}, R. and {Morris}, D.~C. and {Mountford}, C.~J. and {Pagani}, C. and {Perri}, M. and {Romano}, P. and {Tanvir}, N.},\n        title = \"{Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs}\",\n      journal = {\\mnras},\n     keywords = {methods: data analysis, catalogues, gamma-rays: bursts, Astrophysics},\n         year = 2009,\n        month = aug,\n       volume = {397},\n       number = {3},\n        pages = {1177-1201},\n          doi = {10.1111/j.1365-2966.2009.14913.x},\narchivePrefix = {arXiv},\n       eprint = {0812.3662},\n primaryClass = {astro-ph},\n       adsurl = {https://scixplorer.org/abs/2009MNRAS.397.1177E},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Goad+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20078436",
+      "title": "Accurate early positions for Swift GRBs: enhancing X-ray positions with UVOT astrometry",
+      "bibtex": "@ARTICLE{2007A&A...476.1401G,\n       author = {{Goad}, M.~R. and {Tyler}, L.~G. and {Beardmore}, A.~P. and {Evans}, P.~A. and {Rosen}, S.~R. and {Osborne}, J.~P. and {Starling}, R.~L.~C. and {Marshall}, F.~E. and {Yershov}, V. and {Burrows}, D.~N. and {Gehrels}, N. and {Roming}, P.~W.~A. and {Moretti}, A. and {Capalbi}, M. and {Hill}, J.~E. and {Kennea}, J. and {Koch}, S. and {vanden Berk}, D.},\n        title = \"{Accurate early positions for Swift GRBs: enhancing X-ray positions with UVOT astrometry}\",\n      journal = {\\aap},\n     keywords = {gamma ray: bursts, astrometry, Astrophysics},\n         year = 2007,\n        month = dec,\n       volume = {476},\n       number = {3},\n        pages = {1401-1409},\n          doi = {10.1051/0004-6361:20078436},\narchivePrefix = {arXiv},\n       eprint = {0708.0986},\n primaryClass = {astro-ph},\n       adsurl = {https://scixplorer.org/abs/2007A&A...476.1401G},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}\n",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Breeveld+2011",
+      "url": "https://doi.org/10.1063/1.3621807",
+      "title": "An Updated Ultraviolet Calibration for the Swift/UVOT",
+      "bibtex": "@INPROCEEDINGS{2011AIPC.1358..373B,\n       author = {{Breeveld}, A.~A. and {Landsman}, W. and {Holland}, S.~T. and {Roming}, P. and {Kuin}, N.~P.~M. and {Page}, M.~J.},\n        title = \"{An Updated Ultraviolet Calibration for the Swift/UVOT}\",\n     keywords = {astrometry, spectrophotometry, gamma-ray sources (astronomical), colour, 95.55.Br, 95.75.Fg, 98.70.Rz, 98.62.Qz, Astrometric and interferometric instruments, Spectroscopy and spectrophotometry, gamma-ray sources, gamma-ray bursts, Magnitudes and colors, luminosities, Astrophysics - Instrumentation and Methods for Astrophysics},\n    booktitle = {Gamma Ray Bursts 2010},\n         year = 2011,\n       editor = {{McEnery}, J.~E. and {Racusin}, J.~L. and {Gehrels}, N.},\n       series = {American Institute of Physics Conference Series},\n       volume = {1358},\n        month = aug,\n    publisher = {AIP},\n        pages = {373-376},\n          doi = {10.1063/1.3621807},\narchivePrefix = {arXiv},\n       eprint = {1102.4717},\n primaryClass = {astro-ph.IM},\n       adsurl = {https://scixplorer.org/abs/2011AIPC.1358..373B},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Jelínek+2016",
+      "url": "https://doi.org/10.1155/2016/1928465",
+      "title": "A Decade of GRB Follow-Up by BOOTES in Spain (2003–2013)",
+      "bibtex": "@article{Jelinek:2016umq,\n    author = \"Jel{\\'i}nek, Martin and others\",\n    title = \"{A decade of GRB follow-up by BOOTES in Spain (2003{\\textendash}2013)}\",\n    eprint = \"1610.04444\",\n    archivePrefix = \"arXiv\",\n    primaryClass = \"astro-ph.HE\",\n    doi = \"10.1155/2016/1928465\",\n    journal = \"Adv. Astron.\",\n    volume = \"2016\",\n    pages = \"1928465\",\n    year = \"2016\"\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
