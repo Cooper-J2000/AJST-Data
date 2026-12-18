@@ -1,28 +1,42 @@
 {
   "transient_id": "GRB220810A",
-  "alias": [],
-  "ra": 309.4,
-  "dec": 2.7,
-  "T0": "2022-08-10T23:15:42Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 220810A",
+    "GRB220810969",
+    "bn220810969",
+    "GRB 220810.969"
+  ],
+  "ra": 309.35,
+  "dec": 2.66,
+  "T0": "2022-08-10T23:15:42.081Z",
+  "T0_ref": "Fermi/GBM 官方目录 FERMIGBRST（external/fermi_gbm 快照）trigger_time=2022-08-10T23:15:42.081Z（trigger 681866147.080906 / bn220810969）；GCN 32455 原文「At 23:15:42 UT on 10 Aug 2022」整秒一致",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 1.58,
+  "pos_ref": "HEASARC FERMIGBRST（external/fermi_gbm 快照）bn220810969：RA=309.35 Dec=2.66，error_radius=1.58 deg（统计 1σ）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
-  "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "comment": "① T0：原 bot 值 2022-08-10T23:15:42Z（整秒，t0_basis=meta_trigger），照录触发仪器官方目录 external/fermi_gbm（FERMIGBRST）trigger_time=2022-08-10T23:15:42.081Z 改至亚秒（δ=+0.081 s，§3.2 查表行「只差亚秒的 T0 直接改进 T0」）；GCN 32455 原文 23:15:42 UT 整秒一致，目录值与通告差 <1 s、无 Issue #67 闰秒伪差。无他仪器触发；目录 t90_start=−1.28006 s 系 T90 窗口属性而非重锚依据，T0_offset 留空。lc 全表 3 行 time 按原文绝对 UT−新 T0 重算、mjd（来源绝对 UT）不动，|mjd−(T0+time)|≤1 s 逐行断言通过。② 定位：原库 ra/dec=309.4,2.7 为 GCN 32455 GBM 地面位（statistical uncertainty 1.6 deg），改用 FERMIGBRST 目录值 RA=309.35 Dec=2.66、error_radius=1.58 deg（目录晚于通告，按 §4-6 取目录；旧值留此备查）；pos_error_confidence=1sigma 据 FERMIGBRST error_radius 列定义（统计 1σ，external/fermi_gbm README），GCN 32455 未标注置信水平。两个 MeerLICHT 候选体均未获 Swift-XRT 检测（GCN 32464：候选体2 位置 9.9″ 内无 X 射线源；GCN 32469：候选体1 位置无源），无 XRT 增强位，亦无已发表文献光学对应体（检索见⑥），故维持触发仪器目录位。③ 分类：t90=8.96015±0.36206 s（FERMIGBRST，50–300 keV），按目录 t90 判 lgrb；GCN 32455 亦称 likely LONG GRB，两路一致；T50=3.84007±0.36205 s 备查。④ 别名：「GRB 220810A」←GCN 32455 等 6 篇通告 subject/eventId 原文用名；「GRB220810969」「bn220810969」「GRB 220810.969」←FERMIGBRST 官方目录（external/fermi_gbm）trigger_name/name_alt 原文用名（GCN 32455 原文 trigger 681866147.080906 / 220810969）。⑤ 身份与候选体：MeerLICHT 差分成像在 GBM 误差箱内报两个光学候选体（GCN 32460）——候选体1 RA=311.31569° Dec=+5.11110°（23:59:19 UT，q=11.51±0.06）、候选体2 RA=312.35241° Dec=+1.93601°（23:44:42 UT，q=17.52±0.07），Swift-XRT 后随两处均无 X 射线源、身份均未确证；无宿主（PanSTARRS 存档像无底源），host_galaxy 留空；lc 每行 comment 已标注所属候选体。MASTER-SAAO 巡天 8 条场限（GCN 32456）场心距两候选体位置均超出可证视场覆盖（FOV 先例 2×4 与 2×8 sq.deg. 并存、象限指向未知），未入库（见 PR 待决③）。⑥ 测光检索留证（2026-12-18）：仓内 gcn/archive 46,198 篇 JSON 全文检索「220810」命中 6 篇（32455 Fermi 定位、32456 MASTER 场限、32460 MeerLICHT 候选体、32461 Swift ToO、32464/32469 Swift-XRT 非探测，全文读毕；可用测光仅 GCN 32460 的 2 检测 1 上限，全部在库）；external/rssgrbag、grbsn_webtool、heasarc_grbcat、mpe_greiner、swift_bat/swift_grb/swift_xrt_live/uvot_grb、konus_wind、fermi_lat、batse 均无本源记录；arXiv 检索（searchtype=all）「GRB 220810A」「220810A」均 0 命中；OpenAlex title_and_abstract.search 两式均 0 命中；Crossref bibliographic 检索无题名含本源名的论文（仅模糊近邻，2026-12-18 实测）；ADS/SciX API 无凭据 401（search-limited，已登记 audit/unverified.tsv，不据以下「无文献」结论）；GCN 站在线逐篇核对 32455/32456/32460/32464 与库内快照一致。⑦ mag_system：GCN 32460 表头明示 Mag (AB)，3 行均 AB；Gext_corr 全表 n（GCN 32460 全文无银消改正声明，检索依据见 PR 说明）。本源 lc 无 band 含 keV 的 X 射线行（0 行）。",
+  "sub_tag": [
+    "lgrb"
+  ],
+  "pos_error_unit": "deg",
+  "pos_error_confidence": "1sigma",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [],
   "host_galaxy": null
