@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB140628A",
-  "alias": [],
-  "ra": 40.672,
-  "dec": -0.378,
-  "T0": "2014-06-28T13:35:37Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 140628A",
+    "BAT 602803"
+  ],
+  "ra": 40.66617,
+  "dec": -0.38489,
+  "T0": "2014-06-28T13:35:37.371060Z",
+  "T0_ref": "external/swift_bat 目录 trigger_time=2014-06-28T13:35:37.371060Z（trigger 602803）；GCN 16467 通告整秒 13:35:37 UT 与目录秒值一致，亚秒取触发仪器目录值",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +19,32 @@
   "pos_ref": "GCN 16475",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "定位改用更高优先级坐标（提示词 §3.1，2026-11-30 裁定）：ra/dec 40.672,-0.378（Swift/BAT 地面位，GCN 16473，1.0' 90% 包含；旧库值误配了 GCN 16475 的 XRT 半径 1.5\"）→ 40.66617,-0.38489（Swift-XRT enhanced，GCN 16475，1.5\" 半径 90% 置信，pos_error_confidence=90）；无已发表光学对应体天体测量坐标，XRT enhanced 位为现行最高优先级依据。T0 按触发仪器目录亚秒值改写：2014-06-28T13:35:37Z（GCN 16467 整秒）→ 2014-06-28T13:35:37.371060Z（external/swift_bat trigger_time，trigger 602803），δ=+0.371060 s；lc 全表 mjd := T0+time 重算（X 射线 BA 行以 BAT 触发为纪元，只动 mjd、保 time，source 恒空）。t90=10.54±0.87 s（external/swift_bat，15-350 keV；GCN 16473 精化分析 10.5±0.9 s 一致），按目录 t90 判 lgrb；Greiner+2024 表 2 同判 L。别名：GRB 140628A＝GCN 16467 原文用名；BAT 602803＝external/swift_bat name_alt。测光检索（2026-12-18）：仓内 gcn/archive 全文检索「GRB 140628A/140628/trigger 602803」8 篇（16467/16470/16471/16472/16473/16474/16475/16476，逐篇通读；其中 16471/16472（UVOT）、16474（Zadko）、16476（GROND）含光学测光数值）、external/rssgrbag 0 行、external/grbsn_webtool 无此事件、external/uvot_grb 无此源；arXiv API 元数据检索 0 篇；网络检索另命中 2 篇样本论文（Ror+2025 MNRAS 543,2404；arXiv:2509.07560），均只给 XRT 拟合参数（α≈1.21、T90~10.5 s 与 GCN 16475/目录一致）无新测光；并核 Greiner+2024（A&A 691,A158）表 2 行 140628A（L、GROND 起测 06-29 08:40:15 UT、Δt=68678 s、检出 y、引 GCN 16476）与 Coward+2016（PASA，10.1017/pasa.2016.61）表 2 行 140628A（24192-26172 s、N、Rlim=19.9、引 GCNC 16474）；无红移报道（redshift 留空）。本 PR 新增 9 行（UVOT 8 行取 GCN 16472 更正版、Zadko 上限 1 行）、修 7 行（GROND 数值/波段/AB/Gext_corr=n/JHK 上限语义原与原文一致保持不动，仅按原文中点 20.2/20.5 h 修正 time、补 time_err 并重算 mjd；旧库 72563/73643 s 无中点依据）；ADS/SciX 无 token 通道受限，已登记 audit/unverified.tsv（不据此判「无文献」）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
+  "articles": [
+    {
+      "name": "Coward+2016",
+      "url": "https://doi.org/10.1017/pasa.2016.61",
+      "title": "The Zadko Telescope: Exploring the transient Universe",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND gamma-ray burst sample. I. Overview and statistics",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
