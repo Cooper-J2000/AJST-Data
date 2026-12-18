@@ -1,26 +1,39 @@
 {
   "transient_id": "GRB051210",
-  "alias": [],
-  "ra": 330.192,
-  "dec": -57.622,
-  "T0": "2005-12-10T05:46:21Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 051210",
+    "BAT 171931",
+    "Swift 171931",
+    "GRB 051210S"
+  ],
+  "ra": 330.17159,
+  "dec": -57.61372,
+  "T0": "2005-12-10T05:46:21.168500Z",
+  "T0_ref": "触发时刻：GCN 4315/4318 通告 05:46:21 UT（trigger 171931）；亚秒取触发仪器目录 external/swift_bat trigger_time=2005-12-10T05:46:21.168500Z（external/swift_grb 同值）；δ=+0.1685 s，全表 mjd:=T0+time 平移",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 2.5,
+  "redshift": 1.3,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 4318",
-  "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 2.1,
+  "pos_ref": "UKSSDC Swift-XRT GRB Catalogue（Evans+2009）enhanced position，external/swift_xrt_live 目录快照 2026-07-21，Err90=2.1″（90%）",
+  "redshift_type": "phot",
+  "redshift_ref": "Leibler+2010（ApJ 725, 1202；宿主 SED phot-z=1.3±0.3；arXiv:1009.1147）",
+  "comment": "T0 亚秒化（§3.2/2026-12-06 硬规则）：旧整秒 2005-12-10T05:46:21Z（GCN 4315/4318 通告05:46:21 UT）→ 2005-12-10T05:46:21.168500Z，取触发仪器目录 external/swift_bat trigger_time（external/swift_grb 同值 171931），δ=+0.1685 s，全表 mjd:=T0+time 平移、行数行序不变。定位（§3.1 优先级）：旧 ra=330.192、dec=-57.622（external/swiftgrbba Burst Analyser BAT 位；main 原 pos_ref 记 GCN 4318 系 bot 导入即错，GCN 4318 原文 330.194、-57.623，2.0′ 90%）→ ra=330.17159、dec=-57.61372（Swift-XRT enhanced position，UKSSDC Swift-XRT GRB Catalogue 快照 2026-07-21，Err90=2.1″ 90%，Evans+2009）；中间链：GCN 4320 XRT refined 位 22h00m41.3s −57d36′48.2″、4.2″ 90%（LaParola+2006 同值）；无确认光学对应体（GCN 4330 Magellan r′ 源无变源声明、谱无特征），故未用光学位。红移：旧 redshift=2.5（mpe_greiner 目录 z_flag=phh＝宿主测光红移；grbrsh.html 红移出处页未列本源、出处不可溯）→ redshift=1.3、type=phot：宿主谱无任何发射/吸收线（Berger+2007 GMOS 9600 s：[O II]λ3727 非探→z≳1.55，Balmer/4000 Å break 非探→z≳1.4，取后者为稳健下限）；Leibler+2010 以 Maraston+2005 模型 SED 拟合得宿主 phot-z=1.3±0.3（其表注 e：光谱红移未知、此值为测光推得）；Kann+2011 采纳 z=1.4（据 Berger+2007 下限的工作值）；Greiner 目录 2.5 未采纳。分类：sub_tag=sgrb，按目录 t90=1.30±0.30 s（15-350 keV，Swift/BAT refined catalog，external/swift_bat）判 sgrb；另列 GCN 4318 t90=1.4±0.2 s、GCN 4321 引作 1.2±0.2 s（与 4318 原值 1.4±0.2 不一致，如实记录）、LaParola+2006 t90=1.27±0.05 s、Berger+2007 表 1.27 s、Kann+2011 归 Type I GRB。宿主候选（不建 host_galaxy，§3.10）：GCN 4330 Magellan LDSS3 r′ 源 22:00:40.93 −57:36:47.1（距 XRT 位约 3.1″）；谱无特征（Berger+2007），宿主测光备查不入库：Berger+2007 r′(AB)=24.04±0.15（2006-01-05）、同文表 23.80±0.15、Kann+2011 表注 R_C=24.00±0.1（并转引 Berger 23.85±0.15）、Leibler+2010 自测 24.22±0.34。测光检索留证（2026-12-18）：仓内 gcn/archive 全文检索（051210/171931）16 文件命中，其中本暴 GCN 11 篇（4315、4316、4317、4318、4319、4320、4321、4322、4323、4330、4331；含光学上限/数值的为 4319、4322、4323、4331）；external/rssgrbag 0 行、external/grbsn_webtool 无本源；外部 GCN 站与 archive 同为 11 篇（全文已读）；文献层 Kann+2011（VoR 表 1，补 1 行）、Berger+2007（补 1 行 r′(AB)>24.9）、Leibler+2010（红移）、LaParola+2006（arXiv v1 全文无测光表，UVOT 上限转引 GCN 4331）→ 本 PR 新增 3 行、修改 9 行、X 射线 18 行只动 mjd。别名出处：GRB 051210 ← GCN 4315 subject 原文用名；BAT 171931 ← external/swift_bat name_alt（Swift/BAT refined catalog）；Swift 171931 ← external/swift_grb name_alt（Swift GRB table）；GRB 051210S ← external/mpe_greiner name_alt（Greiner 目录）。LaParola+2006 正文笔误：触发日期误作 December 12 2005，应为 2005-12-10（GCN 4315）。",
+  "sub_tag": [
+    "sgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2006A&A...454..753L,\n       author = {{La Parola}, V. and {Mangano}, V. and {Fox}, D. and {Zhang}, B. and {Krimm}, H.~A. and {Cusumano}, G. and {Mineo}, T. and {Burrows}, D.~N. and {Barthelmy}, S. and {Campana}, S. and {Capalbi}, M. and {Chincarini}, G. and {Gehrels}, N. and {Giommi}, P. and {Marshall}, F.~E. and {M{\\'e}sz{\\'a}ros}, P. and {Moretti}, A. and {O'Brien}, P.~T. and {Palmer}, D.~M. and {Perri}, M. and {Romano}, P. and {Tagliaferri}, G.},\n        title = \"{GRB 051210: Swift detection of a short gamma ray burst}\",\n      journal = {\\aap},\n     keywords = {gamma rays: bursts, X-rays: bursts, Astrophysics},\n         year = 2006,\n        month = aug,\n       volume = {454},\n       number = {3},\n        pages = {753-757},\n          doi = {10.1051/0004-6361:20065083},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0602541},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2006A&A...454..753L},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
@@ -28,6 +41,24 @@
       "source": "bot",
       "title": "GRB 051210: Swift detection of a short gamma ray burst",
       "url": "https://ui.adsabs.harvard.edu/abs/2006A&A...454..753L"
+    },
+    {
+      "name": "Kann+2011",
+      "url": "https://doi.org/10.1088/0004-637X/734/2/96",
+      "title": "The Afterglows of Swift-era Gamma-Ray Bursts. II. Type I GRB versus Type II GRB Optical Afterglows",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Berger+2007",
+      "url": "https://arxiv.org/abs/astro-ph/0611128",
+      "title": "A New Population of High Redshift Short-Duration Gamma-Ray Bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Leibler+2010",
+      "url": "https://arxiv.org/abs/1009.1147",
+      "title": "The Stellar Ages and Masses of Short GRB Host Galaxies: Investigating the Progenitor Delay Time Distribution and the Role of Mass and Star Formation in the Short GRB Rate",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
