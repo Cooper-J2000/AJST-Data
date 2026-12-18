@@ -1,27 +1,32 @@
 {
   "transient_id": "GRB161017A",
-  "alias": [],
-  "ra": 142.766667,
-  "dec": 43.133333,
-  "T0": "2016-10-17T17:52:08.260000Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
-  "redshift": 2.013,
+  "alias": [
+    "GRB 161017A",
+    "GRB161017.74",
+    "BAT 718023",
+    "GRB161017745"
+  ],
+  "ra": 142.76888,
+  "dec": 43.12633,
+  "T0": "2016-10-17T17:51:51.169980Z",
+  "T0_ref": "GCN 20064（Swift/BAT trigger=718023，At 17:51:51 UT 触发定位）；亚秒取触发仪器官方目录 external/swift_bat（trigger_time=2016-10-17T17:51:51.169980Z，MET 498419528.192）；Konus-Wind 目录同锚（17:51:51.170，waiting mode）；Tachibana+2018（PASJ 70 92）正文亦以 t0=17:51:51 UT (BAT) 建时间轴；旧值 2016-10-17T17:52:08.260000Z 为 Fermi/GBM 锚（GCN 20068），作备查",
+  "T0_offset": -13.28,
+  "T0_offset_ref": "external/swift_bat summary_T100/summary_burst_durations（trigger 718023）T100_start=−13.280 s（相对 BAT 触发）；GCN 20076（BAT 第一集始 ~T−5 s）；GCN 20082（Konus-Wind 脉冲始 ~T0(BAT)−10 s）；GCN 20068（GBM 谱取 GBM T0−22.1 s = BAT−5.0 s）——爆发辐射早于自动触发 >1 s，典型负偏移（§3.2）",
+  "Trigger_Instrument": "Swift/BAT",
+  "redshift": 2.0127,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 20069",
-  "comment": null,
+  "pos_error": 1.4,
+  "pos_ref": "GCN 20067 (Swift-XRT enhanced position, 1.4 arcsec radius, 90% conf.)",
+  "redshift_type": "spec",
+  "redshift_ref": "Sadovnichy+2018（ApJ 861 48 VoR：GTC R2500I Mg II z=2.0127）；GCN 20077（同值）；首测 GCN 20069 z=2.013 备查",
+  "comment": "【2026-12-18 审核 Rusty-Harpoon@Zcode(A)】\n身份：GRB 161017A = Swift/BAT trigger 718023（GCN 20064，17:51:51 UT）= Fermi/GBM trigger 498419532/bn161017745（GCN 20068，17:52:08.26 UT，晚于 BAT 17.09 s）= Konus-Wind waiting mode （GCN 20082）= Lomonosov BDRG（GCN 20075，17:52:17 UT）；z=2.0127（GTC，Mg II）。\nT0：旧值 2016-10-17T17:52:08.260000Z（bot 按 GBM 锚）→ 新值取触发仪器 Swift/BAT 官方目录亚秒值 17:51:51.169980Z（多仪器触发矛盾取 Swift，先例 GRB130427A/190106A）；Trigger_Instrument 同步改为 Swift/BAT；T0_offset=−13.28 s 记爆发辐射起点早于 BAT 自动触发（T100_start 快照 + GCN 20076/20082）。\n时间轴（全表 823 行 mjd=T0+time 自洽，tools/check_t0_timebase.py 阻断级）：① 683 行 10keV BA 行本以 BAT 触发为纪元——保 time、重算 mjd（同时修复 bot 把 BAT 纪元 time 误按 GBM 锚换算的 +17.09 s 系统差；BAT 纪元逐值证明：BA white FC 起点 142.221950−74.8805=67.34 s ≈ GCN 20064「UVOT took a finding chart exposure of nominal 150.000 seconds with the White filter starting 67 seconds after the BAT trigger」逐值相符；GCN 20073「from 51 s to 46.2 ks」BAT 相对时标与 BA col1 同框）；② 57 行 BA UVOT 行同①；③ GCN20070/20064/20069/20081 行保来源绝对时刻 mjd、平移 time（+17.090020 s）；④ GCN20074/20071/20072/20079/20080 行按原文窗口中点重锚；⑤ Dainotti2024 目录 30 行转引 discard=y。\n定位：旧值 142.766667/+43.133333（无出处精度，bot 导入残差）→ 新值 GCN 20067 Swift-XRT enhanced 142.76888/+43.12633（1.4″ radius，90% conf）；UVOT preliminary 142.76915/+43.12676（0.42″ 90%，GCN 20074/20079）与 MASTER OT 09:31:04.6 +43:07:35.9（GCN 20063）备查。本源无已发表 VoR 光学对应体天体测量坐标（Sadovnichy+2018/Tachibana+2018 未给 OT 精化位），按定位优先级取②级 XRT enhanced。\n红移：2.013（GCN 20069 首测）→ 2.0127（Sadovnichy+2018 VoR 引 GTC R2500I Mg II，GCN 20077 同值；GCN 20078 TNG 2.01 一致）；intervening 系统 z=0.916、z=1.370 备查；redshift_type=spec（吸收线系）。\nsub_tag=lgrb：GCN 20082 明示 \"The long GRB 161017A\"；t90=217.048±6.863 s（external/swift_bat 目录，15-350 keV）/ 216.3±6.9 s（GCN 20076）/ 37.888±10.86 s（external/fermi_gbm 目录，50-300 keV）并列备查。\nalias 证据：「GRB 161017A」← GCN 20064 通告原文用名（各通告通用）；「GRB161017.74」← GCN 20063 MASTER 通告原文用名（subject: GRB161017.74 MASTER-Net OT detection）；「BAT 718023」← external/swift_bat name_alt（官方目录名）；「GRB161017745」← external/fermi_gbm name_alt（GBM trigger 名）。\nUVOT 系统裁定：BA 57 行星等为 AB 系（官方 qdp 流量 −2.5log10(F/3631 Jy) 57/57 逐值复算相符；与 GCN 20074 Vega 值差与 Vega→AB 零点一致（残差 0.02–0.11 mag，见待决⑤；逐带 u+1.02/uvw1+1.53/white+0.80/b−0.13/v+0.01）；Dainotti 目录 magAB_extcorr 文件按已 AB 仅扣 Aλ），mag_system 已改 AB——rule 11 Dainotti grbLC UVOT AB/Vega 误标实例。\n测光检索留证（2026-12-18）：仓内 gcn/archive 46,198 篇全文检索命中 19 篇（20063/20064/20067-20082/20142，逐篇通读，本 PR 已收录全部含测光锚点的行）；external/rssgrbag 0 行、external/grbsn_webtool 无本源；外部检索（Crossref/OpenAlex/INSPIRE/arXiv API/WebSearch→VoR）文献集 = {Sadovnichy+2018, Tachibana+2018, Zhou+2020（IJMPD 29(06) 2050043）, Dainotti+2024, Ershova+2020}：Sadovnichy+2018 ApJ 861 48 VoR 已取、表 2 全表入库；Tachibana+2018 PASJ 70 92 VoR 被 OUP bot 墙、arXiv v1 全文核（无数值测光表，仅 t0/E(B−V) 声明），已登记 audit/unverified.tsv；Zhou+2020 无 arXiv 版、VoR 受墙（WSP 全站 403，仅 Crossref 摘要级可及，已登记 audit/unverified.tsv），其数据若为已入库 GCN/BA/VoR 来源转引则无新增行（各表已全量入库）；仅检索提及、未用其数据，按「实际使用」标准不入 articles[]；Dainotti+2024 MNRAS 533 4023 官方 grbLC 机读表 92 行逐行对账；Ershova+2020（线索卡 audit/leads/GRB161017A.md，Table 20 本暴行=m_OT 13.4/首帧 UL 14.5，均系 GCN 20063/20075 转引）已否证不另入库并删卡。\n本 PR 新增 25 行（MASTER P\\ 通道 7、VoR 表 2 P/ 通道 13、UVOT b/v 2、SARA GCN 行 1、MASTER 上限 2），798→823 行（X 射线 683 行未动，仅 mjd 随 T0 重算）；30 行 Dainotti 转引置 discard=y（§3.4）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -88,7 +93,12 @@
         "v": 0.56
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [
     {
@@ -106,11 +116,11 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2018PASJ...70...92T"
     },
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {Dainotti, M. G. and De Simone, B. and Mohideen Malik, R. F. and Pasumarti, V. and Levine, D. and Saha, N. and Gendre, B. and Kido, D. and Watson, A. M. and Becerra, R. L. and others},\n        title = \"{An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution}\",\n      journal = {\\mnras},\n         year = 2024,\n        month = oct,\n       volume = {533},\n       number = {4},\n        pages = {4023-4043},\n          doi = {10.1093/mnras/stae1484},\narchivePrefix = {arXiv},\n       eprint = {2405.02263},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D},\n}",
       "name": "Dainotti+2024",
       "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "title": "An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution",
+      "url": "https://doi.org/10.1093/mnras/stae1484"
     },
     {
       "bibtex": "@ARTICLE{2019arXiv191209810M,\n       author = {P. Y. Minaev and A. S. Pozanenko},\n       title = {The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method},\n       journal = {arXiv e-prints},\n       year = {2020},\n       doi = {10.1093/mnras/stz3611},\n       eprint = {1912.09810},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract},\n}",
