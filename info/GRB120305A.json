@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB120305A",
-  "alias": [],
-  "ra": 47.549,
-  "dec": 28.495,
-  "T0": "2012-03-05T19:37:30Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 120305A",
+    "Swift 516997",
+    "BAT 516997",
+    "GRB 120305AS"
+  ],
+  "ra": 47.53617,
+  "dec": 28.49195,
+  "T0": "2012-03-05T19:37:30.107140Z",
+  "T0_ref": "external/swift_bat 目录 trigger_time=2012-03-05T19:37:30.107140Z（trigger 516997，external/swift_grb 同值）；GCN 13004 仅整秒 19:37:30Z（external/swiftgrbba 快照同为 19:37:30.000Z；BAT Lightcurve 通告 GRB_TIME=70650.10 SOD=19:37:30.10 UT）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +17,59 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 2.0,
-  "pos_ref": "GCN 13008",
-  "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 2.7,
+  "pos_ref": "external/swift_xrt_live（UKSSDC Swift-XRT Catalogue，2026-07-21 快照）astrometrically corrected 位（RA=47.53617 Dec=28.49195，Err90=2.7″）",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Fong et al. 2022（Short GRB Host Galaxies. I.，ApJ 940, 56；DOI 10.3847/1538-4357/ac91d0）表 2 宿主光谱红移 z=0.225±0.001（LBT/MODS 2×900 s，[O III]λ5007+Hα；Silver 级关联）；备查：catalog:mpe_greiner 同值 0.225（z_flag=h 宿主星系红移）",
+  "comment": "Swift 短暴（BAT trigger 516997；谱滞后 2.0+0.6/−0.9 ms 支持 short 分类，GCN 13015）。定位：原库 ra/dec=47.549/28.495 实为 GCN 13007 BAT 地面位（1.0′，90% containment），却配 pos_ref=GCN 13008 的 2.0″ 口径，坐标与误差来源错配（旧值留此备查）；现按 §3.1 优先级②取 UKSSDC Swift-XRT Catalogue（external/swift_xrt_live，2026-07-21 快照）astrometrically corrected 位 RA=47.53617 Dec=28.49195、Err90=2.7″（目录文档声明全部误差 90% 置信 → pos_error_confidence=90）；备查：GCN 13008 enhanced 位 47.53639/28.49191、2.0″（90%，448 s PC+1 UVOT 图）、GCN 13010 引 improved 位 03:10:08.76 +28:29:30.2（1.9″）、GCN 13004 BAT onboard 47.546/+28.493 3′（90%）。无光学对应体（UVOT/LT/MASTER/D50 全为上限，O'Connor+2022 深成像 XRT 位处 G>24.6/R>24.9 亦未探测），优先级①无可用，止于②级 XRT 增强位终值。T0：由 GCN 13004 整秒 2012-03-05T19:37:30Z 按触发仪器目录亚秒值直接改为 2012-03-05T19:37:30.107140Z（external/swift_bat trigger_time；external/swift_grb 同值），δ=+0.107140 s；swiftgrbba/BAT Notice 与 GCN 13004 同为整秒或 30.10（备查）；bot ETL 时标家族逐项排查：非同日另一事件、无整秒/整毫秒自差机制、无 GCN 行级错锚。全表 55 行按新 T0 重算 mjd=T0+time（7 位小数，整体平移 δ）：23 行 band=10keV X 射线行只动 mjd、source 恒空、行数行序不变（BA time 本以 BAT 触发为纪元）；非 X 射线行按 GCN 13011 T_start/T_stop 窗口改中点+半跨、GCN 13010 EVLA 与 GCN 13005/13016 窗口起点+半曝光，逐行 comment 留证。分类：t90=0.10±0.02 s（GCN 13007，15-350 keV；external/swift_bat 目录 t90=0.0999999±0.012 s 同能段），按目录 t90 判 sgrb；Fong+2022 分类表亦列 SGRB（T90=0.1 s，Lien+2016 口径；Jespersen+2020 法判 'S'）。红移：z=0.225±0.001 为宿主候选光谱红移（redshift_type=spec-host，redshift_ref=Fong+2022）；宿主关联为 Silver 级（Pcc=0.053，0.02<Pcc≤0.10，非 Gold 确证）→ host_galaxy 不建，候选 G1 留此备查：Fong+2022 表 2：RA=03h10m08.754s Dec=+28°29′35.87″（=47.536475, +28.493297），r=22.398±0.050 AB，z=0.225±0.001；O'Connor+2022 §A2.2：G1 距 XRT 位 5.4″、消光改正后 G=21.70±0.06/R=21.53±0.04/i=20.85±0.08（观测值 23.00±0.06/22.28±0.04/21.56±0.08，A_λ=1.30/0.75/0.71），Pcc=0.07，log(M*/M☉)≈9.8，R_o=18.09±5.25 kpc（Fong 表 5，4.967″±1.44″）；griz 暗示 4000 Å 破裂在 i 波段（z~0.6-0.9 粗估）被 Fong+2022 LBT/MODS 谱 z=0.225 取代；O'Connor 引 LDT 2014-03-06 r/Keck 2014-10-25 G,R 成像为宿主搜索深度、非瞬变体测光，未入库；Fong Paper I 脚注 30：XRT 位外围较亮天体为恒星。X 射线谱（GCN 13009）：本征 N_H=4.7(+1.1/−0.9)e21 cm⁻²、Γ=1.94(+0.21/−0.20)、decay α=2.66(+0.22/−0.19)；BAT fluence=2.0±0.1e-7 erg/cm²（15-150 keV）、1-s 峰光子流量 2.2±0.2 ph/cm²/s（GCN 13007）。测光检索（2026-12-18）：仓内 gcn/archive 全文检索「120305A/516997」命中 10 篇（GCN 13004/13005/13006/13007/13008/13009/13010/13011/13015/13016，逐篇打开核对；GCN Report 369.1 UVOT 表与 GCN 13011 同值互证）；external/rssgrbag（Chandra & Frail 2012）、external/grbsn_webtool、external/konus_wind 无该源记录；ADS/SciX 无 API token（api.adsabs.harvard.edu 与 api.scixplorer.org 均 HTTP 401，通道受限登记 audit/unverified.tsv，不据此下「无文献」结论）；OpenAlex 命中 20 条→逐篇排查 8 篇研究文（O'Brien+2012 PoS、Zhang+2017、Garcia-Cifuentes+2023、Ierardi+2026、Shen+2024、Chen+2023 均为 X 射线/理论样本无光学逐点表；Jeong+2024 宿主性质表与 Fong+2022 同值）；TNS 不适用（GRB 非法命名）；补 19 行：MASTER GCN 13005 16.0 mag 5σ（10 s 曝光）、D50 GCN 13016 Rc~17.5 单帧极限（20 s）、AMI-LA 15.7GHz 16 历元 3σ 上限（Staley+2013 Table A1，与 Anderson+2017 目录同 16 历元逐日互证，Concat 合并行按同库先例未入库）、Fong+2015 表 8 VLA 5.8GHz 第二历元 δt=2.25 d <18 μJy（3σ）。线索卡处置：audit/leads/GRB120305A.md（Fong+2015 表 7/表 8 转抄，PR #400 留，status=extracted）经 VoR（IOP ApJ 815,102 PDF 实取通读）逐行核实：表 8 VLA 双历元采纳——δt=0.16 d 历元＝GCN 13010 同一观测（保留 GCN 行、Fong+2015 互证），δt=2.25 d 历元（This work）补录 1 行；表 7 GROND J 行（18.6 h，<20.9 μJy）系线索卡误归属——VoR 表 7 该行属 GRB 120521A（Rossi et al. 2012 同块），120305A 光学仅 Liverpool r 一行（Virgili et al. 2012＝GCN 13006，已互证），未采纳并留证；卡已随本 PR 删除（§3.11）。alias 证据：GRB 120305A（GCN 13004 等 10 篇通告 subject/body 原文用名）；Swift 516997（external/swift_grb name_alt；GCN 13006 原文 'SWIFT trigger 516997'）；BAT 516997（external/swift_bat name_alt）；GRB 120305AS（external/mpe_greiner 目录 name_alt，短暴后缀 S 惯例）。Gext_corr 全表逐行处置：GCN 13004/13011 明言未做银消改正（E(B-V)=0.43）→ n；GCN 13006/13005/13016 全文无改正声明（全文检索确认）→ n；射电行（5.8GHz/15.7GHz）银消改正物理上不适用 → n；UVOT 行 mag_system 推定 Vega 依据 GCN 13011 引 Breeveld+2011 UVOT photometric system；LT 行 vs USNO-B1 定标原文未声明系统留空。",
+  "sub_tag": [
+    "sgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
+  "articles": [
+    {
+      "name": "Fong+2015",
+      "url": "https://doi.org/10.1088/0004-637X/815/2/102",
+      "title": "A Decade of Short-duration Gamma-Ray Burst Broadband Afterglows: Energetics, Circumburst Densities, and Jet Opening Angles",
+      "bibtex": "@ARTICLE{fong2015,\n  author = {Fong, W. and Berger, E. and Margutti, R. and Zauderer, B. A.},\n  title = {A Decade of Short-duration Gamma-Ray Burst Broadband Afterglows: Energetics, Circumburst Densities, and Jet Opening Angles},\n  journal = {The Astrophysical Journal},\n  year = {2015},\n  volume = {815},\n  pages = {102},\n  doi = {10.1088/0004-637X/815/2/102}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Fong+2022",
+      "url": "https://doi.org/10.3847/1538-4357/ac91d0",
+      "title": "Short GRB Host Galaxies. I. Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets",
+      "bibtex": "@ARTICLE{fong2022,\n  author = {Fong, Wen-fai and Nugent, Anya E. and Dong, Yuxin and Berger, Edo and Paterson, Kerry and Chornock, Ryan and Levan, Andrew and Blanchard, Peter and Alexander, Kate D. and Andrews, Jennifer and Cobb, Bethany E. and Cucchiara, Antonino and Fox, Derek and Fryer, Chris L. and Gordon, Alexa C. and Kilpatrick, Charles D. and Lunnan, Ragnhild and Margutti, Raffaella and Miller, Adam and Milne, Peter and Nicholl, Matt and Perley, Daniel and Rastinejad, Jillian and Rouco Escorial, Alicia and Schroeder, Genevieve and Smith, Nathan and Tanvir, Nial and Terreran, Giacomo},\n  title = {Short GRB Host Galaxies. I. Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets},\n  journal = {The Astrophysical Journal},\n  year = {2022},\n  volume = {940},\n  pages = {56},\n  doi = {10.3847/1538-4357/ac91d0}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "OConnor+2022",
+      "url": "https://doi.org/10.1093/mnras/stac1982",
+      "title": "A deep survey of short GRB host galaxies over z ∼ 0–2: implications for offsets, redshifts, and environments",
+      "bibtex": "@ARTICLE{oconnor2022,\n  author = {O'Connor, Brendan and Troja, Eleonora and Dichiara, Salvatore and Beniamini, Paz and Cenko, S. Bradley and Kouveliotou, Chryssa and González, João Bilbao and Durbak, Jade and Gatkine, Pratyush and Kutyrev, Alexander and Sakamoto, Takanori and Sánchez-Ramírez, Ramona and Veilleux, Sylvain},\n  title = {A deep survey of short GRB host galaxies over z $\\sim$ 0--2: implications for offsets, redshifts, and environments},\n  journal = {Monthly Notices of the Royal Astronomical Society},\n  year = {2022},\n  volume = {515},\n  pages = {4890--4928},\n  doi = {10.1093/mnras/stac1982}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Staley+2013",
+      "url": "https://doi.org/10.1093/mnras/sts259",
+      "title": "Automated rapid follow-up of Swift gamma-ray burst alerts at 15 GHz with the AMI Large Array",
+      "bibtex": "@ARTICLE{staley2013,\n  author = {Staley, T. D. and Titterington, D. J. and Fender, R. P. and Swinbank, J. D. and van der Horst, A. J. and Rowlinson, A. and Scaife, A. M. M. and Grainge, K. J. B. and Pooley, G. G.},\n  title = {Automated rapid follow-up of Swift gamma-ray burst alerts at 15 GHz with the AMI Large Array},\n  journal = {Monthly Notices of the Royal Astronomical Society},\n  year = {2013},\n  volume = {428},\n  pages = {3114--3120},\n  doi = {10.1093/mnras/sts259}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Anderson+2017",
+      "url": "https://doi.org/10.1093/mnras/stx2407",
+      "title": "The Arcminute Microkelvin Imager catalogue of gamma-ray burst afterglows at 15.7 GHz",
+      "bibtex": "@ARTICLE{anderson2017,\n  author = {Anderson, G. E. and Staley, T. D. and van der Horst, A. J. and Fender, R. P. and Rowlinson, A. and Mooley, K. P. and Broderick, J. W. and Wijers, R. A. M. J. and Rumsey, C. and Titterington, D. J.},\n  title = {The Arcminute Microkelvin Imager catalogue of gamma-ray burst afterglows at 15.7 GHz},\n  journal = {Monthly Notices of the Royal Astronomical Society},\n  year = {2017},\n  volume = {473},\n  pages = {1512--1536},\n  doi = {10.1093/mnras/stx2407}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
