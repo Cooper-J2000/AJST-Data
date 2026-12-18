@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB080913A",
-  "alias": [],
-  "ra": 65.725,
-  "dec": -25.116667,
-  "T0": "2008-09-13T06:46:54Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 080913",
+    "BAT 324561",
+    "Swift 324561"
+  ],
+  "ra": 65.7280833,
+  "dec": -25.1295,
+  "T0": "2008-09-13T06:46:54.122140Z",
+  "T0_ref": "external/swift_bat（Swift BAT 目录）trigger 324561 trigger_time=2008-09-13T06:46:54.122140Z（§3.2 触发仪器目录亚秒强制）；GCN 8217 通告整秒 06:46:54 UT 一致；GCN 8256『T0(BAT)=06:46:54.1 UTC』、external/konus_wind 06:46:54.122Z 互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,12 +16,14 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.9,
-  "pos_ref": "GCN 8219",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "pos_error": 0.5,
+  "pos_ref": "Greiner+2009, ApJ 693, 1610 §2.2.2（DOI 10.1088/0004-637X/693/2/1610）GROND 光学对应体天测位 RA=04:22:54.74, Dec=−25:07:46.2（0.5″）；与 GCN 8223 一致",
+  "redshift_type": "spec",
+  "redshift_ref": "Greiner+2009, ApJ 693, 1610（DOI 10.1088/0004-637X/693/2/1610）：VLT/FORS2 光谱 z=6.695±0.025（95.5% CL）",
+  "comment": "身份：GRB 080913 = Swift/BAT trigger 324561（GCN 8217；external/swift_bat name=GRB 080913、name_alt=BAT 324561；external/konus_wind 同触发 06:46:54.122Z；external/swift_grb name_alt=Swift 324561）。GRB 080913B（GCN 8280，Fermi/GBM）为另一事件，无混同。T0（2026-12-18）：旧 06:46:54Z（bot 自 GCN 8217 整秒）→ 06:46:54.122140Z，δ=+0.122140 s，按维护者 2026-12-06 裁定直接取触发仪器目录亚秒（§3.2）；GCN 8256 联合分析『T0(BAT)=06:46:54.1 UTC』与 Konus-Wind 快照互证；lc 全表 mjd:=T0+time 平移 δ，18 行 10keV X 射线行只动 mjd、comment/source 未动。定位（2026-12-18）：旧 RA=65.725, Dec=−25.116667（bot 自 external/mpe_greiner 目录，BAT 板上位口径 3′），旧 pos_error=1.9″/pos_ref=GCN 8219 实为增强 XRT 位（65.72775, −25.12950, 1.9″ radius 90%）——旧坐标与 pos_ref 本不一致；新值取 Greiner+2009（ApJ 693, 1610）§2.2.2 GROND 光学对应体天测位 RA=04:22:54.74, Dec=−25:07:46.2（0.5″；原文仅给误差、未标注置信水平→pos_error_confidence 留空），与 GCN 8223 及 GCN 8219 一致（优先级 §3.1①>②）。红移：z=6.695±0.025（95.5% CL，VLT/FORS2 光谱 Gunn-Peterson 谷，Greiner+2009 VoR 摘要）→redshift_type=spec；Swift 目录另列 Patel+2010（A&A 512, L3）z=6.733（external/swift_bat z_ref；external/rssgrbag 同值），其 VoR 被 DataDome 拦未取，列 PR 待决①。sub_tag=lgrb：GCN 8222 BAT 精化 T90=8±1 s（15-350 keV）；Swift/BAT 目录 t90=7.456±0.757 s（external/swift_bat）；Minaev+2020 分类 type II；按目录 t90 判 lgrb。注：GCN 8256/8267 提及静止系 T90~1 s、谱滞后可忽略（『could be classified as short』），观测系 T90>2 s 无冲突。alias 依据：GRB 080913 ← GCN 8217 原文用名（swift_bat/konus_wind/swift_grb/mpe_greiner 目录 name 同）；BAT 324561 ← external/swift_bat 与 external/konus_wind 的 name_alt；Swift 324561 ← external/swift_grb 的 name_alt。测光复核（2026-12-18，144 行）：18 行 10keV 未动（仅 mjd 平移）；GCN 8224/8217 UVOT 行 time 由曝光起点改窗口中点并补 time_err（§3.8），mag_system=Vega 系 UVOT flight system（Poole+2008）惯例推定；GCN 8217 White FC UL 20.7、GCN 8218 初报（USNO-B1/2MASS 定标）、GCN 8223 初报（A_V=0.129 改正后）、GCN 8221 初报 z 各被 GCN 8224 / Greiner+2009 Table 1 精化版取代→discard=y（§3.4，PR 待决②）；Dainotti2024;Greiner2009 76 行数值逐值与 Greiner+2009 Table 1 一致（表注：未银消改正 E(B−V)=0.043→n、AB 转换→AB），time 按 VoR 观测窗口中点重算并补 time_err=半窗宽（69 行 time 改、7 行仅补 err；Dainotti 原点为无出处涂改值，最大偏差 ~5294 s）；FORS2 两行 band 按原表身份 Ic→I、Rc→R（派生缓存清空）；Dainotti2024;Roming2017 26 行与 MAST hlsp_uvotgrb v1 noc-db FITS 逐值一致，其中 13 行 FILTER≠NORM_TO=U 且 SCALE_FACT≠1 系归一化伪星等→discard=y，13 行 U 波段真测量（S/N 2.0-3.1 边缘）保留→PR 待决③（z≈6.7 时 UVOT 波段位于 Lyα 截断蓝侧、GCN 8224 明确未探测余辉，物理可疑）；新增 MAMBO-2 250 GHz 3σ 上限 1 行（GCN 9321）。检索留证（2026-12-18）：仓内 gcn/archive 全文检索（080913/324561）body 检索命中 17 篇并逐篇读取（整文件含 subject 检索为 18：GCN 8279 subject 笔误 324561、正文实为 325461/IGR J08408-4503 另一事件；8217-8226/8256/8267/8280/9321 等，8280 为 GRB 080913B 另一事件；9235/9279 为引用比较无新测光），补 1 行（GCN 9321）；external/rssgrbag 在档（radio_ag_flag=N，lightcurve 无此源）；external/grbsn_webtool 无此事件；external/uvot_grb（Roming+2017 目录级快照）与 MAST noc-db 用于 UVOT 逐值核对；ADS/SciX API 无凭据 HTTP 401（2026-12-18 实测，search-limited，见 audit/unverified.tsv），不得据此断言无其他文献。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
@@ -77,15 +83,20 @@
         "v": 0.9689408706952567
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution},\n       journal = {Monthly Notices of the Royal Astronomical Society},\n       year = {2024},\n       volume = {533},\n       pages = {4023},\n       doi = {10.1093/mnras/stae1484},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D/abstract},\n}",
       "name": "Dainotti+2024",
       "source": "bot",
       "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "url": "https://doi.org/10.1093/mnras/stae1484"
     },
     {
       "bibtex": "@ARTICLE{2019arXiv191209810M,\n       author = {P. Y. Minaev and A. S. Pozanenko},\n       title = {The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method},\n       journal = {arXiv e-prints},\n       year = {2020},\n       doi = {10.1093/mnras/stz3611},\n       eprint = {1912.09810},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract},\n}",
@@ -109,11 +120,11 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2008arXiv08102314G/abstract"
     },
     {
-      "bibtex": "@ARTICLE{2008arXiv08102107P,\n       author = {D. Perez-Ramirez and A. de Ugarte Postigo and J. Gorosabel and M. A. Aloy and G. Johannesson and M. A. Guerrero and J. P. Osborne and K. L. Page and R. S. Warwick and I. Horvath and P. Veres and M. Jelinek and P. Kubanek and S. Guziy and M. Bremer and J. M. Winters and A. Riva and A. J. Castro-Tirado},\n       title = {Detection of the high z GRB 080913 and its implications on progenitors and energy extraction mechanisms},\n       journal = {arXiv e-prints},\n       year = {2008},\n       doi = {10.1051/0004-6361/200811151},\n       eprint = {0810.2107},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2008arXiv08102107P/abstract},\n}",
-      "name": "Perez-Ramirez+2008",
-      "source": "bot",
-      "title": "Detection of the high z GRB 080913 and its implications on progenitors and energy extraction mechanisms",
-      "url": "https://ui.adsabs.harvard.edu/abs/2008arXiv08102107P/abstract"
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {{Roming}, Peter W.~A. and {Koch}, T. Scott and {Oates}, Samantha R. and {Porterfield}, Blair L. and {Bayless}, Amanda J. and {Breeveld}, Alice A. and {Gronwall}, Caryl and {Kuin}, N.~P.~M. and {Page}, Mat J. and {de Pasquale}, Massimiliano and {Siegel}, Michael H. and {Swenson}, Craig A. and {Tobler}, Jennifer M.},\n        title = {A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution},\n      journal = {The Astrophysical Journal Supplement Series},\n         year = 2017,\n        month = feb,\n       volume = {228},\n       number = {2},\n        pages = {13},\n          doi = {10.3847/1538-4365/228/2/13},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2017ApJS..228...13R/abstract},\n}",
+      "name": "Roming+2017",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13"
     }
   ],
   "host_galaxy": null
