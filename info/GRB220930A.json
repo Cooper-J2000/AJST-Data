@@ -1,29 +1,49 @@
 {
   "transient_id": "GRB220930A",
-  "alias": [],
-  "ra": 64.7149,
-  "dec": 13.35,
-  "T0": "2022-09-30T11:22:00Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 220930A",
+    "Swift 1125809"
+  ],
+  "ra": 64.71714,
+  "dec": 13.34902,
+  "T0": "2022-09-30T11:11:52.128760Z",
+  "T0_ref": "Swift/BAT 触发仪器官方目录 batgrbcat summary_general（trigger 1125809，Trig_time_UTC=2022-09-30T11:11:52.128760，external/swift_bat 快照）；GCN 32603 整秒 11:11:52 UT 一致；备查 Konus-Wind 11:11:52.503（GCN 32614）与 AstroSat CZTI 光变峰 11:11:52.50（GCN 32613）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 1.9,
-  "pos_ref": "GCN 32605",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 2.0,
+  "pos_ref": "Swift-XRT enhanced（UKSSDC Swift-XRT GRB Catalogue 最佳位 RA,Dec=64.71714,+13.34902，Err90=2.0″，external/swift_xrt_live 快照 2026-07-21；GCN 32608 enhanced 位 64.71717,+13.34902（2.2″ 90%）一致）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "身份核验：GRB220930A=Swift/BAT trigger 1125809（GCN 32603：BAT 于 2022-09-30 11:11:52 UT 触发定位；BAT refined GCN 32612 同 trigger 号）。T0：原 2022-09-30T11:22:00Z 系 bot ETL 误锚——恰为 GCN 32604 COATLI/HUITZI 观测窗口起点（「from 11:22 UTC to 11:59 UTC」），非触发时刻（Issue #84 观测窗口家族）。按触发仪器 Swift/BAT 官方目录（batgrbcat summary_general，external/swift_bat 快照）改判亚秒触发时刻 2022-09-30T11:11:52.128760Z（trigger 1125809，Trig_time_MET=686229142.080）；GCN 32603 整秒 11:11:52 UT 一致；备查：Konus-Wind 触发 T0=11:11:52.503（GCN 32614，差 +0.374 s）、AstroSat CZTI 20-200 keV 光变峰 11:11:52.50（GCN 32613）。原 extra_data t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」已失真，改写为 swift_bat_catalog。定位链（§3.1 优先级②）：GCN 32603 XRT 初位 64.7149,13.3500（5.0″ 90%——原库坐标即此、且与 pos_error=1.9″/pos_ref=GCN 32605 的 enhanced 口径错配，一并更正）→ GCN 32605 prompt enhanced 64.71723,13.34924（1.9″ 90%）→ GCN 32608 enhanced （XRT-UVOT 对准）64.71717,+13.34902（2.2″ 90%）→ UKSSDC xrt_live 终值 64.71714,+13.34902（Err90=2.0″，external/swift_xrt_live 快照 2026-07-21）——采纳快照终值，pos_error_confidence=90 系 UKSSDC 目录原文声明（docs：「All errors in this table are given at the 90% confidence level」）。优先级①不适用：本源光学/UVOT 全程非探测、无已发表光学对应体（见检索留证）。t90=182.096±95.890 s（15-350 keV，Swift/BAT 目录 batgrbcat summary_general；GCN 32612 refined T90=180.47±104.20 s 同量级；Konus GCN 32614 称 long-duration、CZTI GCN 32613 称 long GRB），按目录 t90 判 lgrb。红移未测。lc 13→18 行：13 行全部逐行重锚核对——bot 行级双错（时间取曝光/观测起点非中点 + 全表锚在假 T0 11:22:00），GCN 相对时行（UVOT/AbAO/MASTER）保原文相对值重算 mjd、绝对 UT 行（COATLI/LCOGT/MITSuME）保 mjd 重算 time；新增 5 行（GCN 32609 UVOT wh_FC/u_FC/b 三行 bot 漏收；GCN 32606 BOOTES-5/JGT clear>21.0 与 GCN 32607 MASTER-Amur clear>19.3 检索补入，均有明确时间锚）；无删除、无 X 射线行。Gext_corr 全表 n（各 GCN 原文声明未改正或全文无改正声明，依据见行注与 PR 说明）。测光检索（2026-12-18）：仓内 gcn/archive 全文命中 15 篇——本源 14 篇逐篇通读（32603/32604/32605/32606/32607/32608/32609/32610/32611/32612/32613/32614/32617/32625），另 GCN 32692 正文将 GRB221009A 误写作 220930A（COATLI 对 BOAT 的后续探测），与本源无关；external/rssgrbag 0 命中、external/grbsn_webtool 无此源；ADS/SciX 无凭据（HTTP 401，见 audit/unverified.tsv search-limited 行，不得据此断言无更多文献），改用 OpenAlex（search/fulltext/title 三路：本源专属研究文献 0 篇，仅 GECAM-C GRD 交叉定标样本表 arXiv:2303.00698 与 Crab 硬X射线文 10.3847/1538-4357/adb70e 提及本源）+ arXiv API（all:220930A 0 命中）+ Crossref/Semantic Scholar（仅模糊噪声）——无本源专属文献测光表可补；GCN 通告 14 篇已全量入库，新增 5 行。alias 证据：「GRB 220930A」← GCN 32603 等通告原文用名；「Swift 1125809」← batgrbcat 目录 trigger 编号官方形态（external/swift_bat，先例 Swift 100585 同款）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog",
+    "t0_note": "T0 取触发仪器 Swift/BAT 官方目录（external/swift_bat batgrbcat summary_general）trigger_time 亚秒值 2022-09-30T11:11:52.128760Z（trigger 1125809）；原 bot 值 t0_basis=meta_trigger / t0_note=「t0 为 meta trigger-time（真实触发时刻）」系 GCN 32604 COATLI 观测窗口起点误锚，已失真改写（原值见 comment）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Breeveld+2011",
+      "url": "https://doi.org/10.1063/1.3621807",
+      "title": "An Updated Ultraviolet Calibration for the Swift/UVOT",
+      "bibtex": "@ARTICLE{2011AIPC.1358..373B,\n       author = {{Breeveld}, A.~A. and {Landsman}, W. and {Holland}, S.~T. and {Roming}, P. and {Kuin}, N.~P.~M. and {Page}, M.~J. and {McEnery}, J.~E. and {Racusin}, J.~L. and {Gehrels}, N.},\n       title = {An Updated Ultraviolet Calibration for the Swift/UVOT},\n       journal = {AIP Conference Proceedings},\n       year = 2011,\n       volume = 1358,\n       pages = {373-376},\n       doi = {10.1063/1.3621807},\n       url = {https://doi.org/10.1063/1.3621807}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
