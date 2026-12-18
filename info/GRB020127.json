@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB020127",
-  "alias": [],
-  "ra": 123.77417,
-  "dec": 36.74194,
+  "alias": [
+    "H1902",
+    "GRB 020127B"
+  ],
+  "ra": 123.755625,
+  "dec": 36.776294,
   "T0": "2002-01-27T20:57:24.730000Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 1229",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "HETE-2",
@@ -12,11 +15,11 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "catalog:minaev2020",
-  "comment": "catalog-only: Minaev & Pozanenko 2020 (MNRAS 492, 1919) Type I/II sample",
+  "pos_error": 0.1,
+  "pos_ref": "Berger+2007 (doi:10.1086/513007)",
+  "redshift_type": "phot",
+  "redshift_ref": "Berger+2007 (doi:10.1086/513007)",
+  "comment": "身份：HETE-2 触发 GRB020127=H1902（GCN 1229 原文用名 H1902）；GRBCAT（external/heasarc_grbcat，grbcat_id 5380）记 GRB 020127B——同日另有纯 IPN 事件 GRB 020127A（07:07:14 UT，grbcat_id 5379），勿混淆。触发时刻 2002-01-27T20:57:24.73 UTC（GCN 1229 触发仪器官方通告原文「At 20:57:24.73 UTC (75444.73 s UT)」；GRBCAT 020127B trigger_time=20:57:24.70 互证；Konus-Wind 无仓内快照条目）；T0 未改。定位（§3.1 优先级①）：旧值 ra=123.77417、dec=36.74194（bot 自 external/minaev2020 recno 27 转写的 HETE 地面位，目录值逐位同；GCN 1229 原文 08h15m05.7s +36°44′31″ 严格换算为 123.77375/36.741944，目录转写 RA 有 0.1 s≈1.5″ 舍入差，90% r=8′）→ 新值 ra=123.755625、dec=36.776294 = Berger+2007 (ApJ 660, 504 VoR) 宿主星系 SDSS 天体测量位（±0.10″/坐标；来源未标注置信水平，pos_error_confidence 留空）；备查：X 射线余辉位（~1″/坐标）与射电余辉位（±0.03″/坐标，ICRS）见 host_galaxy.comment。红移：z=1.9 为宿主 SED 光度红移 z=1.9(+0.2/−0.4)（Berger+2007 §3/Fig.2）；redshift_ref 旧值 catalog:minaev2020；Minaev+2020（MNRAS 492, 1919，表内 PH 旗标）与 mpe_greiner（z_flag=ph）转引一致。分类：sub_tag=lgrb 依 Minaev+2020 研究文章分类 Type II（external/minaev2020 recno 27）；GRBCAT t90=9.3 s (7-400 keV) 与 Berger+2007 引 Sakamoto+2005 duration 18 s (2-400 keV) 互证长暴。host_galaxy：ERO（R−Ks=6.2±0.2）；8 点宿主 SED 测光（LFC i′探测+g′/r′上限、ESI R/I、NIRC J/Ks、HST STIS CL）在 host_galaxy.photometry，不入瞬变 lc（先例 ASASSN-14li）。测光检索（2026-12-18）：仓内 gcn/archive 全文命中 15 篇（1229/1230/1231/1232/1234/1235/1241/1245/1246/1249/1250/1257/1306/1479/10435），其中含光学/射电测光或上限的 7 篇（1230/1234/1235/1245/1246/1250/1257；1245 为暴前 SDSS 巡天场星表中值、非瞬变测光；1241/1249 为 Chandra X 射线，按契约不入库；1479 正文误写 020127、实为 GRB 020812 通告；10435 为 GRB 100216A XRT 分析）；external/rssgrbag 0、external/grbsn_webtool 0、external/uvot_grb 0；GCN 站经 MPE GRB 020127 页复核与仓内一致；文献：Berger+2007 VoR（IOP）为唯一专门余辉/宿主研究论文，已通读并按其取代 GCN 早期值（VLA 3 历元改 8.46GHz 值、LFC 深场化、新增 Mar 18.10 历元）；Semantic Scholar 限流（429）+Web 检索未发现其他带瞬变测光表的论文；ADS/SciX 无 token 未单独成查（audit/unverified.tsv 已记 search-limited）；另有 Greiner+2016（A&A 593, A17，宿主深场射电）：按 audit/leads/GRB020127.md 线索卡（PR #1830 留）逐格核对后吸收为宿主宁静射电上限（host_galaxy.comment），本 PR 已删除该线索卡。共补 10 行（TT-600 G 上限×3、APO r/i 上限×2、WSRT 2.3GHz 第二历元×1、VLA 8.46GHz×4）、改 8 行（含 5 行 discard=y 留档被 VoR 取代的早期通告值）；X 射线：lc 无 keV 行，Chandra ACIS 测光不入库。mjd：全表 mjd=T0+time 逐行断言自洽（漂移≤1 s）。",
   "sub_tag": [
     "lgrb"
   ],
@@ -34,7 +37,12 @@
         "v": 6.1
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [
     {
@@ -45,19 +53,84 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2007ApJ...660..504B"
     },
     {
-      "bibtex": "@ARTICLE{2010PASJ...62..487A,\n       author = {{Arimoto}, Makoto and {Kawai}, Nobuyuki and {Asano}, Katsuaki and {Hurley}, Kevin and {Suzuki}, Motoko and {Nakagawa}, Yujin E. and {Shimokawabe}, Takashi and {Pazmino}, Nicolas Vasquez and {Sato}, Rie and {Matsuoka}, Masaru and {Yoshida}, Atsumasa and {Tamagawa}, Toru and {Shirasaki}, Yuji and {Sugita}, Satoshi and {Takahashi}, Ichiro and {Atteia}, Jean-Luc and {Pelangeon}, Alexandre and {Vanderspek}, Roland and {Graziani}, Carlo and {Prigozhin}, Gregory and {Villasenor}, Joel and {Jernigan}, J. Garrett and {Crew}, Geoffrey B. and {Sakamoto}, Takanori and {Ricker}, George R. and {Woosley}, Stanford E. and {Butler}, Nat and {Levine}, Alan and {Doty}, John P. and {Donaghy}, Timothy Q. and {Lamb}, Donald Q. and {Fenimore}, Edward and {Galassi}, Mark and {Boer}, Michel and {Dezalay}, Jean-Pascal and {Olive}, Jean-Fran{\\c{c}}ois and {Braga}, Jo{\\~a}o and {Manchanda}, Ravi and {Pizzichini}, Graziella},\n        title = \"{Spectral-Lag Relations in GRB Pulses Detected with HETE-2}\",\n      journal = {\\pasj},\n     keywords = {gamma rays: bursts, gamma rays: observations, radiation mechanisms: non-thermal, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2010,\n        month = apr,\n       volume = {62},\n        pages = {487},\n          doi = {10.1093/pasj/62.2.487},\narchivePrefix = {arXiv},\n       eprint = {1002.3849},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2010PASJ...62..487A},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Arimoto+2010",
-      "source": "bot",
-      "title": "Spectral-Lag Relations in GRB Pulses Detected with HETE-2",
-      "url": "https://ui.adsabs.harvard.edu/abs/2010PASJ...62..487A"
-    },
-    {
       "bibtex": "@ARTICLE{2019arXiv191209810M,\n       author = {P. Y. Minaev and A. S. Pozanenko},\n       title = {The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method},\n       journal = {arXiv e-prints},\n       year = {2020},\n       doi = {10.1093/mnras/stz3611},\n       eprint = {1912.09810},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract},\n}",
       "name": "Minaev+2020",
       "source": "bot",
       "title": "The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method",
-      "url": "https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract"
+      "url": "https://doi.org/10.1093/mnras/stz3611"
+    },
+    {
+      "bibtex": "@ARTICLE{2016A&A...593A..17G,\n       author = {{Greiner}, J. and {Micha{\\l}owski}, M. J. and {Klose}, S. and {Hunt}, L. K. and {Gentile}, G. and {Kamphuis}, P. and {Herrero-Illana}, R. and {Wieringa}, M. and {Kr{\\\"u}hler}, T. and {Schady}, P. and {Elliott}, J. and {Graham}, J. F. and {Ibar}, E. and {Knust}, F. and {Nicuesa Guelbenzu}, A. and {Palazzi}, E. and {Rossi}, A. and {Savaglio}, S.},\n        title = \"{Probing dust-obscured star formation in the most massive Gamma-Ray Burst host galaxies?}\",\n      journal = {\\aanda},\n         year = 2016,\n       volume = {593},\n        pages = {A17},\n          doi = {10.1051/0004-6361/201628861},\narchivePrefix = {arXiv},\n       eprint = {1606.08285},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2016A%26A...593A..17G},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Greiner+2016",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Probing dust-obscured star formation in the most massive Gamma-Ray Burst host galaxies?",
+      "url": "https://doi.org/10.1051/0004-6361/201628861"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "ra": 123.755625,
+    "dec": 36.776294,
+    "redshift": 1.9,
+    "redshift_type": "phot",
+    "photometry": [
+      {
+        "band": "g",
+        "mag": 25.8,
+        "mag_err": null,
+        "mag_sys": "AB",
+        "source": "Berger+2007"
+      },
+      {
+        "band": "r",
+        "mag": 23.5,
+        "mag_err": null,
+        "mag_sys": "AB",
+        "source": "Berger+2007"
+      },
+      {
+        "band": "i",
+        "mag": 23.89,
+        "mag_err": 0.13,
+        "mag_sys": "AB",
+        "source": "Berger+2007"
+      },
+      {
+        "band": "R",
+        "mag": 24.73,
+        "mag_err": 0.15,
+        "mag_sys": "Vega",
+        "source": "Berger+2007"
+      },
+      {
+        "band": "I",
+        "mag": 23.56,
+        "mag_err": 0.1,
+        "mag_sys": "Vega",
+        "source": "Berger+2007"
+      },
+      {
+        "band": "STIS-CL",
+        "mag": 24.8,
+        "mag_err": 0.1,
+        "mag_sys": "AB",
+        "source": "Berger+2007"
+      },
+      {
+        "band": "J",
+        "mag": 20.37,
+        "mag_err": 0.1,
+        "mag_sys": "Vega",
+        "source": "Berger+2007"
+      },
+      {
+        "band": "Ks",
+        "mag": 18.54,
+        "mag_err": 0.05,
+        "mag_sys": "Vega",
+        "source": "Berger+2007"
+      }
+    ],
+    "comment": "宿主=Chandra 衰减 X 射线源 A14（GCN 1249）位置处的延展天体：GCN 1306（Keck-II ESI R 45min，2002-03-13.3）提议，VoR Berger+2007 §2.1/§3 确认。位置 α=08h15m01.35s δ=+36°46′34.66″（J2000）相对 SDSS 定标，±0.10″/坐标（来源未标注置信水平）；与 X 射线余辉位（α=08h15m01.42s δ=+36°46′33.9″，~1″/坐标）一致，与射电余辉位（α=08h15m01.42s δ=+36°46′33.45″，±0.03″/坐标，ICRS，与光学/X 射线参考架系统差 ~0.3″）相距 1.4″±0.6″；Ks=18.54 mag 处偶然成协概率 ~7×10⁻³。ERO：R−Ks=6.2±0.2。photometry 注：g=25.8、r=23.5 为 LFC 2σ 上限（2002-02-04.29/06.34，AB；原文口径 g′>25.8、r′>23.5）；i=23.89±0.13 为 LFC 宿主探测（2002-02-06.34，AB）；R=24.73±0.15（ESI 2002-03-13.28，Vega）、I=23.56±0.10（ESI 2003-02-28.36，Vega）；STIS-CL=24.8±0.1（HST/STIS CL 长通，2002-04-06，AB；filters.json 无 STIS-CL 键，宿主测光带名不参与 lc band 车道校验）；J=20.37±0.10（NIRC 2002-11-17.48）、Ks=18.54±0.05（NIRC 2002-10-13.63），Feige 16 标准星定标=Vega。历元（相对 T0，天）：g′≈7.42，r′/i′≈9.47，R≈44.41，CL≈68.13，Ks≈258.76，J≈293.61，I≈396.49。z=1.9(+0.2/−0.4) 为宿主 SED 光度红移（hyperz 星暴模板，Berger+2007 §3/Fig.2），redshift_err 不填系原文非对称误差。宿主宁静射电（Greiner+2016 A&A 593, A17 表2，audit/leads 线索卡已逐格核对后吸收）：VLA 3 GHz <60 μJy/beam（2σ，2013-11-05 13:48-14:30 / 11-07 13:03-13:47 / 11-08 12:47-13:29 UT 三段各 0.75 h，B 配置，flagged 29.7%，beam 2.11″×1.99″ PA −44.2°，强场源 19.5 mJy/beam @12.4″ 干扰）；系 11.5 年后宿主静寂测量，不入瞬变 lc（先例 ASASSN-14li）。",
+    "source": "Berger+2007 (doi:10.1086/513007)"
+  }
 }
