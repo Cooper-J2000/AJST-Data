@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB071028B",
-  "alias": [],
-  "ra": 354.163,
-  "dec": -31.63,
+  "alias": [
+    "GRB 071028B",
+    "GRB071028B",
+    "BAT 295492"
+  ],
+  "ra": 354.161792,
+  "dec": -31.620361,
   "T0": "2007-10-28T02:43:46Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 7019（Swift/BAT 官方通告）：「At 02:43:46 UT on October 28」（trigger #295492）；Clemens+2011 §2 同引 T0=02:43:46 UT。触发仪器目录 external/swift_bat trigger_time=2007-10-28T02:43:44.878Z 与通告差 1.122 s（>1 s），按 §3.2/§3.8 采①级通告原值；external/uvot_grb（TRIG_UT=2007-301-02:43:46）与 external/swift_grb（02:43:46.000000）同通告一致",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,23 +16,89 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 180.0,
-  "pos_ref": "GCN 7019",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 0.3,
+  "pos_ref": "Clemens+2011",
+  "redshift_type": "phot",
+  "redshift_ref": "Clemens+2011",
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。①定位（§3.1 光学对应体优先）：旧值 ra=354.163, dec=-31.63（GCN 7019 BAT 地面位，3′，90% 包含半径）→ 新值 ra=354.161792, dec=-31.620361＝GROND 余辉（点源 A，多历元确认渐暗）天体测量位 23h36m38.83s, -31°37′13.3″（±0.3″，Clemens+2011 §5）；备查：GCN 7064 XRT 位 354.16300,-31.62050（4.8″）、Butler 2007 (AJ 133,1027) 星表改正位 23h36m38.67s, -31°37′17.0″（3.4″，经 Clemens+2011 §2 转引）、UKSSDC enhanced XRT 位 354.1629136,-31.6203445（6.2″，90%，external/swift_xrt_live 快照）；GROND 位误差的置信水平原文未标注，pos_error_confidence 留空。②红移：z=0.94(+0.05/-0.10)＝宿主 SED 光测红移（HyperZ，Sb 模型 Table 4 z=0.94(+0.04/-0.05)，Balmer/Ca II H&K 吸收独立估计 z≈0.9 一致），redshift_type=phot（Clemens+2011 摘要与 §5.1）。③分类 sub_tag=lgrb：按研究文章分类——T90=55±2 s（Grupe et al. 2007, GCN Report 105，经 Clemens+2011 §2 引，原文明示落入长暴类）；互证：external/swift_bat t90=51.2±1.6 s（15-350 keV）、external/uvot_grb t90=55.0 s（T90_REF=SGA）；external/swift_grb t90=3.2 s 为离群值列备查。④alias 证据串：「GRB 071028B」＝GCN 7019 原文用名；「GRB071028B」＝GCN 7040/7064 原文用名；「BAT 295492」＝Swift/BAT 官方目录 external/swift_bat name_alt。⑤不成协星系备查（Clemens+2011 §5.2）：前景星系 G 23h36m38.49s,-31°37′16.1″（z=0.54(+0.09/-0.10)，投影距 41±2 kpc，为长暴宿主中位距 31 倍）；矮星系 D 23h36m38.70s,-31°37′10.5″（z 下限 ≈0.7，最小投影距 24 kpc）——均判与暴不成协，未建条目。⑥测光检索留证（2026-12-18）：仓内 gcn/archive 46,198 篇全文检索「071028」命中 9 篇（7019/7040/7064 属本源，7012–7017 属同日另一暴 GRB 071028A=#295527），检索触发号「295492」仅 7019；external/rssgrbag、external/grbsn_webtool 无记录，external/swift_bat/swift_grb/uvot_grb/mpe_greiner/heasarc_grbcat/konus_wind/fermi_gbm/batse 仅目录参数无光变表；OpenAlex API 两次 HTTP 429 未通、ADS/SciX API 无 token（HTTP 401，search-limited）；Web 检索确认 Clemens+2011 (A&A 529, A110) 为唯一含本源测光的已发表文献（Deng+2016 ApJ 820,66 与 arXiv 2406.01220 仅载派生量；本源为 Swift GRB 无 AT 名，TNS 不适用）。补 7 行 GROND 余辉探测（Table 3 A 行，AB，原文已银消改正）。⑦X 射线 10keV 行按 §3.3 零改动（T0 未改，行 mjd 与 T0+time 自洽）；UVOT V>21.6 上限经 GCN 7040/7064 核对为第二个（不成协）XRT 源处上限，置 discard=y，详见行 comment。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2011A&A...529A.110C,\n       author = {{Clemens}, C. and {Greiner}, J. and {Kr{\\\"u}hler}, T. and {Pierini}, D. and {Savaglio}, S. and {Klose}, S. and {Afonso}, P.~M.~J. and {Filgas}, R. and {Olivares}, F.~E. and {Rau}, A. and {Schady}, P. and {Rossi}, A. and {K{\\\"u}pc{\\\"u} Yolda{\\textcommabelow s}}, A. and {Updike}, A.~C. and {Yolda{\\textcommabelow s}}, A.},\n        title = \"{GRB 071028B, a burst behind large amounts of dust in an unabsorbed galaxy}\",\n      journal = {\\aap},\n     keywords = {x-rays: bursts, galaxies: starburst, galaxies: photometry, techniques: photometric, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2011,\n        month = may,\n       volume = {529},\n          eid = {A110},\n        pages = {A110},\n          doi = {10.1051/0004-6361/201015318},\narchivePrefix = {arXiv},\n       eprint = {1103.6130},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2011A&A...529A.110C},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Clemens+2011",
       "source": "bot",
       "title": "GRB 071028B, a burst behind large amounts of dust in an unabsorbed galaxy",
-      "url": "https://ui.adsabs.harvard.edu/abs/2011A&A...529A.110C"
+      "url": "https://doi.org/10.1051/0004-6361/201015318"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "ra": 354.161708,
+    "dec": -31.620306,
+    "redshift": 0.94,
+    "redshift_type": "phot",
+    "photometry": [
+      {
+        "band": "g",
+        "mag": 23.59,
+        "mag_err": 0.12,
+        "mag_sys": "AB",
+        "source": "Clemens+2011"
+      },
+      {
+        "band": "r",
+        "mag": 23.6,
+        "mag_err": 0.09,
+        "mag_sys": "AB",
+        "source": "Clemens+2011"
+      },
+      {
+        "band": "i",
+        "mag": 23.0,
+        "mag_err": 0.08,
+        "mag_sys": "AB",
+        "source": "Clemens+2011"
+      },
+      {
+        "band": "z",
+        "mag": 22.75,
+        "mag_err": 0.1,
+        "mag_sys": "AB",
+        "source": "Clemens+2011"
+      },
+      {
+        "band": "J",
+        "mag": 22.24,
+        "mag_err": 0.12,
+        "mag_sys": "AB",
+        "source": "Clemens+2011"
+      },
+      {
+        "band": "H",
+        "mag": 21.95,
+        "mag_err": 0.13,
+        "mag_sys": "AB",
+        "source": "Clemens+2011"
+      },
+      {
+        "band": "Ks",
+        "mag": 21.7,
+        "mag_err": 0.14,
+        "mag_sys": "AB",
+        "source": "Clemens+2011"
+      }
+    ],
+    "comment": "宿主星系 H：23h36m38.81s,-31°37′13.1″（±0.3″，Clemens+2011 §5）；余辉偏移 0.3″(+0.4″/-0.3″)＝投影距 2.7(+2.9/-2.7) kpc（z=0.94 处 7.9 kpc/″），判为宿主（§5）。光测红移 z=0.94(+0.05/-0.10)（HyperZ Sb 模型，chi2_red=0.89，年龄 tau=2.3-8.5 Gyr，§5.1）；误差不对称且原文未给对称值，故 redshift_err 留空。photometry 7 波段＝Table 3 H 行（AB 系统，论文 §4 已做银消改正 AV=0.06 mag）。M_K≈-21.5；恒星质量 M*≈7.0×10^9 M⊙（Savaglio+2009 关系）与模型拟合 31×10^9 M⊙ 并列备查（§5.1）。VoR 不可得（aanda.org DataDome 403），取 arXiv v2 (1103.6130v2)，三方交叉未通读 VoR",
+    "source": "Clemens+2011 (A&A 529, A110, doi:10.1051/0004-6361/201015318)"
+  }
 }
