@@ -1,10 +1,16 @@
 {
   "transient_id": "GRB260706A",
-  "alias": [],
+  "alias": [
+    "GRB 260706A",
+    "sb26070606",
+    "GRB260706675",
+    "bn260706675",
+    "GRB 260706.675"
+  ],
   "ra": 33.81417,
   "dec": -49.15075,
-  "T0": "2026-07-06T16:12:21Z",
-  "T0_ref": null,
+  "T0": "2026-07-06T16:12:23Z",
+  "T0_ref": "GCN 45089 原文 'At 2026-07-06T16:12:23 UTC (T0), SVOM/ECLAIRs triggered and located the gamma-ray burst GRB 260706A (SVOM burst-id sb26070606)'；GCN 45103 refined analysis 同值（'trigger time T0 = 2026-07-06T16:12:23 UTC'）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "SVOM/ECLAIRs",
@@ -12,11 +18,11 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 0.5,
+  "pos_ref": "GCN 45156（ATCA 可能射电对应体位）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "T0 改判（触发仪器错取家族）：旧 T0=2026-07-06T16:12:21Z（extra_data 原注 t0_basis=meta_trigger）实为 Fermi/GBM 触发时刻——GCN 45088 原文 'At 16:12:21 UT on 6 Jul 2026, the Fermi Gamma-ray Burst Monitor (GBM) triggered and located GRB 260706A (trigger 805047146.426808 / 260706675)'；GBM refined GCN 45093 原文 'At 16:12:21.43 UT on 06 July 2026'；GBM 目录快照 trigger_time=2026-07-06T16:12:21.427Z（external/fermi_gbm）。本源 Trigger_Instrument=SVOM/ECLAIRs、触发仪器自己的触发时刻 T0=2026-07-06T16:12:23 UTC（GCN 45089 原文 'At 2026-07-06T16:12:23 UTC (T0), SVOM/ECLAIRs triggered and located the gamma-ray burst GRB 260706A (SVOM burst-id sb26070606)'；GCN 45103 refined analysis 同值；整秒精度、external/ 无 SVOM 目录快照、不自行补亚秒）→ T0 改为 2026-07-06T16:12:23Z、δ=+2 s。SVOM/GRM 触发 2026-07-06T16:12:22.000（GCN 45101）备查。不写 T0_offset：各仪器触发时刻之差属不同仪器的触发定义、非爆发相对自动触发的真实偏移。lc 6 行无 X 射线行、全表按新 T0 重锚（保 mjd 平移 time 或按原文绝对锚重算、逐行见行 comment）。\n定位：ra/dec=33.81417/−49.15075 为 ATCA 射电可能对应体位（bot 原坐标即此位、pos_error/pos_ref 原空）：GCN 45156 原文 'RA (J2000)=2:15:15.4 DEC (J2000)=-49:09:02.7 with a positional uncertainty radius of ~0.5\"'（=33.8141667/−49.15075）；该源距 EP-FXT X 射线源 2.7″（在其 ~10″ 误差内）、为 ECLAIRs 误差圈内唯一 >5σ=30 μJy/beam 射电探测。备查：EP-FXT 位 33.8136/−49.1514（~10″ radius 90% C.L.、GCN 45097）；ECLAIRs 地面位 33.8323/−49.1375（3.17′ radius 90% C.L. 含 2′ 系统差、GCN 45089）；Fermi/GBM 初位 RA=17.5 Dec=−40.6（5.4° 统计差、GCN 45088）。pos_error=0.5″ 照录原文、未标注置信水平 → pos_error_confidence 留空。\n分类：sub_tag=lgrb 按目录/通告 t90 判——触发仪器 refined T90=23.41 +0.64/−0.89 s（4-120 keV、GCN 45103）；GBM 目录 t90=16.64±1.28 s（50-300 keV、external/fermi_gbm 快照）；SVOM/GRM T90=31 +12/−8 s（15-5000 keV、GCN 45101）；Fermi GBM 通告分类 'likely LONG GRB'（GCN 45088）——均 ≫2 s。\n其他物理量备查：ECLAIRs 4-120 keV fluence=(3.5±0.3)e-6 erg/cm^2、Epeak=38.1±6.4 keV（cut-off PL、GCN 45103）；GBM 10-1000 keV fluence=(3.18±0.08)e-6 erg/cm^2、1 s 峰光子流量 5.3±0.3 ph/s/cm^2（T0+15 s 起）、Epeak=47.1±0.6 keV（GCN 45093）；GRM 10-1000 keV fluence=(3.96 +0.21/−0.19)e-6 erg/cm^2、Epeak=53.98 +5.09/−4.96 keV（GCN 45101）；EP-FXT 0.5-10 keV 未吸收流量 6.21(−0.87/+1.03)e-12 erg/s/cm^2（约 +1.5 hr、GCN 45097）→(2.5±0.5)e-13 erg/s/cm^2（约 +27.1 hr、GCN 45114）——X 射线数据不入库（暂不审核）。\n红移：全组 12 篇通告无红移报告、redshift 留 null；TNS 不适用（任务命名 GRB、无 AT 名）。\nalias 出处：Fermi 触发名 'GRB260706675' 与 'GRB 260706.675' 为 external/fermi_gbm 快照 name_alt（FERMIGBRST 官方目录原文用名；GCN 45088 原文 'trigger 805047146.426808 / 260706675'）；'bn260706675' 为同一目录 name_alt（GCN 45088 HEASARC 路径 bn260706675）；'sb26070606' 为 GCN 45089 原文 'SVOM burst-id sb26070606'（GCN 45103 同）；'GRB 260706A' 为 GCN 45089 等全部 12 篇通告原文用名。\n测光检索（2026-12-18）：仓内 gcn/archive 46198 篇全文扫描命中本源 12 篇（45088/45089/45093/45097/45098/45100/45101/45103/45113/45114/45128/45156）、其中测光/上限 6 篇已逐行核入 lc（45098 LCO、45100 REM、45113 VT、45156 ATCA；45128 GRANDMA 正文无数值、上限在需登录的 Skyportal/ICARE 门户、未入库、已登记 audit/unverified.tsv）；快照截止 2026-11-19、GCN 站网络检索确认其后无本源新通告；external/rssgrbag lightcurve.jsonl 0 命中、grbsn_webtool/SourceData 0 命中、fermi_gbm 快照有本源目录级记录（无测光表）、swift_bat/swift_grb/konus_wind 等无本源；arXiv API 'GRB 260706A'/'260706A' 0 命中（2026-12-18）；ADS/SciX API 无凭据（HTTP 401/AWS WAF 拦截）通道受限、通用网络检索未见研究论文——按 §3.10 不据此断言无文献、文献层结论记「未见可引用测光表」；MPE Greiner 目录页 mpe.mpg.de/~jcg/grb260706A.html 交叉核对 GCN 集一致（2026-12-18）。本次新增 0 行、原 6 行逐行核对并修时间锚与 Gext_corr 留证。",
   "sub_tag": [
     "lgrb"
   ],
@@ -26,7 +32,12 @@
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [],
   "host_galaxy": null
