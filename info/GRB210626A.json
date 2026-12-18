@@ -1,28 +1,42 @@
 {
   "transient_id": "GRB210626A",
-  "alias": [],
-  "ra": 221.52429,
-  "dec": -1.15625,
-  "T0": "2021-06-26T08:16:15Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 210626A",
+    "GRB210626345",
+    "bn210626345",
+    "GRB 210626.345"
+  ],
+  "ra": 221.52479,
+  "dec": -1.15595,
+  "T0": "2021-06-26T08:16:15.992Z",
+  "T0_ref": "external/fermi_gbm（FERMIGBRST）bn210626345 trigger_time=2021-06-26T08:16:15.992Z；GCN 30323 触发通告 trigger 646388180.992174/210626345（08:16:15 UT）；GCN 30340（GBM 团队）给 08:16:15.99 UT；Swift/BAT-GUANO（GCN 30325）引 T0=08:16:15.9 UTC",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/XRT",
+  "Trigger_Instrument": "Fermi/GBM",
   "redshift": null,
-  "tag": [],
-  "pos_error": 5.7,
-  "pos_ref": "GCN 30329",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 7.1,
+  "pos_ref": "UKSSDC Swift-XRT enhanced position（https://www.swift.ac.uk/xrt_positions/00021453，2026-12-18 取数；= external/swift_xrt_live 快照 2026-07-21 行 GRB 210626A）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "身份：Fermi/GBM 触发（trigger 646388180.992174/210626345，GCN 30323，At 08:16:15 UT triggered），Swift/BAT 未触发（GCN 30325 明言），Swift/BAT-GUANO 按 GBM 通告离线回收 200 s 事件数据并弧分定位（RA,Dec=221.6199,−1.1512，±5′，GCN 30325），Swift/XRT ToO 后随检出 X 射线候选并经衰减确认（GCN 30329/30341，UKSSDC ToO 00021453）。原 bot Trigger_Instrument=Swift/XRT 系误标，改判 Fermi/GBM（§3.1 身份核验；XRT 只是 GUANO 触发的 ToO 后随；仓内同款先例 GRB210827A/GRB231017A，其中 GRB231017A 修正见 open PR #2007、未合并）。T0：旧 bot 值 2021-06-26T08:16:15Z（整秒截断，t0_basis=meta_trigger）→ 2021-06-26T08:16:15.992Z（external/fermi_gbm 目录 trigger_time=2021-06-26T08:16:15.992Z，触发仪器自家目录亚秒优先）；GCN 30340（GBM 团队）给 08:16:15.99 UT、GCN 30325（GUANO）引 T0=2021-06-26 08:16:15.9 UTC、external/swiftgrbba 快照用 08:16:15.900Z——整数秒一致，亚秒取触发仪器目录值 .992；δ=+0.992 s（亚秒级，不写 T0_offset）；lc 全表按各 GCN 原文锚重算 time/mjd（本源无 X 射线行）。定位：原 RA/Dec=221.52429/−1.15625、pos_error=5.7″(90%) 为 GCN 30329 初报增强位（1180 s PC+1 UVOT 对齐 USNO-B1）；现取 UKSSDC XRT 增强位终值 RA/Dec=221.52479/−1.15595、7.1″(90%)（https://www.swift.ac.uk/xrt_positions/00021453，2026-12-18 取数，与 external/swift_xrt_live 快照 2026-07-21 行 GRB 210626A 一致；UKSSDC 目录文档声明全部位置误差为 90% 置信）；旧值备查。无已发表光学/NIR 对应体（GIT r′>20.5、Ondrejov i′>21.2、CAHA i>22.4 三上限均非探测），按 §3.1 优先级②保留 XRT 增强位。分类：t90=34.048±1.950 s（50–300 keV，external/fermi_gbm 目录；GBM 通告 T90≈34 s，GCN 30340；GCN 30323 likely LONG）→ 按目录 t90 判 lgrb。红移：无任何来源给出，置 null。alias 出处：GRB 210626A ← GCN 30323/30325/30329 等原文用名；GRB210626345、GRB 210626.345、bn210626345 ← external/fermi_gbm name_alt（FERMIGBRST 官方目录名）。mpe_greiner 快照条目：Instrument=Fermi、IPN=y。测光检索留证（§3.3，2026-12-18）：仓内 gcn/archive 46,198 篇全文检索（210626A＋646388180/210626345/bn210626345）命中 10 篇：30323（GBM 触发）、30325（BAT-GUANO）、30326（Swift ToO）、30327（MASTER）、30329（XRT 增强位）、30336（GIT）、30337（Ondrejov D50）、30339（CAHA）、30340（GBM）、30341（XRT 确认），逐篇实读，其中 3 篇含光学上限（30336/30337/30339，全数入库并修订）；GCN 30327 MASTER 17 条 C 波段 tile 上限为 GBM 3.9° 误差盒扫描，各 tile 坐标互异、最近 tile 中心距 XRT 源位置 4.27°，不覆盖源位置，按场限不入库（同 GRB210827A 对 GCN 30736 的处置）；external/rssgrbag、grbsn_webtool 无该源；mpe_greiner、swiftgrbba 仅有目录级条目（Instrument=Fermi；trigger_obs=BAT/GUANO）；uvot_grb、swift_bat、swift_grb、konus_wind、fermi_lat、batse、heasarc_grbcat、saxgrbmgrb、agile_mcal 均无该源。ADS/SciX API 无 token（HTTP 401，2026-12-18 实测，search-limited 已登记 audit/unverified.tsv）；补位通道：arXiv API all:「210626A」0 篇；Crossref bibliographic 20 条无一相关；OpenAlex/Semantic Scholar HTTP 429 限流未通；Web 检索命中 DeLaunay & Tohuvavohu 2022（NITRATES，ApJ，DOI 10.3847/1538-4357/ac9d38，arXiv:2111.01769）表 2 仅列 GUANO 回收清单（RA/Dec/SNR 与 GCN 30325 同值，无测光，mention-only，未登记 articles[]）；TNS 不适用（GRB 类）。结论：无已发表独立测光表；可用测光=3 条 GCN 上限，原 3 行全部修订重锚，无新增行。X 射线：Swift/XRT 余辉光变（GCN 30341、https://www.swift.ac.uk/xrt_curves/00021453/）按 §3.3 不入库。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "T0=external/fermi_gbm（FERMIGBRST）bn210626345 trigger_time=2021-06-26T08:16:15.992Z（GCN 30323 trigger 646388180.992174；GCN 30340 给 08:16:15.99 UT；GUANO GCN 30325 引 08:16:15.9）；旧 bot 值 2021-06-26T08:16:15Z 已迁入 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [],
   "host_galaxy": null
