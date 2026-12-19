@@ -34,7 +34,7 @@ Pan-STARRS1 Medium-Deep Survey（PS1-MDS）快演化亮暂现源（FBOT/RET）�
 | PS1-10ah | Gold | 55 行（19 探测 + 36 上限） | Host（NOT/MMT） | 无（接手者直取 MRT） | mention-only | 过增量门槛：55 行 PS1 测光 + Ho+2020 VLASS 1 行 + Villar+2020 别名 `PSc010411` |
 | PS1-10bjp | Gold | 59 行（26 探测 + 33 上限） | Host（MMT） | 无（接手者直取 MRT） | mention-only | 过增量门槛：59 行 PS1 测光 + Villar+2020 别名 `PSc091902` |
 | PS1-12bb | Gold | 40 行（19 探测 + 21 上限） | Transient（MMT/Gemini-S） | 无（接手者直取 MRT） | mention-only | 过增量门槛：40 行 PS1 测光 + Ho+2020 VLASS 1 行 + Villar+2020 别名 `PSc350224` |
-| PS1-12bv | Gold | 49 行（19 探测 + 30 上限） | Transient（MMT） | 无（接手者直取 MRT） | mention-only | 过增量门槛：49 行 PS1 测光 + Ho+2020 VLASS 1 行 + Villar+2020 别名 `PSc350352` |
+| PS1-12bv | Gold | 49 行（19 探测 + 30 上限） | Transient（MMT） | 本源已审（PR #2089，2026-12-19）：已入 lc 50 行（49 Drout+2014 Table 2 + Ho+2020 VLASS 1 行）；T0 维持 Table 1 发现日期（最早探测 i_P1 MJD 55945.6 在锚前 0.4 d、发现日当日首探 z_P1 MJD 55946.7，整数日精度内自洽）；别名 `PSc350352` 与宿主坐标（Villar+2020 Table 1：186.3938/46.6908）已采纳 | extracted | 已随本 PR 完成审核并入库 |
 | PS1-12brf | Gold | 33 行（21 探测 + 12 上限，含 IMACS） | Transient（MMT） | 无（接手者直取 MRT） | mention-only | 过增量门槛：33 行光学测光 + Ho+2020 VLASS 1 行 + Villar+2020 别名 `PSc440088` |
 | PS1-13dwm | Silver | **0 行（MRT 遗漏！）** | Host（MMT） | 无 | mention-only | 注意：Table 2 MRT 漏录该源（仅 535 行覆盖 13 源），但 Ho+2020 Table 7 有 VLASS 1 行、Villar+2020 Zenodo 有 `PSc570060` 管线光变，接手者务必核查 |
 
