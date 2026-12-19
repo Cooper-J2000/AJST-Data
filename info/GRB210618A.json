@@ -1,29 +1,53 @@
 {
   "transient_id": "GRB210618A",
-  "alias": [],
-  "ra": 235.740108,
-  "dec": 46.142254,
-  "T0": "2021-06-18T01:43:36Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 210618A",
+    "GRB210618.07",
+    "BAT 1056426",
+    "GRB210618072",
+    "GRB 210618.072",
+    "bn210618072"
+  ],
+  "ra": 235.7691,
+  "dec": 46.0703,
+  "T0": "2021-06-18T01:43:37.008340Z",
+  "T0_ref": "external/swift_bat trigger_time=2021-06-18T01:43:37.008340Z（Swift/BAT 官方目录，name「GRB 210618A」/name_alt「BAT 1056426」）；GCN 30250 通告整秒 01:43:37 UT 与之一致；双触发矛盾取 Swift：Fermi/GBM 触发 2021-06-18T01:43:36.140Z（external/fermi_gbm，name_alt bn210618072；GCN 30253 同值）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 9.3,
-  "pos_ref": "GCN 30312",
+  "pos_ref": "UKSSDC Swift-XRT position（trigger 01056426，unenhanced，无 enhanced 位；https://www.swift.ac.uk/xrt_unenh_positions/01056426 2026-12-19 实测，页面 updated 2025-07-25：RA=235.7691, Dec=+46.0703, 9.3″ radius 90% conf）；GCN 30312 Source 2=235.7698,+46.0691（9.3″,90%）同源备查",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "身份与双触发：Swift/BAT trigger 1056426（GCN 30250，01:43:37 UT）与 Fermi/GBM trigger 645673421/bn210618072（GCN 30248/30253，01:43:36.14 UT）先后触发同一天体；GBM Final Real-time 定性「likely SHORT GRB」（GCN 30248）。\nT0：旧值 2021-06-18T01:43:36Z（bot extra_data.t0_basis=meta_trigger、t0_note「t0 为 meta trigger-time（真实触发时刻）」，即 GBM 触发整秒）→ 新值 2021-06-18T01:43:37.008340Z（external/swift_bat trigger_time，BAT 1056426；GCN 30250 通告整秒一致）；双仪器触发矛盾取 Swift（§3.2），δ=T0_new−T0_old=+1.008340 s，全表 time/mjd 随之重锚（本源无 X 射线行）。\n定位：旧值 ra=235.740108, dec=46.142254, pos_error=9.3″、pos_ref=GCN 30312——bot 把 GCN 30251 DDOTI 转述的「Swift BAT ground position」坐标与 GCN 30312 的 XRT 误差 9.3″ 混成一条不同源记录；新值 ra=235.7691, dec=+46.0703、pos_error=9.3″（90%，UKSSDC XRT position 页 updated 2025-07-25，2026-12-19 实测；ToO 页 17 源均无 enhanced/astrometric 标记 → 无增强位）；GCN 30312 Source 2=235.7698,+46.0691（9.3″,90%）、ToO Source 2=235.76979,46.06907 同源备查。\n别名证据：「GRB 210618A」←GCN 30248–30256 通告原文用名（external/swiftgrbba 目录 name 同）；「GRB210618.07」←GCN 30249 原文「the Swift GRB210618.07 (trigger No 1056426…)」（Swift 命名形）；「BAT 1056426」←external/swift_bat name_alt；「GRB210618072」「GRB 210618.072」「bn210618072」←external/fermi_gbm name_alt（FERMIGBRST trigger_name 形态；GCN 30248 原文 trigger 写法「645673421.140258 / 210618072」）。\n分类：t90=2.132±0.438 s（15–350 keV，external/swift_bat 快照；GCN 30254 印刷值 2.13±0.44 s）、t90=3.584±0.96 s（50–300 keV，external/fermi_gbm 快照）备查；GCN 30248 定性「likely SHORT GRB」、Curtin+2024（ApJ 972, 125）按短暴（SGRB）样本收录并给出 CHIME/FRB 上限 → 按「研究文章分类＋触发仪器目录 t90」判 sgrb（§3.9）。\n红移/宿主：无对应体探测、无红移；GCN 30252 Source 2 与 SDSS J154305.56+460405.0（photo_z=0.590±0.153）位置一致，仅为候选宿主 → 不填 redshift、不建 host_galaxy。\n测光检索留证（2026-12-19）：仓内 gcn/archive 46,198 篇全文扫描命中 11 篇（30248–30256、30312、30322；其中30249/30251/30255/30256/30322 含测光上限数值）；external/rssgrbag 140 行无该源；external/grbsn_webtool 无该事件；arXiv API（all:\"GRB 210618A\"）0 命中；TNS 网检无对应体；MPE Greiner 事件页与 archive 通告一致；FRAM 实时日志（lascaux.asu.cas.cz/m/fram-grb.html，trigger 1056426）标「GRB, limits only / not processed yet」（113 帧、0 检出），无量化上限不入库；ADS/SciX API 无凭据 HTTP 401 → 通道受限已登记 audit/unverified.tsv（不据此断言无文献）。新增 15 行（MASTER-OAFA 7、BOOTES-2/TELMA 1、UVOT 6、CHIME/FRB 1），修改 2 行（DDOTI/OSN 窗口中点锚＋T0 重锚）；MASTER-IAC 7 行 P（线偏振片）滤波无 filters.json 键，暂不入库列待决①。",
+  "sub_tag": [
+    "sgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog",
+    "t0_note": "T0=Swift/BAT 官方目录触发时刻（trigger 1056426）；旧值 t0_basis=meta_trigger「t0 为 meta trigger-time（真实触发时刻）」＝GBM 触发整秒 2021-06-18T01:43:36Z，已按双触发裁定改锚（旧值备查见 comment）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Curtin+2024",
+      "url": "https://doi.org/10.3847/1538-4357/ad5c65",
+      "title": "Constraining Near-simultaneous Radio Emission from Short Gamma-Ray Bursts Using CHIME/FRB",
+      "bibtex": "@article{curtin2024grb210618a,\n  author = {{Curtin}, Alice P. and {Sirota}, Sloane and {Kaspi}, Victoria M. and {Tendulkar}, Shriharsh P. and {Bhardwaj}, Mohit and {Cook}, Amanda M. and {Fong}, Wen-Fai and {Gaensler}, B. M. and {Main}, Robert A. and {Masui}, Kiyoshi W. and {Michilli}, Daniele and {Pandhi}, Ayush and {Pearlman}, Aaron B. and {Scholz}, Paul and {Shin}, Kaitlyn},\n  title = {{Constraining Near-simultaneous Radio Emission from Short Gamma-Ray Bursts Using CHIME/FRB}},\n  journal = {The Astrophysical Journal},\n  year = 2024,\n  volume = 972,\n  pages = 125,\n  doi = {10.3847/1538-4357/ad5c65}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
