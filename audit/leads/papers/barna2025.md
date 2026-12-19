@@ -20,7 +20,7 @@ ZTF 6 年（2018–2024）千新星冒充者（Kilonova Imposters）样本研究
 |---|---|---|---|---|---|
 | SN2019rsq | ZTF19acbumks | 表 1＋仓库 6 行 | 无（本卡随 SN2019rsq PR #1284 提交） | mention-only | 6 行已随 PR #1284 逐值核对入库 |
 | AT2019van | ZTF19acsakuv | 仓库 7 行（未入表 1） | 无 | mention-only | 库内待审零测光源，潜在真增量（须核对 ZTF 警报/强迫测光） |
-| AT2020bdh | ZTF20aaivtof | 仓库 9 行（未入表 1） | 无 | mention-only | 同上（另见 `ho2023.md`） |
+| AT2020bdh | ZTF20aaivtof | 仓库 9 行（未入表 1） | 无 | mention-only | 9 行已随 PR #2134 逐值核对入库（其中发现帧与 r 探测帧两行同帧 TNS phot 舍入版已按 §3.4/§4 去重保留本仓值；另见 `ho2023.md`） |
 | AT2020bot | ZTF20aakypiu | 仓库 27 行（未入表 1） | 无 | mention-only | 同上（另见 `ho2023.md`） |
 | AT2023fhn | ZTF23aaeozpp | 表 1＋仓库 19 行 | 无 | mention-only | 库内待审零测光 FBOT，潜在增量（接手者需与 Chrimes+2024 合并去重） |
 | AT2023hkw | ZTF23aaimsja | 仓库 5 行（未入表 1） | 无 | mention-only | 库内待审零测光源，潜在增量 |
