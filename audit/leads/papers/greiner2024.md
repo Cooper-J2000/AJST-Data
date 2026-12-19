@@ -35,6 +35,7 @@ arXiv:2410.14441v1 LaTeX e-print（2024-10-18，唯一 arXiv 版）实取逐表�
 |---|---|---|---|---|
 | 全部 488 个 sources 成员 | allgrbs | 无 | mention-only | 不开卡：观测日志行（GROND-Start/Δt/Det./GCN 引用）无测光数值；**L/S 分类列为该文长短分类**（§3.9「来源表分类」，各源审核时可引用）；GROND-Start/Δt 起始锚可在同源 GCN 时间锚冲突时作旁证 |
 | GRB131218A | allgrbs | 无（随 PR #411 已审） | mention-only | 本源随 #411 已核对：L/S=L 用于 sub_tag=lgrb 判据、GROND-Start=1219-01:18:21 UT 与 GCN 15606 midtime 0.24 d 自洽 |
+| GRB131128A | allgrbs | 无（PR #2169 已审） | mention-only | 本源随 #2169 已核对：GROND-Start=1129-00:27:15 UT（Δt=33651 s）与 GCN 15547 起测 00:27 UT 自洽（定光 mean time 01:12 UT＝T0+36336 s）；L/S=L 与 Anderson+2018 Type=L 一致，但 Burns+2016 将其列入 GBM SGRB 样本（BAT T90=3.0±1.41 s『consistent with a short』）→ 分类冲突 sub_tag 留空待决（#2169 待决①）；本源不在 Tab.1 unpub 测光表内 |
 
 #### Tab. 1（unpub）逐暴测光表（123 行 = 库内 105 源 + 库外 18 源）
 

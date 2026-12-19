@@ -1,10 +1,17 @@
 {
   "transient_id": "GRB131128A",
-  "alias": [],
-  "ra": 355.305,
-  "dec": 31.293,
-  "T0": "2013-11-28T15:06:24Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 131128A",
+    "BAT 579683",
+    "GRB131128629",
+    "bn131128629",
+    "GRB 131128.629",
+    "GRB131128.63"
+  ],
+  "ra": 355.30781,
+  "dec": 31.30635,
+  "T0": "2013-11-28T15:06:24.575040Z",
+  "T0_ref": "GCN 15533（Swift/BAT trigger 579683，15:06:24 UT 整秒）；亚秒 15:06:24.575040 取自触发仪器目录 trigger_time（external/swift_bat 快照）；GBM 触发 15:06:25.283 UT（external/fermi_gbm；GCN 15554）备查",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +23,36 @@
   "pos_ref": "GCN 15538",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。【定位】ra/dec 旧值 355.305/31.293 为 GCN 15539 BAT 地面位（1.6′，90% containment），原与 GCN 15538 的 XRT 增强位误差（1.8″）及引用混配；改取 GCN 15538 增强位 RA,Dec=355.30781,+31.30635（1.8″ 半径，90% 置信，pos_error_confidence=90），旧值留此备查；备查位：swiftgrbba 快照 XRT 位 355.3075/31.30631（1.5″）、Nanshan 光学位（GCN 15535，23:41:13.75/+31:18:23.14，~1″）、GROND 光学位（GCN 15547，23:41:13.795/+31:18:22.32，±0.2″）——GCN 光学位非已发表文献位，按定位优先级（2026-11-30 裁定）仍取 XRT 增强位。【T0】旧整秒值 2013-11-28T15:06:24Z（GCN 15533）→ 2013-11-28T15:06:24.575040Z（external/swift_bat trigger 579683 目录亚秒值，2026-12-06 维护者裁定口径 d8da5ea6）；全表 mjd 平移 δ=+0.575040 s、time 列不动；多仪器触发（Swift/BAT + Fermi/GBM trigger 407343988，15:06:25.283 UT，GCN 15554）。【T90 与分类】BAT t90=3.00±1.41 s（15-350 keV，external/swift_bat；GCN 15539）、GBM t90=1.984±0.543 s（50-300 keV，external/fermi_gbm），两者 1σ 区间均跨 2 s 短长分界；已发表分类冲突：Anderson+2018（AMI 目录）Type=L、Greiner+2024（GROND 样本 allgrbs）L/S=L，而 Burns+2016（ApJ 818,110）将该暴列入 GBM SGRB 样本并称『consistent with a short classification within the duration measurement error』→ sub_tag 留空待决。【alias】GRB 131128A＝GCN 15533 原文用名；BAT 579683＝external/swift_bat name_alt（BAT 官方目录触发名）；GRB131128629／bn131128629／GRB 131128.629＝external/fermi_gbm name_alt（GBM 官方目录名，trigger 407343988；GCN 15554 原文『trigger 407343988 / 131128629』）；GRB131128.63＝GCN 15536 MASTER 原文用名。【测光检索】（2026-12-20）仓内 gcn/archive 46,198 篇全文检索命中 15 篇（14 篇为本源通告 15533/15535/15536/15537/15538/15539/15540/15541/15542/15544/15545/15547/15554/15556，逐篇实读；1 篇 GCN 10570 为跨源误命中）；external/rssgrbag 0 条、external/grbsn_webtool 无本源；GCN 站事件页 gcn.nasa.gov/circulars/events/grb-131128a 同为 14 篇；TNS 检索 131128 无结果（HTTP 200 实查）；无 ADS/SciX token（api 两端实测 HTTP 401，记 search-limited），改 WebSearch+arXiv API+Crossref：命中并取用 Anderson+2018（MNRAS 473,1512，AMI 15.7GHz 目录）、Greiner+2024（A&A 691,A158，allgrbs 观测日志）、Burns+2016（ApJ 818,110，分类）三篇研究文章，均无本源新增光学/NIR 测光表（AMI 为射电 5 历元上限，已入库）；本 PR 补 8 行（MASTER G 上限、Nanshan R 探测、AMI 15.7GHz 上限 5 行、Bassano V 上限）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
+  },
+  "articles": [
+    {
+      "name": "Anderson+2018",
+      "url": "https://doi.org/10.1093/mnras/stx2407",
+      "title": "The Arcminute Microkelvin Imager catalogue of gamma-ray burst afterglows at 15.7 GHz",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Burns+2016",
+      "url": "https://doi.org/10.3847/0004-637X/818/2/110",
+      "title": "Do the Fermi Gamma-ray Burst Monitor and Swift Burst Alert Telescope See the Same Short Gamma-Ray Bursts?",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND gamma-ray burst sample. I. Overview and statistics",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
