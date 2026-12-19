@@ -6,8 +6,8 @@
   ],
   "ra": 146.314971,
   "dec": 6.663489,
-  "T0": "2024-03-11T06:05:45Z",
-  "T0_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）Discovery date（发现时刻）",
+  "T0": "2024-03-11T06:05:45.600Z",
+  "T0_ref": "TNS 发现报告 2024TNSTR.745....1F（ZTF Transient Discovery Report，C. Fremling/Caltech，P48/ZTF-Cam）Discovery date 2024-03-11 06:05:45.600 UT、g-ZTF 20.36 AB（TNS 对象页实取）；TDECat（Langis+2026, 2026A&A...707A.171L）目录行（TDE_catalogue_all.csv，git blob sha1=6ff1376b7e5a0118a67b92cc64943c0173db119e）Discovery date 同值 2024-03-11 06:05:45.600；TNS 对象页 phot 396341 行同历元（06:05:46，整秒舍入）。TDE 无高能触发概念，T0=发现时刻（TDE 源库内惯例，先例 AT2024gre/AT2017eqx）。原库 T0=2024-03-11T06:05:45Z 丢亚秒，按目录亚秒照录规则补 .600（δ=+0.600 s）；原库无 lc 行、无时间轴迁移，新建 lc 全表按新 T0 生成。",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": null,
@@ -16,17 +16,22 @@
     "tde"
   ],
   "pos_error": null,
-  "pos_ref": "TDECat（Langis+2026）坐标（J2000）",
-  "redshift_type": "value",
-  "redshift_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）",
-  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；仅基础元数据，光变待补",
+  "pos_ref": "TNS 对象页坐标（J2000：RA 09:45:15.593 Dec +06:39:48.56＝146.3149727/+6.6634876）与 TDECat 目录行（09:45:15.593/+06:39:48.56）两路一致；库内 ra/dec=146.314971/6.663489 即该坐标十进制舍入，维持不变；ATLAS AT 报告 209077 位（09:45:15.647 +06:39:48.53）精度较低，备查；TNS 未给定位误差→pos_error 留空（来源未标注）。",
+  "redshift_type": "spec-host",
+  "redshift_ref": "AstroNote 2024-150（Somalwar+，2024-06-07，TNS 页面标记 DRAFT）原文红移测自 Keck I/LRIS 分类光谱（2024-05-29）宿主吸收线：z = 0.33 from faint host Ca H+K absorption；TNS 分类报告 No. 17192（2024TNSCR1840....1S，TNS 对象页实取）同值 z=0.33；TDECat 目录行 Redshift=0.33 同值。注：TDECat spectral_classes.csv 该行注分类报告号为 17193，与 TNS 对象页 17192 异号，仅记备查、不影响数值。",
+  "comment": "TDE（TDE-featureless）。身份核验（2026-12-19）：TNS 对象页 2024eqp（前缀 2025-01-26 由 admin 更新为 TDE）＋TDECat 目录行（github.com/dlangis/TDECat TDE_catalogue_all.csv，git blob sha1=6ff1376b7e5a0118a67b92cc64943c0173db119e）＋AstroNote 2024-150 三方一致：ZTF24aahgxiz=AT 2024eqp=ATLAS24goi，z=0.33，发现 2024-03-11 06:05:45.600 UT g-ZTF 20.36 AB（发现仪器 P48/ZTF-Cam，C. Fremling/Caltech；ATLAS AT 报告 209077 同名 ATLAS24goi 备查）。坐标：库内 ra/dec=146.314971/6.663489＝TNS/TDECat 坐标（09:45:15.593 +06:39:48.56）十进制舍入，维持不变；TNS 未给定位误差→pos_error 留空。T0 照录亚秒：原库 2024-03-11T06:05:45Z 丢 .600，按目录亚秒照录规则改 2024-03-11T06:05:45.600Z（δ=+0.600 s；原库无 lc 行、无时间轴迁移；新建 lc 全表按新 T0 生成）。红移改判 value→spec-host：AstroNote 2024-150 原文红移测自分类光谱宿主 Ca H+K 吸收线（faint host Ca H+K absorption at z=0.33，Keck I/LRIS 2024-05-29；注该 AstroNote 在 TNS 页面标记 DRAFT），TNS 分类报告 No. 17192 与 TDECat 目录行同值佐证。host_galaxy 建立：AstroNote 2024-150 明确 hosted in a massive (~10^11 M☉) old galaxy（核瞬变，宿主与瞬变位重合）；TDECat 目录行 Host name 与 TNS 对象页均无宿主名→不填宿主名与独立坐标（ra/dec）。sub_tag 留空：spectral_classes.csv（git blob sha1=352eda2a9650359d627a242e4df7af60e686290e）载 AT2024eqp=TDE-featureless（AstroNote 2024-150/TNS 分类报告），tags.json 无 TDE 光谱类受控词（先例 AT2024gre 同判）。测光入库 3760 行＝①TDECat 官方光度 CSV target_AT2024eqp_photometry.csv（git blob sha1=ed70d66c970f0d4646ac3f949c0ea546cc9c8dcd，4076 数据行）3740 行：ATLAS(o) 1984→atlas-orange＋ATLAS(c) 501→atlas-cyan（AB）＋ZTF(zg) 10→g＋(zr) 310→r（AB）＋CRTS(CL) 489→G（Vega）＋LINEAR(CL) 60→G（原文未声明系统，mag_system 留空，先例 AT2024as 同判）＋NEOWISE W1 234/W2 66＋ALLWISE W1 28/W2 10→wise-w1/wise-w2（Vega）＋PTF(R) 29→R＋PTF(g) 5→g（AB）＋SDSS u/g/r/i/z 各 2（AB，MJD 52338/52345=2002-03 档案）＋PS1 g/r/i/z 各 1（AB，MJD 55704-56269=2011-2012 档案）；剔除同 mjd 同值成对行 336 组 336 行（CRTS(CL) 49＋ZTF(zr) 287，保留首行——维护者 2026-11-22 TDECat 源去重裁决，与本批 TDECat 源口径统一；成对行仅 flux_density_err 尾数不同）；历元覆盖 MJD 52338.2-60708.3（2002-2025，耀发前档案段为宿主基线）；②TDECat UVOT 文件 AT2024eqp_uvot_lightcurve.csv（git blob sha1=fe6610c5a86728feb52dc36a59a50dc7d6db848f）15 行＝4 历元×W2/M2/W1/U（Vega，Gext_corr=y——Langis+2026 §3.3 原文 All magnitudes were corrected for Galactic extinction using reddening estimates from Schlafly & Finkbeiner (2011) and the extinction model from Fitzpatrick & Massa (2007)，且 not host subtracted）；③TNS phot 表 5 行（ZTF 3＋ATLAS 2，AB，exp 30 s、time_err=15 s，行号 396340/396341/396342/403611/403612；其中 2 行 [Last non detection] 上限）。TNS phot 行为 broker/自动管线口径，与 TDECat 编译的同历元巡天总流量口径（含宿主）并存互注、§3.4 判非重复（逐行 comment）。全表 time=(mjd−T0)×86400 s；mjd 按来源精度原样（不补零）。Gext_corr 逐行判定：光学/IR 编译行（3740 行）全部 n（Langis+2026 全文检索仅 §3.3 UVOT 段有银消改正声明，§3.1 光学/IR 编译段无）；UVOT 行（15 行）y（§3.3 原文引证见上）；TNS 行 n（ABMag，无改正声明）。测光检索留证（2026-12-19）：①仓内 gcn/archive（当日实查 46198 篇全文）grep AT2024eqp/ATLAS24goi/ZTF24aahgxiz/2024eqp/24goi/aahgxiz 及坐标前缀 146.314/6.663 均 0 命中；②external/rssgrbag（74 源射电光变）、external/grbsn_webtool（63 事件）无记录；③TNS 对象页实取（curl 200 直读 HTML＋WebFetch 双通道一致）：photometry 表 5 行逐值核对（页载 JD 2460374.864/2460380.754/2460388.775/2460429.38332/2460432.80086 与行 UT 换算 mjd 一致）、Discovery Date 2024-03-11 06:05:45.600、分类报告 No. 17192、AstroNote 2024-150、发现报告 2024TNSTR.745....1F；④TDECat 全部机读文件（主目录/光度/UVOT/X-ray/spectral_classes）git clone 下载并 git blob sha1 校验，逐值入库；Langis+2026 全文经 arXiv v2（2506.05476v2，2026-01-20=A&A 定稿版）实读 §2.1/§3.1/§3.2/§3.3/§3.4——A&A VoR（DOI 10.1051/0004-6361/202554882）curl×2 与 WebFetch×1 均被 DataDome 403 拦截，已登记 audit/unverified.tsv（status=substituted，先例 AT2024gre/PR 1176 同通道同判）；⑤arXiv 站内检索（arxiv.org/search）\"2024eqp\"/\"ZTF24aahgxiz\"/\"ATLAS24goi\" 均 0 命中（arXiv API 本次限流未用）；TDE-中微子统计文全文层逐篇实读补覆盖：Mukhopadhyay+2026（JCAP 2026-10, 016）样本表仅载本源 MJD 峰值参数 60406.72（g-ZTF）、无逐行测光表；Lu+2025/2026（arXiv:2503.09426，ZTF TDE×IceCube 统计）全文 0 提及本源；均不入库；⑥WebSearch：无 ATel 专页（分类经 AstroNote 2024-150）；⑦ADS/SciX 无 API 凭据（实测 HTTP 401 两种 header 各一次），检索通道受限，已登记 audit/unverified.tsv（source_id=*，search-limited），不据此断言无文献。结论：非零测光源，补 3760 行。X 射线数据不入库：TDECat X-ray 文件（AT2024eqp_xray_lightcurve.csv，git blob sha1=155986770a6c03b8a86195a2f70a0ff5ee2a7a88，5 行＝eRASS 耀发前上限区间 MJD 58829-59011＋XRT 4 历元 60460.8/60470.0/60480.0/60490.2 flux 3.946e-14/7.762e-15/0/0 cgs、UL 1.441e-13/1.677e-13/1.495e-13/1.886e-13、SNR 1.26/0.27/0/0）与 AstroNote 所述 Swift X-ray（2024-05-30 触发，无显著 X 射线、UV 亮）按规则暂不处理（发现 X 射线数据，暂不处理）；光谱文件（TDECat Section 3 Keck1/LRIS tns_2024eqp_2024-05-29_Keck1_LRIS.spec）属 spectra/ 范围、本 PR 不动。alias 留证：ATLAS24goi←TNS AT 报告 209077 原文用名＋TDECat 目录行 Alternative name；ZTF24aahgxiz←TNS 发现报告/TDECat 目录行 ZTF name（Discovery internal name 同值）；均为 TNS/官方目录有出处用名。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "discovery_filter": "g-ZTF",
     "discovery_mag": "20.36",
-    "ingest_source": "scix_tdecat_20261104"
+    "ingest_source": "scix_tdecat_20261104",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
   "articles": [
     {
@@ -36,5 +41,10 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2026A&A...707A.171L"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "redshift": 0.33,
+    "redshift_type": "spec-host",
+    "comment": "宿主＝瞬变体所在核星系：AstroNote 2024-150 原文 hosted in a massive (~10^11 M☉), old galaxy，且 z=0.33 测自 Keck I/LRIS 分类光谱（2024-05-29）宿主 Ca H+K 吸收线（faint host Ca H+K absorption）——宿主由分类光谱实测确认、核瞬变与瞬变位重合；TDECat 目录行 Host name 与 TNS 对象页均无宿主名，未获两路命名的目录名与独立 astrometric 坐标→不填 name/ra/dec（先例 AT2024gre 宿主档案建卡口径）。宿主档案测光（SDSS/PS1/LINEAR/CRTS/PTF/ALLWISE/NEOWISE 耀发前段）已随 Langis+2026 TDECat 光度文件整表入库，见 lc 档案段各行 comment（总流量口径、含宿主基线）。",
+    "source": "AstroNote 2024-150（2024TNSAN.150....1S）＋Langis+2026 TDECat（2026A&A...707A.171L）＋TNS 对象页/分类报告 No. 17192"
+  }
 }
