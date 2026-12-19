@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB050819",
-  "alias": [],
-  "ra": 358.751,
-  "dec": 24.871,
-  "T0": "2005-08-19T16:23:55Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 050819",
+    "BAT 151131"
+  ],
+  "ra": 358.7567,
+  "dec": 24.86083,
+  "T0": "2005-08-19T16:23:55.132880Z",
+  "T0_ref": "触发仪器 Swift/BAT 官方目录亚秒值 2005-08-19T16:23:55.132880Z（Trigger 151131）：external/swift_bat 快照 trigger_time 全值；external/swift_grb（HEASARC SWIFTGRB）trigger_time 同值互证；external/swiftgrbba 快照整秒 16:23:55 一致；HLSP uvotgrb TRIGTIME MET 146161435.132（TRIG_UT 2005-08-19-16:23:55.132）一致；GCN 3826 原文「At 16:23:55 UT, Swift-BAT triggered and located GRB050819 (trigger 151131)」整秒一致。bot 原值 2005-08-19T16:23:55Z（整秒）与目录只差亚秒 δ=+0.132880 s（<1 s）→ 按 §3.2 直接精化 T0、不写 T0_offset。",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,18 +15,62 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 120.0,
-  "pos_ref": "GCN 3828",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 1.7,
+  "pos_ref": "Swift-XRT 位：UKSSDC Swift-XRT GRB Catalogue（external/swift_xrt_live 快照 2026-07-21，Evans et al. 2009, MNRAS 397, 1177 在线版，RA/Dec 列为 XRT 最佳位、优先 enhanced）RA=358.7567, Dec=+24.86083，Err90=1.7″（目录声明全列 90% 置信）。并列备查：HEASARC SWIFTGRB（external/swift_grb，pos_flag=X，pos_ref=2008A&A...492..873G）358.75675/+24.860833，1.5″；HLSP uvotgrb（Roming+2017 grb-cat）同位 POS_ERR 1.5″；TOUGH I Table 1（VoR 实取核对）23:55:01.62/+24:51:39.0，1.5″，flag=X；GCN 3827 初位 23:55:01.2/+24:51:36.5（8″ 半径，90%）；GCN 3832 refined 23:55:01.37/+24:51:31.28（8″，90%）。bot 原值 358.751/+24.871、pos_error=120″（≈2′，90%）、pos_ref=GCN 3828 系 external/swiftgrbba best position（BAT refined 量级；GCN 3828 原文地面分析位 358.757/+24.874，2′ 90%）。本源无已发表光学/NIR 对应体（余辉未被探测，见 comment 检索段），按定位优先级（§3.1）取②X 射线位；宿主位见 host_galaxy。",
+  "redshift_type": "spec",
+  "redshift_ref": "Krühler+2012（TOUGH V, ApJ 758, 46, DOI 10.1088/0004-637X/758/1/46）：X-shooter 宿主发射线红移 z=2.5043±0.0007；TOUGH I Table 3 ref 13 同源。",
+  "comment": "身份：Swift/BAT trigger 151131（GCN 3826 触发通告：16:23:55 UT 触发，rate trigger 弱暴，BAT onboard 位 2′ 90%）。gcn/archive 全库检索本暴通告共 5 篇（3826/3827/3828/3831/3832），仅 Swift 一家触发探测（无 HETE-2/Konus/IPN/其他卫星通告；external/konus_wind、rssgrbag、grbsn_webtool 均无记录）。长暴（t90=37.716±7.331 s（15–350 keV，external/swift_bat 目录）；GCN 3828 refined T90=36±4 s 一致；按目录 t90 判 lgrb）。alias：GRB 050819（GCN 3826 eventId 原文用名）、BAT 151131（external/swift_bat 目录 name_alt）。\nT0：见 T0_ref（触发仪器目录亚秒 55.132880）。lc 全表 24 行 time 与其余列不动、mjd:=新 T0+time 整体平移 δ=+0.132880 s（22 行 X 射线 10keV 行同样只动 mjd、source 恒空；行数行序不变，§3.2/d8da5ea6 先例）。\n定位：改取 Swift-XRT 位 358.7567/+24.86083（1.7″，90%，swift_xrt_live）；旧 BAT refined 位 358.751/+24.871（120″，pos_ref 曾标 GCN 3828）留 pos_ref 备查；XRT 链条 GCN 3827→3832（8″ 90%）→官方目录精化 1.5″–1.7″，详见 pos_ref。\n红移：z=2.5043±0.0007（Krühler+2012 TOUGH V, ApJ 758, 46：X-shooter 宿主谱 17545 Å 单线判为 [O III]λ5007（[O II]/Hβ 边缘流量支持、Hα 未探），VoR Table 1 与 §3.3.1 实核；TOUGH I Table 3 注 E、ref 13=Krühler+2012 同源）。bot 原值 2.5043 数值维持，补 redshift_type=spec 与 redshift_ref。备查：Krühler+2015 CDS（J/A+A/581/A125/list，GRB050819A 行）宿主发射线 z=2.5042（host_galaxy.redshift 同）。\nlc 分块（24→171 行，原 24 行行序不变，新增行按 time 排序追加表尾）：① 22 行 XRT 10keV（UKSSDC Burst Analyser）：只随 T0 平移 mjd（δ=+0.132880 s），source 恒空，其余逐字节未动。② GCN3826 UVOT v 上限行：原 time=239.0 系曝光终点误锚 → 改曝光中点 time=188.217 s、time_err=49.85 s；同曝光已有 VoR 级官方逐曝光目录版（Roming+2017 image-event 3db，2σ 限 19.95），按 GCN→VoR 版本裁决本行 discard=y 留证（原文 5σ 限 18.1 系 DSS 比较口径＋旧零点体系）。③ GCN3831 RTT150 R 上限行：原 time=7865.0 系观测窗口起点误锚 → 按窗口中点 time=14464.867 s（20:25 UT）、time_err=6600 s（半窗，§3.8 约定口径）；原文笔误：误引「GCN 3790」（系 GRB 050813 通告），应为 Barthelmy BAT refined GCN 3828。④ 新增 147 行 HLSP uvotgrb image-event 3db 逐曝光 UVOT 上限（Roming+2017 VoR/MAST HLSP FITS 2026-12-19 实取）：V 96/B 9/U 10/UVW1 11/UVM2 10/UVW2 11，全部非探测（目录阈值 NSIGMA<2；grb-cat 峰值分析 PEAK_SIGMA=1.92 亦未判探测），以官方 2σ 限 MAG_LIM 入库 upperlimit=y；2 行 NSIGMA≥2 的边缘涨落（B@+542.6s 18.90±0.65、V@+11.4h 20.88±2.42）按限值入库、原始测光留注（待决①）；mag_system=Vega（UVOT 系统，Poole+2008）；未做银消改正（image-event 仅仪器改正，VoR Table 4）→ n。\n测光检索（2026-12-19）：仓内 gcn/archive 46198 篇全文 grep「050819」5 篇、「151131」4 篇（并集即上述 5 通告；光学数据仅 GCN 3826 UVOT v、3831 RTT150 R 两笔上限，均已入库）；external/rssgrbag 0 行、external/grbsn_webtool 无此源目录、external/konus_wind 0 行、external/mpe_greiner 仅目录条目（BAT onboard 位 4′、z=2.5043）、heasarc_grbcat 无行；external/swift_xrt_live/swift_grb/swiftgrbba/uvot_grb 为目录级快照（位置/触发/红移互证用）。OpenAlex 全文检索「GRB 050819」14 篇、「GRB050819」4 篇（除 TOUGH I/V、Evans+2009 XRT 目录、GCN 3828 外均为 X 射线/理论/统计类，无新光学测光；LLA 博士论文 arXiv:1503.04580 表 B.1 仅 X 射线派生量 ECF/log Ta/谱指数）；arXiv 元数据检索 0 篇；Nysewander+2009（ApJ 701, 824，dark/dim GRB 样本）全文无 050819；TNS 不适用（GRB 类）。结论：无其他可用测光遗漏；本 PR 新增 147 行（uvotgrb 3db）。TOUGH I/V VoR（IOP PDF 实取）与 Roming+2017 VoR 均实际取得并核对，无 audit/unverified.tsv 项。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2009",
+      "url": "https://ui.adsabs.harvard.edu/abs/2009MNRAS.397.1177E",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "bibtex": "@ARTICLE{2009MNRAS.397.1177E,\n       author = {Evans, P.~A. and Beardmore, A.~P. and Page, K.~L. and Osborne, J.~P. and O'Brien, P.~T. and Willingale, R. and Starling, R.~L.~C. and Burrows, D.~N. and Godet, O. and Vetere, L. and Racusin, J. and Goad, M.~R. and Wiersema, K. and Angelini, L. and Capalbi, M. and Chincarini, G. and Gehrels, N. and Kennea, J.~A. and Margutti, R. and Morris, D.~C. and Mountford, C.~J. and Pagani, C. and Perri, M. and Romano, P. and Tanvir, N.},\n        title = \"{Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs}\",\n      journal = {MNRAS},\n         year = 2009,\n       volume = {397},\n        pages = {1177-1201},\n          doi = {10.1111/j.1365-2966.2009.14913.x},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Krühler+2012",
+      "url": "https://ui.adsabs.harvard.edu/abs/2012ApJ...758...46K",
+      "title": "The Optically Unbiased GRB Host (TOUGH) Survey. V. VLT/X-Shooter Emission-Line Redshifts for Swift GRBs at z~2",
+      "bibtex": "@ARTICLE{2012ApJ...758...46K,\n       author = {Kr{\\\"u}hler, Thomas and Malesani, Daniele and Milvang-Jensen, Bo and Fynbo, Johan P.~U. and Hjorth, Jens and Jakobsson, P{\\'a}ll and Levan, Andrew J. and Sparre, Martin and Tanvir, Nial R. and Watson, Darach J.},\n        title = \"{The Optically Unbiased GRB Host (TOUGH) Survey. V. VLT/X-Shooter Emission-Line Redshifts for Swift GRBs at z~2}\",\n      journal = {ApJ},\n         year = 2012,\n       volume = {758},\n        pages = {46},\n          doi = {10.1088/0004-637X/758/1/46},\n       eprint = {1205.4036},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Hjorth+2012",
+      "url": "https://ui.adsabs.harvard.edu/abs/2012ApJ...756..187H",
+      "title": "The Optically Unbiased Gamma-Ray Burst Host (TOUGH) Survey. I. Survey Design and Catalogs",
+      "bibtex": "@ARTICLE{2012ApJ...756..187H,\n       author = {Hjorth, Jens and Malesani, Daniele and Jakobsson, P{\\'a}ll and Jaunsen, Andreas O. and Fynbo, Johan P.~U. and Gorosabel, Javier and Kr{\\\"u}hler, Thomas and Levan, Andrew J. and Micha{\\l}owski, Micha{\\l} J. and Milvang-Jensen, Bo and M{\\o}ller, Palle and Schulze, Steve and Tanvir, Nial R. and Watson, Darach},\n        title = \"{The Optically Unbiased Gamma-Ray Burst Host (TOUGH) Survey. I. Survey Design and Catalogs}\",\n      journal = {ApJ},\n         year = 2012,\n       volume = {756},\n        pages = {187},\n          doi = {10.1088/0004-637X/756/2/187},\n       eprint = {1205.3162},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Krühler+2015",
+      "url": "https://ui.adsabs.harvard.edu/abs/2015A&A...581A.125K",
+      "title": "GRB hosts through cosmic time. VLT/X-Shooter emission-line spectroscopy of 96 gamma-ray-burst-selected galaxies at 0.1 < z < 3.6",
+      "bibtex": "@ARTICLE{2015A&A...581A.125K,\n       author = {Kr{\\\"u}hler, T. and Malesani, D. and Fynbo, J.~P.~U. and Hartoog, O.~E. and Hjorth, J. and Jakobsson, P. and Perley, D.~A. and Rossi, A. and Schady, P. and Schulze, S. and Tanvir, N.~R. and Vergani, S.~D. and Wiersema, K. and Afonso, P.~M.~J. and Bolmer, J. and Cano, Z. and Covino, S. and D'Elia, V. and de Ugarte Postigo, A. and Filgas, R. and Friis, M. and Graham, J.~F. and Greiner, J. and Goldoni, P. and Gomboc, A. and Hammer, F. and Japelj, J. and Kann, D.~A. and Kaper, L. and Klose, S. and Levan, A.~J. and Leloudas, G. and Milvang-Jensen, B. and Nicuesa Guelbenzu, A. and Palazzi, E. and Pian, E. and Piranomonte, S. and S{\\'a}nchez-Ram{\\'i}rez, R. and Savaglio, S. and Selsing, J. and Tagliaferri, G. and Vreeswijk, P.~M. and Watson, D.~J. and Xu, D.},\n        title = \"{GRB hosts through cosmic time. VLT/X-Shooter emission-line spectroscopy of 96 gamma-ray-burst-selected galaxies at 0.1 < z < 3.6}\",\n      journal = {A&A},\n         year = 2015,\n       volume = {581},\n        pages = {A125},\n          doi = {10.1051/0004-6361/201425561},\n       eprint = {1505.06743},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://ui.adsabs.harvard.edu/abs/2017ApJS..228...13R",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {Roming, Peter W.~A. and Koch, T. Scott and Oates, Samantha R. and Porterfield, Blair L. and Bayless, Amanda J. and Breeveld, Alice A. and Gronwall, Caryl and Kuin, N.~P.~M. and Page, Mat J. and de Pasquale, Massimiliano and Siegel, Michael H. and Swenson, Craig A. and Tobler, Jennifer M.},\n        title = \"{A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution}\",\n      journal = {ApJS},\n         year = 2017,\n       volume = {228},\n        pages = {13},\n          doi = {10.3847/1538-4365/228/2/13},\n       eprint = {1701.03713},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": {
-    "comment": "Hjorth+2012: TOUGH Table 3 identified host. Redshift note='E', reference(s)='13'; E/AE/AE* denote host emission-line redshifts, A/A* afterglow absorption spectroscopy, and P afterglow photometric redshift. Host R/Ks magnitudes are observed Vega magnitudes, uncorrected for foreground extinction; upper-limit confidence levels were not stated.\nKrühler+2015: Host emission-line spectroscopy from the X-shooter sample; no per-source redshift uncertainty is stated in the CDS table. Coordinates are J2000 eq_FK5 positions from Simbad via the CDS/VizieR table, not new astrometry measured by this paper. The paper states that fluxes, spectra, and photometry are corrected for Galactic foreground reddening; incidental AB magnitudes therefore have gext_corr=true.\nHjorth+2012: Source access: arXiv v2 Table 3 TeX was used after the IOP VoR/MRT route was blocked; this is a documented substitution.\nKrühler+2015: Source access: CDS/VizieR J/A+A/581/A125 plus arXiv HTML for paper-only values and appendices; the A&A full-text route returned 403.\nMerged-field decision: host coordinates taken from Hjorth+2012 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Krühler+2015 according to the recency/method priority rule.",
+    "comment": "Hjorth+2012: TOUGH Table 3 identified host. Redshift note='E', reference(s)='13'; E/AE/AE* denote host emission-line redshifts, A/A* afterglow absorption spectroscopy, and P afterglow photometric redshift. Host R/Ks magnitudes are observed Vega magnitudes, uncorrected for foreground extinction; upper-limit confidence levels were not stated.\nKrühler+2015: Host emission-line spectroscopy from the X-shooter sample; no per-source redshift uncertainty is stated in the CDS table. Coordinates are J2000 eq_FK5 positions from Simbad via the CDS/VizieR table, not new astrometry measured by this paper. The paper states that fluxes, spectra, and photometry are corrected for Galactic foreground reddening; incidental AB magnitudes therefore have gext_corr=true.\nHjorth+2012: Source access: arXiv v2 Table 3 TeX was used after the IOP VoR/MRT route was blocked; this is a documented substitution.\nKrühler+2015: Source access: CDS/VizieR J/A+A/581/A125 plus arXiv HTML for paper-only values and appendices; the A&A full-text route returned 403.\nMerged-field decision: host coordinates taken from Hjorth+2012 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Krühler+2015 according to the recency/method priority rule.\n2026-12-19 审核（Rusty-Harpoon@Zcode(A)）：宿主位/测光/红移经 TOUGH I VoR（IOP PDF 2026-12-19 实取，替换此前「VoR/MRT blocked、用 arXiv v2」的替代路径）Table 1/3 逐值复核：本暴 XRT 位 23:55:01.62/+24:51:39.0（1.5″，flag X）、宿主位 23:55:01.598/+24:51:38.16、R=24.10±0.09（Vega，未消改，Table 3 注 4/5 列为 R/Ks Vega 星等）、Ks 无值（···）、z=2.5043（E，ref 13=Krühler+2012）——与库内一致维持；Krühler+2015 CDS J/A+A/581/A125/list 宿主发射线 z=2.5042 复核一致（GRB050819A 行）。",
     "dec": 24.8606,
     "photometry": [
       {
