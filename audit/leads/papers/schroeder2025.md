@@ -8,7 +8,7 @@ sources: GRB170428A, GRB170524A, GRB170728B, GRB201006A, GRB210323A, GRB210919A,
 
 ## 为什么是文献级卡
 
-本文 Table 4 汇总十个库内短暴的 VLA 射电观测，其中包括 previously unpublished VLA reanalysis/observations；本文还明确列出 201006A、230205A、230217A 没有已确定红移（§4 注释 33）。本文的 230205A Table 4 五个射电点已逐项核对并入本 PR；其余源的原始表值已按状态分别交接，其中 GRB230228A 的 CHIME/VLA 数据已由 PR #745 核对并采纳，待接手的源级线索卡现为 7 张。
+本文 Table 4 汇总十个库内短暴的 VLA 射电观测，其中包括 previously unpublished VLA reanalysis/observations；本文还明确列出 201006A、230205A、230217A 没有已确定红移（§4 注释 33）。本文的 230205A Table 4 五个射电点已逐项核对并入本 PR；其余源的原始表值已按状态分别交接，其中 GRB230228A 的 CHIME/VLA 数据已由 PR #745 核对并采纳，GRB170524A 的两行 VLA 上限已由 PR #2097 核对并采纳（其源级卡随该 PR 删除），待接手的源级线索卡现为 6 张。
 
 **版本状态**：VoR = *The Astrophysical Journal* 982, 42 (2025-03-20), DOI 10.3847/1538-4357/ada9e5。IOP 出版社页面在本轮不可直接获取；已取得 Oxford Research Archive 的机构库 PDF（https://ora.ox.ac.uk/objects/uuid:6593ea1e-2cb9-474a-b66b-86c7f0624d27/files/r0z708z01b），首页印刷刊名、卷页、日期和 DOI 与 VoR 一致；按出版社 PDF Retrieval 阶梯属于机构库中的 VoR 镜像。PDF Table 4 与 arXiv:2407.13822 核对。Table 4 注释：δt 是整次观测的中点相对 Swift/BAT trigger；中心频率 GHz；测量误差 1σ、上限 3σ，括号内是图像 rms（μJy）。
 
@@ -17,7 +17,7 @@ sources: GRB170428A, GRB170524A, GRB170728B, GRB201006A, GRB210323A, GRB210919A,
 | 源 | 表号 | 源级卡 | status | 增量判读 |
 |---|---|---|---|---|
 | GRB170428A | Table 4 | GRB170428A.md | extracted | 新的 VLA 3σ 上限 |
-| GRB170524A | Table 4 | GRB170524A.md | extracted | 新的 VLA 3σ 上限×2 |
+| GRB170524A | Table 4 | 无（已由 PR #2097 核对并采纳：δt=0.65/2.5 d、9.77 GHz、3σ 上限 16.2/17.1 µJy 已核入 lc；源级卡 GRB170524A.md 随该 PR 删除） | handled-in-PR | 新的 VLA 3σ 上限×2 已采纳；VoR 表中该块定位注记仅块首行标 XRT |
 | GRB170728B | Table 4 | GRB170728B.md | extracted | VLA 多频检测与上限，GCN/早期资料不能覆盖全部表行 |
 | GRB201006A | Table 4 | GRB201006A.md | extracted | VLA 新观测与上限；另列独立 coherent radio source 数据，源关联需接手者核实 |
 | GRB210323A | Table 4 | GRB210323A.md | extracted | 新的 VLA 测量及上限 |
