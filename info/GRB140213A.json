@@ -1,27 +1,32 @@
 {
   "transient_id": "GRB140213A",
-  "alias": [],
-  "ra": 105.216667,
-  "dec": -73.133333,
-  "T0": "2014-02-13T19:21:32.350000Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "alias": [
+    "GRB 140213A",
+    "GRB140213807",
+    "GRB 140213.807",
+    "BAT 586569"
+  ],
+  "ra": 105.15491,
+  "dec": -73.13725,
+  "T0": "2014-02-13T19:21:37.734900Z",
+  "T0_ref": "Swift/BAT 官方目录（external/swift_bat 快照，trigger 586569）trigger_time=2014-02-13T19:21:37.734900Z；GCN 15825 整秒 19:21:37 UT 一致（XRT GCN 15827 20:18:43.0 UT=T0+3425.3 s 反推同值）。多仪器触发矛盾取 Swift：Fermi/GBM 目录 trigger_time=2014-02-13T19:21:32.348Z（GCN 15833 整秒 19:21:32.35）、Konus-Wind 目录 trigger_time=2014-02-13T19:21:33.011Z（GCN 15854）；旧 T0 即 GBM 值，已按多仪器裁定改锚 BAT，δ=+5.3849 s，全表 mjd 已重算",
+  "T0_offset": -25,
+  "T0_offset_ref": "GCN 15836",
+  "Trigger_Instrument": "Swift/BAT+Fermi/GBM",
   "redshift": 1.2076,
   "tag": [
     "grb"
   ],
   "pos_error": 1.5,
   "pos_ref": "GCN 15830",
-  "redshift_type": null,
+  "redshift_type": "spec",
   "redshift_ref": "GCN 15831",
-  "comment": null,
+  "comment": "审核 2026-12-19 Rusty-Harpoon@Zcode(A)。T0：旧值 2014-02-13T19:21:32.350000Z（Fermi/GBM 触发，GCN 15833；fermi_gbm 目录 19:21:32.348Z）→ 新值 2014-02-13T19:21:37.734900Z（Swift/BAT 目录 trigger_time，trigger 586569；GCN 15825 整秒 19:21:37 UT、XRT GCN 15827 反推 19:21:37.7 一致）。GBM/BAT/Konus 三目录触发时刻互差 0.7-5.4 s 属多仪器触发矛盾，按契约取 Swift；δ=+5.3849 s，lc 全表 mjd 已按 mjd=T0+time 重算：X 射线 BA 行（180 行）保 time 只动 mjd（BA qdp 逐行核对为 BAT 触发纪元、time/flux 1:1 一致），UVOT/GROND/PROMPT 行同口径；GROND GCN 15829 行时间语义另改起点+半曝（00:25 UT 起，光学 4.4 min / NIR 4 min）。T0_offset=-25 s：GCN 15836 BAT 精化分析『emission begins faintly at ~T-25 sec』（约值）。定位：旧值 ra=105.216667, dec=-73.133333（BAT onboard 位 GCN 15825 的 07h00m52s/-73d08m 形式，bot 解析 dec 有误）且 1.5 arcsec/90% 误挂 → 新值 ra=105.15491, dec=-73.13725（GCN 15830 XRT enhanced，1.5″ 半径 90%）；UVOT 位 GCN 15826 0.62″/GCN 15834 0.51″ 为 GCN 级且无已发表对应体天测位，维持 XRT enhanced 位（旧值留此备查）。红移 z=1.2076（GCN 15831 VLT/X-shooter 吸收谱，spec）；Krühler+2015（A&A 581 A125）宿主发射线 z=1.2079、Selsing+2019（A&A 623 A92，同数据）z=1.208 互证一致（宿主详见 host_galaxy）。sub_tag lgrb 依据：t90=18.624±0.716 s（fermi_gbm 目录 50-300 keV）＋ BAT 目录 t90=59.932±2.707 s（15-350 keV）＋ Konus T90=16.402 s，均按目录 t90 判 lgrb。别名证据：GCN 15825 subject 原文用名『GRB 140213A』；GCN 15833 原文『trigger 414012095/140213807』、fermi_gbm 目录 name_alt：GRB140213807、GRB 140213.807、bn140213807；swift_bat 目录 name_alt：BAT 586569；Konus-Wind 亦触发（GCN 15854，T0=69693.011 s UT=19:21:33.011，konus_wind 目录同值）。params.src=guidorzi2025 即 Guidorzi+2024（A&A 690 A261；external/guidorzi2025 README 注明目录短名沿用任务指派名）。银消改正在录各行均为未改正原值（GCN 15828/15829/15834/15862 均明示未做银消改正；UVOT 产品行同），Gext_corr=n；GCN E(B-V) 两口径并存（UVOT 通告 0.15、GROND/Skynet 0.07），不影响未改正原值。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -87,7 +92,12 @@
         "v": 0.166
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
   "articles": [
     {
@@ -124,6 +134,20 @@
       "source": "bot",
       "title": "Revisiting the Spectral-Energy Correlations of GRBs with {\\it Fermi} Data I: Model-wise Properties",
       "url": "https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2015A&A...581A125K,\n       author = {T. Kr{{\\\"u}}hler and D. Malesani and J. P. U. Fynbo and O. E. Hartoog and J. Hjorth and P. Jakobsson and D. A. Perley and A. Rossi and P. Schady and S. Schulze and N. R. Tanvir and S. D. Vergani and K. Wiersema and P. M. J. Afonso and J. Bolmer and Z. Cano and S. Covino and V. D'Elia and A. de Ugarte Postigo and R. Filgas and M. Friis and J. F. Graham and J. Greiner and P. Goldoni and A. Gomboc and F. Hammer and J. Japelj and D. A. Kann and L. Kaper and S. Klose and A. J. Levan and G. Leloudas and B. Milvang-Jensen and A. Nicuesa Guelbenzu and E. Palazzi and E. Pian and S. Piranomonte and R. S{\\'a}nchez-Ram{\\'i}rez and S. Savaglio and J. Selsing and G. Tagliaferri and P. M. Vreeswijk and D. J. Watson and D. Xu},\n       title = {GRB hosts through cosmic time. VLT/X-Shooter emission-line spectroscopy of 96 gamma-ray-burst-selected galaxies at 0.1 $<$ z $<$ 3.6},\n       journal = {A&A},\n       year = {2015},\n       volume = {581},\n       pages = {A125},\n       doi = {10.1051/0004-6361/201425561},\n       eprint = {1505.06743},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2015A&A...581A125K/abstract},\n}",
+      "name": "Krühler+2015",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "GRB hosts through cosmic time: VLT/X-Shooter emission-line spectroscopy of 96 gamma-ray-burst-selected galaxies at 0.1 < z < 3.6",
+      "url": "https://doi.org/10.1051/0004-6361/201425561"
+    },
+    {
+      "bibtex": "@ARTICLE{2019A&A...623A92S,\n       author = {J. Selsing and D. Malesani and P. Goldoni and J. P. U. Fynbo and T. Kr{{\\\"u}}hler and L. A. Antonelli and M. Arabsalmani and J. Bolmer and Z. Cano and L. Christensen and S. Covino and P. D'Avanzo and V. D'Elia and A. De Cia and A. de Ugarte Postigo and H. Flores and M. Friis and A. Gomboc and J. Greiner and P. Groot and F. Hammer and O. E. Hartoog and K. E. Heintz and J. Hjorth and P. Jakobsson and J. Japelj and D. A. Kann and L. Kaper and C. Ledoux and G. Leloudas and A. J. Levan and E. Maiorano and A. Melandri and B. Milvang-Jensen and E. Palazzi and J. T. Palmerio and D. A. Perley and E. Pian and S. Piranomonte and G. Pugliese and R. S{\\'a}nchez-Ram{\\'i}rez and S. Savaglio and P. Schady and S. Schulze and J. Sollerman and M. Sparre and G. Tagliaferri and N. R. Tanvir and C. C. Th{\\\"o}ne and S. D. Vergani and P. Vreeswijk and D. Watson and K. Wiersema and R. Wijers and D. Xu and T. Zafar},\n       title = {The X-shooter GRB afterglow legacy sample (XS-GRB)},\n       journal = {A&A},\n       year = {2019},\n       volume = {623},\n       pages = {A92},\n       doi = {10.1051/0004-6361/201832835},\n       eprint = {1802.07727},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019A&A...623A.92S/abstract},\n}",
+      "name": "Selsing+2019",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The X-shooter GRB afterglow legacy sample (XS-GRB)",
+      "url": "https://doi.org/10.1051/0004-6361/201832835"
     }
   ],
   "host_galaxy": {
