@@ -1,22 +1,27 @@
 {
   "transient_id": "GRB081221A",
-  "alias": [],
-  "ra": 15.804167,
-  "dec": -24.533333,
-  "T0": "2008-12-21T16:21:14.915000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 081221",
+    "GRB 081221A",
+    "BAT 337889",
+    "GRB081221681"
+  ],
+  "ra": 15.792367,
+  "dec": -24.547686,
+  "T0": "2008-12-21T16:21:11.847580Z",
+  "T0_ref": "external/swift_bat trigger_time=2008-12-21T16:21:11.847580Z（BAT trigger 337889；external/swift_grb 同值）；GCN 8687 原文「At 16:21:11 UT ... trigger=337889」",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Konus-Wind",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 2.26,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.15,
+  "pos_ref": "Perley+2013 (ApJ 778,128) Table 1, VizieR J/ApJ/778/128 recno 19（Gemini 成像天体测量，ePos=0.15″）",
+  "redshift_type": "spec",
+  "redshift_ref": "Perley+2013 Table 1（z=2.260）；光谱测定 Krühler+2015 宿主谱 z=2.259（见 host_galaxy）",
+  "comment": "触发仪器改判与 T0 重锚：bot 原值 2008-12-21T16:21:14.915000Z 取自 external/konus_wind trigger_time（GCN 8694 原文「triggered Konus-Wind at T0=58874.915 s UT (16:21:14.915)」，Konus 自家触发晚于 BAT 3.067 s，其目录 Inst 字段即标 SwiftBAT）——属「触发仪器错取」家族（T0 取了 Konus 触发而实际触发仪器为 Swift/BAT，GRB190106A +2.991 s 同族）；改按触发仪器 Swift/BAT 目录亚秒值 T0=2008-12-21T16:21:11.847580Z（external/swift_bat trigger_time，BAT trigger 337889；external/swift_grb 同值；GCN 8687 原文「At 16:21:11 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 081221 (trigger=337889)」），δ=T0_new−T0_old=−3.067420 s；Fermi/GBM 自家触发 2008-12-21T16:21:12.218Z（external/fermi_gbm，GCN 8704 原文「At 16:21:12.22 UT ... (trigger 251569273 / 081221681)」）列备查。定位改判：旧值（bot，external/mpe_greiner 粗位、误差 3′ 级）ra=15.804167, dec=-24.533333 备查；改采 Perley+2013（ApJ 778,128）Table 1 光学/NIR 对应体天体测量位 RAJ2000/DEJ2000=01:03:10.168,-24:32:51.67（Gemini 成像天体测量，ePos=0.15″，VizieR J/ApJ/778/128 recno 19，§3.1 优先级①）；该对应体经 GCN 8711（扩展源「tentatively the host galaxy」）、GCN 8719（两历元无变光）判定为宿主星系主导，宿主位 RAH/DEH=01:03:10.19,-24:32:51.30 已录 host_galaxy（Perley+2013）；GCN 8690 XRT enhanced 位 15.7925,-24.5481±1.4″(90% containment) 与光学位相距 1.55″ 列备查；Perley+2013 未标注 ePos 置信水平 → pos_error_confidence 留空（§3.1 不沿用 XRT 的 90% 口径）。红移 z=2.26 spec：Perley+2013 Table 1 z=2.260；光谱测定 Krühler+2015（A&A 581,A125）宿主发射线谱 z=2.259（见 host_galaxy）；GCN 8700 伪红移 pz=0.7±0.1 不采、列备查。sub_tag=lgrb 依据：t90=34±1 s（15-350 keV，GCN 8708 Swift/BAT refined）、t90=29.2±0.964 s（external/konus_wind）、t90=29.6965±0.4098 s（50-300 keV，external/fermi_gbm）——按目录 t90 判 lgrb；GCN 8694 原文「The long GRB 081221」；Minaev+2020 归类 type II。alias 证据：「GRB 081221」← GCN 8687 原文用名（8688/8690/8694/8698/8703/8711/8719/8741/8748 通用）；「GRB 081221A」← SIMBAD identifier（主名 Fermi bn081221681 之别名）；「BAT 337889」← external/swift_bat name_alt（官方目录名）；「GRB081221681」← external/fermi_gbm name_alt（GCN 8704 原文「trigger 251569273 / 081221681」）。Gext_corr=n 检索依据：UVOT 各行 GCN 8703 原文明示「not corrected for the expected galactic reddening of E(B-V)=0.021」（GCN 8687 同），Roming+2017 NOC-DB 目录未做银消改正（E_MW 单列存放）；NOT GCN 8688/8689、Gemini GCN 8698、Keck GCN 8711、GROND GCN 8719、VLA GCN 8741/8748、Chandra & Frail 2012 全文均无银河消光改正声明。Roming+2017 NOC-DB 系统性缺陷（本源实锤，建议开 Issue）：FILTER≠NORM_TO 且 SCALE_FACT≠1.0 的行为归一化伪星等——本源 2 行 WHITE（SCALE_FACT=0.16497，NORM_TO=UVW1）已逐行处置 discard=y；UVW1（SCALE_FACT=1.0）3 行为真测光保留。测光检索（2026-12-19）：仓内 gcn/archive 全文检索「081221」命中 17 篇（8687/8688/8689/8690/8694/8698/8700/8701/8703/8704/8705/8708/8711/8719/8741/8748 为本源或同日他源，36265 无关），相关 15 篇逐篇实读核对；external/rssgrbag 命中 2 行（已在 lc）；external/grbsn_webtool 无记录（非 GRB-SN 事件）；external/uvot_grb、swift_bat、swift_grb、fermi_gbm、konus_wind、mpe_greiner 用于身份/T0/定位互证；Roming+2017 MAST hlsp_uvotgrb（noc-db.fits 5 行 + grb-cat.fits 1 行）全部下载对账；SIMBAD 190 条引用文献中的测光类（Perley+2013、Chandra & Frail+2012、Roming+2017）逐一取数核对；SciX/ADS API 无凭据（HTTP 401）→ 通道登记 audit/unverified.tsv（search-limited），不据此得出「无测光」结论；本 PR 新增 0 行、删除 0 行（行数行序不变），X 射线 435 行仅 mjd 随 T0 重锚（时间轴 A 类：保 time 重算 mjd）。",
   "sub_tag": [
     "lgrb"
   ],
@@ -87,7 +92,12 @@
         "v": 0.134
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
   "articles": [
     {
@@ -131,6 +141,30 @@
       "source": "bot",
       "title": "Multi-color blackbody emission in GRB 081221",
       "url": "https://ui.adsabs.harvard.edu/abs/2018arXiv180803942H/abstract"
+    },
+    {
+      "name": "Perley+2013",
+      "url": "https://doi.org/10.1088/0004-637X/778/2/128",
+      "title": "A Population of Massive, Luminous Galaxies Hosting Heavily Dust-Obscured Gamma-Ray Bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Krühler+2015",
+      "url": "https://doi.org/10.1051/0004-6361/201425561",
+      "title": "GRB hosts through cosmic time - VLT/X-Shooter emission-line spectroscopy of 96 GRB-selected galaxies at 0.1 < z < 3.6",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Chandra+2012",
+      "url": "https://doi.org/10.1088/0004-637X/746/2/156",
+      "title": "A Radio-Selected Sample of Gamma-Ray Burst Afterglows",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
