@@ -1,28 +1,33 @@
 {
   "transient_id": "GRB150101B",
-  "alias": [],
-  "ra": 188.041667,
-  "dec": -10.95,
-  "T0": "2015-01-01T15:23:34.470000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 150101B",
+    "Swift J123205.1-105602",
+    "GRB150101B",
+    "GRB150101641"
+  ],
+  "ra": 188.021225,
+  "dec": -10.934167,
+  "T0": "2015-01-01T15:23:34.468Z",
+  "T0_ref": "Fermi/GBM 目录 FERMIGBRST（external/fermi_gbm，trigger 441818617/150101641）trigger_time=2015-01-01T15:23:34.468Z；GCN 17276 通告给 15:23:34.47 UT（差 2 ms）；Swift/BAT 目录（slew 地面分析）trigger_time=2015-01-01T15:23:34.459Z 备查。按 d8da5ea6 先例（PR #1499）取触发仪器目录亚秒值直接改进 T0，不写 T0_offset。",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
-  "redshift": 0.134,
+  "redshift": 0.1343,
   "tag": [
     "grb",
     "kilonova"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 17281",
-  "comment": "2026-11-04 SciX 补充：亮蓝千新星（Troja+2018），加 kilonova 标签与文献（仅元数据）。\n2026-11-04 SciX 补充：亮蓝千新星（Troja+2018），加 kilonova 标签与文献（仅元数据）。\n2026-11-04 SciX 补充：亮蓝千新星（Troja+2018），加 kilonova 标签与文献（仅元数据）。",
+  "pos_error": 0.24,
+  "pos_ref": "Fong+2016 (DOI 10.3847/1538-4357/833/2/151) §2.1.1/Fig.1：光学余辉位置 R.A.=12h32m05.094s, Dec.=-10°56′03.00″ (J2000)，总 1σ 定位不确定度 0.24″（2MASS 天测绑定，19 星定标；随即 Chandra SRCX#2 与 Gemini 残差位证实，GCN 17289/17333）。",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Fong+2016 (DOI 10.3847/1538-4357/833/2/151) §4.1：z=0.1343±0.0030（宿主 2MASX J12320498-1056010 的 Magellan/IMACS 光谱吸收线 SSP 拟合）。",
+  "comment": "审核记录（Rusty-Harpoon@Zcode(A)，2026-12-20；claim PR #2164）：\n【T0】旧值 2015-01-01T15:23:34.470000Z（GCN 17276 通告 15:23:34.47 UT）→ 新值 2015-01-01T15:23:34.468Z（触发仪器 Fermi/GBM 目录 FERMIGBRST trigger_time），δ=−2 ms；Swift/BAT 目录 ground-analysis trigger_time=2015-01-01T15:23:34.459Z 备查。行级：全表 mjd := 新 T0+time（整体 −2 ms），time 及其余列不动；X 射线 13 行同样只动 mjd、source 恒空。\n【定位】旧值 ra=188.041667, dec=−10.95（mpe_greiner 目录 X 射线粗位，~3′ 级，留此备查）→ 新值 ra=188.021225, dec=−10.934167（Fong+2016 VoR 光学余辉位置，1σ=0.24″）；与 XRT enhanced 位 188.02119, −10.93389（90% 半径 2.4″，GCN 17268）及 Chandra SRCX#2 12:32:05.104, −10:56:02.78（90% 0.6″，GCN 17289）在误差内一致。\n【红移】旧值 0.134（GCN 17281 初步，留此备查）→ 0.1343±0.0030（Fong+2016 §4.1，宿主光谱，spec-host）；Troja+2018 用 z=0.1341（其 DCT 光谱）一并备查。\n【alias 证据】「GRB 150101B」←GCN 17276 subject 原文用名；「Swift J123205.1-105602」←GCN 17268 subject 原文用名（XRT 增强位命名）；「GRB150101B」←GCN 22889 subject 原文用名（Troja+2018 同）；「GRB150101641」←GCN 17276 原文「trigger 441818617 / 150101641」，与 FERMIGBRST trigger_name （external/fermi_gbm name_alt: GRB150101641）一致。\n【分类】sub_tag=sgrb：T90=0.08 s（GCN 17276，50–300 keV；FERMIGBRST t90=0.08 s）、Swift/BAT T90=0.018±0.006 s（GCN 17267）、Troja+2018 BAT T90=12±1 ms（15–150 keV）——按目录 t90 判 sgrb；Minaev+2020 分类 type I（extra_data.params.grb_type）。\n【Gext_corr 逐行处置】Fong+2016 表1 的 19 个余辉行：bot 记 n，但表1 注明「全部值已银消改正（SFD98/SF11）」且逐波段给 Aλ（r=0.094/J=0.029/H=0.018/K=0.012/Y=0.043/F160W=0.021/F606W=0.102），Dainotti grbLC 原档 extcorr 标志同为 y → 改 y、派生列清空待维护者重算；GCN 17326（TNG，2 行）、GCN 17268（UVOT white）、GCN 17321（FORS2）全文均无银消改正声明（全文检索 2026-12-20）→ n；射电行（WSRT/VLA）银消改正物理上不适用 → n。\n【去重与弃用】同一 TNG 观测的 GCN 17326 初步 Vega 限值（J>20.8/21.5）与 Fong+2016 表1 AB 版（J>21.7/22.4，VoR）为同测量两版本，按 VoR>通告保留 AB 版、4 行 Vega 版置 discard=y；GCN 17309 HAWK-I H>23.5 初步限值与 Fong+2016 表1 H>23.4 同一观测，保留 VoR 终值；WSRT 4.9 GHz 6 行为两个持久场源（7.2 mJy 级源=宿主 AGN，GCN 17285/Xie+2016；0.8 mJy 级第二源持久、非余辉，GCN 17321）置 discard=y；GCN 17268 UVOT white 18.44 为主星系测光（XRT 位置与星系核重合）置 discard=y；GCN 17321 R~25 为持久射电源光学对应体置 discard=y。新增 Fong+2016 §2.1.4 VLA 9.8 GHz 余辉 3σ 上限 ≲1.5 mJy（δt≈5.73 d；Fong+2015 表8 早版 <375 μJy 与 VoR 终值冲突，以专文终值为准留档）。\n【检索留证】2026-12-20：仓内 gcn/archive 46,198 篇全文检索：「150101B」命中 14 篇，另经触发号 441818617 与别名 Swift J123205.1-105602 检索补得 3 篇，合计命中 17 篇（17267、17268、17271、17276、17278、17281、17285、17286、17288、17289、17309、17318、17321、17326、17333、17431、22889）；本源证据链逐篇核读其中 16 篇，命中而未引用的 GCN 17278 系 GTC [OII] z=0.093 初步红移，已被 GCN 17281 吸收线观测否定，不采信；external/rssgrbag 与 external/grbsn_webtool 无本源记录；external/fermi_gbm、swift_bat、mpe_greiner、swift_xrt_live 快照已核对。文献侧：Fong+2016 (ApJ 833 151 VoR)、Fong+2015 (ApJ 815 102 VoR)、Troja+2018 (Nat Comms 9 4089 VoR)、Xie+2016 (ApJL 824 L17 VoR)、Dainotti+2024 (arXiv 2405.02263 + grbLC 仓库 150101B_mag.txt 原档 22 行逐行对账) ——全部实取核对，无 VoR 不可达项。\n【bot 历史标注】2026-11-04 SciX 补充：亮蓝千新星（Troja+2018），加 kilonova 标签与文献（仅元数据）——原 comment 该句三连重复，已合并为一句。",
   "sub_tag": [
     "sgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "1sigma",
   "extra_data": {
     "params": {
       "alpha": {
@@ -63,7 +68,12 @@
         "v": 0.07054673721340389
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [
     {
@@ -81,11 +91,11 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract"
     },
     {
-      "bibtex": "@ARTICLE{2016arXiv160808626F,\n       author = {Wen-fai Fong and Raffaella Margutti and Ryan Chornock and Edo Berger and Benjamin J. Shappee and Andrew J. Levan and Nial R. Tanvir and Nathan Smith and Peter A. Milne and Tanmoy Laskar and Derek B. Fox and Ragnhild Lunnan and Peter K. Blanchard and Jens Hjorth and Klaas Wiersema and Alexander J. van der Horst and Dennis Zaritsky},\n       title = {The Afterglow and Early-Type Host Galaxy of the Short GRB 150101B at z=0.1343},\n       journal = {arXiv e-prints},\n       year = {2016},\n       doi = {10.3847/1538-4357/833/2/151},\n       eprint = {1608.08626},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2016arXiv160808626F/abstract},\n}",
+      "bibtex": "@ARTICLE{2016ApJ...833..151F,\n       author = {Wen-fai Fong and Raffaella Margutti and Ryan Chornock and Edo Berger and Benjamin J. Shappee and Andrew J. Levan and Nial R. Tanvir and Nathan Smith and Peter A. Milne and Tanmoy Laskar and Derek B. Fox and Ragnhild Lunnan and Peter K. Blanchard and Jens Hjorth and Klaas Wiersema and Alexander J. van der Horst and Dennis Zaritsky},\n       title = {The Afterglow and Early-type Host Galaxy of the Short GRB 150101B at z=0.1343},\n       journal = {The Astrophysical Journal},\n       year = {2016},\n       volume = {833},\n       pages = {151},\n       doi = {10.3847/1538-4357/833/2/151},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2016ApJ...833..151F/abstract},\n}",
       "name": "Fong+2016",
       "source": "bot",
       "title": "The Afterglow and Early-Type Host Galaxy of the Short GRB 150101B at z=0.1343",
-      "url": "https://ui.adsabs.harvard.edu/abs/2016arXiv160808626F/abstract"
+      "url": "https://doi.org/10.3847/1538-4357/833/2/151"
     },
     {
       "bibtex": "@ARTICLE{2016arXiv160600140X,\n       author = {Chen Xie and Taotao Fang and Junfeng Wang and Tong Liu and Xiaochuan Jiang},\n       title = {On the Host Galaxy of GRB 150101B and the Associated Active Galactic Nucleus},\n       journal = {arXiv e-prints},\n       year = {2016},\n       doi = {10.3847/2041-8205/824/2/L17},\n       eprint = {1606.00140},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2016arXiv160600140X/abstract},\n}",
@@ -98,7 +108,22 @@
       "name": "Troja+2018",
       "source": "bot",
       "title": "A luminous blue kilonova and an off-axis jet from a compact binary merger at z = 0.1341",
-      "url": "https://ui.adsabs.harvard.edu/abs/2018NatCo...9.4089T"
+      "url": "https://doi.org/10.1038/s41467-018-06558-7",
+      "bibtex": "@ARTICLE{2018NatCo...9.4089T,\n       author = {E. Troja and G. Ryan and L. Piro and H. J. van Eerten and S. B. Cenko and Y. Yoon and S.-K. Lee and M. Im and T. Sakamoto and P. Gatkine and A. Kutyrev and S. Veilleux},\n       title = {A luminous blue kilonova and an off-axis jet from a compact binary merger at z = 0.1341},\n       journal = {Nature Communications},\n       year = {2018},\n       volume = {9},\n       pages = {4089},\n       doi = {10.1038/s41467-018-06558-7},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2018NatCo...9.4089T/abstract},\n}"
+    },
+    {
+      "bibtex": "@ARTICLE{2015ApJ...815..102F,\n       author = {Wen-fai Fong and Edo Berger and Raffaella Margutti and B. Ashley Zauderer},\n       title = {A Decade of Short-duration Gamma-Ray Burst Broadband Afterglows: Energetics, Circumburst Densities, and Jet Opening Angles},\n       journal = {The Astrophysical Journal},\n       year = {2015},\n       volume = {815},\n       pages = {102},\n       doi = {10.1088/0004-637X/815/2/102},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2015ApJ...815..102F/abstract},\n}",
+      "name": "Fong+2015",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A Decade of Short-duration Gamma-Ray Burst Broadband Afterglows: Energetics, Circumburst Densities, and Jet Opening Angles",
+      "url": "https://doi.org/10.1088/0004-637X/815/2/102"
+    },
+    {
+      "bibtex": "@ARTICLE{2022ApJ...940...56F,\n       author = {Wen-fai Fong and Anya E. Nugent and Yuxin Dong and Edo Berger and Kerry Paterson and Ryan Chornock and Andrew Levan and Peter Blanchard and Kate D. Alexander and Jennifer Andrews and Bethany E. Cobb and Antonino Cucchiara and Derek Fox and Chris L. Fryer and Alexa C. Gordon and Charles D. Kilpatrick and Ragnhild Lunnan and Raffaella Margutti and Adam Miller and Peter Milne and Matt Nicholl and Daniel Perley and Jillian Rastinejad and Alicia Rouco Escorial and Genevieve Schroeder and Nathan Smith and Nial Tanvir and Giacomo Terreran},\n       title = {Short GRB Host Galaxies. I. Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets},\n       journal = {The Astrophysical Journal},\n       year = {2022},\n       volume = {940},\n       pages = {56},\n       doi = {10.3847/1538-4357/ac91d0},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2022ApJ...940...56F/abstract},\n}",
+      "name": "Fong+2022",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Short GRB Host Galaxies. I. Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets",
+      "url": "https://doi.org/10.3847/1538-4357/ac91d0"
     }
   ],
   "host_galaxy": {
