@@ -3,28 +3,30 @@
   "alias": [
     "SN2003lw"
   ],
-  "ra": 120.62582916666668,
-  "dec": -39.850830555555554,
+  "ra": 120.62576375,
+  "dec": -39.85097833333333,
   "T0": "2003-12-03T22:01:28Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 2459（IBAS/IBIS 触发 2003-12-03 22:01:28 UTC，整秒精度）；heasarc_grbcat（仓内 external 快照）trigger_time=2003-12-03T22:01:28.000Z 互证一致；触发仪器目录快照无亚秒值 → 按通告原值不加亚秒（§3.2）；Malesani+2004 VoR 正文作 2003 Dec 3.91769 UT（≈22:01:28.4，亚秒备查）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "INTEGRAL/IBIS",
-  "redshift": 0.105,
+  "redshift": 0.1055,
   "tag": [
     "grb",
     "sn"
   ],
-  "pos_error": 0.5,
-  "pos_ref": "https://www.wis-tns.org/object/2003lw",
-  "redshift_type": null,
-  "redshift_ref": "GCN 2482",
-  "comment": null,
+  "pos_error": 0.08,
+  "pos_ref": "Gal-Yam+2004 (ApJ 609, L59, §3.1, DOI 10.1086/422841)：转引 Soderberg+2004 首历元 22GHz VLA 对应体 ICRF 天体测量位 R.A.=08h02m30.1833s(18) Dec.=-39°51'03.522\"(78)",
+  "redshift_type": "spec",
+  "redshift_ref": "Prochaska+2004 (ApJ 611, 200, DOI 10.1086/421988) 宿主星系光谱；GCN 2482 初报 z=0.105 备查",
+  "comment": "定位更新：旧值 ra=120.62582916666668 dec=-39.850830555555554（TNS SN2003lw，pos_error=0.5″，2026-12-19 前值）→ 新值射电对应体 ICRF 天体测量位（0.08″，1σ，formal ICRF tie，来源未标置信水平而原文给出末位括号正式误差 → 1sigma）；INTEGRAL IBAS 地面位（GCN 2459，2.5′）与 XMM S1 增强位（GCN 2464，6″）备查。sub_tag 依据：lgrb＝Minaev+2020 分类 grb_type=II（其表 t90_rest=31 s，extra_data.params 引同文）；Ic＝Mazzali+2006 VoR「Type Ic Hypernova SN 2003lw」（Malesani+2004 亦归 hypernova/Ic）；SN-spec＝既有。测光检索（2026-12-19）：仓内 gcn/archive 41 篇含 031203（全文逐篇读取，10 余篇含光学/NIR/射电数值）；external/rssgrbag 4 行（已在库，C&F 2012）；external/grbsn_webtool 快照（标记 ADSExhausted）与 Cobb+2004 VizieR 机读表（J/ApJ/608/L93）、Malesani+2004 VoR 表 1、Gal-Yam+2004 VoR 表 2、Soderberg+2004 表 1（arXiv v1）、Mazzali+2006 VoR 表 1 逐块对账；Thomsen+2004 表 1 仅给相对流量比（无星等零点，不可换算 → 未入库）；GCN 2473 0.5 mJy 无观测时刻（未入库）；GCN 2475 K'=21.1±0.2 候选点源无时间锚（未入库，留此备查）；GCN 2486 I=19.13 被 Cobb+2004 同夜值（19.14）取代；GCN 2493 仅给变限 0.02 mag 无逐历元值。本 PR 新增 49 行（Soderberg 射电 43、Gal-Yam J 3、GCN 2481/2544/2483 各 1），弃 19 行，lc 125→174 行。",
   "sub_tag": [
-    "SN-spec"
+    "SN-spec",
+    "lgrb",
+    "Ic"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "1sigma",
   "extra_data": {
     "params": {
       "color_bv": {
@@ -57,7 +59,12 @@
         "v": 31.0
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
   "articles": [
     {
@@ -297,6 +304,13 @@
       "source": "bot",
       "title": "The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method",
       "url": "https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract"
+    },
+    {
+      "name": "Chandra+2012",
+      "url": "https://doi.org/10.1088/0004-637X/746/2/156",
+      "title": "A Radio-Selected Sample of Gamma-Ray Burst Afterglows",
+      "bibtex": "@ARTICLE{2012ApJ...746..156C,\n       author = {{Chandra}, V. and {Frail}, D.~A.},\n        title = \"{A Radio-Selected Sample of Gamma-Ray Burst Afterglows}\",\n      journal = {\\apj},\n         year = 2012,\n        month = feb,\n       volume = {746},\n       number = {2},\n          eid = {156},\n        pages = {156},\n          doi = {10.1088/0004-637X/746/2/156},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2012ApJ...746..156C},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
