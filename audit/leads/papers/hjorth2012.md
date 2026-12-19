@@ -4,7 +4,7 @@
 - paper: Hjorth+2012, ApJ 756, 187（DOI 10.1088/0004-637X/756/2/187；arXiv:1205.3162）
 - date: 2026-12-11
 - helper: Rusty-Harpoon@Zcode(A)
-- sources: GRB050714B, GRB050820A, GRB050915A, GRB051001, GRB060306, GRB060805A, GRB060923C
+- sources: GRB050714B, GRB050820A, GRB050915A, GRB051001, GRB060306, GRB060805A, GRB060923C, GRB050819
 
 ## 为什么是文献级卡
 
@@ -23,6 +23,7 @@ TOUGH I（The Optically Unbiased GRB Host survey）覆盖整个 TOUGH 样本：T
 | GRB060306 | Table 3 | 无（待各源认领） | free | 同上 |
 | GRB060805A | Table 3 | 无（待各源认领） | free | 同上 |
 | GRB060923C | Table 3 | 无（待各源认领） | reviewed | 同上 |
+| GRB050819 | Table 1/2/3 | 无（本 PR #2074 即审该源，2026-12-19 扩充） | reviewed（本 PR） | 已消化：Table 3 宿主位 23:55:01.598/+24:51:38.16、R=24.10±0.09（Vega）逐值复核入 host_galaxy，Table 1 XRT 位 23:55:01.62/+24:51:39.0（1.5″）与 z=2.5043（E，ref 13）核入 info（pos_ref 采 swift_xrt_live 1.7″）；Table 2 行未见特殊口径 |
 
 ## 增量门槛判读
 
