@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB111229A",
-  "alias": [],
-  "ra": 76.283333,
-  "dec": -84.716667,
-  "T0": "2011-12-29T22:37:52Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 111229A",
+    "BAT 510736"
+  ],
+  "ra": 76.28979,
+  "dec": -84.71099,
+  "T0": "2011-12-29T22:37:52.271700Z",
+  "T0_ref": "Swift/BAT 目录 trigger_time=2011-12-29T22:37:52.271700Z（external/swift_bat，trigger 510736；external/swift_grb 同值）；GCN 12774 通告整秒 22:37:52 UT；亚秒按 §3.2 直接入 T0，不写 T0_offset",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -14,14 +17,14 @@
   ],
   "pos_error": 1.8,
   "pos_ref": "GCN 12780",
-  "redshift_type": null,
+  "redshift_type": "spec",
   "redshift_ref": "GCN 12777",
-  "comment": null,
+  "comment": "审核 2026-12-19，Rusty-Harpoon@Zcode(A)，claim PR #2072。T0：原值 2011-12-29T22:37:52Z（GCN 12774 通告整秒，bot 导入）按 §3.2/§3.8 改取触发仪器 Swift/BAT 目录亚秒值 2011-12-29T22:37:52.271700Z（external/swift_bat trigger_time，trigger 510736；external/swift_grb 同值；external/swiftgrbba 页快照 22:37:52.000Z 与 GCN 12776 时序 T-0.97~T+26.15 s 互洽），δ=T0_new-T0_old=+0.2717 s；全表 mjd:=T0+time 重算（time 不动，行数行序不变；X 射线 32 行仅动 mjd、source 恒空；BA/GCN 行 time 本就是触发历元 T-T0，保 time 重算 mjd）；T0_offset 无 >1 s 证据，不写。定位：原值 ra=76.283333, dec=-84.716667 为 MPE/Greiner 目录 X 射线粗位（05h05m08s -84°43'，弧分级），与原 pos_ref 所指不符；现按 §3.1 优先级②升级为 Swift-XRT enhanced 位 ra=76.28979, dec=-84.71099（GCN 12780，1.8\" 90% 包含半径，pos_error_confidence=90）；备查：GCN 12775 GROND OT 位 05:05:08.84 -84:42:38.7（=76.28683,-84.71075）、GCN 12783 UVOT 位 76.28692,-84.71085±0.55\"(90%)（external/swiftgrbba 同位 76.28692,-84.71086±0.55\"）、GCN 12776 BAT ground 位 76.561,-84.687(2.7')、swiftgrbba 现行 XRT 位 76.28983,-84.71103(1.8\")；无已发表文献独立对应体天体测量位（检索见 PR 说明），XRT enhanced 为可得最高优先级。红移 z=1.3805 系 GMOS-South 吸收线光谱红移（FeII/MnII/MgII 共同系统，GCN 12777），redshift_type 填 spec。sub_tag=lgrb 依据目录 t90=25.372±5.584181 s（external/swift_bat，15-350 keV；GCN 12776 通告值 25.4±5.0 s 同源），按目录 t90 判 lgrb。别名：新增「GRB 111229A」（GCN 12774 原文用名 \"located GRB 111229A (trigger=510736)\"）与「BAT 510736」（external/swift_bat name_alt 官方目录名）。lc 修订：GCN12783 块 9 行 bot 导入整体 +40 s 错锚（swift_bat T100 起点 -0.972 s 等均不含 +40 s 候选，机制未定位），按 GCN 12783 原文窗口中点改正 time 并补 time_err=Exp/2（上限行取半窗宽）；v 行星等 17.70±0.49 与原文一致（基线 17.7 仅字符串规格化，无数值改正，swiftgrbba uvot_vmag=17.7 同证；复查更正 2026-12-19：初稿「17.66 导入笔误」不实——17.66 系 BA 行独立归算 17.66±0.47，本行全史从未为 17.66）；GROND 5 行按 GCN 12775 mean 00:51 UT 改锚 7987.73 s（旧 7992.0 s 为 MRT 转引值）并回改出处 GCN12775，基线 4 行 discard=y 系 grbLC flag=yes/X/Y 机械映射、随版本回改恢复 discard=n（详见行 comment）；GCN12782 块 2 行按原文 mid（11.77/12.34 h）改锚 42372/44424 s；Dainotti MRT 同值 FTS 2 行 discard=y（重复转引）；BA uvot 50 行 mag_system Vega→AB（官方 uvot qdp m=-2.5lg(F_Jy)+8.90 逐值精确成立，MRT 误标 Vega，同 grbLC 已知家族 181110A/110503A/210731A），派生列按 SCHEMA 清空待维护者重算，time_err 补 qdp 半曝光宽；Gext_corr 全表维持 n（各块依据见行 comment）。测光检索（2026-12-19）：仓内 gcn/archive 全文命中 8 篇（12774-12777、12780-12783，其中 12775/12782/12783 含光学数值，全部已在库）、external/rssgrbag 140 行无该源、external/grbsn_webtool 无该事件；grblc MRT（SLAC-Gamma-Rays/grbLC color-evolution 分支，57 行）与库内 BA50+GROND5+FTS2 共 57 行 1:1 全对应；ADS/SciX API 无 token（HTTP 401 实测）记 audit/unverified.tsv search-limited 一行；WebSearch 命中文献（Tang+2019、Xu+2021 等）均为 X 射线统计类，未提供光学表 → 无新增可补测光，本 PR 补 0 行。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -47,7 +50,12 @@
         "v": 10.658265070363369
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
   "articles": [
     {
