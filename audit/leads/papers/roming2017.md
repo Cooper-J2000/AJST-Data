@@ -20,6 +20,15 @@
 - 星等系统为 UVOT Photometric System（Vega 惯例，Breeveld+2011）；
 - 【2026-11-08 GRB081222A 审核补充】noc-db 的 MAG 列为 **V 归一标度量**：MAG=17.89−2.5log10(RATE)（85/85 行实测恒为 17.89＝V 波段零点），而 RATE=(CSRC×SCALE_FACT)/EXPOSURE、SCALE_FACT 为「把该滤波片归一到 NORM_TO（本源为 V）」的因子（论文 Table NOCDD 第 9/11/19/20 列）——即仅 V 行（SCALE_FACT=1）的 MAG 是 UVOT 系统真星等，U/B/UVW1 等 non-V 行的 MAG 不是该滤波片真星等、只可作同滤波片内相对形状使用（Dainotti2024 目录继承同一口径，影响其全部 UVOT non-V 行）；本例与 GRB090510A 的 Vega 标注不冲突（数值按目录原样保留），但接手者做 SED/色匹配时须注意该口径；
 - 3″/5″ 孔径值与 noc-db 共加值不同（不同孔径/共加口径），不得混用或互相去重。
+- 【2026-12-19 GRB101117B 审核补充】image-event 库的 `TSINCE_BUR = TSTART − TRIGTIME` 且
+  `TIME = TSTART + TELAPSE/2`（论文 Table 4 col 10/11），其中 TRIGTIME 取**整秒 MET**（本例
+  311714003.0＝19:13:23.000 UT），而 BAT 官方目录亚秒触发为 .925160 s——image-event/noc-db 的
+  「触发后秒」均带整秒截断口径，接手者按本库亚秒 T0 重算 mjd 时全表统一平移 δ（本例 +0.925160 s），
+  不要逐行混用两种历元。`MAG_LIM` 为 **Nσ 限值**（Table 4 col 55/56；论文 col 56 称「库默认
+  N=2.0」，但 GRB101117B 交付文件 154 行中 67 行 `MAG_LIM_SIG=3.0`、87 行为 2.0——**逐行实读
+  为准，勿按论文默认值一刀切**，与 GCN 常用的 3σ 上限口径混用时尤须注意）；`MAG=99.00` 为
+  未探测哨兵（col 51）、`NSIGMA` 为探测显著度（col 71，float32 实值，勿以 1 位小数舍入值作
+  ≥2σ 判定——GRB101117B 有 1.99/1.95 两行舍入后假越界）。
 
 ## 涉及源一览
 
@@ -31,8 +40,9 @@
 | GRB090510A | noc-db.fits（OBJECT='GRB090510' 57 行） | 无（本卡即索引） | extracted（57 行已逐值核对并入本源 PR） | 原始目录数据：time 列=BAT 触发后秒，mjd 须按 T0+time 重算 |
 | GRB081222A | noc-db.fits（OBJECT='GRB081222' 85 行：U 52/B 28/UVW1 3/V 2） | 无（随 PR #996 同批审核） | extracted（85/85 行 time/mag/mag_err 已逐值核对并入 PR #996，reference 改指本目录） | 原始目录数据；non-V 行 MAG 为 V 归一标度（见上方关键口径补充）；另 2 行 V 为 Dainotti MRT 未收录、直接取自 noc-db |
 | GRB090418A | noc-db.fits（OBJECT='GRB090418' 51 行：U 36/B 5/V 10） | 无（随 PR #1027 同批审核） | extracted（51/51 行 time/mag/mag_err 逐值核对并入 PR #1027，reference 改指本目录；另核对 GCN 9149/9175——GCN 9149 称 FC u "starting 859 s" 与 GCN 9175 表 T+160–410 矛盾，noc-db 25 个 ~10 s 快照（165–415 s）证实 FC=T+160–410；GCN9175 块 11 行 bot 历元 +12891 s 已修正） | 原始目录数据；non-V 行 MAG 为 V 归一标度（U 行 SCALE_FACT=1.07749、B 行 0.57131，见上方关键口径） |
-| 其余 103 源 | 同一 noc-db / image-event-3db/5db | 无 | mention-only | 同口径判读；接手者直接下载 HLSP FITS 逐值核对 |
+| 其余 101 源 | 同一 noc-db / image-event-3db/5db | 无 | mention-only | 同口径判读；接手者直接下载 HLSP FITS 逐值核对 |
 | GRB100316B | noc-db.fits（OBJECT='GRB100316B' 38 行：WHITE 23/U 13/B 2） | 无（已随 PR #1587 审核，2026-12-11） | extracted（38/38 行 time/mag/mag_err/NORM_TO/SCALE_FACT 逐值核对） | 本源 NORM_TO=U（非 V）：U 13 行（SCALE_FACT=1）为真 u 星等（MAG=18.34−2.5lg(RATE)，Breeveld+2011 u 零点）已保留、reference 改指本目录；WHITE 23/B 2 行 SCALE_FACT=0.244/0.923 为归一化伪星等→discard=y（口径同上「关键口径」节，NORM_TO 视暴而异）；另核 image-event 逐曝光库 242 行（早期全被 NOC 历元覆盖、晚期 ≥3σ 噪声级或 MAG=99 哨兵，无新历元→未入库） |
+| GRB101117B | noc-db.fits（OBJECT='GRB101117B' 52 行：WHITE 22/U 15/B 3/V 12）＋ image-event-3db 154 行 | 无（已随 PR #2090 审核，2026-12-19） | extracted（52/52 行 time/MAG/MAG_ERR/NORM_TO/SCALE_FACT 逐值核对；image-event 154 行全部过目） | 本源 NORM_TO=V：V 12 行（SCALE_FACT=1）真星等保留；WHITE/U/B 40 行 SCALE_FACT=0.27641878/1.9163637/0.4043216 伪星等→discard=y（同「关键口径」节）。**与 GRB100316B 不同点**：non-V 行弃用后 white/u/b 无真星等留存（GCN 11420 仅 6 历元）→自 image-event-3db（3″ 孔径）补录 125 行真星等（WHITE 23/U 46/B 13/UVW1 11/UVM2 11/UVW2 16 全部；NSIGMA≥2 探测 39〔按文件 float32 实值，1.99/1.95 两行 <2σ 按上限入库〕；NSIGMA<2 或 MAG=99 按 MAG_LIM 上限入库 86〔MAG_LIM_SIG 逐行实值：2σ 62＋3σ 24〕）＋V 5 行（slew 段 QUALITY flag 1 行 discard=y＋NOC 共加窗未覆盖 4 行）；其余 29 个 V bin 已被 NOC V 共加覆盖不重复入库。另核 GCN 11411/11420（FC 白光 >20.4→17.81±0.08 版本链；11420 表 9 行全部入库，uvw1/uvm2/uvw2 三个 coadd 3σ 深限窗口内逐 bin 2σ 限值均浅于 coadd 限→保留）与 GCN 11421 GROND（telescope 补 MPG/ESO 2.2m、窗口中点口径） |
 
 ## 增量门槛判读
 
