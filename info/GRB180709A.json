@@ -1,28 +1,40 @@
 {
   "transient_id": "GRB180709A",
-  "alias": [],
-  "ra": 38.1178,
-  "dec": 60.349,
-  "T0": "2018-07-09T10:53:05Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 180709A",
+    "BAT 846868"
+  ],
+  "ra": 38.11784,
+  "dec": 60.34912,
+  "T0": "2018-07-09T10:52:00.268380Z",
+  "T0_ref": "Swift/BAT trigger 846868：GCN 22930（At 10:52:00 UT 触发）；亚秒照录触发仪器目录 external/swift_bat trigger_time=2018-07-09T10:52:00.268380Z（external/swiftgrbba 快照 10:52:00.000Z 同整秒；§3.2 亚秒直接改进 T0、不写 T0_offset）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 1.8,
   "pos_ref": "GCN 22933",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "身份与 T0：GRB 180709A = Swift/BAT trigger 846868（GCN 22930：At 10:52:00 UT 触发，BAT 在轨位 RA,Dec=38.119,+60.372、3′ 90% containment）。T0 旧值 2018-07-09T10:53:05Z 系 GCN 22934 COATLI 观测窗口起点（10:53:05.6 UT）截秒误锚（Issue #84 家族：观测窗口起止不得作 T0；extra_data 原 t0_basis=meta_trigger/t0_note=「t0 为 meta trigger-time（真实触发时刻）」与旧值事实不符，原值留此备查）；新 T0=2018-07-09T10:52:00.268380Z 逐字符取触发仪器目录 external/swift_bat 快照 trigger_time（§3.2 亚秒照录触发仪器目录、直接改进 T0 不写 T0_offset；GCN 22930 整秒 10:52:00 UT 一致，external/swiftgrbba 快照 10:52:00.000Z 同整秒）。T0 改动 δ=T0_new−T0_old=−64.73162 s，全表 13 行按各自行原文锚点重算 time/mjd（本源无 band 含 keV 的 X 射线行、0 行）。T0_offset 无 >1 s 证据：BAT 掩码加权光变起于 ~T0（GCN 22938）。Trigger_Instrument 原记 Swift、改 Swift/BAT（仓内 Swift 触发源惯例）。alias：GRB 180709A（GCN 22930 题名原文用名）、BAT 846868（external/swift_bat 快照 name_alt 官方目录名）。\n\n定位：GCN 22933（Enhanced Swift-XRT position，自动生成官方产品）RA,Dec=38.11784,+60.34912（1.8″ 半径、90% confidence，XRT-UVOT 对齐、UVOT 场源对 USNO-B1 匹配天测改正）。原 ra=38.1178/dec=60.349 为 GCN 22930 四位小数转写（与 22933 原文差约 0.44″），pos_ref 本已指 GCN 22933、改用其原文精确值；pos_error=1.8″ 不变，补 pos_error_confidence=90（GCN 22933 原文明示 90% confidence）。无已发表研究论文给出更优光学/NIR 对应体坐标（本源位于银道面 b≈−0.1°、强消光 A_r=6.1 mag、光学全为上限无对应体，检索见下），维持 XRT enhanced 位（§3.1 优先级②）。备查：BAT 在轨位 38.119/+60.372（3′ 90%，GCN 22930）；BAT 地面精化位 38.086/+60.333（1.6′ 90%，GCN 22938；external/swift_bat 快照 38.08552/+60.33331）。\n\n分类：t90=215.1±28.9 s（15-350 keV，Swift/BAT refined analysis GCN 22938；external/swift_bat 快照 t90=194.808±31.21534 s），按通告/目录 t90 判 lgrb（tag=grb、sub_tag=lgrb 为本次新增）。红移：全网无红移报道，redshift 留空。\n\n光学与 lc：原 13 行逐行核对、全部修正（全部光学上限行、无 X 射线行）：GCN 22937 UVOT 5 行按表列 T_start–T_stop 中点重锚并补半窗 time_err、补 mag_system=Vega（GCN 22937 原文明示 UVOT photometric system、Breeveld et al. 2011）、telescope 补 Swift；GCN 22930 White FC 行（typical 3σ 约 19.6）与 GCN 22937 white_FC 行（>20.5、T_start=115/T_stop=264/Exp=147）为同一查找图曝光（150 s/147 s、114/115 s 起）→前者 discard=y 留档、保留精化行（§3.4 版本裁决）；GCN 22934 COATLI 行按观测窗口中点（10:53:05.6+990.75 s）/半宽重锚、band 由 G 改 w（COATLI w 按 Pan-STARRS w 设计、Watson et al. 2016，近似映射 filters.json w 键）、AB（原文明示 adjusted to an approximate AB system，库内旧值已为 AB）、Gext_corr=n（原文明示 not corrected for Galactic extinction，库内旧值已为 n、与原文一致）；GCN 22935 MDM 4 行按原文 Mid-time T−T0 列（1194/1501/1807/2114 s）重锚、补 time_err=Exp/2=150 s、补 AB（Pan-STARRS1 定标）；原文 Start(UT) 列与 Mid 列差整 10 s（四行同差、Start+150 s 较 Mid 晚 10 s）→按 Mid 照录并行注如实记矛盾；GCN 22939 BOOTES-5 2 行按首批 10 s 曝光中点（10:53:19 UT）与 co-add 窗口中点（10:53:14+1495 s）重锚；原 BOOTES 首帧 mjd=58308.45363425926 与旧 time=9.0 s 同指曝光起点 10:53:14 UT（与旧 T0+time 自洽、差 0.000 s），本次按新 T0 与 10 s 曝光中点重算（起点→中点 +5 s、再随 δ 平移）。13 行 upperlimit=y、限值列全正；Gext_corr 全 n：GCN 22930/22934/22935/22937 原文明示未银消改正，GCN 22939 全文检索 extinct/Galactic/correct 均 0 次（无改正声明）。\n\n其他物理量（不参与判定）：T90=215.1±28.9 s（15-350 keV，GCN 22938；swift_bat 快照 194.808±31.21534 s）；注量 1.4±0.2e-6 erg/cm²（15-150 keV，GCN 22938；swift_bat 快照 1.356812e-06）；1 s 峰值光子流量 0.6±0.2 ph/cm²/s（T+8.73 s 起，GCN 22938）；BAT 谱幂律光子指数 1.37±0.23（全部 90%，GCN 22938）；XRT 首像 2.5 s 流量 6.60e-10 erg/cm²/s（0.2-10 keV，GCN 22930）；XRT WT 谱 NH=1.9±0.4e22 cm⁻²（超银河值 8.9e21，GCN 22936）；XRT 衰减指数 α=1.95(+0.09/−0.08)（GCN 22936）；银消 E(B−V)=2.72（Schlegel et al. 1998，GCN 22937）、A_r=6.1 mag（NED Schlafly & Finkbeiner 2011，GCN 22935）。\n\n测光检索（2026-12-20）：仓内 gcn/archive 46,198 篇全文检索「180709A」命中 8 篇（GCN 22930/22933/22934/22935/22936/22937/22938/22939，逐篇通读）、「846868」命中同组 3 篇（22930/22936/22938、无新增）；external/rssgrbag、external/grbsn_webtool、external/uvot_grb、external/konus_wind、external/heasarc_grbcat、external/fermi_gbm、external/fermi_lat 快照均无本源记录（external/swift_bat、swiftgrbba、swift_xrt_live、mpe_greiner 有目录级行：触发时刻/位置/谱参数，无测光表）；SciX（api.scixplorer.org/v1/search/query，token 认证）「GRB 180709A」8 条全为上述 GCN 题录、full:「GRB 180709A」9 条=8 GCN+Dainotti+2024（2024ApJ...960...77D Swift 暴谱硬度样本论文，仅 prompt/X 射线参数、无本源测光表）；full:「846868」42 条均数字巧合非天文文献；GCN 站（gcn.nasa.gov）与仓内 archive 同源、无更新通告；TNS 不适用（GRB 类、无 AT/SN 条目）。结论：已发表测光仅上述 8 篇 GCN 所载光学上限、已全部入库；本次新增 0 行，审后 13 行（全部光学上限、无 X 射线行）；无已发表研究论文被用作数据来源，articles[] 保持空。\n\n审核：Rusty-Harpoon@Zcode(A)，2026-12-20。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [],
   "host_galaxy": null
