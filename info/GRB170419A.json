@@ -1,28 +1,40 @@
 {
   "transient_id": "GRB170419A",
-  "alias": [],
-  "ra": 79.8549,
-  "dec": -21.424,
-  "T0": "2017-04-19T13:26:40Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 170419A",
+    "BAT 748898"
+  ],
+  "ra": 79.85468,
+  "dec": -21.42386,
+  "T0": "2017-04-19T13:26:40.202980Z",
+  "T0_ref": "external/swift_bat 目录快照 trigger_time=2017-04-19T13:26:40.202980Z（Swift/BAT trigger 748898，name_alt=BAT 748898）；GCN 21013 报整秒 13:26:40 UT，亚秒 0.202980 s 按触发仪器目录值照录（§3.2，2026-12-06 裁定）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 1.6,
   "pos_ref": "GCN 21015",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "【2026-12-19 审核 Rusty-Harpoon@Zcode(A)，claim PR #2081】\n身份：GRB170419A = Swift/BAT trigger 748898（GCN 21013「At 13:26:40 UT, the Swift Burst Alert Telescope (BAT) triggered」；external/swift_bat name=GRB 170419A、name_alt=BAT 748898）；同日 Swift 另触发 GRB 170419B（trigger 748947，21:33:46 UT，external/swiftgrbba）与 Fermi/GBM bn170419898/bn170419983（21:33:46.807Z / 23:36:14.876Z，external/fermi_gbm）均非本源，无多仪器触发冲突。\nT0（§3.2 亚秒照录）：旧值 2017-04-19T13:26:40Z（GCN 21013 整秒；bot 原值 t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」备查）→ 2017-04-19T13:26:40.202980Z（external/swift_bat trigger_time 全值），δ=+0.202980 s＜1 s，直接改进 T0、不写 T0_offset；Trigger_Instrument 由「Swift」细化为「Swift/BAT」（GCN 21013 原文 BAT triggered）。\n定位（§3.1）：旧 ra/dec=79.8549,-21.4240 系 GCN 21013 XRT enhanced 初值（2.5″，90% containment），且 pos_ref 原标 GCN 21015 与数值不符（bot 错配）；改用 GCN 21015 astrometry-corrected XRT position RA,Dec=79.85468,-21.42386（1.6″，radius, 90% confidence → pos_error_confidence=90）。本源无光学/NIR 对应体探测（UVOT 与 Zadko/LCO 全为上限，无文献报道），按 §3.1 优先级取 XRT enhanced 位；备查：external/swiftgrbba xrt_ra=79.85462, xrt_dec=-21.42389（1.6″）、external/swift_xrt_live 79.85473,-21.42383（2.3″）、GCN 21018 BAT 地面位 79.854,-21.433（1.7′，90%）；UKSSDC SPER 位 05h19m25.11s -21d25m25.5s（2.1″，UVOT astrometry 增强，2026-12-19 实查）。\n红移：无——GCN 21021（XRT 精化）与全部 7 篇通告未报道红移；MPE Greiner 页面（downloads/grb170419A_mpe_greiner.html，2026-12-19 取）无红移与宿主信息。\n分类（§3.9）：t90=7.776±1.751 s（15-350 keV，external/swift_bat 目录）；GCN 21018 通告值 8.18±2.00 s 一致；按目录 t90 判 lgrb（tag=[grb]）。\nalias：「GRB 170419A」← GCN 21013 原文用名（subject 与正文均写 GRB 170419A）；「BAT 748898」← external/swift_bat name_alt（官方目录别名，trigger 748898）。\n测光检索（2026-12-19）：仓内 gcn/archive 全文检索（源名 GRB170419A/GRB 170419A + trigger 748898）命中 7 篇逐篇全读——21013/21015/21018/21021/21023/21031/21035，与 GCN 站检索一致；测光内容仅 UVOT 上限（21013 典型值 19.6 mag、21035 官方表 8 滤光片）、Zadko R 上限（21023）、LCO R/I 上限（21031），XRT 光变（21021）属 X 射线不入库；external/rssgrbag/grbsn_webtool/heasarc_grbcat/uvot_grb 无记录；ADS/SciX API 无凭据（HTTP 401，检索通道受限，已登记 audit/unverified.tsv source_id=*，不得据此断言无文献），web 检索（MPE Greiner 汇总页、Swift/BAT 目录页、Abe et al. 2021 KamLAND GRB 中微子符合检索 GRB 参数表 arXiv:2112.04918——仅列参数无测光）未见本源专门文献与新增测光；TNS 不适用（GRB 类非 AT/SN/CV）。共补 8 行 UVOT 官方上限（GCN 21035）+ 修正 4 行既有行时间锚/列位（详见 lc 行 comment）。\nX 射线：lc 无 keV 行，无需时间轴对齐；GCN 21021 的 XRT 数据按审核范围规定不入库。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog",
+    "t0_note": "T0 取触发仪器 Swift/BAT 官方目录亚秒 trigger_time（external/swift_bat，trigger 748898，2017-04-19T13:26:40.202980Z）；bot 原值（t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」、T0=2017-04-19T13:26:40Z 整秒）已移入 comment 备查",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
   "articles": [],
   "host_galaxy": null
