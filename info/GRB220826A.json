@@ -1,33 +1,51 @@
 {
   "transient_id": "GRB220826A",
-  "alias": [],
-  "ra": 206.41049,
-  "dec": -44.03862,
-  "T0": "2022-08-26T11:55:22Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 220826A",
+    "BAT 1121751",
+    "GRB220826497",
+    "GRB 220826.497",
+    "bn220826497"
+  ],
+  "ra": 206.41047,
+  "dec": -44.03866,
+  "T0": "2022-08-26T11:55:21.742040Z",
+  "T0_ref": "external/swift_bat trigger_time=2022-08-26T11:55:21.742040Z（BAT 1121751，触发仪器官方目录快照，2026-12-19 实取）；GCN 32484 通告整秒 11:55:21 UT；GCN 32500（Konus-Wind）同引 T0(BAT)=11:55:21.742 UT；Fermi/GBM 触发 11:55:22.981Z（GCN 32495），多仪器矛盾取 Swift",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": 2.2,
-  "pos_ref": "GCN 32485",
+  "pos_error": 0.45,
+  "pos_ref": "GCN 32488",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "审核链（Rusty-Harpoon@Zcode(A) 2026-12-19）：[身份] Swift/BAT 触发 1121751（GCN 32484：At 11:55:21 UT the Swift Burst Alert Telescope triggered and located GRB 220826A）；Fermi/GBM 亦触发（GCN 32495：trigger 220826497/683207727，11:55:22.98 UT，GBM on-ground location 与 Swift 一致）；Konus-Wind waiting mode 检测（GCN 32500）。BAT 精化位 RA=206.421、Dec=-44.036（1.1′ 90%，GCN 32496）、XRT 增强位 RA=206.41081、Dec=-44.03917（2.2″ 90%，GCN 32485）、UVOT 位 RA=206.41047、Dec=-44.03866（0.45″ 90%，GCN 32488），相互印证，身份无疑。[定位] 采用 GCN 32488 UVOT 位（0.45″，原文明确 90% confidence → pos_error_confidence=90，非沿用 XRT 口径）；原库 ra/dec=206.41049/-44.03862 系 GCN 32484 UVOT 快位（0.62″ 90%），原 pos_ref 误指 GCN 32485（XRT 增强位 206.41081/-44.03917），旧值留备查；external/swiftgrbba 快照互证：uvot 位 206.41046/-44.03867±0.45″、xrt 位 206.41067/-44.03911±1.9″（2026-12-19 实取）。[T0] 原库 2022-08-26T11:55:22Z（bot meta_trigger 整秒）→ 按 swift_bat 目录亚秒直接改 T0=2022-08-26T11:55:21.742040Z（δ=T0新−T0旧=−0.257960 s，全表 11 行 mjd 重算、行数行序不变）；GCN 32500 同引 T0(BAT)=11:55:21.742 UT 互证；GBM 11:55:22.981Z 与 BAT 差 1.24 s 属触发仪器时刻差、非爆发偏移，不写 T0_offset。[分类] lgrb：BAT t90=11.14±1.02 s（15-350 keV，external/swift_bat 目录，按目录 t90 判 lgrb）；GBM t90≈16.6 s（GCN 32495）、16.64±1.06 s（external/fermi_gbm）；GCN 32500 明示 The long GRB 220826A；Qu+2025（MNRAS 540, L6）280 Swift 长暴样本将 220826A 列于 GRBs without redshift 块（仅样本列表、无单独参数）。[红移] 无：10 篇相关通告均无红移；Qu+2025 明列无红移；redshift=null。[测光检索]（2026-12-19）：仓内 gcn/archive 全文检索 220826A/220826/1121751 命中 14 篇，其中属本事件 10 篇（32484/32485/32486/32487/32488/32489/32491/32495/32496/32500）全部通读；另 4 篇非本事件（32493/32494=Fermi GRB220826.22/.43 另两事件、32499=IceCube-Cascade 220826A 中微子告警、32696=GRB 220826B）；external/rssgrbag 无该源、grbsn_webtool 无该事件；SciX/ADS API（2026-12-19）：\"GRB 220826A\" 命中 10 篇均为 GCN，body:\"220826A\" 非 GCN 命中 1 篇即 Qu+2025（MNRAS Lett. VoR 于 OUP 403 反爬未通读，按三方交叉：arXiv v1 2505.05561 PDF 全文＋ADS API 元数据 bibcode 2025MNRAS.540L...6Q/DOI＋OUP DOI 解析 advance-article 页核实；样本名单段已核、无测光表、未取任何数值入库；已登记 audit/unverified.tsv status=substituted）；TNS 不适用（Swift 发现 GRB、无 AT/SN 名）→ 补 1 行 MASTER-SAAO 上限（GCN 32486），lc 10→11 行。[别名证据] 原文用名备查：GRB 220826A（GCN 32484 eventId）；GRB220826497、GRB 220826.497、bn220826497（GCN 32495 原文 trigger 220826497/683207727；external/fermi_gbm name_alt 官方目录名）；BAT 1121751（external/swift_bat name_alt 官方目录名）。[物理量备查] E(B-V)=0.110（Schlegel+1998，GCN 32484/32488）；BAT fluence=(1.2±0.1)e-6 erg/cm2（15-150 keV）、1 s 峰值光子流量 2.6±0.2 ph/cm2/s（T+6.58 s 起，GCN 32496）；GBM fluence=(1.50±0.14)e-6 erg/cm2（10-1000 keV）、Epeak=113±14 keV（GCN 32495）；Konus-Wind fluence=(2.53±0.29)e-6 erg/cm2（10 keV-10 MeV，GCN 32500）；XRT 吸收柱超银河值 2.4σ（GCN 32491）。本源 lc 无 X 射线（keV）行，T0 改动无 X 射线时间轴联动问题。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Qu+2025",
+      "url": "https://doi.org/10.1093/mnrasl/slaf022",
+      "title": "Pieces of evidence for multiple progenitors of Swift long gamma-ray bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
