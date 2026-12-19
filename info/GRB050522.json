@@ -1,38 +1,83 @@
 {
   "transient_id": "GRB050522",
   "alias": [
-    "XRF050522"
+    "XRF050522",
+    "XRF 050522",
+    "GRB 050522X",
+    "Swift 20011"
   ],
-  "ra": 200.1468,
-  "dec": 24.7916,
-  "T0": "2005-05-22T06:38:00Z",
-  "T0_ref": null,
+  "ra": 200.145833,
+  "dec": 24.788333,
+  "T0": "2005-05-22T06:00:21Z",
+  "T0_ref": "GCN 3446（INTEGRAL/IBAS 官方通告触发时刻：『detected by IBAS in IBIS/ISGRI data in the 15-40 keV band at 06:00:21 on May 22 2005』，①级）；external/swift_grb（HEASARC SWIFTGRB，Donato+2012）trigger_time=2005-05-22T06:00:21Z 同值整秒；仓内无 INTEGRAL 触发仪器目录快照含该触发（external/mpe_greiner trigger_time 空），无亚秒目录值可取，照录通告整秒（§3.2）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "INTEGRAL",
+  "Trigger_Instrument": "INTEGRAL/IBIS",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 6.0,
+  "pos_ref": "GCN 3463（Swift-XRT refined：RA(J2000)=13:20:35.0 Dec(J2000)=+24:47:18，误差 6″ radius（90% containment）＝200.145833/+24.788333；距 INTEGRAL 位（GCN 3446，旧值备查 comment）12″）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "审核（2026-12-19，PR #2099）。身份：INTEGRAL/IBAS 触发的 XRF050522（GCN 3446），触发时刻 06:00:21 UT May 22 2005，INTEGRAL 精化位 RA 200.1468 Dec +24.7916（2.5′ 90% c.l.）；Swift ToO 跟进（SWIFTGRB 目录 target_id=20011，非 BAT 触发，det_flag=O）。定位订正（§3.1 优先级）：旧 ra/dec=200.1468/+24.7916（INTEGRAL/IBIS 精化地面位，GCN 3446，2.5′ 90% c.l.）→ 新 ra/dec=200.145833/+24.788333（GCN 3463 Swift-XRT refined：RA 13:20:35.0 Dec +24:47:18，误差 6″ 90% containment，原文注明距 INTEGRAL 位 12″）；旧值留本注备查。XRT 源对应体性质各来源并列：Götz+2005（Mereghetti & Götz，arXiv:astro-ph/0506198，§4.12）称后续观测导致『the discovery of a fading X-ray afterglow inside the error box』；Vianello+2009（A&A 495, 1005，§3.27）称『the variability of this source has not been confirmed, so the identification remains uncertain』（其表 2 记 X-ray afterglow=?）；Chandra & Frail 2012（ApJ 746, 156）rssgrbag 快照 xray_ag_flag=Y 且该目录 ra/dec=200.14583333/+24.78833333 与本值一致；external/swift_grb（HEASARC SWIFTGRB，Donato+2012）主坐标 200.14429/+24.789（与本值差 ≈5.6″，在 6″ 半径内，互证）。pos_error=6″ 为原文声明的 90% containment 半径→pos_error_confidence=90（从原文，§3.9）。T0 订正（§3.2/§3.8）：旧 T0=2005-05-22T06:38:00Z（bot t0_basis=meta_trigger，实为 GCN 3449 HAO 观测中点 06:38 UT，原 t0_note『t0 为 meta trigger-time（真实触发时刻）』不实）→ 新 T0=2005-05-22T06:00:21Z（触发仪器官方通告 GCN 3446，①级）；T0_new−T0_old=−2259 s，lc 全表 25 行（无 keV 行）mjd:=T0+time 重算，行数行序不变；逐行时间口径修复（起点→中点、UT 重锚、coadd 窗口中点）见各行 comment 与 PR 正文。亚秒对表：external/swift_grb（HEASARC SWIFTGRB，Donato+2012）trigger_time=2005-05-22T06:00:21Z 与通告同值整秒；external/mpe_greiner（Greiner 目录）条目 name=GRB 050522X、trigger_time 空；仓内无 INTEGRAL 目录快照提供亚秒值，照录通告整秒（§3.2，无亚秒可取）。Trigger_Instrument：旧值 INTEGRAL → INTEGRAL/IBIS（GCN 3446 原文『detected by IBAS in IBIS/ISGRI data』；旧值留本注备查）。分类：tag=grb、sub_tag=XRF——GCN 3446 原文『not detected above 40 keV, which classifies it as an XRF』（触发仪器团队原文分类，tags.json 受控键）；T90 各来源并列备查：11 s（Götz+2005 表 1；Vianello+2009 表 2；Mereghetti+2013 表 1）、17 s（Foley+2008 表 2）、15 s（GCN 3446『A 15 s long GRB』；rssgrbag t90=15.0）、T50=2.7 s（Vianello+2009）；未按 t90 现算分类（§3.9），XRF 定类直接采触发仪器原文。参数（非 SCHEMA 量，仅备查）：peak flux=0.34（GCN 3446，20–200 keV，1 s）／0.2（Mereghetti+2013；Foley+2008）／0.3（Vianello+2009）ph cm−2 s−1；fluence=1.7 ph/cm²≈9E−08 erg/cm²（20–200 keV，80 s，GCN 3446）、8.55E−08 erg/cm²（15–150 keV，rssgrbag）；photon index Γ=2.72±0.67（Foley+2008 表 2，20–200 keV，表列 −2.72）。真伪证据链（待决①）：IBAS 触发与 Swift XRT 跟进后，Mereghetti+2013（IBAS 十年总结表 1）仍列本源（06:00:21、T90=11 s、PF=0.2、Cpts=x=未确认对应体、IBAS=RT）；Chelovekov+2019（Astronomy Letters 45, 635，VoR 已核）写明『the current IBAS burst catalog contains 131 bursts, but … two more bursts (GRB 050522 and GRB 120118A) were excluded as being not GRBs』——IBAS 官方目录已排除本源但未发表排除理由的详细论述；无其他卫星独立触发检测记录（Konus-Wind/Swift-BAT/BATSE 仓内快照 0 命中）、无 IPN 三角定位。本 PR 按 §3.7『非 GRB 但事件本身真实存在→保留条目、comment 留证据链』处置，去留提请维护者裁定（先例：XRF120118A 同证据链保留，PR #1961 待决①）。红移：null——无任何光学/NIR 对应体（全部跟踪均为上限），无光谱/测光红移。alias 证据串：XRF050522←GCN 3448 原文『the localization region of XRF050522』；XRF 050522←GCN 3446 主题『XRF 050522 detected with INTEGRAL』及 GCN 3461/3463 原文用名；GRB 050522X←external/mpe_greiner（Greiner 官方目录）条目 name；Swift 20011←external/swift_grb（HEASARC SWIFTGRB）name_alt（Swift ToO 目标号 20011）。测光检索留证（§3.3，2026-12-19）：仓内 gcn/archive 46,198 篇全文检索（050522/XRF 050522/GRB 050522）→命中 15 篇：14 篇含本源信息（3446 触发、3447 KAIT 2 条、3448 WIRC 1 条、3449 HAO 1 条、3450 Lulin 1 条、3451 USNOFS 1 条、3452/3463 XRT 定位、3456 RBO 13 条、3457 WIRC 1 条、3459 Miyazaki 1 条、3461 UVOT 3 条、3462 VLA 1 条、3464 NIR 复核；其中 10 篇含测光数值＝10 个来源块 25 行上限），1 篇（GCN 2143）为 GRB 030329 字符串误命中无关；GCN 全部测光数值＝现存 25 行，无漏收、补 0 行（原表应有 25 行、入库 25 行）；external/rssgrbag 1 条（t90=15.0 s、fluence=8.55E−08 erg/cm²、radio_telescope=VLA、radio_ag_flag=N，无逐历元射电测光）；external/grbsn_webtool 0；external/swift_bat/konus_wind/fermi_gbm/batse 0（Swift GRB 050525A 为同日他源）；external/heasarc_grbcat 0；ADS/SciX API 无凭据实测 HTTP 401（2026-12-19，api.adsabs.harvard.edu 与 api.scixplorer.org 双站），未据此断言无文献；arXiv 全文检索命中并实取研究文章 6 篇（astro-ph/0506198、0803.1821、0812.3349、1302.5347、2005.11606、1705.06744）；OpenAlex 四查询（search=XRF050522→10 条均 GCN 通告条目、search=GRB 050522 X-ray flash→6 篇论文、fulltext.search=XRF 050522→9（7 GCN＋2 论文）、fulltext.search=GRB 050522→4 篇论文）去重后另见 3 篇无本源内容的样本论文（Pi of the Sky 2009、INTEGRAL 分类 PoS 2011、Rhodes+2021，两拼写的 fulltext 均不含本源名，判无增量）；Higgins+2017 附录表对本源仅转引 Vianello+2009 fluence=0.69E−07 erg/cm²、T90=11 s，无新观测/新分类；TNS 不适用（GRB 命名）。已发表文献中未发现任何探测性测光（25 行全为上限），行数 25→25 不变。",
   "sub_tag": [
     "XRF"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "merged_from": [
       "XRF050522"
     ],
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "trigger_gcn",
+    "t0_note": "t0 为 INTEGRAL/IBAS 触发时刻（GCN 3446；external/swift_grb trigger_time 同值整秒，无亚秒目录可取）；旧值 2005-05-22T06:38:00Z（meta_trigger）已废弃，留 comment 备查",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Mereghetti+2005",
+      "url": "https://arxiv.org/abs/astro-ph/0506198",
+      "title": "Two and a half years of GRB localizations with the INTEGRAL Burst Alert System",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Foley+2008",
+      "url": "https://doi.org/10.1051/0004-6361:20078399",
+      "title": "Global characteristics of GRBs observed with INTEGRAL and the inferred large population of low-luminosity GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Vianello+2009",
+      "url": "https://doi.org/10.1051/0004-6361:200811251",
+      "title": "The updated spectral catalogue of INTEGRAL gamma-ray bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Mereghetti2013",
+      "url": "https://arxiv.org/abs/1302.5347",
+      "title": "Ten years of the INTEGRAL Burst Alert System (IBAS)",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Chelovekov+2019",
+      "url": "https://doi.org/10.1134/S1063773719100025",
+      "title": "New Gamma-Ray Bursts Found in the Archival Data from the IBIS/ISGRI Telescope of the INTEGRAL Observatory",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Higgins+2017",
+      "url": "https://doi.org/10.1093/mnras/stx1163",
+      "title": "Investigating the nature of the INTEGRAL gamma-ray bursts and sub-threshold triggers with Swift follow-up",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
