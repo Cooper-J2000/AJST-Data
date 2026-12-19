@@ -1,12 +1,13 @@
 {
   "transient_id": "GRB180305A",
   "alias": [
-    "GRB 180305393"
+    "GRB 180305A",
+    "GRB180305393"
   ],
-  "ra": 49.66999816894531,
-  "dec": 32.099998474121094,
-  "T0": "2018-03-05T09:26:13.660000Z",
-  "T0_ref": null,
+  "ra": 49.61821,
+  "dec": 32.10994,
+  "T0": "2018-03-05T09:26:08.661Z",
+  "T0_ref": "GCN 22458（Fermi/GBM Team：09:26:08.66 UT 触发，trigger 541934773/180305393）；external/fermi_gbm（HEASARC FERMIGBRST 快照）trigger_time=MJD 58182.393155803=2018-03-05T09:26:08.661Z（bn180305393）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -18,13 +19,27 @@
   "pos_ref": "GCN 22462",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)",
+  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)。审核（Rusty-Harpoon@Zcode(A)，2026-12-20）：①T0 旧值 2018-03-05T09:26:13.660000Z 为 bot 按 Fermi MET 541934773.660 直译、漏扣 5 颗闰秒的 +5.000000 s 伪影（Issue #67 家族），改取触发仪器目录亚秒值 2018-03-05T09:26:08.661Z：GCN 22458 原文 09:26:08.66 UT（差 1 ms）、FERMIGBRST MJD 58182.393155803、Swift BA 快照 09:26:08.660（swiftgrbba）、CALET CGBM 自设触发 09:26:09.218（GCN 22467）、AstroSat 最强峰 09:26:12.5 UT（\"~4 s after Fermi/GBM trigger\"，GCN 22476）交叉一致；2FLGC 表 TIME 列 09:26:07.996 与其自身 trigger_met=541934773.66 不自洽（Ajello+2019 VoR 表亦载 MET 541934773.660），仅备查。②定位旧值 ra=49.66999816894531、dec=32.099998474121094（2FLGC LAT 位，float32 残渣）改按 Swift-XRT enhanced 位 RA,Dec=49.61821,+32.10994（GCN 22462，半径 1.7\"、90% 置信 → pos_error_confidence=90，按新依据自身口径填写）；RATIR 光学对应体 03:18:28.33,+32:06:36.2（GCN 22460，±0.5\"）与之差约 0.7\" 互证。③分类：GBM 目录 t90=13.056±0.810 s（50-300 keV，external/fermi_gbm）→ lgrb（按目录 t90 判 lgrb/sgrb）；GCN 22461/22467 亦称 long。④alias：GRB 180305A ← GCN 22457/22462 等 subject 原文用名；GRB180305393 ← FERMIGBRST name 与 2FLGC name（external 快照原表）；原「GRB 180305393」（空格形）无出处、已删。⑤测光检索（2026-12-20）：仓内 gcn/archive 全文检索 46,198 篇命中 11 篇（22457-22465、22467、22476，逐篇已读；含光学数值的 22460/22463/22464/22465 已逐行核对）；external/rssgrbag 无记录、external/grbsn_webtool 无此事件、heasarc_grbcat 无此源（快照未覆盖 2018 年 Fermi 源）；外部：ADS/SciX API 无凭据 401（search-limited，audit/unverified.tsv）、INSPIRE 命中 1 篇（Fermi-LLE 谱分析 arXiv:1912.10587，无光学表）、arXiv API 0 篇、Crossref/Semantic Scholar 仅 GCN 类命中；Ajello+2019 VoR 已实取（其 LAT 光变为 MeV/GeV 能段数据，按 §7 不入库）；未发现新光学测光 → 本 PR 改 8 行、新增 0 行。",
   "sub_tag": [
-    "Fermi-LAT"
+    "Fermi-LAT",
+    "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
+  },
+  "articles": [
+    {
+      "name": "Ajello+2019",
+      "url": "https://doi.org/10.3847/1538-4357/ab1d4e",
+      "title": "A Decade of Gamma-Ray Bursts Observed by Fermi-LAT: The Second GRB Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
