@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB090404",
-  "alias": [],
-  "ra": 239.233,
-  "dec": 35.518,
-  "T0": "2009-04-04T15:56:30Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 090404",
+    "BAT 348428",
+    "Swift 348428"
+  ],
+  "ra": 239.23966666666664,
+  "dec": 35.515972222222224,
+  "T0": "2009-04-04T15:56:30.440760Z",
+  "T0_ref": "Swift/BAT 触发仪器官方目录 external/swift_bat trigger_time=2009-04-04T15:56:30.440760Z（trigger 348428；与 external/swift_grb 一致）；GCN 9086 通告只给整秒 15:56:30 UT，按触发仪器目录亚秒值直接改进 T0（不写 T0_offset）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,16 +16,37 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.8,
-  "pos_ref": "GCN 9088",
-  "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 0.3,
+  "pos_ref": "Perley+2013 Table 2 余辉位（PdBI 毫米对应体；doi:10.1088/0004-637X/778/2/128，Unc 0.3″ 90% confidence radius）；原始出处 GCN 9100",
+  "redshift_type": "phot",
+  "redshift_ref": "Perley+2013 Table 4 光度红移（doi:10.1088/0004-637X/778/2/128）；旧值 ref=catalog:mpe_greiner 备查",
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。身份：Swift/BAT trigger 348428；alias 证据——「GRB 090404」为 GCN 9086 原文用名（'the Swift Burst Alert Telescope (BAT) triggered and located GRB 090404 (trigger=348428)'），「BAT 348428」「Swift 348428」为 external/swift_bat、external/swift_grb 官方目录 name_alt。T0：旧值 2009-04-04T15:56:30Z（GCN 9086 整秒）→ 2009-04-04T15:56:30.440760Z（触发仪器官方目录 external/swift_bat trigger_time，与 external/swift_grb 一致），δ=T0_new−T0_old=+0.44076 s（mjd 整体平移 +0.44076 s、time 不动）；BA 行 time 本以 BAT 触发为纪元，全表保 time、重算 mjd（X 射线 216 行仅动 mjd 一列，行数行序不变）。定位：旧值 ra=239.233, dec=35.518 实为 GCN 9089 BAT 地面位（1.0′，90% containment），旧 pos_error=1.8″+pos_ref=GCN 9088 系 bot 错配（GCN 9088 增强位实为 239.23986, +35.51615，1.8″，90%）；新值 239.2396667, +35.5159722 取 Perley+2013 Table 2 余辉位（PdBI 毫米对应体，0.3″，90% confidence radius=Table 2 note a）＝GCN 9100 mm 余辉位（RA 15:56:57.52 Dec +35:30:57.5，(0.3″,0.2″) 1σ），external/swift_grb 目录同值。红移：值 3.0 不变；redshift_type=phot、redshift_ref 改 Perley+2013 Table 4（phot-z 3.00，95% +0.83/−1.82；§5.20 EaZy 1σ 2.87+0.47/−1.08；无光谱红移），旧 redshift_ref=catalog:mpe_greiner 备查。sub_tag=lgrb 按 external/swift_bat 目录 t90=82.02±14.48 s（15–350 keV）判；GCN 9089 T90=84±14 s（15–350 keV）备查。测光检索（2026-12-19）：仓内 gcn/archive 46,198 篇全文检索 '090404' 命中 15 篇，其中 14 篇属本暴（9086/9088/9089/9090/9091/9092/9093/9094/9095/9096/9099/9100/9601/9602）逐篇实读、9891 系 GRB 090904A 误匹配；external/rssgrbag 0 行、external/grbsn_webtool 无该事件、uvot_grb/swift_grb/swift_bat/mpe_greiner/heasarc_grbcat 仅目录参数；文献通道 WebSearch+出版社直取：Perley+2013（ApJ 778,128，VoR 已取）、Perley & Perley+2013（ApJ 778,172，宿主 5.23 GHz 检测为多历元合并、无单点时间锚，不入库）、de Ugarte Postigo+2012（A&A 538,A44；VoR 被 DataDome 拦 HTTP 403，取 arXiv v2 接收版 Table 1）、Holland+2010（ApJ 717,223，实取核无 090404 内容）；ADS/SciX API 无凭据（HTTP 401 实测）记 audit/unverified.tsv。lc 改动：新增 2 行 PdBI 毫米探测（108.0 GHz@1.236 d、87.0 GHz@3.408 d）；GCN 9094 全部 16 行与 GCN 9092 BOOTES 行改回原文时间锚（bot 导入被 +185 s 系统平移：换算零点误取触发前 185 s 的 15:53:25 UT，机制待维护者排查 ETL；且窗口行取起点未取中点）；TNT/CAHA/NOT/GROND 行补窗口中点口径与 time_err；discard=y 3 行（GCN 9086 white fc 转引精化、NOT XRT 圈外天体 2 行）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
+  },
+  "articles": [
+    {
+      "name": "Perley+2013",
+      "url": "https://doi.org/10.1088/0004-637X/778/2/128",
+      "title": "A Population of Massive, Luminous Galaxies Hosting Heavily Dust-Obscured Gamma-Ray Bursts: Implications for the Use of GRBs as Tracers of Cosmic Star Formation",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "deUgartePostigo+2012",
+      "url": "https://doi.org/10.1051/0004-6361/201117848",
+      "title": "Pre-ALMA observations of GRBs in the mm/submm range",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": {
     "comment": "Perley+2013: Perley+2013 Tables 1–2 identified host; Redshift method as published: host_photometric. Host coordinates use the RAH/DEH columns, not the afterglow RAJ2000/DEJ2000 columns. Table 3 magnitudes are uncorrected for foreground Galactic extinction; measurement errors are 1 sigma. Figure 3 describes the upper limits as 2 sigma. Table 4 photometric-redshift 95% uncertainty: lower=-1.82, upper=+0.83; redshift_err remains null because AJST cannot represent asymmetric errors.\nMerged-field decision: host coordinates taken from Perley+2013 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Perley+2013 according to the recency/method priority rule.",
     "dec": 35.515972222222224,
