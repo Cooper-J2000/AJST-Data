@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB081028A",
-  "alias": [],
-  "ra": 121.891667,
-  "dec": 2.316667,
-  "T0": "2008-10-28T00:25:00Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 081028",
+    "GRB 081028A"
+  ],
+  "ra": 121.894708,
+  "dec": 2.308083,
+  "T0": "2008-10-28T00:25:00.790760Z",
+  "T0_ref": "Swift/BAT 官方目录（external/swift_bat summary_general.txt，Trig_ID 332851）Trig_time_UTC=2008-10-28T00:25:00.790760（MET 246846304.000）；GCN 8421 通告整秒 00:25:00 UT 一致；HEASARC swiftgrb 目录同值 2008-10-28T00:25:00.790760Z",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,11 +15,11 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.5,
+  "pos_ref": "GCN 8424（GROND 光学对应体天体测量位，0.5″）；HEASARC swiftgrb 目录同值互证",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 8434（Berger & Foley+2008，Magellan/Mage 吸收光谱 z=3.038）",
+  "comment": "T0 亚秒化：原值 2008-10-28T00:25:00Z（GCN 8421 整秒口径）→ 2008-10-28T00:25:00.790760Z（Swift/BAT 目录 trigger 332851 trigger_time 全值；HEASARC swiftgrb 同值，Konus-Wind 目录 00:25:00.791 四舍五入一致），δ=+0.790760 s；全表 mjd:=T0+time 重算（BA/XRT 行本以 BAT 触发为纪元，保 time 只动 mjd，§3.8）。定位：原 ra/dec=121.891667/+2.316667（=08h07m34.0s +02°19′00″，mpe_greiner 目录粗 X 射线位，Error 3′）→ 121.894708/+2.308083（GROND 光学对应体，GCN 8424 原文 08h07m34.73s +02°18′29.1″，不确定度 0.5″）；HEASARC swiftgrb 目录 (121.894708, 2.308083) 同值互证；GCN 8427 XRT enhanced 位 121.8948/+2.3083 (1.5″, 90%)、UKSSDC live XRT 目录 121.89468/+2.30818 (1.4″)、NOT 位 (GCN 8425) 08:07:34.721 +02:18:29.03 互洽；GROND 原文未标注置信水平，pos_error_confidence 留空。红移 z=3.038：Magellan/Mage 吸收光谱（GCN 8434，Berger & Foley+2008），spec。alias 证据：GRB 081028 ← GCN 8421 原文用名（the Swift Burst Alert Telescope triggered and located GRB 081028），Roming+2017 (ApJS 228,13) 目录用名 GRB081028 同形；GRB 081028A ← external/uvot_grb 目录 name（OBJECT=GRB081028A，Swift UVOT 官方产品）与 external/swift_bat 目录 name 字段（GRB 081028A，Swift/BAT 官方目录）。分类 lgrb：t90=284.424±30.54873 s（external/swift_bat summary_general.txt，15–350 keV）按目录 t90 判 lgrb；GCN 8428 BAT 精析 T90=260±40 s 一致；Minaev+2020 归类 type II。测光检索留证（2026-12-20）：仓内 gcn/archive 46,198 篇全文检索 081028/332851 命中 14 篇，逐篇实读关键 8 篇（8421 Swift 探测、8424 GROND、8425 NOT、8426 TAROT、8427 XRT enhanced、8428 BAT 精析、8430/8431 UVOT、8434 红移、8442 GROND 第二纪元、8455 CrAO、8499 PAIRITEL——探测/上限全部有明确时间锚点、全部在库）；external/rssgrbag（Chandra & Frail 2012 射电）与 external/grbsn_webtool 无本源记录；文献检索：Margutti+2010 (MNRAS 402,46, arXiv:0910.3166) UVOT 表 49 行 obs 值全量入库（新增）、地宁表 CrAO/GROND/PAIRITEL/NOT obs 值核对入库；Roming+2017 (ApJS 228,13) NOC 库 3 行白波段核验在库、其曝光日志用于 GCN 8431 窗口重构；Dainotti+2024 (arXiv:2405.02263) 转引层 41 行经逐值溯源后置 discard=y（转引重复/时间错锚/上限误作探测）。本 PR 新增 49 行（来源 Margutti+2010 UVOT obs 表）。",
   "sub_tag": [
     "lgrb"
   ],
@@ -79,7 +82,12 @@
         "v": 70.43684992570579
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [
     {
@@ -102,6 +110,20 @@
       "source": "bot",
       "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
       "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+    },
+    {
+      "name": "Margutti+2010",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.15882.x",
+      "title": "GRB081028 and its late-time afterglow re-brightening",
+      "bibtex": "@ARTICLE{2010MNRAS.402...46M,\n       author = {Margutti, R. and Genet, F. and Granot, J. and Barniol Duran, R. and Guidorzi, C. and Chincarini, G. and Mao, J. and Schady, P. and Sakamoto, T. and Miller, A. A. and Olofsson, G. and Bloom, J. S. and Evans, P. A. and Fynbo, J. P. U. and Malesani, D. and Moretti, A. and Pasotti, F. and Starr, D. and Burrows, D. N. and Barthelmy, S. D. and Roming, P. W. A. and Gehrels, N.},\n       title = {GRB081028 and its late-time afterglow re-brightening},\n       journal = {Monthly Notices of the Royal Astronomical Society},\n       year = {2010},\n       volume = {402},\n       pages = {46-64},\n       doi = {10.1111/j.1365-2966.2009.15882.x},\n       eprint = {0910.3166},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2010MNRAS.402...46M/abstract},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {Roming, Peter W. A. and Koch, T. Scott and Oates, Samantha R. and Porterfield, Blair L. and Bayless, Amanda J. and Breeveld, Alice A. and Gronwall, Caryl and Kuin, N. P. M. and Page, Mat J. and de Pasquale, Massimiliano and Siegel, Michael H. and others},\n       title = {A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution},\n       journal = {The Astrophysical Journal Supplement Series},\n       year = {2017},\n       volume = {228},\n       pages = {13},\n       doi = {10.3847/1538-4365/228/2/13},\n       eprint = {1701.03713},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2017ApJS..228...13R/abstract},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
