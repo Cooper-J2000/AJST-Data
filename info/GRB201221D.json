@@ -1,22 +1,29 @@
 {
   "transient_id": "GRB201221D",
-  "alias": [],
-  "ra": 171.05,
-  "dec": 42.15,
-  "T0": "2020-12-21T23:06:37.636000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 201221D",
+    "BAT 1014037",
+    "GRB201221963",
+    "GRB 201221.963",
+    "bn201221963",
+    "GRB 201221DS"
+  ],
+  "ra": 171.0587083,
+  "dec": 42.1444444,
+  "T0": "2020-12-21T23:06:34.286000Z",
+  "T0_ref": "external/swift_bat 目录 trigger 1014037 trigger_time=2020-12-21T23:06:34.286000Z；GCN 29112 整秒 23:06:34 UT 一致（旧值 23:06:37.636 为 Konus-Wind 触发 GCN 29130，bot 错取非触发仪器锚）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 1.046,
+  "redshift": 1.045,
   "tag": [
     "grb"
   ],
-  "pos_error": 3.9,
-  "pos_ref": "GCN 29119",
-  "redshift_type": null,
-  "redshift_ref": "GCN 29132",
-  "comment": null,
+  "pos_error": 1.1,
+  "pos_ref": "AguiFernandez+2023 (arXiv:2109.13838 / MNRAS 520, 613) Sect.2.1",
+  "redshift_type": "spec",
+  "redshift_ref": "AguiFernandez+2023 (arXiv:2109.13838 / MNRAS 520, 613)：z=1.0450±0.0008（GCN 29132 [OII] z=1.046 快报一致）",
+  "comment": "触发与 T0：Swift/BAT 触发（GCN 29112，trigger=1014037，2020-12-21T23:06:34 UT，单峰 T90≈0.3 s）→ 按 external/swift_bat 目录 trigger_time=2020-12-21T23:06:34.286000Z 定 T0（§3.8 ①级 GCN 与②级目录互证：swiftgrbba 23:06:34.000、Fermi/GBM 触发 23:06:34.33（GCN 29140／fermi_gbm 目录 34.327）、FRAM「23:07:11.9 UT＝37.6 s post trigger」（GCN 29125）、UVOT 于触发后 92 s 开始（GCN 29129）均以 BAT 触发为纪元）。旧 T0 2020-12-21T23:06:37.636000Z 精确等于 Konus-Wind 触发（GCN 29130 原文 T0=83197.636 s UT＝23:06:37.636）——触发仪器是 BAT 而 bot ETL 取了 Konus 锚（时标家族①触发仪器错取，同 GRB190106A 先例），δ=+3.350 s；全表 time/mjd 按 §3.8 混合处置（GCN 绝对历元行保 mjd 平移 time、BAT 历元发布行保 time 重算 mjd、UVOT 窗口行恢复中点+半窗宽），本源无 keV 行；T0_offset 不适用（3.35 s 系锚取错非真实偏移）。定位（§3.1 ①）：旧 ra/dec=171.05/42.15 系 external/mpe_greiner 舍入 BAT 位、与其自身 pos_ref=GCN 29119 不符 → 采用已发表光学对应体位 RA=11h24m14.09s Dec=+42°08′40.0″（171.0587083, 42.1444444）、误差 ~1.1″（AguiFernandez+2023 §2.1；Yuan+2022 同值引 1″）；来源未标注置信水平→pos_error_confidence 留空。备查：NOT 候选 11:24:14.02 +42:08:39.97（GCN 29117）、PS1 宿主 11:24:14.01 +42:08:39.69（GCN 29133）、XRT enhanced 171.05914 +42.14319 ±3.9″（90%，GCN 29119，旧 pos_ref/pos_error）、BAT ground 171.055 42.152 1.3′（GCN 29139）。红移：1.046（GCN 29132 [OII] 快报）→ 1.045＝AguiFernandez+2023 吸收+发射线统一 z=1.0450±0.0008（Dimple+2022、Yuan+2022 同值），type=spec（GTC/OSIRIS 光谱）。分类 sub_tag=sgrb 维持：Dimple+2022 BGMM 短暴概率 98%、非塌缩概率 f_nc=0.95±0.09；Yuan+2022 定性 short-duration GRB；目录 t90=0.164±0.04 s（swift_bat，15-350 keV）与 GBM t90=0.144±0.066 s（fermi_gbm，50-300 keV）均远小于 2 s（按目录 t90 判 sgrb，§3.9）。alias 证据串：「GRB 201221D」（GCN 29112 原文用名）；「BAT 1014037」（external/swift_bat name_alt）；「GRB201221963」「GRB 201221.963」「bn201221963」（external/fermi_gbm name_alt＝FERMIGBRST 触发名，GCN 29140 原文 trigger 630284799/201221963）；「GRB 201221DS」（external/mpe_greiner name_alt）。宿主（确定宿主，§3.10）：GTC 谱 [OII] λ3727/3729 发射线 z=1.045（GCN 29132、AguiFernandez+2023）＋LBT 晚期 J/Ks 与 g/r/i/z 延展源宿主测光（AguiFernandez+2023 表，已入 lc 并逐行注明宿主行）＋PS1 DR1 档案延展源（GCN 29133）＋DOT/MMT 延展像（GCN 29148/29142）；Yuan+2022 以 DESI g/r/z＋PS1 y 拟合宿主 SED（logM 等见其表）。宿主坐标（PS1）11:24:14.01 +42:08:39.69（与 host_galaxy 同）；余辉距宿主心 ~0.56″（Yuan+2022）。PS1 宿主测光为档案叠图、无时间锚不入 lc：g=23.2±0.2、y=22.6±0.2（AB），r>23.2、i>23.3、z>22.2（GCN 29133）。测光检索留证（2026-12-19，§3.3）：仓内 gcn/archive 全文命中 20 篇（29112/29113/29117/29118/29119/29122/29124/29125/29128/29129/29130/29132/29133/29139/29140/29141/29142/29144/29148/29311，逐篇实读；含测光/上限数值的 13 篇全部入库或按规则处置——29133 为档案宿主测光无时间锚不入 lc、29144 SMA 射电上限本轮补入）；external/rssgrbag 0 命中、grbsn_webtool 无 201221D、uvot_grb/swift_grb 无该触发（仅目录级快照）；文献面实取：Yuan+2022（RAA 22, 075011 VoR PDF，无新测光）、Dimple+2022（MNRAS 516, 1 VoR 全站 403 反爬→arXiv:2206.08947 v1 TeX 表替代，unverified.tsv substituted）、AguiFernandez+2023（MNRAS 520, 613 VoR 403→arXiv:2109.13838 接收稿替代，unverified.tsv substituted）、Dainotti+2024（MNRAS 533, 4023 grbLC 机读 201221D_mag.txt 实取、21 行与库内 Dainotti 行逐值一致）、Li+2023（仅谱参数无测光）。本轮新增 8 行：GTC r′ 1（AguiFernandez+2023）、LBT 宿主测光 6（LUCI J/Ks＋LBC g/r/i/z）、SMA 228 GHz 1（GCN 29144）。ADS/SciX 无 API token 通道受限（unverified.tsv search-limited，不据此断言无遗漏文献）。params 只读未动：逐项与 external/liang2023（alpha/eiso/ep_rest/grb_type/spec_class）及 external/fermi_gbm（epeak_obs/t90_obs/t90_rest）快照一致。",
   "sub_tag": [
     "sgrb"
   ],
@@ -75,7 +82,12 @@
         "v": 0.07038123167155425
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
   "articles": [
     {
@@ -90,14 +102,14 @@
       "name": "Dimple+2022",
       "source": "bot",
       "title": "Multiwavelength analysis of short GRB 201221D and its comparison with other high low redshift short GRBs",
-      "url": "https://ui.adsabs.harvard.edu/abs/2022MNRAS.516....1D"
+      "url": "https://doi.org/10.1093/mnras/stac2162"
     },
     {
       "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
       "name": "Dainotti+2024",
       "source": "bot",
       "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "url": "https://doi.org/10.1093/mnras/stae1484"
     },
     {
       "bibtex": "@ARTICLE{2022arXiv221112187L,\n       author = {Liang Li},\n       title = {Revisiting the Spectral-Energy Correlations of GRBs with \\it Fermi Data I: Model-wise Properties},\n       journal = {arXiv e-prints},\n       year = {2023},\n       doi = {10.3847/1538-4365/acc867},\n       eprint = {2211.12187},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract},\n}",
@@ -105,7 +117,55 @@
       "source": "bot",
       "title": "Revisiting the Spectral-Energy Correlations of GRBs with {\\it Fermi} Data I: Model-wise Properties",
       "url": "https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2023MNRAS.520..613A,\n       author = {{Ag{\\\"u}{\\'\\i} Fern{\\'a}ndez}, J.~F. and {Th{\\\"o}ne}, C.~C. and {Kann}, D.~A. and {de Ugarte Postigo}, A. and {Selsing}, J. and {Schady}, P. and {Yates}, R.~M. and {Greiner}, J. and {Oates}, S.~R. and {Malesani}, D. and {Xu}, D. and {Klotz}, A. and {Campana}, S. and {Rossi}, A. and {Perley}, D.~A. and {Blazek}, M. and {D'Avanzo}, P. and {Giunta}, A. and {Hartmann}, D. and {Heintz}, K.~E. and {Jakobsson}, P. and {Kirkpatrick}, C.~C. and {Kouveliotou}, C. and {Melandri}, A. and {Pugliese}, G. and {Salvaterra}, R. and {Starling}, R.~L.~C. and {Tanvir}, N.~R. and {Vergani}, S.~D. and {Wiersema}, K.},\n        title = \"{GRB 160410A: the first chemical study of the interstellar medium of a short GRB}\",\n      journal = {\\mnras},\n         year = 2023,\n       volume = {520},\n       number = {1},\n        pages = {613-636},\n          doi = {10.1093/mnras/stad099},\narchivePrefix = {arXiv},\n       eprint = {2109.13838},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2023MNRAS.520..613A},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "AguiFernandez+2023",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "GRB 160410A: The first chemical study of the interstellar medium of a short GRB（含 GRB 201221D 光谱、宿主测光与光学对应体定位）",
+      "url": "https://doi.org/10.1093/mnras/stad099"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "ra": 171.058375,
+    "dec": 42.1443583,
+    "redshift": 1.045,
+    "redshift_type": "spec",
+    "photometry": [
+      {
+        "band": "g",
+        "mag": 23.2,
+        "mag_err": 0.2,
+        "mag_sys": "AB",
+        "source": "GCN 29133（Kilpatrick+ PS1 DR1 档案叠图 forced photometry）"
+      },
+      {
+        "band": "y",
+        "mag": 22.6,
+        "mag_err": 0.2,
+        "mag_sys": "AB",
+        "source": "GCN 29133（Kilpatrick+ PS1 DR1 档案叠图 forced photometry）"
+      }
+    ],
+    "derived": {
+      "logM": 9.79,
+      "logM_err": [
+        -0.19,
+        0.13
+      ],
+      "logSFR": 0.81,
+      "logSFR_err": [
+        -0.33,
+        0.19
+      ],
+      "sSFR_Gyr-1": 1.06,
+      "sSFR_err": 0.67,
+      "AV_mag": 0.56,
+      "AV_err": 0.34,
+      "Z": 0.02,
+      "src": "AguiFernandez+2023 SED 表（CIGALE；Dimple+2022 Prospector logM=9.77 等同量级）"
+    },
+    "comment": "确定宿主证据链：GTC/OSIRIS 光谱于对应体位置测得 [OII] λ3727/3729 发射线 z=1.045（GCN 29132；AguiFernandez+2023 §2.2，吸收线 FeII/MgII z=1.0450±0.0008）＋LBT LUCI/LBC 晚期延展源宿主测光（J/Ks @2.44 d、g/r/i/z @19.35 d，已入 lc 并逐行注明宿主行）＋PS1 DR1 档案延展源（GCN 29133：g=23.2±0.2、y=22.6±0.2，r>23.2、i>23.3、z>22.2 为极限）＋DOT/MMT 延展像（GCN 29148/29142）；Dimple+2022 与 Yuan+2022 均按宿主做 SED 拟合（AguiFernandez+2023 SED 表题作 putative host、GCN 29133 曾称 candidate，证据链如上如实并列，是否升级为正式宿主请维护者复核）；余辉距宿主心 ~0.56″（Yuan+2022）。PS1 测光为档案叠图、无时间锚，故入本 photometry 不入 lc。",
+    "source": "AguiFernandez+2023 (arXiv:2109.13838 / MNRAS 520, 613)；GCN 29133；Dimple+2022；Yuan+2022"
+  }
 }
