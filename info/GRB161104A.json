@@ -1,39 +1,47 @@
 {
   "transient_id": "GRB161104A",
-  "alias": [],
-  "ra": 77.89236,
-  "dec": -51.45898,
-  "T0": "2016-11-04T09:42:26Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 161104A",
+    "BAT 720568"
+  ],
+  "ra": 77.89359,
+  "dec": -51.46011,
+  "T0": "2016-11-04T09:42:26.875480Z",
+  "T0_ref": "GCN 20123（09:42:26 UT，trigger 720568）；亚秒取 Swift/BAT 官方目录 trigger_time=2016-11-04T09:42:26.875480Z（external/swift_bat 快照，2026-12-19）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 0.793,
   "tag": [
     "grb"
   ],
   "pos_error": 3.2,
   "pos_ref": "GCN 20124",
-  "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
+  "redshift_type": "spec-host",
+  "redshift_ref": "Nugent+2020（DOI 10.3847/1538-4357/abc24a）：Magellan/IMACS 宿主候选 G1 谱交叉相关 z=0.793±0.003；备查：GCN 20168 同值 0.793；旧值 ref=gcn_llm:circulars_meta（值 0.793 不变）",
+  "comment": "身份：Swift/BAT 触发 720568，GRB 161104A（GCN 20123 原文用名「GRB 161104A」；alias「BAT 720568」←external/swift_bat 目录 name_alt，官方目录名）。T0：原 bot 整秒 2016-11-04T09:42:26Z（GCN 20123 09:42:26 UT）→改为触发仪器官方目录亚秒 trigger_time=2016-11-04T09:42:26.875480Z（external/swift_bat 快照，2026-12-19），δ=+0.875480 s，全表 mjd:=T0+time 平移；无 >1 s 偏移证据，T0_offset 留空。原 extra_data t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」→改写为 swift_bat_catalog（原值留此备查）。定位：原值 ra=77.89236, dec=-51.45898 为 GCN 20123 XRT prompt 位（4.5″，90%），与其 pos_ref=GCN 20124/pos_error=3.2″ 标注不一致→统一改 GCN 20124 enhanced XRT 位 ra=77.89359, dec=-51.46011（3.2″，radius，原文明示 90% confidence→pos_error_confidence=90）。光学对应体未确证：Nugent+2020（ApJ 904, 52）图像相减无残差，余辉 3σ 限 r≳25.4 AB @17.3 hr；误差圈内源均为星系——宿主候选 G1（Pcc=0.06 最可能；VoR 天测位 RA=5h11m34.47 Dec=-51°27′36.29″=77.89363,-51.46008，与增强 XRT 位差约 0.13″；GROND Source A 位 05:11:34.46,-51:27:36.3，±0.5″/坐标，GCN 20132）与备选 G4（Pcc=0.08，蓝色发射线星系）均未定论→按 §3.10 候选宿主不建立 host_galaxy，宿主天测位未替换 XRT 位（留此备查）。红移：z=0.793±0.003（spec-host：宿主候选 G1 谱 Ca II H+K 吸收+4000 Å break，Magellan/IMACS 交叉相关，Nugent+2020 VoR；备查 GCN 20168 同值 0.793）。sub_tag=sgrb 依据：Swift/BAT 目录 t90=0.09999996±0.01788853 s（15-350 keV，external/swift_bat）＋GCN 20129 T90=0.1±0.02 s 同值＋谱 lag 一致短暴（GCN 20129）；按目录 t90 判 sgrb。其它参数：fluence=(3.1±0.5)e-8 erg/cm2（15-150 keV，GCN 20129，90%）；BAT 谱指数 1.57±0.20（GCN 20129）；XRT 衰减 α=0.37(+0.17/-0.16)（GCN 20128）；Chandra 364 ks 上限 Fx<4.4e-15（吸收）/4.5e-15 erg/s/cm2（0.3-10 keV，未吸收，GCN 20166；X 射线不入 lc）。测光检索（2026-12-19）：仓内 gcn/archive 全文 grep 161104A 命中 9 篇（20123/20124/20128/20129/20130/20132/20137/20166/20168），含光学数值 3 篇（20130 UVOT 4 上限、20132 GROND 3 源 r′、20137 Gemini 1 源）；external/rssgrbag、external/grbsn_webtool、external/uvot_grb 无记录；文献检索：Nugent+2020（ApJ 904, 52）VoR 全文实读（IOP HTML 200），为唯一定向研究文章，其 Table 1 G1-G5 星系测光 30 值（g、r〔Gemini 与 IMACS 两历元〕、i、z、J 共 6 行×5 星系，AB、已银消改正）均非瞬变体、不入 lc（处置见 PR 待决①）；SciX/ADS API 无凭据且整站人机验证（audit/unverified.tsv 已登记 search-limited，检索结论不依赖该通道，由 GCN 全文库+VoR 引文覆盖）。本轮：新增 6 行（UVOT 上限 4、余辉 3σ 限 1、GROND Source B 1——bot 漏抽），3 行 bot 旧行改判 discard=y（非瞬变体 G1/G2/G3 星系测光；Gemini 行数值升级 VoR Table 1），T0 亚秒化全表 mjd 平移；X 射线行 0 行未动。",
   "sub_tag": [
     "sgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog",
+    "t0_note": "T0=触发时刻：Swift/BAT 官方目录 trigger_time=2016-11-04T09:42:26.875480Z（trigger 720568，external/swift_bat 快照 2026-12-19）；GCN 20123 整秒 09:42:26 UT 一致，亚秒由目录补齐（δ=+0.875480 s；原 t0_basis=meta_trigger、原 t0_note=「t0 为 meta trigger-time（真实触发时刻）」留 info comment 备查）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
   "articles": [
     {
       "bibtex": "@ARTICLE{2020ApJ...904...52N,\n       author = {{Nugent}, A.~E. and {Fong}, W. and {Dong}, Y. and {Palmese}, A. and {Leja}, J. and {Escorial}, A. Rouco and {Blanchard}, P.~K. and {Paterson}, K. and {Chornock}, R. and {Monson}, A. and {Nicholl}, M. and {Berger}, E.},\n        title = \"{The Distant, Galaxy Cluster Environment of the Short GRB 161104A at z {\\ensuremath{\\sim}} 0.8 and a Comparison to the Short GRB Host Population}\",\n      journal = {\\apj},\n     keywords = {Gamma-ray bursts, Galaxy clusters, Galaxy environments, High energy astrophysics, 629, 584, 2029, 739, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2020,\n        month = nov,\n       volume = {904},\n       number = {1},\n          eid = {52},\n        pages = {52},\n          doi = {10.3847/1538-4357/abc24a},\narchivePrefix = {arXiv},\n       eprint = {2007.10372},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2020ApJ...904...52N},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Nugent+2020",
       "source": "bot",
-      "title": "The Distant, Galaxy Cluster Environment of the Short GRB 161104A at z ensuremathsim 0.8 and a Comparison to the Short GRB Host Population",
+      "title": "The Distant, Galaxy Cluster Environment of the Short GRB 161104A at z ∼ 0.8 and a Comparison to the Short GRB Host Population",
       "url": "https://ui.adsabs.harvard.edu/abs/2020ApJ...904...52N"
     }
   ],
