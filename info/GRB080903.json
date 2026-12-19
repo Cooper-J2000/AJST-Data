@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB080903",
-  "alias": [],
-  "ra": 86.79,
-  "dec": 51.256,
-  "T0": "2008-09-03T01:12:23Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 080903",
+    "BAT 323542",
+    "Swift 323542"
+  ],
+  "ra": 86.79206,
+  "dec": 51.26433,
+  "T0": "2008-09-03T01:12:23.300160Z",
+  "T0_ref": "external/swift_bat trigger_time=2008-09-03T01:12:23.300160Z（Swift/BAT 官方目录快照；HEASARC swiftgrb 同值，其 trigger_ref=2011ApJS..195....2S Sakamoto+2011）；GCN 8169 整秒 01:12:23 UT；GCN 8171（TAROT）t0=01:12:23.3 互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -14,13 +18,46 @@
   ],
   "pos_error": 1.6,
   "pos_ref": "GCN 8177",
-  "redshift_type": null,
-  "redshift_ref": "catalog:swift_grb",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "redshift_type": "upperlimit",
+  "redshift_ref": "GCN 8179（HEASARC swiftgrb redshift_ref=2008GCN..8179....1M）",
+  "comment": "定位更正：旧 ra=86.79, dec=51.256（GCN 8176 BAT 地面位，bot 导入，与 GCN 8177 的 1.6″ 口径混挂）→ GCN 8177 Swift-XRT 增强位 ra=86.79206, dec=51.26433，pos_error=1.6″（90% containment，pos_error_confidence=90）；无已发表文献的光学对应体坐标（§3.1 优先级②；HEASARC swiftgrb 目录主位取 GCN 8173 Astrotel 光学位 86.791875,+51.264139 ±0.2″，与 XRT 增强位差 0.8″（角距实算），作旁证）。T0 更正：2008-09-03T01:12:23Z → 2008-09-03T01:12:23.300160Z（δ=+0.300160 s）；GCN 8169 通告整秒 01:12:23 UT；TAROT GCN 8171 独立给 t0=01:12:23.3 互证；全表 118 行 mjd 已按 mjd:=T0+time 重算（纯 +0.300160 s 平移），其中 X 射线 10keV 行 95 行仅动 mjd、time/source/其余列不动（BA 时间本以 BAT 触发为纪元）。红移 3.3 为 UVOT U 波段条件性上限：GCN 8179 原文 “A valid detection in the U filter would indicate a redshift of less than 3.3”（U 探测仅 1.8σ 未证实），HEASARC swiftgrb redshift=3.3、redshift_type=PL（photometric limit）、redshift_ref=2008GCN..8179....1M；Jelinek+2019 明言该源 “no redshift or host galaxy was reported” → redshift_type=upperlimit。t90=66.34±10.42 s（external/swift_bat，15-350 keV；GCN 8176 给 66±11 s），按目录 t90 判 lgrb。alias 取证：“GRB 080903” ← GCN 8169 原文用名；“BAT 323542” ← external/swift_bat name_alt；“Swift 323542” ← external/swift_grb name_alt。测光检索（2026-12-20）：仓内 gcn/archive 命中 11 篇（GCN 8169–8179，其中 8 篇含光学/UV 数值），external/rssgrbag 与 grbsn_webtool 无记录；web/Crossref/arXiv 检索无该源专属论文，唯一已发表测光为 Jelinek+2019（AN 340,622，DOI 10.1002/asna.201913666）表 1 D50 五行（已入库）；ROTSE/OSN/Astrotel 三篇 GCN 的探测与上限补 4 行；TNS 不适用（2008 年 GRB，无 AT 记录）；光学/UV 行 14→23 行。银消：本方向 E(B−V)=0.22（GCN 8179）；GCN 8171/8179 原文声明未做银消改正，GCN 8170/8172/8173/8174/8175 与 Jelinek+2019 全文无改正声明（Gext_corr=n，检索依据见 PR 说明）；UVOT 行 mag_system=Vega（UVOT photometric system, Poole+2008）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
+  },
+  "articles": [
+    {
+      "name": "Sakamoto+2011",
+      "url": "https://doi.org/10.1088/0067-0049/195/1/2",
+      "title": "The Second Swift BAT Gamma-Ray Burst Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Poole+2008",
+      "url": "https://doi.org/10.1111/j.1365-2966.2007.12563.x",
+      "title": "Photometric calibration of the Swift ultraviolet/optical telescope",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Jelinek+2019",
+      "url": "https://doi.org/10.1002/asna.201913666",
+      "title": "Applying weighted image coaddition to observations of GRB optical afterglows at the D50 telescope in Ondrejov",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
