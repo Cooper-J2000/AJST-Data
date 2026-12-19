@@ -1,27 +1,31 @@
 {
   "transient_id": "GRB070318A",
-  "alias": [],
-  "ra": 48.541667,
-  "dec": -42.966667,
-  "T0": "2007-03-18T07:28:56Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 070318",
+    "GRB070318",
+    "BAT 271019"
+  ],
+  "ra": 48.4867935,
+  "dec": -42.9461937,
+  "T0": "2007-03-18T07:28:56.088640Z",
+  "T0_ref": "external/swift_bat（Swift/BAT GRB Catalog，Lien et al. 2016, ApJ 829, 7 在线更新版）trigger_time=2007-03-18T07:28:56.088640Z（trigger #271019）；GCN 6210 通告值 07:28:56 UT（整秒）；external/swift_grb（SGA）trigger_time 同值 07:28:56.088640Z、external/konus_wind trigger_time=2007-03-18T07:28:56.089Z（毫秒舍入）、MAST HLSP uvotgrb image-event-5db TRIG_UT=2007-03-18-07:28:56.088 互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 0.836,
+  "redshift": 0.8397,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 6216",
-  "comment": null,
+  "pos_error": 0.5,
+  "pos_ref": "Roming et al. 2017, ApJS 228, 13（MAST HLSP uvotgrb grb-cat，POS_REF=SGA）RA=48.4867935 Dec=-42.9461937（J2000）＝GCN 6210 UVOT finding chart 光学对应体位 03:13:56.83 −42:56:46.3（J2000，1σ 0.5″）",
+  "redshift_type": "spec",
+  "redshift_ref": "Fynbo et al. 2009, ApJS 185, 526（DOI 10.1088/0067-0049/185/2/526）Table 1 与 §A.41：z=0.8397（VLT/FORS1 低分辨谱重分析；§A.41 自述 the data presented here have previously been published only in circulars）",
+  "comment": "T0 亚秒订正（2026-12-20 审核，PR #2123）：旧 T0=2007-03-18T07:28:56Z（GCN 6210 通告值 07:28:56 UT，trigger #271019）；新 T0 取触发仪器目录 external/swift_bat（Swift/BAT GRB Catalog，Lien et al. 2016, ApJ 829, 7 在线更新版）trigger_time=2007-03-18T07:28:56.088640Z（§3.2 查表行「只差亚秒的 T0→直接改进 T0」），δ=+0.08864 s；全表 time 与其余列不动、mjd:=新T0+time 整体平移，行数行序不变（10keV X 射线行 204 行同样只动 mjd、source 恒空）。定位订正（§3.1 优先级①）：旧 ra/dec=48.541667/-42.966667（GCN 6210 BAT on-board 位，3′ 90% 包含半径）→ 新 ra/dec=48.4867935/-42.9461937，取 Roming et al. 2017, ApJS 228, 13（MAST HLSP uvotgrb grb-cat，POS_REF=SGA）发表级光学对应体位＝GCN 6210 UVOT finding chart 位 03:13:56.83 −42:56:46.3（J2000）；pos_error=0.5″、pos_error_confidence=1sigma（GCN 6210 原文 '1-sigma error radius of about 0.5 arc sec'）。并列备查（实算角距，球面法）：与 grb-cat float32 存储值差 0.00″、与 GCN 6210 UVOT 原文坐标差 0.01″、与 XRT enhanced 位（external/swift_xrt_live，Evans+2009，Err90=1.4″）差 1.25″、与 XRT refined 位（GCN 6214，3.5″ 90%）差 2.91″、与 XRT 初位（GCN 6210，4.7″ 90%）差 3.83″、与 BAT refined 位（GCN 6212，0.8′ 90%）差 13.86″、与宿主位（Hjorth+2012 TOUGH Table 3，host_galaxy 同值）差 0.34″；旧 BAT on-board 位与新位差 162.28″（在 3′ 误差内）。红移订正（§4 权威级）：0.836（GCN 6216，type/ref 空）→ 0.8397 + spec + Fynbo+2009（ApJS 185, 526，VoR）。并列备查：z=0.836（GCN 6216，FORS1 MgII 2796/2804 吸收双线）；z=0.840±0.002（GCN 6217，Gemini/GMOS + Magellan/IMACS，MgII/MgI/FeII/TiII，自述 confirm the redshift reported by Jaunsen et al.）；宿主发射线 z=0.8401（Krühler+2015 正文表；CDS 机读值 0.8400，见 host_galaxy.comment）＝host_galaxy.redshift=0.84；目录 swift_bat GRBlist_redshift_BAT.txt / swift_grb(SGA) 0.8397±0.002（ref 2009ApJS..185..526F）。Fynbo+2010（ApJS 186, 485）勘误全文不可达（IOP Radware 反爬 HTTP 429/captcha、SciX 摘要页 500、Wayback 连接超时；已登记 audit/unverified.tsv），z=0.8397 有勘误发表 16 年后的 swift_bat 目录快照（2026-07-21 仍引 Fynbo+2009 z=0.8397）与 GCN 6217、宿主发射线独立佐证。sub_tag=lgrb 依据：swift_bat 目录 t90=130.368±28.8086 s（15–350 keV，params.t90_obs 同值）→ 按目录 t90 判 lgrb；并列：GCN 6212 通告 T90=63±3 s（15–350 keV，refined 早期值）、SGA 131.52 s（15–150 keV）、uvot_grb/SGA t90=74.6 s；BAT summary_burst_durations T90_start=+0.720 s、T90_stop=131.088 s（相对触发）。alias 证据串：GRB 070318 ← GCN 6210 原文用名（located GRB 070318 (trigger=271019)）；GRB070318 ← GCN 6214/6215/6220 通告主题用名（GRB070318: Swift-XRT refined analysis 等）；BAT 271019 ← external/swift_bat name_alt（官方目录名）。身份：Swift/BAT trigger #271019（MET 195895737.920），Swift 触发并定位（GCN 6210），UVOT 光学对应体位与 XRT 位互证（见定位段），GCN 6216/6217 吸收线红移证认；gcn/archive 全库检索 9 篇（6210/6212/6213/6214/6215/6216/6217/6220/6296）均属本源，无同日混淆事件。lc 审核摘要（2026-12-20，详见 PR #2123）：逐行对账 479 行（10keV X 射线 204 行不动、不参与去重）；Roming+2017 noc-db V 真星等 92 行与 MAST HLSP noc-db FITS 逐值 1:1 核对一致（FILTER=V=NORM_TO、SCALE_FACT=1.0）不动；discard=y 新增 126 行（noc-db 归一化伪星等经 Dainotti+2024/grbLC 转录 125 行〔noc-db FILTER≠NORM_TO=V 且 SCALE_FACT≠1.0，125/125 与 noc-db FITS 逐值一致〕+ GCN 6210 V FC 初估 1 行被 GCN 6215 精测取代〔§3.4〕）＋既有 Dainotti2024;6296 重复转引 4 行补 comment 留证（合计 discard_y 130 行）；GCN 行级时间语义改正 14 行（GCN 6210 FC 起点 180→中点 380 s；GCN 6215 13 行原文 T+ 起点→中点 T+ +Exp/2）；mag_system=Vega 补推定 21 行（GCN 6210/6213/6215×13/6296×6：UVOT 惯例 Poole+2008 校准、SMARTS 行 Landolt/2MASS 定标，依据各行 comment）；source=Rusty-Harpoon@Zcode(A) 共 183 行；GCN 6215 的 T+ 历元较 BAT 触发系统偏晚 ~32 s（13 行与官方产品窗口实配 +31.3~32.7 s，矛盾如实记录，待决④）；Oates 块 33 行保留为独立归约（Oates+2009 方法论＋官方产品比对，待决③）。测光检索（2026-12-20）：仓内 gcn/archive 全文检索（源名 GRB 070318/GRB070318、trigger 271019、日期 2007-03-18 多路）命中 9 篇（6210/6212/6213/6214/6215/6216/6217/6220/6296），含测光数值的 6210/6213/6215/6296 已逐行入库或核对于 lc；external/rssgrbag 无本源记录；external/grbsn_webtool/SourceData 无本源；external/uvot_grb（SGA）、swift_bat、swift_grb、swift_xrt_live、konus_wind 用于身份/T0/定位互证。外部实际打开并核对：Roming et al. 2017 ApJS 228, 13 官方机读产品（MAST HLSP：noc-db FITS 13,597 行中本源 217 行、image-event-5db FITS 120,217 行中本源 534 行、grb-cat FITS 626 行中本源 1 行）＋Dainotti+2024 grbLC 机读表（070318A_mag.txt 162 行）＋Oates+2009（arXiv:0901.3597 tex 全文，样本表含 070318）＋Fynbo+2009 ApJS 185, 526 VoR PDF（LJMU OA 镜像，85 页通读，Table 1 与 §A.41）；TNS 不适用（GRB 类，非 AT/SN）。结论：本源测光已与全部可溯来源对账，本 PR 补 0 行（库内无漏收的有锚测光行；官方逐帧真测光产品 image-event-5db 非 V 波段 433 行的入库属 noc-db 家族系统性问题，见 PR 待决②，不在本 PR 就地批量入库），弃 126 行。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "1sigma",
   "extra_data": {
     "params": {
       "alpha": {
@@ -84,7 +88,12 @@
         "v": 0.231
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [
     {
@@ -107,6 +116,24 @@
       "source": "bot",
       "title": "New results on the gamma-ray burst variability-luminosity relation",
       "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
+    },
+    {
+      "name": "Fynbo+2009",
+      "url": "https://doi.org/10.1088/0067-0049/185/2/526",
+      "title": "Low-Resolution Spectroscopy of Gamma-Ray Burst Optical Afterglows: Biases in the Swift Sample and Characterization of the Absorbers",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Oates+2009",
+      "url": "https://ui.adsabs.harvard.edu/abs/2009MNRAS.395..490O/abstract",
+      "title": "A statistical study of gamma-ray burst afterglows measured by the Swift Ultraviolet Optical Telescope",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
