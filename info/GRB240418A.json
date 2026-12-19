@@ -1,13 +1,17 @@
 {
   "transient_id": "GRB240418A",
-  "alias": [],
-  "ra": 239.3744,
-  "dec": 23.5961,
-  "T0": "2024-04-18T20:32:14Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 240418A",
+    "GRB240418.85",
+    "BAT 1222885"
+  ],
+  "ra": 239.37529,
+  "dec": 23.59582,
+  "T0": "2024-04-18T20:24:08.178240Z",
+  "T0_ref": "external/swift_bat（Swift/BAT GRB Catalog）trigger_time=2024-04-18T20:24:08.178240Z（trigger 1222885）；GCN 36162（触发通告，整秒 20:24:08 UT 一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/XRT",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
@@ -16,18 +20,31 @@
   "pos_ref": "GCN 36166",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "定位：ra/dec 取 GCN 36166 Enhanced Swift-XRT 位（RA=239.37529，Dec=+23.59582，3.6″，90% confidence）；旧值 239.3744/23.5961 系 GCN 36199 NIRES 候选对应体坐标（作者自注可能为无关背景源），bot 误用作定位且与其 pos_ref=GCN 36166 不符，旧值留档备查；external/swift_xrt_live 快照后续精化位 239.37525/23.59583（3.7″）与 36166 差约 0.14″，以通告值入库。Trigger_Instrument 旧值 Swift/XRT 系后随探测仪器，触发仪器为 Swift/BAT（GCN 36162，trigger 1222885）。T0 旧值 2024-04-18T20:32:14Z 为 GCN 36177 YAHPT 观测起点（通告自证：起点 20:32:14.600 − 486.6 s = 20:24:08），bot 误作 meta trigger；新 T0=2024-04-18T20:24:08.178240Z 取触发仪器目录亚秒值（external/swift_bat trigger_time；GCN 36162 整秒一致；多路反算均=20:24:08：XRT 起点 GCN 36162「20:26:10.4，122.2 s after trigger」、YAHPT GCN 36177「20:32:14.600，486.6 s」、MASTER GCN 36163「20:25:26，78 sec after trigger」、LOFAR 表 1「20:30:21，触发后 373 s」），δ=T0_new−T0_old=−485.82176 s；swift_bat 快照 summary_general.txt 的 MET 列（735164681.472）与 ISO 列（20:24:08.178240）差 33.294 s，ISO/GCN 一致故采 ISO，目录快照不改动，仅此报告。alias：GRB 240418A（GCN 36162 subject 原文用名）、GRB240418.85（GCN 36163 MASTER 原文用名 Swift GRB240418.85）、BAT 1222885（external/swift_bat name_alt 官方目录别名）。t90=12.428±3.544 s（external/swift_bat，15–350 keV）按目录 t90 判 lgrb；GCN 36254 refined t90=12.00±3.61 s 一致；GCN 36199 与 Hennessy+2025 亦称 long GRB。无红移（各 GCN 未报；Hennessy+2025 表 3 明确 z=–/no reported redshift）。测光检索（2026-12-20）：仓内 gcn/archive 全文检索命中 11 篇（36162/36163/36165/36166/36167/36168/36177/36181/36184/36199/36254，其中 7 篇含光学/NIR 上限或探测）、external/rssgrbag 0、external/grbsn_webtool 0、external/uvot_grb+swift_grb+heasarc_grbcat 快照未覆盖 2024 年；GCN 站同 11 篇；ADS/SciX 无 API 凭据（实测 HTTP 401，已登记 unverified.tsv search-limited，不以「无文献」为结论），arXiv/web 检索命中 Hennessy+2025 一篇专引本源（LOFAR 144 MHz 3 行入库）；TNS 不适用（GRB，无 AT 号）。lc 修订：既有 4 行中 YAHPT/AKO/Zeiss 旧锚=观测或曝光起点，改为堆叠/曝光中点后重算 time 与 mjd；WINTER 行绝对时刻原文显式给出→保 mjd 只重算 time；新增 23 行（MASTER×9、UVOT×8、NOT×2、NIRES Kp×1、LOFAR×3），全表 27 行，X 射线行 0 行；全表 mjd=T0+time。旧 extra_data：t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」已证不实（实为 YAHPT 观测起点），原值留档于本 comment。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat 目录快照 trigger_time=2024-04-18T20:24:08.178240Z（trigger 1222885）亚秒精化，GCN 36162 原文 20:24:08 UT（整秒）同值；bot 原值 2024-04-18T20:32:14Z 系 GCN 36177 YAHPT 观测起点误作 T0，已改正",
+    "t0_note": "T0 为 Swift/BAT 触发时刻（trigger 1222885，swift_bat 目录亚秒 .178240）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Hennessy+2025",
+      "url": "https://doi.org/10.1093/mnras/staf1640",
+      "title": "A LOFAR search for coherent radio emission accompanying prompt engine activity in gamma-ray bursts",
+      "bibtex": "@ARTICLE{2025MNRAS.544...53H,\n       author = {{Hennessy}, A. and {Starling}, R.~L.~C. and {Rowlinson}, A. and {de Ruiter}, I. and {van der Horst}, A.~J. and {Anderson}, G.~E. and {Tanvir}, N.~R. and {ter Veen}, S. and {Wiersema}, K. and {Wijers}, R.~A.~M.~J.},\n        title = \"{A LOFAR search for coherent radio emission accompanying prompt engine activity in gamma-ray bursts}\",\n      journal = {\\mnras},\n         year = 2025,\n        month = nov,\n       volume = {544},\n       number = {1},\n        pages = {53-66},\n          doi = {10.1093/mnras/staf1640},\narchivePrefix = {arXiv},\n       eprint = {2509.21142},\n primaryClass = {astro-ph.HE}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
