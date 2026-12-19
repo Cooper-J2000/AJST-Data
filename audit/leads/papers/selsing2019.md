@@ -129,7 +129,7 @@ Seeing / Δt(h) / Magacq / Redshift / Notes；Notes 列 C.x 指附录 C 逐暴�
 | GRB140614A | Table A.1（Notes C.84） | 无（待各源认领） | free | Magacq 21.5（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.84 宿主/余辉谱 → 接手时判读 |
 | GRB140622A | Table A.1（Notes C.85） | 无（待各源认领） | reviewed | Magacq >24（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.85 宿主/余辉谱 → 接手时判读 |
 | GRB141028A | Table A.1（Notes C.86） | 无（待各源认领） | reviewed | Magacq 20（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.86 宿主/余辉谱 → 接手时判读 |
-| GRB141031A | Table A.1（Notes C.87） | 无（待各源认领） | free | Magacq >24（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.87 宿主/余辉谱 → 接手时判读 |
+| GRB141031A | Table A.1（Notes C.87；arXiv v1 为 Table 1＋附录 B.87） | 无（已随 PR #2098 审核） | extracted | Magacq >24（approximate R、日期级锚；该行 Δt=10912 hr 与 Obs Date 2015-01-29 原文内自相矛盾）判读为不入 lc，提 PR #2098 待决①；附录 B.87 晚时 host 谱（4×600 s，2015-01-29）z=na 已采信（2D 谱两源疑前景）；详录见 PR #2098 与 info comment |
 | GRB141109A | Table A.1（Notes C.88）（2 行历元） | 无（待各源认领） | reviewed | Magacq 19.2、>24（2 行历元）（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.88 宿主/余辉谱 → 接手时判读 |
 | GRB150206A | Table A.1（Notes C.89） | 无（待各源认领） | free | Magacq 21.9（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.89 宿主/余辉谱 → 接手时判读 |
 | GRB150301B | Table A.1（Notes C.90） | 有（leads/GRB150301B.md） | free | Magacq 21.0（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.90 宿主/余辉谱 → 接手时判读 |
