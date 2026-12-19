@@ -1,12 +1,14 @@
 {
   "transient_id": "GRB120830A",
   "alias": [
-    "GRB 120830297"
+    "GRB 120830A",
+    "GRB120830297",
+    "GRB 120830.297"
   ],
-  "ra": 88.58999633789062,
-  "dec": -28.790000915527344,
-  "T0": "2012-08-30T07:07:06.540000Z",
-  "T0_ref": null,
+  "ra": 88.501667,
+  "dec": -28.701333,
+  "T0": "2012-08-30T07:07:03.533000Z",
+  "T0_ref": "FERMIGBRST（external/fermi_gbm，bn 120830297）trigger_time=2012-08-30T07:07:03.533Z；GCN 13708 原文 07:07:03.53 UT；Konus-Wind T0=25623.562 s UT（GCN 13707）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -18,13 +20,33 @@
   "pos_ref": "GCN 13709",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)",
+  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)。审核（2026-12-20，Rusty-Harpoon@Zcode(A)）：T0 原值 2012-08-30T07:07:06.540000Z 系 bot 对 2FLGC trigger_met=368003226.54（external/fermi_lat，Ajello+2019 ApJ 878,52）未扣闰秒的 MET→UTC 直译（纪元 2001-01-01T00:00:00，2012-08-30 前已积 3 闰秒：2005-12-31/2008-12-31/2012-06-30），δ=T0_new−T0_old=−3.007 s，按 §3.2/§3.8 直接改正不写 T0_offset；T0_new=触发仪器目录 FERMIGBRST trigger_time=2012-08-30T07:07:03.533Z（bn 120830297，external/fermi_gbm 原始表 trigger_time MJD 56169.296568672），GCN 13704/13708 原文 07:07:03.53 UT、Tang+2021（ApJ 922,255）表 1 MET=368003226.533、Konus-Wind T0=25623.562 s UT=07:07:03.562（GCN 13707，各自仪器触发亚秒）互证。定位原值 88.58999633789062,-28.790000915527344 为 2FLGC LAT 目录位（error_radius 0.62 deg）被 bot 误配 GCN 13709 的 8″ 误差，备查；按 §3.1 改用 Swift-XRT 未编目衰减源位 RA=88.501667,Dec=-28.701333（8″ 半径，90% confidence，GCN 13709；FERMIGBRST 行 ra/dec=88.5017/-28.7013 同位）；UVOT preliminary 位 88.50270,-28.70178（0.55″ 90%）与 WISE J055400.58-284205（0.9″）及 GSC 非星天体（0.1″，J=22.3）成协（GCN 13710），UVOT 源流量不变、原文判 unlikely to be the afterglow（GCN 13711），故不采用 UVOT/WISE 位；XRT 源 2.5σ、2.53e-3±1.0e-3 cts/s（GCN 13709），GCN 13711 后续观测 3σ 上限 2.18e-3 cts/s（衰减）。sub_tag 增 sgrb：按 FERMIGBRST 目录 t90=0.896±0.231 s（50-300 keV）判 sgrb；GCN 13704 标题 short burst、GCN 13708 T90=1.28±0.23 s（初步值）、Konus 单脉冲 ~0.9 s；Fermi-LAT 副标签保留（2FLGC 导入、LAT 探测 GCN 13704）。别名留证：GCN 13708 原文用名「(trigger 368003226 / 120830297)」→ 别名 GRB120830297（FERMIGBRST name_alt 同形）；GRB 120830.297 为 FERMIGBRST/2FLGC name_alt 原文用名（官方目录形）；GRB 120830A 为 2FLGC name 字段原名。测光检索（2026-12-20）：仓内 gcn/archive 9 篇（13703-13711；13709/13711 各含 1 段 UVOT white 测光、13703/13706 各含 MASTER 限量）、external/rssgrbag 0 行、external/grbsn_webtool 无该事件；GCN 站同名 9 篇（同上）；OpenAlex 8 命中（7 篇 GCN + HAWC ICRC2019 PoS 358,737 仅图例转引 LAT 谱，无测光）、arXiv 元数据 0 命中、ADS/SciX API 无凭据（HTTP 401/405，search-limited，见 audit/unverified.tsv，不据此作无文献结论）；Tang+2021 仅 γ 射线谱分析（无光学/X 射线测光、无红移）；TNS 不适用（非 AT/SN 类）；结论：补 2 行 MASTER 上限（GCN 13706），UVOT 2 行保留并重算时间口径（窗口中点）。",
   "sub_tag": [
-    "Fermi-LAT"
+    "Fermi-LAT",
+    "sgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
+  },
+  "articles": [
+    {
+      "name": "Ajello+2019",
+      "url": "https://doi.org/10.3847/1538-4357/ab1d4e",
+      "title": "A Decade of Gamma-Ray Bursts Observed by Fermi-LAT: The Second GRB Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Tang+2021",
+      "url": "https://doi.org/10.3847/1538-4357/ac26ba",
+      "title": "Prevalence of Extra Power-Law Spectral Components in Short Gamma-Ray Bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
