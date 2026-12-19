@@ -52,7 +52,7 @@ RBessel+36 / Rspecial+76 / RBessel+36 滤片（表 A.4 注）。
 | GRB080915A | 表 1/2/3/4、A.4 | 无 | mention-only | 已 reviewed：同上（FORS1/HAWK-I 候选 A/B） |
 | GRB081012 | 表 1/2/3/4、A.3/A.4 | 无 | mention-only | **过门槛候选**：host 候选 A + GROND 深限（表 A.3 r′>23.4@69660 s） |
 | GRB081105 | 表 1/2/3/4、A.4 | 无 | mention-only | **过门槛**：host 候选 A/B/C（VIMOS/ISAAC） |
-| GRB081204 | 表 1/2/3/4、A.4 | 无 | mention-only | **过门槛**：host 候选 A–G + NTT/SOFI J（表 4 s 注） |
+| GRB081204 | 表 1/2/3/4、A.3/A.4 | （本源 PR #2093 已审核） | extracted | 本源：GROND 首历元 7 上限按表 A.3 VoR 值替换 GCN 8627 早版（r′i′z′ 略浅），补 VIMOS R>26.4、ISAAC Ks>24.3、SOFI J>22.0（AB，日期锚 ±0.5 d）与 GROND 合并历元 H>21.5/K>20.9(AB) 共 5 行（本 PR 另补 GCN 8621 UVOT white 上限 1 行，合计新增 6 行）；host 候选 A–G 判为场星系未入库（GCN 8624 源＝天体 A，两行 LDSS3 探测置 discard） |
 
 ## 增量门槛判读
 
