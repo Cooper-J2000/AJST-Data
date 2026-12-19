@@ -1,12 +1,14 @@
 {
   "transient_id": "GRB140110A",
   "alias": [
-    "GRB 140110263"
+    "GRB 140110A",
+    "GRB140110263",
+    "GRB 140110.263"
   ],
-  "ra": 29.1200008392334,
+  "ra": 29.12,
   "dec": -36.5,
-  "T0": "2014-01-10T06:18:40.940000Z",
-  "T0_ref": null,
+  "T0": "2014-01-10T06:18:37.936Z",
+  "T0_ref": "Fermi GBM 触发目录 FERMIGBRST trigger_time=2014-01-10T06:18:37.936Z 全值（external/fermi_gbm 快照，bn140110263 / trigger 411027520）；GCN 15716（GBM 官方通告 06:18:37.94 UT）与 GCN 15725（IPN 06:18:38 UT ≈22718 s）互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -14,17 +16,30 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 900,
+  "pos_ref": "Fermi LAT 2FLGC（Ajello+2019, doi:10.3847/1538-4357/ab1d4e）目录定位 ra=29.12/dec=-36.5（RA 01 56 28.8, Dec -36 30 00）、error_radius=0.25 deg=900 arcsec（LAT transient factory P8_TRANSIENT020E；仓内 external/fermi_lat 快照）；目录未标注置信水平；触发仪器地面位备查：GCN 15714（RA 28.90/Dec -36.26，0.5 deg，90% statistical）；GCN 15725 IPN 环带∩LAT 误差圈四角 RA 28.614-29.211/Dec -36.754~-35.764",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)",
+  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)。审核（Rusty-Harpoon@Zcode(A)，2026-12-19，PR #2108）：〔T0〕旧值 2014-01-10T06:18:40.940000Z 备查——系 bot 取 2FLGC trigger_met=411027520.94（MET 纪元 2001-01-01 直译 UTC=06:18:40.94）所致，该 MET 与 FERMIGBRST 目录触发 MET 411027517.936（=2014-01-10T06:18:37.936Z）自差 +3.004 s（bot ETL 时标家族·2FLGC trigger_met 与 GBM 目录 MET 自差 +3 s 族，同族先例 GRB140102A +3.000 s）；2FLGC 目录自身 trigger_time 列（06:18:36.996）与 GBM 目录亦矛盾（-0.94 s），不足为凭。新 T0=2014-01-10T06:18:37.936Z 依触发仪器（Fermi/GBM）官方目录 FERMIGBRST trigger_time 全值（external/fermi_gbm 快照 bn140110263/trigger 411027520）；GCN 15716（GBM 官方通告：06:18:37.94 UT triggered）、GCN 15714（LAT 团队：06:18:37.94 起 LAT 探测）、GCN 15725（IPN：约 22718 s UT = 06:18:38）互证。〔定位〕旧值 ra=29.1200008392334（float32 残渣，2FLGC 目录原值 01 56 28.8=29.12）、dec=-36.5（=-36 30 00），pos_error 导入漏记；现补 pos_error=0.25 deg=900 arcsec（2FLGC error_radius，LAT transient factory P8_TRANSIENT020E 定位，仓内 external/fermi_lat 快照），目录未标注置信水平→ pos_error_confidence 留空；无光学/NIR 对应体（余辉从未确认，见下）、无 XRT 增强位（XRT 平铺 7 场 7 源全部被排除：GCN 15721/15747/15757），触发仪器地面位备查：GCN 15714 LAT 在地位 RA 28.90/Dec -36.26（0.5 deg，90% statistical）；GCN 15725 IPN GBM-MESSENGER 环带∩LAT 误差圈四角 RA 28.614-29.211/Dec -36.754~-35.764。〔分类〕GCN 15725 原文 The long-duration GRB 140110A；t90=9.472±1.619 s（FERMIGBRST，50-300 keV），按目录 t90 判 lgrb；sub_tag=Fermi-LAT 依 2FLGC 收录与 GCN 15714 LAT 探测（200 s 内约 20 光子 >100 MeV，最高 735 MeV@+160 s）。〔别名〕GRB 140110A＝GCN 15714/15716/15724 原文用名、2FLGC gcn_name（external/fermi_lat 快照 name）；GRB140110263＝FERMIGBRST name_alt（bn140110263）、GCN 15716 原文 trigger 411027520 / 140110263；GRB 140110.263＝FERMIGBRST name_alt 与 2FLGC name_alt 十进制日形（external/fermi_gbm、external/fermi_lat）；旧别名「GRB 140110263」（含空格、无小数点）不与任何目录形态一致，已替换。〔测光〕lc 两行 u=19.63±0.10/19.56±0.10（GCN 15724 UVOT 未编目源 1/2）已被 Swift/UVOT 团队 GCN 15726 撤回：源 2 在 DSS 与 GSC-2.3 在册（非暂源）、源 1 不在 GCN 15725 IPN 环带内（亦不可能为本暴余辉）；GCN 15719 的 OT 已被 GCN 15720 判为光学伪像；XRT 源 7（GCN 15747：+455 ks 计数率不衰减）与源 2（GCN 15757：+928 ks 计数率不衰减）均被排除，IPN 误差盒内无可信余辉 → 两行按原文数值留档 discard=y。〔X 射线行〕lc 无 X 射线行（band 无 keV 串）；T0 改动后仅两行 u 波段行按 GCN 15724 窗口 T_start/T_stop 重算 time/mjd（窗口中点/半宽口径，见行注），行数行序不变。〔测光检索留证〕2026-12-19：仓内 gcn/archive 全文检索（GRB 140110A / 140110A / 140110263 / 411027520）命中 11 篇、逐篇读取（唯一含光学数值的 GCN 15724 两行已如上处置；GCN 15719 检测被 15720 撤回）；external/rssgrbag grep 140110 命中 0；external/grbsn_webtool/SourceData 无此事件；外部通道：INSPIRE q=140110A 命中 1 篇（Fraija+2026，arXiv:2511.23426，已下载通读——本暴仅为 2FLGC 样本成员与 RS-SSC 闭包关系理论图 Figure A6，无观测数据表）；arXiv API 元数据检索 140110A 0 命中；OpenAlex title_and_abstract.search 命中 10 条（均为 2014 年 GCN 通告，无研究论文）；Web 检索另命中 Tang+2015（arXiv:1412.3342，LAT/LLE 洛伦兹因子分析，已下载核对——样本表仅 gamma-ray 参数，无测光表）；ADS/SciX API 无凭据（HTTP 401/405，audit/unverified.tsv 已登记 search-limited，不据此断言无文献）；TNS 不适用（无 TNS 编目光学暂源）→ 结论：无可用测光（唯二候选已被官方撤回），本 PR 新增 0 行。",
   "sub_tag": [
-    "Fermi-LAT"
+    "Fermi-LAT",
+    "lgrb"
   ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
+  },
+  "articles": [
+    {
+      "name": "Ajello+2019",
+      "url": "https://doi.org/10.3847/1538-4357/ab1d4e",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
