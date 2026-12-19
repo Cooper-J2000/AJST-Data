@@ -1,26 +1,80 @@
 {
   "transient_id": "GRB080523",
-  "alias": [],
-  "ra": 20.769,
-  "dec": -64.06,
-  "T0": "2008-05-23T21:21:51Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "alias": [
+    "BAT 312242",
+    "Swift 312242"
+  ],
+  "ra": 20.798166667,
+  "dec": -64.030997222,
+  "T0": "2008-05-23T21:21:51.299440Z",
+  "T0_ref": "Swift/BAT 官方目录 trigger_time=2008-05-23T21:21:51.299440Z（external/swift_bat summary_general.txt；external/swift_grb 同值）；GCN 7767 原文 'At 21:21:51 UT' 整秒一致",
+  "T0_offset": -10.0,
+  "T0_offset_ref": "GCN 7772（Swift/BAT 精化分析）原文 'mask-weighted light curve shows a FRED-like peak starting at ~T-10 sec'——辐射早于自动触发取负",
   "Trigger_Instrument": "Swift/BAT",
   "redshift": 3.0,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.5,
-  "pos_ref": "GCN 7768",
-  "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 1.0,
+  "pos_ref": "GCN 7779（VLT/FORS2 R 波段余辉精化坐标 01:23:11.56/-64:01:51.59，USNO-B1.0 天体测量；变暗 ≥1.5 mag 确认余辉，§3.1 ①级）",
+  "redshift_type": "upperlimit",
+  "redshift_ref": "GCN 7779（VLT/FORS2 谱 Lyman-alpha forest 缺失于 ~4900 Å redward → z<3 保守上限）；Fynbo+2009 附录 A.63 同 z<3；swift_grb 目录 redshift_type=SL",
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-19）。【身份】Swift/BAT 触发 trigger=312242（GCN 7767 原文 'At 21:21:51 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 080523 (trigger=312242)'）；external/swift_bat name_alt 'BAT 312242'、external/swift_grb name_alt 'Swift 312242'、external/uvot_grb （Roming+2017 ApJS 228,13 HLSP UVOTGRB）TRIG_UT 2008-144-21:21:51 互证。【T0】由整秒 2008-05-23T21:21:51Z（GCN 7767）改为触发仪器目录亚秒值 2008-05-23T21:21:51.299440Z（external/swift_bat summary_general.txt trigger_time 列；external/swift_grb 同值；δ=+0.299440 s）；lc 125 行 UKSSDC Burst Analyser 时间本以 BAT 触发为纪元，保 time、mjd 全部按 mjd=T0+time 重算（整表平移 δ）。T0_offset=-10 s：GCN 7772 原文 'FRED-like peak starting at ~T-10 sec'（辐射早于自动触发取负；并列 external/swift_bat summary_burst_durations.txt T100_start=-15.112 s 备查）。【定位】三级改判：原 ra/dec=20.769/-64.06 为 BAT refined 位（GCN 7772，1.7′ 90%）；XRT enhanced GCN 7768=20.79796/-64.03081 ±1.5″（radius, 90% confidence）；现按定位优先级取 GCN 7779 VLT/FORS2 R 波段余辉精化坐标 01:23:11.56/-64:01:51.59（USNO-B1.0 天体测量；该源较 0524 VLT 初测变暗 ≥1.5 mag 确认为余辉）=20.798166667/-64.030997222；GCN 7779 未标注误差与置信水平，external/uvot_grb 目录对同坐标标 POS_ERR=1.0″（亦未标注置信水平）→ pos_error=1.0、pos_error_confidence 留空；GCN 7770 初测位 01:23:11.61/-64:01:51.8 备查。【红移】redshift=3.0 实为上限而非测量：GCN 7779 原文 'absence of Lyman-alpha forest redward of ~4900 AA implies z < 3'（保守上限），Fynbo+2009 (ApJS 185, 526, DOI 10.1088/0067-0049/185/2/526) 附录 A.63 同 'upper limit of about 3.0'，Greiner+2024 同记 z<3；external/swift_grb 目录 redshift_type=SL、external/mpe_greiner z_flag=ul 佐证 → redshift_type=upperlimit。并列值备查：Christensen+2011 (ApJ 727, 73, DOI 10.1088/0004-637X/727/2/73) 谱交叉相关 tentative z=2.050（原文 'noisy detections'、自述与 F09 上限一致）；GCN 7770 初报 z<2.5（被同组 7779 放宽为保守 z<3）；Zafar+2011 (A&A 532, A143) 以 S/N 极低将本源 FORS2 谱排除于消光样本。【分类】t90=48.0±22.6 s（15-350 keV，external/swift_bat 目录），按目录 t90 判 lgrb；并列值：GCN 7772 精化分析 T90=102±15 s（15-350 keV）、external/uvot_grb t90=102 s（T90_REF=SGA）——两值均远大于 2 s，长暴判据无冲突。【测光检索留证】（2026-12-19）仓内 gcn/archive 46,198 篇全文检索（080523/trigger 312242）命中本源 8 篇（7767/7768/7769/7770/7772/7773/7779/8491）逐篇实读（GCN 7909 命中仅为 subject 笔误更正注记 080523→080623，非本源）；external/rssgrbag、external/grbsn_webtool 无记录；Roming+2017 HLSP noc-db（MAST 实下载 13,597 行/201 源，MD5 484c9d35b83165eccd8240c32592e065 与 external/uvot_grb README 记录一致）实查无 GRB080523 行；TNS 无条目（2008 年事件早于 TNS 建库）；ADS/SciX 无 API 凭据（unverified.tsv 登记通道级），改用 OpenAlex（命中研究论文 4 篇逐一排查）＋arXiv 全文＋Crossref 补位。文献新增测光：Greiner+2024 (A&A 691, A158, arXiv:2410.14441) Table 2 unpublished GROND 测光（本库此前缺失）→ 补 GROND 首夜 7 行（0524-09:28 UT=T+12.10 h，Expo 40/40 min：g'=23.89±0.29/r'=23.41±0.12/i'=22.90±0.22/z'=22.58±0.27/J>20.6/H>19.9/K>19.1，AB 未消光改正；已与 CDS J/A+A/691/A158 tablea2 机读表 recno 9 行逐值核对一致，vizier.cfa.harvard.edu 镜像 2026-12-19 实取）＋GROND 2014-11-19 第二历元 7 行（g'=24.02±0.29/r'=24.69±0.30，i'>23.8/z'>23.4/J>20.5/H>19.9/K>18.8，正文 §4.2.3，CDS 无对应机读行、取自 arXiv v1 正文）——该文献另覆盖 94 个库内源（既有文献级索引卡 audit/leads/papers/greiner2024.md #391/#411 合并版，本 PR 以 §C 增记采纳记录）。aanda.org VoR 正文（DataDome 整站 403）未通读，见 audit/unverified.tsv。UVOT 上限 9 行取自 GCN 7769（初观 2 行＋叠加 7 行，窗口中点/半宽口径，UVOT 光度系统 Vega（Poole+2008），未做银消改正 E(B-V)=0.025 Schlegel+1998）。ATCA 4.8 GHz 1 行取自 GCN 8491（未探测，原文 -0.069±0.172 mJy 1σ，改记 3σ=0.516 mJy 上限，先例 GRB040924A GCN 2759）。VLT 0524/0528 两晚测光原文未给星等值（仅确认变暗 ≥1.5 mag），不入库。共补 24 行（125→149）。【宿主】Greiner+2024 Table 3 列本源为 new host detections，但正文为 'might be the host galaxy'/'putative host galaxy'（2014 g'/r' 源与余辉位空间重合且显著偏蓝）——未确证，不建 host_galaxy，候选留此备查。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
+  },
+  "articles": [
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND gamma-ray burst sample: I. Overview and statistics",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://arxiv.org/abs/1701.03713",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Poole+2008",
+      "url": "https://doi.org/10.1111/j.1365-2966.2007.12563.x",
+      "title": "Photometric calibration of the Swift ultraviolet/optical telescope",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Christensen+2011",
+      "url": "https://doi.org/10.1088/0004-637X/727/2/73",
+      "title": "A High Signal-to-Noise Ratio Composite Spectrum of Gamma-ray Burst Afterglows",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Fynbo+2009",
+      "url": "https://doi.org/10.1088/0067-0049/185/2/526",
+      "title": "Low-Resolution Spectroscopy of Gamma-ray Burst Optical Afterglows: Biases in the Swift Sample and Characterization of the Absorbers",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Zafar+2011",
+      "url": "https://doi.org/10.1051/0004-6361/201116663",
+      "title": "The extinction curves of star-forming regions from z = 0.1 to 6.7 using GRB afterglow spectroscopy",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
