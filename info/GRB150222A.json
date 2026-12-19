@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB150222A",
-  "alias": [],
-  "ra": 198.787,
-  "dec": -12.151,
-  "T0": "2015-02-22T16:56:40Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 150222A",
+    "BAT 632180"
+  ],
+  "ra": 198.7863,
+  "dec": -12.15217,
+  "T0": "2015-02-22T16:56:40.858780Z",
+  "T0_ref": "Swift/BAT 目录（external/swift_bat）summary_general trigger_time=2015-02-22T16:56:40.858780Z（trigger 632180，MET 446317014.080）；GCN 17486 整秒 16:56:40 UT 一致；swiftgrbba 快照 trigger_time=16:56:40.000Z（整秒，备查）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +15,31 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.7,
-  "pos_ref": "GCN 17494",
+  "pos_error": 2.2,
+  "pos_ref": "Swift-XRT enhanced 终值（UKSSDC swift.ac.uk/xrt_positions/00632180，2026-12-19 取数：198.78630,-12.15217，2.2\" radius 90%）；GCN 17494 初值 198.78648,-12.15200,1.7\" 备查",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-19，Rusty-Harpoon@Zcode(A)，PR #2101。原库由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。T0：原 2015-02-22T16:56:40Z（整秒）改为 2015-02-22T16:56:40.858780Z——external/swift_bat 目录 trigger_time（trigger 632180）；GCN 17486 整秒 16:56:40 UT 一致；swiftgrbba 快照 trigger_time=16:56:40.000Z（整秒，备查）；备查：swift_bat 快照 MET 列按 2001-01-01 纪元直译与 UTC 列自差 13.2212 s（快照换算口径残留，UTC 列与 GCN ①级一致故取 UTC 列）；全表 mjd:=T0+time 整体平移 δ=+0.858780 s（102 行 X 射线 BA 行仅动 mjd，time/其余列/source 不动）；非同日另一事件触发（同日 Fermi bn150222450 10:48:07.412Z、bn150222832 19:58:03.437Z 均不吻合，时标家族排查通过）。定位：原 ra=198.787, dec=-12.151 为 GCN 17491 BAT 地面精化位（1.0' 90%），却挂 pos_error=1.7\"（GCN 17494 XRT 误差），坐标与误差不同源且 dec 与 GCN 17494（-12.15200）亦不符；现按坐标与误差同源改为 Swift-XRT enhanced 终值 198.7863,-12.15217、2.2\"（90%→pos_error_confidence=90；UKSSDC xrt_positions/00632180 2026-12-19 取数：6 个 overlap、3524 s；GCN 17494 初值 198.78648,-12.15200,1.7\" 备查；swift_xrt_live 快照 198.7863,-12.15217,2.2\" 同值）。GCN 17495 GROND 候选 13:15:08.75 -12:09:06.2±0.5\"（距 XRT 位 1.7\"，圆内）、GCN 17567 CrAO 复测 13:15:08.74 -12:09:07.2±0.4\"（距 0.7\"）与 XRT 位一致；GCN 17506 第二夜 GROND 无衰减→该源可能为宿主星系或平台期而非余辉，XRT 圆内无确证 OT（故定位仍取 XRT enhanced 位，未采用候选源天测位）。sub_tag=lgrb：external/swift_bat 目录 t90=15.836±6.851 s（15-350 keV，按目录 t90 判 lgrb）；GCN 17491 T90=15.90±7.32 s。银消：E(B-V)=0.05（Schlegel+1998，GCN 17486/17499）；本源全部光学行原文均无银消改正声明→Gext_corr=n（Zadko 行原文明确 'not corrected for galactic dust extinction'、GROND/UVOT 行原文明确未改正）。星等系统：UVOT=Vega（GCN 17499 UVOT 光度系统，原文引 Breeveld+2011）；GROND 原文声明 AB；OSN 原文声明 I(Vega)；Zadko（NOMAD1 定标）/AZT-33IK（USNO-B1.0 R2）/CrAO（USNO-B1.0 R2）/TNG（USNO）/MASTER/AS-32 原文未声明系统→mag_system 留空。lc 逐行核对（原 112 行＝102 行 X 射线 BA 行＋10 行光学行；BA 行仅平移 mjd，source 恒空）：Zadko 3 行（GCN 17488）补窗口中点 time_err；AZT-33IK 行（GCN 17489）mid=0.06201 d→time=5357.664 s 并判弃（CrAO 天测该源 13:15:08.30 -12:08:57.5，距 XRT 位 11.9\"，圆外场源，GCN 17567）；CrAO R=23.0 行按原文 t−t0(mid)=0.2913 d 改 time=25168.32 s（旧 25034 s 为起点+半曝、未含读出开销）；CrAO R=22.12 行实为 GCN 17489 场源复测→判弃；TNG/OSN/GROND 行源给绝对时刻→保 mjd 平移 time；bot 望远镜/仪器错挂已修（Zadko/AZT-33IK/CrAO/TNG/GROND 字串原填在 instrument 或 telescope 单列）。测光检索（2026-12-19）：仓内 gcn/archive 全文检索命中 13 篇（17486/17487/17488/17489/17491/17493/17494/17495/17498/17499/17500/17506/17567，均逐篇实读）；external/rssgrbag、external/grbsn_webtool 无记录；external/heasarc_grbcat 无本源条目；ADS/SciX API 无 token（401，已记 search-limited），改用 WebSearch+Crossref+arXiv API+出版社页面交叉检索：无专门论文；唯一已发表测光=Pozanenko+2017（A&A Caucasus 1, 8，astronomer.ru PDF 已实读，dspace 原始 VoR 链接 410 Gone）Table 1 AS-32 >22.9 上限 1 行（补入）；GROND 第二夜（GCN 17506）无数值不入库；文献 X 射线分析（Lü+2022 X 射线耀发谱演化，ApJ 941, 99，DOI 10.3847/1538-4357/ac9613，Crossref 核实）属 X 射线行范围，不入库。本 PR 新增 11 行（GCN 17487 MASTER 1＋GCN 17499 UVOT 9＋Pozanenko+2017 AS-32 1）。红移：GCN/文献/目录均无测定→redshift 保持 null。alias：GRB 150222A（GCN 17486 subject 原文用名）；BAT 632180（external/swift_bat 目录 name_alt 官方目录名）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
+  },
+  "articles": [
+    {
+      "name": "Pozanenko+2017",
+      "url": "https://www.astronomer.ru/data/0241/Abastumani_Gamma-ray.pdf",
+      "title": "Observations of Gamma-ray Bursts in Abastumani Observatory",
+      "bibtex": null,
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
