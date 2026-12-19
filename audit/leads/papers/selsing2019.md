@@ -158,7 +158,7 @@ Seeing / Δt(h) / Magacq / Redshift / Notes；Notes 列 C.x 指附录 C 逐暴�
 | GRB160804A | Table A.1（Notes C.113）（2 行历元） | 无（待各源认领） | reviewed | Magacq 21.2、>24（2 行历元）（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.113 宿主/余辉谱 → 接手时判读 |
 | GRB161001A | Table A.1（Notes C.114） | 无（待各源认领） | free | Magacq >24（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.114 宿主/余辉谱 → 接手时判读 |
 | GRB161007A | Table A.1（Notes C.115） | 无（待各源认领） | free | Magacq >24（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.115 宿主/余辉谱 → 接手时判读 |
-| GRB161014A | Table A.1（Notes C.116） | 无（待各源认领） | free | Magacq 21.4（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.116 宿主/余辉谱 → 接手时判读 |
+| GRB161014A | Table A.1（附录样本表，Notes C.116） | 无（本 PR #2047 已审） | reviewed（PR #2047 置 extra_data.audit） | **已随 PR #2047 采纳**：Magacq=21.4（原文注明 approximate magnitude、未给误差 → err 留空；VoR 表 3 的 21.4±0.3 是氢柱密度 log NHI/cm⁻²，与 Magacq 无关，复查时已纠正一审的 ±0.3 误配）@Δt=11.6 h 已入库（band=G、mag_system 留空——acquisition 未声明滤光片/系统）；附录 C.116 z=2.823 确认 GCN 20043；定位未给出（info 用 GCN 20050 XRT 位） |
 | GRB161023A | Table A.1（Notes C.117） | 无（待各源认领） | free | Magacq 17.5（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.117 宿主/余辉谱 → 接手时判读 |
 | GRB161117A | Table A.1（Notes C.118） | 无（待各源认领） | reviewed | Magacq 19（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.118 宿主/余辉谱 → 接手时判读 |
 | GRB161219B | Table A.1（Notes C.119） | 无（待各源认领） | reviewed | Magacq 19.5（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.119 宿主/余辉谱 → 接手时判读 |
@@ -185,3 +185,15 @@ status，无键者记 free；共 12 个源已有源级卡，另 GRB100424A 的 V
 - **其余源**：仅 Table A.1 观测日志一行＋附录 C 谱图（图上读数、原文无数表者不开卡）；
   Magacq 值本身是否构成增量由接手者按判据 1 判定。
 - 无（纯索引卡；本卡由 PR #1662 建，源级处置按行见上表）。
+
+
+## 合并并入的行（同批其它审核 PR）
+
+- GRB161014A（2026-12-19，PR #2047，Rusty-Harpoon@Zcode(A)）：VoR 复验——aanda.org 仍 DataDome
+  阻断，取 LJMU 机构库镜像 aa32835-18.pdf（42 页 VoR，同 arXiv:1802.07727 内容）实读：附录
+  样本表 Table A.1（VoR 附录编号为 C.x，arXiv v1 为 B.x，逐暴节号一致：C.116=161014A）。
+  Magacq 21.4 已按库键 G 入 lc（原文注明 approximate magnitude、未给误差，err 留空；复查
+  纠正一审误配的 ±0.3——该 ±0.3 实为 VoR 表 3 氢柱密度 log NHI/cm⁻² 之误差，与 Magacq
+  无关；band=G 系 acquisition 无滤光片描述的近似映射，若维护者认为应设 xshooter-acq 键可
+  另行迁移）；该值即本卡第二块表中 161014A 行的 Magacq 21.4。z=2.823 为 redshift_type=spec 的 VoR 级依据（info redshift_ref 仍指
+  GCN 20043，Selsing+2019 已登记 articles[]）。
