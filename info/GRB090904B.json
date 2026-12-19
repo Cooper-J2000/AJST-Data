@@ -1,26 +1,48 @@
 {
   "transient_id": "GRB090904B",
-  "alias": [],
-  "ra": 264.194,
-  "dec": -25.219,
-  "T0": "2009-09-04T01:24:18Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 090904B",
+    "BAT 361831",
+    "Swift 361831",
+    "273720255",
+    "GRB090904058"
+  ],
+  "ra": 264.18534,
+  "dec": -25.21305,
+  "T0": "2009-09-04T01:24:18.112980Z",
+  "T0_ref": "触发仪器 Swift/BAT 官方目录快照 trigger_time（trigger 361831）：external/swift_bat=2009-09-04T01:24:18.112980Z，external/swift_grb（HEASARC SWIFTGRBCATALOG，other_id=273720255）同值；GCN 9881 整秒 01:24:18 UT 一致（§3.2 亚秒直接取触发仪器目录值）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": null,
+  "redshift": 5.0,
   "tag": [
     "grb"
   ],
   "pos_error": 1.8,
   "pos_ref": "GCN 9887",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "redshift_type": "upperlimit",
+  "redshift_ref": "Greiner+2011, A&A 526, A30：GROND g′ 波段截止 → secure upper limit z<5（photometric）",
+  "comment": "GRB 090904B＝Swift/BAT trigger 361831，2009-09-04 01:24:18 UT 触发并定位（GCN 9881）；同日 GRB 090904A 为另一事件（trigger 361830，01:01:06.945 UT，RA 100.86/Dec 50.22，external/swift_bat），GCN 9881 原文并声明 \"this is a separate burst from the A burst\"，检索已按 trigger 号+坐标双重核对严防 A/B 混淆。T0：按触发仪器目录亚秒直取（§3.2 默认动作）——external/swift_bat（trigger 361831）trigger_time=2009-09-04T01:24:18.112980Z、external/swift_grb 同值，GCN 9881 整秒 01:24:18 UT 一致；原值 2009-09-04T01:24:18Z（整秒），δ=+0.112980 s；全表 time 列不动、mjd:=T0+time 重算（BA 行本以 BAT 触发为纪元，X 射线 30 行只动 mjd、source 恒空）；两值仅差亚秒，T0_offset 不适用。定位：改增强 XRT 位 RA,Dec=264.18534,−25.21305（1.8″，radius，90% confidence，GCN 9887；pos_error_confidence=90 取自原文口径）；原值 264.194/−25.219 为 Swift-BAT 地面定位（GCN 9890，1.2′，sys+stat，90% containment），与原 pos_error=1.8″（GCN 9887 数值）错配，弃用备查；GROND 光学对应体 RA=17h36m44.59s Dec=−25d12′46.5″（264.185792/−25.212917，±0.5″/坐标，GCN 9901）与 XRT 增强位相距约 1.5″ 一致、备查；external/swift_grb 目录位 264.185792/−25.212917 与 GROND 值同。红移：z<5 光度上限——Greiner+2011（A&A 526 A30）\"detected in all GROND filters except the g′-band which implies a secure upper limit on the redshift of z<5\"；GCN 9901 原判读为银河消光（E(B−V)=1.76 mag）使 g′ 非探测不约束红移，两说并存，按 VoR>GCN 取 Greiner+2011 判读（redshift=5，type=upperlimit；A&A VoR 被 DataDome 反爬未通读，取 arXiv:1011.0618v1，已登记 audit/unverified.tsv）。sub_tag lgrb：Greiner+2011 Table 2 分类 L（Kouveliotou 1993 方案）；t90=47.0±1.7 s（GCN 9890，15-350 keV）、64±16 s（external/swift_bat 快照，15-350 keV）、≈71 s（GCN 9895 GBM 通告，8-1000 keV）——按研究文章分类与目录 t90 判 lgrb。alias 取证：「GRB 090904B」←GCN 9881 原文用名/Swift 通告 eventId；「BAT 361831」←external/swift_bat name_alt；「Swift 361831」←external/swift_grb name_alt；「273720255」「GRB090904058」←GCN 9895 原文 'trigger 273720255 / 090904058'（Fermi/GBM 触发号；external/fermi_gbm name_alt=GRB090904058/GRB 090904.058/bn090904058）。场内 2MASS 恒星（H=11.95，不变源）与 XRT 位重合（GCN 9882 REM），GROND 判明余辉在该星东南约 1.1″ 且两者强混合（GCN 9901），该星非余辉；无确定宿主，host_galaxy 不建立。X 射线：由 UKSSDC Burst Analyser XRT 光变导入新建（Evans+2007,2009）30 行 10keV 暂不审（GCN 9893 XRT 精化：光变峰值 T+260 s、衰减 α=1.20±0.05，备查）。测光检索留证（2026-12-19）：仓内 gcn/archive 全文命中 10 篇（9881/9882/9887/9890/9892/9893/9895/9898/9901/9931），其中含数值者 9898（UVOT 3σ 上限 4 条）、9901（GROND 探测 3 条）、9892（MOA-II 上限 1 条）、9931（IRSF 上限 3 条）共 11 行全部入库；external/rssgrbag、external/grbsn_webtool 无该源；SciX（=ADS）检索『090904B』『GRB090904B』及 trigger 361831/273720255（title/abs/full）命中 19 条＝10 GCN＋11 篇论文，论文逐条判定：Greiner+2011 已核（无逐行测光，仅样本拟合值）、Greiner+2012 MSAIS 会议摘要为检出率统计无逐源测光、Longo+2012 AGILE-GRID 为 MeV-GeV 上限（能量串=X 射线车道，不入库）、其余 8 篇为 GBM/BAT 联合样本、XRT 衰减/ 暴发率、SFH、宇宙学、卫星一致性等样本统计类（题录与摘要无 090904B 专属光学测光，未逐篇通读全文，题录列 PR 正文）；TNS 不适用（GRB 类源）。REM GCN 9882 'No transient was singled out' 无数值上限；GROND 第二晚（T0+24.07 h，01:28 UT Sep 5）图减法证认变暗但原文无星等数值——均不入库、仅记于此。共补 11 行（探测 3、上限 8）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
+  },
+  "articles": [
+    {
+      "name": "Greiner+2011",
+      "url": "https://doi.org/10.1051/0004-6361/201015458",
+      "title": "The nature of \"dark\" gamma-ray bursts",
+      "bibtex": "@ARTICLE{2011A&A...526A..30G,\n       author = {Greiner, J. and Krühler, T. and Klose, S. and Afonso, P. and others},\n       title = \"{The nature of ``dark'' gamma-ray bursts}\",\n       journal = {A&A},\n       year = 2011,\n       volume = 526,\n       pages = {A30},\n       doi = {10.1051/0004-6361/201015458},\n       eprint = {1011.0618},\n       archivePrefix = {arXiv}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
