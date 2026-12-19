@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB150818A",
-  "alias": [],
-  "ra": 230.445833,
-  "dec": 68.35,
-  "T0": "2015-08-18T11:36:32Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 150818A",
+    "BAT 652603"
+  ],
+  "ra": 230.35595,
+  "dec": 68.34204,
+  "T0": "2015-08-18T11:36:32.925720Z",
+  "T0_ref": "Swift BAT 官方目录（external/swift_bat）trigger 652603 trigger_time=2015-08-18T11:36:32.925720Z；GCN 18152 整秒 11:36:32 UT 与 Konus-Wind 目录（external/konus_wind）trigger_time=2015-08-18T11:36:32.926Z 互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -14,15 +17,16 @@
   ],
   "pos_error": 1.7,
   "pos_ref": "GCN 18159",
-  "redshift_type": null,
+  "redshift_type": "spec",
   "redshift_ref": "GCN 18177",
-  "comment": null,
+  "comment": "身份核验：Swift/BAT trigger 652603（GCN 18152），Konus-Wind 等待模式亦探测（GCN 18198）。T0 取触发仪器官方目录亚秒值：Swift BAT 目录（external/swift_bat）trigger 652603 trigger_time=2015-08-18T11:36:32.925720Z；GCN 18152 整秒 11:36:32 UT 与 Konus-Wind 目录（external/konus_wind）11:36:32.926 互证；旧值 2015-08-18T11:36:32Z（GCN 18152 整秒口径）→ δ=+0.925720 s，全表 time 不动、mjd 整体重算（X 射线 63 行只动 mjd、source 恒空）。定位：ra/dec 旧值 230.445833/+68.35 为 mpe_greiner 目录残留（约合 BAT onboard 位 GCN 18152），按定位优先级裁定（2026-11-30）改用 GCN 18159 XRT enhanced 位 230.35595/+68.34204（1.7″ radius, 90% confidence → pos_error_confidence=90）；GCN 18161 UVOT preliminary 位（230.35594/+68.34251，0.66″ 90%）与 GCN 18175 Mondy OT 位（15:21:25.56 +68:20:32.0，±0.3″/坐标）一致备查。红移 z=0.282 为 GTC 发射线（[OII]、Hβ、[OIII]）光谱值（GCN 18177）→ redshift_type=spec。分类：t90=143.056±21.8 s（Swift BAT 目录 15–350 keV；GCN 18157 精化值 123.3±31.3 s 同为长暴）按目录 t90 判 lgrb；SN 经 GTC 光谱确认为 broad-lined Type Ic、近极大（GCN 18213）→ SN-spec 维持并加 Ic-BL；SN 无已核验 IAU 命名（TNS 2015fp 为无关 HSC 瞬变源，勿混淆）。alias：GRB 150818A（GCN 18152 原文含空格用名）、BAT 652603（Swift BAT 官方目录 name_alt；GCN 18152 trigger 号）。params（只读）核验：eiso=2.53e51 erg、lp_iso=1.9e50 erg/s、epeak_obs=111 keV（均 Tsvetkova+2021 Konus 目录，1–10000 keV rest 口径，与 external/konus_wind 快照一致）；GCN 18198 初步值 Eiso~1.0e51 erg（20–1000 keV、口径不同）备查。测光检索（2026-12-20）：仓内 gcn/archive 全量命中 20 篇（18152/18154/18155/18157/18159/18161/18162/18164/18166/18171/18174/18175/18177/18179/18182/18189/18198/18205/18213/18244），其中含光学测光或上限 10 篇（18155、18161、18164、18171、18174、18175、18179、18182、18189、18244），数值已逐条入库或核对；external/rssgrbag 无记录；external/grbsn_webtool/SourceData/GRB150818A 仅 XRT 曲线（status NoADSData、optical=false）；Dainotti+2024（arXiv:2405.02263）grbLC 目录 150818A_mag.txt 24 行实取逐条对账：24/24 与库内 Dainotti 行一致，但该目录对 3 条 UVOT 与 6 条 MITSuME 上限漏 > 号、Ic@1394s 误作 18.85（GCN 原文 >18.5）、18174 三行误挂 Akeno 50cm/Alta-U6——均按 GCN 原文更正；GCN 18205 的 Mondy Aug 21/22/23/26 测光仅 PNG 图无数表、不入库；GCN 18244 仅 Sep 6 一点（已入库）。ADS/SciX 检索通道受限（无 API token，见 audit/unverified.tsv search-limited 行），以 arXiv API（abs:150818A，0 命中、无专文）+ 通用 Web 检索替代，不据此断言无文献。去重：确证 GCN↔Dainotti 同测量转引 5 对，保留 GCN 原行、Dainotti 版置 discard=y；GCN18171 重复 Ic 行 1 行删除（94→93 行）。",
   "sub_tag": [
     "lgrb",
-    "SN-spec"
+    "SN-spec",
+    "Ic-BL"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -85,7 +89,12 @@
         "v": 0.252
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [
     {
