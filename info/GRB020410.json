@@ -1,26 +1,39 @@
 {
   "transient_id": "GRB020410",
-  "alias": [],
-  "ra": 331.76667,
-  "dec": -83.81667,
+  "alias": [
+    "GRB 020410",
+    "GRB020410",
+    "GB020410",
+    "1SAX J2206.4-8349"
+  ],
+  "ra": 331.634083,
+  "dec": -83.824392,
   "T0": "2002-04-10T10:41:20Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 1349: BeppoSAX WFC2 trigger 2002-04-10 10:41:20 UT; external/heasarc_grbcat trigger_time=2002-04-10T10:41:20.000Z (ECT) 同值; 仓内目录均无亚秒值，按通告原值保留",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": null,
+  "Trigger_Instrument": "BeppoSAX/WFC",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 0.2,
+  "pos_ref": "Levan+2005 (DOI 10.1086/428657) S2.1: UCAC astrometry of the OT, RA=22:06:32.18s Dec=-83:49:27.81 (J2000.0), accuracy ~0.2arcsec",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 GRBSNWebtool 测光数据导入新建（坐标来自 mpe_greiner）",
-  "sub_tag": [],
+  "comment": "建库：由 GRBSNWebtool 测光数据导入新建（坐标来自 mpe_greiner）【原 comment】。\n定位链（S3.1 优先级）：WFC 2' 误差圈（GCN 1349：RA=331.768, Dec=-83.821）→ 旧库值 ra=331.76667, dec=-83.81667（mpe_greiner 目录快照，2' 级，留作备查）→ BeppoSAX-NFI 精化 20\"（90%，GCN 1374/Nicastro+2004 S4：RA=22:06:25.8s, Dec=-83:49:27，编目 1SAX J2206.4-8349）→ GCN 1453 HST 快报 OT 位（RA=22:06:31.87s, Dec=-83:49:28.3，HST 头部天体测量 ~0.5\"）→ 采纳 Levan+2005 S2.1 UCAC 天体测量最终发表值 RA=22:06:32.18s, Dec=-83:49:27.81（J2000.0，ACS F606W/F814W 两影像均值，accuracy ~0.2\"，距 NFI 误差圈中心 ~10\"）。来源只称 accuracy ~0.2\"、未标注置信水平→pos_error_confidence 留空（S3.9）。\nT0 备查：Nicastro+2004 S2/S3.1 的 T0=2002-04-10 10:39:40 UT 为 WFC 慢上升指数拟合外推至零计数水平定义的 burst onset（原文自述 somewhat arbitrary、前移 1 min 结果不变），非触发时刻；触发时刻以 GCN 1349 的 10:41:20 UT 为准（GCN 1374 的 NFI 间距 20.2 h 与之自洽）；heasarc_grbcat 同值；无亚秒目录值。全表 14 行 mjd=T0+time 已核自洽（本 PR 未改 T0，无 keV X 射线行，check_t0_timebase 不适用）。\n别名出处：「GRB 020410」为 GCN 1349 原文用名（subject/eventId）；「GRB020410」为 GCN 1350 原文用名（subject）；「GB020410」为 GCN 1358 原文用名（BeppoSAX TOO 目标名）；「1SAX J2206.4-8349」为 Nicastro+2004 S4 X 射线余辉编目名。\n持续时长/分类：2-28 keV 持续 Td>~1300 s、重构光变 ~1550 s（Nicastro+2004 VoR S3.1，摘要约 1600 s）；19-300 keV 持续 600 s（Levan+2005 VoR S2）；t90=1800 s（external/rssgrbag，Chandra & Frail 2012 目录快照，无误差；按目录 t90 判 lgrb）。分类随来源有争议：GCN 1374 曾假设 XRF/anomalous GRB；Nicastro+2004 S1 称处于 genuine GRBs 软端、勉强够 X-ray rich，其 S6 又明言不能归为 X-ray rich；Levan+2005 S2 按 log(SX/S)=-0.28 归入 X-ray-rich GRB 类——XRR 判定两文互斥；tags.json 已有 XRF/XRR 两个 sub 词条，仍按来源冲突保守规则 sub_tag 暂仅按长暴判 lgrb，待维护者裁定（PR 待决②）。\n物理量备查：Konus-Wind 未触发（waiting mode）离线分析：G1/G2/G3=19.5-75/75-330/330-1270 keV（2.944 s 分辨），15-1000 keV fluence 2.8e-5 erg/cm2（1550 s）、peak 1.0e-7 erg/cm2/s；50-300 keV fluence ~1.3e-5；2-10 keV fluence (5.7±0.5)e-6；2-28 keV (1.1±0.1)e-5（Nicastro+2004 S3.1/S3.2）。Levan+2005 S2 另给：19-300 keV 持续 600 s、19-1270 keV fluence 1.3e-5、peak 8e-8 erg/cm2/s、谱 Γ=-1.9（两文数字不一致，各带出处并列）。X 射线余辉：11 h 外推 (2-10 keV) 7.9e-12 erg/cm2/s（Nicastro+2004 S4.2）；MECS ToO1/ToO2=11 Apr 06:53:21 UT（20.2 h）/12 Apr 16:48:44 UT（54.3 h）。\n红移：无实测值。两个模型估计并列备查：z~=0.5（0.45≤z≤0.6，SN Ib/c 模板光变+颜色拟合，Levan+2005 S3）；z 0.9-1.5（Amati Ep,i-Eiso 关系，Nicastro+2004 S6）——两文互斥，均非实测，不写入 redshift 字段。\n宿主：OT 位置下伏延展源被释读为最可能宿主（V(AB)=27.5±0.2，Levan+2005 S2.2），OT 距其中心 ~0.03\"；其与 0.6\" 外更亮星系（R=24.45±0.21）的成协关系原文明言 unclear——候选宿主未定论，按约不建 host_galaxy。\n射电限值口径差异备查：GCN 1380 原文 8.7 GHz、4σ<200 μJy（2002-04-23 08:00 UT 起）；Nicastro+2004 S2 转引 8.47 GHz 同值；其摘要作 8 GHz<120 μJy。lc 以原始 GCN 1380 为准。\nexternal/rssgrbag（Chandra & Frail 2012）opt_flux_11h<34.3 μJy（R, 11 h）：目录汇编值（ref_codes=37），无法溯源到一手观测（已发表 R 波段观测历元为 ~6.0/6.25 h 与 6.895 d），疑为把 ~6 h 限值换算后挂到 11 h （X 射线外推历元），不入库，仅备查。\n测光检索留证（2026-12-19）：① 仓内 gcn/archive 全文检索「020410」命中 13 篇：相关通告 8 篇（GCN 1349/1350/1355/1358/1366/1374/1380/1453）、他源提及 1 篇（GCN 17357=GRB 150126A 通告，举例超长暴时称本源 GRB 020410A，无本源数据不入库）、子串/日期伪命中 4 篇（1351 以 020410 为观测日期、5804 于 createdOn 时间戳、22378 于触发号 180204109、35669 于 2024 Fermi 触发号 240204102），光学数值 2 篇（1350 限值、1453 快报值均已在库/处置；1355 MOA 序列仅给 DSS-2 限深无数值不入库）、射电 1 篇（1380 在库）、NFI X 射线 3 篇（1358/1366/1374，X 射线不入库）；② external/rssgrbag 命中 1 行（normalized.jsonl 元数据，lightcurve.jsonl 0 行）；③ external/grbsn_webtool SourceData/GRB020410 命中 7 行（Levan Table1 转引），已逐行回 VoR 对账入库；④ OpenAlex 全文检索（2026-12-19）42 命中：一手文献仅 Nicastro+2004 与 Levan+2005，其余为 GCN 索引与样本统计类转引；⑤ arXiv API 元数据检索 2 命中=同两篇；⑥ TNS 不适用（GRB，无 TNS 编号）。两篇一手文献 VoR 均取得并通读（A&A 427,445 Free Access PDF；ApJ 624,880 IOP PDF），未用 arXiv 替代值。lc 14 行来源：GCN 1350/1380/1453 + Nicastro+2004（MOA R~=21 探测、B>21.5、VLT R<24.5、ESO R>25 最早发表）+ Levan+2005 Table1（HST 六历元）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2004A&A...427..445N,\n       author = {{Nicastro}, L. and {in't Zand}, J.~J.~M. and {Amati}, L. and {Golenetskii}, S. and {Castro-Tirado}, A. and {Gorosabel}, J. and {Lazzati}, D. and {Costa}, E. and {De Pasquale}, M. and {Feroci}, M. and {Heise}, J. and {Pian}, E. and {Piro}, L. and {S{\\'a}nchez-Fern{\\'a}ndez}, C. and {Tristram}, P.},\n        title = \"{Multiwavelength study of the very long GRB 020410}\",\n      journal = {\\aap},\n     keywords = {gamma rays: bursts, X-rays: bursts, Astrophysics},\n         year = 2004,\n        month = nov,\n       volume = {427},\n        pages = {445-452},\n          doi = {10.1051/0004-6361:20040516},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0403584},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2004A&A...427..445N},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
