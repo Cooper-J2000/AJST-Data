@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB150323A",
-  "alias": [],
-  "ra": 128.191667,
-  "dec": 45.433333,
-  "T0": "2015-03-23T02:51:22.369000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 150323A",
+    "GRB150323A",
+    "BAT 635887"
+  ],
+  "ra": 128.178,
+  "dec": 45.46464,
+  "T0": "2015-03-23T02:49:14.653860Z",
+  "T0_ref": "external/swift_bat trigger_time=2015-03-23T02:49:14.653860Z（Swift/BAT trigger 635887 触发仪器目录亚秒值）；GCN 17611 原文 02:49:14 UT；XRT 起始 02:51:41.2 UT=触发+146.6 s 互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -14,14 +18,14 @@
   ],
   "pos_error": 1.9,
   "pos_ref": "GCN 17615",
-  "redshift_type": null,
+  "redshift_type": "spec",
   "redshift_ref": "GCN 17616",
-  "comment": null,
+  "comment": "T0 原值 2015-03-23T02:51:22.369Z 为 Konus-Wind 触发时刻（GCN 17640：triggered Konus-Wind at T0=10282.369 s UT (02:51:22.369)；external/konus_wind trigger_time 同值），非触发仪器 Swift/BAT 的触发时刻——bot ETL 触发仪器错取家族（同 GRB190106A 先例）。2026-12-19 审核按触发仪器目录重锚：Swift/BAT trigger 635887=2015-03-23T02:49:14.653860Z（external/swift_bat trigger_time）；GCN 17611 原文 At 02:49:14 UT、XRT 起始 02:51:41.2 UT=触发+146.6 s 互证；δ=T0_new−T0_old=−127.715140 s，lc 全表 mjd 已重算（X 射线 BA 行保 time 重算 mjd：其 time 本以 BAT 触发为纪元）。该 127.7 s 是 Konus 主暴触发相对 BAT 前驱触发的真实间隔（GCN 17628：BAT 双脉冲，弱前驱 ~T0 起即触发、第二主脉冲 ~T+125 s 起 ~T+135 s 峰），非 T0_offset（T0=触发时刻即本源爆发起点）。定位：ra/dec 原值 128.191667/+45.433333 为 BAT onboard 位（GCN 17611、误差 3′）；按 §3.1 优先级换用 GCN 17615 astrometrically corrected XRT 位 128.17800/+45.46464（1.9″ radius、原文标注 90% confidence → pos_error_confidence=90）；光对应体由 P60（GCN 17612：08:32:42.83 +45:27:53.5）与 Konkoly（GCN 17642：08:32:42.69 +45:27:53.6、与 P60 差 <1 px）证认，GCN 级单点天测不取代 XRT enhanced 正式产品。红移 z=0.593：Keck I/LRIS 900 s 谱、Fe II/Mg II/O II/H-beta 多线一致（GCN 17616）→ redshift_type=spec。分类：t90=149.728±9.122 s（15-350 keV，external/swift_bat 目录），按目录 t90 判 lgrb；GCN 17628 给 T90=149.6±8.9 s 一致。Konus-Wind waiting mode 亦探测（GCN 17640：fluence 1.1e-5 erg/cm2、主暴自 ~Konus T0−3 s 起；Epeak=95(-13,+16) keV）。alias：GRB 150323A ← GCN 17611 原文用名（同 external/swift_bat、konus_wind、mpe_greiner 目录 name）；GRB150323A ← GCN 17612 原文用名（「the Swift GRB150323A」）；BAT 635887 ← external/swift_bat name_alt（官方目录名）。测光检索（2026-12-19）：仓内 gcn/archive 全文检索命中本源相关通告 12 篇（17611/17612/17613/17615/17616/17617/17618/17626/17628/17640/17642/17647），其中含光学数值的 7 篇（17611/17612/17613/17617/17626/17642/17647）逐条核对入库；external/rssgrbag（Chandra & Frail 2012 射电表）与 external/grbsn_webtool 均无该源；Dainotti+2024 官方机读数据发布（grbLC GitHub：grblc/data/mag_files/150323A_mag.txt，69 行）与库内 Dainotti 行 1:1 对账一致（11 行仅 band 规范名差异；UVOT 行 system 列在 2026-09-28 官方修订中 AB→Vega，与 GCN 17617 UVOT photometric system 一致）；ADS/SciX API 无凭据（search-limited，未据此下「无文献」结论）——文献侧以可获取渠道核实：Abeysekara+2018（VERITAS，ApJ 857,33、arXiv:1803.01266 全文已核：VHE 99% CL 积分限流 1.6e-7 m-2 s-1 @140 GeV-30 TeV、观测自触发+270 s 起共 170 min；无光学测光表）、Becerra+2023（arXiv:2308.07882 全文已核：Table 3 仅样本属性、无本源测光表）。除上述 GCN 与 Dainotti 目录外未发现其他已发表测光表。本次 lc 处置：157 行 10keV X 射线行仅重算 mjd（保 time，其余列不动）；14 行 GCN 保留行按原文曝光表/中点重锚 time 并补 time_err（另有 GCN 17611 快看取代行弃用前同步重锚 231 s/75 s，改 time 列的 GCN 行共 15 行）；15 行 Dainotti 转引重复 → discard=y；GCN 17611 快看典型上限 19.6 被 GCN 17617 同曝光复处理探测取代 → discard=y；52 行 Nissim（N. Fraija 私享 RATIR）行目录 GalExtCorr=y → Gext_corr=y、派生列清空；KAIT 行 band R→G（原文 clear）；AS-32 行按原文补 time_err=1350 s、mag_system 置空（原文未声明）；保留的目录行 time_err=0.0 一律置空（原文未给曝光；discard=y 转引行按目录原样保留 0.0 留证）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -78,7 +82,12 @@
         "v": 0.289
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
   "articles": [
     {
@@ -89,11 +98,11 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2018ApJ...857...33A"
     },
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {\\mnras},\n       volume = {533},\n       pages = {4023-4043},\n          doi = {10.1093/mnras/stae1484},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D/abstract},\n}",
       "name": "Dainotti+2024",
-      "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution",
+      "url": "https://doi.org/10.1093/mnras/stae1484"
     },
     {
       "bibtex": "@ARTICLE{2019arXiv191209810M,\n       author = {P. Y. Minaev and A. S. Pozanenko},\n       title = {The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method},\n       journal = {arXiv e-prints},\n       year = {2020},\n       doi = {10.1093/mnras/stz3611},\n       eprint = {1912.09810},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract},\n}",
