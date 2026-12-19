@@ -1,22 +1,26 @@
 {
   "transient_id": "GRB080707A",
-  "alias": [],
-  "ra": 32.633333,
-  "dec": 33.15,
-  "T0": "2008-07-07T08:27:53Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 080707",
+    "BAT 316204",
+    "Swift 316204"
+  ],
+  "ra": 32.618333,
+  "dec": 33.109528,
+  "T0": "2008-07-07T08:27:53.685800Z",
+  "T0_ref": "触发仪器 Swift/BAT 官方目录：external/swift_bat 快照 trigger 316204 trigger_time=2008-07-07T08:27:53.685800Z（MET 237112076.608）；GCN 7947 整秒 08:27:53 UT 一致；external/swift_grb 快照同值；external/konus_wind 快照 08:27:53.686Z（差 0.0002 s，备查）。原库整秒 2008-07-07T08:27:53Z 按 §3.2「只差亚秒直接改进 T0」改此。",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 1.23,
+  "redshift": 1.2322,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.5,
-  "pos_ref": "GCN 7951",
-  "redshift_type": null,
-  "redshift_ref": "GCN 7949",
-  "comment": null,
+  "pos_error": 0.8,
+  "pos_ref": "Roming+2017（ApJS 228, 13）表 6 光学对应体位（POS_ERR=0.8、POS_REF=GCN7948：GROND 探测位 02:10:28.40 +33:06:34.3，GCN 7948）",
+  "redshift_type": "spec",
+  "redshift_ref": "Fynbo+2009（ApJS 185, 526，DOI 10.1088/0067-0049/185/2/526）表 sample：GRB 080707 z=1.2322（VLT/FORS1 300V，FeII/MgII 吸收线；GCN 7949 首报 z=1.23）",
+  "comment": "身份：Swift/BAT trigger 316204（GCN 7947 原文 At 08:27:53 UT the Swift Burst Alert Telescope (BAT) triggered and located GRB 080707）。别名：GRB 080707（GCN 7947/7948/7949/7951/7952/7953/7954/7956/7968 原文用名；external/swift_bat、external/konus_wind 快照 name）；BAT 316204（external/swift_bat 快照 name_alt）；Swift 316204（external/swift_grb 快照 name_alt）。gcn/archive 全文检索（2026-12-19）命中 10 篇（7947/7948/7949/7950/7951/7952/7953/7954/7956/7968），无同日异事件混淆。\n\n【T0】bot 原整秒 2008-07-07T08:27:53Z 改触发仪器官方目录亚秒 2008-07-07T08:27:53.685800Z（external/swift_bat 快照 trigger 316204，见 T0_ref），δ=+0.6858 s，不写 T0_offset；lc 全表 time 不动、mjd=T0+time 重算（7 位小数），28 行 X 射线（band=10keV，BA 本以 BAT 触发为历元）同样仅动 mjd、source 恒空（§3.3「保 time、重算 mjd」）。\n\n【定位】bot 原值 32.633333/+33.150000（pos_ref 记 GCN 7951/1.5″）实为 external/mpe_greiner 快照粗位（02h10m32s +33°09′，Error 3′），与 GCN 7951 XRT 精化位（32.61860/33.10983，1.5″，90%）不符，旧值留此备查。改取光学对应体 GROND 位（GCN 7948：02:10:28.40 +33:06:34.3，0.8″），经 Roming+2017（ApJS 228, 13）表 6 作为该暴 best position 出版（RA=32.618332/Dec=33.109528，POS_ERR=0.8、POS_REF=GCN7948；本库取 GCN 7948 六十进制换算 32.618333/33.109528，Roming 表值 32.618332 系 float32 存储尾差）；0.8″ 原文未标注置信水平 → pos_error_confidence 留空（§3.9）。备查：GCN 7951 XRT 32.61860/33.10983（1.5″，90%，原文称距 GROND 位 1.35″）；UKSSDC xrt_live 目录 32.61838/33.10955（1.6″，90%）；UVOT 位 32.61833/33.10950（1.1″，90%，GCN 7953）；BAT 地面位 32.627/33.100（1.8′，90%，GCN 7952）。\n\n【红移】bot 原值 1.23（GCN 7949 VLT/FORS1 首报）改 Fynbo+2009（ApJS 185, 526）出版值 1.2322（spec，FeII/MgII 吸收系统；同文由 Lyα forest 缺失给 z<2.2 上限）；external/swift_grb、konus_wind、uvot_grb 快照 1.2322 一致。\n\n【分类】lgrb 按 Swift/BAT 目录 t90=30.164±2.400 s（15–350 keV，external/swift_bat 快照，按目录 t90 判 lgrb）；GCN 7952 快报 T90=27.1±1.1 s 并列备查。\n\n【测光（2026-12-19，Rusty-Harpoon@Zcode(A)，PR #2043）】① UVOT：GCN 7947 white 找图（100 s、T+79 s 起）3σ 上限 18.5 → time 改曝光中点 129 s、time_err=50 s；GCN 7953 coadd 表 8 条按窗口中点 (T_start+T_stop)/2 重锚（bot 原 2767/3007/5527/8527/11767 s 错锚已改；窗口 80–5469/186–5880/5477–5676/616–16449/11355–12221/3971–18004/640–17362/591–22234 s），u/b/uvm2 上限 3 行由 Dainotti MRT 转引回改出处 GCN7953，uvw2 转引行与 GCN 原发行同测重复已删；UVOT 行 mag_system=Vega（Roming+2017 表 5 MAG in the UVOT system；UVOT Vega 定标惯例 Poole+2008/Breeveld+2011）。② Roming+2017（ApJS 228, 13）NOC 6 行经 MAST HLSP noc-db FITS 逐值核对一致（2026-12-19 下载）；v 2 行 SCALE_FACT=1.0 保留，white×2＋uvw1×2 共 4 行 FILTER≠NORM_TO（均归一至 V）且 SCALE_FACT=0.13553962/4.6913676≠1.0，系归一化伪星等 → discard=y（grblc MRT flag 仅标 626.82 s 一行，NOC 库实况 4 行；noc-db 伪星等系统性问题已在 PR 说明提出）；time_err=NOC TSTART/TSTOP 窗口半宽（TIME 为 M08 曝光加权中点照录）。③ GROND：GCN 7948 四行 time 改中点 5664 s（10:00 UT 起＋4.4 min 有效曝光/2，dither wall-clock 不可恢复、约定口径）、time_err=132 s，USNO-B1 定标 → mag_system Vega 清空留空（§3.3 原文未声明系统）、出处回改 GCN7948、派生消光列清空待重算；GCN 7954 三行 time 改中点 92317 s（09:54 UT Jul 8 起＋25 min 有效曝光/2=750 s）、time_err=750 s、telescope 补 MPG-ESO(2.2m)（2026-12-19 复查改值，一审误取曝光的 1/4）；Dainotti MRT 的 7954 三行 time=86040 s 系 GCN 7954 正文「delta g'~1.7 mag within 23.9 hr」双历元间隔被误当触发相对时（观测历元 25.4 hr），已删重留 GCN 原发行；Greiner+2024（A&A 691, A158）allgrbs 日志有本暴（07-07 09:59:54 起、Δt=5521 s、detected、ref 7948）但 Tab.1 未收本暴 → 无新增 GROND 数据。④ VLT/FORS1：GCN 7949 R~19.6（2008 Jul 7.385 UT=47 min，USNO-B1 定标）保留并补 time_err=43.2 s；Fynbo+2009 表 sample Mag_acq≈19.6（Δt=1.1 hr 光谱 acquisition 图）与 Zafar+2011（A&A 532, A143）表 1 同测出版 R=19.60±0.04（ESO 零点定标、Δt=1.10 hr）→ 新增 1 行（time=3960 s）；GCN 7949 行（47 min）与 acquisition 行（1.1 hr）是否同帧原文无法裁定，两行都保留互注（默认动作表）。⑤ 新增 GCN 7968 CrAO Zeiss-1000 R=21.22±0.25（Jul 8 00:00:26–00:49:43 UT 窗口、16×180 s，中点=T0+0.6647 d，USNOB1.0 星 1231-0038095 定标）。⑥ 消光：GCN 7947/7948/7953 原文明言未做银消改正（E(B-V)=0.10）→ n；GCN 7949/7954/7968、Zafar2011、Roming2017 全文检索无改正声明 → n。⑦ X 射线 28 行（band=10keV）未审核未去重，仅随 T0 重算 mjd。检索留证：仓内 gcn/archive 46,198 篇命中 10 篇；external/rssgrbag、external/grbsn_webtool 无本源记录；ADS/SciX 无凭据（HTTP 401，已登记 audit/unverified.tsv），改 web 检索＋arXiv/VoR 源实读（Roming+2017 IOP PDF、Fynbo+2009/Zafar+2011/Greiner+2024/Krühler+2011 arXiv 源——末两篇无本暴数据）。",
   "sub_tag": [
     "lgrb"
   ],
@@ -79,7 +83,12 @@
         "v": 13.52645739910314
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
   "articles": [
     {
@@ -95,6 +104,27 @@
       "source": "bot",
       "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
       "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+    },
+    {
+      "name": "Fynbo+2009",
+      "url": "https://doi.org/10.1088/0067-0049/185/2/526",
+      "title": "Low-Resolution Spectroscopy of Gamma-Ray Burst Optical Afterglows: Biases in the Swift Sample (ApJS 185, 526)",
+      "bibtex": "@ARTICLE{2009ApJS..185..526F,\n       author = {J. P. U. Fynbo and P. Jakobsson and J. X. Prochaska and D. Malesani and C. Ledoux and A. de Ugarte Postigo and others},\n       title = {Low-Resolution Spectroscopy of Gamma-Ray Burst Optical Afterglows: Biases in the Swift Sample},\n       journal = {The Astrophysical Journal Supplement Series},\n       year = {2009},\n       volume = {185},\n       pages = {526},\n       doi = {10.1088/0067-0049/185/2/526},\n       eprint = {0907.3449},\n       archivePrefix = {arXiv},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution (ApJS 228, 13)",
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {P. W. A. Roming and T. S. Koch and S. R. Oates and B. L. Porterfield and A. J. Bayless and A. A. Breeveld and others},\n       title = {A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution},\n       journal = {The Astrophysical Journal Supplement Series},\n       year = {2017},\n       volume = {228},\n       pages = {13},\n       doi = {10.3847/1538-4365/228/2/13},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Zafar+2011",
+      "url": "https://doi.org/10.1051/0004-6361/201116663",
+      "title": "The extinction curves of star-forming regions from z = 0.1 to 6.7 using GRB afterglow spectroscopy (A&A 532, A143)",
+      "bibtex": "@ARTICLE{2011A%26A...532A.143Z,\n       author = {T. Zafar and D. Watson and J. P. U. Fynbo and D. Malesani and P. Jakobsson and A. de Ugarte Postigo},\n       title = {The extinction curves of star-forming regions from z = 0.1 to 6.7 using GRB afterglow spectroscopy},\n       journal = {Astronomy \\& Astrophysics},\n       year = {2011},\n       volume = {532},\n       pages = {A143},\n       doi = {10.1051/0004-6361/201116663},\n       eprint = {1102.1469},\n       archivePrefix = {arXiv},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
