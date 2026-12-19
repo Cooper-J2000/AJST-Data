@@ -1,27 +1,31 @@
 {
   "transient_id": "GRB161014A",
-  "alias": [],
-  "ra": 332.629167,
-  "dec": 7.483333,
-  "T0": "2016-10-14T12:31:15.910000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 161014.522",
+    "bn161014522",
+    "BAT 717500"
+  ],
+  "ra": 332.6476,
+  "dec": 7.46873,
+  "T0": "2016-10-14T12:31:22.705760Z",
+  "T0_ref": "Swift/BAT 触发（GCN 20035：At 12:31:22 UT，trigger=717500）；亚秒取触发仪器官方目录 external/swift_bat trigger_time=2016-10-14T12:31:22.705760Z（swiftgrbba 快照 12:31:22.000 互证）；旧值 2016-10-14T12:31:15.910000Z 为 Fermi/GBM 触发锚（GCN 20051 原文 12:31:15.91 UT；FERMIGBRST 目录 12:31:15.914Z，早于 BAT 6.791760 s；bot 旧锚 15.910000 与新 T0 差 6.795760 s，即 mjd 整体平移量），作备查",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "Trigger_Instrument": "Swift/BAT+Fermi/GBM",
   "redshift": 2.823,
   "tag": [
     "grb"
   ],
   "pos_error": 1.4,
   "pos_ref": "GCN 20050",
-  "redshift_type": null,
+  "redshift_type": "spec",
   "redshift_ref": "GCN 20043",
-  "comment": null,
+  "comment": "【2026-12-19 审核 Rusty-Harpoon@Zcode(A)，claim PR #2047】\n身份：GRB 161014A = Swift/BAT trigger 717500（GCN 20035，At 12:31:22 UT）= Fermi/GBM trigger 498141079/161014522（GCN 20051，At 12:31:15.91 UT）= Konus-Wind T0=45088.321 s UT（12:31:28.321，GCN 20059）；redshift z=2.823（GTC/OSIRIS GCN 20043；VLT/X-shooter 确认 GCN 20061；Selsing+2019 附录 C.116）。\nT0：旧值 2016-10-14T12:31:15.910000Z（bot 取 GBM 通告 2 位小数锚）备查 → 新值取触发仪器 Swift/BAT 官方目录值 2016-10-14T12:31:22.705760Z（external/swift_bat trigger_time，GCN 20035 整秒一致；swiftgrbba 快照 12:31:22.000 互证）；双触发矛盾按「有 Swift 取 Swift」及 BA 行源既定约定（同 GRB130427A/GRB190106A/GRB210731A）改锚 BAT。备查：GBM 目录（FERMIGBRST）trigger_time=2016-10-14T12:31:15.914Z，早于 BAT 触发 6.791760 s；Konus-Wind 晚 5.615240 s；BAT refined 光变自 T−10 s 起（GCN 20049）——真实爆发起点早于 BAT 自动触发，但三值为各仪器自动触发时刻、非起点声明，故不设 T0_offset。lc 全表 mjd=T0+time 已程序化重推（46 行 BA 10keV 保 time、重算 mjd，修复 bot 把 BAT 历元 time 误按 GBM 锚换算的 6.795760 s 绝对时刻系统差；optical 行按各 GCN 原文 MID-UT/窗口重算，逐行 comment 注明，见 pr_body）。\n定位：旧值 ra=332.629167, dec=7.483333（mpe_greiner 目录 BAT 星上位 22h10m31s +07°29′；原 pos_ref 记 GCN 20050 与值不符，系错误挂接）留此备查；新值取 XRT enhanced：ra=332.64760, dec=7.46873，pos_error=1.4″（radius，90%，GCN 20050；GCN 20040 初版 1.7″ 被其取代）。光学对应体位置备查（无已发表文献天测位置，均低于 XRT 优先级认定故未采用）：Swift/UVOT 332.64775, +7.46869 ±0.9″(90%)（GCN 20045）、MITSuME 22:10:35.47 +07:28:07.6 ±~0.4″（GCN 20036，未标注信水平）、LCOGT-FTS 22:10:35.47 +07:28:07.3 ±1″（GCN 20037）；external/minaev2020、guidorzi2025 快照亦以 332.64758/+7.46878 关联本源。\n红移：z=2.823，spec（GCN 20043 GTC；GCN 20061 X-shooter、Selsing+2019 确认）。\n分类：lgrb——t90=36.6087±1.49274 s（FERMIGBRST，50-300 keV，按目录 t90 判 lgrb）；备查 BAT refined T90=18.3±2.8 s（15-350 keV，GCN 20049）、swift_bat 目录 23.0±4.5 s；Konus GCN 20059 原文 The long GRB 161014A；Minaev+2020 型 II（params.grb_type）。\nalias：GRB 161014.522、bn161014522 为 FERMIGBRST 目录 name_alt（external/fermi_gbm，trigger_time=2016-10-14T12:31:15.914Z）；BAT 717500 为 swift_bat 目录 name_alt（trigger 717500）；GRB 161014A 为 GCN 20035/20051 原文用名；GBM 触发号 498141079 / 161014522 见 GCN 20051 原文。\nparams 勘误上报（只读未改）：eiso（info 2.6e55±[8e54,7e54]）与 lp_iso（info 6.5e55±[3.1e55,2.1e55]）较 external/liang2023 快照原值（eiso 2.6e52±[8e51,7e51]、lp_iso 6.5e52±[3.1e52,2.1e52]）整体放大 1000 倍，疑 ETL 量纲转写错误，请维护者核改；其余 params 与 external 各快照一致（epeak_obs=169.72057±12.784927 keV 为 FERMIGBRST CPL，注意与 liang2023 epeak=137±[26,22] keV 为不同来源值并列）。\n测光检索（2026-12-19）：仓内 gcn/archive 命中 24 篇（20035-20066、20115、20160、20167，逐篇读取），其中 14 篇含光学/射电测光数值（对应 11 台设备/数据块），全部已入库或已在库；新增 1 行——Selsing+2019（XS-GRB，A&A 623, A92，VoR LJMU 镜像 42 页已核）表 A.1 Magacq=21.4（原文注明 approximate magnitude、未给误差 → err 留空；VoR 表 3 的 21.4±0.3 是氢柱密度 log NHI/cm⁻²，勿混同）@Δt=11.6 h（X-shooter acquisition 获取图像，原文未声明滤光片/星等系统 → band=G、mag_system 留空；GCN 20061 仅光谱无数值，本点为文献独有）；external/rssgrbag、external/grbsn_webtool 无该源记录；swift.ac.uk（BA 官方产品复验）与 aanda.org（DataDome）本机不可达，已登记 audit/unverified.tsv；GCN 20058 仅链接口光变 png（读图禁令，不取值）；Chen et al. 2016（GROND）未获全文，不影响本库数值。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -88,7 +92,12 @@
         "v": 0.358
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
   "articles": [
     {
@@ -118,6 +127,13 @@
       "source": "bot",
       "title": "Revisiting the Spectral-Energy Correlations of GRBs with {\\it Fermi} Data I: Model-wise Properties",
       "url": "https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2019A%26A...623A..92S,\n       author = {J. Selsing and D. Malesani and J. P. U. Fynbo and T. Kr{\\\"u}hler and A. de Ugarte Postigo and others},\n       title = {The X-shooter GRB afterglow legacy sample (XS-GRB)},\n       journal = {A\\&A},\n       year = {2019},\n       volume = {623},\n       pages = {A92},\n       doi = {10.1051/0004-6361/201832835},\n       eprint = {1802.07727},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019A%26A...623A..92S/abstract},\n}",
+      "name": "Selsing+2019",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The X-shooter GRB afterglow legacy sample (XS-GRB)",
+      "url": "https://doi.org/10.1051/0004-6361/201832835"
     }
   ],
   "host_galaxy": null
