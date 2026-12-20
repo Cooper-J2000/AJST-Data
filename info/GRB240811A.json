@@ -1,33 +1,46 @@
 {
   "transient_id": "GRB240811A",
-  "alias": [],
-  "ra": 226.36218,
-  "dec": 28.89573,
-  "T0": "2024-08-11T16:56:20Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 240811A",
+    "BAT 1248132"
+  ],
+  "ra": 226.36231,
+  "dec": 28.89615,
+  "T0": "2024-08-11T14:07:33.195260Z",
+  "T0_ref": "Swift/BAT trigger 1248132（GCN 37136 原文 'At 14:07:33 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 240811A'，整秒）；亚秒按 §3.2 照录触发仪器目录值：external/swift_bat 快照 trigger_time=2024-08-11T14:07:33.195260Z（trigger 1248132）；Konus-Wind GCN 37173 T0(BAT)=14:07:33.190 UT 互证；旧整秒值 2024-08-11T16:56:20Z 为 MASTER 指向时刻（GCN 37137），已改判（δ=-10126.804740 s）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/XRT",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.9,
-  "pos_ref": "GCN 37136",
+  "pos_error": 2.4,
+  "pos_ref": "GCN 37141",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "审核 2026-12-20，Rusty-Harpoon@Zcode(A)，claim PR #2219。身份：Swift/BAT 触发（trigger 1248132，GCN 37136 原文 'At 14:07:33 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 240811A (trigger=1248132)'）；Fermi GBM trigger 745050426/240811269 已被官方判定非 GRB（GCN 37135），MASTER GCN 37138 所查 Fermi GRB240811.35（trigger 745057312，13h41m +18d22m）为另一事件，均非本源、不入 alias。T0 改判：旧值 2024-08-11T16:56:20Z 实为 MASTER-SAAO 指向开始时刻（GCN 37137 原文 '10112 sec after notice time and 10127 sec after trigger time at 2024-08-11 16:56:20 UT'，由 16:56:20 减 10127 s 反算触发=14:07:33 UT，与 GCN 37136 一致；bot t0_basis=meta_trigger 误锚），原 extra_data.t0_basis='meta_trigger'、t0_note='t0 为 meta trigger-time（真实触发时刻）' 已删，原值留此备查；按 §3.2 亚秒照录触发仪器目录值 T0=2024-08-11T14:07:33.195260Z（external/swift_bat 快照 trigger 1248132 的 trigger_time 全值；GCN 37136 整秒 14:07:33 UT、Konus-Wind GCN 37173 'T0 = T0(BAT) = 14:07:33.190 UT' 及 Konus LEA 页 T0(BAT)=50853.190 s UT（当日秒）互证，亚秒差 0.005 s）；新旧 T0 差 δ=-10126.804740 s；lc 全表 11 行保 mjd 平移 time（本源无 band 含 keV 的 X 射线行）。Trigger_Instrument 旧值 'Swift/XRT' 与触发事实不符（XRT 为后随仪器），改为 Swift/BAT。定位改判：旧 ra/dec=226.36218/28.89573、pos_error=1.9″（GCN 37136 快报 XRT enhanced，radius 90% containment）→ 现取 GCN 37141 Enhanced Swift-XRT position 原文 226.36231/+28.89615（2.4 arcsec, radius, 90% confidence），pos_error_confidence=90；备查：BAT 地面位 226.328/+28.884（1.8′, 90%，GCN 37155）、external/swift_xrt_live 快照 canonical 位 226.3621/+28.89597（2.1″）与 GCN 37141 相距约 0.9″；全部 GCN 与文献均无光学/NIR 对应体探测（UVOT GCN 37147、LCOGT GCN 37142、MASTER GCN 37137、Mephisto GCN 37140、Bassano GCN 37150 皆非探测），按 §3.1 取 XRT enhanced 终值。alias 新增 'GRB 240811A'（GCN 37136 原文用名）与 'BAT 1248132'（external/swift_bat 快照 name_alt/Trig_ID，注明目录名）。sub_tag=lgrb 判据：Swift/BAT 目录 t90=62.912±4.674 s（15-350 keV，external/swift_bat 快照）与 GCN 37155 t90=66.32±5.22 s（15-350 keV）并列，均远大于 2 s，Konus-Wind GCN 37173 亦定性 'The long-duration GRB 240811A'，按目录 t90 判 lgrb。红移：无实测红移；Zhou+2026（ApJL 1004, DOI 10.3847/2041-8213/ae7329）Table 1 列 240811A* z=1.63，按其 §2.3 与表注（带 * = Amati 关系 MCMC 估计 pseudo-redshift 后验中位数，原文 'GRBs with redshifts determined through this method are marked with an asterisk (*) in Table 1'），非实测，不入 redshift 字段仅备查；同表 T90=66.32 s、γ=1.99、F0=0.90±0.15 ×10^-11 erg cm^-2 s^-1、tb=22.84±4.30 ×10^3 s、P0=5.54±0.15 ms、Bp=2.40±0.16 ×10^15 G（ηx=0.5 假设）为衍生量，仅备查不参与判定（§3.9）。测光检索留证（2026-12-20）：仓内 gcn/archive 46,198 篇全文检索（'240811'/'1248132' 双路）命中 12 篇（37135/37136/37137/37138/37140/37141/37142/37147/37149/37150/37155/37173，全部核读），其中含光学限量 5 篇（37137/37140/37142/37147/37150）；external/rssgrbag 0、external/grbsn_webtool 0、external/uvot_grb 0、external/heasarc_grbcat 与 konus_wind 与 fermi_gbm 快照 0；GCN 站 10 篇逐条可达核验（2026-12-20）；arXiv API 元数据检索 '240811A' 0 命中；Crossref 题录检索无本源文献；SciX/ADS API 无凭据实测 HTTP 401（已登记 audit/unverified.tsv source_id=* search-limited，不据此断言无文献）；WebSearch 补充检索命中唯一研究论文 Zhou+2026（ApJL，无本源测光表，仅样本参数表）；TNS 未查（本源为 GRB、无 AT/SN/CV 命名，按契约 TNS 仅适用于该类源）。入库：UVOT GCN 37147 源位置测光上限 9 行（有明确时间锚点）+ LCOGT GCN 37142 既有 2 行修 T0 锚、补 time_err/mag_system，共 11 行（原 2 行 → 新 11 行）。按 2026-12-20 维护者裁定（宽视场误差框扫描上限/指向中心极限/区域平均极限/典型深度上限不入 lc）撤回口径与行数留证：MASTER GCN 37137 指向误差盒帧限量 1 行（C>16.7，Tmid-T0=10218 s，Expt 180 s）、Mephisto GCN 37140 初始帧中心限量 6 行（v>21.07/r>20.96/z>19.98 @14:55 UTC、u>21.03/g>20.97/i>20.86 @15:08 UTC，Mag(AB)）、Bassano GCN 37150 共加像帧限量 1 行（Vlim=21，T0+5.56-6.47 h，150x20 s 共加）、GCN 37136 UVOT 典型深度表述 2 处（typical 3-sigma ~19.6 mag、on-board source list complete ~18 mag）——以上 8 行 + 2 处表述一律不入 lc、不入 unverified.tsv（维护者已定论），仅此处留证。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Zhou+2026",
+      "url": "https://doi.org/10.3847/2041-8213/ae7329",
+      "title": "Magnetar-powered Long Gamma-Ray Bursts and Connection to Superluminous Supernovae and Fast Radio Bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
