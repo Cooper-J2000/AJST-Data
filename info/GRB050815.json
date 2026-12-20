@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB050815",
-  "alias": [],
-  "ra": 293.5964050292969,
-  "dec": 9.146499633789062,
-  "T0": "2005-08-15T17:25:18Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 050815",
+    "Swift 150532",
+    "BAT 150532"
+  ],
+  "ra": 293.596445833,
+  "dec": 9.146519444,
+  "T0": "2005-08-15T17:25:18.723840Z",
+  "T0_ref": "external/swift_bat（Lien+2016 Swift/BAT refined catalog，trigger 150532，MET 145819518.400）trigger_time=2005-08-15T17:25:18.723840Z；external/swift_grb 同值；GCN 3811 整秒 17:25:19 UT 自洽",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -13,14 +17,39 @@
     "grb"
   ],
   "pos_error": 0.5,
-  "pos_ref": "SGA (UVOTGRB)",
+  "pos_ref": "GCN 3817（Schady et al. 2005）UVOT 光学对应体 19:34:23.147 +09:08:47.47，误差 0.5″；noc-db POS_REF=SGA 为同一位（swift_grb 目录 293.596446/9.14652）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)",
+  "comment": "【2026-12-20 审核 Rusty-Harpoon@Zcode(A)，claim PR #2170】\n身份：GRB050815 = Swift/BAT trigger 150532（GCN 3811：17:25:19 UT 触发；external/swift_bat 与 external/swift_grb 目录同 trigger_time=2005-08-15T17:25:18.723840Z）；XRT 定位其后随（GCN 3812/3816），UVOT 检出衰减光学对应体（GCN 3817）。\nT0：旧值 2005-08-15T17:25:18Z（bot 整秒）备查；新值=触发仪器官方目录亚秒值 2005-08-15T17:25:18.723840Z（§3.2，2026-12-06 裁定）。互证：GCN 3811 整秒 17:25:19 UT（四舍五入自洽）；ROTSE GCN 3813 首帧 17:25:54.2 UT=burst+35.5 s 反推 17:25:18.7；UVOT noc-db 首窗 TSTART+新 T0=17:26:25.48 UT 与 GCN 3811/3817 的 UVOT 起始 17:26:25.5/25.6 一致。\n时间轴：全表 58 行 mjd=T0+time 重算（δ=+0.723840 s，§3.8 路径②保 time、重算 mjd）：38 行 noc-db TIME 与 14 行 BA 10keV time 本即 BAT 触发历元；6 行 GCN 光学/射电行按各自绝对 UT 锚重算 time（ROTSE 3 行与 GCN 3811 行原把曝光起点误作中点，已改窗口中点+半窗宽 time_err），行数行序不变；X 射线行只动 mjd、source 恒空。\n定位：旧值 ra=293.5964050292969、dec=9.146499633789062（noc-db SGA 位 float32 残渣，pos_error=0.5″）备查；新值=GCN 3817 UVOT 光学对应体天测位 19:34:23.147 +09:08:47.47 J2000（=293.596445833/9.146519444，误差 0.5″；external/swift_grb 目录 293.596446/9.14652 为同位四舍五入值）。GCN 3817 未声明置信水平→pos_error_confidence 留空。备查：XRT enhanced 293.59575/9.14674（Err90=1.7″，external/swift_xrt_live）；BAT refined 293.586/9.139166（2.02′，external/swift_bat）。\n分类：sub_tag 留空待决（§3.9 来源冲突）：Sakamoto+2008（ApJ 679,570）分类 XRR；Bi+2018（ApJ 866,97）明文改判 XRF；GCN 3814 判「duration>2 s、软谱、非 short-hard」；t90=2.992±0.615 s（15–350 keV，external/swift_bat）/2.38 s（15–150 keV，external/swift_grb）/2.8±1 s（GCN 3814）。\nalias：「GRB 050815」←GCN 3813/3822 标题原文用名（swift_bat/swift_grb/uvot_grb 目录 name）；「Swift 150532」←external/swift_grb name_alt（GCN 3813 原文「Swift trigger 150532」）；「BAT 150532」←external/swift_bat name_alt（GCN 3811/3814 原文 trigger=150532）。\n测光检索（2026-12-20）：仓内 gcn/archive 命中 8 篇（3811/3812/3813/3814/3816/3817/3822/3862；光学/射电限量 6 条已在库、本轮逐行修正）；external/rssgrbag 有条目（radio_ag_flag=N，无射电数据行）；external/grbsn_webtool 无该事件；MAST HLSP noc-db FITS（MD5 484c9d35b83165eccd8240c32592e065）38 行 NOC 叠加测光与 lc 38/38 逐行对账一致；web 检索命中 Sakamoto+2008/Bi+2018/Goad+2007/Evans+2008/O'Brien+2006 等样本论文，无专用单源论文，无新增可用测光表。ADS/SciX API 无凭据，audit/unverified.tsv 登记 source_id=*、status=search-limited（不据此下「无文献」结论）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
+  },
+  "articles": [
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Sakamoto+2008",
+      "url": "https://doi.org/10.1086/586884",
+      "title": "Global Properties of X-Ray Flashes and X-Ray-Rich Gamma-Ray Bursts Observed by Swift",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Bi+2018",
+      "url": "https://doi.org/10.3847/1538-4357/aadcf8",
+      "title": "Statistical Study of the Swift X-Ray Flash and X-Ray Rich Gamma-Ray Bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
