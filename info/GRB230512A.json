@@ -1,30 +1,43 @@
 {
   "transient_id": "GRB230512A",
-  "alias": [],
+  "alias": [
+    "GRB 230512A",
+    "GRB230512269",
+    "GRB 230512.269",
+    "bn230512269",
+    "GRB230512.27"
+  ],
   "ra": 295.4,
   "dec": 38.4,
-  "T0": "2023-05-12T00:00:00Z",
-  "T0_ref": null,
+  "T0": "2023-05-12T06:27:45.413Z",
+  "T0_ref": "FERMIGBRST（external/fermi_gbm 快照）trigger_time=2023-05-12T06:27:45.413Z（trigger 705565670 / bn230512269 / GRB 230512.269）；GCN 33785 通告给整秒 06:27:45.00 UT、GCN 33780（LAT）记 06:27:45.41，与目录亚秒值仅差 <0.5 s",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/LAT",
+  "Trigger_Instrument": "Fermi/GBM",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 33780",
+  "pos_error": 1080.0,
+  "pos_ref": "GCN 33780（Fermi-LAT on-ground：RA,Dec = 295.4, 38.4，error radius 0.3 deg，90% containment, statistical error only）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-20，PR #2176）。【身份】Fermi/GBM 触发（GCN 33778/33785：trigger 705565670 / 230512269，「At 06:27:45.00 UT on 12 May 2023, the Fermi Gamma-Ray Burst Monitor (GBM) triggered and located GRB 230512A」），Fermi/LAT 同时探测（GCN 33780）、AstroSat CZTI（GCN 33779）、GRBAlpha（GCN 33795）、Konus-Wind/Swift-BAT IPN（GCN 33802/33808）；external/fermi_gbm（FERMIGBRST）快照同源（trigger_time 2023-05-12T06:27:45.413Z）。Trigger_Instrument 原记 Fermi/LAT，按触发事实改为 Fermi/GBM（LAT 为同星探测，非自主触发）。【T0】原值 2023-05-12T00:00:00Z（t0_basis=meta_trigger）为占位 midnight 锚、非触发时刻；按触发仪器 GBM 官方目录 FERMIGBRST 亚秒 trigger_time 直接改进 T0=2023-05-12T06:27:45.413Z（§3.2 亚秒裁定；与 GCN 通告整秒仅差 0.413 s，<1 s，不写 T0_offset）；lc 全表按绝对时刻平移 δ=+23265.413 s 重算 time/mjd，行数行序不变。【定位】ra/dec=295.4/38.4 保持 GCN 33780 Fermi-LAT on-ground 位（0.3 deg，90% containment，statistical only），pos_error=1080″/pos_error_confidence=90 按 GCN 原文口径补填；GBM 地面位（RA 277.62 Dec +53.87，1° 统计误差，GCN 33778）劣于此，留作备查；无已发表光学对应体（Kitab 候选被 GCN 33808 改进 IPN 误差盒排除；Swift-XRT tiled 巡天 9 个未编目源无一显示变暗、余辉身份未能确立，GCN 33789），故定位不升格；GCN 33802→33808 改进 IPN 3σ 盒（中心 295.623 +38.267，面积 15 平方角分，四边形）无法以圆形 pos_error 表达，留此备查。【分类】短暴分类冲突：GCN 33778（GBM 团队）称 Short Bright GRB，ZTF/GIT/Kitab 通告均称 short；而 FERMIGBRST 目录 t90=2.624±0.090 s（50–300 keV，>2 s）；AstroSat CZTI T90=2.44(+0.17/−0.13) s（GCN 33779）、GRBAlpha T90≈4 s（GCN 33795）——目录 t90 与通告分类矛盾，按 §3.9 sub_tag 的 lgrb/sgrb 留空待决（PR 待决①）；LAT 有探测（GCN 33780：0–300 s，100 MeV–1 GeV 光子流量 (1.0±0.3)E-05 ph/cm2/s，最高 1.7 GeV 光子 @T0+84 s）→ sub_tag 记 Fermi-LAT。【alias】GRB 230512A＝GCN 主题行用名（GCN 33778–33808 各篇标题）；GRB230512269 / GRB 230512.269 / bn230512269＝FERMIGBRST 目录 name_alt 及 GCN 33785 原文「trigger 705565670/230512269」写法；GRB230512.27＝GCN 33792 MASTER 原文用名「Fermi GRB230512.27」。【测光】lc 16 行全部 discard=y：GCN 33784/33786 的 6 行实为 ZTF 候选体 ZTF23aajfoed（AT 2023ibn）与 ZTF23aajfilx（AT 2023ibo）的测光（GCN 33784 自注 likely unrelated、位于 LAT 定位外）；GCN 33796–33800 的 10 行为 XRT source 5/Kitab 候选位置的探测与上限，该候选被 GCN 33808 IPN 盒排除（且 NEXT @0.537 d 3σ>20.7 早于并深于 Kitab 探测 19.43±0.25 @0.576 d）。无 X 射线行（Swift 仅 tiled 巡天 T0+45.5–57.3 ks，GCN 33789，无 Burst Analyser 光变）。【测光检索（2026-12-20）】仓内 gcn/archive 全文检索命中 17 篇并全部读取（唯一光学测光即上列 GCN；GCN 33792 MASTER 为 GBM 地面盒 +52°–+56° 区分区上限、未覆盖 LAT/IPN 候选位置，不入库）；external/rssgrbag 0、external/grbsn_webtool（63 事件）0；arXiv 全文 API「GRB 230512A」0 命中（留证 downloads/arxiv_search_230512A.xml）；MPE Greiner 页与 IceCube GRBweb 页实取核对，均无研究论文条目；DAMDID/RCDL 2023 Springer 会议文集（DOI 10.1007/978-3-031-67826-4，Pozanenko 等）复录 GCN 33796 同值 Kitab 行（0.57624 d、19.43±0.25），无独立数值，未采用不入 articles[]。ADS/SciX 无 API token，通道受限（audit/unverified.tsv search-limited 行），「无已发表研究论文测光」结论仅基于已实取通道。结论：本源无活跃测光（16 行均 discard=y），本 PR 新增 2 行（GCN 33796 Kitab 探测/上限），随候选排除置 discard=y。",
+  "sub_tag": [
+    "Fermi-LAT"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "fermigbrst_trigger_time",
+    "t0_note": "原 t0_basis=meta_trigger、原 t0_note=「t0 为 meta trigger-time（真实触发时刻）」、原 T0=2023-05-12T00:00:00Z（占位 midnight 锚，非触发时刻）；2026-12-20 审核改取触发仪器 GBM 官方目录 FERMIGBRST 亚秒 trigger_time=2023-05-12T06:27:45.413Z（trigger 705565670 / bn230512269）。",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [],
   "host_galaxy": null
