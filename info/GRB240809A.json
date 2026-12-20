@@ -1,33 +1,49 @@
 {
   "transient_id": "GRB240809A",
-  "alias": [],
+  "alias": [
+    "GRB 240809A",
+    "BAT 1247745"
+  ],
   "ra": 237.54385,
   "dec": -2.31751,
   "T0": "2024-08-09T08:30:29.592500Z",
-  "T0_ref": null,
+  "T0_ref": "Swift/BAT trigger #1247745（GCN 37110：At 08:30:29 UT 触发，整秒）；亚秒取触发仪器目录 external/swift_bat trigger_time=2024-08-09T08:30:29.592500Z（§3.2 只差亚秒直接以触发仪器目录亚秒值写入 T0，不写 T0_offset）；备查：Konus-Wind T0=30629.035 s UT=08:30:29.035（GCN 37139）、SVOM/GRM T0=2024-08-09T08:30:28 UT（GCN 37113）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/UVOT",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 1.494,
   "tag": [
     "grb"
   ],
-  "pos_error": 2.0,
-  "pos_ref": "GCN 37115",
-  "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta; GCN 37129",
-  "comment": null,
+  "pos_error": 0.42,
+  "pos_ref": "GCN 37123（Swift/UVOT refined position：RA 15:50:10.52, Dec -02:19:03.0；radius, 90% confidence）",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 37129（VLT/X-shooter 结论性红移 z=1.494，Schneider et al.）；GCN 37122（NOT 初步 z=1.495）",
+  "comment": "审核 2026-12-20，Rusty-Harpoon@Zcode(A)，PR #2172。身份：Swift/BAT trigger #1247745 触发（GCN 37110），SVOM/GRM（GCN 37113）、Konus-Wind（GCN 37139）、Swift-XRT/UVOT （GCN 37121/37123）多仪互证；GRB 240809B（MAXI/GSC，GCN 37124，RA 238.792 Dec −21.308）为同日另一事件，不入 alias。定位：坐标 237.54385,−2.31751 为 GCN 37123 Swift/UVOT refined position（bot 已取该坐标但 pos_ref/pos_error 误挂 GCN 37115 XRT enhanced 2.0″ 90% 口径，现改正配对：pos_error=0.42″、pos_error_confidence=90，原文 radius, 90% confidence）；备查：XRT enhanced 237.54399,−2.31789（2.0″, 90%, GCN 37115）；VLA 射电位 15:50:10.5,−02:19:03.4（±0.2″/坐标，GCN 37167 更正 37158 的 Dec 笔误）；BAT 地面位 237.545,−2.331（1′, GCN 37154）；无已发表文献给出更优对应体天体测量位（检索见下），GCN 级 UVOT 精化位为当前最优（§3.1 定位优先级对本情形留待决①）。T0：bot 值 2024-08-09T08:30:29.592500Z 与触发仪器目录 external/swift_bat trigger_time 逐位一致，保持不变（GCN 37110 通告给整秒 08:30:29 UT）；T0_offset 无 >1 s 证据；与触发仪器目录同事件对表确认非同日另一事件的触发时刻（bot ETL 时标家族逐项排查通过）。红移 z=1.494（GCN 37129 VLT/X-shooter，Fe II/Mg II/C IV/Al III/Si II 吸收系；确认 GCN 37122 NOT 初步 z=1.495；另报 z=0.844 干涉吸收系统备查），redshift_type=spec。sub_tag=lgrb：external/swift_bat 目录 t90=69.44±20.71 s（15-350 keV，按目录 t90 判 lgrb）；GCN 37154 T90=72.86±19.39 s、Konus GCN 37139 long-duration、SVOM GRM T90=13.0 s 备查。alias：GRB 240809A（GCN 37110 subject 原文用名）；BAT 1247745（external/swift_bat name_alt 官方目录名）。银消口径备查：GCN 37110/37123 E(B-V)=0.249（Schlegel+1998）、GCN 37244 E(B-V)=0.213（S&F 2011）；各行 Gext_corr=n 判据见行注（GCN 37110/37116/37122/37123/37125/37131/37194/37244 明示未改正，其余原文无改正声明经全文检索确认；射电行物理上不适用）。mag_system 留空行：Skynet/PROMPT/R-COP（APASS 定标）、NOT、AZT/AS-32（USNO-B1 R2）、MASTER、Bassano（CR-mag）均原文未声明系统；UVOT/RAPAS/Nastro Verde 推定 Vega、JinShan/KAIT/GIT/REM/VLT/LT 为 AB，推定/声明依据见行注。lc 逐行核对（原 24 行→35 行：修改 24 行——其中原 UVOT white 初报行置 discard、其余 23 行改值/补注——新增 11 行；无 X 射线 keV 行）：LT i 行原文 MJD(mid)=60531.18419 系笔误（对应 04:25 UT、早于触发，与正文起测 21:48:46 UT 矛盾），按同表 T_mid−T_0=13.60 h 锚定；GCN 37244 表 AZT 行 t−T0 列 0.24228 d 为中点口径而 AS-32 行 0.37302 d 为起点口径（同表不自洽），统一按 Date UT Start+Exp/2 锚定并留注；GCN 37110→37123 UVOT white 同曝光精化版本裁决（14.47±0.14→14.42±0.02，旧行 discard=y）；GCN 37114 Skynet 表 MJD 列未注明起/中，按所给 MJD 作中点处理（ExpLen/2 为 time_err）留注；bot ETL 时标噪声（JinShan +2~3 s、AZT −22 s、AS-32 −38 s、LT ±1 s、NOT 起点锚→中点、VLT −0.4 s 等）已按来源锚重算。检索留证（2026-12-20）：仓内 gcn/archive 46,198 篇全文检索命中 25 篇并逐篇读文，含测光/上限值 18 篇（37110/37114/37116/37117/37122/37123/37125/37127/37129/37131/37132/37134/37157/37158/37159/37162/37194/37244；37113/37139/37154 为谱学/光变参数、37121 XRT 精化、37167 VLA 位更正、37124 属 240809B）；external/rssgrbag 0 行、external/grbsn_webtool 无本源事件；GCN 站与仓内同库；ADS/SciX API 无凭据（HTTP 401，2026-12-20 实测，通道受限已登记 audit/unverified.tsv，不得据此断言无文献）；arXiv 全文与 web 检索命中：Rhodes+2026（AMI-LA 目录 II, arXiv:2608.13697，在线目录 ami-grb-catalogue.onrender.com 实取本源 1 行 15.5 GHz 3σ 上限 0.6 mJy@1.482546019 d 已入库；论文机读 Table 5 未随 arXiv v3 源附带，在线目录为作者唯一机读出口，已登记 audit/unverified.tsv）、Schussler+2025（HESS, arXiv:2510.02687 §4.2 本源为 ToO 分析示例，VHE 积分上限 0.17–0.52 TeV 属能量串车道暂不处理不入库）、de Wet（SPT-3G 论文, eScholarship qt6jc8b6nb，表 1.1 系文献汇编转引 ALMA GCN 值 0.46 d/97.5 GHz/0.1 mJy，与本库 GCN37157 行一致，无新数据）。本 PR 新增 11 行（GCN 37123 UVOT 精化表 7 行[white+u/b/v/w1/m2/w2]、GCN 37117 MASTER 上限、GCN 37127 KAIT 探测、GCN 37194 Nastro Verde 探测、Rhodes+2026 AMI-LA 上限）；GCN 37159 RAPAS 另两行 Grp 20.48±0.60/Gbp 20.10±0.32 因 filters.json 缺 Gaia BP/RP 键未入库列待决②；GCN 37117 MASTER band=C（clear）、GCN 37131 Bassano CR-mag（unfiltered）、GCN 37127 KAIT clear 均按 §3.3 无滤光片规则记 band=G 并留注。articles[] 登记 Rhodes+2026（本源 AMI-LA 行来源）；GCN 通告不进 articles[]。X 射线时间轴：本源 lc 无 keV 行，T0 未改，check_t0_timebase 不触发实质重算。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Rhodes+2026",
+      "url": "https://arxiv.org/abs/2608.13697",
+      "title": "The second Arcminute Microkelvin Imager - Large Array Gamma-ray burst radio afterglow catalog",
+      "bibtex": "@ARTICLE{2026arXiv260813697R,\n       author = {{Rhodes}, L. and {Ibrahim}, D. and {Sqalli}, N. and {Anderson}, G.~E. and {Fender}, R. and {van der Horst}, A.~J. and {Bright}, J.~S. and {Hughes}, A.~K. and {Williams-Baldwin}, D.~R.~A. and {Green}, D.~A. and {Haggard}, D. and {Horesh}, A. and {Perrott}, Y. and {Scott}, P. and {Staley}, T. and {Titterington}, D.},\n        title = \"{The second Arcminute Microkelvin Imager - Large Array Gamma-ray burst radio afterglow catalog}\",\n      journal = {arXiv e-prints},\n         year = 2026,\n       eprint = {2608.13697},\n archivePrefix = {arXiv},\nprimaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2026arXiv260813697R},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
