@@ -1,10 +1,16 @@
 {
   "transient_id": "GRB220527A",
-  "alias": [],
-  "ra": 323.570833,
-  "dec": 21.566667,
-  "T0": "2022-05-27T09:17:15.730000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 220527A",
+    "GRB220527387",
+    "GRB 220527.387",
+    "bn220527387",
+    "GRB220527.39"
+  ],
+  "ra": 323.52805,
+  "dec": -14.97183,
+  "T0": "2022-05-27T09:17:15.731Z",
+  "T0_ref": "Fermi/GBM 官方通告 GCN 32130/32133（trigger 675335840 / bn220527387：At 09:17:15.73 UT on 27 May 2022）；亚秒按 §3.2「只差亚秒以触发仪器给出的亚秒值为准」取触发仪器官方目录 external/fermi_gbm 快照 trigger_time=2022-05-27T09:17:15.731Z 直接改进 T0（δ=+0.001 s、不写 T0_offset）；AGILE（GCN 32129：09:17:14.55）与 Konus-Wind（GCN 32152：T0=33441.517 s UT=09:17:21.517）为共测设备、非触发仪器",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -12,17 +18,17 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 32141",
-  "comment": null,
+  "pos_error": 2.6,
+  "pos_ref": "GCN 32135（Swift-XRT enhanced：RA,Dec=323.52805,-14.97183 J2000、uncertainty 2.6 arcsec radius、90% confidence；UVOT GCN 32136 323.52803,-14.97169 同址互证）",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 32141（NOT 吸收系 Ni II/Fe II/Mn II/Mg II z=0.857 + [O II] 同红移发射）；GCN 32144（VLT/X-shooter 独立证实 z=0.857）",
+  "comment": "审核 2026-12-20，Rusty-Harpoon@Zcode(A)，PR #2178。定位：原值 ra=323.570833、dec=+21.566667（external/mpe_greiner 快照「GRB X-ray position 21h34m17s +21°34′ / Error 5 / Instrument Fermi」；2026-12-20 实查 Greiner 在线目录同值、快照忠实）——该 dec 与 Fermi/LAT 位（GCN 32131：323.57,-14.9）、Swift-XRT enhanced（GCN 32135：323.52805,-14.97183）、UVOT（GCN 32136：323.52803,-14.97169）及全部光学探测矛盾、判为上游目录 dec 错误（快照只读不改、PR 说明报告）；现按 §3.1 优先级②升级为 Swift-XRT enhanced 323.52805,-14.97183（2.6″ radius、90% confidence、GCN 32135 原文口径、pos_error_confidence=90）、UVOT 位同址互证；已发表文献中无本源 OT 天体测量专文（检索见下）。external/guidorzi2025 快照 dec=+14.97186 系 XRT/UVOT dec 符号翻转（ra=323.52792 同 UVOT）、备查不改。T0：旧值 2022-05-27T09:17:15.730000Z（GCN 32130/32133 两位小数 .73 补零）→ 2022-05-27T09:17:15.731Z（FERMIGBRST bn220527387 目录亚秒值）、δ=+0.001 s、全表 mjd 重算（time 不动）；bot ETL 时标家族排查通过（同日无其他事件触发吻合；GBM 触发 675335840 为唯一触发仪器、AGILE T0=09:17:14.55（GCN 32129）与 Konus-Wind T0=33441.517 s UT=09:17:21.517（GCN 32152）均为共测设备；external/liang2023 快照 trigger_time=09:17:17Z、external/fermi_lat 快照 trigger_time 字符串 09:17:15.003Z 与其自身 trigger_met=675335840.73（=09:17:15.730 UTC）不自洽、均系衍生快照换算产物、备查不改）。分类：lgrb 按 FERMIGBRST 目录 t90=10.4962±0.362049 s（50-300 keV、external/fermi_gbm；GCN 32133 T90 约 10.5 s、GCN 32130 likely Long GRB、GCN 32152 long-duration 同证）；Fermi-LAT 按 GCN 32131（LAT 探测、>100 MeV (6.0±1.4)e-6 ph/cm2/s 0-1000 s、最高能 12 GeV 光子 +89 s）。红移 z=0.857=宿主系统（NOT GCN 32141 吸收系 Ni II/Fe II/Mn II/Mg II z=0.857+[O II] 同红移发射；VLT/X-shooter GCN 32144 独立互证）→ redshift_type=spec。alias 证据串：「GRB 220527A」←GCN 32130/32133 等原文用名；「GRB220527387」「GRB 220527.387」「bn220527387」←external/fermi_gbm name_alt（FERMIGBRST 目录 trigger_name/bn 形态、trigger 675335840）；「GRB220527.39」←GCN 32137 标题原文用名 LAT GRB220527.39。测光检索（2026-12-20）：仓内 gcn/archive 46,198 篇全文检索（220527/GRB 220527A/GRB220527.39）命中 20 篇（32129-32169、逐篇读取、其中 9 篇含光学测光已逐行入库核对；32134 为 Sco X-1 无关）；external/rssgrbag 0 命中、external/grbsn_webtool 无本源条目；ADS/SciX API 无凭据实测 HTTP 401（audit/unverified.tsv 已登记 search-limited）；OpenAlex 命中 9 条逐一排查均为样本/统计类文章、无本源测光表；arXiv API 题录检索 0 命中；WebSearch 复核无本源专文（BdHN 判读仅见 GCN 32169 通告、无正式论文）；GCN 站前端为 JS 应用、脚本通道未取到结果页（原始响应已留档 downloads/）；TNS 脚本访问 HTTP 403、且 20 篇 GCN 无任何 TNS/AT 编号出现。结论：lc 41 行全部溯源 GCN 32136-32159 原文（grbLC/Dainotti+2024 目录=arXiv 2405.02263 v3 预印本、Crossref 无 VoR、其 GitHub 数据文件 220527A_mag.txt 25 行逐行比对一致）；本审核改判 15 行目录转引行 discard=y（§3.4）、恢复 3 行 grbLC flag=yes/X/Y|Z 行为有效（该 flag=目录自标离群、子码未文档化、GCN 原文均为正式探测值、列 PR 待决）、4 处时间锚按原文改正（AST3/MeerLICHT/NOT 起点→中点、Lick 3.08d 导入锚→266112.0 s）、26 行补 time_err、10 行 reference 改指原通告；X 射线行 0 条（Swift/XRT GCN 32135 有余辉探测、Burst Analyser 数据未入库、按 §7 暂不处理）。Gext_corr：9 篇光学 GCN 全文检索 extinct/E(B-V)/A_V/Schlegel/SFD/dust/extinction 零命中→全表 n。",
   "sub_tag": [
     "lgrb",
     "Fermi-LAT"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -89,7 +95,12 @@
         "v": 0.267
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [
     {
