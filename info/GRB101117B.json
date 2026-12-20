@@ -1,26 +1,57 @@
 {
   "transient_id": "GRB101117B",
-  "alias": [],
+  "alias": [
+    "GRB 101117B",
+    "Swift 438675",
+    "BAT 438675"
+  ],
   "ra": 173.0022430419922,
   "dec": -72.66275024414062,
-  "T0": "2010-11-17T19:13:23Z",
-  "T0_ref": null,
+  "T0": "2010-11-17T19:13:23.925160Z",
+  "T0_ref": "Swift/BAT 官方目录 trigger_time=2010-11-17T19:13:23.925160Z（external/swift_bat summary_general_info；external/swift_grb 同值；GCN 11411 原文记 19:13:23 UT 整秒一致；BAT trigger=438675）；按 §3.2「只差亚秒的 T0→直接改进 T0」默认动作取触发仪器目录亚秒值（不写 T0_offset）；旧值 2010-11-17T19:13:23Z，δ=+0.925160 s",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 3.0,
+  "redshift": null,
   "tag": [
     "grb"
   ],
   "pos_error": 0.4300000071525574,
   "pos_ref": "SGA (UVOTGRB)",
   "redshift_type": null,
-  "redshift_ref": "catalog:swift_grb",
-  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)",
-  "sub_tag": [],
+  "redshift_ref": null,
+  "comment": "审核 2026-12-19，Rusty-Harpoon@Zcode(A)，claim/data PR #2090。身份：Swift/BAT trigger 438675（GCN 11411 原文 trigger=438675、BAT onboard 位 172.909,−72.662＝3′ 90%）；GCN 11414 原文 \"This burst was called the \\\"B\\\" burst to avoid possible confusion with the earlier published XRF 101117A event by the MAXI team (GCN Circ 11410)\"——同日另一事件为 MAXI XRF 101117A（scan transit 07:32:59 UT 短暂 X 暴，GCN 11410），与本源（BAT 触发 19:13:23.925160 UT）完全不同；触发号/坐标/触发时刻三重互证，无 A/B 混淆。T0：原 2010-11-17T19:13:23Z（整秒），按触发仪器官方目录亚秒值改进为 2010-11-17T19:13:23.925160Z（external/swift_bat summary_general_info=2010-11-17T19:13:23.925160、external/swift_grb 同值、GCN 11411 通告整秒一致；GCN 11411 自身「XRT began observing the field at 19:14:40.9 UT, 77.0 seconds after the BAT trigger」亦以亚秒触发为纪元：19:14:40.9−19:13:23.925=76.98≈77.0）；δ=+0.925160 s，不写 T0_offset；全表 238 行（原 104＋新增 134；其中 X 射线 10keV 44 行不改不删不新增、不参与去重、source 恒空、仅 mjd 随 T0 平移）mjd:=T0+time 重算（BA/noc-db/image-event 行 time 本以触发时刻为纪元，§3.8「保 time、重算 mjd」支；noc-db/image-event 库 TSINCE_BUR 系按整秒 TRIGTIME MET=311714003.0 计，故各行绝对时刻与来源发布值差 δ<1 s、全表统一口径平移），行数不变、time 未动行序不变（GCN 11411/GROND 改锚行与新增 134 行按全表时序插入），旧整秒值留此备查。定位：ra/dec=173.0022430419922,−72.66275024414062（UVOTGRB noc-db 导入 float32 残值）＝GCN 11420 UVOT 精化位 173.00225,−72.66275（原文「1.16 arcsec northwest of the UVOT-enhanced XRT position」；external/uvot_grb POS_REF=SGA 同值、Roming+2017 grb-cat RA=173.00224/DEC=−72.66275 同值）；pos_error=0.43″ 为 GCN 11420 原文「0.43 arcsec (radius, 90% confidence, statistical + systematic)」→pos_error_confidence=90 按原文口径；备查：BAT ground 位 172.991,−72.651（1.1′ 90%，GCN 11414）、XRT enhanced 位 173.00136,−72.66293（1.7″ 90%，GCN 11413；external/swiftgrbba xrt_ra/dec=173.00129,−72.66281、1.4″ 系目录再录值）；本源无已发表文献的更精对应体天测位（检索见下；UVOT 精化位为现库最优、维持不变）。红移：原库 redshift=3.0（catalog:swift_grb）不可作测量值——external/swift_grb 该行 redshift_type=PL（photometric limit）、redshift_ref=2010GCN.11420....1H，系 GCN 11420「consistent with GRB 101117B having a redshift of approximately z <= 3」这一条件性紫外约束的转录（GCN 原文同时声明 can not rule out the non-detection in the ultraviolet being due to extinction in the host galaxy，即不构成独立红移测量）；Roming+2017 grb-cat 本源 Z=-1（无值）→redshift 置 null；约束/估计值并列备查：z≲3（GCN 11420，条件性）、z_pseudo=4.46（Deng+2023，L–T–Eπ 关系推导，非测量）。sub_tag=lgrb：external/swift_bat 目录 t90=5.172±1.69 s（15-350 keV，按目录 t90 判 lgrb）；备查 GCN 11414 T90=5.2±1.8 s（15-350 keV）、external/swift_grb t90=5.31 s（15-150 keV）、external/uvot_grb T90=5.2 s（SGA）。alias：「GRB 101117B」（GCN 11411 subject 原文用名）；「Swift 438675」（external/swift_grb name_alt 官方目录名）；「BAT 438675」（external/swift_bat name_alt 官方目录名）。lc 逐行核对（原 104 行＝44 行 X 射线 BA 行＋60 行光学；X 射线行值与 UKSSDC Burst Analyser xrt_flux_pc_DENSITY_incbad.qdp 逐值一致〔time/flux/err 全同；注：其 time_err 列存 qdp 不对称 误差两支中的较大者 max(Poserr,|Negerr|)——44 行中 24 行存正支 Poserr、20 行存负支幅值，例 91.657 行 +7.466/−5.070→7.466（该行正支恰较大）；X 射线行按约不动仅留注〕）：①noc-db 52 行（MAST HLSP uvotgrb noc-db.fits OBJECT='GRB101117B'，time/MAG/MAG_ERR/NORM_TO/SCALE_FACT 逐值核对）：WHITE 22＋U 15＋B 3 共 40 行 FILTER≠NORM_TO=V 且 SCALE_FACT=0.27641878/1.9163637/0.4043216≠1.0＝对 V 归一的伪星等（Roming+2017 Table 5；audit/leads/papers/roming2017.md 同口径先例）→discard=y 留溯源；V 12 行 SCALE_FACT=1.0 为真星等→保留；②同一 HLSP image-event-3db（3″ 孔径，154 行逐 bin 真星等）：white 23＋u 46＋b 13＋uvw1 11＋uvm2 11＋uvw2 16 全部＋V 5 行（settled 前 slew 段 1 行〔SETTLE/QUALITY flag→discard=y〕＋noc-db V 共加窗未覆盖 4 行）共 125 行新增（NSIGMA≥2 探测 39 行〔按文件 float32 实值判定；u@358.0/722.6 两行 NSIGMA=1.99/1.95<2σ→按上限入库、原始测量留行注〕；NSIGMA<2 或 MAG=99 哨兵按文件逐行实值 MAG_LIM 上限入库 86 行〔2σ 62＋3σ 24；MAG_LIM_SIG 逐行实读，论文 Table 4 col 56 称库默认 N=2.0、本源文件 67 行为 3.0，以文件为准〕；V band 已由 noc-db 12 行共加覆盖、其余 29 个 V bin 不重复入库）；③GCN 直引：GCN 11411 white FC >20.4 一行改中点锚（起点 82 s→中点 157 s）并按版本链 discard=y；GCN 11420 表 9 行全部入库（white fc 157 s 17.81±0.08、u fc 420 s 18.68±0.15、b 561 s 18.22±0.27、white 585 s 19.20±0.34、v >17.9@636 s、u >19.1@1012.5 s；前 5 行同曝光已由 Roming+2017 HLSP VoR 逐 bin/noc-db 共加取代→discard=y 留溯源〔2026-12-17 裁定：同观测 GCN→VoR 只留一个默认有效版〕，u >19.1 与 uvw1 >19.3@987.5 s、uvm2 >18.7@1050.0 s、uvw2 >19.0@826.0 s 四个 coadd 深限窗口内 HLSP 逐 bin 2σ 限值均浅于 coadd 限→保留 discard=n〔复查修正 2026-12-19：filters.json 三 UV 键 uvot-uvw1/uvot-uvm2/uvot-uvw2 实已存在（SVO 透射曲线齐全、库内 1171 个 lc 在用），原「无键未入库待决①」前提不成立，38 个 UV 逐 bin＋3 条 UV coadd 上限补录〕）；GCN 11421 GROND 7 行：AB 原文声明、E(B−V)=0.38 银消未改正→n，原 time=122497.0 系观测起点（05:15 UT 2010-11-19＝旧整秒 T0+122497 s；原文「34 hours after the GRB trigger」系整时取整）→按 §3.8 改窗口中点（g'r'i'z' +6003/2 s、JHK +4800/2 s，两波段同时开始、总曝光不同）、time_err=半窗宽、telescope 补 MPG/ESO 2.2m。测光检索（2026-12-19）：仓内 gcn/archive 全文检索 7 篇（11411/11412/11413/11414/11417/11420/11421；其中 11411/11420/11421 含光学/IR 数值并已如上入库）；external/rssgrbag 0 行、external/grbsn_webtool 0 事件、external/mpe_greiner 有条目（仅 BAT onboard 位，作身份互证）；GCN 站同上 7 篇；ADS/SciX 无 token（search-limited，已登记 audit/unverified.tsv），改经出版社全文（IOP VoR 实读）/arXiv/WebSearch 核查：Roming+2017（ApJS 228,13 VoR＋HLSP，本源测光已如上入库）、Swenson+2013（ApJ 774,2，本源仅 2 条 flare 时标 154.5–174.5/234.4–328.0 s〔T_peak=164.5/308.0；复查修正：原记 144.9–215.5 系同表 GRB 101017A 行读串〕，无测光表→无数值入库）、GCN 11412（UVOT 白光 ~18.2 初步值，被 GCN 11420 精化值取代、未单独入库）；TNS 不适用（GRB 非 AT/SN 类）→除上述入库行外无其他可用测光。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
+  },
+  "articles": [
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Deng+2023",
+      "url": "https://doi.org/10.3847/1538-4357/acaefd",
+      "title": "Pseudo-redshifts of Gamma-Ray Bursts Derived from the L–T–E Correlation",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Swenson+2013",
+      "url": "https://doi.org/10.1088/0004-637X/774/1/2",
+      "title": "Gamma-Ray Burst Flares: Ultraviolet/Optical Flaring. I.",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
