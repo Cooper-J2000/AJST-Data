@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB080426",
-  "alias": [],
-  "ra": 26.51,
-  "dec": 69.469,
-  "T0": "2008-04-26T13:23:22Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 080426",
+    "Swift 310219",
+    "BAT 310219"
+  ],
+  "ra": 26.49876,
+  "dec": 69.46845,
+  "T0": "2008-04-26T13:23:22.949980Z",
+  "T0_ref": "Swift/BAT 官方目录 trigger_time=2008-04-26T13:23:22.949980Z（trigger 310219；external/swift_bat 与 external/swift_grb 快照一致）；GCN 7639 通告仅给整秒 13:23:22 UT",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,38 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.8,
-  "pos_ref": "GCN 7641",
+  "pos_error": 1.6,
+  "pos_ref": "UKSSDC Swift-XRT live catalogue（external/swift_xrt_live，2026-07-21 快照；Evans+2009, MNRAS 397, 1177）；GCN 7641（±1.8″, 90%）留备查",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。定位沿革：旧值 ra=26.510/dec=69.469 为 GCN 7640 BAT 地面位（1.1′，90% containment），原文件误配 GCN 7641 的 1.8″ 误差；2026-12-19 审核改用 Swift-XRT enhanced 位——GCN 7641（Beardmore+2008，astrometrically corrected）26.49890/+69.46823 ±1.8″（radius, 90% conf.），UKSSDC Swift-XRT live 目录（external/swift_xrt_live，2026-07-21 快照；Evans+2009）更新为 26.49876/+69.46845 ±1.6″（90% conf.）——按 §4「目录晚于通告以目录为准」取 live 目录值，7641 值留备查；无已发表光学/NIR 对应体（UVOT 各滤光片与 CAHA I 均仅 3σ 上限，GCN 7642/7644），故无更高优先级坐标可换。T0：旧整秒 2008-04-26T13:23:22Z（GCN 7639 通告精度）→ 2008-04-26T13:23:22.949980Z（Swift/BAT 官方目录 trigger_time，external/swift_bat 与 external/swift_grb 一致，触发 #310219），δ=+0.94998 s；全表 time 不动、mjd:=T0+time 重算（各数据块均以 BAT 触发为纪元；X 射线 10keV 22 行只动 mjd、source 恒空），行数行序不变。分类依据：t90=1.7±0.4 s（GCN 7640 BAT 精化分析，15-350 keV）/1.73±0.38 s（Swift/BAT 目录）；GCN 7640 明示「the lag value puts this burst in the Long burst class」（lag31=88±9 ms）；早期通告称 possibly short（GCN 7639 标题）、GCN 7644 称 possible intermediate、Fong+2015 按 T90≲2 s 截断纳入短暴样本（表 1 未对该暴另行分类）——按触发仪器定稿分析判 lgrb，分类冲突并列留查（PR #2115 待决①）。瞬时参数：t90=1.7±0.4 s（GCN 7640，15-350 keV）/1.732±0.384 s（Swift/BAT 目录）；fluence=3.7±0.3×10⁻⁷ erg/cm²（GCN 7640，15-150 keV）/3.745×10⁻⁷（Swift/BAT 目录）；1s 峰值光子流量 4.8±0.3 ph/cm²/s（GCN 7640，15-150 keV）/4.43±0.26（Swift/BAT 目录，CPL 模型）；部分编码 43%。alias 证据：「GRB 080426」← GCN 7639 原文用名（subject: \"GRB 080426: Swift detection of a possibly short burst\"）；「BAT 310219」← external/swift_bat name_alt；「Swift 310219」← external/swift_grb name_alt。测光检索留证（2026-12-19）：仓内 gcn/archive 全文检索命中 6 篇（7639/7640/7641/7642/7643/7644，逐篇读取全文）；external/rssgrbag 0 行、grbsn_webtool 无该事件、mpe_greiner/uvot_grb/swiftgrbba/swift_xrt_live 均为目录级参数（无测光表）；arXiv API 元数据检索 0 命中；ADS/SciX API 无凭据实测 HTTP 401（search-limited，已登记 audit/unverified.tsv，不据此下「无文献」结论），OpenAlex 检索 7 条：GCN Report 130.1、GCN 7640/7641、Evans+2009（XRT 光变库，X 射线侧）、两篇 MNRAS（Ziaeepour+2009 激波理论样本表、Rowlinson+2013 磁星 X 光变样本——均无本源光学测光）、Dutton 2025 学位论文（编译性质，无新增观测）；文献面唯一光学数据=Fong+2015（ApJ 815,102）表 7 转写 CAHA 上限（<7.06 µJy，银消改正后 3σ，同 GCN 7644 观测），按 #1161/#1713 先例保留 GCN 7644 原发行。结论：本源无任何光学/红外探测、全部为上限，可入库数据均已入库——本 PR 补 0 行，修 10 行非 X 射线行的时间锚/星等系统/消光标记。E(B-V)=0.798（Schlegel+1998，GCN 7642）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
+  },
+  "articles": [
+    {
+      "name": "Fong+2015",
+      "url": "https://doi.org/10.1088/0004-637X/815/2/102",
+      "title": "A Decade of Short-Duration Gamma-Ray Burst Broadband Afterglows: Energetics, Circumburst Densities, and Jet Opening Angles",
+      "bibtex": "@ARTICLE{2015ApJ...815..102F,\n       author = {{Fong}, W. and {Berger}, E. and {Margutti}, R. and {Zauderer}, B.~A.},\n        title = \"{A Decade of Short-Duration Gamma-Ray Burst Broadband Afterglows: Energetics, Circumburst Densities, and Jet Opening Angles}\",\n      journal = {\\apj},\n         year = 2015,\n        month = dec,\n       volume = {815},\n          eid = {102},\n        pages = {102},\n          doi = {10.1088/0004-637X/815/2/102},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "bibtex": null,
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
