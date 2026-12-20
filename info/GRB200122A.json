@@ -1,28 +1,40 @@
 {
   "transient_id": "GRB200122A",
-  "alias": [],
-  "ra": 210.01625,
-  "dec": 27.54988,
-  "T0": "2020-01-22T02:35:49Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 200122A",
+    "BAT 950330"
+  ],
+  "ra": 210.01807,
+  "dec": 27.54884,
+  "T0": "2020-01-22T01:41:00.369360Z",
+  "T0_ref": "external/swift_bat（Swift/BAT 官方目录快照）trigger_time=2020-01-22T01:41:00.369360Z（trigger 950330，亚秒值按 2026-12-06 维护者裁定直接采目录）；GCN 26844 原文 At 01:41:00 UT ... triggered and located GRB 200122A (trigger=950330) 整秒一致；external/swiftgrbba 快照 trigger_time=2020-01-22T01:41:00.000Z 互证",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 1.7,
-  "pos_ref": "GCN 26846",
+  "pos_ref": "GCN 26846（enhanced Swift-XRT 位，radius，90% confidence）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "身份核验：GRB200122A＝Swift/BAT trigger 950330（GCN 26844 原文 At 01:41:00 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 200122A (trigger=950330)）；亦被 Konus-Wind（GCN 26865，其触发 T0_KW=01:41:06.859 UT＝BAT 触发后 +6.489640 s，备查）与 AstroSat/CZTI（GCN 26871，最强峰 01:41:00.0 UT）探测；同日另有 GRB 200122B（Fermi/GBM trigger 601363105，2020-01-22T05:18:20.738Z，RA 124.66/Dec +67.09；GCN 26858 MASTER 覆盖表与 GCN 26877 Insight-HXMT 均属该事件）为另一暴，其数据不入本源。①T0 修正：bot 原 T0=2020-01-22T02:35:49Z 并非触发时刻，实为 GCN 26853 GOTO 观测序列中点（原文 with midtime 02:35:49 UT on 22 January 2020 (3289 seconds after trigger)）被 gcn_llm_extract 误锚为触发；bot 原标记 t0_basis=meta_trigger、t0_note=『t0 为 meta trigger-time（真实触发时刻）』均与事实不符，原值留本段备查。标准 T0 取触发仪器官方目录亚秒值：external/swift_bat trigger_time=2020-01-22T01:41:00.369360Z（trigger 950330），GCN 26844 整秒 01:41:00 UT、external/swiftgrbba 快照 01:41:00.000Z、CZTI 最强峰 01:41:00.0 UT（GCN 26871）互证；δ=T0_new−T0_old=−3288.630640 s；lc 整表 22 行 time/mjd 已按新 T0 重锚（源块自报绝对 UT 的行按绝对时刻−T0_new 重推、相对触发表述的行保相对值），本源 lc 无 X 射线 keV 行。②定位修正：bot 原 ra/dec=210.01625/27.54988 为 GCN 26844 XRT 初位（3.5″ radius, 90% containment），而 bot 的 pos_error=1.7 与 pos_ref 却引自 GCN 26846——坐标与误差曾错配；现按 §3.1 统一取 GCN 26846 enhanced Swift-XRT 位 RA,Dec=210.01807/+27.54884（1.7″ radius, 90% confidence，故 pos_error_confidence=90）； external/swiftgrbba 快照 xrt_ra/dec=210.01796/+27.54875（1.4″）为同族终值备查（坐标差 ~0.5″，实算 0.48″）；该暴全部后续光学/NIR 观测均为上限、无已发表对应体天测位，故取 XRT enhanced 位。③分类 lgrb：GCN 26861 Swift-BAT refined analysis T90=174.96±14.54 s（15-350 keV）→ lgrb；external/swift_bat 快照 t90=190.596±4.514513 s（15-350 keV）、external/swiftgrbba 快照 t90=174.96（15-150 keV 列）为目录值备查；Konus-Wind GCN 26865 明言 the long GRB 200122A（fluence (2.0±0.3)e-5 erg/cm2，20 keV-10 MeV）、CZTI GCN 26871 明言 long GRB（其 T90=39.3 s，40-200 keV）互证不冲突。④alias 证据：「GRB 200122A」←GCN 26844 subject 原文用名（GRB 200122A: Swift detection of a burst，全篇通告同形）；「BAT 950330」←external/swift_bat name_alt（官方目录别名，trigger 950330）。⑤红移无任何实测（无对应体、无宿主证认）→ 维持 null；host_galaxy 不建立。⑥测光检索（2026-12-20）：仓内 gcn/archive 46,198 篇全文检索『200122』命中 18 篇，其中本源相关 16 篇逐篇实读（26844/26845/26846/26852/26853/26854/26859/26860/26861/26862/26864/26865/26869/26870/26871/26873；另 26858/26877 实为 GRB 200122B 已排除），含光学数值的 26845/26853/26854/26859/26860/26862/26864/26869/26870/26873 全部逐行核对入库（含 26873 对 26870 的更正通告链）；26844 UVOT white FC 初报 typical ~19.6 mag 系泛限值，被 26859 详表（white_fc >21.1）取代不入库；26846/26852/26861/26865/26871 为定位/精析/能谱类无光学测光行；26852 XRT 0.3-10 keV 通量内容属 X 射线数据，按契约暂不入库；external/rssgrbag（射电余辉 74 源）、external/grbsn_webtool、external/konus_wind（Svinkin/Tsvetkova 机读表）、external/heasarc_grbcat、liang2023/wang2022/minaev2020/guidorzi2025 样本均无该源记录；external/swift_bat/swiftgrbba/mpe_greiner 快照仅目录级参数无测光表；ADS/SciX API 无凭据实测 HTTP 401＝通道受限（audit/unverified.tsv 留行，不据此下无文献结论），补位检索 OpenAlex 命中 11 条全为 GCN 通告条目、Crossref/arXiv/INSPIRE 元数据 0 条研究论文、WebSearch 限流未获结果；TNS 不适用（GRB 非 AT/SN 类）。结论：该暴无任何已发表光学检出，22 行全部为上限（3σ 或原文未注明显著度者逐行注明），本 PR 构成＝11 行原行重锚＋11 行新增（UVOT 7、MASTER-IAC 2、FRAM-ORM 2）＋1 行按勘误并入移除（bot 原 GCN26870 行，12→22）。⑦Gext_corr 逐行处置：GCN 26859 原文明确未改正（The magnitudes ... are not corrected for the Galactic extinction ... E(B-V) = 0.03）→ UVOT 9 行 n；GCN 26862 原文明确未改正 → RATIR 2 行 n；GCN 26873 原文明确未改正 → DFOT 1 行 n；GCN 26845/26853/26854/26864/26869/26860 六篇通告全文检索均无银消改正声明 → MASTER 2行、GOTO 1 行、FRAM 2 行、MITSuME 3 行、AZT-33IK 1 行、Xinglong 1 行 n（检索依据见 PR 正文）；无 y 行。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_trigger",
+    "t0_note": "T0 为 Swift/BAT 真实触发时刻：GCN 26844 整秒 01:41:00 UT，亚秒取触发仪器官方目录 external/swift_bat trigger_time=2020-01-22T01:41:00.369360Z（trigger 950330）；bot 原值 2020-01-22T02:35:49Z 系 GOTO 观测中点误锚，见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [],
   "host_galaxy": null
