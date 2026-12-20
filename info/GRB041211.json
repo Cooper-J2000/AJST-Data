@@ -1,22 +1,27 @@
 {
   "transient_id": "GRB041211",
-  "alias": [],
+  "alias": [
+    "GRB 041211",
+    "H3622",
+    "HETE 3622",
+    "GRB 041211B"
+  ],
   "ra": 100.8,
   "dec": 20.395,
   "T0": "2004-12-11T11:31:47Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 2839（HETE Science Team：FREGATE/WXM/SXC 于 11:31:47 UT＝41507 SOD 检测到 GRB 041211(=H3622)）；MIT 官方页自动脚本值 SOD 41506 差 1 s 弃用（自动页面证据弱）；GRBCAT 快照 11 h 讹误见 comment",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": null,
+  "Trigger_Instrument": "HETE-2/FREGATE+WXM+SXC",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 2842",
+  "pos_error": 80,
+  "pos_ref": "GCN 2839",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "定位＝HETE-2 SXC-Ground 误差圆（RA=06h43m12s DEC=+20d23m42s J2000，即 100.8/+20.395，半径 80″，GCN 2839）；SXC 圆原文未标注置信水平→pos_error_confidence 留空（WXM 8′/8.6′ 圆为 90%，备查）；pos_ref 旧值 GCN 2842（同一 SXC 中心的转引）改指一手通告 GCN 2839。T0＝触发时刻 11:31:47 UT（41507 SOD，GCN 2839 人工核实①级 Circular，本次未改）；MIT HETE 官方页 space.mit.edu/HETE/Bursts/GRB041211（自动脚本）给 UTC=20041211_113146（SOD 41506）差 1 s，按§4 自动页面证据弱、不采用；RAPTOR GCN 2847 的「T+143.02s」隐含 11:31:46.91（收包钟推算，非触发仪器目录值）不采用；外部目录无亚秒级触发仪器值→保持整秒。Trigger_Instrument 旧值 null→HETE-2/FREGATE+WXM+SXC（GCN 2839「The HETE FREGATE, WXM, and SXC instruments detected」；MIT 页「Triggering instrument was Fregate」）。pos_error 旧值 null→80（GCN 2839「a circle of 80 arcseconds radius」）。分类 lgrb 依据：duration >100 s、classical GRB（GCN 2839 原文 classical \"hard\" GRB）；MIT 自动页 Duration=30.2 s 与通告矛盾、备查；pseudoZ~3.0（GCN 2839）/3.580（MIT 自动页）系经验指标非实测红移→redshift=null；GCN 2839 另给 2-30 keV fluence 2.4e-6、30-400 keV fluence 1.0e-5 erg/cm2。alias 证据串：「GRB 041211(=H3622)」GCN 2839 原文用名；「HETE 3622」GCN 2838 原文用名；「GRB 041211B」external/heasarc_grbcat 快照 grbcat_id=5803 目录名（该目录另有 041211A 条目 id=5802、无定位）。目录讹误（快照不改，PR 报告）：heasarc_grbcat 041211B 两条记录 trigger_time=2004-12-11T00:31:47/00:31:46（MJD 53350.0220717593/53350.0220601852），比通告 11:31:47 早 11 h；mpe_greiner 无 trigger_time。测光检索（2026-12-20）：仓内 gcn/archive 46,198 篇全文检索（041211/H3622/HETE 3622）命中 12 篇（GCN 2838-2848+2852）全部逐篇实读，全部为上限/无探测、无 X 射线行；external/rssgrbag、grbsn_webtool 无该源；Ashra 页 icrr.u-tokyo.ac.jp/~ashra/GRB041211 已读＝GCN 2846 镜像+限值图，无附加数据表；MIT 页另载 Epeak=471.14 keV、fluence(25-100keV)=1.036e-05 erg/cm2（自动脚本值，备查）。arXiv API/Crossref/OpenAlex/Semantic Scholar/INSPIRE 检索无 GRB041211 专文；Villasenor+2006（doi:10.1016/j.asr.2005.02.006）与 Munz+2009（doi:10.1063/1.3155971）VoR 不可达（DataDome 403/无 OA），已登记 audit/unverified.tsv，不入结论；Huang+2005（Il Nuovo Cimento C 28, 731，VoR 已读）Table II 佐证 Lulin R~20（3σ）上限；TNS 不适用（2004 年事件、无光学对应体）。本源 21 行全部 upperlimit=y（无任何已发表探测）；全表 Gext_corr=n：12 篇 GCN 与 Huang+2005 全文均无银消改正声明（检索依据见 PR 说明）。",
   "sub_tag": [
     "lgrb"
   ],
@@ -26,8 +31,20 @@
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Huang+2005",
+      "url": "https://doi.org/10.1393/ncc/i2005-10072-x",
+      "title": "GRBs Optical follow-up observation at Lulin observatory, Taiwan",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
