@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB050124",
-  "alias": [],
-  "ra": 192.877,
-  "dec": 13.039,
-  "T0": "2005-01-24T11:30:03Z",
-  "T0_ref": "GCN 2972、2977：Swift/BAT trigger=2005-01-24 11:30:03 UT",
+  "alias": [
+    "GRB050124",
+    "GRB 050124",
+    "BAT 103647",
+    "Swift 103647"
+  ],
+  "ra": 192.876458,
+  "dec": 13.044806,
+  "T0": "2005-01-24T11:30:02.876080Z",
+  "T0_ref": "Swift/BAT 触发 103647 官方目录 trigger_time=2005-01-24T11:30:02.876080Z（仓内 external/swift_bat、external/swift_grb 同值；Swift BAT 官方 catalog report UTC 同值）；GCN 2972/2977 整秒 11:30:03 UT 一致，亚秒取触发仪器目录值（§3.2）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,17 +17,29 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 360.0,
-  "pos_ref": "GCN 2972",
+  "pos_error": 0.2,
+  "pos_ref": "Berger+2005 (ApJ 629, 328, DOI 10.1086/431579) Keck-1/NIRC NIR afterglow astrometry",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)\nT0 由错误的 00:30:03Z 改为 Swift/BAT 11:30:03Z；GCN 行保留来源绝对 MJD并平移 time，UKSSDC 行保留 time 并重算 mjd（混合历元按 §3.8 分路径）",
-  "sub_tag": [
-    "sgrb"
-  ],
+  "comment": "定位（§3.1 优先级①）：Berger+2005 (ApJ 629,328) Keck-1/NIRC NIR 余辉天体测量位 RA=12:51:30.35 Dec=+13:02:41.3 J2000，rms 0.2″（相对 Palomar 60-inch 图像，§2.3）→ ra=192.876458, dec=13.044806, pos_error=0.2″, pos_error_confidence=1sigma（原文 rms 口径）。旧值备查：ra=192.877, dec=13.039, pos_error=360″, pos_ref=GCN 2972（BAT 位；与 external/swiftgrbba BAT 位 192.877/13.039 ±1.0′ 90% 一致）。交叉验证：XRT refined GCN 2975（12:51:30.4 +13:02:39.0 ±8″，距 NIR 位 2.4″）；external/uvot_grb 增强位 192.87729/13.04431 ±1.6″（POS_REF Goad，距 NIR 位 ~3.4″）；GCN 5269 候选宿主位 12:51:30.45 +13:02:43.0 ±0.2″（宿主候选，非余辉位）。\nT0（§3.2 亚秒照录）：swift_bat/swift_grb 目录 trigger_time=2005-01-24T11:30:02.876080Z（BAT 官方 catalog report batgrbproduct v2.46, trigger 103647, UTC 同值含 UTCF）；GCN 2972/2977 通告整秒 11:30:03 UT，与目录差 0.123920 s → 按裁定直接取目录亚秒值。更正链：bot 原值 2005-01-24T00:30:03Z（11h 时区错位家族，external/heasarc_grbcat 快照仍存该错误值）→ 上一审核（ajst@kimi-code）按 GCN 2972/2977 改 11:30:03Z → 本次改亚秒 11:30:02.876080Z（T0_offset 不适用：GCN 2973 的 −16 s「前兆」仅为 3.6σ 低显著 hint，非①级确证，|offset|>1 s 证据不足）。行级时间轴：X 射线 BA 8 行保 time（BAT 触发历元）重算 mjd；GCN 绝对锚行保 mjd、time 平移 +0.123920 s；相对窗口行（GCN 2976）保 time 重算 mjd；δ=T0_new−T0_old=−0.123920 s。\n分类（§3.9）：现库 sub_tag=sgrb 无来源依据；t90=3.936±2.012 s（external/swift_bat，15-350 keV，T50=1.884±0.384 s）、t90=4.1 s、T50=2.1 s（GCN 2973）、双峰结构（首峰 2 s、次峰 ~1 s、可能 −16 s 前兆）→ 按 t90 判据中心值 >2 s 属 lgrb、T50 <2 s 属短暴，证据互斥 → sub_tag 留空待决（PR 待决①）。\n别名证据：「GRB050124」（GCN 2972/2973/2982/5269 主题行、2974 正文原文用名）；「GRB 050124」（GCN 2974/2976/2979/2981/2983/2989/3000/4575 主题行、2977/5269 正文原文用名，external/swift_bat、external/swift_grb name 同形）；「BAT 103647」（external/swift_bat name_alt）；「Swift 103647」（external/swift_grb name_alt）。\n测光检索（2026-12-20）：仓内 gcn/archive 46,198 篇全文检索（GRB050124 / trigger 103647）命中 16 篇并逐篇实读——14 篇属本源（2972、2973、2974、2975、2976、2977、2978、2979、2981、2982、2983、2989、3000、5269 含全部测光通告；2978/2983/2989 Keck/NOTCam NIR 探测确认但原文无数值不入库）；GCN 4575 主题行误标实属 GRB060124（正文引 Holland et al. GCN 4570；GCN 4588 互证 Tomita et al. #4575 属 GRB060124）→ 本源该行置 discard=y，该观测已在 GRB060124A lc 入库（2026-12-04 审核）；GCN 3693 为同类误标先例（正文属 GRB 050726，GCN OPS 注记：主题行已由 050124 更正为 050726），不入本源；external/rssgrbag 0 条、external/grbsn_webtool 无本源；UVOT 官方库 noc-db（MAST hlsp uvotgrb v1，Roming+2017 ApJS 228,13）GRB050124 行数=0（UVOT 仅 GCN 2982 FC 限量 V>17.4）；OpenAlex 检索（search=GRB050124 命中 15 条，逐条过滤）唯一含本源测光表的 VoR 文献为 Berger+2005（IOP PDF 实读）→ 新增 6 行：Table 2 四条 Keck-1/NIRC J/Ks 测光（Ks 19.66±0.06 @1.02 d、J 20.90±0.05 @1.01 d、Ks 20.63±0.18 @1.99 d、J 22.04±0.17 @2.01 d，表注明示未做银消改正）＋ VLA 4.86 GHz 3σ<130 μJy、8.46 GHz 3σ<100 μJy @ 2005-01-29.41 UT（§2.3；GCN 3000 的 8.46 GHz 2σ 99 μJy 行置 discard=y）。\n宿主：GCN 5269 报 XRT 圈内唯一目标 R=23.9（VLT/FORS1，2005-04-29 与 05-10 成像）为 possible host galaxy（候选宿主，未定论，不建 host_galaxy，lc 行已注明）；红移无测量（Berger+2005 未获本源谱，宿主候选未测）→ redshift 留空。",
+  "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "1sigma",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
+  },
+  "articles": [
+    {
+      "name": "Berger+2005",
+      "url": "https://doi.org/10.1086/431579",
+      "title": "The Discovery of the Optical and Near-IR Afterglows of the First Swift Gamma-Ray Bursts",
+      "bibtex": "@ARTICLE{2005ApJ...629..328B,\n       author = {{Berger}, E. and {Fox}, D.~B. and {Kulkarni}, S.~R. and {Krzeminski}, W. and {Soderberg}, A.~M. and {Frail}, D.~A. and {Burrows}, D.~N. and {Cenko}, S.~B. and {Murphy}, E.~J. and {Price}, P.~A. and {Gal-Yam}, A. and {Moon}, D.-S. and {Gehrels}, N. and {Freedman}, W.~L. and {Persson}, S.~E. and {Barthelmy}, S. and {Hill}, J.~E. and {Nousek}, J.~A. and {Moretti}, A.},\n        title = \"{The Discovery of the Optical and Near-IR Afterglows of the First Swift Gamma-Ray Bursts}\",\n      journal = {\\apj},\n         year = 2005,\n       volume = {629},\n         pages = {328-333},\n          doi = {10.1086/431579},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
