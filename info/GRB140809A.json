@@ -1,30 +1,41 @@
 {
   "transient_id": "GRB140809A",
-  "alias": [],
+  "alias": [
+    "GRB 140809A",
+    "GRB140809133",
+    "MASTER OT J114655.24+660959.3"
+  ],
   "ra": 176.728708,
   "dec": 66.166806,
-  "T0": "2014-08-09T03:11:10Z",
-  "T0_ref": null,
+  "T0": "2014-08-09T03:11:10.196Z",
+  "T0_ref": "FERMIGBRST trigger_time=2014-08-09T03:11:10.196Z（trigger 429246673，external/fermi_gbm name_alt GRB140809133）；GCN 16681 给 03:11:10.20 UT（四舍五入一致，差 4 ms<60 ms）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/UVOT",
+  "Trigger_Instrument": "Fermi/GBM",
   "redshift": 0.041372,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 0.2,
+  "pos_ref": "GCN 16675（Virtual Telescope，Masi）OT 位置 J2000，天体测量残差 0.2″；Swift/UVOT 位置与之相符（GCN 16676）",
   "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
-  "sub_tag": [],
+  "redshift_ref": "GCN 16676：OT 所在星系 CG+11-15-003 z=0.041372（=PGC 36760=SDSS J114654.97+660942.3，GCN 16674 给 z=0.0413）",
+  "comment": "触发身份改判：旧 Trigger_Instrument=Swift/UVOT 系后续观测仪器（GCN 16676：Swift as follow-up 观测 Fermi Trigger 429246673），本源触发仪器为 Fermi/GBM（GCN 16681）。T0 由整秒 2014-08-09T03:11:10Z 改为触发仪器目录亚秒值 2014-08-09T03:11:10.196Z（FERMIGBRST，external/fermi_gbm trigger_time；GCN 16681 原文 At 03:11:10.20 UT，四舍五入一致、差 4 ms<60 ms），δ=+0.196 s，全表 mjd:=T0+time 同步重算（各行 time 为触发历元 T−T0 口径；本源 lc 无 X 射线行）。定位：ra/dec 保持 GCN 16675（Virtual Telescope 17″，Masi）OT 天体测量位置（J2000，残差 0.2″；Swift/UVOT 位置与之相符，GCN 16676）；MASTER 位置 11h46m55.24s +66d09m59.3s（GCN 16674/ATEL 6379）备查；0.2″ 为天体测量残差口径，来源未标注置信水平，pos_error_confidence 留空。z=0.041372 为 OT 所在星系红移（GCN 16676 原文 CG+11-15-003；GCN 16674 报 PGC 36760=SDSS J114654.97+660942.3 z=0.0413，Rochester Bright Supernovae 页写 MCG+11-15-3，同一星系），非 GRB 自身红移、OT 与触发的成协未证，红移类型原文未声明故 redshift_type 留空；候选宿主未达 host_galaxy 建档条件。GRB 性质存疑：GCN 16676 结论 unlikely to be a GRB（XRT 77.2–79.2 ks 数据无 X 射线对应体，3σ<4.0e-3 ct/s，0.3–10 keV；UVOT v 亮度与 MASTER 17.0m 相符）；GBM 触发本身真实：t90=69.12±6.80 s（50–300 keV，FERMIGBRST external/fermi_gbm，按目录 t90 判 lgrb），GCN 16681 给 T90≈70 s 一致。别名：GRB 140809A（GCN 16674/16681 原文用名）；GRB140809133：GCN 16681 原文用名 trigger 429246673 / 140809133（FERMIGBRST trigger_name，external/fermi_gbm name_alt）；MASTER OT J114655.24+660959.3（ATEL 6379 原文用名，即本条目坐标所指 OT，MASTER 方称 possible supernova）。检索留证（2026-12-20）：仓内 gcn/archive 46,198 篇全文检索命中 4 篇（16674 MASTER 发现、16675 VT、16676 Swift/UVOT、16681 GBM；另 GCN 23947/23958 系 GRB 190311A Mondy 通告，仅校星表含坐标相近的 SDSS 星名 J140809.64+533055.9，非本源名、与本源无关）；external/rssgrbag、grbsn_webtool 无记录；GCN 站复核 GCN 16676/16681 与库内存档一致；OpenAlex 命中 4 条均为 GCN/GCN Report 记录，其中 GRB 140809A: Swift ToO observations（ADS 2015GCN.17853....1E）属 GCN 17858 官方撤回簇（17842–17857 系旧 Swift ToO 自动管线误发，原文 Please disregard），无有效观测；arXiv API 0 命中、Crossref 无本源专文；TNS 无本源/OT 条目（2014 年 TNS 前事件）；未发现含本源测光表的研究论文。本 PR 补 MASTER/VT 3 行；XRT 上限（0.3–10 keV）属 X 射线数据不入库。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [],
   "host_galaxy": null
