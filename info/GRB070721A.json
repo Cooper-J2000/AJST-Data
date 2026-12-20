@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB070721A",
-  "alias": [],
-  "ra": 3.144,
-  "dec": -28.53,
-  "T0": "2007-07-21T10:01:08Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 070721A",
+    "BAT 285653",
+    "Swift 285653"
+  ],
+  "ra": 3.16305,
+  "dec": -28.55019,
+  "T0": "2007-07-21T10:00:56.330340Z",
+  "T0_ref": "GCN 6639（原文 10:01:08，GCN OPS NOTE 2007-08-24 更正为 10:00:56）+ external/swift_bat trigger_time=2007-07-21T10:00:56.330340Z（触发仪器目录亚秒值；external/swift_grb 同值）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,42 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 2.3,
-  "pos_ref": "GCN 6644",
+  "pos_error": 1.7,
+  "pos_ref": "UKSSDC Swift-XRT GRB Catalogue（Evans+2009 MNRAS 397 1177；external/swift_xrt_live 快照 2026-07-21）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "身份：Swift/BAT trigger 285653（GCN 6639/6642 原文 trigger=285653；external/swift_bat、external/swift_grb、external/uvot_grb 同行命中）。别名证据：GRB 070721A ← GCN 6642/6644 通告标题原文用名（external/swift_bat、external/swift_grb 的 name 字段同形）；BAT 285653 ← external/swift_bat name_alt；Swift 285653 ← external/swift_grb name_alt。\nT0：原库 2007-07-21T10:01:08Z 系 GCN 6639 勘误前值——GCN 6639 末尾 GCN OPS NOTE（2007-08-24）『the trigger time was corrected from 10:01:08 to 10:00:56』；触发仪器目录 external/swift_bat summary_general.txt trigger_time_UTC=2007-07-21T10:00:56.330340（MET 206704858.432），external/swift_grb 同值，external/uvot_grb TRIGTIME=206704856.0（=10:00:56.000 UTC）；external/swiftgrbba（HEASARC Burst Advocate 表）仍载旧值 10:01:08，UKSSDC Burst Analyser 光变时间轴亦锚 10:01:08，bot 建库即沿用该旧锚 → T0 取 2007-07-21T10:00:56.330340Z（触发仪器目录亚秒照录，2026-12-06 d8da5ea6 规则；swift_bat 与更正后 GCN 6639 仅差亚秒）。T0 改动 +11.669660 s：全表 22 行保 mjd、平移 time（§3.8；18 行 band=10keV 的 X 射线行只动 time 一列、source 恒空、行数行序不变，PR 正文另行点明）；BAT T100 起点 −0.12 s（external/swift_bat summary_burst_durations），无 >1 s 真偏移，不写 T0_offset。\n定位：原库 ra=3.144/dec=−28.53 实为 GCN 6642 BAT 地面位（误差 2.3′，90%），bot 误记 pos_error=2.3″ 且 pos_ref 误指 GCN 6644 → 按定位优先级（2026-11-30 裁定）改判 XRT 增强位 ra=3.16305/dec=−28.55019、pos_error=1.7″（Err90 列，90% 置信；UKSSDC Swift-XRT GRB Catalogue=Evans+2009 MNRAS 397 1177 在线目录，external/swift_xrt_live 快照 2026-07-21）。备查：GCN 6644 XRT 增强位 3.16348/−28.55017 ±2.3″（90%）；Evans+2009（arXiv v3 表 5，VoR 被 Cloudflare 拦，未取）3.16333/−28.55000 ±1.6″（90%）；UVOT 余辉位 GCN 6676 3.16343/−28.55020 ±2.0″（90%）；NOT/VLT 源（USNO-B1 定标）GCN 6674 3.16304/−28.55025；旧库坐标（BAT 地面位）3.144/−28.53。无已发表文献光学对应体天体测量坐标（Melandri+2008 未探测）。来源未标注置信水平者无——本处 90% 为 swift_xrt_live Err90 列明示。\n分类：sub_tag=XRF——GCN 6642 原文『the burst can be classified as an X-ray flash』（25-50/50-100 keV fluence 比 1.38，Epeak≲30 keV）；T90=3.4±0.2 s（15-350 keV，GCN 6642），external/swift_bat t90=3.348±0.455 s 同量级；按来源分类填 XRF，未自算。\n测光检索留证（2026-12-18）：仓内 gcn/archive 全文检索（070721A/285653）7 篇（6639/6642/6644/6645/6648/6674/6676，前三篇无光学数值）；external/rssgrbag 0 行、external/grbsn_webtool 0 事件；external/mpe_greiner 有 GRB 070721X 条目（BAT 星载位 3.175/−28.55，OT=y，无触发时刻；位置/日期同源，疑即本暴，命名无 GCN 背书未入 alias）；GCN 通告 7 篇全文核对：6645（FTS R>20.0）、6648（UVOT 3σ 上限 7 行）、6674（NOT/VLT 3 行）、6676（UVOT 弱探测 2 行）已入库/修正；外部检索（WebSearch+出版社/arXiv）：Melandri+2008（ApJ 686 1209，VoR PDF 已取于 downloads/，其表 2 FTS 上限 2 行入库、GCN 6645 版本被取代置 discard=y）、Evans+2009（MNRAS 397 1177，X 射线目录论文，仅用于定位，无光学测光）、HESS GRB 星表（VHE 上限，非光学不入库）、Veres+2010/Bi+2018（XRF 分类研究，未取表不入库）；CDS/VizieR/SIMBAD 2026-12-18 站点级不可达（CDS『Page unavailable』），Melandri+2008 电子版 Table 1 未取得（表 2 已含该源全部数值，已在 audit/unverified.tsv 登记）→ 本 PR 净增 11 行（新增 11、discard 0→1）。mag_system：UVOT 9 行推定 Vega（Swift/UVOT 出厂定标惯例，据 Breeveld+2011）；R 波段 5 行原文未声明系统，mag_system 留空。Gext_corr：GCN 6648 原文明确未做银消改正（E(B−V)=0.01）→ 7 行 n；GCN 6676 全文无改正声明 → 2 行 n；Melandri+2008 表 1 注 『Magnitudes are not corrected for Galactic extinction』→ 2 行 n；GCN 6645/6674 全文无改正声明 → n。红移：无测定（swift_xrt_live z=N/A；NOT/VLT 仅测光），留空。GCN 6674 R≈22.9 源两历元不变且点状，未必为余辉（可能宿主/无关源），已在该行 comment 注明。",
+  "sub_tag": [
+    "XRF"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of gamma-ray bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Melandri+2008",
+      "url": "https://doi.org/10.1086/591243",
+      "title": "The Early-Time Optical Properties of Gamma-Ray Burst Afterglows",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Breeveld+2011",
+      "url": "https://doi.org/10.1063/1.3621807",
+      "title": "An Updated Ultraviolet Calibration for the Swift/UVOT",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
