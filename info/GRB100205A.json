@@ -1,26 +1,37 @@
 {
   "transient_id": "GRB100205A",
-  "alias": [],
-  "ra": 141.385,
-  "dec": 31.74,
-  "T0": "2010-02-05T04:18:43Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "alias": [
+    "GRB 100205A",
+    "BAT 411248"
+  ],
+  "ra": 141.38779,
+  "dec": 31.74009,
+  "T0": "2010-02-05T04:18:43.074340Z",
+  "T0_ref": "GCN 10361（Swift/BAT trigger=411248，04:18:43 UT 整秒）；亚秒按 §3.2 直接取触发仪器目录 external/swift_bat trigger_time=2010-02-05T04:18:43.074340Z（external/swift_grb 同值互证）",
+  "T0_offset": -15,
+  "T0_offset_ref": "GCN 10371（Swift/BAT 精化分析）：mask-weighted 光变 starting at ~T-15 sec，辐射早于自动触发取负（近似读数；先例 GRB141130A/GRB180222A）",
   "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.7,
-  "pos_ref": "GCN 10367",
+  "pos_error": 1.9,
+  "pos_ref": "external/swift_xrt_live（UKSSDC Swift-XRT live catalogue，快照 2026-07-21，Err90 列）",
   "redshift_type": null,
-  "redshift_ref": "catalog:swift_grb",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "redshift_ref": null,
+  "comment": "审核 2026-12-18，Rusty-Harpoon@Zcode(A)，claim PR #1998。定位：原值 ra=141.385, dec=31.740 实为 Swift/BAT 地面位（GCN 10371，2.1′ radius 90% containment），却配 pos_error=1.7″（GCN 10367 XRT enhanced 口径）——坐标与误差原不一致；现按 §3.1 优先级②取 XRT enhanced 最新精化位 ra=141.38779, dec=31.74009、pos_error=1.9″（external/swift_xrt_live UKSSDC Swift-XRT live catalogue 快照 2026-07-21 Err90 列→pos_error_confidence=90）；备查：GCN 10367 位 141.38751, +31.74050（1.7″, 90%）；Chrimes+2019（MNRAS 488, 902, VoR §2）引同一 enhanced 位 09h25m33.08s, +31°44′24.3″（1.7″, 90%）与本值一致；GCN 10366 NIR 候选体位 09h25m33.02s, +31°44′25.0″（~0.5″，属 GCN 通告非已发表文献对应体天体测量位，不作定位依据）。T0：原 2010-02-05T04:18:43Z（GCN 10361 整秒值）；亚秒按 §3.2 取触发仪器目录 external/swift_bat trigger_time=2010-02-05T04:18:43.074340Z（external/swift_grb 同值互证），δ=+0.074340 s；全表 time 不动、mjd:=新 T0+time 整体平移（含 11 行 10keV X 射线只动 mjd、source 恒空），行数行序不变。T0_offset=-15 s：GCN 10371（Swift/BAT 精化分析）mask-weighted 光变 starting at ~T-15 sec，辐射早于自动触发取负（近似读数；先例 GRB141130A/GRB180222A）。红移：无实测值；external/swift_grb 目录 redshift=11.0（redshift_type=PL，ref=2010GCN.10374....1C）系 GCN 10374 的 Lyα 截断猜想（K−H=1.6±0.5 mag 若全由 Lyα 吸收所致则 11≲z≲13.5），非实测，不采纳，redshift_ref 由 catalog:swift_grb 置 null；Chrimes+2019（VoR）由 X 射线与 NIR 两路 SED 统计论证得最可能 4<z<8，HST/WFC3 F160W/F606W 宿主非探测（2010-12-06，programme 11840，3σ>26.7/27.1 mag）——均为统计论证/宿主限值，不入 redshift 字段、HST 限值不入 lc。分类：t90=25.844±4.358 s（external/swift_bat，15–350 keV）→按目录 t90 判 lgrb；GCN 10371 T90=26.0±8 s（15–350 keV）一致。alias 证据：GCN 10361 原文用名「GRB 100205A」；external/swift_bat name_alt「BAT 411248」（trigger=411248）。测光检索（2026-12-18）：仓内 gcn/archive 全文检索「GRB 100205A/100205A/trigger 411248」命中 14 篇（10361/10362/10364/10365/10366/10367/10369/10370/10371/10374/10375/10383/10398/10399，逐篇核对原文；10397 属 GRB 100205B 不同事件——Fermi/GBM 触发 11:45:38.258Z、RA 133.92 Dec −23.02，与本源无关）；external/rssgrbag 0 条、external/grbsn_webtool 0 条；ADS/SciX 无本机 API 凭据（search-limited，登记 audit/unverified.tsv），以 OpenAlex/arXiv 全文通道追引文：Chrimes+2019 VoR（OUP 直连 403 整站反爬，经 LJMU 机构库 researchonline.ljmu.ac.uk id/eprint/11372 取得同版 PDF）表 1 补 6 行 Gemini 测光；Kann+2024（arXiv:2403.00101）仅正文提及、无数据表；Fortin+2024（arXiv:2410.16979）表 1 mJ/mH/T_J/T_H=24.29/23.63/5.48h/4.73h 系转录 Chrimes+2019 表 1，逐值一致、不再入库；Greiner+2010（arXiv:1011.0618）GROND 限值与 GCN 10383 原值一致、无新值；Selsing+2019（XS-GRB，arXiv:1802.07727）X-shooter 10.8 ks 光谱 3 d 后观测、无余辉/宿主探测（光谱非测光，不入库）。本 PR 补 7 行（Chrimes+2019 表 1 六行 + GCN 10375 CFHT z′ 一行）、3 行置 discard=y 留溯源（GCN 10361 white 初报→GCN 10370 精化；GCN 10365 r 初报→Chrimes 表 1 再归约；GCN 10366 K 初报→GCN 10374 AB 定标→Chrimes 表 1）；X 射线 11 行（10keV，BA）除 mjd 平移外一律未动。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2019MNRAS.488..902C,\n       author = {{Chrimes}, A.~A. and {Levan}, A.~J. and {Stanway}, E.~R. and {Berger}, E. and {Bloom}, J.~S. and {Cenko}, S.~B. and {Cobb}, B.~E. and {Cucchiara}, A. and {Fruchter}, A.~S. and {Gompertz}, B.~P. and {Hjorth}, J. and {Jakobsson}, P. and {Lyman}, J.~D. and {O'Brien}, P. and {Perley}, D.~A. and {Tanvir}, N.~R. and {Wheatley}, P.~J. and {Wiersema}, K.},\n        title = \"{The case for a high-redshift origin of GRB 100205A}\",\n      journal = {\\mnras},\n     keywords = {gamma-ray burst: individual: 100205A, galaxies: high redshift, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2019,\n        month = sep,\n       volume = {488},\n       number = {1},\n        pages = {902-909},\n          doi = {10.1093/mnras/stz1811},\narchivePrefix = {arXiv},\n       eprint = {1907.00213},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019MNRAS.488..902C},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
