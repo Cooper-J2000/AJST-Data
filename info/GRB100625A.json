@@ -1,10 +1,16 @@
 {
   "transient_id": "GRB100625A",
-  "alias": [],
-  "ra": 15.79575,
-  "dec": -39.08842,
-  "T0": "2010-06-25T18:32:27.799000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 100625A",
+    "BAT 425647",
+    "GRB100625773",
+    "bn100625773",
+    "GRB 100625.773"
+  ],
+  "ra": 15.795458,
+  "dec": -39.088444,
+  "T0": "2010-06-25T18:32:28.377940Z",
+  "T0_ref": "Swift/BAT trigger 425647; external/swift_bat trigger_time=2010-06-25T18:32:28.377940Z; GCN 10884 (18:32:28 UT); swift_grb snapshot 同值",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -13,15 +19,15 @@
     "grb"
   ],
   "pos_error": 1.8,
-  "pos_ref": "GCN 10886",
-  "redshift_type": null,
-  "redshift_ref": "catalog:minaev2020",
-  "comment": "catalog-only: Minaev & Pozanenko 2020 (MNRAS 492, 1919) Type I/II sample",
+  "pos_ref": "Fong+2013 Table 1 (refined enhanced Swift-XRT position)",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Fong+2013 (host spectrum, z=0.452±0.002)",
+  "comment": "catalog-only: Minaev & Pozanenko 2020 (MNRAS 492, 1919) Type I sample。审核 (Rusty-Harpoon@Zcode(A), 2026-12-18)：(1) T0：旧值 2010-06-25T18:32:27.799Z 系 Konus-Wind 自身触发时刻（GCN 10890 原文 T0=66747.799 s UT (18:32:27.799)，非触发仪器），按 §3.2 触发仪器优先改取 Swift/BAT 目录亚秒值：trigger_time=2010-06-25T18:32:28.377940Z（trigger 425647，external/swift_bat summary_general_info 快照；external/swift_grb 快照同值；GCN 10884 通告 18:32:28 UT、GCN 10912 Fermi/GBM 触发 18:32:28.47 UT 相邻互证；GCN 10891 掩码权曲线起于 ~T-0.1 s）；δ=T0新−T0旧=+0.578940 s，亚秒级直接改进 T0、不写 T0_offset；swiftgrbba 快照 trigger_time=2010-06-25T18:32:28.000Z（Burst Analyser 整数秒口径）备查。lc 全表 30 行 mjd:=新 T0+time 重算自洽（X 射线 BA 4 行保 time 只动 mjd，§3.8 路径②：BA 时间本以 BAT 触发为纪元；非 X 射线行为绝对锚/原文相对时长，同步平移）。(2) 定位：旧值 ra=15.79575/dec=-39.08842 系 bot 自 Minaev+2020 表 A1 （recno 175）转抄；GCN 10886 原始增强位 15.79574/-39.08842（1.8″, 90% confidence）；采用发表文献版精化 XRT 增强位 ra=15.795458/dec=-39.088444（=01:03:10.91s/-39:05:18.4in，Fong+2013 Table 1；Nicuesa Guelbenzu+2012 Table 1 同值，两者均注明取自 UKSSDC xrt_positions/Evans 2011 精化值；external/swift_grb 目录 ra/dec 同值）；pos_error=1.8″ 不变（90% 包含半径口径，XRT 位置本身性质）；无已发表光学对应体天体测量位（Fong+2013 仅给出宿主 G1 相对位置/标记，未发表 G1 坐标），故维持 XRT 增强位优先级。(3) 红移：z=0.452 来自宿主星系光谱拟合（Fong+2013 §2.2/§4.1：Magellan/Clay LDSS3 VPH-ALL 2×2700 s（2011-10-21）宿主谱 4000 Å break+Ca II H&K+Hβ/Hγ/Hδ 吸收特征，z=0.452±0.002；IMACS 仅用于 2010-11-14 晚期 griz 成像；external/swift_bat GRBlist_redshift_BAT z_method=he=宿主光谱测量），redshift_type=spec-host、redshift_ref=Fong+2013；原 redshift_ref=catalog:minaev2020 为二级转引（其表 A1 z=0.452 注 ref 13=Fong+2013）。(4) sub_tag=sgrb 依据：Swift/BAT 目录 t90=0.332±0.037 s（15-350 keV，external/swift_bat）；GCN 10891 t90=0.33±0.03 s；GCN 10912 GBM t90≈0.32 s（50-300 keV）；Minaev+2020 分类 Type I（params.grb_type=I）；按目录 t90 判 sgrb（远小于 2 s）。(5) alias：『GRB 100625A』为 GCN 10884/10885/10886/10887/10888/10889/10890/10891/10892/10897/10905/10906/10912 系列通告原文用名（event 名）；『BAT 425647』为 external/swift_bat 快照 name_alt（trigger 425647）；『GRB100625773』『bn100625773』『GRB 100625.773』为 external/fermi_gbm 快照 name_alt（GBM trigger 299183550 / 100625773，GCN 10912 原文 trigger 299183550 / 100625773），目录背书保留。(6) 宿主：XRT 误差圈内单星系 G1（Fong+2013：Pcc(<δR)≈0.04；早型 E，M*≈4.6e9 M⊙，年龄 0.6-0.8 Gyr，光谱 z=0.452 确认）→ host_galaxy 建立，Fong+2013 Table 2 Host 列 13 点银消改正后 AB 宿主测光（band/mag/mag_err/mag_sys/source）记入 host_galaxy.photometry；原文未发表 G1 坐标，host_galaxy 不填 ra/dec。(7) 测光检索留证（2026-12-18）：仓内 gcn/archive 全文检索『100625』命中 13 篇（10884-10892/10897/10905/10906/10912），其中含光学/NIR 测光数值 4 篇：10885 MOA（I>22.77）、10887 Gemini（r~23）、10889 IRSF（J/H/Ks 上限）、10892 UVOT（9 条 3σ 限）；10906 GROND 通告无数值；external/rssgrbag 0 行、external/grbsn_webtool 无该事件、external/uvot_grb 与 swiftgrbba 仅目录参数；GCN 站与仓内 archive 同集；研究文献 3 篇均实际取原文：Fong+2013（ApJ 769, 56，VoR IOP HTML）、Nicuesa Guelbenzu+2012（A&A 548, A101；aanda.org 整站 DataDome 403/captcha、CDS 无机读表 J/A+A/548/A101，取 arXiv:1206.1806v1 三方交叉，未通读 VoR，已登记 audit/unverified.tsv）、Fong+2015（ApJ 815, 102，VoR IOP HTML 表 7/表 8）；TNS 不适用（Swift GRB 命名）。新增 lc 22 行（UVOT 9+Gemini 1+GROND 7+Fong+2013 4+VLA 1），修改 4 行（MOA/IRSF×3 中点与 Ks 修正，Gemini 行新建即 discard=y 留溯源），X 射线 4 行仅 mjd 随 T0 平移。(8) 转引与取代裁决：Fong+2015 表 7 两行为转引（g<1.32 µJy@12.2hr=GROND 同一观测、J<1.0 µJy@33.9hr=Fong+2013 PANIC 同一观测，其 δt=33.9hr 与 Fong+2013 的 38.9hr 矛盾，不另录）；GCN 10884 UVOT 初报 FC 白光 ~19.6 同帧被 GCN 10892 终值 >21.2 取代，不另录；GCN 10897/10905 通告无星等数值不入库；GROND 第二/三历元（Jun 27、Jul 1）与 Fong+2013 GMOS 第二历元仅宿主测光，记 host_galaxy.photometry 不入 lc。",
   "sub_tag": [
     "sgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -75,7 +81,12 @@
         "v": 0.1652892561983471
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [
     {
@@ -98,7 +109,120 @@
       "source": "bot",
       "title": "Revisiting the Spectral-Energy Correlations of GRBs with {\\it Fermi} Data I: Model-wise Properties",
       "url": "https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract"
+    },
+    {
+      "name": "NicuesaGuelbenzu+2012",
+      "url": "https://doi.org/10.1051/0004-6361/201219551",
+      "title": "Multi-color observations of short GRB afterglows: 20 events observed between 2007 and 2010",
+      "bibtex": "@ARTICLE{2012A&A...548A.101N, author = {{Nicuesa Guelbenzu}, A. and {Klose}, S. and {Greiner}, J. and others}, title = {Multi-color observations of short GRB afterglows: 20 events observed between 2007 and 2010}, journal = {A&A}, year = 2012, volume = {548}, eid = {A101}, pages = {A101}, doi = {10.1051/0004-6361/201219551}, eprint = {1206.1806}, archivePrefix = {arXiv}}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Fong+2015",
+      "url": "https://doi.org/10.1088/0004-637X/815/2/102",
+      "title": "A Decade of Short-duration Gamma-Ray Burst Broadband Afterglows: Energetics, Circumburst Densities, and Jet Opening Angles",
+      "bibtex": "@ARTICLE{2015ApJ...815..102F, author = {{Fong}, W. and {Berger}, E. and {Margutti}, R. and {Zauderer}, B.~A.}, title = {A Decade of Short-duration Gamma-Ray Burst Broadband Afterglows: Energetics, Circumburst Densities, and Jet Opening Angles}, journal = {ApJ}, year = 2015, volume = {815}, pages = {102}, doi = {10.1088/0004-637X/815/2/102}, eprint = {1509.02922}, archivePrefix = {arXiv}}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "redshift": 0.452,
+    "redshift_err": 0.002,
+    "redshift_type": "spec-host",
+    "photometry": [
+      {
+        "band": "r",
+        "mag": 22.76,
+        "mag_err": 0.23,
+        "mag_sys": "AB",
+        "source": "Fong+2013 Table 2 Host 列; 2010 Jun 26.288 (GMOS 5x120s)"
+      },
+      {
+        "band": "i",
+        "mag": 22.1,
+        "mag_err": 0.15,
+        "mag_sys": "AB",
+        "source": "Fong+2013 Table 2 Host 列; 2010 Jun 26.301 (GMOS 3x120s)"
+      },
+      {
+        "band": "z",
+        "mag": 22.23,
+        "mag_err": 0.15,
+        "mag_sys": "AB",
+        "source": "Fong+2013 Table 2 Host 列; 2010 Jun 26.314 (GMOS 5x120s)"
+      },
+      {
+        "band": "J",
+        "mag": 21.48,
+        "mag_err": 0.05,
+        "mag_sys": "AB",
+        "source": "Fong+2013 Table 2 Host 列; 2010 Jun 27.392 (PANIC 35x60s)"
+      },
+      {
+        "band": "r",
+        "mag": 22.63,
+        "mag_err": 0.09,
+        "mag_sys": "AB",
+        "source": "Fong+2013 Table 2 Host 列; 2010 Jun 28.394 (GMOS 5x120s)"
+      },
+      {
+        "band": "i",
+        "mag": 22.14,
+        "mag_err": 0.04,
+        "mag_sys": "AB",
+        "source": "Fong+2013 Table 2 Host 列; 2010 Jun 28.404 (GMOS 5x120s)"
+      },
+      {
+        "band": "z",
+        "mag": 22.07,
+        "mag_err": 0.1,
+        "mag_sys": "AB",
+        "source": "Fong+2013 Table 2 Host 列; 2010 Jun 28.414 (GMOS 5x120s)"
+      },
+      {
+        "band": "J",
+        "mag": 21.4,
+        "mag_err": 0.06,
+        "mag_sys": "AB",
+        "source": "Fong+2013 Table 2 Host 列; 2010 Jul 02.398 (PANIC 18x180s)"
+      },
+      {
+        "band": "g",
+        "mag": 23.87,
+        "mag_err": 0.19,
+        "mag_sys": "AB",
+        "source": "Fong+2013 Table 2 Host 列; 2010 Nov 14.114 (IMACS 2x420s)"
+      },
+      {
+        "band": "i",
+        "mag": 22.04,
+        "mag_err": 0.07,
+        "mag_sys": "AB",
+        "source": "Fong+2013 Table 2 Host 列; 2010 Nov 14.123 (IMACS 1x240s)"
+      },
+      {
+        "band": "r",
+        "mag": 22.59,
+        "mag_err": 0.13,
+        "mag_sys": "AB",
+        "source": "Fong+2013 Table 2 Host 列; 2010 Nov 14.196 (IMACS 1x360s)"
+      },
+      {
+        "band": "z",
+        "mag": 21.88,
+        "mag_err": 0.22,
+        "mag_sys": "AB",
+        "source": "Fong+2013 Table 2 Host 列; 2010 Nov 14.200 (IMACS 1x180s)"
+      },
+      {
+        "band": "Ks",
+        "mag": 20.76,
+        "mag_err": 0.1,
+        "mag_sys": "AB",
+        "source": "Fong+2013 Table 2 Host 列; 2011 Dec 07.16 (FourStar 90x10s)"
+      }
+    ],
+    "comment": "宿主 G1：XRT 1.8″（90%）误差圈内单星系，Pcc(<δR)≈0.04；早型（E），光谱 z=0.452±0.002（Magellan/Clay LDSS3 宿主谱：4000 Å break+Ca II H&K+Balmer 吸收），M*≈4.6e9 M⊙、年龄 0.6-0.8 Gyr（Fong+2013 Table 3/§4.1）；测光为 Table 2 Host 列（AB，银消改正后，Schlafly & Finkbeiner 2011）；原文未发表 G1 坐标，故不填 ra/dec；历元见 photometry[].source",
+    "source": "Fong+2013 https://doi.org/10.1088/0004-637X/769/1/56"
+  }
 }
