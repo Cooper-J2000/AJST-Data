@@ -1,29 +1,56 @@
 {
   "transient_id": "GRB200227A",
-  "alias": [],
-  "ra": 56.43302,
-  "dec": 9.48264,
-  "T0": "2020-02-27T07:20:08Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 200227A",
+    "GRB200227306",
+    "BAT 958592",
+    "HEB200227305"
+  ],
+  "ra": 56.43305,
+  "dec": 9.48261,
+  "T0": "2020-02-27T07:20:08.006260Z",
+  "T0_ref": "Swift/BAT 官方目录 trigger_time=2020-02-27T07:20:08.006260Z（trigger 958592；external/swift_bat 快照，2026-07-21 镜像）；GCN 27234 'At 07:20:08 UT, the Swift Burst Alert Telescope (BAT) triggered'（整秒）一致；Fermi/GBM 同日触发（GCN 27233/27239：trigger 604480813.702942/200227306 = 07:20:08.70 UT，external/fermi_gbm trigger_time=2020-02-27T07:20:08.703Z），整数秒一致、依规则取触发仪器 Swift 亚秒值",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 2.5,
-  "pos_ref": "GCN 27243",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 1.9,
+  "pos_ref": "UKSSDC Swift-XRT enhanced position（swift.ac.uk/xrt_positions/958592，2026-12-20 实取：RA 56.43305、Dec +9.48261、90% error radius 1.9″，UVOT 场天测精化、7 次重叠、2722 s PC 数据；HEASOFT 6.35.2）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "T0 亚秒精化：原 T0=2020-02-27T07:20:08Z（bot 整秒；extra_data 原值 t0_basis='meta_trigger'、t0_note='t0 为 meta trigger-time（真实触发时刻）'，Issue #68 已证该标记不可信）；GCN 27234 整秒 'At 07:20:08 UT'（trigger=958592）；Swift/BAT 官方目录 trigger_time=2020-02-27T07:20:08.006260Z（external/swift_bat 快照）→ 按规则直接取触发仪器目录亚秒值写 T0，lc 全表 mjd:=新T0+time（整体平移 δ=+0.006260 s，行数行序不变）。多仪器触发：Fermi/GBM（GCN 27233/27239，MET 604480813.702942 = 07:20:08.70 UT，external/fermi_gbm trigger_time=07:20:08.703Z）与 Insight-HXMT/HE（GCN 27251，其自身 T0=07:20:16.15 口径）同日探测；整数秒一致、互相矛盾时有 Swift 取 Swift。定位：原 ra/dec=56.43302/9.48264 实为 GCN 27234 prompt XRT 位（3.5″ 90%）但旧 pos_ref 误挂 GCN 27243（其值 56.43275/+9.48230、2.5″ 90%）；改用 Swift-XRT enhanced 终值 56.43305/+9.48261（UKSSDC xrt_positions/958592，2026-12-20 实取，1.9″ 90%）；中间值与旧值留档备查；无光学/NIR 对应体发表位（UVOT/MITSuME/Mondy/RATIR/AMI-LA 全为上限）→ 按定位优先级取 ②X 射线增强位。sub_tag：t90=30.328±9.202 s（15-350 keV，Swift/BAT 官方目录 external/swift_bat）→ 按目录 t90 判 lgrb；GCN 27246 T90=32.8±9.7 s（15-350 keV）、Fermi GBM 目录 t90=24.32±1.20 s（50-300 keV，external/fermi_gbm）、GCN 27233 'likely LONG GRB'、Insight-HXMT T90=37.71 s（GCN 27251）同向。红移：无测定（全部来源未给）。alias 出处：GRB 200227A（GCN 27234 等通告原文用名）、GRB200227306（Fermi GBM 触发名，external/fermi_gbm name_alt；GCN 27233 原文 'trigger 604480813.702942 / 200227306'）、BAT 958592（external/swift_bat name_alt）、HEB200227305（GCN 27251 原文 Insight-HXMT/HE 触发 ID）。测光检索（2026-12-20）：仓内 gcn/archive 46198 篇全文命中 11 篇（27233/27234/27236/27239/27243/27244/27246/27249/27251/27257/27265，含光学数值 5 篇：27234/27236/27244/27257/27265），external/rssgrbag 0 行、external/grbsn_webtool 无该事件、external/uvot_grb 无该源、external/swift_xrt_live 有该源条目（XRT live 目录参数级：RA/Dec=56.43305/+9.48261、Err90=1.9″ 与所取 enhanced 位一致；该目录为 X 射线余辉参数表、无测光行可入库）；GCN 站同名通告即上述 11 篇（库内全文已含，按触发号 958592/604480813/200227306/HEB200227305 复查无遗漏；另有 6 篇 IceCube-200227A 中微子事件通告 27235/27237/27241/27250/27255/27264 为同日另一事件 05:36:31 UT、RA 348.26/+21.32，非本 GRB，不计入）；arXiv 元数据检索 'GRB 200227A' 0 命中；网络检索命中 Page+2020（MNRAS 499, 3459 = arXiv:2009.13804，实读：本源仅作为中断 S200225q 叠瓦观测的触发被提及，X 射线、无数值表，不入库）与 Rhodes+2026 在线目录（1 行 15.5 GHz 上限，已入库）；TNS 不适用（非 AT/SN 类）。本 PR 测光改动：原 7 行中 GCN 27234 white 行（19.6 粗估）置 discard=y（被 GCN 27244 white_FC 官方上限 20.3 取代）；MITSuME 三行补 time_err=450 s；AZT-33IK 行 time 由曝光起点 19619 s 改为原文 mid 21238.85 s；RATIR 两行 time 由窗口起点 74680 s 改为窗口中点 78066 s；新增 10 行（GCN 27244 UVOT 九波段上限 + Rhodes+2026 AMI-LA 15.5 GHz 上限）；无 X 射线行（本源 lc 无 keV 行）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog",
+    "t0_note": "T0=Swift/BAT 官方目录 trigger_time=2020-02-27T07:20:08.006260Z（trigger 958592）；原 bot 值整秒 07:20:08Z 留档 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Rhodes+2026",
+      "url": "https://arxiv.org/abs/2608.13697",
+      "title": "The second Arcminute Microkelvin Imager - Large Array Gamma-ray burst radio afterglow catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Breeveld+2011",
+      "url": "https://doi.org/10.1063/1.3621807",
+      "title": "An Updated Ultraviolet Calibration for the Swift∕UVOT",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
