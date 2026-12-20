@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB051021B",
-  "alias": [],
-  "ra": 126.059,
-  "dec": -45.534,
-  "T0": "2005-10-21T23:31:54Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 051021B",
+    "Swift 160672"
+  ],
+  "ra": 126.050958,
+  "dec": -45.541111,
+  "T0": "2005-10-21T23:31:53.676000Z",
+  "T0_ref": "Swift/BAT 触发时刻（trigger 160672）：GCN 4126 整秒 'At 23:31:53 UT'；触发仪器官方目录亚秒值 2005-10-21T23:31:53.676000Z（external/swift_bat 快照 summary_general.txt Trig_time_UTC 列 = external/swift_grb HEASARC SWIFTGRB trigger_time，两目录同值）；BAT 飞行通告 SOD 84713.67（=23:31:53.67 UT）互证；取触发仪器目录亚秒值",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +15,37 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 78.0,
-  "pos_ref": "GCN 4135",
+  "pos_error": 1.6,
+  "pos_ref": "UKSSDC UVOT-enhanced XRT 位 1.6″（HEASARC SWIFTGRB 目录 RA/Dec/Err=126.050958/-45.541111/1.6，external/swift_grb；同值见 external/uvot_grb 与 external/swiftgrbba xrt_ra/xrt_dec/xrt_error_radius；方法出处 Goad+2008, A&A 492, 873）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-20）。【身份】Swift/BAT 触发 160672（GCN 4126 原文 'At 23:31:53 UT, Swift-BAT triggered and located GRB 051021B (trigger=160672)'）；同日 GRB 051021A 为 HETE-2 触发（GCN 4151/4159，Yoshida et al.），与本源无关，已排查无混淆。【T0】原 T0=2005-10-21T23:31:54Z（bot 自 HEASARC SWIFTGRBBA 目录 trigger_time=2005-10-21T23:31:54.000000Z 的整秒值，external/swiftgrbba 快照）；按触发仪器目录亚秒裁定改取 2005-10-21T23:31:53.676000Z：external/swift_bat 快照 summary_general.txt Trig_time_UTC 列与 external/swift_grb trigger_time 两官方目录同值，BAT 飞行通告 GRB_TIME SOD 84713.67（=23:31:53.67 UT，MPE JCG 事件页）互证；GCN 4126 整秒 23:31:53 与之相容；swift_bat 同表 MET 列 151630313.472 与 UTC 列差 0.204 s（该表 MET 列已知系统残差，弃用 MET 列，先例 GRB060116A）；SWIFTGRBBA 的 54.000 为目录侧整秒舍入。δ=T0_new−T0_old=−0.324 s：lc 全表 mjd:=新T0+time（X 射线 BA 行保 time 只动 mjd；UVOT 行按 GCN 4167 窗口中点改写 time 后再算 mjd），行数行序不变；差值 <1 s，T0_offset 不写。【定位】原 ra/dec=126.059/-45.534（78″）为 bot 自 SWIFTGRBBA 目录 BAT refined 位（其 error_radius=1.3′，pos_ref 挂 GCN 4135；注意 GCN 4135 原文 dec=-45.537，与旧值亦不一致）；按定位优先级改取 X 射线增强位 126.050958/-45.541111±1.6″（HEASARC SWIFTGRB 目录 external/swift_grb；external/uvot_grb RA/DEC=126.0509567/-45.5411110 与 external/swiftgrbba xrt_ra/xrt_dec/xrt_error_radius=1.6 三快照同值；方法出处 Goad+2008, A&A 492, 873, 'Accurate early positions for Swift GRBs: enhancing X-ray positions with UVOT astrometry'）；备查：GCN 4128 早期 XRT 地面位 126.049167/-45.541889±4″（原文明示 90% containment）；UKSSDC 在线页 swift.ac.uk/xrt_positions/00160672 于 2026-12-20 实查 126.05102/-45.54123±1.7″ 90%（HEASOFT 6.35.2 重处理，与所取仓内快照值差 0.3″，按仓内快照优先取值）；pos_error_confidence=90 依据：Goad+2008 明示 'All errors 90% confidence radius'，UKSSDC 在线页标注 '90% Error radius'。无已发表光学/NIR 对应体：GCN 4146（Magellan Baade/PANIC K 波段，2005-10-22 08:42:56 UT 起）在 XRT 误差圆内仅 4 个 K 源、均显著暗于 2MASS 限、原文 'cannot identify an obvious afterglow candidate'，未发表星等值 → 无对应体坐标可用，亦不构成可入库测光行。【分类】t90=47±3 s（GCN 4135，15-150 keV）；Swift/BAT 目录 t90=46.512±11.430 s（external/swift_bat 快照）、SWIFTGRB t90=46.53 s（15-150 keV）、uvot_grb/SGA t90=46.5 s（15-350 keV）；Sakamoto+2008（ApJ 679, 570）将本源归入 XRR（X-ray rich）样本、其表 1 给 t90=59.6 s——全部远大于 2 s，按目录 t90 判 lgrb；研究文章分类 XRR 为 tags.json 既有受控词（kind=sub，库内 28 源在用、同日源 GRB051021A 亦标 XRR），按 §3.9「以来源表或研究文章中的分类为准」一并记入 sub_tag。【红移】无任何来源给出红移（无光学对应体，暗暴）。【alias】'GRB 051021B'（GCN 4126 主题行原文用名，官方目录 name 同形）；'Swift 160672'（external/swift_grb name_alt 官方目录别名）。【测光检索与行级处置】（2026-12-20）仓内 gcn/archive 46198 篇全文检索：源名命中 6 篇（4126/4128/4135/4146/4160/4167，逐篇实读），触发号 160672 复核命中其中 4 篇、无遗漏（GRB 051021A 通告 4151/4159/4180 为同日 HETE-2 事件，已排查非本源）；external/rssgrbag 0 行、external/grbsn_webtool 无该事件；external/swiftgrbba 有该源目录条目（uvot_mag 上限串 'B>21.1; U>19.9; UVW1>19.5; UVM2>19.6; UVW2>20.0; White>19.5' + uvot_vmag=19.9，与 GCN 4167 表逐一一致，无独立测光行可入库）；external/mpe_greiner 仅旧 BAT on-board 位。ADS/SciX API 无凭据实测 HTTP 401（已登记 audit/unverified.tsv search-limited，不据此断言无文献）；改用 arXiv API 与网络检索：无本源专门论文；唯一命中的样本研究 Sakamoto+2008（arXiv:0801.4319 LaTeX 全文实读表 1/3/4）只给 BAT 瞬时参数与 XRT 谱参数、无光学测光表；Racusin+2009（ApJ 698, 43）样本含本源但仅 XRT 时变参数（X 射线不入库）；GCN 4146 无星等值；GCN 4160 仅 X 射线。行级：原 8 行 UVOT 行 time 全为 77.0 s（UVOT 首次观测起点 23:33:11 UT 按旧整秒 T0 换算），而 GCN 4167 实为「汇和像 3σ 上限表（T_range post-trigger + Exp）+ 首幅 200 s V 像（原文直接给 Tmid=178 s）」，按 §3.8 窗口中点/半宽改写 8 行 time/time_err 并重算 mjd；其中 v=19.0 行原 reference=GCN4126（无时标的 'about 19th mag'），GCN 4167 含同一观测的 3σ V=19 与 Tmid=178，按勘误链规则 reference 改指含值与锚点的 GCN 4167。X 射线 16 行（band=10keV，UKSSDC Burst Analyser 纪元=BAT 触发）按 §3.8 ①只动 mjd（δ=−0.324 s）、time/flux/其余列与行序不动、source 恒空；行数 24→24（16 行 X 射线未实质改动时间锚）。Gext_corr：8 行 UVOT 均为 n（GCN 4167 仅给原始 3σ 上限、全文无银消改正声明，原文自注银道面附近消光高但未对数值做改正）；X 射线 16 行保持原 n。mag_system：8 行 UVOT 填 Vega（GCN 未声明系统；UVOT 官方星等惯例 Vega，Breeveld+2011）。",
+  "sub_tag": [
+    "lgrb",
+    "XRR"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
+  },
+  "articles": [
+    {
+      "name": "Sakamoto+2008",
+      "url": "https://doi.org/10.1086/586884",
+      "title": "Global Properties of X-Ray Flashes and X-Ray-Rich Gamma-Ray Bursts Observed by Swift",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Breeveld+2011",
+      "url": "https://doi.org/10.1063/1.3621807",
+      "title": "An Updated Ultraviolet Calibration for the Swift/UVOT",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
