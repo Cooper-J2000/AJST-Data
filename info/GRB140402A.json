@@ -1,12 +1,15 @@
 {
   "transient_id": "GRB140402A",
   "alias": [
-    "GRB 140402007"
+    "GRB 140402A",
+    "BAT 594308",
+    "GRB140402007",
+    "GRB 140402.007"
   ],
-  "ra": 207.66000366210938,
-  "dec": 5.96999979019165,
-  "T0": "2014-04-02T00:10:09.990000Z",
-  "T0_ref": null,
+  "ra": 207.66,
+  "dec": 5.97,
+  "T0": "2014-04-02T00:10:06.998Z",
+  "T0_ref": "external/fermi_gbm bn140402007 trigger_time=2014-04-02T00:10:06.998Z（触发仪器目录）；GCN 16070 00:10:07.00 UT 一致（差 2 ms）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -14,17 +17,24 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 16071",
+  "pos_error": 576,
+  "pos_ref": "Ajello+2019 2FLGC Table 2（ApJ 878, 52, DOI 10.3847/1538-4357/ab1d4e；HEASARC FERMILGRB 快照 external/fermi_lat）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)",
+  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)。审核链（Rusty-Harpoon@Zcode(A) 2026-12-20）：[身份] GRB 140402A：Fermi/GBM trigger 418090209/140402007 于 2014-04-02 00:10:07 UT 触发（GCN 16070），Fermi-LAT 同步探测（GCN 16069：>10 光子 >100 MeV、3.5 GeV 光子；2FLGC LTF TS=93、LLE 8σ，Ajello+2019 Table 2）；Swift/BAT 边缘探测 6σ trigger #594308（GCN 16071：00:10:06、部分编码 73%），同一事件：BAT 目录 trigger_time 2014-04-02T00:10:06.854Z 与 GBM 目录 00:10:06.998 差 0.144 s（互证，见 [T0]）。原库 Trigger_Instrument=Fermi/GBM 保留。[T0] 原库 T0=2014-04-02T00:10:09.990000Z 系 Fermi MET 418090209.99 直译未扣闰秒（2001-01-01 纪元后至 2014-04-02 已插 3 闰秒：2006/2009/2012；Issue #67 家族、cf. GRB200412B +5.000000 s）：直译 00:10:09.990 − 3 s = 00:10:06.990，触发仪器 GBM 目录（external/fermi_gbm bn140402007）精化 trigger_time=2014-04-02T00:10:06.998Z（比 MET 小数 .990 晚 8 ms），GCN 16069/16070 通告均给 00:10:07.00 UT（与目录差 2 ms），2FLGC VoR Table 2 打印 2014 Apr 2 00:10:06（MET 418090209.990）、external/swiftgrbba trigger_time=2014-04-02T00:10:06.000Z（整秒截断）同证；Swift/BAT 目录 trigger_time=2014-04-02T00:10:06.854Z 与 GBM 目录差 144 ms（≥60 ms 按 §3.8 报告：触发仪器=GBM，取 GBM 目录值）；新 T0=2014-04-02T00:10:06.998Z、δ=−2.992 s，按 §3.2 直接改进 T0、不写 T0_offset。另报（不改快照）：HEASARC FERMILGRB 表（external/fermi_lat 快照同源）TRIGGER_TIME 列 2014-04-02 00:10:06.001 与自身 GRBMET 列 418090209.990（=00:10:06.99）自差约 1 s。本源 lc 无 band 含 keV 的行（5 行全光学上限且已按 7b 撤回），T0 改动不涉及 §3.3/§3.8 X 射线行时间轴。[定位] ra/dec=207.66/5.97（J2000）取 2FLGC Table 2（Loc. Err. 0.16°=576″，LTF 定位，90% containment statistical only：Ajello+2019 §4.1「On average, the (90% containment, statistical only) uncertainty in LAT detections is 0.36°」及 §4.1.1「70% of the Swift localizations are inside the LAT 90% confidence region」），pos_error=576″、pos_error_confidence=90；原库 ra=207.66000366210938/dec=5.96999979019165 系 float32 残渣、原 pos_ref=GCN 16071 系错挂（GCN 16071 实给 BAT 边缘探测位 RA,Dec 207.651,+6.006 ±4′ 90%，与 207.66/5.97 不符），原值均留此备查；交叉：BAT 精化位（GCN 16073）207.592,+5.971 ±2.8′(90%) 距 2FLGC 位 4.06′（1.45×r90）、BAT 目录位 207.629,+5.9949 ±2.7′(90%)（external/swift_bat）距 2.38′、LAT 在轨位（GCN 16069）207.47,+5.87 ±0.20°(90%) 相洽，external/mpe_greiner 快照（207.4708,+5.8667 ±12′）标 IPN=y；XRT 候选不采纳（待决①）：GCN 29370（2021-01-29）对同一 4.5 ks PC 数据（33.3–51.2 ks、居 LAT 位指向）重分析给出 refined XRT position 207.5986,+5.7744 ±5.6″(90%)，原文自述 cannot determine whether the source is fading、同批数据 2014 官方分析为 No source is detected（GCN 16075）、UKSSDC 产品页（swift.ac.uk/xrt_curves/00020373，2026-12-20 实查）明言 No XRT afterglow was confirmed，且该位距 BAT 精化位 11.8′（4.2×r90）几何不符——维持 2FLGC 定位，不采纳该候选为源定位；X 射线能段不属本审核范围（GCN 16075 两指向 3σ 计数率上限 3.6e-03/3.0e-03 cts/s、Dichiara+2020 Table 1 XRT 90% 上限 <10e-14 erg/cm²/s @0.65 d 均不入库）。[红移/宿主] redshift=null：Aimuratov+2017（VoR ApJ 844,83 §4.1）no host galaxy has been associated…no spectroscopic redshift has been determined；其 §4.2.1/Table 5 fireshell 理论推定 z=5.52±0.93 系非实测推导（SCHEMA est 取值仅限 GRB090227B 先例，字段保持 null，仅此处留证）；2FLGC Table 2 redshift 空置「−」。[标签] tag=grb 保留；sub_tag 增 sgrb：Aimuratov+2017 分类 S-GRB（authentic short GRB，Eiso=(4.7±1.1)e52 erg、Ep,i=6.1±1.6 MeV，Table 5），t90 多源互证全 <2 s——GBM 目录 0.32±0.63 s（50–300 keV，external/fermi_gbm；GCN 16070 同值 ~0.3 s）、BAT 目录 0.896 s（15–350 keV，external/swift_bat）、GCN 16073 BAT 精化 0.031 s（15–150 keV）、Dichiara+2020 Table 1 ~0.9 s、2FLGC Table 3 类 (S)；sub_tag=Fermi-LAT 保留（LAT 探测）。[别名] 新增 GRB 140402A（GCN 16069/16070/16071/16073/16077/16080 原文用名）、BAT 594308（external/swift_bat 目录 name_alt；GCN 16071 原文 trigger # 594308）、GRB140402007（external/fermi_gbm 目录 name_alt；GCN 16069/16070 原文 trigger 418090209/140402007）、GRB 140402.007（external/fermi_lat 目录 name_alt，2FLGC GRBNAME yymmddfff 形态）——原文用名同段取证；原库伪形 GRB 140402007（带空格、无出处）删除，以目录原形替换。[测光] 原 lc 5 行（bot 录入）按 2026-12-20 裁定（宽视场误差框扫描上限、指向中心极限、区域平均极限、典型深度上限不入 lc）全部撤回，lc/GRB140402A.csv 删除（5→0 行），按零测光条目处理（T0/定位/alias 照常）：① GCN 16077 Swift/UVOT 3 行（u>20.5、white>21.5、v>19.8，3σ，UVOT photometric system、原文自述未对 E(B−V)=0.03 银消改正、原库 Gext_corr=n 无争议）——两指向分别居 Fermi-LAT 位（GCN 16069）与 BAT 地面位（GCN 16071）（GCN 16075），系视场中心/视场上限非源位置测量；bot 行 time 列系旧错 T0 历元（56372.01/57020.01/57669.01 = GCN T_start 56375/57023/57672 减 2.992 s）、mjd 列系真触发历元（u 行 mjd=56749.65951388889=T0_true+56375 s），随行撤回不再修锚；GCN 16077 正文引「BAT position given by Cummings (GCN Circ. 16081)」系原文笔误（16081 实为 GRB 140406A GBM 通告，所指应为 GCN 16073）。② GCN 16072 Xinglong 0.8m TNT 1 行（R>19.2，16:04:37 UT 起 10×300 s coadd、自述 ~15.95 h、USNO B1.0 R2 定标）——误差盒 coadd 上限，非源位置测量（bot 行 time=57267.01 系观测起点相对旧错 T0）。③ GCN 16080 Magellan/Baade IMACS 1 行（r>25.0，2014 Apr 03.22 UT 3×300 s、覆盖精化 BAT 误差圆全场、与 Apr 04.35 历元 ISIS 差分无残差）——误差盒扫描上限（bot 行 mjd=56750.22 仅 2 位小数、time=104798.01 系相对旧错 T0）。④ GCN 16074 MASTER（检索所得，无库内行）：LAT+BAT 误差盒内无 OT，5σ unfiltered ~18.2（单幅 180 s）/~19.8（10×180 s coadd）——误差盒扫描限量，按裁定不入 lc、不入 unverified.tsv，此处留证；Kislovodsk MASTER II 曾按 GBM 警报两次指向（+23 s、~1 h）但最终位置出视场、无数据。⑤ Aimuratov+2017 VoR §4.1 仅转述 UVOT v>19.8 与 Magellan r>25.0 两个 GCN 上限（无新测光表），同属指向视场限量口径不入库。[测光检索（2026-12-20）] ① 仓内 gcn/archive 46,198 篇全文 grep「140402」并 trigger 号（418090209/594308/140402007）→ 命中 10 篇（16069/16070/16071/16072/16073/16074/16075/16077/16080/29370）逐篇实读；GCN 站事件页 gcn.nasa.gov/circulars/events/grb-140402a（2026-12-20 HTTP 200）列同 10 篇；② external 快照：fermi_gbm/fermi_lat/swift_bat/swiftgrbba/mpe_greiner 5 处命中（身份与 prompt 参数，均无测光表）、rssgrbag/grbsn_webtool/uvot_grb/heasarc_grbcat/konus_wind 0 命中；③ SciX/ADS API 无凭据（api.scixplorer.org 实测 HTTP 401，记 search-limited 并登记 audit/unverified.tsv，不据此断言无文献）、arXiv API（all:\"GRB 140402A\"）命中 1 篇（Aimuratov+2017）、Crossref 检索到 Ajello+2019 VoR（ApJ 878,52）、WebSearch 命中 Dichiara+2020（MNRAS 492, 5011，Table 1 group a 实读：BAT T90~0.9 s、RA,Dec 13:50:31.0,+05:59:41.8 ±2.7′ 90%、SNR 7.2、无对应体样本成员，其 XRT 上限系 X 射线区域限量不入库）、Fong+2015（ApJ 815,102，arXiv:1410.7778 全文 grep 无本源）；TNS 不适用（无光学对应体、无 AT 条目；SIMBAD 2026-12-20 整站不可用未参与取证）。结论：全库无源位置的测光/探测可入库，本 PR 撤回 5 行、新增 0 行，零测光条目。articles[] 登记 Aimuratov+2017（bot 原条目，VoR PDF 已实读）、Ajello+2019（定位依据）、Dichiara+2020（prompt 互证与无对应体样本），两篇 VoR PDF 存 work/batch67/GRB140402A/downloads/。\n【测光与检索留证（2026-12-20，维护者裁定）】按 2026-12-20 裁定（宽视场误差框扫描上限、指向中心极限、区域平均极限、典型深度上限一律不入 lc——帧中心上限非单源位置测量，入 lc 会产生由指向顺序造成的假衰减），原 lc 5 行全部属于此类限量：UVOT 3 行=两指向视场中心上限（GCN 16075 自述指向居 LAT 位/BAT 位）、TNT 1 行=误差盒 10×300 s coadd 上限、IMACS 1 行=覆盖精化 BAT 误差圆（2.8′ 90%）全场差分成像上限；MASTER（GCN 16074）误差盒限量不入库。① 几何：本源无任何已确认对应体（XRT 未确认余辉、光学全上限），指向顺序假衰减风险恰为本裁定针对情形；② 检索留证：见上文「测光检索（2026-12-20）」段（仓内 10 篇逐篇实读、GCN 站 10 篇、external 5 处身份命中、arXiv/WebSearch 回退检索）；③ 结论：零测光条目；保留 T0=2014-04-02T00:10:06.998Z、定位（ra=207.66/dec=5.97 ±576″ 90%）、alias [GRB 140402A, BAT 594308, GRB140402007, GRB 140402.007]。被撤行原值：uvot-u>20.5、uvot-white>21.5、uvot-v>19.8（GCN 16077）、R>19.2（GCN 16072）、r>25.0（GCN 16080），原值见本 PR diff 与 GCN 原文。",
   "sub_tag": [
-    "Fermi-LAT"
+    "Fermi-LAT",
+    "sgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2017ApJ...844...83A,\n       author = {{Aimuratov}, Y. and {Ruffini}, R. and {Muccino}, M. and {Bianco}, C.~L. and {Penacchioni}, A.~V. and {Pisani}, G.~B. and {Primorac}, D. and {Rueda}, J.~A. and {Wang}, Y.},\n        title = \"{GRB 081024B and GRB 140402A: Two Additional Short GRBs from Binary Neutron Star Mergers}\",\n      journal = {\\apj},\n     keywords = {gamma-ray burst: general, gamma-ray burst: individual: GRB 081024B, GRB 140402A, stars: neutron, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2017,\n        month = jul,\n       volume = {844},\n       number = {1},\n          eid = {83},\n        pages = {83},\n          doi = {10.3847/1538-4357/aa7a9f},\narchivePrefix = {arXiv},\n       eprint = {1704.08179},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2017ApJ...844...83A},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
@@ -32,6 +42,18 @@
       "source": "bot",
       "title": "GRB 081024B and GRB 140402A: Two Additional Short GRBs from Binary Neutron Star Mergers",
       "url": "https://ui.adsabs.harvard.edu/abs/2017ApJ...844...83A"
+    },
+    {
+      "name": "Ajello+2019",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A Decade of Gamma-Ray Bursts Observed by Fermi-LAT: The Second GRB Catalog (2FLGC)",
+      "url": "https://doi.org/10.3847/1538-4357/ab1d4e"
+    },
+    {
+      "name": "Dichiara+2020",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Short gamma-ray bursts within 200 Mpc",
+      "url": "https://doi.org/10.1093/mnras/staa124"
     }
   ],
   "host_galaxy": null
