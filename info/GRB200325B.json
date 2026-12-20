@@ -1,30 +1,42 @@
 {
   "transient_id": "GRB200325B",
-  "alias": [],
-  "ra": 167.55381,
-  "dec": 27.8196,
-  "T0": "2020-03-25T03:18:31Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 200325B",
+    "GRB200325620",
+    "bn200325620",
+    "MASTER OT J111012.51+274912.8"
+  ],
+  "ra": 167.55225,
+  "dec": 27.8199167,
+  "T0": "2020-03-25T14:53:16.037Z",
+  "T0_ref": "external/fermi_gbm（FERMIGBRST）bn200325620 trigger_time=2020-03-25T14:53:16.037Z；与 GCN 27460（trigger 606840801）At 14:53:16.04 UT 同秒（亚秒差 3 ms）、GCN 27441 整秒 14:53:16 一致",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi",
+  "Trigger_Instrument": "Fermi/GBM",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 0.5,
+  "pos_ref": "GCN 27452（IKI-GRB-FuN：OT MASTER OT J111012.51+274912.8，J2000 11:10:12.54 +27:49:11.7＝167.55225 +27.819917，uncertainty 0.5″，SDSS-DR12 定标）；旧值 ra=167.55381 dec=27.8196 为 GCN 27457 Swift-XRT enhanced 位（4.9″ radius 90% conf，留档备查）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "身份＝Fermi/GBM trigger 606840801（bn200325620，GCN 27441/27460）；bot 导入时 T0 误取同日另一事件 GRB 200325A（trigger 606799116/bn200325138，T0=2020-03-25T03:18:31.742Z，GCN 27434/27453；external/fermi_gbm 快照当日两事件对表），旧 T0=2020-03-25T03:18:31Z 留档，全表 time/mjd 已按新 T0 重算（本源 lc 无 X 射线行，行序随时间重排）。定位按 §3.1 改用 OT 天体测量位：GCN 27452 OT MASTER OT J111012.51+274912.8 (J2000) 11:10:12.54 +27:49:11.7＝167.55225 +27.819917、uncertainty 0.5″（SDSS-DR12 定标；来源未标注置信水平，pos_error_confidence 留空）；旧值 ra=167.55381 dec=27.8196（GCN 27457 Swift-XRT enhanced，4.9″ radius 90% conf，与 OT 位相距约 5.1″ 自洽）留档备查。mpe_greiner 快照 GRB 200325B 行坐标（31.7208 -31.8167，与 200325A 同位）与 GCN 链不符，疑目录数据错误，快照未动，提请维护者核查（PR 待决③）。alias 证据：GRB 200325B ← GCN 27441 subject 原文用名；GRB200325620/bn200325620 ← external/fermi_gbm（FERMIGBRST）name_alt；MASTER OT J111012.51+274912.8 ← GCN 27446 原文用名。t90=36.6087±0.923 s（FERMIGBRST bn200325620，50-300 keV），按目录 t90 判 lgrb（GCN 27460 报 T90≈36.6 s 一致）。测光检索（2026-12-20）：仓内 gcn/archive 全库 200325 命中 24 篇，属 GRB 200325B 链 16 篇（27441/27442/27446/27450/27452/27455/27456/27457/27460/27464/27465/27467/27468/27471/27473/27481），其中含 OT 测光/上限 10 篇（27446/27452/27455/27456/27457/27465/27467/27468/27473/27481）+Tautenburg 1 篇（27464）；external/rssgrbag、external/grbsn_webtool 无记录；ADS/SciX API（有 token）检索 full:200325B、abs:GRB 200325B、full:606840801、OT 名（2026-12-20）命中仅 GCN 17 篇＋ATel 13591（MASTER 发现同文，无新增数值）＋TNS 发现报告——无研究论文发表本源测光；TNS/SIMBAD 站 403 未达（audit/unverified.tsv 已登记，不影响上判）。GCN 27464（Tautenburg）末点 VB=20.7±0.2（2.4 d post burst，VB≈Gaia GBP）因 filters.json 无对应键暂未入库（待维护者配键，PR 待决②）；GCN 27442 误差框巡检上限未入库（原文未声明各帧是否覆盖 OT 位，仅发现帧同行明确，已被 27446 探测值取代）；Swift/XRT 测光（ToO 00020978）X 射线不入库。lc 入库 15 行＝改 10 行＋新增 5 行（GCN 27446 发现 1 行、GCN 27452 1 行〔discard=y，被 27455 精化取代〕、GCN 27455 3 行）；IKI 系列表行 t-T0(mid) 与起点+半曝逐行自洽（check_lc.py 断言）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "fermigbrst_trigger_time",
+    "t0_note": "原 bot 值 t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」，T0=2020-03-25T03:18:31Z 系误取同日 GRB 200325A（bn200325138）触发时刻；2026-12-20 审核改按本源触发仪器目录 FERMIGBRST bn200325620 trigger_time=2020-03-25T14:53:16.037Z（T0_ref 与 comment 详见该处）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [],
   "host_galaxy": null
