@@ -1,13 +1,14 @@
 {
   "transient_id": "AT2022tsd",
   "alias": [
+    "AT 2022tsd",
     "PS22jvi",
     "ZTF22abftjko"
   ],
-  "ra": 50.045264,
-  "dec": 8.748787,
-  "T0": "2022-09-24T13:09:59Z",
-  "T0_ref": "TNS Discovery Date（https://www.wis-tns.org/object/2022tsd，2026-11-04 取）",
+  "ra": 50.045304,
+  "dec": 8.748816,
+  "T0": "2022-09-07T11:21:22Z",
+  "T0_ref": "ALeRCE/ZTF TNS 发现报告 2022TNSTR2602....1M（TNS 报告 157511）Discovery Date=2022-09-07 11:21:22.000＝Nature VoR 首个 ZTF 探测帧 30 s 曝光起点（TNS 页与 Ho+2023b 正文互证，2026-12-20 实取；bot 旧值 2022-09-24T13:09:59Z 系 Pan-STARRS 报告历元，见 comment）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": null,
@@ -15,30 +16,79 @@
   "tag": [
     "fbot"
   ],
-  "pos_error": null,
-  "pos_ref": "TNS 坐标（J2000，2026-11-04 取）",
+  "pos_error": 0.009,
+  "pos_ref": "Ho+2023b（Nature VoR，DOI 10.1038/s41586-023-06673-6）Methods §VLA：B-configuration Ku 波段位置 α=03h20m10.873s δ=+08°44'55.739″（J2000），原文不确定度 0.009″（2026-12-20 取）",
   "redshift_type": "spec",
-  "redshift_ref": "Ho+2023（2023Natur.623..927H）",
-  "comment": "2026-11-04 由 Ho+2023（Nature，分钟级超新星亮度光学耀发）建源（Ho+2023 表 2 收录为文献 FBOT）；仅基础元数据，光变待补",
+  "redshift_ref": "Ho+2023b（Nature VoR）§Identification：Keck/LRIS 宿主窄线 z=0.2564±0.0003（AstroNote 2022-199；2026-12-20 取）",
+  "comment": "2026-11-04 由 Ho+2023（Nature，分钟级超新星亮度光学耀发）建源（bot 骨架：仅基础元数据，光变待补）。\n2026-12-20 审核（Rusty-Harpoon@Zcode(A)）：\n【定位】原 ra/dec=50.045264/8.748787（TNS 报告位，2026-11-04 取）→ 改 Ho+2023b（Nature VoR，DOI 10.1038/s41586-023-06673-6）Methods §VLA：B-configuration Ku 波段位置 α=03h20m10.873s δ=+08°44'55.739″（J2000）=50.045304/8.748816，原文标注不确定度 0.009″（未标注置信水平→pos_error_confidence 留空）；正文与 Methods 同值；与旧 TNS 位差约 0.18″（复查实测 0.177″）。\n【T0】原 2022-09-24T13:09:59Z（bot 2026-11-04 误取 TNS 页 Pan-STARRS 报告历元）→ 改 2022-09-07T11:21:22Z＝ALeRCE/ZTF 发现报告（TNS 157511＝2022TNSTR2602....1M）Discovery Date＝Nature VoR 首个 ZTF 探测帧（30 s 曝光起点 11:21:22 UT，r=20.36±0.23；TNS phot 20.3643±0.227845 同帧互证）；bot 记录的 2022-09-24 13:09:59.904 实为 Pan-STARRS 独立报告（TNS 160763，PS1_Bot1，PS22jvi 发现帧 w=22.11±0.29，2022-09-24 13:10:00）历元、晚于 ZTF 首探 17 天，非发现时刻；TNS 页 Discovery Date 字段本身即 2022-09-07 11:21:22.000（2026-12-20 实取）。全表 time 以此为新历元（库内 FBOT 惯例取发现/首测时刻）；本源无 X 射线行、建 lc 前无旧表，无时间轴平移问题。\n【更早探测】GOTO 2022-09-06 05:25 UT（MJD 59828.2257）m_L=20.65±0.10（TNS AstroNote 2022-208，Coppejans+2022；该帧兼作模板、含宿主贡献、曝光未给、稿标 DRAFT；Matthews+2023 RNAAS 亦引之并主张 T0=9 月 6 日）→ 已作负 time 行入库；T0 维持 ZTF 发现帧（TNS Discovery Date 口径；本源全部光变数据以该帧为零点）。\n【redshift】z=0.2564±0.0003（Keck/LRIS 宿主窄线，AstroNote 2022-199；Nature VoR §Identification），维持 spec。\n【宿主】PSO J050.0451+08.7492（Pan-STARRS 编目，Beck+2021），距瞬变体 1.4″（catalog g=21.21±0.13、r=20.93±0.05）；log(M/M☉)=9.96+0.06−0.09、SFR=0.55+1.36−0.19 M☉/yr（prospector，Chabrier IMF）；host_galaxy 已建，grizy 测光取 VoR SI 表 2（LAMBDAR 提取，未银消改正）。\n【分类】fbot（Nature VoR：AT2018cow-like transient，别号 the 'Tasmanian Devil'）；sub_tag 留空（tags.json 无 LFBOT 细分类目）。\n【articles 修正】原「Ho+2023（2023ApJ...949..120H）表 2 收录为文献 FBOT」经 CDS J/ApJ/949/120 table2 全表核对（ZTF Phase I，MJD 58230.3–59141.5）不成立：ZTF22abftjko/PS22jvi/AT2022tsd 均不在其中→该文移出 articles[]，fbot 标签改由 Ho+2023b 正文直接支撑；另登记 Matthews+2023（RNAAS 7，DOI 10.3847/2515-5172/acdde1，X 射线独立分析，本次仅用于 GOTO 早期探测互证与 X 射线记录）。\n【光变】补 4422 行（详见 lc 行 comment）：①VoR SI 表 1 光学单帧测光 4031 行（ZTF/ATLAS/PS1/LT/TNT/NTT/P200/KP84/GIT/HCT/SLT/LOT/Keck-I/Magellan/NOT，2022-08-25 至 2023-01-27）；②VoR SI 表 2 LAST 2-min bin 325 行（unsubtracted 含宿主贡献、无滤光片→G、单位按 µJy 判读、dt_rest 零点与 Date 不自洽→按 Date(UT) 重算）；③SI 表 5 射电 65 行（VLA/NOEMA/ALMA/SMA/uGMRT，0.43-412 GHz，mJy）；④GOTO 早期探测 1 行（AstroNote 2022-208）。X 射线（Swift/XRT 14 段＋Chandra 9 epochs＝VoR SI 表 3-4；独立分析 Matthews+2023）按 §7 暂不入库；Jayaraman+2026（DOI 10.3847/1538-4357/ae9b05）TESS 晚期耀发灵敏度限值（t0+379-430 d 排除 νLν≳1e44 erg/s 级耀发）按 2026-12-20 维护者裁定（区域平均/典型深度上限）不入 lc、不入 unverified.tsv，于此留证。\n【Gext_corr】光学/射电行一律 n：全文检索（arXiv:2311.10195v1 TeX＋Nature VoR 页＋SI PDF，2026-12-20）确认无表级银消改正声明（正文 M_peak 计算才做银消改正 E_B−V=0.27 mag；ED Fig4 为图级改正重绘；SI host 表明确 not corrected）。\n【测光检索留证】2026-12-20：仓内 gcn/archive 46,198 篇全文 grep（2022tsd/PS22jvi/ZTF22abftjko 三名并查）0 命中；external/rssgrbag、external/grbsn_webtool 无记录；GCN 站 0 篇（FBOT 无 GCN 通告）；arXiv API 元数据检索命中 7 篇并逐篇判读（Ho+2023b＝主数据源；Matthews+2023＝X 射线；Jayaraman+2026＝TESS 限值；Ouyed+2026 RAA、Lazzati+2024、Ho&Lu+2026 综述、Ofek+2025 AT2024wpp 各无本源新增测光）；TNS 对象页 2 报告（ALeRCE 157511、PS1 160763）＋AstroNote 2022-199/205/206/207/208 逐条核读；ADS/SciX 无凭据未覆盖（api.scixplorer.org 401，已登记 audit/unverified.tsv，不据此断言无文献）。\n【alias 证据】ZTF22abftjko ← ALeRCE 发现报告 2022TNSTR2602....1M 内名（ZTF）；PS22jvi ← Pan-STARRS 报告（TNS 160763，PS1_Bot1）内名；AT 2022tsd ← TNS 对象页主名（2026-12-20 实取）。别号 'Tasmanian Devil' 为 Nature VoR 正文昵称，非目录名，不入 alias。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
-    "ingest_source": "scix_ho2023nat_20261104"
+    "ingest_source": "scix_ho2023nat_20261104",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [
     {
       "name": "Ho+2023b",
       "source": "bot",
       "title": "Minutes-duration optical flares with supernova luminosities",
-      "url": "https://ui.adsabs.harvard.edu/abs/2023Natur.623..927H"
+      "url": "https://doi.org/10.1038/s41586-023-06673-6"
     },
     {
-      "name": "Ho+2023",
-      "source": "bot",
-      "title": "A Search for Extragalactic Fast Blue Optical Transients in ZTF and the Rate of AT2018cow-like Transients",
-      "url": "https://ui.adsabs.harvard.edu/abs/2023ApJ...949..120H"
+      "name": "Matthews+2023",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Unprecedented X-Ray Emission from the Fast Blue Optical Transient AT2022tsd",
+      "url": "https://doi.org/10.3847/2515-5172/acdde1"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "ra": 50.0451,
+    "dec": 8.7492,
+    "redshift": 0.2564,
+    "redshift_type": "spec",
+    "photometry": [
+      {
+        "band": "g",
+        "mag": 21.32,
+        "mag_err": 0.1,
+        "mag_sys": "AB",
+        "source": "Ho+2023b SI表2（PanSTARRS，LAMBDAR，未银消改正）"
+      },
+      {
+        "band": "r",
+        "mag": 20.59,
+        "mag_err": 0.07,
+        "mag_sys": "AB",
+        "source": "Ho+2023b SI表2（PanSTARRS，LAMBDAR，未银消改正）"
+      },
+      {
+        "band": "i",
+        "mag": 20.67,
+        "mag_err": 0.05,
+        "mag_sys": "AB",
+        "source": "Ho+2023b SI表2（PanSTARRS，LAMBDAR，未银消改正）"
+      },
+      {
+        "band": "z",
+        "mag": 20.87,
+        "mag_err": 0.36,
+        "mag_sys": "AB",
+        "source": "Ho+2023b SI表2（PanSTARRS，LAMBDAR，未银消改正）"
+      },
+      {
+        "band": "y",
+        "mag": 20.14,
+        "mag_err": 0.1,
+        "mag_sys": "AB",
+        "source": "Ho+2023b SI表2（PanSTARRS，LAMBDAR，未银消改正）"
+      }
+    ],
+    "comment": "PSO J050.0451+08.7492（Pan-STARRS 编目，Beck+2021），距瞬变体 1.4″；ra/dec 取 PSO 编目名坐标（4 位小数≈0.36″ 粒度）；catalog g=21.21±0.13、r=20.93±0.05（Nature VoR 正文，与 SI 表 2 LAMBDAR 值并列）；prospector：log(M/M☉)=9.96+0.06−0.09、SFR=0.55+1.36−0.19 M☉/yr、Age≈7.5 Gyr、E(B−V)_star=0.01 mag（Nature VoR §Host galaxy＋SI Fig1）；宿主窄线 z=0.2564±0.0003（Keck/LRIS，AstroNote 2022-199）",
+    "source": "Ho+2023b（Nature 623, 927，DOI 10.1038/s41586-023-06673-6）"
+  }
 }
