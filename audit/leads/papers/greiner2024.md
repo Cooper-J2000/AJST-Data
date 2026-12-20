@@ -318,3 +318,4 @@ GRB070621, GRB080130, GRB080319B, GRB080405, GRB080414, GRB080723A, GRB080802, G
   4.8 GHz 上限 1 行（GCN 8491，原值 −0.069±0.172 mJy 1σ 改记 3σ=0.516 mJy）同 PR 入库。
 - 本表 PDF 版式提取共 122 行（#2092 独立解析），较 §A e-print 口径 123 行少 1——差 1 行未定位
   （pdftotext 版式噪声），以 CDS tablea2 / LaTeX 为准；不影响 080523 行。
+| GRB131128A | allgrbs | 无（PR #2169 已审） | mention-only | 本源随 #2169 已核对：GROND-Start=1129-00:27:15 UT（Δt=33651 s）与 GCN 15547 起测 00:27 UT 自洽（定光 mean time 01:12 UT＝T0+36336 s）；L/S=L 与 Anderson+2018 Type=L 一致，但 Burns+2016 将其列入 GBM SGRB 样本（BAT T90=3.0±1.41 s『consistent with a short』）→ 分类冲突 sub_tag 留空待决（#2169 待决①）；本源不在 Tab.1 unpub 测光表内 |
