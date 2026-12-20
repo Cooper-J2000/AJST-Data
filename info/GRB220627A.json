@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB220627A",
-  "alias": [],
-  "ra": 201.2,
-  "dec": -32.5,
-  "T0": "2022-06-27T21:21:00Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 220627A",
+    "bn220627890"
+  ],
+  "ra": 201.36872,
+  "dec": -32.42592,
+  "T0": "2022-06-27T21:21:00.086Z",
+  "T0_ref": "external/fermi_gbm (FERMIGBRST) trigger_time=2022-06-27T21:21:00.086Z (bn220627890; GCN 32278 MET 678057665.085772; deWet+2023/Leung+2026 T0=21:21:00.09 UT; Li+2026 21:21:00.086 UT)",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -12,11 +15,11 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 32283",
-  "redshift_type": null,
-  "redshift_ref": "GCN 32291",
-  "comment": null,
+  "pos_error": 0.1,
+  "pos_ref": "deWet+2023 (A&A 677, A32) / GCN 32289 MeerLICHT optical afterglow, Gaia DR2 astrometric calibration, 0.1\" per coordinate",
+  "redshift_type": "spec",
+  "redshift_ref": "deWet+2023 (A&A 677, A32) VLT/MUSE absorption z=3.084; GCN 32291",
+  "comment": "T0：旧值 2022-06-27T21:21:00Z（GCN 32278 整秒口径）→ 2022-06-27T21:21:00.086Z，δ=+0.086 s。依据 external/fermi_gbm（FERMIGBRST）trigger_time=2022-06-27T21:21:00.086Z（bn220627890），GCN 32278 原文 MET 678057665.085772（=21:21:00.085772 UT），deWet+2023/Leung+2026 采用 T0=21:21:00.09 UT，Li+2026 给 21:21:00.086 UT；亚秒差异直接改进 T0、不写 T0_offset（提示词 §3.2，d8da5ea6 先例）。定位：旧值 ra=201.2, dec=-32.5（Fermi-LAT 地面位，GCN 32283，误差半径 0.2°/90% 包含）→ ra=201.36872, dec=-32.42592（deWet+2023 A&A 677,A32 与 GCN 32289 MeerLICHT 光学对应体（13:25:28.49, -32:25:33.31 ICRS），Gaia DR2 天测，0.1\"/坐标；按定位优先级①已发表文献光学对应体坐标优先，旧值留此备查）；该天测误差未标注置信水平，pos_error_confidence 留空、不沿用 XRT 的 90% 口径（XRT 增强位 201.36878,-32.42624, 3.1\"/90%，GCN 32296，备查；ATCA 射电位 13:25:28.48,-32:25:32.14, ~1.5\"，GCN 32341，备查）。红移：z=3.084（VLT/MUSE 吸收线（DLA trough+金属线），deWet+2023 VoR；GCN 32291），redshift_type=spec；红移光谱还给出 z=2.665 富线 intervening 系（非宿主，备查）。分类：sub_tag=lgrb 按 Fermi GBM 目录 t90=136.706±1.28 s（50-300 keV，external/fermi_gbm bn220627890；GCN 32288 给 ~138 s）判；sub_tag=ulgrb 按已发表文献分类（deWet+2023：两 emission episode 相隔 ~956 s、合并 T90≈1092 s>1000 s，按 Lien+2016 约定称 ultra-long；Huang+2022 标题亦称 Ultralong；X 射线无对应分类）。双触发：GBM 第二触发 678058621/220627901 于 21:36:56.390 UT，位形与第一触发一致，判为同源双触发而非引力透镜（deWet+2023 §1/§2.2；Huang+2022 光谱证据；Li+2026 §3.3）；本源条目锚定第一触发（Trigger_Instrument=Fermi/GBM）。alias：GRB 220627A ← GCN 32278/32283/32288 等原文用名；bn220627890 ← external/fermi_gbm（FERMIGBRST）name_alt/HEASARC bn 名。lc 处置：GCN 32281 两个 MeerLICHT 候选（MLTJ143615.50-360417.3/MLTJ143614.90-373629.0）被 GCN 32289 排除与本 GRB 成协（不在 LAT 误差框内），4 行弃点留证；Dainotti+2024 目录转录的 28 行星等整体偏亮 7.50 mag（µJy→mJy 零点错：m_old+7.50=23.9-2.5lg(F_µJy)，19/19 探测行 |差|≤0.02 mag），已按 deWet+2023 表1（VoR）流量重录并删除错误转录行；GCN 32304 七行与 deWet 表1 2.18d 同测量、弃点留证；GCN 32341 ATCA 行被 Leung+2026 表1（VoR）取代、弃点留证；新增 Leung+2026 射电 14 行（ATCA/MeerKAT/VLA/VLBA）；UVOT 上限并入单行（GCN 32302 窗口中点口径）；GCN 32289 首曝行 time 改曝光中点口径；全表 mjd := 新 T0 + time（δ 平移），无 X 射线行（keV 行 0 条）。deWet+2023 表1 尚有 Swift/XRT 1 keV 三行（0.52/1.59/4.62 d），属 X 射线数据暂不入库。MASTER 对本源初版 GBM 误差框的上限（GCN 32280 三条、GCN 32282 第二触发框）因锚定位置不含光学/XRT 余辉位置（复算 GCN 32280 三锚点距光学/XRT 余辉位 8.45°-8.76°、GCN 32282 四锚点距 5.0°-7.0°，仅落在 GBM 误差框内远离余辉的天区），不构成本源限制，未入库。测光检索留证（2026-12-20）：仓内 gcn/archive 命中 24 篇（32276-32454 等；32316 为 AstroSat CZTI 伽马射线时变、无光学/射电测光，不计），其中含光学/射电测光或上限的 7 篇：32280/32281/32289/32302/32304/32341/32454；external/rssgrbag 无记录；external/grbsn_webtool 无本事件；GCN 站与仓内 archive 一致；文献链 GCN→deWet+2023（VoR 被反爬，按 arXiv v2 typeset proof 替代并登记 audit/unverified.tsv）/Leung+2026（ApJ VoR 已取）/Huang+2022（ApJL VoR 已取）/Li+2026（ApJ VoR 已取）/Dainotti+2024（arXiv 数据释放，无 VoR）；本 PR 净增 13 行（43→56：新增 43、并入/删除 30）。E(B−V)=0.047（Schlegel+1998，GCN 32302）。",
   "sub_tag": [
     "lgrb",
     "ulgrb"
@@ -69,7 +72,12 @@
         "v": 0.296
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [
     {
