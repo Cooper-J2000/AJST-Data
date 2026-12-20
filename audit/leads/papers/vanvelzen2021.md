@@ -27,7 +27,7 @@ AT2019bhf 的 `Varys.dat` 已在审核该源时逐值核对入库（36 探测行
 | AT2018iih | data/JorahMormont.dat；表 6 | 无 | mention-only | 过门槛①：同上 |
 | AT2018hyz | data/GendryBaratheon.dat；表 6 | 无 | mention-only | 过门槛①：同上 |
 | AT2018lni | data/AryaStark.dat；表 6 | 无 | mention-only | 过门槛①：同上 |
-| AT2018lna | data/CerseiLannister.dat；表 6 | 无 | mention-only | 过门槛①：同上 |
+| AT2018lna | data/CerseiLannister.dat；表 6 | 无 | 已审核（2026-12-20，PR #2194） | 已核对入库：44 探测行（UVW2 10/g 16/r 18，flux_Jy 未银消改正、host 扣除纯瞬变；mjd=58508.46+day×1.091 历元）；文件内 5 组×9 同值重复行按 §3.4 留首现；8 行 flux=0 基线非探测行未入库（家族先例）；UVW2 行与 TDECat UVOT 总星等行并存互注（§3.4 口径不同） |
 | AT2019cho | data/PetyrBalish.dat；表 6 | 无 | mention-only | 过门槛①：同上 |
 | AT2019bhf | data/Varys.dat；表 6 | 已审核（2026-11-05，见该源 info comment 与 lc） | 已核对入库 | 36 探测行已入库（LT/IO:O u/g、Swift/UVOT host-subtracted AB、ZTF 差分成像 Jy）；28 行 flux=0 未入库 |
 | AT2019azh | data/JaimeLannister.dat；表 6 | 无 | mention-only | 过门槛①：同上 |
