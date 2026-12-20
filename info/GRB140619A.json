@@ -1,28 +1,45 @@
 {
   "transient_id": "GRB140619A",
-  "alias": [],
-  "ra": 27.096,
-  "dec": -39.249,
-  "T0": "2014-06-19T11:38:35Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 140619A",
+    "BAT 602080"
+  ],
+  "ra": 27.10849,
+  "dec": -39.25934,
+  "T0": "2014-06-19T11:38:35.841160Z",
+  "T0_ref": "Swift/BAT 官方目录（external/swift_bat，Lien+2016 在线版）trigger_time=2014-06-19T11:38:35.841160Z（trigger 602080）；GCN 16415 通告给 11:38:35 UT 整秒一致，亚秒取触发仪器目录值",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": null,
+  "redshift": 1.9,
   "tag": [
     "grb"
   ],
   "pos_error": 1.8,
   "pos_ref": "GCN 16416",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
+  "redshift_type": "phot",
+  "redshift_ref": "Greiner+2024（A&A 691, A158）§A.1.9 phot-z，DOI 10.1051/0004-6361/202449659",
+  "comment": "定位改记（§3.1）：旧值 ra=27.096/dec=-39.249 实为 Swift/BAT 地面位（GCN 16423：1.8 arcmin，sys+stat，90% containment；bot 导入时误挂 pos_ref=GCN 16416 并把 1.8′ 误作 1.8″），现按优先级改为 Swift-XRT enhanced 位 ra=27.10849/dec=-39.25934（GCN 16416：1.8 arcsec，radius，90% confidence，故 pos_error_confidence=90）；UVOT 光学对应体位 27.10896/-39.25906±1.0″（90%，GCN 16418）与 Greiner+2024 CDS 表 _RA/_DE 一致，备查。T0 改记：旧 2014-06-19T11:38:35Z（GCN 16415 整秒通告值）→ 2014-06-19T11:38:35.841160Z（Swift/BAT 官方目录 trigger_time，external/swift_bat，trigger 602080），δ=+0.841160 s，亚秒差直接改进 T0、不写 T0_offset；全表各行 time 本以 BAT 触发为历元（BA 行以 BAT 触发为纪元、UVOT 行 GCN 表 T_start/T_stop 亦相对 BAT 触发），故保 time、mjd:=T0+time 全表重算（196 行 10keV X 射线行仅动 mjd，其余列、行序未动，source 恒空）。sub_tag=lgrb 依据：t90=233.9±13.4 s（GCN 16423，15-350 keV）＝Swift/BAT 目录 t90=233.048±13.547 s（15-350 keV，external/swift_bat），Greiner+2024 Table B.1 分类 L，按目录 t90 判 lgrb。prompt 量值并列（§3.9）：fluence=2.1±0.04e-5 erg/cm2（15-150 keV，GCN 16423）／2.122828e-5 erg/cm2（15-150 keV，PL，swift_bat 目录）／5.4(+0.2,-0.5)e-5 erg/cm2（20 keV-10 MeV，Konus-Wind waiting mode，GCN 16443）；Epeak=117.8±46.2 keV（CPL，GCN 16423）／236(-27,+33) keV（1σ，Konus-Wind，GCN 16443）；1s 峰流量=4.6±0.2 ph/cm2/s（15-150 keV，GCN 16423）；XRT 晚期衰减 α=0.93±0.09（GCN 16417，仅记备查）。红移：z=1.9±0.5 为 Greiner+2024 §A.1.9 phot-z（原文条件式表述：marginal J=21.31±0.32 探测若证实，z′-J=2.4±0.5 可解释为 Ca-HK break；该文 §A.3 将本暴列入 new/updated photometric redshifts），故 redshift_type=phot，误差记于此。alias 出处：GRB 140619A＝GCN 16415 原文用名（Swift 官方名，GCN 16416/16417/16418/16443 同）；BAT 602080＝external/swift_bat 的 name_alt（官方 BAT 目录别名）。测光检索留证（2026-12-18）：仓内 gcn/archive 全文（GCN Circulars 全文库镜像，46,198 篇）按「140619A」与触发号「602080」双重检索，命中 6 篇＝16415/16416/16417/16418/16423/16443（逐篇实读；140619B/140619C 为同日独立事件不计，602080 的另一次命中 43650 经查为无关暴GRB 260208B 文本）；external/rssgrbag、grbsn_webtool、uvot_grb（Roming+2017 覆盖 2005-2010）均无本源记录；文献检索：Greiner+2024（A&A 691, A158，VoR HTML 全文实读＋CDS J/A+A/691/A158 机读表 tablea2/tableb1）Table A.2 一行七波段＋§A.1.9 第二历元 J 探测，共补 8 行（另有 GCN 16418 FC 白波段精化新行 1 行、旧 GCN 16415 行 discard=y）；ADS/SciX API 无凭据（api.adsabs.harvard.edu 实测 HTTP 401，2026-12-18），通道受限已登记 audit/unverified.tsv，检索改经 WebSearch＋VizieR＋VoR 全文完成，不据此断言无其他文献。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
+  "articles": [
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND gamma-ray burst sample - I. Overview and statistics",
+      "bibtex": "@ARTICLE{2024A&A...691A.158G,\n       author = {{Greiner}, J. and {Kr{\\\"u}hler}, T. and {Bolmer}, J. and {Klose}, S. and {Afonso}, P.~M.~J. and {Elliott}, J. and {Filgas}, R. and {Graham}, J.~F. and {Kann}, D.~A. and {Knust}, F. and {K{\\\"u}pc{\\\"u} Yolda{\\c{s}}}, A. and {Nardini}, M. and {Nicuesa Guelbenzu}, A.~M. and {Olivares Estay}, F. and {Rossi}, A. and {Schady}, P. and {Schweyer}, T. and {Sudilovsky}, V. and {Varela}, K. and {Wiseman}, P.},\n        title = {The GROND gamma-ray burst sample. I. Overview and statistics},\n      journal = {\\aap},\n         year = 2024,\n        month = nov,\n       volume = {691},\n         eid = {A158},\n       pages = {A158},\n          doi = {10.1051/0004-6361/202449659},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024A\\&A...691A.158G},\n      adsnote = {Accepted for publication in A\\&A}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
