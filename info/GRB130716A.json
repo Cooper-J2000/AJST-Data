@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB130716A",
-  "alias": [],
-  "ra": 179.581,
-  "dec": 63.057,
-  "T0": "2013-07-16T10:36:53Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 130716A",
+    "BAT 561974",
+    "GRB 130716.442",
+    "bn130716442"
+  ],
+  "ra": 179.57371,
+  "dec": 63.05322,
+  "T0": "2013-07-16T10:36:53.459220Z",
+  "T0_ref": "GCN 15006（Swift/BAT 触发，原文「The burst occurred at 10:36:53 UTC」，trigger=561974，整秒精度）；亚秒取触发仪器官方目录 The Swift/BAT GRB Catalog（external/swift_bat 快照）trigger_time=2013-07-16T10:36:53.459220Z（rate trigger 条目，整数秒与 GCN 一致，按《数据审核提示词》§3.2/§3.8 触发仪器亚秒值优先，同 GRB130912A 先例）；Fermi/GBM 官方目录（external/fermi_gbm，trigger 395663816/130716442）触发 2013-07-16T10:36:53.588Z（GCN 15011 报 10:36:53.59 UT），与 BAT 差 +0.128780 s，多仪器矛盾取 Swift",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +17,38 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 4.1,
-  "pos_ref": "GCN 15006",
-  "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 3.0,
+  "pos_ref": "UKSSDC Swift-XRT GRB Catalogue（external/swift_xrt_live 2026-07-21 快照，enhanced position；Evans et al. 2009, MNRAS 397, 1177）",
+  "redshift_type": "phot",
+  "redshift_ref": "Fong et al. 2022（BRIGHT I，ApJ 940, 56；DOI 10.3847/1538-4357/ac91d0）表 2 宿主候选测光红移 z=2.2(+0.35/−0.37)",
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。T0 亚秒精化（维护者 2026-12-06 裁定）：旧值 2013-07-16T10:36:53Z（GCN 15006 原文「The burst occurred at 10:36:53 UTC」整秒）→ 2013-07-16T10:36:53.459220Z（触发仪器官方目录 external/swift_bat，BAT trigger 561974）；GBM 目录同暴触发 10:36:53.588Z（external/fermi_gbm，trigger 395663816/130716442，GCN 15011 报 10:36:53.59 UT），差 +0.128780 s，多仪器矛盾取 Swift；δ=+0.459220 s；原 lc 各行 mjd 与旧整秒 T0 精确自洽（无 bot 时标家族异常），全表已按新 T0 重算 mjd：X 射线 5 行（UKSSDC BA，time 本以 BAT 触发为纪元）保 time 只重算 mjd（§3.8），UVOT/Gemini 行 time 语义修正后按 T0+time 复算。定位：原 ra/dec=179.581/63.057 为 BAT refined 位（GCN 15006，2.5′ 90% containment）却配 pos_error=4.1″（GCN 15006 XRT 位 179.5770/63.0529 的口径），坐标与误差出处错配；现改 Swift-XRT 增强定位 RA,Dec=179.57371,+63.05322（external/swift_xrt_live 2026-07-21 快照，3.0″，90% confidence，目录 docs 明文 best position=enhanced position），旧值备查。sub_tag=sgrb：研究文章分类——Fong+2015（ApJ 815,102）短暴样本（样本选择 T90≲2 s，表 1 本源 T90=0.8 s）；GBM 目录 t90=0.768±0.389 s（50-300 keV，external/fermi_gbm）；GCN 15010 谱延迟分析「more consistent with short burst category. There is no evidence for extended emission」；矛盾值：external/swift_bat t90=87.672±19.906 s（15-350 keV；Lien+2016 BAT3 口径，Fong+2022 表 7 据此转录 possible SGRB-EE 并引 Jespersen+2020 判 L）——按研究文章分类记 sgrb，目录矛盾见 PR 待决①。红移：z=2.2(+0.35/−0.37) 为 Fong+2022（ApJ 940,56）表 2 宿主候选测光红移（Bronze 级关联，Pcc=0.36；宿主位 RA,Dec=11h58m17.862s,+63°03′15.35″，r=24.894±0.344 AB，表 A1 SED g=24.67±0.14/r=24.89±0.34/i=24.82±0.26/z>24.20/J>22.40；距 XRT 位 3.93″±1.69″=33.08±14.23 kpc，表 4）；catalog:mpe_greiner 记 2.2h（h=宿主红移）转引同一出处；宿主未确证 → host_galaxy 留空，候选依据见本条与 PR 待决②。别名证据：「GRB 130716A」为 GCN 15006 原文用名、external/swift_bat 官方目录 name；「BAT 561974」为 external/swift_bat name_alt（GCN 15006 原文 trigger #561974）；「GRB 130716.442」「bn130716442」为 FERMIGBRST 官方目录 name_alt（external/fermi_gbm 快照），GCN 15011 原文用名 trigger 395663816 / 130716442。测光检索（2026-12-20）：仓内 gcn/archive 46,198 篇全文检索 130716 命中 5 篇（15006/15007/15008/15010/15011）逐篇通读，UVOT 8 行上限与 Gemini r>24.5 已在库、已修时间语义；external/rssgrbag、grbsn_webtool、uvot_grb、swift_grb（HEASARC SWIFTGRB 覆盖至 2012-12-31）、heasarc_grbcat、konus_wind、batse、fermi_lat 及样本类快照均无本源记录；SciX/ADS API 无凭据（HTTP 401，search-limited，已登记 audit/unverified.tsv），改用 arXiv 全站元数据检索「130716A」（0 命中）+ web 检索 + 两篇 VoR 全文逐表核对：Fong+2015 表 6 本源 2 行（两历元，1 探测 0.014±0.004 μJy、1 上限 <7.2×10⁻³ μJy）为 X 射线（Evans+2007,2009，暂不处理）、表 7 本源 1 行＝GCN 15008 同观测（§3.4 不另立行）、表 8 本源 1 行 This work 新入库；Fong+2022 表 2/4/7/A1 仅宿主与分类信息（宿主测光不入 lc）。本 PR 新增 lc 1 行（Fong+2015 表 8 射电上限）、修改 14 行（X 射线 5 行仅 mjd 一列）。",
+  "sub_tag": [
+    "sgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
+  },
+  "articles": [
+    {
+      "name": "Fong+2015",
+      "url": "https://doi.org/10.1088/0004-637X/815/2/102",
+      "title": "A Decade of Short-Duration Gamma-Ray Burst Broadband Afterglows: Energetics, Circumburst Densities, and Jet Opening Angles",
+      "bibtex": "@ARTICLE{2015ApJ...815..102F,\n       author = {{Fong}, W. and {Berger}, E. and {Margutti}, R. and {Zauderer}, B.~A.},\n        title = \"{A Decade of Short-Duration Gamma-Ray Burst Broadband Afterglows: Energetics, Circumburst Densities, and Jet Opening Angles}\",\n      journal = {\\apj},\n         year = 2015,\n        month = dec,\n        volume = 815,\n          eid = {102},\n        pages = {102},\n          doi = {10.1088/0004-637X/815/2/102},\n archivePrefix = {arXiv},\n       eprint = {1509.02922},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2015ApJ...815..102F}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Fong+2022",
+      "url": "https://doi.org/10.3847/1538-4357/ac91d0",
+      "title": "Short GRB Host Galaxies. I. Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets",
+      "bibtex": "@ARTICLE{2022ApJ...940...56F,\n       author = {{Fong}, Wen-fai and {Nugent}, Anya E. and {Dong}, Yuxin and {Berger}, Edo and {Paterson}, Kerry and {Chornock}, Ryan and {Levan}, Andrew and others},\n        title = \"{Short GRB Host Galaxies. I. Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets}\",\n      journal = {\\apj},\n         year = 2022,\n        month = nov,\n        volume = 940,\n          eid = {56},\n        pages = {56},\n          doi = {10.3847/1538-4357/ac91d0},\n archivePrefix = {arXiv},\n       eprint = {2206.01763},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2022ApJ...940...56F}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
