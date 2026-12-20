@@ -35,7 +35,7 @@ arXiv:2203.17135 e-print（MNRAS 排版稿）生成，已登记 audit/unverified
 | IceCube-200109A | 表 1（22.5/22.4 deg²、延迟 32.4 h、77%）；表 B6 候选表 | 无 | 已审核（2026-12-04，见该源 info comment） | 已核对：B6 五候选已在该源审核中逐值核用（AT 2020uw 改判 Artefact 等） |
 | IceCube-200117A | 表 1；表 B7 候选表 | 无 | mention-only | 过门槛①：附录 B7 同上 |
 | IceCube-200512A | 表 1；表 B8 候选表 | 无 | mention-only | 过门槛①：附录 B8 同上 |
-| IceCube-200530A | 表 1；表 B9 候选表 | 无 | mention-only | 过门槛①：附录 B9 同上 |
+| IceCube-200530A | 表 1；表 B9 候选表 | 无 | 已核对（2026-12-19，PR #2055） | B9 三个 IAU 命名候选已在该源审核中逐值核用（AT 2019fdr/ZTF19aatubsj=TDE 候选保留 discard=n；SN2020lam=ZTF20abbpkpa、SN2020lls=ZTF20abdnpdo 判 unrelated discard=y，表 B9 峰值星等为 campaign 峰值无逐点历元未入库）；表 1 数值与 GCN 27872 同源转引 |
 | IceCube-200615A | 表 A1（未后随，Low Altitude 类） | 无 | mention-only | 转引型：不开卡 |
 | IceCube-200620A | 表 1；表 B10 候选表 | 无 | mention-only | 过门槛①：附录 B10 同上 |
 | IceCube-200916A | 表 1；表 B11 候选表 | 无 | mention-only | 过门槛①：附录 B11 同上 |

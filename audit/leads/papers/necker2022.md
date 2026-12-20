@@ -39,7 +39,7 @@ OUP VoR 不可达（academic.oup.com 反爬 403，2026-12-12 实测，与 IceCub
 | IceCube-200109A | 表 1；表 B1（SN 2020czo +46 d SN Ia；ASASSN-19qg −197 d SN Ia；SN 2021bnw +404 d SLSN-I） | 无 | 已审核（2026-12-04） | 已核对：该源审核结论为无有效对应体（B1 皆背景源） |
 | IceCube-200117A | 表 1 | 无 | mention-only | 转引型 |
 | IceCube-200512A | 表 1；表 B1（ASASSN-20mb +125 d CV；ASASSN-21oy +450 d CV；ASASSN-19abe −189 d CV） | 无 | mention-only | 过门槛①（弱）：B1 行为背景场暂现源（作者明言非对应体候选），接手者可选核 |
-| IceCube-200530A | 表 1；表 B1（ASASSN-20eh −35 d CV；SN 2021ezt +293 d SN IIn；ASASSN-21qp +458 d SN Ia） | 无 | mention-only | 过门槛①（弱）：同上；ASASSN-20eh（警报前 35 d）为该文 §3.3 类"interesting"口径邻域 |
+| IceCube-200530A | 表 1；表 B1（ASASSN-20eh −35 d CV；SN 2021ezt +293 d SN IIn；ASASSN-21qp +458 d SN Ia） | 无 | 已核对（2026-12-19，PR #2055） | 表 B1 对本源列 9 暂现体（近时段 4 个＋更早 5 个，皆 SN Ia/SN II/CV/Unknown 类）仅发现历元无星等、不成测光行（备查记入该源 info comment）；ASAS-SN 上限仅图示无数值表 |
 | IceCube-200615A | 表 1 | 无 | mention-only | 转引型（已审） |
 | IceCube-200620A | 表 1 | 无 | mention-only | 转引型（已审） |
 | IceCube-200916A | 表 1；表 B1（ASASSN-20ea −152 d CV） | 无 | mention-only | 过门槛①（弱）：背景场源，接手者可选核 |
