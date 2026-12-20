@@ -1,22 +1,27 @@
 {
   "transient_id": "GRB070419B",
-  "alias": [],
-  "ra": 315.716667,
-  "dec": -31.266667,
-  "T0": "2007-04-19T10:44:01Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 070419B",
+    "GRB070419B",
+    "BAT 276212",
+    "Swift 276212"
+  ],
+  "ra": 315.707583,
+  "dec": -31.263694,
+  "T0": "2007-04-19T10:44:05.971820Z",
+  "T0_ref": "Swift/BAT trigger #276212: GCN 6305（10:44:05 UT，整秒）；亚秒取 external/swift_bat trigger_time=2007-04-19T10:44:05.971820Z（与 external/swift_grb、external/konus_wind 一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 1.9591,
+  "redshift": 1.9586,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.1,
+  "pos_ref": "GCN 6325 OT astrometry（ANU 1m+WFI，±0.1 arcsec，UCAC2）；与 UKSSDC XRT enhanced（external/swift_grb）、Roming+2009 表4 目录位（315.7076,-31.2637）一致",
+  "redshift_type": "spec",
+  "redshift_ref": "Krühler+2015, A&A 581, A125, DOI 10.1051/0004-6361/201425561（CDS J/A+A/581/A125）",
+  "comment": "身份：GRB 070419B＝Swift/BAT trigger 276212（GCN 6305），与同日 GRB 070419A（trigger 276205，external/swift_grb；GCN 6305 与 GCN Report 49.1 原文均误写 276206）为不同事件，trigger 号+坐标双重确认无混淆。T0：旧值 2007-04-19T10:44:01Z 为 Suzaku/WAM 通告时刻（GCN 6348 原文 detected at 10:44:01 UT (=T0)），bot ETL 错取非触发仪器锚，δ=+4.971820 s；新值取触发仪器 Swift/BAT 目录亚秒 external/swift_bat trigger_time=2007-04-19T10:44:05.971820Z（GCN 6305 整秒 10:44:05 一致；external/swift_grb 同值；external/konus_wind=10:44:05.972、external/uvot_grb TRIG_UT=2007-109-10:44:05 一致）。lc 全表按 BAT 触发历元对齐：551 行 X 射线（10keV，BA 时间轴本以 BAT 触发为纪元）保 time、mjd:=T0+time 重算（9 位小数）；光学行逐行改锚。定位：旧值 ra=315.716667、dec=-31.266667（MPE Greiner 目录值，BAT 量级）备查；新值＝GCN 6325 OT 天体测量位（ANU 1m+WFI，±0.1 arcsec，UCAC2 参考架），与 UKSSDC XRT enhanced（external/swift_grb 同坐标）、Roming+2009 表4 目录位（315.7076,-31.2637）、TOUGH I 表1（21:02:49.77,-31:15:48.7，±1.5 arcsec）一致；GCN 6325 未标注置信水平，pos_error_confidence 留空。红移：z=1.9586（Krühler+2015，A&A 581,A125，X-shooter 宿主 NIR 光谱，CDS J/A+A/581/A125 list 逐值核验）；备查 Krühler+2012（TOUGH V，ApJ 758,46）z=1.9588±0.0003（[O III],Hα 发射线）、Hjorth+2012（TOUGH I，ApJ 756,187）z=1.9591（宿主 E 类）；旧库值 1.9591 与 MPE 目录/TOUGH I 同源。分类：lgrb 依触发仪器目录 t90=238.008±14.33933 s（external/swift_bat，15-350 keV）按目录 t90 判定；备查 GCN 6327 T90=236.5±12 s、GCN 6348（Suzaku WAM 50-1000 keV）T90≈71 s（不同能段口径）。alias：GRB 070419B←GCN 6305 原文用名；GRB070419B←GCN 6325 原文用名；BAT 276212←external/swift_bat name_alt；Swift 276212←external/swift_grb name_alt。prompt 流量备查：BAT fluence(15-150 keV)=7.5±0.2e-6 erg/cm2（GCN 6327）；Suzaku WAM fluence(100-1000 keV)=1.1±0.2e-5 erg/cm2（GCN 6348）；Konus-Wind Eiso/Lp_iso/Epeak 见 params（Tsvetkova+2021）。测光检索（2026-12-19）：仓内 gcn/archive 全文检索 070419 命中 34 篇，B 源 8 篇（6305/6312/6314/6321/6323/6325/6327/6348），其中含光学数值 5 篇；external/rssgrbag 74 源射电光变无本源、external/grbsn_webtool 无记录；GCN Report 49.1（Swift 团队）UVOT 3σ 上限表 9 行，其中 5 行（b/u/uvw1/uvm2/uvw2，有窗口时间锚）入库，4 行（white/v 短窗与长窗叠栈）与 Roming+2009 同窗口检测值冲突、按 VoR 优先不入库（详见 PR）；Roming+2009（ApJ 690,163，VoR PDF 已取）表4（VizieR J/ApJ/690/163/table4）事件模式 31 行、含星等 21 行全部入库；Dainotti2024 逐暴机读表（grbLC 070419B_mag.txt，6 行）逐值核对，4 行确证为原始出处转引重复置 discard；ADS/SciX 无 token（search-limited，已登记 audit/unverified.tsv，不据此作无文献结论）；射电无探测记录。本 PR 新增 26 行（21 UVOT 探测 + 5 UVOT 上限），原 8 行光学行全部修订（4 行置 discard）。",
   "sub_tag": [
     "lgrb"
   ],
@@ -84,7 +89,12 @@
         "v": 0.124
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
   "articles": [
     {
@@ -107,6 +117,30 @@
       "source": "bot",
       "title": "New results on the gamma-ray burst variability-luminosity relation",
       "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
+    },
+    {
+      "name": "Roming+2009",
+      "url": "https://doi.org/10.1088/0004-637X/690/1/163",
+      "title": "The First Swift Ultraviolet/Optical Telescope GRB Afterglow Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Hjorth+2012",
+      "url": "https://doi.org/10.1088/0004-637X/756/2/187",
+      "title": "The optically unbiased GRB host (TOUGH) survey. I. Survey design and catalogs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Krühler+2012",
+      "url": "https://doi.org/10.1088/0004-637X/758/1/46",
+      "title": "The optically unbiased GRB host (TOUGH) survey. V. VLT/X-shooter emission-line redshifts for Swift GRBs at z~2",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Krühler+2015",
+      "url": "https://doi.org/10.1051/0004-6361/201425561",
+      "title": "GRB hosts through cosmic time. VLT/X-Shooter emission-line spectroscopy of 96 gamma-ray-burst-selected galaxies",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
