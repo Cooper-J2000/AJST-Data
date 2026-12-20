@@ -1,29 +1,49 @@
 {
   "transient_id": "GRB251007B",
-  "alias": [],
+  "alias": [
+    "GRB 251007B",
+    "sb25100703"
+  ],
   "ra": 102.1329813,
   "dec": -10.3040289,
-  "T0": "2025-10-07T19:44:29Z",
-  "T0_ref": null,
+  "T0": "2025-10-07T19:43:06.89Z",
+  "T0_ref": "GCN 42147（原文：At 19:43:06 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 251007B, trigger=1402467）；亚秒 .89 s 取 Swift 官方触发通告页 https://gcn.gsfc.nasa.gov/other/1402467.swift，GRB_TIME 70986.89 SOD {19:43:06.89} UT（TRIGGER_INDEX 337、RATE_SIGNIF 8.00σ，取数 2026-12-20）；external/swiftgrbba 快照 trigger_time=2025-10-07T19:43:06.000Z 整秒一致（无亚秒）；external/swift_bat 快照（截止 2025-06-05）无此触发；batgrbproduct 精化页 404（GCN 42317：六分钟内双触发、无 on-board 事件数据）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/XRT",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 0.5,
   "pos_ref": "GCN 42163",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核 Rusty-Harpoon@Zcode(A)（2026-12-20，claim PR #2174）。\n(1) 身份与触发：Swift/BAT trigger 1402467 于 2025-10-07T19:43:06 UT 触发（GCN 42147）；SVOM/ECLAIRs 亦触发（GCN 42148，T0=2025-10-07T19:43:23 UTC，SVOM burst-id sb25100703）；同夜 GRB251007A（trigger 1402466）早 6 分钟（GCN 42317 原文 six minutes after GRB 251007A），两事件区分、未并档。Trigger_Instrument 原「Swift/XRT」系误植（XRT 为后随定位载荷、未触发，GCN 42159 系 XRT 组增强定位通告），改「Swift/BAT」。\n(2) T0 修正（关键）：原 T0=2025-10-07T19:44:29Z 为 bot 误锚——该时刻是 SVOM/C-GFT 观测起始（GCN 42150 原文 Observations started at 2025-10-07T19:44:29 UTC, ~83 seconds after the trigger），属 Issue #84 同型（观测起始误当 T0）；同夜 GRB251007A 同款（见该源 info 审核记录）。新 T0=2025-10-07T19:43:06.89Z：GCN 42147 整秒 19:43:06 UT；亚秒取 Swift 官方触发通告页 GRB_TIME 70986.89 SOD {19:43:06.89} UT（TRIGGER_INDEX 337、RATE_SIGNIF 8.00σ，取数 2026-12-20）；external/swiftgrbba 快照 trigger_time=2025-10-07T19:43:06.000Z 整秒一致（无亚秒）；external/swift_bat 快照无此触发；batgrbproduct 精化页 404（GCN 42317：无 on-board 事件数据）。自洽链：XRT 起测 19:45:35.0 UT=触发+148.2 s（GCN 42147，反算 19:43:06.8，与 .89 差 90 ms 属取整噪声；通告页载 XRT 起测 19:45:35.05，与 148.2 s 反算差 40 ms）；C-GFT 观测起点 19:44:29=+83 s、MASTER 指向 22:24:05=+9658 s（GCN 42152）、COLIBRÍ 窗口 14.9–16.8 h（GCN 42168）均以 BAT 触发帧自洽；ECLAIRs T0=19:43:23 差 17 s 备查。T0_offset 不适用（无 >1 s 时刻调整）。\n(3) 时间轴：lc 全 16 行 mjd=T0+time 自洽（最大偏差 4 ms；本源无 keV 行，无 X 射线行时间轴对齐需求）。C-GFT/VT 4 行保 mjd、平移 time（δ=T0_old−T0_new=+82.11 s）；COLIBRÍ 2 行原 mjd 为窗口起点时刻、按窗口中点重算；MASTER/UVOT 10 新增行按 T0+time 计算。\n(4) 定位沿革：BAT on-board 102.117,−10.303（3′，90% containment，GCN 42147）→ XRT 初位 102.13232,−10.30328（3.7″，90%，GCN 42147）→ XRT enhanced 102.13270,−10.30374（2.5″，90% confidence，GCN 42159）→ SVOM/VT 光学对应体 102.1329813,−10.3040289（0.5″，GCN 42163，本库采用；原库坐标即此值，本次未改——§3.1 已发表光学对应体天体测量位优先）。pos_error_confidence 留空：原文仅给 uncertainty of 0.5 arcsec、未标注置信水平，光学对应体位不沿用 XRT 的 90% 口径。external/swiftgrbba 快照 xrt 位 102.13271,−10.30383（2.3″）备查。\n(5) 分类：sub_tag=lgrb 按通告 t90 判：SVOM/ECLAIRs T90=33.16(+3.58/−6.76) s（4–120 keV，GCN 42181 精化分析；初报 23.26(+4.41/−8.03) s 于 8–50 keV，GCN 42148）；Swift/BAT 1-s 率数据时长 ~25 s（15–350 keV，GCN 42317）——均远大于 2 s。无目录快照 t90（external/swift_bat 无此触发、swiftgrbba 无 t90 参数）。\n(6) 红移：11 篇通告与 Li+2026 均未给红移，保持 null；无宿主星系记录。\n(7) alias：增「GRB 251007B」（GCN 42147 等主题行原文用名）与「sb25100703」（GCN 42148 原文 SVOM burst-id sb25100703；GCN 42150/42163/42181 同用；Li+2026 表 2 亦归入 20 个 ECLAIRs ToO 暴）。注意：GCN 42184（GRB251007A 的 SVOM/GRM 通告）原文将 SVOM trigger reference: sb25100703 写作 251007A 的触发参考，与 ECLAIRs/VT/C-GFT 四篇官方通告的归属（sb25100703=251007B）矛盾，如实记录；该通告数据属 A 侧、不并入。\n(8) 测光逐行：原 6 行全部溯源 GCN 原文并重锚（见各行 comment）：C-GFT 2 行 Gext_corr 原 y 系误标（原文声明 Magnitudes were not corrected for dust extinction）改 n；VT 2 行补 time_err=窗口半宽（§3.8 约定口径）；COLIBRÍ 2 行原 time 为窗口起点时刻、改窗口中点+半宽、mjd 重算。新增 10 行：GCN 42152 MASTER-SAAO 上限 1 行（Filter C=clear 无滤光片 → band=G；mag_system 留空=原文未声明系统）+ GCN 42193 Swift/UVOT 上限 9 行（white_FC/u_FC/white/v/b/u/w1/m2/w2，Vega 系统，time=窗口中点/半宽）。发现 X 射线数据（GCN 42160 XRT 精化分析与 swiftgrbba BA 目录），按范围暂不处理（§7）。\n(9) 测光检索（2026-12-20）：仓内 gcn/archive 46,198 篇全文检索（覆盖至 GCN 46319，本源通告集完整）：grep 251007B 命中 11 篇（42147/42148/42150/42152/42159/42160/42163/42168/42181/42193/42317）、sb25100703 命中 5 篇（42148/42150/42163/42181/42184）、1402467 命中 3 篇（42147/42160/42317），并集 11 篇逐篇读取——可用测光即 C-GFT（42150）、VT（42163）、COLIBRÍ（42168）三个探测/上限块加 MASTER（42152）与 UVOT（42193）上限；GCN 42174（GRB251007A 的 OSN/CAHA 通告）所引 SVOM/VT Li et al. GCNC 42163 经实核为错引本源通告、未入库。external/rssgrbag 0 行、grbsn_webtool 无此事件、uvot_grb 无此源，swiftgrbba/mpe_greiner/swift_xrt_live 仅目录级参数。ADS/SciX API 无 token（实测均 HTTP 401，通道级受限、检索未覆盖，不据此作无文献结论）；OpenAlex 命中 1 篇 = Li+2026（RAA 26 104025，DOI 10.1088/1674-4527/ae75cd，SVOM/VT 综述论文）：其表 2 行 18 转引本源 VT_R mid 4.820 hr / 23.00±0.20，与 GCN 42163 同值，VoR PDF 实读、无新测光、按 §3.4 不另行入库，登记 articles[]；arXiv API（GRB 251007B / sb25100703）0 命中；Crossref 题名检索无命中；WebSearch 无专文；TNS API 403（各通告均未提及 TNS/AT 命名）。→ 补 10 行。\n原 bot 时间基准说明：t0_note='t0 为 meta trigger-time（真实触发时刻）'、t0_basis='meta_trigger'。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "GCN 42147 + Swift 触发通告页(1402467) + external/swiftgrbba",
+    "t0_note": "T0 为 Swift/BAT 触发时刻（trigger 1402467）：GCN 42147 整秒 19:43:06 UT；亚秒 .89 s 取官方触发通告页 GRB_TIME 70986.89 SOD=19:43:06.89 UT（TRIGGER_INDEX 337、8.00σ）；external/swiftgrbba 快照 19:43:06.000Z 整秒一致；external/swift_bat 快照无此触发",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Li+2026",
+      "url": "https://doi.org/10.1088/1674-4527/ae75cd",
+      "title": "SVOM/VT: Overview of Data Processing and GRB Identifications with X-band Data",
+      "bibtex": "@article{Li2026RAA...26.104025L,\n  author = {{Li, Hua-Li and Qiu, Yu-Lei and Xin, Li-Ping and Wu, Chao and Yao, Zhu-Heng and Ma, Yi-Nuo and Xu, Yang and Zhang, Pin-Pin and Han, Xu-Hui and Wang, Jing and Cai, Hong-Bo and Xu, Da-Wei and Palmerio, Jesse T. and Huang, Mao-Hai and Zhu, Jia-Li and Zhang, Mo and Deng, Jin-Song and Cordier, Bertrand and Wei, Jian-Yan}},\n  title = {{SVOM/VT: Overview of Data Processing and GRB Identifications with X-band Data}},\n  journal = {{Research in Astronomy and Astrophysics}},\n  year = {2026}, volume = {26}, pages = {104025},\n  doi = {10.1088/1674-4527/ae75cd}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
