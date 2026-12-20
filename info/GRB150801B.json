@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB150801B",
-  "alias": [],
-  "ra": 82.961,
-  "dec": -5.374,
-  "T0": "2015-08-01T22:41:48Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 150801B",
+    "BAT 650977"
+  ],
+  "ra": 82.96621,
+  "dec": -5.3894,
+  "T0": "2015-08-01T22:41:48.648820Z",
+  "T0_ref": "GCN 18104（Swift/BAT trigger 650977 原文 At 22:41:48 UT、整秒）；亚秒按 §3.2「只差亚秒以触发仪器给出的亚秒值为准」直接改进 T0：external/swift_bat 目录（Swift-BAT GRB Catalog）trigger_time=2015-08-01T22:41:48.648820Z（不写 T0_offset）；HEASARC swiftgrbba 表 trigger MJD=57235.9456944444（整秒口径）与 GCN 互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +15,30 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.7,
-  "pos_ref": "GCN 18108",
+  "pos_error": 1.9,
+  "pos_ref": "UKSSDC Swift-XRT live catalogue 增强位（external/swift_xrt_live；Evans+2009 MNRAS 397 1177 在线版）：ra=82.96621、dec=-5.3894、Err90=1.9″（90% 置信）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)；审核 2026-12-20，Rusty-Harpoon@Zcode(A)，PR #2177。定位：原值 ra=82.961、dec=-5.374（GCN 18110 BAT 地面位、1.4′ 90% 容含）而 pos_error=1.7″ 系 GCN 18108 XRT enhanced 初值口径（radius 90% confidence）——bot 导入坐标与误差来源不一致；本源无光学对应体（UVOT 全为上限、无地面测光），按 §3.1 优先级②升级为 XRT enhanced 终值 ra=82.96621、dec=-5.3894、Err90=1.9″（external/swift_xrt_live 快照：UKSSDC Swift-XRT live catalogue、Evans+2009 MNRAS 397 1177 在线版，其列文档明示全部误差为 90% 置信，故 pos_error_confidence=90）；备查：GCN 18108 增强位 82.96622、-5.38930（1.7″ 90%）、swiftgrbba 表 xrt 位 82.96612、-5.38925（1.4″ 90%）、GCN 18104 初值 82.9666、-5.3883（2.3″ 90%），同址互证一致。T0：bot 原值 2015-08-01T22:41:48Z 为 UKSSDC BA 页整秒触发时刻（GCN 18104 原文 At 22:41:48 UT、Swift/BAT trigger=650977）；亚秒按 §3.2「只差亚秒以触发仪器给出的亚秒值为准」直接改进 T0=2015-08-01T22:41:48.648820Z（external/swift_bat 目录 trigger_time 全值、不写 T0_offset）；HEASARC swiftgrbba 表 trigger MJD=57235.9456944444（整秒口径）与 GCN 互证；δ=T0_new−T0_old=+0.648820 s，全表 mjd=T0+time 重算（X 射线 10keV 159 行仅动 mjd，time/source/flux/band/comment/行序一律不动）；bot ETL 时标家族逐项排查通过：T0 与同日另一事件 GRB150801A（MAXI 探测、ra=255.925、dec=-9.433）无整秒/整毫秒错位关系、秒值 48 非别名日分数×86400、非 Fermi MET 闰秒漏扣家族（本源无 GBM 触发）、非观测窗口起点当触发（GCN 18104 无观测窗口表述、XRT 于 T0+78.8 s 起观测）。红移：未测——GCN 18109 N_H=3.0×10^22 cm^-2 显著超银河 2.7×10^21 cm^-2（10.8σ）提示本征吸收但无红移测定；external/swiftgrbba z 列空、external/swift_xrt_live z=N/A、external/swift_bat 目录无红移→redshift 保持 null。sub_tag=lgrb：external/swift_bat 目录 t90=408.708±29.619 s（15-350 keV、观测系、掩模加权光变 battblocks，按目录 t90 判 lgrb）；备查 GCN 18110 T90=426±30 s（15-350 keV、含系统误差）、swiftgrbba 表 bat_t90=426 s（15-150 keV），同判长暴。alias：GRB 150801B（GCN 18104 subject 与正文原文用名）；BAT 650977（external/swift_bat 目录 name_alt 官方目录名、GCN 18104/18110 trigger=650977）。UVOT 星等系统：GCN 18111 原文 using the UVOT photometric system (Breeveld et al. 2011, AIP Conf. Proc. 1358, 373)=UVOT 官方 Vega 系统→lc 中 9 行 UVOT 上限 mag_system=Vega；银消：GCN 18111 原文 magnitudes are not corrected for the Galactic extinction due to the reddening of E(B-V)=0.24（Schlegel et al. 1998）、GCN 18104 同义声明（No correction has been made for the expected extinction corresponding to E(B-V) of 0.24）→9 行 Gext_corr=n。lc 逐行核对（168 行=X 射线 10keV 159 行+UVOT 9 行）：UVOT 9 行 bot 原记 time=T_start（窗口起点），按 §3.8 窗口口径重录为窗口中点 time=(T_start+T_stop)/2、time_err=半窗宽（GCN 18111 表 T_start/T_stop/Exp 原值逐行留注）；GCN 18104 的 White FC 典型限值 19.6 mag 与 GCN 18111 white_FC（>20.17）为同一 FC 曝光（T0+83 s 起 150 s）→18104 行按 §3.4 版本裁决 discard=y 留链、18111 行为有效行；X 射线行不审核、不参与去重。测光检索留证（2026-12-20）：仓内 gcn/archive 全文检索「150801B」「650977」命中 5 篇（GCN 18104/18108/18109/18110/18111，与 GCN 站事件页全集一致；含光学数值的仅 18104/18111 两篇）；external/rssgrbag 0 行、external/grbsn_webtool 无该事件、external/{swift_bat,swiftgrbba,swift_xrt_live,uvot_grb,heasarc_grbcat,konus_wind,fermi_gbm} 均无光学/射电测光表；arXiv API 元数据检索「GRB 150801B」「150801B」均 0 命中；Web 检索（MPE Greiner 页、UKSSDC 页）无独立已发表文献、无地面望远镜测光通告；ADS/SciX 无 API token（实测 HTTP 401）未做全文检索，已登记 audit/unverified.tsv（search-limited，不据此断言无文献）→结论：可用测光全集=GCN 18111 上限 8 行+GCN 18104 FC 限值 1 行，均已入库；本 PR 未新增行，修订 9 行 UVOT 行（time 中点口径、time_err、mag_system、discard 裁决、银消留证）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
