@@ -1,26 +1,44 @@
 {
   "transient_id": "GRB080229B",
-  "alias": [],
-  "ra": 199.221,
-  "dec": -64.878,
+  "alias": [
+    "GRB 080229B",
+    "GRB080229B"
+  ],
+  "ra": 199.25015,
+  "dec": -64.86374,
   "T0": "2008-02-29T23:33:01Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 7340",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/BAT",
+  "Trigger_Instrument": "SuperAGILE",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 7355",
+  "pos_error": 2.2,
+  "pos_ref": "external/swift_xrt_live (UKSSDC XRT live catalogue, Evans+2009; GCN 7354)",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。本源是 2008-02-29 当日两事件中的 B 事件：SuperAGILE 于 23:33:01 UT 触发并定位（GCN 7340，RA 199.221 Dec -64.878，3 arcmin 半径误差圆）；Swift 未触发，XRT/UVOT 系 ToO 后随（GCN 7354/7355，Swift target 00020064）；同日 17:04:59 UT 的 Swift trigger 304379（RA 228.2 Dec -14.7）为另一事件 GRB 080229A，两者数据不得混。定位改判（§3.1 优先级②）：旧值 ra=199.221, dec=-64.878（SuperAGILE 地面位，GCN 7340，±3 arcmin）→ 新值 ra=199.25015, dec=-64.86374（UKSSDC Swift-XRT enhanced 位，external/swift_xrt_live 快照 2026-07-21，Err90=2.2 arcsec，目录声明全部误差为 90% 置信；在线增强位页 swift.ac.uk/xrt_positions/00020064 于 2026-12-20 实取同值，与快照交叉一致）；备查：GCN 7354 早期 XRT 位 (199.25169, -64.86239) ±3.9 arcsec(90%)；external/uvot_grb 快照位 (199.25034, -64.86369)、external/swiftgrbba 快照位 (199.25033, -64.86369)，均 ±1.8 arcsec，为较早快照。Trigger_Instrument 旧值 Swift/BAT 为导入误标（后随设备不得当触发仪器），改 SuperAGILE（GCN 7340）。T0=2008-02-29T23:33:01Z（GCN 7340 通告原值）；亚秒检索：external/swiftgrbba trigger_time=2008-02-29T23:33:01.000Z、external/uvot_grb TRIGTIME=226020781.0（Swift MET 整秒）、external/agile_mcal 无本触发 → 无亚秒目录值，按 §3.2 维持通告整秒值，T0 不改（X 射线 BA 行 mjd 与 time 无需平移）。红移：swift_xrt_live Redshift=N/A，文献/GCN 无已发表红移，维持 null。分类：t90=100 s（external/uvot_grb 目录快照 t90 v=100，T90_REF=GCN7340；GCN 7340 原文 20-60 keV duration above 100 seconds），按目录 t90 判 lgrb。alias 证据：<GCN 7340> 主题行与正文原文用名 GRB 080229B；<GCN 7354> 主题行原文用名 GRB080229B；<GCN 8453> 用 GRB 080229b。宽场上限留证：Longo+2012（A&A 547, A95，DOI 10.1051/0004-6361/201016238）含本源 AGILE-GRID 误差框上限类结果；A&A VoR DataDome 反爬未通读、无 arXiv 版 → 未取值，该类宽视场误差框扫描上限按 2026-12-20 裁定不入 lc（0 行）。测光检索（2026-12-20）：仓内 gcn/archive 46,198 篇全文 grep 080229 命中 27 篇，其中本源 4 篇（GCN 7340/7354/7355/8453），其余 20 篇＝GRB 080229A（trigger 304379）19 篇＋GCN 8446（GRB 081029 通告改名注记，非本日事件）1 篇，另 3 篇为 2024 LIGO 通告中无关星名；external/rssgrbag 仅含 A 事件，grbsn_webtool/agile_mcal/heasarc_grbcat/mpe_greiner/guidorzi2025/liang2023/wang2022/minaev2020 无本源测光或仅目录级条目；arXiv API 检索 SuperAGILE/AGILE-GRID/Moin+ATCA 无本源专题论文；GCN 站复核 7354 原文与仓内一致；ADS/SciX API 无凭据（401，见 audit/unverified.tsv search-limited 行）；命中可用测光：GCN 7355 UVOT v>19.8（源位置 3σ 限量，有明确时间锚点）→ 补入 lc 1 行；GCN 8453 ATCA 4.8/8.456GHz 两行修正上限口径与时间误差。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.15125.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
