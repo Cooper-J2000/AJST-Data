@@ -1,27 +1,30 @@
 {
   "transient_id": "GRB091020A",
-  "alias": [],
-  "ra": 175.716667,
-  "dec": 50.966667,
-  "T0": "2009-10-20T21:36:44.860000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 091020",
+    "GRB 091020A"
+  ],
+  "ra": 175.72977,
+  "dec": 50.97838,
+  "T0": "2009-10-20T21:36:44.667340Z",
+  "T0_ref": "Swift/BAT 目录（external/swift_bat 与 external/swift_grb 快照 trigger_time 均为 2009-10-20T21:36:44.667340Z）；GCN 10048: BAT triggered at 21:36:44 UT, trigger=373458；旧值 21:36:44.860（Konus-Wind 目录/通告值）备查，δ=−0.19266 s",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Konus-Wind",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 1.71,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 10053",
-  "comment": null,
+  "pos_error": 1.4,
+  "pos_ref": "UKSSDC enhanced Swift-XRT position（external/swift_xrt_live 快照: RA,Dec=175.72977,+50.97838, 1.4″, 90% containment）；初版 GCN 10050 175.73005,+50.97839（1.8″, 90%）；Chandra & Frail 2012 ApJ 746,156 表 1 照录同位；旧 bot 值 175.716667,+50.966667 留 info comment 备查",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 10053（NOT/ALFOSC 谱，FeII/AlIII/MgII 共同 z=1.71，z<2.13）",
+  "comment": "2026-12-18 审核（Rusty-Harpoon@Zcode(A)），PR #1976。\n（1）身份与触发：Swift/BAT 触发（trigger=373458，GCN 10048「At 21:36:44 UT, the Swift BAT triggered and located GRB 091020」）；Konus-Wind 等待模式联合触发（GCN 10057，T0=77804.860 s UT=21:36:44.860，主题行笔误 091010 经 GCN 10059 更正）与 Fermi/GBM 触发（GCN 10095，21:36:43.82 UT，trigger 277767405/091020900）为联合探测。Tsvetkova+2021 Konus 目录该行 Inst=SwiftBAT（等待模式+BAT 联合样本）。多仪器触发时刻互相矛盾、有 Swift 取 Swift（§3.2/§3.8）→ Trigger_Instrument=Swift/BAT。\n（2）T0：旧值 2009-10-20T21:36:44.860000Z（Konus 目录/通告值，external/konus_wind trigger_time）→ 新值 2009-10-20T21:36:44.667340Z（触发仪器 Swift/BAT 目录亚秒，external/swift_bat 与 external/swift_grb trigger_time 同值；GCN 10048 只给整秒 21:36:44 UT），δ=T0_new−T0_old=−0.19266 s，亚秒级直接改 T0、不写 T0_offset。行级按 2026-12-06 维护者裁定：全表 time 与其余列不动、mjd:=T0_new+time 整体平移；X 射线 10keV 行 237 行仅动 mjd、source 恒空、行数行序不变。本源 lc 存储的 time 本就是 BAT 触发历元的原生值（BA/GCN/文献均按 BAT 触发计 T−T0；维护者 2026-10-28 迁行注释亦实锤「原行 mjd 锚在 Swift/BAT 亚秒 44.667340」），故「保 time、重算 mjd」同时满足 §3.8 与 check_t0_timebase。\n（3）定位：旧值 ra=175.716667, dec=50.966667（bot 导入，角分级——RA 恰为 GCN 10048 BAT on-board RA(J2000)=11h42m52s 的秒值转写、Dec=+50d58m00s 与任一官方位不符）→ 新值 UKSSDC enhanced Swift-XRT 位 ra=175.72977, dec=50.97838，pos_error=1.4″（90% containment，external/swift_xrt_live 快照）；备查：GCN 10050 初版 enhanced 位 175.73005,+50.97839（1.8″, 90%；Chandra & Frail 2012 ApJ 746,156 表 1（external/rssgrbag）照录同一位 175.73004,+50.97839）、GCN 10054 UVOT 精化位 175.730,+50.97833（0.5″, 90%）、GCN 10088 VLA 最佳拟合位 175.73028,+50.97816（±0.6″，保守）。无已发表文献的光学/NIR 对应体天体测量位（本暴无专属研究论文发表对应体坐标），按 §3.1② 取 X 射线 enhanced 位；置信水平照录 XRT 口径 90%。\n（4）红移：z=1.71，NOT/ALFOSC 谱（FeII 2344/2374/2382、AlIII 1854/1862、MgII 2798，共同 z=1.71；谱蓝端 ~3800 Å 截止给出 firm 上限 z<2.13）→ redshift_type=spec（GCN 10053，Xu et al.）。\n（5）alias：「GRB 091020」＝Swift 官方目录名（external/swift_bat、external/swift_grb、external/uvot_grb、external/swiftgrbba 的 name/name_alt 均为「GRB 091020」），兼 GCN 10048 主题原文用名；「GRB 091020A」＝GCN 10088 原文用名「the Swift burst GRB 091020A (GCN 10048, 10050, 10051)」。\n（6）sub_tag=lgrb 依据 T90=34.6±2.7 s（15–350 keV，Swift/BAT 精化分析，GCN 10051）；并列备查：GBM T90≈37 s（8–1000 keV，GCN 10095）、Konus T90=29.2±5.2 s（Tsvetkova+2021 目录）。按通告/目录 t90 判长暴。\n（7）测光检索留证（2026-12-18）：仓内 gcn/archive 全文检索命中本源 16 篇（10048/10050/10051/10052/10053/10054/10056/10057+更正 10059/10058/10060/10076/10080/10088/10090/10095/10231）逐篇通读——光学/射电值全部在库或本 PR 补入（GCN 10086 为 GRB 091024 误命中）；external/rssgrbag 1 行已在库；external/grbsn_webtool 无该源；external/uvot_grb、swift_xrt_live、swiftgrbba 用于定位与 T0 互证。文献对账：Dainotti+2024 MNRAS 官方机读目录（grbLC repo 091020A_mag.txt，全表 178 行、其中 Vega 146 行）与本表 Dainotti 派生行逐值一致；MAST HLSP uvotgrb noc-db FITS（Roming+2017 ApJS 228,13）119 行与本表 101+18 行完美分割（101 行 FILTER≠V 归一化伪星等 → discard=y，18 行 V 行 SCALE_FACT=1.0 真 V 星等保留）；Oates 块 27 行与目录逐值一致。ADS/SciX API 无 token（HTTP 401 实测）→ audit/unverified.tsv search-limited 一行；Gorbovskoy2013（Dainotti source 标签）未能定位为具体论文 → unverified.tsv substituted 一行（数值已按 GCN 10231 原文核对）。本 PR 新增 1 行（GCN 10054 white FC 精测版），行数 447→448（X 射线 237 行未动）。\n（8）Gext_corr=n 依据：UVOT 各行原文注明未做银消改正（E(B−V)=0.02，Schlegel+1998，GCN 10048/10054）；noc-db/Roming+2017 目录 MAG 由原始 count rate 直接计算、未做改正；Dainotti 目录 extcorr 列全为 n；地面各 GCN（10052/10053/10058/10060/10076/10080/10088/10090/10109/10231）全文均无银消改正声明；射电行银消改正物理不适用。\n（9）params 备查（只读未动）：eiso=9.84e52 erg、lp_iso=4.6e52 erg/s、ep_rest=1314.35 keV、epeak_obs=485 keV 来自 Konus 目录（Tsvetkova+2021，1–10000 keV 静止系，CPL）；GCN 10057 另给 20 keV–2 MeV Eiso~7.9e52 erg（Band，初值）——口径不同并列备查。guidorzi2025 variability=0.168±0.016 与 liang2023 spec_class=CPL、minaev2020 grb_type=II 维护者管线产物未动。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -82,7 +85,12 @@
         "v": 0.168
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [
     {
@@ -119,6 +127,27 @@
       "source": "bot",
       "title": "Revisiting the Spectral-Energy Correlations of GRBs with {\\it Fermi} Data I: Model-wise Properties",
       "url": "https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract"
+    },
+    {
+      "name": "Oates+2012",
+      "url": "https://doi.org/10.1111/j.1745-3933.2012.01331.x",
+      "title": "A correlation between the intrinsic brightness and average decay rate of Swift/UVOT gamma-ray burst optical/ultraviolet light curves",
+      "bibtex": "@ARTICLE{2012MNRAS.426L..86O,\n       author = {S. R. Oates and M. J. Page and M. De Pasquale and P. Schady and\n          A. A. Breeveld and S. T. Holland and N. P. M. Kuin and F. E. Marshall},\n       title = {A correlation between the intrinsic brightness and average decay rate of Swift/UVOT gamma-ray burst optical/ultraviolet light curves},\n       journal = {MNRAS},\n       year = 2012,\n       volume = 426,\n       pages = {L86-L90},\n       doi = {10.1111/j.1745-3933.2012.01331.x},\n       eprint = {1605.00719},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2012MNRAS.426L..86O/abstract},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {P. W. A. Roming and T. S. Koch and S. R. Oates and B. L. Porterfield and\n          A. J. Bayless and A. A. Breeveld and C. Gronwall and N. P. M. Kuin and\n          M. J. Page and M. de Pasquale and M. H. Siegel and C. A. Swenson and J. M. Tobler},\n       title = {A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution},\n       journal = {ApJS},\n       year = 2017,\n       volume = 228,\n       pages = 13,\n       doi = {10.3847/1538-4365/228/2/13},\n       eprint = {1701.03713},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2017ApJS..228...13R/abstract},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Chandra+2012",
+      "url": "https://doi.org/10.1088/0004-637X/746/2/156",
+      "title": "A Radio-Selected Sample of Gamma-Ray Burst Afterglows",
+      "bibtex": "@ARTICLE{2012ApJ...746..156C,\n       author = {P. Chandra and D. A. Frail},\n       title = {A Radio-Selected Sample of Gamma-Ray Burst Afterglows},\n       journal = {ApJ},\n       year = 2012,\n       volume = 746,\n       pages = 156,\n       doi = {10.1088/0004-637X/746/2/156},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2012ApJ...746..156C/abstract},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
