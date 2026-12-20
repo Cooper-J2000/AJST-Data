@@ -1,27 +1,32 @@
 {
   "transient_id": "GRB150727A",
-  "alias": [],
-  "ra": 203.991667,
-  "dec": -18.35,
-  "T0": "2015-07-27T19:01:56.350000Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "alias": [
+    "GRB 150727A",
+    "GRB150727793",
+    "GRB 150727.793",
+    "BAT 650530"
+  ],
+  "ra": 203.96885,
+  "dec": -18.32536,
+  "T0": "2015-07-27T19:02:02.432140Z",
+  "T0_ref": "Swift/BAT 触发仪器官方目录 batgrbcat（trigger 650530，trigger_time=2015-07-27T19:02:02.432140Z，external/swift_bat 快照）；gnd_ana 官方页 19:02:02.43 与 GCN 18076 整秒 19:02:02 UT 一致；旧值 2015-07-27T19:01:56.350000Z 为 Fermi/GBM 锚（GCN 18081），作 T0_offset 依据",
+  "T0_offset": -6.08414,
+  "T0_offset_ref": "Fermi/GBM trigger 459716520 于 19:01:56.35 UT 触发（GCN 18081）＝T_bat−6.08 s；external/fermi_gbm 目录 trigger_time=2015-07-27T19:01:56.348Z——GBM 触发（爆发起点）早于 BAT 自动触发 6.084140 s，负偏移（§3.2）",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 0.313,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.8,
-  "pos_ref": "GCN 18079",
-  "redshift_type": null,
-  "redshift_ref": "GCN 18080",
-  "comment": null,
+  "pos_error": 0.44,
+  "pos_ref": "GCN 18084",
+  "redshift_type": "spec",
+  "redshift_ref": "Selsing+2019（A&A 623, A92, doi:10.1051/0004-6361/201832835）；首报 GCN 18080",
+  "comment": "【2026-12-20 审核 Rusty-Harpoon@Zcode(A)】\n身份：GRB 150727A = Swift/BAT trigger 650530（GCN 18076，19:02:02 UT）= Fermi/GBM trigger 459716520/150727793（GCN 18081，19:01:56.35 UT，早于 BAT 6.08 s）。z=0.313：VLT/X-shooter 余辉光谱 Hβ/[OIII]/Hα 发射线+tentative MgII 吸收（GCN 18080 首报；Selsing+2019 A&A 623, A92 VoR 载 z=0.313，arXiv v1 全文已核）。\nT0：旧值 2015-07-27T19:01:56.350000Z（bot 按 GBM 锚）→ 新值取触发仪器 Swift/BAT 官方目录值 2015-07-27T19:02:02.432140Z（external/swift_bat batgrbcat trigger 650530；gnd_ana 官方页 19:02:02.43、GCN 18076 整秒一致；仓内 12+ 例含 UKSSDC BA 行源的既定约定，先例 GRB130427A）；T0_offset=-6.08414 s 记 GBM 触发早于 BAT 自动触发（GCN 18081；external/fermi_gbm trigger_time=2015-07-27T19:01:56.348Z）。\n时间轴：284 行 UKSSDC BA 10keV 行本以 BAT 触发为纪元——保 time、重算 mjd（只动 mjd 列，9 位小数；同时修复 bot 把 BAT 纪元 time 误按 GBM 锚换算造成的 −6.082140 s 绝对时刻系统差：XRT 实际开始观测 19:03:19.5 UT=BAT+77.2 s（GCN 18076），首行 BAT+83.9 s 自洽）；其余非 X 射线行按原文时刻（窗口中点）重定锚并入行 comment。\n定位：旧值 203.991667/−18.35（bot 导入 BAT 在点位，pos_ref 误挂 GCN 18079）→ 新值 GCN 18084 UVOT 余辉位置 203.96885/−18.32536（0.44″，90% confidence 原文声明，光学对应体天体测量位，§3.1）；GCN 18079 XRT enhanced 203.96843/−18.32576（1.8″ 90%）与现行重处理页 203.96884/−18.32574（2.5″ 90%）备查；RATIR（GCN 18089）203.968833/−18.325389±0.5″ 独立互证。\nsub_tag：lgrb——按 external/fermi_gbm 目录 t90=49.4089±3.97426 s（50-300 keV，GCN 18081 T90≈50 s 一致）判（§3.9）。\nalias 证据：「GRB 150727A」GCN 18076 原文用名；「GRB150727793」「GRB 150727.793」external/fermi_gbm 目录 name_alt（GCN 18081 原文用名 trigger 459716520/150727793）；「BAT 650530」external/swift_bat 目录 name_alt（GCN 18076 原文 trigger=650530）。\n测光检索（2026-12-20）：仓内 gcn/archive 全文命中 12 篇（18076/18079/18080/18081/18082/18083/18084/18085/18086/18089/18095/18113；其中 18076/18083/18084/18085/18089/18095/18113 共 7 篇含光学/NIR 测光或上限）；external/rssgrbag 无记录、external/grbsn_webtool 无该源；Swift 官方 UVOT ground-analysis 产品（gcn.gsfc.nasa.gov/notices_s/650530/UVOT/uproduct_lc.txt，TSTART/TSTOP 窗口表）全表核对：补 4 行（uvw1 3σ 上限@5957.65 s、uvw1 20.36±0.43@16382.6 s、uvm2 19.48±0.29@11971.2 s、uvm2 19.84±0.21@15764.7 s）；文献：Selsing+2019（XS-GRB）仅光谱无测光表；Dainotti+2024（grbLC）为 GCN/gnd_ana 抓取（12 行与官方产品逐值一致，其中 uvw2/uvm2 2 行旧值被产品精测取代）；ADS/SciX API 无凭据（经 Web 检索+arXiv 定位文献），未据此下「无文献」结论；TNS 无该源条目（GRB 不强制）→ 共补 4 行。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -81,7 +86,12 @@
         "v": 0.084
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [
     {
@@ -104,6 +114,13 @@
       "source": "bot",
       "title": "New results on the gamma-ray burst variability-luminosity relation",
       "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2019A&A...623A..92S,\n       author = {{Selsing}, J. and {Malesani}, D. and {Goldoni}, P. and {Fynbo}, J. P. U. and {Kr{\\\"u}hler}, T. and {Antonelli}, L. A. and {Arabsalmani}, M. and {Bolmer}, J. and {Cano}, Z. and {Christensen}, L. and {Covino}, S. and {D'Avanzo}, P. and {D'Elia}, V. and {De Cia}, A. and {de Ugarte Postigo}, A. and {Flores}, H. and {Friis}, M. and {Gomboc}, A. and {Greiner}, J. and {Groot}, P. and {Hammer}, F. and {Hartoog}, O. E. and {Heintz}, K. E. and {Hjorth}, J. and {Jakobsson}, P. and {Japelj}, J. and {Kann}, D. A. and {Kaper}, L. and {Ledoux}, C. and {Leloudas}, G. and {Levan}, A. J. and {Maiorano}, E. and {Melandri}, A. and {Milvang-Jensen}, B. and {Palazzi}, E. and {Palmerio}, J. T. and {Perley}, D. A. and {Pian}, E. and {Piranomonte}, S. and {Pugliese}, G. and {S{\\'a}nchez-Ram{\\'i}rez}, R. and {Savaglio}, S. and {Schady}, P. and {Schulze}, S. and {Sollerman}, J. and {Sparre}, M. and {Tagliaferri}, G. and {Tanvir}, N. R. and {Th{\\\"o}ne}, C. C. and {Vergani}, S. D. and {Vreeswijk}, P. and {Watson}, D. and {Wiersema}, K. and {Wijers}, R. and {Xu}, D. and {Zafar}, T.},\n        title = {The X-shooter GRB afterglow legacy sample (XS-GRB)},\n      journal = {A&A},\n         year = {2019},\n       volume = {623},\n         eid  = {A92},\n       pages  = {A92},\n         doi  = {10.1051/0004-6361/201832835},\n       eprint = {1802.07727},\n archivePrefix = {arXiv},\n}",
+      "name": "Selsing+2019",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The X-shooter GRB afterglow legacy sample (XS-GRB)",
+      "url": "https://doi.org/10.1051/0004-6361/201832835"
     }
   ],
   "host_galaxy": null
