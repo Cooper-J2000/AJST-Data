@@ -1,12 +1,13 @@
 {
   "transient_id": "GRB050117",
   "alias": [
-    "GRB050117A"
+    "GRB050117A",
+    "BAT 102861"
   ],
-  "ra": 358.427,
-  "dec": 65.945,
-  "T0": "2005-01-17T12:55:48Z",
-  "T0_ref": null,
+  "ra": 358.470833,
+  "dec": 65.938833,
+  "T0": "2005-01-17T12:52:36.037100Z",
+  "T0_ref": "GCN 2952（'At 12:52:36 UT the Swift BAT triggered'）；Hill+2006 §1 原文 12:52:36.037 UT；external/swift_bat trigger_time=2005-01-17T12:52:36.037100Z（trigger 102861；swift_grb/swiftgrbba/uvot_grb 目录互证一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -14,24 +15,29 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 240.0,
-  "pos_ref": "GCN 2952",
+  "pos_error": 62.0,
+  "pos_ref": "Hill+2006（ApJ 639, 303, doi:10.1086/498443）§3.1/Fig.2 refined XRT 位（R.A.=23h53m53.0s Dec.=+65°56′19.8″ J2000）；GCN 2955 同位十进制 358.47067/+65.93882",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "定位改锚（2026-12-20 审核，PR #2215）：BAT on-board 位 358.427/+65.945 ±240″（3σ、含系统差，GCN 2952，旧值备查）→ refined XRT 位 R.A.=23h53m53.0s Dec.=+65°56′19.8″（J2000，=358.470833/+65.938833），误差 62″（90% confidence；VoR Hill+2006 §3.1/Fig.2，估算出自 Hill et al. 2005a SPIE 5165, 217）；GCN 2955 同一 refined XRT 位（十进制 358.47067/+65.93882）当日自估 15″（radius、未标置信水平），两套误差口径并列备查；swift_grb/swiftgrbba/uvot_grb/rssgrbag 目录位与此一致（358.468–358.471/+65.938–65.939）。仓内 swift_xrt_live 无本源条目（无增强定位产品可用）；Maidanak 光学候选体（R=23.6±0.7，距 XRT 位 ~3″）未被确认为对应体，不用于定位。T0 改锚：旧值 2005-01-17T12:55:48Z 为 XRT 首帧 IMG_START_TIME（46548.64 SOD=12:55:48.64 UT，GCN 2951；GCN 2955 'XRT imaged the source immediately after the slew ended, at 12:55:48.64 UT'），bot ETL 误锚观测起点当触发（原 extra_data t0_basis=meta_trigger、t0_note='t0 为 meta trigger-time（真实触发时刻）' 已失真，原值留本句备查并改写）；新 T0=BAT 触发时刻 2005-01-17T12:52:36.0371Z（GCN 2952 'At 12:52:36 UT the Swift BAT triggered'；VoR Hill+2006 §1 'On 2005 January 17 at 12:52:36.037 UT'；external/swift_bat trigger_time=2005-01-17T12:52:36.037100Z，trigger 102861；swift_grb/swiftgrbba/uvot_grb 目录互证一致；heasarc_grbcat 快照该行 trigger_time 小时位异常 00:52:36、分秒与 GCN 一致，目录快照不改动、已在 PR 说明报告）；δ=T0_new−T0_old=−191.9629 s，lc 全表 9 行 time 按 mjd−T0_new 重算、mjd 绝对时刻保持（OSN 行 mjd 随「曝光起点→窗口中点」锚修正同步改写，见行注）；本源 X 射线行 0 行，无需 keV 行时间轴对齐。分类：t90=167.896±0.004 s（15-350 keV，Hill+2006 §2，原文 'relatively long burst'）判 lgrb；目录互证 t90=166.648±2.42 s（15-350 keV，external/swift_bat）、169 s（GCN 2962）。alias 证据：'GRB050117A' ← GCN 2962 原文用名 'Swift-BAT GRB050117a' 与 GCN 2963 原文用名 'GRB 050117A'；'BAT 102861' ← external/swift_bat name_alt（BAT trigger 102861）；heasarc_grbcat name='GRB 050117A' 互证。同日 'GRB050117b'（GCN 2959，20:03:35 UT、RA 243.380/Dec −70.358）为另一指向弱事件，已被 GCN 6013 判为 SAA 噪声撤销（trigger 102899），与本源无关勿混。红移：无（宿主未知；Hill+2006 列 intrinsic dark/严重消光 E(B−V)=1.7 即 A_R=4.6、高红移三可能；方向高消光见 Schlegel+1998）。X 射线测光（Hill+2006 表 3 XRT flux/UL，0.5-10 keV）属暂不审核范围，未入库。测光检索（2026-12-20）：仓内 gcn/archive 全文 '050117' 命中 15 篇（14 篇相关：2951–2960、2962、2963、2980、6013 撤销通告；45317 为他源子串误命中）、触发号 '102861' 命中 1 篇误命中（29228，系 GBM 触发号 '210102861' 子串）；external/rssgrbag 光变 0 行（radio_ag_flag=N）、grbsn_webtool 无本事件、swift_xrt_live 无本源、swift_bat/swift_grb/swiftgrbba/uvot_grb/heasarc_grbcat/mpe_greiner 仅目录级参数无光变；arXiv API 元数据检索 'GRB 050117' 1 命中（=Hill+2006，astro-ph/0510008；VoR 全文已从 IOP 取得，其表 4 为地基跟随汇编）；ADS/SciX API 无凭据 401（登记 audit/unverified.tsv search-limited，不据此断言无文献）；Web 检索仅命中 Hill+2006 与上述 GCN；TNS 不适用（2005 年 GRB 无 TNS 条目）。可用测光=GCN 2956/2957/2958/2960/2963/2980 + Hill+2006 表 4/§4，本 PR 补 3 行（Maidanak 候选体 R=23.6±0.7、Swift/UVOT uvot-v>21.38、CrAO R>23.4）；MASTER GCN 2953/2954 误差盒扫描限量（unfiltered 45 s、6 平方度视场，首帧 ~17.0、最优 10 帧叠加 ~19.0；Hill+2006 表 4 转载 '>19.0'）属 2026-12-20 维护者裁定四类口径之宽视场误差框扫描上限：不入 lc、不入 unverified.tsv，按裁定撤回口径与行数=2 行不入，留证于本句。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "merged_from": [
       "GRB050117A"
     ],
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "bat_trigger_time",
+    "t0_note": "T0=BAT 触发时刻 2005-01-17T12:52:36.0371Z（GCN 2952；Hill+2006 §1 12:52:36.037 UT；external/swift_bat trigger_time）；旧值 12:55:48Z 系 bot ETL 误锚 XRT 首帧 IMG_START（GCN 2951），2026-12-20 审核改锚（δ=−191.9629 s）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [
     {
