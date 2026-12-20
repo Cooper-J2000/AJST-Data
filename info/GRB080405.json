@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB080405",
-  "alias": [],
-  "ra": 162.597,
-  "dec": -4.25,
+  "alias": [
+    "GRB 080405",
+    "BAT 308549",
+    "Swift 20065"
+  ],
+  "ra": 162.599292,
+  "dec": -4.288472,
   "T0": "2008-04-05T09:18:55.600000Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 7564（BAT 团队: At 09:18:55.6 UTC on April 5, 2008, BAT triggered on GRB 080405, trigger #308549）; external/swift_grb（HEASARC SWIFTGRB）trigger_time=2008-04-05T09:18:55.609000Z 互证; external/swift_bat 目录 Trig_time_UTC=2008-04-05T09:18:54.90 差 0.70 s 备查（详见 comment）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,30 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 7.1,
-  "pos_ref": "GCN 7565",
+  "pos_error": 3.3,
+  "pos_ref": "Swift-XRT enhanced position, UKSSDC（https://www.swift.ac.uk/xrt_positions/, 取数 2026-12-19）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "定位改用 Swift-XRT enhanced 位（UKSSDC https://www.swift.ac.uk/xrt_positions/ 实取 2026-12-19）: RA=10h50m23.83s=162.599292, Dec=-04d17m18.5s=-4.288472, 误差 3.3 arcsec（页面 90% Err 列, 90% containment）; 旧值备查: 原库坐标 162.597/-4.250 实为 BAT 地面位（GCN 7564/7566, 2.0 arcmin 90%） 但误挂 GCN 7565 XRT 初位的 7.1 arcsec 误差, 本 PR 一并纠正错配; GCN 7565 初位 162.59850/-4.288476（7.1 arcsec 90%）; HEASARC SWIFTGRB 快照 162.599583/-4.28875（2.5 arcsec, pos_ref=2008A&A...492..873G）; Greiner+2024 CDS 位置 162.59929/-4.28847 与本值一致。 T0=触发时刻不改: GCN 7564 原文 At 09:18:55.6 UTC on April 5, 2008, BAT triggered on GRB 080405（trigger #308549, ground detected: 星上预规划 slew 于 T+4 s 打断, 未获星上定位, 定位延迟约 22 h）; external/swift_grb（HEASARC SWIFTGRB）trigger_time=2008-04-05T09:18:55.609000Z 与 external/uvot_grb TRIG_UT=2008-096-09:18:55 互证; lc 四条 10keV 行 mjd-time 反推 T0 MJD=54561.388143518525=09:18:55.600000 严格自洽; external/swift_bat 在线目录 Trig_time_UTC=2008-04-05T09:18:54.90（MET 229079937.600）与上述差 0.70 s 且与其自身 MET 列换算不符（Swift MET 纪元 2001-01-01 UTC、含 2006 闰秒应折算 09:18:56.60, naive 秒直读则为 09:18:57.60, 均与 54.90 矛盾 ≥1.7 s; 抽验同表 080409/080330/080328/080413A/B 等行 MET↔UTC 亦均呈 ~2.7 s 同向互差, rate-trigger 与 ground detected 皆然, 系整表级换算口径问题而非本源个例）, 触发时刻口径存疑, 备查不改（差<1 s 且 ①级 GCN 原文亚秒与 UKSSDC 库一致）。Mars Odyssey HEND 联测（GCN 7564, 约 10 s 事件, Earth time 09:13:56±700 s, IPN）。 T90=64.0±1.6 s（15-350 keV, external/swift_bat 目录, 按目录 t90 判 lgrb）; 互证: swift_grb t90=73.6 s（15-150 keV）、Greiner+2024 观测日志 L/S=L、GCN 7566 T90≈40±5 s（slew 截断仅覆盖 前 ~1/5）; fluence=1.354178e-06 erg/cm2（15-150 keV 90%, external/swift_bat）。 无宿主认定: GCN 7564 提及 [BTW2002] J105021.50-041505.9（SN 2002al 宿主）距 BAT 圆 0.4 arcmin, 但 XRT 位在 BAT 圆外 2.3 arcmin, 无关联; XRT 7 arcsec 误差圆内三颗源（r'≈19/约23/更暗延展）GROND 2009-02-25 复查均不衰减（Greiner+2024 逐暴小节 GRB 080405）, 余辉从未被光学证认, host_galaxy 与红移均无候选。 alias 出处: GRB 080405 ← GCN 7564 原文用名; BAT 308549 ← external/swift_bat name_alt; Swift 20065 ← external/swift_grb name_alt（UKSSDC target_id）。 测光检索（2026-12-19）: 仓内 gcn/archive 46198 篇按 GRB080405/080405/308549 三键命中 3 篇（GCN 7564 BAT+Mars Odyssey、7565 Swift-XRT 位、7566 BAT refined, 均无光学/IR 数值）; external/rssgrbag（74 源射电光变）、external/grbsn_webtool（63 事件）无记录; ADS/SciX API 无凭据 HTTP 401（audit/unverified.tsv 已登记 search-limited, 不据此断言无文献）, 替代通道 arXiv 元数据 API 0 命中、INSPIRE API 0 命中、Semantic Scholar API 两次 429 限流; TNS 不适用（GRB）; GCN 站（gcn.nasa.gov）检索接口受限, 仓内 archive 即其全量镜像。 可用光学测光仅 Greiner+2024（A&A 691, A158）GROND 表 2 七带上限（CDS J/A+A/691/A158 tablea2 机读表实取, arXiv v1 e-print 交叉核对）, 本 PR 补 7 行: lc 4→11 行, 其中 X 射线 10keV 4 行（UKSSDC Burst Analyser, Evans+2007,2009）逐字节未动、不参与去重。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
+  },
+  "articles": [
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "Measurements of GRB afterglows with GROND (Ser. I)",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
