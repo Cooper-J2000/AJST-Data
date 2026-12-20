@@ -1,29 +1,60 @@
 {
   "transient_id": "GRB180111A",
-  "alias": [],
-  "ra": 149.77814,
+  "alias": [
+    "GRB 180111A",
+    "BAT 804692"
+  ],
+  "ra": 149.77977,
   "dec": 48.26769,
   "T0": "2018-01-11T16:42:06.387380Z",
-  "T0_ref": null,
+  "T0_ref": "external/swift_bat 目录 summary_general.txt：trigger 804692 Trig_time_UTC=2018-01-11T16:42:06.387380（MET 537381746.688）；GCN 22318 整秒 16:42:06 UT 一致；external/swiftgrbba trigger_time=2018-01-11T16:42:06.000Z（整秒截断）同日同源",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 1.8,
-  "pos_ref": "GCN 22319",
+  "pos_ref": "GCN 22319（Enhanced Swift-XRT position，radius, 90% confidence）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-19）。①身份与别名：GRB 180111A = Swift/BAT trigger 804692（GCN 22318/22324；external/swift_bat name=GRB 180111A、name_alt=BAT 804692、trigger_time=2018-01-11T16:42:06.387380Z/MET 537381746.688；external/swiftgrbba 同值 target_id=804692）；当日 13 篇通告（22318/22319/22320/22321/22322/22323/22324/22327/22331/22333/22336/22341/22352）身份一致，无同日混入。②T0 与时间基准：T0 维持 2018-01-11T16:42:06.387380Z＝触发仪器 Swift/BAT 目录 Trig_time_UTC（本次核实照录）；并列时刻备查：GCN 22318 整秒 16:42:06 UT、AGILE/MCAL 16:42:06.0±0.02（GCN 22321）、Insight-HXMT/HE 16:42:06（GCN 22341）、CALET/CGBM 16:42:04.15（GCN 22333）、Konus-Wind 16:42:10.616（GCN 22336，自身触发）；T0_offset 不适用（无 >1 s 的真实爆发时刻调整）。原 bot 标记 t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」已按核实结果改写，留此备查。③定位：原库 ra=149.77814/dec=48.26769 为 GCN 22318 XRT 初始位（3.7 arcsec, radius, 90% containment），而 pos_error=1.8 与 pos_ref=GCN 22319 取自 Enhanced Swift-XRT position，属两通告混拼；统一为 GCN 22319 enhanced 位：RA=149.77977、Dec=+48.26769（09h59m07.14s +48d16′03.7″）、pos_error=1.8 arcsec（radius, 90% confidence，原文明确）→pos_error_confidence=90，pos_ref 维持 GCN 22319；旧值（149.77814, 48.26769）留此备查。后续精化备查：external/swiftgrbba（HEASARC，2026-03-16 导出）xrt_ra=149.77967/xrt_dec=48.26742/xrt_error_radius=1.5（该表未标注置信水平）；UVOT 位 RA=149.77938/Dec=48.26758（GCN 22318）；BAT 地面位 149.782/48.254/1.0′（GCN 22324）。未检索到已发表文献的光学对应体天体测量坐标（检索见⑥），故取 XRT enhanced 位（§3.1 优先级②）。④物理量与分类：t90=50.892±1.880 s（15-350 keV，external/swift_bat 目录 summary_general.txt）→按目录 t90 判 lgrb；GCN 22324 BAT 精化 T90=50.6±1.9 s（15-350 keV）；CALET/CGBM SGM T90=34.3±6.6 s（40-1000 keV，GCN 22333）、Insight-HXMT/HE T90=19.94 s（GCN 22341）、AGILE/MCAL T90≥5.184 s（0.4-100 MeV，external/agile_mcal）——口径各异但均 >2 s，且 AGILE（GCN 22321）/CALET（GCN 22333）/Konus-Wind（GCN 22336）皆称 long(-duration) GRB，sub_tag=lgrb 一致。红移：无实测值；Zhou+2026（ApJL 1004, L11）Table 1 给 180111A* z=4.82，星号＝Amati 关系伪红移（其 Table 1 注与正文 §2），非实测，不入 redshift 字段。BAT fluence=(1.02±0.02)×10^-5 erg/cm2、1s 峰流=4.9±0.3 ph/cm2/s（15-150 keV，GCN 22324）；Konus-Wind fluence=8.44(+0.64/−0.57)×10^-5 erg/cm2（20 keV–10 MeV，GCN 22336）。宿主：GCN 22323 报 XRT 误差圈内 r=22.7 mag SDSS 源或为宿主（候选，未确认）→host_galaxy=null。⑤lc 审核摘要（7→22 行；本源无 X 射线 keV 行，T0 未改故无时间轴对齐问题）：原 7 行逐一溯源修正——TNT 白光行 band=w→G（w 为 filters.json Pan-STARRS 键撞名，Issue #384 同族；原文无滤光片白光）；AROMA-N 行 time 523.613→524.113 s（原导入把窗口中点 16:50:50.5 舍入为 16:50:50）并补 time_err=360.5 s；RATIR 4 行 time=44417.6 s（窗口起点直译）→59454.0 s（窗口中点 16.515 h）、补 time_err=14994 s、补 mag_system=AB（原文）；TNT R 行补 time_err=200 s（20×20 s 共加之半）；全部 7 行补 comment 溯源与Gext_corr=n 依据（各 GCN 全文均无银消改正声明；RATIR/UVOT 原文明言 not corrected）。新增 15 行：GCN 22327 Swift/UVOT 8 行（white×2/v/b/u/uvw1/uvm2/uvw2；T_start/T_stop→窗口中点±半宽；Vega 系统据原文引 Breeveld+2011；上限 4 行）；GCN 22331 AbAO AS-32 1 行（无滤光片 20.7±0.2@0.3213 d，同历元 3σ 上限 22.0 入行注）；Rhodes+2026 AMI-LA 15.5 GHz 6 行上限（在线目录 CSV；锚定假设见行注与待决①）。TNT 两行沿用原库历元换算（GCN 中时 113/300 s 按通告整秒历元 16:42:06 UT → −0.387 s，mjd 与 T0 自洽）。⑥测光检索留证（2026-12-19）：仓内 gcn/archive（46,198 篇）命中 13 篇全读，含光学测光数值 5 篇（22320 TNT、22323 RATIR、22327 UVOT、22331 AbAO、22352 AROMA；22318/22319/22321/22322/22324/22333/22336/22341 无光学测光）；external/rssgrbag 0 条、external/grbsn_webtool 0 条；GCN 站命中与仓内一致；文献：Volnova+2021（An.Acad.Bras.Cienc. 93，SciELO VoR 全文已读）Table II 本源行 0.32 d 20.70(A)＝GCN 22331 转引无增量；Zhou+2026（ApJL 1004, L11，arXiv:2605.13440 v2 PDF 实取）仅 z*/T90/Γ/F0 参数与 XRT 光变重绘图，无数值可入；Rhodes+2026（arXiv:2608.13697，暂无 VoR）在线目录实取 15.5 GHz 上限 6 行已入库；网络检索（WebSearch「GRB 180111A」后辉光/测光）未见其他已发表测光表；ADS/SciX API 无凭据（api.adsabs.harvard.edu 与 api.scixplorer.org 均 HTTP 401，2026-12-19 实测），已登记 audit/unverified.tsv search-limited 行，不得据此断言无遗漏文献。结论：本 PR 补 UVOT/AbAO/AMI 共 15 行。TNS 不适用（无 AT/SN 编号）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog",
+    "t0_note": "T0=触发仪器 Swift/BAT 目录 trigger_time（external/swift_bat，trigger 804692，Trig_time_UTC=2018-01-11T16:42:06.387380/MET 537381746.688），本次审核核实；原 bot 值 t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」留 info comment 备查",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Rhodes+2026",
+      "url": "https://arxiv.org/abs/2608.13697",
+      "title": "The second Arcminute Microkelvin Imager - Large Array Gamma-ray burst radio afterglow catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Volnova+2021",
+      "url": "https://doi.org/10.1590/0001-3765202120200883",
+      "title": "IKI GRB-FuN: observations of GRBs with small-aperture telescopes",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Zhou+2026",
+      "url": "https://arxiv.org/abs/2605.13440",
+      "title": "Magnetar-powered long gamma-ray bursts and connection to superluminous supernovae and fast radio bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
