@@ -1,32 +1,42 @@
 {
   "transient_id": "GRB250706B",
-  "alias": [],
-  "ra": 41.222625,
-  "dec": -50.061167,
-  "T0": "2025-07-06T15:48:30Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/UVOT",
+  "alias": [
+    "GRB 250706B",
+    "sb25070609",
+    "GRB 250706C",
+    "GRB 250706B/C"
+  ],
+  "ra": 41.23097,
+  "dec": -50.06116,
+  "T0": "2025-07-06T17:06:04Z",
+  "T0_ref": "GCN 40989（SVOM/ECLAIRs 官方触发通告：At 2025-07-06T17:06:04 UTC (T0), SVOM/ECLAIRs triggered and located GRB 250706B；GCN 41009 refined MXT Tb 同值互证）",
+  "T0_offset": -1241.374,
+  "T0_offset_ref": "GCN 41013/41027（Konus-Wind T0=60322.626 s UT=16:45:22.626，同一暴首个高能辐射集；GCN 41041 IPN 证实 250706B/C 同暴；GCN 41026 SVOM 团队亦以 KW 时刻为光变 T0；Insight-HXMT/HE 于 16:45:26.900 触发、GCN 41049）",
+  "Trigger_Instrument": "SVOM/ECLAIRs",
   "redshift": 0.942,
   "tag": [
     "grb"
   ],
-  "pos_error": 3.5,
-  "pos_ref": "GCN 40996",
-  "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta; GCN 41022",
-  "comment": null,
+  "pos_error": 0.42,
+  "pos_ref": "GCN 41015",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 41022（VLT/X-shooter 吸收线+[O III] 发射线；Wang+2026 同引 ~0.942）",
+  "comment": "[身份] SVOM/ECLAIRs 触发长暴（SVOM burst-id sb25070609，GCN 40989）。同一暴首个高能辐射集于 T0−1241.374 s（16:45:22.626 UT）触发 Konus-Wind（当时名 GRB 250706C，GCN 41013/41027），Insight-HXMT/HE 于 16:45:26.900 触发（GCN 41049），Fermi-LAT 探测 GeV 辐射（GCN 41019）；IPN 三角定位证实 250706B/C 为同一 GRB 的两个辐射集（GCN 41041），GCN 41195 明确该事件正式名仅 GRB 250706B。Wang+2026（ApJL 1004 L44）：GRB 250706B 即 GRB 250706C 的 X 射线余辉、亮至可独立触发 ECLAIRs（SVOM 团队判读同，GCN 41026）。\n[T0 修正] bot 误取同日另一事件 GRB 250706A 的 Swift/BAT 触发 2025-07-06T15:48:30.96Z（GCN 40988、trigger 1330958）为本源 T0，且 Trigger_Instrument 误挂 Swift/UVOT（GCN 41015 实为后随 UVOT 探测通告）。本次 T0 改为 SVOM/ECLAIRs 触发 2025-07-06T17:06:04Z（GCN 40989；GCN 41009 Tb 同值互证），δ=+4654 s；lc 全表 time/mjd 重算（本源无 X 射线行、行数行序不变）。SVOM 无亚秒目录快照（external/ 无 SVOM 目录），GCN 41009「T0=17:08:42.6、158 s after Tb」反算受 158 s 整数舍入限制，不作亚秒依据→按通告原值整秒入库（§3.2 ①级）。真实爆发起点（KW 主脉冲）早于 ECLAIRs 触发 1241.374 s（源出地球遮挡后方触发，GCN 41026），|offset|>1 s→记 T0_offset=−1241.374 s（先例 GRB141121A −870 s / GRB130306A −216.138 s）。\n[定位修正] bot 转录 GCN 41015 UVOT 位时误取其六十分秒域笔误值 02:44:53.43（=41.222625，偏离余辉 ~19″＝RA 向 30″），该通告自给十进制 41.23097=02:44:55.43 才为自洽值（TRT 02:44:55.45、VT 41.2311、XRT enhanced 41.23046 同簇互证），且旧 pos_error/pos_ref 错挂 XRT 初位。旧值备查：ra=41.222625、dec=−50.061167、pos_error=3.5″、pos_error_confidence=null、pos_ref=GCN 40996。本次取 GCN 41015 十进制值 ra=41.23097、dec=−50.06116（Swift/UVOT，0.42″ 半径、原文 radius, 90% confidence→pos_error_confidence=90）。备查：XRT 初位 41.2296、−50.0604（3.5″、90%，GCN 40996）；XRT enhanced（UVOT 天测改正）41.23046、−50.06162（2.5″、90%，UKSSDC xrt_positions/00019912，取数 2026-12-19）；TRT 02:44:55.45、−50:03:40.32（~0.5″、未标置信水平，GCN 40991）；SVOM/VT 41.2311、−50.0612（1″，GCN 40992）；iTelescope 02:44:55.46、−50:03:40.1（GCN 40995）；SVOM/MXT 精化 41.239、−50.065（31″ 含系统差，GCN 41009）；ECLAIRs 地面位 41.1337、−50.1172（7.89′ 90%，GCN 40989）。\n[红移] z=0.942（VLT/X-shooter：Al II/Fe II/Mg II 等吸收线+[O III] 4959、5007 发射线，GCN 41022）→ spec；Wang+2026 同引 ~0.942。\n[分类] sub_tag=lgrb：Wang+2026 「luminous long GRB」；Insight-HXMT/HE T90=36.6±0.1 s（60–900 keV，GCN 41049）；Konus-Wind 长暴（GCN 41013/41027）。按研究文章分类判 lgrb（§3.9）。\n[alias 出处] 「GRB 250706B」←GCN 40989 原文用名；「sb25070609」←GCN 40989 原文用名（SVOM burst-id）；「GRB 250706C」←GCN 41013 原文用名（Konus-Wind episode 名，GCN 41195 并入 GRB 250706B）；「GRB 250706B/C」←GCN 41019/41022/41049/41087 原文用名。\n[检索留证] 测光检索（2026-12-19）：仓内 gcn/archive 全文检索命中 17 篇（40989/40991/40992/40995/40996/41007/41009/41013/41015/41019/41022/41026/41027/41041/41049/41087/41195，其中 7 篇含光学测光数值）；external/rssgrbag 无记录；external/grbsn_webtool 无记录；arXiv API 命中 1 篇（2606.09229=Wang+2026 同文）；OpenAlex 命中 4 篇（Wang+2026 与 Li+2026 RAA 已核 VoR，另 2 篇任务论文/学位论文无本暴测光）；ADS/SciX API 无 token 实测 401（search-limited，登记 audit/unverified.tsv）；TNS API 无 key 实测 403、GCN 全文无 AT/TNS 名。本 PR 新增 25 行（GCN 40995 iTelescope 7 行＋GCN 41015 UVOT 1 行＋GCN 41087 7DT 中带 17 行），原 10 行全部按正确 T0 重算。\n[X 射线] 本源 lc 无 band=能量串行；Swift-XRT（GCN 40996）与 SVOM/MXT（GCN 41009）光变未入库（不在审核范围，PR 说明注明）。\n[bot 原值留档] t0_basis=meta_trigger；t0_note=「t0 为 meta trigger-time（真实触发时刻）」；T0=2025-07-06T15:48:30Z（=GRB 250706A Swift/BAT 触发，GRB 250706A 真实触发 15:48:30.96Z、GCN 40988）；Trigger_Instrument=Swift/UVOT。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "GCN 40989（SVOM/ECLAIRs 触发通告 T0）；bot 原值 meta_trigger 已失真，见 comment",
+    "t0_note": "T0 为 SVOM/ECLAIRs 触发时刻 2025-07-06T17:06:04Z；同一暴首集辐射（Konus-Wind）早于设备触发 1241.374 s（地球遮挡致迟触发）→T0_offset=−1241.374 s；bot 原值（meta_trigger／T0=2025-07-06T15:48:30Z=GRB 250706A 的 Swift/BAT 触发）见 comment 留档",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
   "articles": [
     {
@@ -35,6 +45,13 @@
       "source": "bot",
       "title": "GRB 250706B/C: Insight-HXMT Discovery of a High-luminosity Burst as a Candidate for Fallback-regulated Accretion in the Prompt Emission",
       "url": "https://ui.adsabs.harvard.edu/abs/2026ApJ..1004L..44W"
+    },
+    {
+      "name": "Li+2026",
+      "url": "https://doi.org/10.1088/1674-4527/ae75cd",
+      "title": "SVOM/VT: Overview of Data Processing and GRB Identifications with X-band Data",
+      "bibtex": "@article{Li2026RAA,\n       author = {{Li}, Hua-Li and {Qiu}, Yu-Lei and {Xin}, Li-Ping and {Wu}, Chao and {Yao}, Zhu-Heng and {Ma}, Yi-Nuo and {Xu}, Yang and {Zhang}, Pin-Pin and others},\n        title = \"{SVOM/VT: Overview of Data Processing and GRB Identifications with X-band Data}\",\n      journal = {Research in Astronomy and Astrophysics},\n         year = 2026,\n        month = oct,\n       volume = {26},\n       pages = {104025},\n          doi = {10.1088/1674-4527/ae75cd},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
