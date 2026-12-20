@@ -1,29 +1,45 @@
 {
   "transient_id": "GRB200806A",
-  "alias": [],
-  "ra": 52.93173,
-  "dec": 37.07845,
-  "T0": "2020-08-06T15:29:11Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 200806A",
+    "BAT 987016"
+  ],
+  "ra": 52.932333333,
+  "dec": 37.078861111,
+  "T0": "2020-08-06T15:28:49.915180Z",
+  "T0_ref": "GCN 28211 原文 'At 15:28:49 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 200806A (trigger=987016)'；Swift/BAT 官方目录 trigger_time=2020-08-06T15:28:49.915180Z（external/swift_bat 快照，按 2026-12-06 维护者裁定取目录亚秒值）；swiftgrbba 快照 trigger_time=2020-08-06T15:28:49.000Z 互证",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 1.7,
-  "pos_ref": "GCN 28214",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 0.75,
+  "pos_ref": "GCN 28227（CAHA 2.2m/CAFOS i' 余辉对应体天体测量位置，估计误差 0.75″）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "身份：Swift/BAT 触发（trigger 987016；external/swift_bat name_alt='BAT 987016'、swiftgrbba target_id=987016 互证）；亦被 AstroSat/CZTI（GCN 28216）与 CALET/CGBM（GCN 28234 自设触发 15:28:52.289 UTC）探测；注意 GCN 28210/28213/28220/28225/28247/28279 等『IceCube-200806A』为另一事件（中微子警报 RA 157.25/Dec 47.75、13:50:56.43 UT），与本体无关、不计入本源别名。审核（Rusty-Harpoon@Zcode(A)，2026-12-20）：①T0 旧值 2020-08-06T15:29:11Z 为 gcn_llm_extract 误取 GCN 28216 AstroSat/CZTI 最强峰时刻 15:29:11.5 UT 当触发（bot 原标记 t0_basis=meta_trigger、t0_note='t0 为 meta trigger-time（真实触发时刻）' 已随 T0 改正一并失效）；真触发取触发仪器目录亚秒值 2020-08-06T15:28:49.915180Z（external/swift_bat 快照 trigger_time；GCN 28211 原文 15:28:49 UT；swiftgrbba 快照 15:28:49.000Z 互证），δ=T0_new−T0_old=−21.084820 s；改 T0 后全表 17 行 time/mjd 已按新历元重锚（源块自报绝对时刻的行保 mjd 平移 time、相对触发表述或起算锚错的行 time:=原文值+mjd:=T0+time），本源无 X 射线行。②定位旧值 ra=52.93173/dec=37.07845 实为 GCN 28211 XRT 初值（3.5″ 90%），bot 却挂 GCN 28214 的 1.7″ 口径 → 现按 §3.1 对应体优先改 GCN 28227 CAHA 2.2m/CAFOS i' 余辉位置 RA=03:31:43.76/Dec=+37:04:43.90（52.932333333/+37.078861111，估计误差 0.75″、原文未标注置信水平 → pos_error_confidence 留空）；GCN 28214 enhanced 位 52.93214/+37.07876（1.7″ 90%）、swift_xrt_live 快照 52.93218/+37.07879（2.0″）、swiftgrbba xrt 位 52.93221/+37.07875（1.4″）同族备查，与 CAHA 位差 ~0.7″ 互证。③分类 lgrb：t90=38.688±1.004 s（15-350 keV，external/swift_bat 快照）按目录 t90 判 lgrb；并列值 GCN 28223 t90=38.8±1.1 s（15-350 keV）、CZTI T90=33.93±0.05 s（GCN 28216）、CALET T90=33.4±3.1 s（40-1000 keV，GCN 28234）；Chattopadhyay+2022（ApJ 936,12）载 T90=38.04 s、BAT-only 触发互证。④alias：「GRB 200806A」← GCN 28211 subject 原文用名（'GRB 200806A: Swift detection of a burst'）；「BAT 987016」← Swift/BAT 官方目录 name_alt（external/swift_bat 快照）。⑤红移无任何实测（GCN 28227 按 i'=22.95 且 PanSTARRS 不可见判 likely dark GRB，无谱线、无宿主证认）→ 维持 null；host_galaxy 不建立。⑥测光检索（2026-12-20）：仓内 gcn/archive 46,198 篇全文检索（源名/trigger 号/日期）命中 19 篇、其中本源 GRB 相关 13 篇逐篇实读（28211/28212/28214/28215/28216/28218/28221/28222/28223/28224/28227/28229/28234；含光学数值的 28211/28212/28215/28218/28222/28224/28227/28229 全部逐行核对入库）；external/rssgrbag 无记录、external/grbsn_webtool 无此事件、heasarc_grbcat/swift_grb/uvot_grb 快照无此源；外部：ADS/SciX API 无凭据 401（search-limited，audit/unverified.tsv 留行）、OpenAlex title_and_abstract 检索 14 条（全为 GCN 条目；其中 2021GCN.29700 系 OpenAlex 将同团队 Fu+2021 GRB210323A 通告误挂本源名，经仓内全文实读证伪）、arXiv API 元数据 0 条、WebSearch 命中并实读 Chattopadhyay+2022（ApJ 936,12，DOI 10.3847/1538-4357/ac82ef：偏振上限 Π<54.73%，无测光表）与 Zhang+2025（PRD 111,023028，仅转引同上限）；TNS 未见该源条目（web 检索）；研究文献无新增测光 → 本 PR 6 行改锚+新增 11 行（6→17 行）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
-    "bot_created": true,
-    "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Chattopadhyay+2022",
+      "url": "https://doi.org/10.3847/1538-4357/ac82ef",
+      "title": "Hard X-ray polarization catalog for a 5-year sample of Gamma-Ray Bursts using AstroSat CZT-Imager",
+      "bibtex": "@ARTICLE{2022ApJ...936...12C,\n       author = {{Chattopadhyay}, Tanmoy and {Gupta}, Soumya and {Iyyani}, Shabnam and {Saraogi}, Divita and {Sharma}, Vidushi and {Tsvetkova}, Anastasia and {Ratheesh}, Ajay and {Gupta}, Rahul and {Mithun}, N. P. S. and {Vaishnava}, C. S. and {Prasad}, Vipul and {Aarthy}, E. and {Kumar}, Abhay and {Rao}, A. R. and {Vadawale}, Santosh and {Bhalerao}, Varun and {Bhattacharya}, Dipankar and {Vibhute}, Ajay and {Frederiks}, Dmitry},\n        title = \"{Hard X-ray polarization catalog for a 5-year sample of Gamma-Ray Bursts using AstroSat CZT-Imager}\",\n      journal = {\\apj},\n         year = 2022,\n       volume = {936},\n        pages = {12},\n          doi = {10.3847/1538-4357/ac82ef}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
