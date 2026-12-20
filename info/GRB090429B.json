@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB090429B",
-  "alias": [],
-  "ra": 210.704167,
-  "dec": 32.166667,
-  "T0": "2009-04-29T05:30:03Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 090429B",
+    "BAT 350854"
+  ],
+  "ra": 210.667083,
+  "dec": 32.170611,
+  "T0": "2009-04-29T05:30:03.365540Z",
+  "T0_ref": "external/swift_bat 目录 trigger_time=2009-04-29T05:30:03.365540Z（Swift/BAT trigger 350854；external/swift_grb 同值；external/konus_wind 05:30:03.366、官方通告页 other/350854.swift GRB_TIME 05:30:03.36 互证；GCN 9281 通告整秒 05:30:03 一致）；亚秒按「只差亚秒的 T0→直接改进 T0」处理，不写 T0_offset",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,11 +15,11 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.8,
-  "pos_ref": "GCN 9288",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.5,
+  "pos_ref": "Cucchiara+2011（ApJ 736 7, doi:10.1088/0004-637X/736/1/7）§2.2：Gemini-N/NIRI NIR 对应体位 RA=14:02:40.10 Dec=+32:10:14.20；pos_error=0.5″ 沿 GCN 9286 对应体位置声明",
+  "redshift_type": "phot",
+  "redshift_ref": "Cucchiara+2011（ApJ 736 7, doi:10.1088/0004-637X/736/1/7）：光度红移 z=9.38（90% likelihood 9.06<z<9.52），摘要 headline z~9.4",
+  "comment": "审核 2026-12-18，Rusty-Harpoon@Zcode(A)，PR #1942。定位：原值 ra=210.704167, dec=32.166667（mpe_greiner 目录 BAT 粗位 14h02m49s +32°10′，误差 3′ 口径）与 pos_ref=GCN 9288（XRT enhanced 210.66707,+32.17072，1.8″ 90%）原本不符；现按 §3.1 优先级①升级为 Cucchiara+2011 VoR（ApJ 736 7, doi:10.1088/0004-637X/736/1/7）§2.2 光学/NIR 对应体天体测量位 RA=14:02:40.10, Dec=+32:10:14.20（=210.667083,+32.170611；Gemini-N/NIRI 发现像，VoR 正文 fading ≈1.2 mag 证认余辉，HST 相对天体测量精度 0.06-0.08″）；pos_error=0.5″ 取 GCN 9286 对应体位置声明（VoR 未另给误差），来源未标注置信水平故 pos_error_confidence 留空；备查：GCN 9286 初报对应体位 210.666875,+32.170644（0.5″）、XRT enhanced 210.66707,+32.17072（1.8″ 90%，GCN 9288）、BAT 地面位 210.672,32.167（1.3′ 90%，GCN 9290）。T0：旧值 2009-04-29T05:30:03Z（整秒）→2009-04-29T05:30:03.365540Z，取触发仪器自家目录 external/swift_bat trigger_time 亚秒全值（§3.2 查表行「只差亚秒的 T0→直接改进 T0，不写 T0_offset」；external/swift_grb 同值，external/konus_wind 05:30:03.366、官方通告页 other/350854.swift GRB_TIME 05:30:03.36、Cucchiara+2011 VoR 正文 T0=05:30:03 UT 均互证；GCN 9281 通告整秒一致）；δ=+0.36554 s，lc 全表 time 与其余列不动、mjd:=T0+time 重算（7 位小数），X 射线 keV 行 16 行同样只动 mjd、source 恒空，行数行序不变；bot ETL 时标家族逐项排查：旧 T0 与同日另一事件 GRB 090429A（trigger 350853、04:53:39 UT，GCN 9280）及 090429C/D（Fermi GBM）触发时刻均不吻合，T0 与触发仪器目录逐值一致。红移：z=9.4（VoR 摘要 headline z~9.4；正式似然值 z=9.38，90% 范围 9.06<z<9.52，备查；swift_bat 目录快照 z=9.38 不改，外部快照只读），redshift_type=phot（VoR 即光度红移），redshift_ref=Cucchiara+2011。sub_tag=lgrb：external/swift_bat 目录 t90=5.58±0.99 s（15-350 keV，按目录 t90 判 lgrb，>2 s）；GCN 9290 原文 T90=5.5±1.0 s 一致；备查 swift_grb 目录 t90=5.61 s（15-150 keV）。alias：GRB 090429B（GCN 9281 等本源全部 12 篇通告 subject 原文用名）；BAT 350854（external/swift_bat 与 external/konus_wind 目录 name_alt 官方目录名）。lc 逐行核对（72→83 行；X 射线 10keV 行 16 行未审、仅 mjd 随 T0 平移）：①Cucchiara+2011 VoR Table 2（IOP 出版版逐值核对，arXiv TeX 同值）来源 17 行——GROND 990 s 7 行原文均为 3σ 上限（main 本已 upperlimit=y、与本 PR 核对一致不改此列；实改 Gext_corr n→y 并清派生列）；表注 Magnitudes are quoted in the AB system and corrected for the expected Galactic extinction（E(B-V)=0.015）→该 17 行 Gext_corr=y、派生列清空待后端；②去重裁决 16 行置 discard=y（GCN 9283 GROND 4 分钟快视×7、GCN 9284 FORS2×2、GCN 9286 NIRI 初报×3、GCN 9306 第二次元 K、GCN 9281 fc 快视、UKSSDC fc 174.4 s、grbLC RIMOTS 单帧重转引——均被 VoR/原通告精化版取代或重复，逐行 comment 留证）；③新增 11 行：GCN 9309 UVOT co-add 3σ 上限 8 行（fc/white/v/b/u/uvw1/uvm2/uvw2，窗口中点口径）、Cucchiara+2011 VoR Table 3 HST 宿主位置 3σ 上限 3 行（F606W>27.6/F160W>27.5/F105W>28.3，AB，Start Time+Exp/2）；④mag_system 清整：Super-LOTIS/RIMOTS 行 bot 记 Vega 无出处（USNO 定标）置空，UVOT 行 Vega 留证 Poole+2008；⑤RIMOTS 单帧行 time 起点→中点 21565 s（原文表列 End 与正文 30 s 曝光矛盾，按正文口径）。发现未入库 X 射线数据（Cucchiara+2011 Table 1 XRT 光变），按契约暂不处理。测光检索留证（2026-12-18）：仓内 gcn/archive 全文检索「090429B」命中 12 篇（9281/9282/9283/9284/9286/9288/9290/9291/9298/9306/9309/12043，全部读毕并入库或留证），「350854」再命中 5 篇（9281/9283/9290/9291/9298，与源名命中重叠）及 24350（LIGO S190412m 坐标字符串巧合，已排除）；官方通告页 other/350854.swift 另经 GCN 站实取；external/rssgrbag 1 条（radio_ag_flag=N，无光变行）、external/grbsn_webtool 0 条、external/uvot_grb 1 条目录级（POS_REF=GCN9286，互证用）；官方 HLSP uvotgrb noc-db 表本源 0 行（noc-db 伪星等问题不适用），官方 image-event-3db 表 86 行为 Roming+2017 管线对同一批 UVOT 曝光的再处理（与在库 UKSSDC/grbLC 行同源异管线、限值口径 2σ，按契约 external/uvot_grb 目录级不入库，见 PR 说明备查）；GCN 站官方通告页 other/350854.swift 已实际打开；ADS/SciX API 无凭据（HTTP 401）记 search-limited（audit/unverified.tsv），未据此断言无文献；TNS 不适用（GRB 非 AT/SN 类）。UKSSDC UVOT gnd_ana 逐曝光原始页不可直达（索引页 swift2009_gnd_ana.html 仅链 BAT/XRT 产品；swift.ac.uk 多个 URL 404），在库 19 行 UVOT 值经 grbLC 官方数据发布（090429B_mag.txt）逐值核对一致并与官方通告锚点互证（如 u 曝光 IMG_START 311.6 s→mid 436.5 s），登记 audit/unverified.tsv（substituted）。EVLA 4.93/6.68 GHz 两纪元合并 3σ 上限 16.6 µJy（GCN 12043，2011-04-04.38 与 2011-05-06.13）：原文未按频段拆分限值、band 归属不定，列待决①暂不入库；8.46 GHz 存档上限 132 µJy 已在库。",
   "sub_tag": [
     "lgrb"
   ],
@@ -79,7 +82,12 @@
         "v": 0.5365384615384615
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [
     {
