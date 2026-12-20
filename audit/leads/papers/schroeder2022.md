@@ -1,7 +1,7 @@
 # 文献索引：Schroeder+2022（射电选暗暴样本：VLA/CARMA 余辉＋宿主尘埃分布）
 
 - paper_key: schroeder2022
-- paper: Schroeder+2022, ApJ 940, 53（DOI 10.3847/1538-4357/ac8feb；arXiv:2205.01124。VoR PDF 自 IOP 实取逐值核，存本批次 work/batch35/GRB130609A/downloads/schroeder2022_vor.pdf）
+- paper: Schroeder+2022, ApJ 940, 53（DOI 10.3847/1538-4357/ac8feb；arXiv:2205.01124。VoR PDF 自 IOP 实取逐值核，存本批次 work/batch35/GRB130609A/downloads/schroeder2022_vor.pdf；2026-12-20 PR #2204 再次实取 IOP 正文 HTML＋Table 1/2/3/A1/A2/A3/B1 七张机读 ASCII 表逐值核，存 work/batch66/GRB130131A/downloads/）
 - date: 2026-12-11
 - helper: Rusty-Harpoon@Zcode(A)
 - sources: GRB130131A, GRB130420B, GRB130609A, GRB131229A, GRB140713A, GRB160509A
@@ -19,7 +19,7 @@ VLA Programs 13A-046/13A-541/14A-344（PI Berger）对 5 个暗暴（GRB 130131A
 
 | 源 | 表号 | 源级卡 | status | 增量判读 |
 |---|---|---|---|---|
-| GRB130131A | Table A2（VLA 探测多历元）＋Table A3（宿主测光） | 无（待各源认领） | mention-only（未提取） | 建卡人实查（2026-12-11）：该源 lc 现无本文行；Table A2/A3 值 GCN/目录检索拿不到（门槛①），接手时按 VoR 逐值判读 |
+| GRB130131A | §A.1.1（MMT/SWIIRC J/H 检测＋余辉位 0.10″＋2MASS 定标）、§A.1.2/§A.1.3、Table A2（VLA 3 频×4 历元＋CARMA 85.5 GHz 3 历元）＋Table A3（宿主测光 12 行）＋Table 3（z_phot=1.55+0.02/−0.04） | 无（本 PR 已采纳，同 GRB130609A 先例不代建他源卡） | extracted（2026-12-20 Rusty-Harpoon@Zcode(A)，PR #2204） | 本 PR 已采纳：Table A2 射电/毫米 15 行入库（VLA 6.0/19.2/24.5 GHz 四历元＋CARMA 85.5 GHz 三历元，Mid-time UT 锚定；CARMA 终值 supercedes GCN 14172 边缘认证、VLA 终值 supercedes GCN 14171，旧行 discard=y 留档）＋§A.1.1 MMT J/H 2 行＋VoR NIR 余辉位作 info pos_ref＋z=1.55 改 phot/Schroeder 引用；Table A3 宿主 12 行入 host_galaxy.photometry；Table A2 的 GRB 110709B/111215A 无新观测行（仅 Table 2/B1 建模参数），接手该两源时按 §3.11 自行判读 |
 | GRB130420B | Table A2（VLA/CARMA 非探测）＋Table A3 | 无（待各源认领） | mention-only（未提取） | 同上：lc 0 行本文数据 → 门槛① |
 | GRB130609A | Table A1（XRT 位/T90）＋Table A2（VLA/CARMA 3σ 上限 3 行）＋Table A3（宿主搜索） | 无（本 PR 已采纳） | extracted（2026-12-11 Rusty-Harpoon@Zcode(A)，PR #1692） | 本 PR 已采纳 Table A2 3 行（VLA 6.0/21.8 GHz＋CARMA 85.5 GHz 3σ 上限；作者 A.3.2 明言最终归约 supersedes GCN 14863 初报，旧 5.8GHz 行 discard 留档）并以 Table A1 XRT enhanced 最终精化值为 info pos_ref；Table A3 宿主候选 S1/S2 未确证，留档 info comment |
 | GRB131229A | Table A2（含 6.0 GHz tentative 探测）＋Table A3 | 无（待各源认领） | mention-only（未提取） | lc 0 行本文数据 → 门槛① |

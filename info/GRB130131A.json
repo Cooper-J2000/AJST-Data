@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB130131A",
-  "alias": [],
-  "ra": 171.091,
-  "dec": 48.064,
-  "T0": "2013-01-31T13:56:22Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 130131A",
+    "BAT 547407"
+  ],
+  "ra": 171.1264583,
+  "dec": 48.0758556,
+  "T0": "2013-01-31T13:56:22.028180Z",
+  "T0_ref": "external/swift_bat（Swift-BAT 官方目录快照）trigger_time=2013-01-31T13:56:22.028180Z；GCN 14156（trigger=547407）只给整秒 13:56:22 UT",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,23 +15,124 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.8,
-  "pos_ref": "GCN 14160",
-  "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 0.1,
+  "pos_ref": "Schroeder+2022 (doi:10.3847/1538-4357/ac8feb) §A.1.1 MMT/SWIIRC NIR 余辉位 0.10″",
+  "redshift_type": "phot",
+  "redshift_ref": "Schroeder+2022 (doi:10.3847/1538-4357/ac8feb) Table 3（Prospector 宿主 SED 光度红移 1.55 +0.02/−0.04）",
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。2026-12-20 审核 (Rusty-Harpoon@Zcode(A))：(1) T0 旧值 2013-01-31T13:56:22Z（GCN 14156 整秒）→ 新值 2013-01-31T13:56:22.028180Z，取触发仪器目录 external/swift_bat 的 trigger_time 亚秒值（§3.2 亚秒照录目录），delta=+0.028180 s；差 <1 s，T0_offset 不写。(2) 定位旧值 ra=171.091, dec=48.064（Swift-BAT 地面位 GCN 14163，误差 2.1 角分——原 info 坐标与 pos_error=1.8 arcsec/pos_ref=GCN 14160 不自洽，系导入错配，旧值留档备查）→ 新值 ra=171.1264583, dec=48.0758556，取 Schroeder+2022 §A.1.1（VoR）MMT/SWIIRC NIR 余辉位 11h24m30.35s +48°04′33.08″，天测不确定度 0.10″（来源未标注置信水平，pos_error_confidence 留空）。备查：XRT enhanced GCN 14160=171.12621/+48.07589 ±1.8″(90%)；Schroeder+2022 Table A1 XRT 位=171.1262917/+48.0758056 ±1.4″(90%)；UKIRT GCN 14157=171.126625/+48.075917 ~0.5″；VLA 射电位（Schroeder+2022 A.1.2，第二 21.8 GHz 历元最高 S/N）=171.1266708/+48.0758750（RA ±0.739″/Dec ±0.357″）；宿主 LBT/LBC 位=171.1263208/+48.0759222（§A.1.3，SDSS DR12 天测）。(3) 红移 z=1.55 为光度红移：Schroeder+2022 Table 3（Prospector 宿主 SED 拟合）z=1.55 +0.02/−0.04；无光谱红移——LBT/MODS 谱（2x1200 s）无特征线 → z≳1.3，HST 检测 → z≲4；redshift_ref 由 catalog:mpe_greiner（同值 z_flag=phh 二手转引）改指 Schroeder+2022。(4) 分类：Schroeder+2022 将本源归入 five long-duration gamma-ray bursts；目录 t90=51.524±2.512 s（external/swift_bat，15-350 keV），按目录 t90 判 lgrb（另 GCN 14163 t90=51.6±2.4 s 一致）。(5) alias：「GRB 130131A」← GCN 14156 原文用名；「BAT 547407」← external/swift_bat 目录 name_alt（官方目录名）。(6) T0 改动的行级时间轴：X 射线 BA 行（band=10keV，179 行）保 time、重算 mjd:=T0+time（BA 本以 BAT 触发为纪元，其余列不动、source 恒空、行数行序不变，逐行 Decimal 断言 |mjd-(T0+time)|<1 ms）；非X射线行按原文锚口径二选一——原文给绝对 UTC 的（MITSuME MID-UT、VLA 2013 Feb 1.28、CARMA Feb 1.3、SCUBA-2 14:36/12:40 UT、Schroeder Table A2 Mid-time UT）保 mjd、time 平移 −0.028180 s；原文给相对触发时长的（UVOT/FTN/UKIRT/AZT/RATIR/RAPTOR/MMT）保 time、mjd:=T0+time。(7) 行级修正：UVOT GCN 14180 表 w2/m2 两值互换已纠正（w2>22.0、m2>21.3，另经 external/swiftgrbba 快照 uvot_mag 交叉验证）；UVOT 各行时间锚由 T_start 改 T_start/T_stop 窗口中点、time_err=半窗宽（§3.8 约定口径）；GCN 14156 white FC 行（19.6 mag quicklook）与 GCN 14180 white_FC（>21.8，正式 UVOT 光度系统）为同一次 FC 曝光，前者被后者取代 → discard=y；GCN 14171 VLA 行（5.8GHz 38±11 uJy）与 GCN 14172 CARMA 行（~85GHz ~0.5 mJy）被 Schroeder+2022 Table A2/§A.1.2 终值取代 → discard=y（同一 VLA 观测终值 6.0GHz 29.4±8.1 uJy；CARMA 终分析改报不检测 3σ<230 uJy，本文明确 supercedes the marginal detection）；RATIR 6 行统一锚至原文 16.0-20.0 h 观测窗口中点（原文只给窗口，中点/半宽为约定口径）；MITSuME Akeno 行按 MID-UT 锚定（原文 T0+[sec] 列与 MID-UT 不自洽，实为相对观测起点 13:57:11）；AZT-33IK 行 time_err=半窗宽 mid−t_start（443/2528 s，堆叠间隔原文未给）；SCUBA-2 行改两次观测合并窗口中点（2013-02-01 02:41 UT）、time_err=半宽 43500 s、限值取 3σ=3×RMS=6.6 mJy（原文仅给联合 RMS 2.2 mJy/beam；先例 ATLAS 3×duJy 口径）。(8) 新增 20 行：RAPTOR 无滤光片 3σ 上限 R~9.4（GCN 14177，prompt 相窗 ~T−5~T+65 s 四次 10 s 曝光合并、比对 Tycho-2 V，无滤光片记 G）；UKIRT K 上限 18.4 Vega（GCN 14175，20.5 hr 后不检测、较 GCN 14157 K=16.4 至少变暗 2 mag；原文另报 Z 波段 ~2 hr 暗弱可见但无星等值不入库）；MMT/SWIIRC J=21.9±0.1、H=21.2±0.1（Schroeder+2022 §A.1.1，dt≈0.67 d，2MASS 定标推定 Vega）；VLA 6.0/19.2/24.5 GHz 四历元 + CARMA 85.5 GHz 三历元（Schroeder+2022 Table A2，Mid-time UT 绝对锚；VLA 各行 dt 列与 UT 列互差 ~0.01 d、CARMA 首行 dt=0.67 d 与 UT/正文 dt≈0.9 d 均不自洽，判表列笔误按 UT 锚定，行注如实记录）；SCUBA-2 450 um（记 665GHz，附录 A）3σ=54.6 mJy（联合 RMS 18.2 mJy/beam）。(9) Gext_corr 逐行=n 依据：UVOT 行原文明示未做银消改正（E(B-V)=0.01，GCN 14156/14180）；RATIR 行原文明示 not corrected for Galactic extinction（GCN 14178）；其余光学/NIR 行（MITSuME GSC2.3/SDSS 定标、FTN USNOB-1/SDSS 定标、UKIRT、AZT、RAPTOR、MMT）经 GCN 全文检索均无改正声明；射电/亚毫米行（VLA/CARMA/SCUBA-2）银消改正物理上不适用。(10) 测光检索留证（2026-12-20）：仓内 gcn/archive 全文检索命中本源相关通告 16 篇、逐篇全文核对（13 篇含测光/限值，全部入库或已有对应行）；external/rssgrbag 0 命中、external/grbsn_webtool 0 命中；ADS/SciX API 无凭据（HTTP 401）→ search-limited 已登记 audit/unverified.tsv；arXiv API 限流（HTTP 429），改用 web 检索 + Schroeder+2022 VoR（IOP 正文 + Table 1/2/3、A1/A2/A3/B1 七张机读表全部实取核对）；web 检索另确认 Chrimes+2019（宿主首报，其宿主测光已由 Schroeder Table A3 收录）与 Volnova GRB-FuN 汇总类文章（AZT 数据 GCN 14182 原始出处已入库，未另取）；共新增 20 行（220→240 行）。(11) 宿主：Chrimes+2019 首报、Schroeder+2022 按 Bloom+2002 口径 P_cc≈0.003-0.007 → 确定宿主，host_galaxy 建档（测光 12 点，AB，已按 Schlafly & Finkbeiner 2011 银消改正，Table A3）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2022ApJ...940...53S,\n       author = {{Schroeder}, Genevieve and {Laskar}, Tanmoy and {Fong}, Wen-fai and {Nugent}, Anya E. and {Berger}, Edo and {Chornock}, Ryan and {Alexander}, Kate D. and {Andrews}, Jennifer and {Bussmann}, R. Shane and {Castro-Tirado}, Alberto J. and {Goyal}, Armaan V. and {Kilpatrick}, Charles D. and {Lally}, Maura and {Miller}, Adam A. and {Milne}, Peter and {Paterson}, Kerry and {Escorial}, Alicia Rouco and {Stroh}, Michael C. and {Terreran}, Giacomo and {Zauderer}, Bevin Ashley},\n        title = \"{A Radio-selected Population of Dark, Long Gamma-Ray Bursts: Comparison to the Long Gamma-Ray Burst Population and Implications for Host Dust Distributions}\",\n      journal = {\\apj},\n     keywords = {Gamma-ray bursts, Radio transient sources, Radio sources, Galaxy environments, High energy astrophysics, 629, 2008, 1358, 2029, 739, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2022,\n        month = nov,\n       volume = {940},\n       number = {1},\n          eid = {53},\n        pages = {53},\n          doi = {10.3847/1538-4357/ac8feb},\narchivePrefix = {arXiv},\n       eprint = {2205.01124},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2022ApJ...940...53S},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Schroeder+2022",
       "source": "bot",
       "title": "A Radio-selected Population of Dark, Long Gamma-Ray Bursts: Comparison to the Long Gamma-Ray Burst Population and Implications for Host Dust Distributions",
-      "url": "https://ui.adsabs.harvard.edu/abs/2022ApJ...940...53S"
+      "url": "https://doi.org/10.3847/1538-4357/ac8feb"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "ra": 171.1263208,
+    "dec": 48.0759222,
+    "redshift": 1.55,
+    "redshift_type": "phot",
+    "photometry": [
+      {
+        "band": "g",
+        "mag": 24.01,
+        "mag_err": 0.076,
+        "mag_sys": "AB",
+        "source": "Schroeder+2022 Table A3 (LBT/LBC 2015-12-03, 8x300s)"
+      },
+      {
+        "band": "F606W",
+        "mag": 24.089,
+        "mag_err": 0.037,
+        "mag_sys": "AB",
+        "source": "Schroeder+2022 Table A3 (HST/WFC3/UVIS 2014-10-09, orig. Chrimes+2019)"
+      },
+      {
+        "band": "r",
+        "mag": 23.58,
+        "mag_err": 0.085,
+        "mag_sys": "AB",
+        "source": "Schroeder+2022 Table A3 (LBT/LBC 2015-12-03, 6x300s)"
+      },
+      {
+        "band": "i",
+        "mag": 23.19,
+        "mag_err": 0.075,
+        "mag_sys": "AB",
+        "source": "Schroeder+2022 Table A3 (LBT/LBC 2015-12-03, 12x150s)"
+      },
+      {
+        "band": "z",
+        "mag": 22.89,
+        "mag_err": 0.097,
+        "mag_sys": "AB",
+        "source": "Schroeder+2022 Table A3 (LBT/LBC 2015-12-03, 16x150s)"
+      },
+      {
+        "band": "Y",
+        "mag": 22.633,
+        "mag_err": 0.178,
+        "mag_sys": "AB",
+        "source": "Schroeder+2022 Table A3 (MMT/MMIRS 2020-12-26, 20x60s)"
+      },
+      {
+        "band": "J",
+        "mag": 21.839,
+        "mag_err": 0.191,
+        "mag_sys": "AB",
+        "source": "Schroeder+2022 Table A3 (UKIRT/WFCAM 2016-03-18, 36x60s)"
+      },
+      {
+        "band": "H",
+        "mag": 21.817,
+        "mag_err": 0.226,
+        "mag_sys": "AB",
+        "source": "Schroeder+2022 Table A3 (UKIRT/WFCAM 2016-03-18, 36x60s)"
+      },
+      {
+        "band": "K",
+        "mag": 22.0821,
+        "mag_err": 0.13,
+        "mag_sys": "AB",
+        "source": "Schroeder+2022 Table A3 (MMT/MMIRS 2021-01-08, 20x60s)"
+      },
+      {
+        "band": "F160W",
+        "mag": 21.889,
+        "mag_err": 0.022,
+        "mag_sys": "AB",
+        "source": "Schroeder+2022 Table A3 (HST/WFC3/IR 2014-10-09, orig. Chrimes+2019)"
+      },
+      {
+        "band": "Spitzer-IRAC.I1",
+        "mag": 21.167,
+        "mag_err": 0.01,
+        "mag_sys": "AB",
+        "source": "Schroeder+2022 Table A3 (Spitzer/IRAC 3.6um 2016-07-17, 36x100s)"
+      },
+      {
+        "band": "Spitzer-IRAC.I2",
+        "mag": 20.968,
+        "mag_err": 0.01,
+        "mag_sys": "AB",
+        "source": "Schroeder+2022 Table A3 (Spitzer/IRAC 4.5um 2016-07-17, 36x100s)"
+      }
+    ],
+    "comment": "确定宿主：Chrimes+2019 首报（HST/WFC3 F606W/F160W，XRT 误差圈内暗弱宿主）；Schroeder+2022 §A.1.3 LBT/LBC griz + 射电/NIR 余辉投影偏移 0.857″/0.401″，按 Bloom+2002 口径 P_cc≈0.003-0.007 → robust association。宿主位 R.A.=11h24m30.317s Dec.=+48°04′33.32″（LBT/LBC，SDSS DR12 天测，VoR §A.1.3 明示）。红移为光度红移 1.55(+0.02/−0.04)（Prospector 宿主 SED 拟合，Table 3）；LBT/MODS 光谱（2x1200 s，3200-10000 Å，S/N≈1.2）无特征线 → z≳1.3（无 [O II] λ3727），HST 检测 → z≲4，无光谱红移。宿主性质（Table 3）：log(M/M☉)=9.62±0.20、log(Z/Z☉)=0.10(+0.06/−0.21)、SFR=78.74(+34.44/−18.51) M☉/yr、t_m=0.05(+0.06/−0.03) Gyr、A_V,host=1.08(+0.05/−0.04) mag。测光 12 点全部 AB、已按 Schlafly & Finkbeiner 2011 做银消改正（Table A3 注；A_lambda 0.002-0.052 mag，4.5um 点 A_lambda 原表缺载）；观测日期与曝光见各 photometry 条目 source。宿主测光为星系定常光变，不属瞬变体光变，故不入 lc、只存 host_galaxy.photometry。",
+    "source": "Schroeder+2022 (doi:10.3847/1538-4357/ac8feb) Table A3 / §A.1.3；宿主首报 Chrimes+2019"
+  }
 }
