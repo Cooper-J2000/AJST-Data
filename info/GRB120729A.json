@@ -1,28 +1,31 @@
 {
   "transient_id": "GRB120729A",
-  "alias": [],
-  "ra": 13.054167,
-  "dec": 49.933333,
-  "T0": "2012-07-29T10:56:12.670000Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "alias": [
+    "GRB 120729A",
+    "BAT 529095",
+    "GRB120729456"
+  ],
+  "ra": 13.0745,
+  "dec": 49.93955,
+  "T0": "2012-07-29T10:56:14.073500Z",
+  "T0_ref": "触发仪器官方目录 external/swift_bat（trigger 529095，trigger_time=2012-07-29T10:56:14.073500Z）；GCN 13530 整秒 10:56:14 UT 一致；external/swift_grb trigger_time=2012-07-29T10:56:14Z 一致；旧值 2012-07-29T10:56:12.670000Z 系 Fermi/GBM 触发锚（GCN 13560），转记 T0_offset",
+  "T0_offset": -1.4085,
+  "T0_offset_ref": "GCN 13560（Fermi/GBM 触发 10:56:12.67 UT，trigger 365252175/120729456）；external/fermi_gbm trigger_time=2012-07-29T10:56:12.665Z——GBM 自动触发早于 BAT 触发 1.4085 s，负偏移（§3.2）",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 0.8,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
+  "pos_error": 2.0,
+  "pos_ref": "Swift-XRT enhanced position（GCN 13534；external/swift_xrt_live 仓内快照最新值）",
+  "redshift_type": "spec",
   "redshift_ref": "GCN 13532",
-  "comment": null,
+  "comment": "定位改判（2026-11-30 优先级裁定）：旧值 ra=13.054167, dec=49.933333 系 MPE/Greiner 目录 coarse X-ray 位（00h52m13s +49°56'，角分级误差，external/mpe_greiner 快照）→ 新值取 Swift-XRT 增强位 ra=13.0745, dec=49.93955, pos_error=2.0″（external/swift_xrt_live 仓内快照；GCN 13534 早版 13.07446/+49.93967、1.8″/90% 一致）；UVOT 光学对应体位（GCN 13539：13.07431/49.93974，0.5″/90%）与 GCN 13530 UVOT FC 位（13.07433/49.93974，0.61″/90%）留作备查；本源无已发表文献的对应体天体测量坐标，故取优先级②；pos_error_confidence=90 按 XRT 官方 90% 包含半径口径。\nT0 改锚（多仪器触发取 Swift）：旧值 2012-07-29T10:56:12.670000Z 系 Fermi/GBM 触发（GCN 13560：10:56:12.67 UT；external/fermi_gbm trigger_time=2012-07-29T10:56:12.665Z，trigger 365252175/120729456）；Swift/BAT 亦触发（GCN 13530：10:56:14 UT，trigger=529095），新值 2012-07-29T10:56:14.073500Z 照录触发仪器官方目录 external/swift_bat trigger_time 亚秒值（GCN 13530 整秒一致；external/swift_grb trigger_time=2012-07-29T10:56:14Z 一致）。旧 GBM 锚转记 T0_offset=-1.4085 s（GBM 自动触发早于 BAT 触发 1.4085 s，负偏移，§3.2）。\nT0 改动后全表时间轴：lc 共 417 行，其中 band 含 keV 的 102 行（UKSSDC BA）与 BA-UVOT 84 行 time 本以 BAT 触发为纪元→保 time、重算 mjd；KAIT 128 行（Huang+2018 表注 T0=初始 BAT 探测=触发前 3.08 s）time 平移-3.08 s；GCN 直接行按原文历元（BAT 触发秒/绝对 UTC）重锚；全表 |mjd-(T0+time)|≤0.05 ms。\nz=0.80：Gemini-N GMOS 吸收线（MgI/MgII/FeII/MnII）→ redshift_type=spec（GCN 13532）。\nsub_tag：lgrb 依目录 t90=25.4724±2.61151 s（external/fermi_gbm，50–300 keV；BAT 目录 t90=93.9±36.6 s 亦>2 s，external/swift_bat）——按目录 t90 判 lgrb；删除 Fermi-LAT：GCN 13560 明示 LAT boresight 角 83°（视场外，无 LAT 探测通告）。\nalias 证据：GCN 13530 原文用名「GRB 120729A」（Swift 通告 subject）；GCN 13560 原文用名「GRB120729456」（Fermi trigger 号；external/fermi_gbm name_alt GRB120729456/bn120729456）；「BAT 529095」＝external/swift_bat name_alt（GCN 13530 原文 trigger=529095）。\n测光检索（2026-12-18）：仓内 gcn/archive 全文命中 20 篇含「120729」（19 篇为本源 GCN 13530–13560+18184 已逐篇读取，1 篇 GCN 22635 为他源误命中）；external/rssgrbag、konus_wind、heasarc_grbcat、uvot_grb 0 命中；mpe_greiner 仅目录级；external/grbsn_webtool SourceData/GRB120729A 189 行（Cano+2014 表3 61＋Huang+2018 表1 128）已全部在库。GCN 站与 archive 同源无额外。本 PR 新增 2 行：GCN 13539 b 波段（545–564s，16.56±0.12）与 GCN 13547 21.8GHz 3σ 上限（58 µJy）均为原导入漏收；GCN 13530 UVOT FC 估计值 15.26±0.14（77–227s）已被 GCN 13539 精值 15.33±0.02 取代，不重复入库。",
   "sub_tag": [
-    "lgrb",
-    "Fermi-LAT"
+    "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -89,7 +92,12 @@
         "v": 0.284
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [
     {
