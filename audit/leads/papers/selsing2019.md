@@ -139,7 +139,7 @@ Seeing / Δt(h) / Magacq / Redshift / Notes；Notes 列 C.x 指附录 C 逐暴�
 | GRB150514A | Table A.1（Notes C.94） | 无（待各源认领） | reviewed | Magacq 19.5（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.94 宿主/余辉谱 → 接手时判读 |
 | GRB150518A | Table A.1（Notes C.95） | 无（待各源认领） | reviewed | Magacq >24（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.95 宿主/余辉谱 → 接手时判读 |
 | GRB150616A | Table A.1（Notes C.96） | 无（待各源认领） | free | Magacq >24（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.96 宿主/余辉谱 → 接手时判读 |
-| GRB150727A | Table A.1（Notes C.97） | 无（待各源认领） | free | Magacq 20.5（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.97 宿主/余辉谱 → 接手时判读 |
+| GRB150727A | Table A.1（Notes C.97） | 无（本卡随 PR #2180 更新行状态） | reviewed（PR #2180 已置 extra_data.audit） | **已随 PR #2180 采纳**：z=0.313（附录 B.97/C.97 与 GCN 18080 同值）已作 redshift_ref（redshift_type=spec）；Magacq 20.5、Δt=5.0 h 为 GCN 未载 acquisition 点，接手者可与 UVOT white 互证 |
 | GRB150821A | Table A.1（Notes C.98） | 无（待各源认领） | reviewed | Magacq 16（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.98 宿主/余辉谱 → 接手时判读 |
 | GRB150910A | Table A.1（Notes C.99） | 无（待各源认领） | free | Magacq 21.2（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.99 宿主/余辉谱 → 接手时判读 |
 | GRB150915A | Table A.1（Notes C.100） | 有（leads/GRB150915A.md） | free | Magacq 23（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.100 宿主/余辉谱 → 接手时判读 |
