@@ -1,28 +1,42 @@
 {
   "transient_id": "GRB170912B",
-  "alias": [],
-  "ra": 215.45921,
-  "dec": -61.99674,
-  "T0": "2017-09-12T06:33:46Z",
-  "T0_ref": null,
+  "alias": [
+    "BAT 772052",
+    "GRB170912273",
+    "GRB 170912.273",
+    "bn170912273"
+  ],
+  "ra": 215.45854,
+  "dec": -61.99709,
+  "T0": "2017-09-12T06:33:46.838680Z",
+  "T0_ref": "external/swift_bat 快照（Swift/BAT 在线目录）GRB 170912B trigger_time=2017-09-12T06:33:46.838680Z（BAT 772052）；GCN 21864 一致记 06:33:46 UT（仅整秒，亚秒取触发仪器目录值）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 1.8,
   "pos_ref": "GCN 21868",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "2026-12-18 审核（Rusty-Harpoon@Zcode(A)，PR #1965，基线 main a279a133）。\n【身份核验】Swift/BAT 触发（BAT 772052），GCN 21864 在轨定位 215.466/-62.030（3′）；prompt XRT 位（GCN 21864）、enhanced XRT 位（GCN 21868）与 BAT 地面位（GCN 21879 215.464/-61.997，1.0′）互洽；Fermi/GBM 同时触发（trigger 526890831/170912273，06:33:46.914Z，external/fermi_gbm 快照，GCN 21872 同证）；MPE 目录 IPN=y（external/mpe_greiner，无触发时刻）。\n【T0】原值 2017-09-12T06:33:46Z 系 GCN 21864 整秒；改取触发仪器目录亚秒 2017-09-12T06:33:46.838680Z（external/swift_bat 快照 trigger_time，BAT 772052）；GBM 目录 06:33:46.914Z 与其整秒一致、亚秒差 +0.075 s（多仪器触发互相矛盾且有 Swift 取 Swift，此处置信序内不矛盾）；δ=+0.838680 s，lc 全表 8 行 mjd 已按 T0+time 重算（本源无 X 射线/keV 行）。\n【定位】原 ra/dec=215.45921/-61.99674 为 GCN 21864 prompt XRT 位（3.6″ radius 90%），与 pos_ref=GCN 21868 不符；改取 GCN 21868 enhanced XRT 位 215.45854/-61.99709（1.8″ radius，原文明确 90% confidence → pos_error_confidence=90）；后续精化备查：external/swiftgrbba 快照（HEASARC 2026-03-16 导出）xrt_ra/xrt_dec=215.4585/-61.99692、err 1.4″；UKSSDC 在线目录（2026-12-18 实取）RA 14h21m50.08s Dec -61°59′49.1″ Err 2″；无已发表光学对应体（UVOT 全为上限），不启用更高优先级坐标。\n【tag/sub_tag】tag=grb（Swift/BAT 触发＋GBM 同测）；sub_tag=lgrb 按目录 t90 判：swift_bat 目录 t90=17.884±7.833 s（15-350 keV，external/swift_bat），GCN 21879 t90=19.6±6.2 s（15-350 keV），FERMIGBRST t90=13.568±1.557 s（50-300 keV，external/fermi_gbm），均 ≫2 s。\n【alias】BAT 772052＝external/swift_bat 目录 name_alt；GRB170912273／GRB 170912.273／bn170912273＝external/fermi_gbm 目录 name_alt，均为官方目录原文用名（GBM trigger 526890831/170912273，GCN 21872 同证）。\n【红移】无实测红移（UVOT 无探测；方向 E(B-V)=5.05 深消光，GCN 21881）；Zhou et al. 2026（DOI 10.3847/2041-8213/ae7329）表 1 以 Amati 关系给伪红移 z≈1.11（est，未采用，仅备查）。\n【测光检索留证（2026-12-18）】①仓内 gcn/archive 46198 篇全文检索「170912」（含按触发号 772052/GBM 526890831 复查）命中 13 篇，其中本源 6 篇（21864 检测/21868 XRT enhanced 位/21872 GBM/21873 XRT refined/21879 BAT refined/21881 UVOT 上限表）：仅 21881 含测光表（UVOT 3σ 上限 8 条，已全数在 lc），21864/21872/21879 仅 prompt 参数，21868/21873 仅 X 射线；其余 7 篇属同日他源 GRB 170912A（21861/21862/21863/21874/21876/21877）与 GRB 170912C（21892）；②external/rssgrbag、grbsn_webtool、uvot_grb 无本源记录；swift_xrt_live 有本源 X 射线目录汇总行（无光学/红外测光，不入库）；③arXiv API 元数据检索「170912B」0 条；④Web 检索命中样本/目录论文 3 篇（von Kienlin+2020 GBM 第四目录 arXiv:2002.11460、Perera+2026 13yr GBM/BAT 样本 DOI 10.3847/1538-4357/aeb7e5、Zhou+2025 ApJL DOI 10.3847/2041-8213/ae7329），均仅 prompt/派生参数、无本源光学/红外测光表；⑤ADS/SciX API 无凭据（api.adsabs.harvard.edu 实测 HTTP 401）→ 已登记 audit/unverified.tsv status=search-limited（不据此下「无文献」结论，上列①-④为实际检索依据）；⑥TNS 站内检索 170912 仅回 JS 壳页（匿名无结果）；本源无光学对应体、无 TNS 条目。结论：无新增可入库测光，lc 保持 8 行（GCN 21881 全部上限行，逐行修订 time/mjd/mag_system）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [],
   "host_galaxy": null
