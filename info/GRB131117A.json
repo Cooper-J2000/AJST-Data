@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB131117A",
-  "alias": [],
-  "ra": 332.3375,
-  "dec": -31.716667,
-  "T0": "2013-11-17T00:34:04Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 131117A",
+    "BAT 577968"
+  ],
+  "ra": 332.3307083,
+  "dec": -31.7622833,
+  "T0": "2013-11-17T00:34:04.717400Z",
+  "T0_ref": "触发仪器官方目录 batgrbcat（trigger 577968，trigger_time=2013-11-17T00:34:04.717400Z，external/swift_bat 快照）；GCN 15490 通告整秒 00:34:04 UT 同源，只差亚秒，按 §3.2 照录目录亚秒值（swiftgrbba 目录 00:34:04.000Z 为整秒舍入）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,11 +15,11 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.8,
-  "pos_ref": "GCN 15492",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.4,
+  "pos_ref": "Bolmer+2018（A&A 609, A62, DOI 10.1051/0004-6361/201731255）表 1：GROND astrometric afterglow 位（USNO/SDSS 场星参考、z' 波段多帧平均，误差 0.40″）",
+  "redshift_type": "spec",
+  "redshift_ref": "Selsing+2019（A&A 623, A92, DOI 10.1051/0004-6361/201832835）附录 GRB 131117A 节（z=4.042，X-shooter 谱正式发表；GCN 15494 同值）",
+  "comment": "【导入记录留底】lc 行由 bot 转引 Dainotti+2024 MRT（grblc 逐暴机读表）与 UKSSDC Burst Analyser 导入；原 bot T0=2013-11-17T00:34:04Z（整秒），全表 120 行 mjd 即按此换算（残差 0 s），仅精度不足、非锚定错误。\n【身份】GRB 131117A = Swift/BAT trigger 577968（GCN 15490：00:34:04 UT BAT 触发并定位；swift_bat 目录 name=GRB 131117A、name_alt=BAT 577968）。XRT/UVOT 后随（GCN 15492/15495/15496）、PROMPT/TAROT/GROND 光学对应体（GCN 15491/15497/15493）、VLT/X-shooter 谱 z=4.042（GCN 15494）互证；swift_bat/swiftgrbba/swift_xrt_live/mpe_greiner 目录同日同源互证（heasarc_grbcat/uvot_grb 快照无本源条目），mpe_greiner 当日唯一条目，info/ 无孪生条目，audit/denied.tsv 无记录。\n【T0】2013-11-17T00:34:04.717400Z = 触发仪器官方目录 batgrbcat（external/swift_bat）trigger_time（trigger 577968）；GCN 15490 通告整秒 00:34:04 UT 与目录只差亚秒，按 §3.2 查表行「只差亚秒的 T0 → 直接改进 T0」照录目录亚秒值、不写 T0_offset。swiftgrbba 目录 00:34:04.000Z 整秒舍入一致备查。全表（含 33 行 X 射线）mjd := 新 T0 + time（旧整秒值 00:34:04Z，δ=+0.7174 s；§3.8② BA/XRT 行 time 本以 BAT 触发为纪元，保 time、只重算 mjd），行数行序不变。\n【定位】ra/dec=332.3307083/-31.7622833（=22:09:19.37, -31:45:44.22，Bolmer+2018 A&A 609, A62 表 1 GROND astrometric afterglow 位：USNO/SDSS 场星 astrometric reference、GROND z' 波段多帧平均，表列误差 0.40″；正文 §3.2 称典型绝对误差 0.3″/坐标），按 §3.1 优先级①「已发表文献光学对应体天体测量坐标」采用；来源未标注置信水平，pos_error_confidence 留空。备查：GCN 15492 enhanced XRT 位 332.33113/-31.76237（1.8″，90%）；swift_xrt_live 快照 2026-07-21 精化 332.33099/-31.76227（2.1″，90%）；UVOT 位 332.33067/-31.76231（0.64″，90%，GCN 15496）；PROMPT 位 22:09:19.3/-31:45:44.4（GCN 15491）；BAT 地面位 332.354/-31.761（1.8′，90%，GCN 15499）、星上位 332.339/-31.722（3′，GCN 15490）。原库 ra/dec=332.3375/-31.716667 实为 mpe_greiner 目录混合位，与原 pos_ref=GCN 15492（332.33113,-31.76237）不对应（赤纬差约 165″，远超 1.8″ 误差圈），已归位。\n【分类】sub_tag=lgrb：按目录 t90 判（batgrbcat t90=10.88±2.812 s，15-350 keV；GCN 15499 T90=11.00±3.16 s 同值互证）；Minaev+2020 归类 type II（长暴）。\n【红移】z=4.042，spec：VLT/X-shooter Ly-α 截止 + SiII/SiIV 吸收线（GCN 15494，68 min 后起谱）；Selsing+2019（A&A 623, A92）附录 GRB 131117A 节确认该谱「previously used in GCN 15494, not published in a refereed paper」→ redshift_type=null→spec、redshift_ref=Selsing+2019。GROND phot-z 4.18±0.16（GCN 15493）备查。\n【alias】GRB 131117A（GCN eventId 与 swift_bat 目录 name）；BAT 577968（swift_bat 目录 name_alt，官方目录出处）。\n【测光检索（2026-12-18）】第一步仓内：gcn/archive（46198 篇，覆盖至 GCN 46319）全文按 GRB131117A/GRB 131117A/131117A/577968 检索命中 9 篇（GCN 15490/15491/15492/15493/15494/15495/15496/15497/15499，其中 15491/15493/15496/15497 含光学数值、15490 UVOT FC（69 s 起曝、曝 150 s）无可信对应体）；external/rssgrbag 0 命中、external/grbsn_webtool 无本源；swift_bat/swiftgrbba/swift_xrt_live/mpe_greiner 仅目录级参数（身份/T0/定位互证，无光变表），heasarc_grbcat/uvot_grb 快照无本源条目。第二步外部：文献 e-print 实取核对——Bolmer+2018（arXiv:1709.06867 v2，表 D.1 本暴 12 单帧行 34 值 r'i'z' + 3 叠加行 15 值 7 波段，TeX 中另有 14 行被作者注释未发表（单帧段 11＋叠加段 3）、不取）补 49 行；Selsing+2019（arXiv:1802.07727 v1，表 A.1 本暴行 Magacq=20、Δt=1.1 h）补 1 行；Greiner+2024（arXiv:2410.14441）allgrbs 表仅观测日志行（GROND 00:36:34 起测、det=y、ref 15493），无新数值；Web 检索另见 Zafar+2018（题录为 X-shooter 谱消光研究、未取数值未入库）；GCN 站在线版未逐篇重查（本地 archive 已含全部 9 篇全文）；TNS 不适用（GRB）。结论：本 PR 补 52 行（Bolmer 49 + GCN 15496 漏收 m2/w2 coadd 上限 2 + Selsing acq 1），修正 87 行（出处回改 GCN 原发行、时间锚中点口径、BA 行 AB 改判（UL 语义经官方 qdp 复核确认未改列）、TAROT 误弃点恢复），X 射线 33 行仅随 T0 重算 mjd。\n【BA UVOT 行改判】58 行 Dainotti2024;BurstAnalyser 行逐行对 UKSSDC burst_analyser/00577968 官方 uvot qdp（flux Jy）核对（取件 2026-12-18）：MRT 星等=-2.5lg(F_Jy)+8.90（AB 零点 3631 Jy）精确成立（58/58），mag_system 原标 Vega 系上游误标→改 AB（先例 GRB181110A/GRB110503A 同款）；54 行出自官方 *_UL.qdp 为 3σ 上限（upperlimit=y 系 main 既有语义、本列经官方 qdp 逐行复核确认未改）；white 144.44 s（4.8σ）/4646.89 s（2.3σ）、v 620.92 s（2.0σ）、u 45412.45 s（2.0σ）4 行为测量点保留 upperlimit=n；v 34056.88 s 官方限值 18.35 与邻行矛盾疑单帧污染，照录留证。GCN 15496 white 检测（Vega 20.13±0.17）与 BA white 同一 FC 曝光再处理版（AB 20.74±0.22）同测，取 BA（目录晚于 Circular，§4），GCN 行置 discard=y 留证。受影响行派生消光列按契约清空，待维护者重算。\n【X 射线行】33 行 band=10keV（UKSSDC Swift Burst Analyser，Evans+2007,2009）不改、不删、不新增、不参与去重；本 PR 改 T0（整秒→目录亚秒），33 行按 §3.8② 保 time、重算 mjd := T0+time（BA/XRT 时间本以 BAT 触发为纪元），source 列保持恒空，行数行序不变；本地逐行断言 |mjd-(T0+time)|<1 ms。\n【VoR 追索】Selsing+2019 与 Bolmer+2018 的 aanda.org VoR（full_html/DOI 直链）均 HTTP 403（DataDome，2026-12-18 实测），两文分别以 arXiv v1 TeX（1802.07727）与 arXiv v2 TeX（1709.06867）全文替代核对，已各登记 audit/unverified.tsv（status=substituted）；Dainotti+2024 本暴 MRT 值全部回 GCN 15491/15493/15496/15497 与 BA 官方产品逐行核对（MRT 仅转引）。\n",
   "sub_tag": [
     "lgrb"
   ],
@@ -47,7 +50,12 @@
         "v": 2.1578738595795324
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [
     {
@@ -63,6 +71,20 @@
       "source": "bot",
       "title": "The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method",
       "url": "https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2019A&A...623A..92S,\n       author = {{Selsing}, J. and {Malesani}, D. and {Goldoni}, P. and {Fynbo}, J.~P.~U. and {Kr\\\"uhler}, T. and {Antonelli}, L.~A. and {Arabsalmani}, M. and {Bolmer}, J. and {Cano}, Z. and {Christensen}, L. and {Covino}, S. and {D'Avanzo}, P. and {D'Elia}, V. and {De Cia}, A. and {de Ugarte Postigo}, A. and {Flores}, H. and {Friis}, M. and {Gomboc}, A. and {Greiner}, J. and {Groot}, P. and {Hammer}, F. and {Hartoog}, O.~E. and {Heintz}, K.~E. and {Hjorth}, J. and {Jakobsson}, P. and {Japelj}, J. and {Kann}, D.~A. and {Kaper}, L. and {Ledoux}, C. and {Leloudas}, G. and {Levan}, A.~J. and {Maiorano}, E. and {Melandri}, A. and {Milvang-Jensen}, B. and {Palazzi}, E. and {Palmerio}, J.~T. and {Perley}, D.~A. and {Pian}, E. and {Piranomonte}, S. and {Pugliese}, G. and {S\\'{a}nchez-Ram\\'{\\i}rez}, R. and {Savaglio}, S. and {Schady}, P. and {Schulze}, S. and {Sollerman}, J. and {Sparre}, M. and {Tagliaferri}, G. and {Tanvir}, N.~R. and {Th\\\"one}, C.~C. and {Vergani}, S.~D. and {Vreeswijk}, P. and {Watson}, D. and {Wiersema}, K. and {Wijers}, R. and {Xu}, D. and {Zafar}, T.},\n       title = {The X-shooter GRB afterglow legacy sample (XS-GRB)},\n       journal = {Astronomy \\& Astrophysics},\n       year = 2019,\n       volume = 623,\n       eid = {A92},\n       pages = {A92},\n       doi = {10.1051/0004-6361/201832835},\n       archivePrefix = {arXiv},\n       eprint = {1802.07727},\n       primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019A%26A...623A..92S/abstract},\n}",
+      "name": "Selsing+2019",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The X-shooter GRB afterglow legacy sample (XS-GRB)",
+      "url": "https://doi.org/10.1051/0004-6361/201832835"
+    },
+    {
+      "bibtex": "@ARTICLE{2018A&A...609A..62B,\n       author = {{Bolmer}, J. and {Greiner}, J. and {Kr\\\"uhler}, T. and {Schady}, P. and {Ledoux}, C. and {Tanvir}, N.~R. and {Levan}, A.~J.},\n       title = {Dust reddening and extinction curves toward gamma-ray bursts at z > 4},\n       journal = {Astronomy \\& Astrophysics},\n       year = 2018,\n       volume = 609,\n       eid = {A62},\n       pages = {A62},\n       doi = {10.1051/0004-6361/201731255},\n       archivePrefix = {arXiv},\n       eprint = {1709.06867},\n       primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2018A%26A...609A..62B/abstract},\n}",
+      "name": "Bolmer+2018",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Dust reddening and extinction curves toward gamma-ray bursts at z > 4",
+      "url": "https://doi.org/10.1051/0004-6361/201731255"
     }
   ],
   "host_galaxy": null
