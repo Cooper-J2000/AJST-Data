@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB111212A",
-  "alias": [],
-  "ra": 310.442,
-  "dec": -68.585,
-  "T0": "2011-12-12T09:23:07Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 111212A",
+    "BAT 509543"
+  ],
+  "ra": 310.431542,
+  "dec": -68.612417,
+  "T0": "2011-12-12T09:23:07.084300Z",
+  "T0_ref": "Swift/BAT 官方目录（external/swift_bat 快照 summary_general_info/summary_general.txt 行1046：GRB111212A trigger 509543，trigger_time=2011-12-12T09:23:07.084300；external/swift_grb 快照同值互证）；GCN 12667 原文 'At 09:23:07 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 111212A (trigger=509543)' 整秒一致；亚秒取触发仪器目录值（§3.2，2026-12-06 收尾裁定 d8da5ea6 同口径）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +15,23 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.5,
-  "pos_ref": "GCN 12670",
+  "pos_error": 1.4,
+  "pos_ref": "UKSSDC Swift-XRT enhanced position（external/swift_grb 快照 pos_flag=X：RA=310.431542, Dec=-68.612417，pos_err=1.4″ 90% 包含半径；external/swiftgrbba xrt_ra=310.43154/xrt_dec=-68.61242、xrt_error_radius=1.4″ 90% 同值互证；https://www.swift.ac.uk/xrt_positions/00509543 2026-12-20 取数 310.43158,-68.61246，1.4″ 90% 复核一致）；初报 GCN 12670（310.43132,-68.61251，1.5″，90%）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-20，PR #2158）。原 comment：\"由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)\"。【定位】旧值 ra=310.442, dec=-68.585（Swift/BAT ground 位 GCN 12671，1.8′ 90% 包含半径；bot 导入把该坐标与 GCN 12670 的 1.5″ 误差拼接，坐标与误差口径不一致）→ 新值 XRT enhanced 终值 ra=310.431542, dec=-68.612417（90% 包含半径 1.4″，external/swift_grb pos_flag=X，external/swiftgrbba xrt_ra/xrt_dec 同值互证，xrt_error_radius=1.4″ 90%；初报 GCN 12670 310.43132,-68.61251 1.5″ 90% 留档备查）；换用更高优先级坐标（§3.1），旧值留档；无文献光学对应体天测位（GCN 12679 GROND 两历元各波段均未探测）。【T0】旧值 2011-12-12T09:23:07Z（GCN 12667 整秒）→ 新值 2011-12-12T09:23:07.084300Z（Swift/BAT 官方目录亚秒，external/swift_bat trigger_time；§3.2 只差亚秒直接改进 T0、不写 T0_offset）；δ=+0.0843 s；亚秒修正本身不动任何 time 列（X 射线 BA 行与 GROND/UVOT 行的 time 时元均为 BAT 触发纪元），全部 68 行 mjd:=T0+time 重算（每行 +0.0843 s，9 位小数）；其中 X 射线 46 行只动 mjd、其余列与行序不动（source 恒空），GROND 14 行 time 修订与 UVOT 8 行新增另见文末、其 mjd 均按新 T0 计。【sub_tag】lgrb 按 Swift/BAT 官方目录 t90=56.304±9.350 s（15-350 keV，external/swift_bat normalized.jsonl；summary_burst_durations.txt 行1038 T90 区间 −5.768~62.648 s 同量级互证；GCN 12671 光变描述 'returning to background around T+60 sec' 一致）。【alias 证据】「GRB 111212A」← GCN 12667 原文用名；「BAT 509543」← external/swift_bat 目录 name_alt。【Gext_corr 检索依据】GCN 12672 原文明示 UVOT 限量 'not corrected for the Galactic extinction'（E(B-V)=0.05，Schlegel+1998）→ 新增 UVOT 行记 n；GCN 12679 全文无银消改正声明（2026-12-20 核读）→ GROND 行 n；X 射线 BA 行官方产品为未消光改正流量，既有 n 不变。【测光检索留证】（2026-12-20）仓内 gcn/archive 全文检索源名+trigger 509543：7 篇（12667/12669/12670/12671/12672/12674/12679）无遗漏；external/rssgrbag 0 命中、grbsn_webtool 无该事件、uvot_grb 无该源；SciX（API token，2026-12-20）metadata+fulltext 检索 'GRB 111212A'/'111212A' 命中即上述 7 篇 GCN；arXiv API 0 篇；TNS 不适用（无光学对应体、无 AT 条目）→ 无研究文章可用测光，articles=[]；本 PR 新增 GCN 12672 UVOT 3σ 限量 8 行（white_FC/white/v/b/u/w1/m2/w2 → uvot-* 键，time=窗口中点、time_err=半窗宽）；GCN 12679 GROND 14 行原库已入但 time 为历元起点，按原文自报 'centered 0.658/1.667 days after the GRB trigger' 改为原文中点并补 time_err=半窗宽（2×(center−start) 约定口径）、telescope 补 MPG-ESO(2.2m)。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
