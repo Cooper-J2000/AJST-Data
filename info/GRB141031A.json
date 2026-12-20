@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB141031A",
-  "alias": [],
-  "ra": 128.632,
-  "dec": -59.16,
-  "T0": "2014-10-31T07:18:26Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 141031A",
+    "BAT 617110",
+    "GRB141031304"
+  ],
+  "ra": 128.60870833,
+  "dec": -59.16827778,
+  "T0": "2014-10-31T07:18:26.698680Z",
+  "T0_ref": "external/swift_bat（batgrbcat）trigger_time=2014-10-31T07:18:26.698680Z（Swift/BAT trigger 617110，仓内快照 2026-07-21）；GCN 16995 通告整秒值 07:18:26 UT 备查（亚秒差 δ=+0.698680 s<1 s，直接改进 T0）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,48 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 0.64,
+  "pos_ref": "Chrimes et al. 2019, MNRAS 486, 3105（DOI 10.1093/mnras/stz1039）Table 3：Chandra/ACIS-S 余辉位 RA,Dec=08:34:26.09,-59:10:05.80（J2000, CXO WCS）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "身份核验：GRB141031A=Swift/BAT trigger 617110（GCN 16995：2014-10-31 07:18:26 UT 触发）；同日 GRB141031B 为另一 Swift 触发（trigger 617149，RA 356.9 度，GCN 16998），坐标相距 120 度级，无混入。T0 判定：原库整秒 07:18:26（GCN 16995）改为触发仪器目录 external/swift_bat（batgrbcat）trigger_time=2014-10-31T07:18:26.698680Z，亚秒差 δ=+0.698680 s<1 s，直接改进 T0、不写 T0_offset；swiftgrbba（UKSSDC Burst Analyser 目录）trigger_time=07:18:26.000 仅整秒；Fermi GBM 触发 07:18:21.669（bn141031304，GCN 17001）早于 BAT 5.03 s，为不同仪器各自的触发时刻，非爆发时刻偏移，亦不写 T0_offset。行级处理：全表 time 及其余列不动，mjd:=新 T0+time 整体平移 δ（375 条 band=10keV 的 X 射线行同样只动 mjd、source 保持空，逐行 1:1 断言）。定位：原库 ra/dec=128.632,-59.16 为 BAT 地面位（GCN 17010，1.4 arcmin 90%），改用已发表文献的Chandra 余辉位——Chrimes et al. 2019（MNRAS 486, 3105）Table 3：08:34:26.09 -59:10:05.80（J2000，CXO WCS，ACIS-S 10.19 ks，ObsID 16162，2014-11-06，MJD 56967.30，0.3-8 keV 计数率 (4.58±0.26)e-3 ct/s）；pos_error=0.64 arcsec 取同文 Table 4 sigma_tie（CXO 至 HST astrometric tie 不确定度，其正文说明该口径含 CXO 绝对精度、HST 精化图绝对精度与 CXO 余辉定位不确定度的合成；原文未标注置信水平，故 pos_error_confidence 留空）；备查——GCN 16997 XRT enhanced 128.60838,-59.16828（1.8 arcsec, radius 90%）、external/swift_xrt_live 128.60837,-59.16822（2.0）、external/swiftgrbba xrt 128.60854,-59.16828（1.4）。光学/NIR 对应体位缺：GROND 候选体（GCN 16996，08:34:25.75 -59:10:05.0±0.3）经 GCN 17002 证认为延展源（源 B）且偏离精化 XRT 位 2.7±1.4 arcsec、双历元图像相减无变光，疑为无关星系，不采用其坐标。t90=920±10 s（15-350 keV，GCN 17010），按通告 t90 判 lgrb；external/swift_bat 目录 t90=464.0±472.3 s（15-350 keV）与通告冲突但两者均远大于 2 s；GBM 首峰 T90 约 19.4 s（50-300 keV，GCN 17001）；Gendre et al. 2019 以 T_X=1100 s 列为 silver（doubtful）ulGRB 候选（silver/gold 为文献自定义分级且本文明确标 doubtful，非明确分类，不映射 sub_tag；ulgrb 为 tags.json 既有受控词、库内仅用于明确分类，故未加，存疑留维护者裁定）。红移未定：GCN 17002 X-shooter RRM 对源 A 光谱 z=0.0013（390 km/s，银河系/本星系群量级，非暴红移）；Selsing et al. 2019（A&A 623, A92）附录 B.87 晚时 host 光谱（2015-01-29，4×600 s）无可用红移（z=na，2D 谱上两源均偏离目标 host 位，疑前景天体）；候选宿主=源 C（Chrimes+2019 Table 4：F160W=22.812±0.032 AB（已银消改正，A_V(Gal)=0.423）、F606W>25.7（3σ）、Pchance=4.47e-3、源 C 距 Chandra 余辉位角距实算 0.95″；Chrimes Table 4 的 Rnorm=0.94 为 R50 归一化偏移（非角秒）），无红移，属未定论候选，不建 host_galaxy。lc 396→399 行：修改 21（9 条 UVOT 行 time 改按 GCN 17008 窗口中点照录并补窗口半宽 time_err、mag_system 推定 Vega；4 条 PROMPT 行 time 改按 tmid×60 照录并补半曝光 time_err；X-shooter 行补 time_err=7.5 s；7 条 GROND 行补 time_err=264 s；全体光学行 mjd 随 T0 重算并署名），新增 3 行 TAROT（GCN 17064：T+45-105 s R>14.8、T+119-149 s R>17.5、T+149-1800 s R>17.5，窗口中点/半宽为约定口径），375 条 X 射线行仅 mjd 机械重算；无删除、无 discard。alias 证据：「GRB 141031A」←GCN 16995 原文用名（含空格形）；「BAT 617110」←GCN 16995/17010 Swift trigger 617110 官方目录别名（external/swift_bat name_alt）；「GRB141031304」←GCN 17001 原文用名（GBM trigger 141031304，external/fermi_gbm name_alt 首项，官方目录触发名，非日期+触发序列伪形）。测光检索（2026-12-19）：仓内 gcn/archive 全文命中 10 篇（16995/16996/16997/17001/17002/17004/17005/17008/17010/17064，逐篇通读，即上列全部测光与上限出处）；external/rssgrbag 0 命中、grbsn_webtool 无此事件、uvot_grb 为目录级参数仅作身份互证；GCN 站（gcn.nasa.gov）与仓内 archive 同源不重复计；ADS/SciX 无 API token（实测 HTTP 401，见 audit/unverified.tsv search-limited 行，不据此断言无更多文献），改用 OpenAlex 检索命中 13 条（9 条 GCN + 4 篇论文）与 arXiv/Crossref：含本源数据或参数的论文 4 篇均实取全文核对（Chrimes+2019、Selsing+2019、Gendre+2019、Becerra+2023，详见 articles 与 unverified.tsv）；Selsing+2019 Table 1 的 Magacq>24 acq 限量与 HST F160W host 测光不入 lc（见 PR 待决①）。Jia et al. 2016（ApJS 225, 17）与 2026 ApJ （DOI 10.3847/1538-4357/aeaff3）的 X 射线耀发分析属 X 射线范畴，不入库。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
+  },
+  "articles": [
+    {
+      "name": "Chrimes+2019",
+      "url": "https://doi.org/10.1093/mnras/stz1039",
+      "title": "Chandra and Hubble Space Telescope observations of dark gamma-ray bursts and their host galaxies",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Selsing+2019",
+      "url": "https://doi.org/10.1051/0004-6361/201832835",
+      "title": "The X-shooter GRB afterglow legacy sample (XS-GRB)",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Gendre+2019",
+      "url": "https://doi.org/10.1093/mnras/stz1036",
+      "title": "Can we quickly flag Ultra-long Gamma-Ray Bursts?",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Becerra+2023",
+      "url": "https://doi.org/10.1093/mnras/stad2513",
+      "title": "Understanding the nature of the optical emission in gamma-ray bursts: analysis from TAROT, COATLI, and RATIR observations",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
