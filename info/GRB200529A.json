@@ -1,28 +1,45 @@
 {
   "transient_id": "GRB200529A",
-  "alias": [],
-  "ra": 238.76571,
-  "dec": -11.07215,
-  "T0": "2020-05-29T00:56:39Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 200529A",
+    "Swift 974942",
+    "BAT 974942",
+    "GRB200529039",
+    "bn200529039",
+    "GRB 200529.039",
+    "GRB200529.04"
+  ],
+  "ra": 238.763375,
+  "dec": -11.073944,
+  "T0": "2020-05-29T00:56:35.779500Z",
+  "T0_ref": "GCN 27845（「At 00:56:35 UT, the Swift Burst Alert Telescope (BAT) triggered」整秒）；Swift/BAT trigger 974942 亚秒值 2020-05-29T00:56:35.779500Z＝external/swift_bat 目录 trigger_time（swiftgrbba 目录整秒 00:56:35 交叉一致；Fermi/GBM 触发 00:56:39.278Z [external/fermi_gbm 目录；GCN 27859 通告 00:56:39.28 UT] 晚 3.4985 s，按「多仪器触发有 Swift 取 Swift」取 BAT 值）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 1.8,
-  "pos_ref": "GCN 27848",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": null,
+  "pos_ref": "GCN 27846",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核 2026-12-20 Rusty-Harpoon@Zcode(A)。T0 修正：原值 2020-05-29T00:56:39Z 为 Fermi/GBM 触发时刻（GCN 27844/27859；external/fermi_gbm 目录 trigger_time=2020-05-29T00:56:39.278Z），非触发仪器 Swift 值——bot 原 t0_basis='meta_trigger'、t0_note='t0 为 meta trigger-time（真实触发时刻）' 失真已改写（原值留本 comment）；Swift/BAT 触发 00:56:35 UT（GCN 27845 原文 「At 00:56:35 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 200529A (trigger=974942)」），亚秒取 external/swift_bat 目录 trigger_time=2020-05-29T00:56:35.779500Z（swiftgrbba 目录整秒 00:56:35 交叉一致；BAT refined analysis GCN 27868 同 trigger）；BAT 与 GBM 两触发仪器互矛盾按「有 Swift 取 Swift」取 BAT 值（§3.2/§3.8），T0_offset 不写（两值差 3.4985 s 系两仪器各自触发时刻差，非真实偏移）。定位：采用 GCN 27846 NOT/ALFOSC 光学对应体天测位置 RA,Dec=15:55:03.21,−11:04:26.2（=238.763375,−11.073944，J2000，Pan-STARRS 定标）；按 2026-11-30 定位优先级（光学对应体>XRT 增强位>触发仪器地面位）取代原 XRT 位；原值备查：XRT 初报 238.76571/−11.07215（5.2 arcsec radius 90%，GCN 27845，bot 原坐标即此值）、XRT 增强位 238.76394/−11.07363（1.8 arcsec radius 90%，GCN 27848；bot 原 pos_error=1.8/pos_ref=GCN 27848 即此位误差，与原坐标不配套）、BAT 地面位 238.756/−11.076（1.2 arcmin 90%，GCN 27868）；GCN 27846 未给误差半径 → pos_error 留空、来源未标注置信水平 → pos_error_confidence 留空。分类：t90=79.57±7.26 s（15-350 keV，GCN 27868）按来源 t90 判 lgrb（§3.9）；目录值互证：swift_bat 目录 t90=79.916±7.196 s（15-350 keV）、fermi_gbm 目录 t90=84.992±1.145 s（50-300 keV）、GCN 27859 亦报 T90≈85 s（50-300 keV）。红移无来源值留 null（GCN 27863：WT 谱吸收柱 2.4e21 cm^-2 与银河系前景一致、超量显著性 <1.6σ；无宿主谱/宿主证认）。alias 出处：GRB 200529A＝GCN 27845（Swift/BAT 通告）原文用名；Swift 974942＝GCN 27845 trigger 974942 惯用形；BAT 974942＝external/swift_bat 目录 name_alt 原文用名（GCN 27868 同 trigger 974942）；GRB200529039＝external/fermi_gbm 目录 name_alt 原文用名（GBM 触发 200529039＝GCN 27859 所记 trigger 612406604/200529039）；GRB 200529.039＝external/fermi_gbm 目录 name_alt 原文用名（同 GCN 27844/27859 触发 200529039）；bn200529039＝external/fermi_gbm 目录 bn 形 name_alt；GRB200529.04＝GCN 27843（MASTER）原文用名「Swift GRB200529.04」。测光检索（2026-12-20）：仓内 gcn/archive 46,198 篇全文检索（200529A＋trigger 974942/612406604/bn200529039）命中 13 篇（27843-27848、27853、27858、27859、27863、27868、27878、27884），含光学数值/上限 8 篇（27843/27845/27846/27847/27853/27858/27878/27884）；external/rssgrbag、external/grbsn_webtool 无该源；external/mpe_greiner 仅目录级参数（OT=y）；arXiv API all:\"GRB 200529A\" 0 篇、OpenAlex 9 条均为 GCN 通告本身、Crossref 无专篇（ADS/SciX API 无 token 实测 HTTP 401 未覆盖，已登记 audit/unverified.tsv，不作「无文献」结论）→ 无更高优先级（VoR/文献表）测光来源；lc 新增 11 行（GCN 27843 MASTER 上限 4 行＋GCN 27847 KAIT 1 行＋GCN 27884 UVOT 极限 6 行），GCN 27853 BOOTES-2/TELMA 两处上限因滤光片未说明暂未入库（PR 待决①）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    },
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gcn_27845+swift_bat_catalog",
+    "t0_note": "T0=Swift/BAT 触发时刻（GCN 27845 整秒＋external/swift_bat 目录亚秒 00:56:35.779500）；原 bot 值 2020-05-29T00:56:39Z 为 Fermi/GBM 触发时刻（详见 comment）"
   },
   "articles": [],
   "host_galaxy": null
