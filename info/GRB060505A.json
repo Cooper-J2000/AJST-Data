@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB060505A",
-  "alias": [],
-  "ra": 331.766667,
-  "dec": -27.816667,
+  "alias": [
+    "GRB 060505",
+    "GRB060505",
+    "BAT 208654",
+    "Swift 208654"
+  ],
+  "ra": 331.764333,
+  "dec": -27.814417,
   "T0": "2006-05-05T06:36:01Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 5076 (Swift-BAT 触发通告: At 06:36:01 UT Swift-BAT triggered on GRB 060505, Trigger #208654); Thoene+2008 (ApJ 676, 1151) 同记 06:36:01 UT",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,16 +17,14 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 5076",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [
-    "lgrb"
-  ],
+  "pos_error": 0.2,
+  "pos_ref": "Ofek+2007, ApJ 662, 1129 (doi:10.1086/518082): OT 22:07:03.44 -27:48:51.9 J2000, rms 0.2″/axis (USNO-A2.0)",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 5123 (2dFGRS S173Z112 发射线); Thoene+2008 (ApJ 676, 1151)",
+  "comment": "定位改判(提示词§3.1): ra/dec 331.766667/-27.816667(旧pos_ref记GCN 5076, 实为该通告BAT图像位331.765/-27.819的取整值, 与GCN 5142 BAT精化位331.776/-27.825±2.1′(90%)均不符)→改用已发表文献光学对应体天体测量位: Ofek+2007(ApJ 662,1129, doi:10.1086/518082)OT位 22:07:03.44 -27:48:51.9 J2000(相对USNO-A2.0, rms 0.2″/轴; GMOS↔HST变换2σ=0.12″备查; GCN 5123同值; uvot_grb目录331.76434/-27.81441同源)。T0(§3.2): GCN 5076①级(At 06:36:01 UT Swift-BAT triggered on GRB 060505, Trigger #208654; 机上6.4σ触发、低于6.5σ通知阈值, 地面确认; GCN 5142称'地面发现'与5076表述并存), Thoene+2008亦记06:36:01 UT; 目录值备查: external/swift_bat trigger_time=2006-05-05T06:35:58.326Z(与通告差2.674s>1s, 按契约取①级通告值), external/swift_grb=06:35:58.890, external/uvot_grb TRIG_UT=06:36:00, external/swiftgrbba=06:36:01; 未写T0_offset(非真实爆发-触发偏移)。T90=4±1 s(15-350keV, GCN 5142; swift_bat t90=4.0s): 分类文献冲突(Fynbo+2006标题long-duration/Ofek+2007标题possible short-duration/Jin+2021称hybrid并引lag证据倾向long)→sub_tag留空待决①。红移z=0.089(spec): GCN 5123宿主2dFGRS S173Z112发射线; 备查: Ofek+2007引2dF z=0.0894, Thoene+2008 z=0.0889, TOUGH (Hjorth+2012)0.0889, 所在星系团Abell 3837 z=0.0896。别名出处: 'GRB 060505'←GCN 5076标题原文用名; 'GRB060505'←GCN 5161原文用名; 'BAT 208654'←external/swift_bat name_alt; 'Swift 208654'←external/swift_grb name_alt。测光检索(2026-12-20): 仓内gcn/archive命中10篇(5076/5078/5081/5082/5089/5114/5115/5123/5142/5161, 其中5082含6条UVOT上限、5089 z′上限、5123 Gemini g′两历元、5161 VLT R两历元), external/rssgrbag 0条(Chandra&Frail2012无该源), external/grbsn_webtool 0条; GCN站与archive一致; 文献逐篇核对: Ofek+2007(astro-ph/0703192/VoR不可达,arXiv替代)、Fynbo+2006(Nature VoR正文付费墙, VoR补充材料表1经Springer静态开放取得)、Xu+2009(ApJ 696,971 VoR全文取得, 新增I/R/V/B 4行)、Thoene+2008(VoR不可达,arXiv替代)、Jin+2021(arXiv:2109.07694无期刊版); Dainotti+2024(arXiv:2405.02263)机读表未发布(见audit/unverified.tsv), 其转引行全部回溯原始出处逐值核对; GCN 5082六条UVOT上限在第二XRT源位置(GCN 5114确认余辉为第一源)→与其Dainotti转引行一并discard。TNS不适用(GRB类)。SciX/ADS无API凭据→unverified.tsv登记search-limited(不据此下'无文献'结论)。",
+  "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "1sigma",
   "extra_data": {
     "params": {
       "alpha": {
@@ -47,7 +50,12 @@
         "v": 3.6730945821854912
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [
     {
@@ -66,10 +74,34 @@
     },
     {
       "bibtex": "@ARTICLE{2007astro3407T,\n       author = {Christina C. Thoene and Johan P. U. Fynbo and Goeran Oestlin and Bo Milvang-Jensen and Klaas Wiersema and Daniele Malesani and Desiree Della Monica Ferreira and Javier Gorosabel and D. Alexander Kann and Darach Watson and Michal J. Michalowski and Andrew S. Fruchter and Andrew J. Levan and Jens Hjorth and Jesper Sollerman},\n       title = {Spatially resolved properties of the GRB 060505 host: implications for the nature of the progenitor},\n       journal = {Astrophys.J.676:1151-1161,2008},\n       year = {2007},\n       doi = {10.1086/528943},\n       eprint = {astro-ph/0703407},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2007astro3407T/abstract},\n}",
-      "name": "Thoene+2007",
-      "source": "bot",
+      "name": "Thoene+2008",
+      "source": "Rusty-Harpoon@Zcode(A)",
       "title": "Spatially resolved properties of the GRB 060505 host: implications for the nature of the progenitor",
-      "url": "https://ui.adsabs.harvard.edu/abs/2007astro3407T/abstract"
+      "url": "https://doi.org/10.1086/528943"
+    },
+    {
+      "name": "Fynbo+2006",
+      "title": "No supernovae associated with two long-duration gamma ray bursts",
+      "url": "https://doi.org/10.1038/nature05375",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Ofek+2007",
+      "title": "GRB 060505: A possible short-duration gamma-ray burst in a star forming region at redshift of 0.09",
+      "url": "https://doi.org/10.1086/518082",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Xu+2009",
+      "title": "In Search of Progenitors for Supernovaless Gamma-Ray Bursts 060505 and 060614: Re-examination of Their Afterglows",
+      "url": "https://doi.org/10.1088/0004-637X/696/1/971",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Jin+2021",
+      "title": "A kilonova from an ultra-quick merger of a neutron star binary",
+      "url": "https://arxiv.org/abs/2109.07694",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
