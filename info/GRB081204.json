@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB081204",
-  "alias": [],
-  "ra": 349.7880554199219,
-  "dec": -60.22547149658203,
+  "alias": [
+    "GRB 081204",
+    "INTEGRAL 5385",
+    "Swift 20092"
+  ],
+  "ra": 349.78803,
+  "dec": -60.2244,
   "T0": "2008-12-04T16:44:55Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 8614 (INTEGRAL/IBAS trigger at 16:44:55 UT on 2008-12-04); external/swift_grb + swiftgrbba + uvot_grb 快照同为 16:44:55、无亚秒值可用",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "INTEGRAL/IBIS",
@@ -12,15 +16,52 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 5.300000190734863,
-  "pos_ref": "GCN8620 (UVOTGRB)",
+  "pos_error": 6.2,
+  "pos_ref": "UKSSDC Swift-XRT live catalogue, enhanced position (Evans+2009; in-repo snapshot 2026-07-21)",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)",
-  "sub_tag": [],
+  "comment": "入库来源：UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)。身份：INTEGRAL/IBAS 触发（trigger 5385，2008-12-04 16:44:55 UT，GCN 8614）；同日另有 Fermi/GBM GRB 081204B（12:24:25.79 UT，GCN 8622）与 GRB 081204C（00:05:24.24 UT，GCN 8710），与本源（16:44:55 UT）为不同事件，勿混。T0：取 GCN 8614 IBAS 触发整秒值；触发仪器（INTEGRAL）无目录快照，external/swift_grb（trigger_time=2008-12-04T16:44:55Z）、swiftgrbba（…16:44:55.000Z）、uvot_grb（TRIGTIME=250101895.0 整秒 MET、TRIG_UT 2008-339-16:44:55）三快照一致且均无亚秒——目录快照无亚秒值时按①级通告原值保留整秒。定位：原库 349.7880/−60.2255、5.3″（90% c.l.，GCN 8620 Swift-XRT 通告精化位，导入时存成 float32）→ 改取 UKSSDC Swift-XRT live catalogue 最好的 XRT 位（Evans+2009，增强位优先规则 §3.1；仓内快照 2026-07-21）349.78803/−60.2244、6.2″，目录文档明确全部误差为 90% 置信水平。光学对应体：无确证——GROND 两历元两候选源无衰减、作者建议均非余辉（GCN 8627）；Berger & Rest (GCN 8624) 源无可变性信息；Rossi+2012 (A&A 545, A77) 表3/表4 将 XRT 圈内天体 A–G 归为场星系/宿主候选（A 即 GCN 8624 源，R_AB=23.21±0.04 恒定；最可能宿主 F 为 ERO），故未采用对应体坐标，host_galaxy 留空（候选宿主：A/B/F 互作群，B 有 Hyperz 光度红移 z=1.8±0.3，仅备查）。sub_tag：t90≈20 s（GCN 8614 「lasting about 20 s」；uvot_grb 目录 T90=20.0、T90_REF=GCN8614），按目录 t90 判 lgrb。alias 出处：「GRB 081204」（GCN 8614 等通告用名）、「INTEGRAL 5385」（<GCN 8627> 原文 INTEGRAL trigger #5385）、「Swift 20092」（external/swift_grb 目录 name_alt，HEASARC swiftgrb target_id）。测光检索留证（2026-12-19）：仓内 gcn/archive 全文命中 8 篇（8614/8616/8620/8621/8622/8624/8627/8710；含光学数值 3 篇：GCN 8621 UVOT white 3σ>22.04 补 1 行、GCN 8624 Magellan LDSS3 r/i 探测 2 行（判明为场星系，置 discard）、GCN 8627 GROND 首历元 7 波段上限）；external/rssgrbag 无记录、external/grbsn_webtool 无该事件；外部检索：ADS/SciX API 无凭据（401/405，通道受限已登记 audit/unverified.tsv，不得据此断言无文献），改用 Web 检索 + arXiv 全文：命中 Rossi+2012（GROND 首历元上限 VoR 值替换 GCN 早版 r′i′z′；另补 VLT VIMOS R>26.4、VLT ISAAC Ks>24.3、NTT SOFI J>22.0（均 AB）、GROND 合并历元 H>21.5/K>20.9(AB) 共 5 行）与 Higgins+2017（MNRAS 470, 314，仅 X 射线参数，无光学测光）；GCN 站与仓内 archive 命中一致；TNS 未检出该事件（GRB 无 TNS 记录）。noc-db 三点 SIGMA=2.0–2.4 且孔径内含稳恒场天体，已置 discard=y（数值照录 HLSP 不改）。X 射线 10keV 行 2 行未动（source 恒空）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
+  },
+  "articles": [
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {P. W. A. Roming and others},\n       title = {A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution},\n       journal = {ApJS},\n       year = {2017},\n       volume = {228},\n       pages = {13},\n       doi = {10.3847/1538-4365/228/2/13}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Rossi+2012",
+      "url": "https://doi.org/10.1051/0004-6361/201117201",
+      "title": "A deep search for the host galaxies of gamma-ray bursts with no detected optical afterglow",
+      "bibtex": "@ARTICLE{2012A&A...545A..77R,\n       author = {A. Rossi and S. Klose and P. Ferrero and J. Greiner and others},\n       title = {A deep search for the host galaxies of gamma-ray bursts with no detected optical afterglow},\n       journal = {A\\&A},\n       year = {2012},\n       volume = {545},\n       pages = {A77},\n       doi = {10.1051/0004-6361/201117201}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "bibtex": "@ARTICLE{2009MNRAS.397.1177E,\n       author = {P. A. Evans and A. P. Beardmore and J. A. Page and others},\n       title = {Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs},\n       journal = {MNRAS},\n       year = {2009},\n       volume = {397},\n       pages = {1177},\n       doi = {10.1111/j.1365-2966.2009.14913.x}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Greiner+2008",
+      "url": "https://doi.org/10.1086/587032",
+      "title": "GROND - a 7-channel imager",
+      "bibtex": "@ARTICLE{2008PASP..120..405G,\n       author = {J. Greiner and W. Bornemann and C. Clemens and others},\n       title = {GROND - a 7-channel imager},\n       journal = {PASP},\n       year = {2008},\n       volume = {120},\n       pages = {405},\n       doi = {10.1086/587032}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
