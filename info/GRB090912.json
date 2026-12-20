@@ -1,10 +1,17 @@
 {
   "transient_id": "GRB090912",
-  "alias": [],
-  "ra": 188.046,
-  "dec": 61.475,
-  "T0": "2009-09-12T15:50:29Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 090912",
+    "GRB090912",
+    "BAT 362633",
+    "Swift 362633",
+    "GRB090912660",
+    "bn090912660"
+  ],
+  "ra": 188.0426,
+  "dec": 61.48456,
+  "T0": "2009-09-12T15:50:29.864660Z",
+  "T0_ref": "触发仪器官方目录 external/swift_bat（BAT 362633）trigger_time=2009-09-12T15:50:29.864660Z（external/swift_grb 同值；GCN 9905 通告整秒 15:50:29 UT）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +19,48 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.8,
-  "pos_ref": "GCN 9906",
+  "pos_error": 1.5,
+  "pos_ref": "swift_xrt_live（UKSSDC Swift-XRT GRB Catalogue 在线版，Evans+2009 MNRAS 397, 1177；external/swift_xrt_live 快照 2026-07-21）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-19，Rusty-Harpoon@Zcode(A)，PR #2034。原建库来源：UKSSDC Burst Analyser XRT 光变导入新建（Evans+2007,2009）。身份：Swift/BAT 触发（trigger 362633，GCN 9905 原文 At 15:50:29 UT）；Fermi/GBM 同暴独立触发（FERMIGBRST trigger 090912660，15:50:29.103，external/fermi_gbm，该行 name 为空仅有别名）。T0（2026-12-19）：旧值 2009-09-12T15:50:29Z（bot 整秒）→新值 2009-09-12T15:50:29.864660Z，取触发仪器官方目录 external/swift_bat（BAT 362633）trigger_time（external/swift_grb 同值；GCN 9905 通告整秒一致；GBM 目录 15:50:29.103 与 BAT 差 0.76 s，互相矛盾且有 Swift 取 Swift），按契约「只差亚秒的 T0 直接改进 T0、不写 T0_offset」处置，δ=+0.864660 s；全表 time 不动、mjd:=T0_new+time 整体平移 δ；55 行 10keV X 射线行仅动 mjd、source 保持空、不改不删不参与去重，mjd=T0+time 全表自洽。定位（§3.1）：旧值 ra=188.046, dec=61.475 系 GCN 9909 BAT 地面位（1.2′, sys+stat, 90%），原 pos_error=1.8″ 却挂 GCN 9906 XRT enhanced 口径、坐标与误差不一致；现取 UKSSDC Swift-XRT GRB Catalogue 最终值 ra=188.0426, dec=61.48456（Err90=1.5″=90% 置信，external/swift_xrt_live 快照 2026-07-21，Evans+2009 在线更新版）；备查：GCN 9906 增强位 188.04297, +61.48454（1.8″, 90%）；GCN 9919 光学候选体 RA=188.0409166, Dec=+61.4845944（±0.5″，距 XRT 心 3.5″、在 1.8″ 误差圆外，作者仅称 candidate、未见变源性确认；uvot_grb 目录（Roming+2017 HLSP，POS_REF=GCN9919）同值）——均不采纳为定位。红移：无实测（xrt_live Redshift=N/A；uvot_grb Z=-1；仓内 GCN 7 篇均无 z）。sub_tag=lgrb：t90=135.516±15.673 s（Swift/BAT 目录 15-350 keV，external/swift_bat BAT 362633）→按目录 t90 判 lgrb；并列值 T90=144.0±22.6 s（GCN 9909 batgrbproduct，15-350 keV；uvot_grb T90_REF=SGA 同 144.0）、t90=150.787±2.360 s（FERMIGBRST 090912660，50-300 keV）。alias 出处（原文用名备查）：GRB 090912（GCN 9905 原文用名；external/swift_bat、external/swift_grb、external/mpe_greiner 目录 name）；GRB090912（external/uvot_grb OBJECT）；BAT 362633（external/swift_bat name_alt）；Swift 362633（external/swift_grb name_alt）；GRB090912660/bn090912660（原文用名：FERMIGBRST trigger_name，external/fermi_gbm name_alt，与 GCN 9905 BAT 触发互证为同一事件）。测光检索（2026-12-19）：仓内 gcn/archive（46,198 篇）全文按「090912/362633」检索命中 7 篇（GCN 9905/9906/9907/9908/9909/9910/9919，含光学数值 3 篇：9907/9908/9919）；external/rssgrbag（Chandra & Frail 2012）0 命中、grbsn_webtool 63 事件无本源；uvot_grb/swift_xrt_live/mpe_greiner/heasarc_grbcat 仅目录级参数无光变表；UVOTGRB HLSP（Roming+2017）noc-db 对本源 0 行（下载 FITS 实测 13,597 行无 090912）、grb-cat 汇总值 FRST_MAG=22.37±4.89（σ=0.04）/PEAK_MAG=18.04±0.28（σ=1.22，未探测级）不入库；GCN 站事件页列 7 篇与仓内 archive 一致；Swift 团队 GCN Report 251.1 全文核对（UVOT 表与 GCN 9908 同值）；arXiv API 元数据检索「GRB 090912/GRB090912」0 命中；SciX/ADS 无 token（WAF 拦截）→已登记 audit/unverified.tsv（search-limited），不据此断言无文献。本 PR：UVOT 8 行 time 由窗口起点改窗口中点、补 time_err 半窗宽、补 mag_system=Vega（GCN 9908=Report 251.1 表1）；新增 Hankasalmi 1 行（GCN 9907 上限，band=G）；R 行 time 改 GCN 9919 表值 9383.04 s（旧值 11537.0 s 留于行注）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2009",
+      "url": "https://arxiv.org/abs/0812.3662",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2007",
+      "url": "https://arxiv.org/abs/0704.0128",
+      "title": "An online repository of Swift/XRT light curves of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Poole+2008",
+      "url": "https://arxiv.org/abs/0708.2259",
+      "title": "Photometric Calibration of the Swift Ultraviolet/Optical Telescope",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://arxiv.org/abs/1701.03713",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
