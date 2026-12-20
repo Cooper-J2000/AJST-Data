@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB070509",
-  "alias": [],
-  "ra": 237.874,
-  "dec": -78.657,
-  "T0": "2007-05-09T02:48:27Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 070509",
+    "Swift 278903",
+    "BAT 278903"
+  ],
+  "ra": 237.95989,
+  "dec": -78.65188,
+  "T0": "2007-05-09T02:48:27.305440Z",
+  "T0_ref": "external/swift_bat（Swift/BAT 官方在线目录）trigger 278903 trigger_time=2007-05-09T02:48:27.305440Z；VoR Sakamoto+2008 ApJS 175,179 表1（tab1_mr.txt）=2007-05-09 02:48:27.305 互证；GCN 6394/6397 整秒 02:48:27 UT 一致",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,42 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 4.6,
-  "pos_ref": "GCN 6394",
+  "pos_error": 2.3,
+  "pos_ref": "UKSSDC Swift-XRT live catalogue enhanced position（external/swift_xrt_live 快照，Evans+2009 MNRAS 397,1177 在线更新；快照取数日期 2026-07-21）RA=237.95989 Dec=-78.65188，pos_error=2.3″（90%）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-20（Rusty-Harpoon@Zcode(A)）。① T0：旧值 2007-05-09T02:48:27Z（GCN 6394/6397 整秒）→ 触发仪器目录亚秒 2007-05-09T02:48:27.305440Z（external/swift_bat 在线目录 trigger 278903 的 trigger_time；external/swift_grb 同值；VoR Sakamoto+2008 表1 机读版 =02:48:27.305 互证），δ=+0.305440 s，亚秒差异直接改 T0、不设 T0_offset（§3.2）；bot 旧 mjd 逐行复核均=T0旧(整秒)+time 派生，全表 mjd:=T0新+time 整体平移，X 射线 keV 行 8 行只动 mjd、time/source 不动，行数行序不变。② 定位：旧值 ra=237.874 dec=-78.657 为 GCN 6397 BAT refined 位（1.7′），bot 误挂 pos_error=4.6″（实为 GCN 6394 XRT 地面位误差，与坐标不匹配）；改 Swift-XRT enhanced 位 237.95989/-78.65188、pos_error=2.3″（90% 包含半径，external/swift_xrt_live 快照=Evans+2009 在线目录，docs 原文 \"All errors in this table are given at the 90% confidence level\" → pos_error_confidence=90），旧值留此备查。enhanced 位与 GCN 6410 天体 B（15:51:50.37 -78:39:06.4，R=23.52±0.25）角距约 0.4″，但原文明确 cannot claim association、Danish 1.54m 两历元仅天体 C 边缘探测——host_galaxy 不建立（候选宿主备查）。③ sub_tag=lgrb：external/swift_bat 目录 t90=7.828±1.161 s（15-350 keV）+ VoR Sakamoto+2008 表1 T90=7.700 s + GCN 6397 T90=7.7±0.3 s，按目录 t90>2 s 判 lgrb。④ alias：「GRB 070509」←GCN 6394 原文用名；「Swift 278903」←external/swift_grb（HEASARC SwiftGRB）name_alt；「BAT 278903」←external/swift_bat name_alt。⑤ 红移：GCN 与 BAT1 目录均未报，留空。⑥ 测光检索留证（2026-12-20）：仓内 gcn/archive 全文检索「070509」命中 8 篇=GRB 相关 7 篇（6393/6394/6395/6397/6400/6404/6410；NASA GCN 站 event 页核对同为 7 篇，无遗漏）+ GCN 3000（GRB 050124 通告内数字巧合）；「278903」命中 5 篇（同前 4 篇 + GCN 37684 LVK 通告巧合）。其中 6393/6404/6410 含光学数值已入库；6395（REM）仅「2MASS 极限内无源」无具体值，不入库；6394 UVOT FC 限量被 6404 coadd 值取代；6397/6400 为 BAT/XRT 参数与位置；external/rssgrbag 0 行、external/grbsn_webtool 无该事件、mpe_greiner 仅 BAT 3′ 位；arXiv API 元数据检索「GRB 070509」0 命中；ADS/SciX 无 API 凭据（HTTP 401 实测）→ 通道受限登记 audit/unverified.tsv，不据此断言无文献；BAT1 VoR 机读表（swift.gsfc.nasa.gov/docs/swift/results/bat1_catalog/tab1_mr.txt，2026-12-20 取）仅 γ 射线参数、无光学内容。本 PR 补 GCN 6410 天体 B 行 1 行、修订光学行 13 行（ROTSE 3 + UVOT 7 + VLT 3：band G/R 归位、窗口中点、time_err、reference 规范、成协备注），X 射线行 8 行仅 mjd 平移。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
+  },
+  "articles": [
+    {
+      "name": "Sakamoto+2008",
+      "url": "https://doi.org/10.1086/523646",
+      "title": "The First Swift BAT Gamma-Ray Burst Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of gamma-ray bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Lien+2016",
+      "url": "https://doi.org/10.3847/0004-637X/829/1/7",
+      "title": "The Third Swift Burst Alert Telescope Gamma-Ray Burst Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
