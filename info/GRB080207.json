@@ -3,23 +3,25 @@
   "alias": [
     "BAT 302728"
   ],
-  "ra": 207.51258,
-  "dec": 7.50222,
-  "T0": "2008-02-07T21:30:21.442000Z",
-  "T0_ref": null,
+  "ra": 207.51241666666667,
+  "dec": 7.502055555555556,
+  "T0": "2008-02-07T21:30:21.441560Z",
+  "T0_ref": "external/swift_bat trigger_time=2008-02-07T21:30:21.441560Z（Swift/BAT 触发 302728；external/swift_grb 同值；GCN 7264 通告只给整秒 21:30:21 UT）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Konus-Wind",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 2.0858,
   "tag": [
     "grb"
   ],
-  "pos_error": 2.9,
-  "pos_ref": "GCN 7265",
-  "redshift_type": null,
-  "redshift_ref": "catalog:konus_wind",
-  "comment": "catalog-only: Konus-Wind GRB Catalog with redshifts (Tsvetkova+2017/2021)",
-  "sub_tag": [],
+  "pos_error": 0.5,
+  "pos_ref": "Svensson+2012（2012MNRAS.421...25S）§2.1.1 Chandra ACIS-S 余辉位置（J2000，误差圈 0.5″）",
+  "redshift_type": "spec",
+  "redshift_ref": "Kruhler+2012（2012ApJ...758...46K）表 1（X-shooter 宿主 [O III]/Hα 发射线，z=2.0858±0.0003）",
+  "comment": "审核链（Rusty-Harpoon@Zcode(A) 2026-12-20，PR #2193）。[身份] Swift/BAT image trigger 302728（GCN 7264 原文 trigger=302728；alias BAT 302728 ← external/swift_bat 的 name_alt，官方目录出处；external/swift_grb name_alt=Swift 302728 同证）；Konus-Wind 等待模式同时探测（Tsvetkova+2021，external/konus_wind J_ApJ_908_83_table1 recno 51）。原 bot 注记：catalog-only: Konus-Wind GRB Catalog with redshifts (Tsvetkova+2017/2021)。[T0] 2008-02-07T21:30:21.441560Z ← external/swift_bat trigger_time（external/swift_grb 同值）；旧值 2008-02-07T21:30:21.442000Z（external/konus_wind J_ApJ_908_83_table1 Time=21:30:21.442），两目录亚秒自差 0.44 ms，多仪器触发有 Swift 取 Swift（§3.2）；GCN 7264 通告只给整秒 21:30:21 UT。行级处置：全表 time 与其余列不动、mjd := 新T0+time（δ=−0.00044 s）；X 射线 137 行只动 mjd、source 恒空；行数行序不变；T0_offset 不适用（亚秒差直接改进 T0）。[定位] 旧 ra/dec=207.51258/7.50222、pos_error=2.9″（90%，GCN 7265 XRT enhanced；原值沿自 Konus 目录 _RA/_DE）→ 改用 Svensson+2012（2012MNRAS.421...25S）§2.1.1 的 Chandra ACIS-S 余辉位置 RA=13h50m02.98s Dec=+07°30′07.4″（J2000）=207.51241667/7.50205556，误差圈 0.5″（原文 '0.5 arcsec error circle'，未标注置信水平，pos_error_confidence 留空）；该位置为爆发后 8 d 的 Chandra 余辉探测（计数率与 XRT 衰减外推 1σ 自洽，为余辉本体而非宿主），Chandra 帧经 6 颗 X 射线-光学对应体与 VLT/FORS2 天测量拟合（定位精度 0.45″，§2.2）。备查：UKSSDC XRT live（external/swift_xrt_live 快照 2026-07-21）207.51233/7.50213、1.4″(90%)；Hunt+2011 引 Evans+2010 精化位 13:50:02.97/+07:30:07.8（0.67″）；Rossi+2012 表 1 位 13:50:02.93/+07:30:07.9（1.4″）——均与本 Chandra 位一致。[触发仪器] Konus-Wind → Swift/BAT（GCN 7264：'the Swift Burst Alert Telescope (BAT) triggered and located GRB 080207 (trigger=302728)'；Konus-Wind 为等待模式联测，非触发仪器）。[红移] z=2.0858 不变；redshift_type=spec；redshift_ref 改为 Kruhler+2012（2012ApJ...758...46K）表 1：X-shooter 宿主 [O III]/Hα 发射线 z=2.0858±0.0003（external/swift_grb redshift_ref=2012ApJ...758...46K 同证）；external/konus_wind 目录 z 同为 2.0858（Tsvetkova+2021）。[分类] sub_tag=lgrb：t90=292.46±7.99 s（external/swift_bat 目录，15–350 keV），按目录 t90 判 lgrb；旁证：GCN 7277 BAT refined T90=340±20 s、external/swift_grb t90=290 s (15–150 keV)、external/konus_wind T100=343.112 s。[测光检索（2026-12-20）] 仓内 gcn/archive 全文检索 '080207/302728' 命中 17 篇，其中本暴 15 篇（7264/7265/7266/7267/7268/7269/7270/7272/7273/7276/7277/7279/7291/7293/7333；另 24680/24693 为同名误报 MASTER OT J080207.73+352847.7，排除），其中 11 篇含光学/NIR 上限（7264/7267/7268/7269/7270/7273/7276/7279/7291/7293/7333，即 lc 34 行的全部出处）；external/rssgrbag（Chandra & Frail 2012 射电光变）无 080207 记录；external/grbsn_webtool 无 080207 事件目录。文献：Svensson+2012、Kruhler+2012、Hunt+2011、Rossi+2012 四篇已下载逐值核对（本暴为 dark burst，光学/NIR 余辉从未被探测到，文献只给上限与宿主测光，无新增余辉测光表；宿主测光已录 host_galaxy，不入 lc）；ADS/SciX 无 API 凭据，通道受限已登记 audit/unverified.tsv（search-limited，不据此下「无文献/无测光」结论）。本 PR 新增 1 行（GCN 7291 NOT R~23.5，旧导入漏收）；既有 33 行光学/NIR 上限逐行对 GCN 原文重锚：窗口起点→中点、time_err=半窗宽/半曝光/来源精度，uvw1 行旧导入起点 5123 s 为笔误（GCN 7268 原文 Tstart=5143）；X 射线 137 行（UKSSDC Burst Analyser，band=10keV）不审核，仅随 T0 平移 mjd、source 恒空。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
@@ -62,7 +64,12 @@
         "v": 0.115
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [
     {
