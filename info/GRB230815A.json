@@ -1,28 +1,41 @@
 {
   "transient_id": "GRB230815A",
-  "alias": [],
-  "ra": 12.314789,
+  "alias": [
+    "GRB 230815A",
+    "BAT 1185505",
+    "GRB230815451"
+  ],
+  "ra": 184.721833,
   "dec": -58.052625,
-  "T0": "2023-08-15T10:49:54Z",
-  "T0_ref": null,
+  "T0": "2023-08-15T10:49:55.945980Z",
+  "T0_ref": "external/swift_bat（Swift/BAT 官方目录快照）trigger 1185505 trigger_time=2023-08-15T10:49:55.945980Z；GCN 34434 通告整秒 10:49:55 UT 与目录整秒一致，亚秒按触发仪器目录值照录（§3.2/d8da5ea6 口径）；GBM 目录 10:49:54.662Z 互证（差 1.28 s，多仪器矛盾取 Swift）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 0.3,
+  "pos_ref": "GCN 34467（VLT/HAWK-I 光学/NIR 对应体，0.3″）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-20，PR #2154）。定位：main 原 ra=12.314789 为十进制小时（单位错误，≠契约十进制度），值本身即 GCN 34467 VLT/HAWK-I 光学对应体 RA 12h18m53.24s 的小时形；现改写为十进制度 ra=184.721833、dec=-58.052625（=GCN 34467 原文 12:18:53.24, -58:03:09.45），pos_error=0.3″，为光学/NIR 对应体天体测量位，按 §3.1 优先于 XRT enhanced 位；pos_error_confidence 留空（GCN 34467 原文「uncertainty of 0.3\"」未标置信水平）。备查并列：XRT enhanced 位 RA=184.72225, Dec=-58.05290（2.2″ radius, 90%，GCN 34437，Bot 原值即光学位故未换锚）；ATCA 射电位 12:18:53.2, -58:03:09.0 ±0.3″（GCN 34518）与光学位一致。T0：bot 原值 2023-08-15T10:49:54Z（t0_basis=meta_trigger）为整秒、T0_ref 空，与 Swift 触发整秒 10:49:55（GCN 34434）差 1 s，疑取 Fermi GBM 通告 10:49:54.66 UT（GCN 34440）截整；现照录触发仪器官方目录亚秒值 2023-08-15T10:49:55.945980Z（external/swift_bat trigger 1185505），δ=+1.945980 s；Fermi GBM 目录 trigger_time=2023-08-15T10:49:54.662Z（external/fermi_gbm，bn230815451）备查；两仪器亚秒矛盾取 Swift（§3.2）；X 射线行 0 行，全表 time/mjd 已按新 T0 重算（mjd=T0+time 逐行断言）。分类：tag=grb；sub_tag=lgrb——研究文章分类 Leung+2026「likely a standard long–soft GRB with a collapsar origin」；目录 t90=17.00±7.62 s（15-350 keV，Swift/BAT 目录）；另有 GBM 目录 t90=5.18±0.86 s（50-300 keV），均 >2 s，判 lgrb。alias 证据串：「GRB 230815A」← GCN 34434 原文用名（subject 及正文）；「BAT 1185505」← external/swift_bat name_alt；「GRB230815451」← external/fermi_gbm name_alt（同目录另有 GRB 230815.451/bn230815451 形）。红移：无测定（Leung+2026：无 host 探测、高消光 prevents a redshift determination），保持 null。其他：E(B-V)=0.73、A_V=2.3（Schlegel+1998 图，Leung+2026 §1）；光变数据源为 GCN 34439/34441/34446/34452/34467/34518 与 Leung+2026（VoR ApJL 997 L1 表1/表2，机器读表已下载核对）；同历元 GCN 初值与 VoR 终值版本链见各行 comment；GRB 230815B（GCN 34447/34448/34454）为另一事件，未混入。检索留证见 PR 正文（仓内 GCN 全文库 15 篇全读；arXiv 全文检索仅命中 Leung+2026 一篇；ADS/SciX API 无凭据，已登记 audit/unverified.tsv search-limited）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog",
+    "t0_note": "T0=external/swift_bat trigger 1185505 目录亚秒值；旧值 2023-08-15T10:49:54Z（meta_trigger，整秒）见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [
     {
