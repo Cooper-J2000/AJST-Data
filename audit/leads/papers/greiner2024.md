@@ -298,3 +298,23 @@ GRB070621, GRB080130, GRB080319B, GRB080405, GRB080414, GRB080723A, GRB080802, G
   （起点锚 0719-23:04:27 UT）；Swift/BAT 触发 05:53:55.2 UT（GCN 16606），
   亚秒值 05:53:55.204500 照录 external/swift_bat 目录（trigger 605612），
   本源 65 行 mjd 已按新 T0 重算（time 不动）。
+## C. GRB080523 采纳入库记录（来自 #2092，2026-12-19）
+- helper: Rusty-Harpoon@Zcode(A)
+- 来源通道：CDS J/A+A/691/A158 **tablea2** 机读表（vizier.cfa.harvard.edu 镜像 2026-12-19 实取，
+  recno 9 行）＋ arXiv:2410.14441v1 印刷版表 2 + 正文 §4.2.3。strasbourg 主站
+  （vizier.cds.unistra.fr / cdsarc.cds.unistra.fr）当日在本端持续 404/JS 壳，CFA 镜像可达——
+  接手者取该目录时优先试 CFA 镜像。
+- 首夜 7 行（表 2/tablea2 recno 9）：mid 12.10 h、ETime 40/40 min、g'23.89±0.29、r'23.41±0.12、
+  i'22.90±0.22、z'22.58±0.27、J>20.60、H>19.90、K>19.10（AB 未消光改正）——**CDS 机读表与本卡
+  §A LaTeX 行、§B 行三方逐值一致**，已按 §3.3 入库（lc/GRB080523.csv 新增 7 行，time=12.10 h、
+  time_err=半曝 1200 s、mag_system=AB、Gext_corr=n、g/r/i/z 用 SDSS g/r/i/z 键、J/H/K 用 J/H/K 键）。
+- **第二历元 2014-11-19（表外增量，本 PR 新发现）**：正文 §4.2.3 原文——宿主候选 g'24.02±0.29、
+  r'24.69±0.30（Table 3 列 new host detections，正文 'might be the host'）；上限 i'>23.8、z'>23.4、
+  J>20.5、H>19.9、K>18.8（3σ）。CDS tablea2 **无此历元行**（仅 recno 9 首夜一行），数值仅见于
+  arXiv v1 正文 → 已按日期锚（2014-11-19.0 UT，不确定 ~1 d，GRB980329A 先例）入库 7 行，登记
+  audit/unverified.tsv（substituted，substitute 覆盖此 7 行）。
+- 独立复证（#2092，2026-12-19）：Roming+2017 HLSP noc-db（MAST，13,597 行/201 源，MD5 与仓内
+  external/uvot_grb README 一致）实查**无 GRB080523 行**；UVOT 上限 9 行（GCN 7769）、ATCA
+  4.8 GHz 上限 1 行（GCN 8491，原值 −0.069±0.172 mJy 1σ 改记 3σ=0.516 mJy）同 PR 入库。
+- 本表 PDF 版式提取共 122 行（#2092 独立解析），较 §A e-print 口径 123 行少 1——差 1 行未定位
+  （pdftotext 版式噪声），以 CDS tablea2 / LaTeX 为准；不影响 080523 行。
