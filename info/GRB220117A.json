@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB220117A",
-  "alias": [],
-  "ra": 91.579167,
-  "dec": -28.416667,
-  "T0": "2022-01-17T16:18:51Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 220117A",
+    "BAT 1093592"
+  ],
+  "ra": 91.5725375,
+  "dec": -28.4377167,
+  "T0": "2022-01-17T16:18:51.546080Z",
+  "T0_ref": "external/swift_bat trigger_time=2022-01-17T16:18:51.546080Z（Swift/BAT trigger #1093592；GCN 31466 整秒 16:18:51 UT、GCN 31487 给 16:18:51.5、GCN 31511 给 16:18:51.546，三值一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,11 +15,11 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 2.3,
-  "pos_ref": "GCN 31472",
-  "redshift_type": null,
+  "pos_error": 0.2,
+  "pos_ref": "GCN 31480",
+  "redshift_type": "spec",
   "redshift_ref": "GCN 31480",
-  "comment": null,
+  "comment": "身份核验：Swift/BAT 触发 GRB 220117A（trigger #1093592，GCN 31466）；alias「GRB 220117A」为 GCN 通告与 GCN 站事件页原文用名、「BAT 1093592」为 external/swift_bat 官方目录 name_alt。同日 Swift 另触发 GRB 220117B（#1093611，RA 191.95、Dec -28.74）与 GRB 220117C（Fermi/GBM 664087560，RA 286.46、Dec +16.79），坐标均与本源无关，混淆已排除。\n定位（2026-12-20 改）：原 ra=91.579167、dec=-28.416667 系 MPE Greiner 目录粗定位残留（06h06m19s -28d25m、误差 3' 级，external/mpe_greiner；原 pos_ref=GCN 31472 与该值不符——GCN 31472 XRT 增强位实为 91.57218、-28.43765、2.3\"、90% 置信，留作备查）。现取 GCN 31480 VLT/X-shooter acquisition camera 光学对应体天体测量位 RA=06:06:17.409、Dec=-28:26:15.78（J2000、0.2\" error，换算 91.5725375、-28.4377167）；与 XRT 增强位相距 1.16\"，一致。GCN 31480 未标注置信水平，pos_error_confidence 留空。PanSTARRS 档案源（GCN 31467：06:06:17.32、-28:26:13.07，g~21.51、r~21.05、i~20.99、z~21.02）距对应体 2.95\"、距 XRT 增强位 2.47\"，GCN 31467 称「unclear if related」、GCN 31480 称对应体不见于 PanSTARRS 档案像——候选宿主证据不足，不建立 host_galaxy。\nT0（2026-12-20 改）：按触发仪器目录 external/swift_bat 的 trigger_time=2022-01-17T16:18:51.546080Z 直接取亚秒（旧值整秒 2022-01-17T16:18:51Z，δ=+0.546080 s，全表 time 不动、mjd:=新 T0+time）；GCN 31466 整秒 16:18:51 UT、GCN 31487 给 16:18:51.5、GCN 31511 给 T0(BAT)=16:18:51.546 UT，三值一致。\n分类：lgrb——BAT 精析 T90=49.81±2.37 s（15-350 keV，GCN 31485）；external/swift_bat 目录 t90=50.56±2.881 s（按目录 t90 判 lgrb）；Konus-Wind 亦称 long GRB（GCN 31511）。GCN 31522 原文笔误称「the short GRB 220117A」，不采。红移 z=4.961（spec：VLT/X-shooter Ly-alpha 阻尼谷+Si II 1260，GCN 31480；Zhao+2023 沿用）。同量并列：Eiso=(1.56±0.11)e53 erg（1-10^4 keV，Fermi GBM 亚阈值，GCN 31487）；Eiso=(1.26±0.31)e53 erg（15-1500 keV，Konus-Wind，GCN 31511）。Zhao+2023 原文笔误：其 §2 称 BAT 触发于「23:58:21 UT on 2022 January 17」，与其引用的 GCN 31466 矛盾，不采。\n测光检索留证（2026-12-20）：仓内 gcn/archive 46,198 篇全文检索「220117」命中 26 篇（本源 14 篇逐篇实读：31466/31467/31470/31472/31477/31480/31481/31482/31485/31487/31488/31511/31520/31522；另 12 篇属同日 B/C 源），触发号 1093592 复检仅 4 篇无新增；external/rssgrbag、grbsn_webtool、uvot_grb 均无本源记录。ADS/SciX API 无凭据（HTTP 401，通道受限已在 audit/unverified.tsv 登记 * 行），经 arXiv API 与 Web 检索补查：本源专文仅 Zhao+2023（RAA 23,115014，X 射线再增亮模型研究，无光学测光表）；Dainotti+2024（MNRAS 533,4023）经其官方机读库 grbLC（SLAC-Gamma-Rays/grbLC@color-evolution 分支，mag_files/220117A_mag.txt 27 行）逐值核对、与通告原文一致；未发现其他含本源测光的文献。本 PR 新增 0 行：44 行中 17 行确证为同测量的通告/转引重复置 discard=y，保留 27 行（全部有明确时间锚点的测光/上限均已入库）；GCN 31467 的 SkyMapper r~19.0、z~19.0 上限无时间锚不入库；GCN 31466 初报 UVOT FC「typical 3-sigma ~19.6 mag」为样板句非实测限，不入库（同曝光终值 GCN 31482 white_FC >20.5 已入库）。",
   "sub_tag": [
     "lgrb"
   ],
@@ -47,15 +50,27 @@
         "v": 8.48179835598054
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution},\n       journal = {Monthly Notices of the Royal Astronomical Society},\n       year = {2024},\n       volume = {533},\n       pages = {4023-4043},\n       doi = {10.1093/mnras/stae1484},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D/abstract},\n}",
       "name": "Dainotti+2024",
-      "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution",
+      "url": "https://doi.org/10.1093/mnras/stae1484"
+    },
+    {
+      "bibtex": "@ARTICLE{2023RAA....23.115014Z,\n       author = {Li-Tao Zhao},\n       title = {Study on the X-Ray Re-brightening Signature of GRB 220117A},\n       journal = {Research in Astronomy and Astrophysics},\n       year = {2023},\n       volume = {23},\n       eid = {115014},\n       pages = {115014},\n       doi = {10.1088/1674-4527/acf6f6},\n}",
+      "name": "Zhao+2023",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Study on the X-Ray Re-brightening Signature of GRB 220117A",
+      "url": "https://doi.org/10.1088/1674-4527/acf6f6"
     }
   ],
   "host_galaxy": null
