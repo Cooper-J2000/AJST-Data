@@ -1,6 +1,12 @@
 {
   "transient_id": "GRB231129C",
-  "alias": [],
+  "alias": [
+    "GRB 231129C",
+    "GRB231129799",
+    "bn231129799",
+    "GRB 231129.799",
+    "GRB231129.80"
+  ],
   "ra": 11.1769,
   "dec": -81.9936,
   "T0": "2023-11-29T19:10:18.115000Z",
@@ -8,15 +14,15 @@
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
-  "redshift": null,
+  "redshift": 0.5,
   "tag": [
     "grb"
   ],
   "pos_error": 9.5,
   "pos_ref": "GCN 35251",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": "数据审核（fsy 2026-10-28）。T0 改锚：原 bot 2023-11-29T19:10:15Z 取自 Swift/BAT-GUANO burst time 19:10:15.02 UTC（GCN 35242——GUANO 响应 Fermi 通告保存数据拟合的爆发时刻，非触发时刻），但触发仪器为 Fermi/GBM——GBM 触发 19:10:18.115 UTC（trigger 722977823/231129799；GCN 35217 MET 722977823.114938/19:10:18 UT、GCN 35221 19:10:18.11 UT、external/fermi_gbm 快照 .115 自洽），MASTER-SAAO 光学检测 19:11:48 UT 即 trigger 后 90 s（GCN 35240）独立互证，改 T0=2023-11-29T19:10:18.115Z。GUANO 时刻与 GBM 触发差 −3.10 s（待决①：GUANO burst-fit 时间是否记 T0_offset，本审暂 null 留 comment）。原 bot extra_data：t0_note=「t0 为 meta trigger-time（真实触发时刻）」、t0_basis=「meta_trigger」（bot 失真，改写留档）。定位更正：原 bot ra=11.91/dec=−81.636 为 GBM 目录位且 pos_error 缺失；改用 GCN 35251 Swift-XRT afterglow RA=11.1769 Dec=−81.9936（00:44:42.45 −81:59:37.0），9.5″ radius 90% conf，pos_error_confidence=90。更精确定位：GCN 35240 MASTER OT 位 00:44:37.97 −81:59:48.75 ±4″（与 XRT 位相距 ~15″，原文称位于 XRT 误差框内并示衰减）——是否改锚待维护者裁定（待决②）。分类：t90=5.82414±0.09051 s（50-300 keV，Fermi GBM 目录 external/fermi_gbm 快照）按目录 t90 判 lgrb；GCN 35217 'likely LONG GRB'、GCN 35221 'about 15 seconds，likely long' 一致。测光检索（2026-10-28）：GCN 站源名检索命中 23 篇（35217/35221/35222/35223/35225/35226/35227/35228/35229/35230/35231/35234/35235/35236/35238/35240/35242/35244/35249/35251/35256/35288/35311），其中光学测光仅 4 篇：35226 iTelescope 检测（AT2023yph，Ic≈18 @02:27 UT）被 35229 撤回——实为高自行恒星（Gaia DR3 4631003097698452224）非本源对应体，bot lc 唯一行即此撤回假候选，按撤回处置 discard=1 留档且 AT2023yph 不作 alias；35240 MASTER-SAAO 检测 m_OT~17.6（未滤光）@T+90 s 新增 1 行；35249 PROMPT-7 两条 Open 滤光 5-sigma 限量新增 2 行（一条针对 MAXI/GSC X 射线区域、一条针对 MASTER OT/XRT 候选体）；其余 35222 BALROG/35242 BAT-GUANO/35311 IPN 为定位、35223 MAXI/35234/35251 XRT 为 X 射线、35225 Tiled Swift 为规划、35227/35238/35244/35228/35230/35231/35235/35236/35256/35288 为伽马检测，均无光学测光。仓内 external 快照 grep：external/fermi_gbm 有本源目录行（t90/t50/fluence 引用如上）；external/swift_bat 快照的 GRB 231129A（trigger 1199764，05:05:59 UT）为同日另一爆发非本源；external/heasarc_grbcat、external/rssgrbag、external/grbsn_webtool 无记录。文献：Chen+2024（ApJ 972 132，热辐射主导，bot 已挂 articles，核对属实）。原文注记：GCN 35240 未给曝光时长与误差、星等系统未声明；GCN 35249 标定到 g 波段参考星（隐含 AB 但未声明系统）→ mag_system 留空。审核 fsy 2026-10-28",
+  "redshift_type": "est",
+  "redshift_ref": "Chen+2024（DOI 10.3847/1538-4357/ad5f93）由 Ep,z-Eiso（Amati）关系估计 z≈0.5，非实测（SCHEMA est 类）；Du+2026（DOI 10.3847/1538-4357/aeaf57）沿用同值",
+  "comment": "数据审核（fsy 2026-10-28）。T0 改锚：原 bot 2023-11-29T19:10:15Z 取自 Swift/BAT-GUANO burst time 19:10:15.02 UTC（GCN 35242——GUANO 响应 Fermi 通告保存数据拟合的爆发时刻，非触发时刻），但触发仪器为 Fermi/GBM——GBM 触发 19:10:18.115 UTC（trigger 722977823/231129799；GCN 35217 MET 722977823.114938/19:10:18 UT、GCN 35221 19:10:18.11 UT、external/fermi_gbm 快照 .115 自洽），MASTER-SAAO 光学检测 19:11:48 UT 即 trigger 后 90 s（GCN 35240）独立互证，改 T0=2023-11-29T19:10:18.115Z。GUANO 时刻与 GBM 触发差 −3.10 s（待决①：GUANO burst-fit 时间是否记 T0_offset，本审暂 null 留 comment）。原 bot extra_data：t0_note=「t0 为 meta trigger-time（真实触发时刻）」、t0_basis=「meta_trigger」（bot 失真，改写留档）。定位更正：原 bot ra=11.91/dec=−81.636 为 GBM 目录位且 pos_error 缺失；改用 GCN 35251 Swift-XRT afterglow RA=11.1769 Dec=−81.9936（00:44:42.45 −81:59:37.0），9.5″ radius 90% conf，pos_error_confidence=90。更精确定位：GCN 35240 MASTER OT 位 00:44:37.97 −81:59:48.75 ±4″（与 XRT 位相距 ~15″，原文称位于 XRT 误差框内并示衰减）——是否改锚待维护者裁定（待决②）。分类：t90=5.82414±0.09051 s（50-300 keV，Fermi GBM 目录 external/fermi_gbm 快照）按目录 t90 判 lgrb；GCN 35217 'likely LONG GRB'、GCN 35221 'about 15 seconds，likely long' 一致。测光检索（2026-10-28）：GCN 站源名检索命中 23 篇（35217/35221/35222/35223/35225/35226/35227/35228/35229/35230/35231/35234/35235/35236/35238/35240/35242/35244/35249/35251/35256/35288/35311），其中光学测光仅 4 篇：35226 iTelescope 检测（AT2023yph，Ic≈18 @02:27 UT）被 35229 撤回——实为高自行恒星（Gaia DR3 4631003097698452224）非本源对应体，bot lc 唯一行即此撤回假候选，按撤回处置 discard=1 留档且 AT2023yph 不作 alias；35240 MASTER-SAAO 检测 m_OT~17.6（未滤光）@T+90 s 新增 1 行；35249 PROMPT-7 两条 Open 滤光 5-sigma 限量新增 2 行（一条针对 MAXI/GSC X 射线区域、一条针对 MASTER OT/XRT 候选体）；其余 35222 BALROG/35242 BAT-GUANO/35311 IPN 为定位、35223 MAXI/35234/35251 XRT 为 X 射线、35225 Tiled Swift 为规划、35227/35238/35244/35228/35230/35231/35235/35236/35256/35288 为伽马检测，均无光学测光。仓内 external 快照 grep：external/fermi_gbm 有本源目录行（t90/t50/fluence 引用如上）；external/swift_bat 快照的 GRB 231129A（trigger 1199764，05:05:59 UT）为同日另一爆发非本源；external/heasarc_grbcat、external/rssgrbag、external/grbsn_webtool 无记录。文献：Chen+2024（ApJ 972 132，热辐射主导，bot 已挂 articles，核对属实）。原文注记：GCN 35240 未给曝光时长与误差、星等系统未声明；GCN 35249 标定到 g 波段参考星（隐含 AB 但未声明系统）→ mag_system 留空。审核 fsy 2026-10-28复核（Rusty-Harpoon@Zcode(A) 2026-12-19）。T0 复核不改：逐值对表 external/fermi_gbm 原始 tdat 行（trigger_name=bn231129799）trigger_time=MJD 60277.798820775 即 2023-11-29T19:10:18.115 UTC 与现值一致；GCN 35217 MET 722977823.114938 按 MET 纪元换算需扣 5 闰秒（Issue #67 家族口径）后为 19:10:18.114938，与目录值 0.115 s 自洽。T0_offset 维持 null、fsy 待决①结案：GUANO burst-fit 19:10:15.02（GCN 35242）及 CALET 19:10:15.03（GCN 35228）/Konus-Wind 19:10:16.319（GCN 35256）/Glowbug 19:10:16.184（GCN 35235）为各仪自设触发/拟合零点口径差，触发仪器 GBM 自身光变「single pulse starting from about T0+0 s」（GCN 35227）未见触发时刻与真实爆发时点存在 >1 s 偏移。定位维持 GCN 35251 XRT 位（fsy 待决②维持开放）：MASTER OT 位 ±4″ 为 GCN 级定位非文献天体测量位（优先级 §3.1 低於 XRT 增强位），且与 XRT 位相距 15.1″（联合口径约 1.5σ）；GCN 35249 另注 XRT 误差圈对齐 Gaia 4630203649665987840（m_G=19.96 暗红星）——均不支持改锚。红移：Chen+2024（ApJ 972 132）明言「the redshift of this GRB was not measured」，按 Ep,z-Eiso（Amati）关系估计 z≈0.5（1σ 轨迹判据）、Du+2026（ApJ 1011 139）沿用同值——按 SCHEMA §2 est 类录入 redshift=0.5（非实测无误差），est 用例扩围待维护者确认（待决④）。分类维持 lgrb：GBM 目录 t90=5.82414±0.0905097 s（50-300 keV）与 GCN 35217/35221 likely long、Chen+2024 重算 T90=6.83 s（NaI 50-300 keV）一致。alias 补 5 项：GRB 231129C（GCN 35217/35221 等通告主题行原文用名）；GRB231129799、bn231129799、GRB 231129.799（external/fermi_gbm 目录 name_alt）；GRB231129.80（GCN 35216 原文用名「Fermi GRB231129.80」即 MASTER DB 命名）；AT2023yph 维持不作 alias（GCN 35229 撤回）。lc：GCN 35216 MASTER 限量表 13 行经视场几何核验仅 3 行 P/ 通道（Tmid-T0=604/696/775 s、帧中心距 XRT/OT 位 0.26-0.28 deg < MASTER II 单管工作视场 2.1×2.1 deg 半宽 1.05 deg，Lipunov+2011；GCN 17838「FOV=2x2 square degrees in parallel mode」、GCN 21687 「8 square degrees」）含源位 → 补录 3 行上限（band=G、upperlimit=y、time_err=半曝光 30 s）；其余 C 行×6（帧中心距 2.25 deg）与 P\\ 行×4（2.49 deg）不含源位、不约束本源故未入库（待决⑤）；35240 检出行 time=90.0 照录原文自述并加视场几何复核注（检出帧不可锁定，待决③）；fsy 既有 PROMPT×2/iTelescope 撤回行逐值核对无误未动（35249 表第二行 Date Time 笔误 00:53 UT 实为 2023-12-01 01:56 UT、按正文取值已在 fsy 行注内）。测光检索（2026-12-19）：仓内 gcn/archive 全文检索命中 24 篇（35216/35217/35221/35222/35223/35225/35226/35227/35228/35229/35230/35231/35234/35235/35236/35238/35240/35242/35244/35249/35251/35256/35288/35311）逐篇实读——光学测光仅 35216（13 行限量表）/35226+35229（撤回）/35240（检出）/35249（2 行限量），余 19 篇为伽马/X 射线检测与定位无光学测光；external/rssgrbag、grbsn_webtool、uvot_grb、heasarc_grbcat、konus_wind、fermi_lat 均无本源记录；external/swift_xrt_live 有本源行（RA/Dec N/A、NH_gal=9.69e-2、Ave_NH_PC=3.71e-6、Gamma_PC=1.7、obs/unabs_flux_PC=1.09/1.25e-12 erg/cm2/s——X 射线时均谱参数、非光学测光不构成 lc 增量，同 GRB231129A「swiftgrbba 含 X 射线 Burst Analyser 数据」处置先例）（fermi_gbm 目录行、swiftgrbba BA 行、mpe_greiner 定位行仅作身份/T0 互证）；OpenAlex 检索「231129C」命中 5 条——Chen+2024/Du+2026/Gan+2026 三篇研究论文 VoR PDF 已实读（IOP gold OA）：Chen+2024 无光学测光（伽马谱分析）、Du+2026 8 暴 prompt 时变谱无测光（样本全在库内）、Gan+2026 为余辉模型拟合（测光转引文献且仅图无数表）、PRD 111 063040 与 2026 学位论文未涉及测光；本审新增 3 行（35216 P/ 上限）。ADS/SciX API 无 token（api.adsabs.harvard.edu 实测 HTTP 401）→ audit/unverified.tsv 留 search-limited 行；检索结论不依赖单一通道。多目标文献：Du+2026（8 暴全在库内）、Gan+2026（080916C/090902B/090510/130603B）均无测光表/口径增量 → 仅建 audit/leads/papers/du2026.md 与 gan2026.md 文献级索引卡、不开源级卡（fraija2026 先例口径）。审核 Rusty-Harpoon@Zcode(A) 2026-12-19",
   "sub_tag": [
     "lgrb"
   ],
@@ -26,7 +32,12 @@
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "trigger",
-    "t0_note": "T0=Fermi/GBM 触发时刻 2023-11-29T19:10:18.115 UTC（trigger 722977823/231129799；GCN 35217/35221 + GBM 目录快照互证）；原 bot 值 2023-11-29T19:10:15Z 为 Swift/BAT-GUANO burst time 19:10:15.02（GCN 35242）而非 GBM 触发"
+    "t0_note": "T0=Fermi/GBM 触发时刻 2023-11-29T19:10:18.115 UTC（trigger 722977823/231129799；GCN 35217/35221 + GBM 目录快照互证）；原 bot 值 2023-11-29T19:10:15Z 为 Swift/BAT-GUANO burst time 19:10:15.02（GCN 35242）而非 GBM 触发",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
   "articles": [
     {
@@ -35,6 +46,13 @@
       "source": "bot",
       "title": "GRB 231129C: Another Thermal Emission Dominated Gamma-Ray Burst",
       "url": "https://ui.adsabs.harvard.edu/abs/2024ApJ...972..132C"
+    },
+    {
+      "name": "Du+2026",
+      "url": "https://doi.org/10.3847/1538-4357/aeaf57",
+      "title": "Eight Gamma-Ray Bursts Observed with the Fermi Gamma-Ray Burst Monitor: Significant Quasi-thermal Components and Conditional Jet Constraints",
+      "bibtex": "@ARTICLE{2026ApJ...1011..139D,\n       author = {{Du}, Zilong and {Peng}, Zhao-Yang and {Chen}, Jia-Ming and {Yin}, Yue and {Li}, Ting},\n        title = \"Eight Gamma-Ray Bursts Observed with the Fermi Gamma-Ray Burst Monitor: Significant Quasi-thermal Components and Conditional Jet Constraints\",\n      journal = {\\\\apj},\n         year = 2026,\n        month = oct,\n       volume = {1011},\n       number = {1},\n        pages = {139},\n          doi = {10.3847/1538-4357/aeaf57},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
