@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB140909A",
-  "alias": [],
-  "ra": 193.638,
-  "dec": 63.494,
+  "alias": [
+    "GRB 140909A",
+    "BAT 612132"
+  ],
+  "ra": 193.61156,
+  "dec": 63.51677,
   "T0": "2014-09-09T06:56:51Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 16808（触发仪器官方通告）：两个连续 64 s 图像自 2014-09-09 06:56:51 UT 起检测到源，即触发时刻，精度 1 s；swiftgrbba 快照 trigger_time=2014-09-09T06:56:51.000Z（MJD 56909.2894791667）同整秒；swift_bat 快照该触发无 trigger_time（summary_general_info：N/A，\"No event data. Burst found in scaled map.\"，按《数据审核提示词》§3.2 目录快照无该触发时取①级通告原值）；Swift grb_table 页（2026-12-20 取）同值 06:56:51；来源仅给整秒，不自行补亚秒",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +19,17 @@
   "pos_ref": "GCN 16811",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。审核（Rusty-Harpoon@Zcode(A)，2026-12-20）。①身份：Swift/BAT 地面检测暴（image trigger，BAT trigger 612132，Swift target 00020417），通告集 16808/16811/16812/16816 全部核对；gcn/archive 46198 篇全文检索「140909A」命中 4 文件（即此 4 篇通告，无其他团队后续通告；grep「140909」多命中的 25912 系 KAIT 引力波跟进星表伪命中）；swift_bat 快照列为 no-event-data（GRBlist_no_evt_data.txt：GRB140909A 612132），burst_durations 表 T90=N/A。②定位错配修正：原 ra/dec=193.638、63.494 为 BAT on-board 值（GCN 16808），与 pos_error=7.2″/pos_ref=GCN 16811 混串（GCN 16811 原文：enhanced 位距 BAT 位 92″）；改按 GCN 16811 XRT enhanced RA,Dec=193.61156、+63.51677 ±7.2″（radius，90% confidence，故 pos_error_confidence=90）。并列备查：swiftgrbba 快照 xrt 193.61158、63.51678 ±7.2″；swift_xrt_live 快照（2026-07-21）与 UKSSDC xrt_positions 页（2026-12-20 取）现值 193.6107、63.51624 ±11.2″（90%）——各值均在误差圈内一致。无文献光学/NIR 对应体（GCN 16812 UVOT 未探测），按《数据审核提示词》§3.1 取②级 XRT enhanced 位。③T0：唯一标准 T0=2014-09-09T06:56:51Z，互证见 T0_ref；来源仅给整秒，不自行补亚秒；无 T0_offset 依据。T0 未变，全表 time/mjd 未动（X 射线 2 行 band=10keV 未审未动；mjd−(T0+time) 程序核验差 0.0000 s）。④分类：无 t90 数据（BAT 目录 N/A、无事件数据；GCN 仅称 image trigger、无可见光变）→ sub_tag 留空待有数据。⑤红移：无任何红移记录（swift_xrt_live 快照 Redshift 列 N/A，通告与文献检索均无）。⑥alias：「GRB 140909A」GCN 16808 subject 原文用名；「BAT 612132」swift_bat 目录 name_alt（官方目录名）。⑦测光检索留证（2026-12-20）：仓内 gcn/archive 46198 篇全文 grep「140909A」命中 4 文件（=本暴通告 4 篇，见①；grep「140909」另命中的 25912 系 KAIT 引力波跟进星表伪命中），逐篇核对：GCN 16812 UVOT white >22.0（3σ，T_start=44028 s–T_stop=56310 s、Exp=3213 s）为唯一可用光学数据，按 §3.8 窗口中点口径补 1 行；GCN 16811/16816 XRT 计数率属 X 射线（不在审核范围）不入库；external/rssgrbag（Chandra & Frail 2012）与 grbsn_webtool 均无该源；uvot_grb 快照（626 源）无该源；mpe_greiner/swiftgrbba/swift_xrt_live/heasarc_grbcat 快照仅目录参数。外部检索：OpenAlex 命中 5 条（4 条本暴 GCN 记录 + 1 条期刊论文 「Searching for Gamma-Ray Bursts Associated with the Second CHIME/FRB Catalog」 doi:10.3847/1538-4357/ae84c9——已开正文页核对其表 1 仅列本暴坐标 193.6116、63.5168 ±0.12′ 作成协搜索输入，无本源测光，故不采用亦不入 articles）；arXiv API 0 命中；Crossref 书目检索无本暴专文；ADS/SciX 无 token（实测 HTTP 401）已在 audit/unverified.tsv 登记 search-limited，不作「无文献」结论；SIMBAD/CDS 当日通道不可达（sim-id 多次尝试均 HTTP 404）。本次 lc 补 1 行（UVOT white 上限），X 射线 2 行未动，info 改 ra/dec/pos_error_confidence/T0_ref/alias/comment/extra_data.audit。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
