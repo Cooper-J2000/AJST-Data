@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB100302A",
-  "alias": [],
-  "ra": 195.345833,
-  "dec": 74.583333,
-  "T0": "2010-03-02T19:53:06Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 100302A",
+    "BAT 414592"
+  ],
+  "ra": 195.51524,
+  "dec": 74.58959,
+  "T0": "2010-03-02T19:53:06.4221Z",
+  "T0_ref": "GCN 10458（Swift/BAT trigger 414592：At 19:53:06 UT the Swift BAT triggered，整秒）；亚秒按触发仪器目录取值：external/swift_bat trigger_time=2010-03-02T19:53:06.422100Z，external/swift_grb 同值互证；δ=+0.4221 s，全表 mjd 已按新 T0 重算",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,16 +15,16 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 180.0,
-  "pos_ref": "GCN 10458",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 1.9,
+  "pos_ref": "GCN 10460",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 10466",
+  "comment": "审核 2026-12-18，Rusty-Harpoon@Zcode(A)，PR #1964。T0：原 2010-03-02T19:53:06Z（GCN 10458 整秒触发时刻，trigger 414592）为 Swift/BAT 触发；通告只给整秒，按维护者裁定取触发仪器目录亚秒值改进 T0：external/swift_bat trigger_time=2010-03-02T19:53:06.422100Z（external/swift_grb 同值互证，uvot_grb TRIGTIME MET 289252386 取整同秒）；δ=+0.4221 s，全表 mjd := 新 T0 + time 整体平移（X 射线 168 行只动 mjd，time/source/comment 不动）；bot ETL 时标家族排查：T0 与同日他源触发不吻合、非别名日分数直译（秒值 71586.4221 非任何 .ddd×86400），通过；T0_offset 无 >1 s 证据，不写。定位：原 ra=195.345833, dec=74.583333（BAT onboard 位 3′，GCN 10458/MPE 口径，bot 由 dec 74.581 取整到 +74°35′00″）升级为 §3.1 优先级② Swift-XRT enhanced 位 RA,Dec=195.51524, +74.58959（1.9″，radius 90% confidence，GCN 10460）；备查：GCN 10458 prompt XRT 195.5146, 74.5895（2.3″ 90%）、BAT refined 195.504, +74.568（1.7′ 90%，GCN 10462）、swift_bat 目录 195.4752, 74.56929；未检索到已发表文献给出对应体天体测量位（Tanvir+2019 仅给 NHI/z），故未升①。红移：z=4.813 为 Chornock+2010（GCN 10466）GMOS 吸收线（N V/Si II/Si II*/C II）mean redshift，redshift_type=spec；备查 swift_grb 目录 redshift_type=S、ref=2010GCN.10466....1C 同值；Tanvir+2019（MNRAS 483, 5380）附录 A20 同 z=4.813、logN(HI)=20.50±0.30（宿主 Lyα 佐证，未确立宿主星系坐标，host_galaxy 保持 null）。sub_tag=lgrb：external/swift_bat 目录 t90=17.948±1.644 s（15-350 keV，按目录 t90 判 lgrb）；GCN 10462 原文 T90=17.9±1.7 s 同值互证；params.t90_obs 为目录快照派生（只读保留）。alias：GRB 100302A（GCN 10458 subject 原文用名；GCN 10461 subject 笔误作 GRB 1000302A 备查）；BAT 414592（external/swift_bat name_alt 官方目录名）。银消口径备查：E(B-V)=0.02（GCN 10458/10468 原文 not corrected），本源全部测光行 Gext_corr=n 均有原文依据；UVOT 星等系统：GCN 10468 原文 UVOT photometric system（Poole+2008）=Vega，而 Dainotti+2024 目录 BurstAnalyser 来源的 136 行星等值经 UKSSDC BA 官方产品逐点核对为 AB 口径（-2.5lg(Fν/3631 Jy) 与 qdp 通量逐行吻合 ≤0.03 mag），已按实际数值改 mag_system=AB（AGENTS 2026-12-06 规则 11 家族）并清空派生消光列待维护者重算。lc 逐行核对（327 行→330 行；X 射线 10keV 168 行未动、仅随 T0 平移 mjd）：GCN 10468 八窗口（white_FC/white/v/b/u/w1/m2/w2）原 bot 记 T_start，改窗口中点+半宽并补漏收的 white>21.24、v>18.82 两行；GCN 10458 white FC 初报 ~19.6 被 GCN 10468 white_FC >21.06 同测精化取代，discard=y 留链；GCN 10463 MASTER 单帧 139→154 s（中点）、coadd 2092.5→2505 s（原文 end UT 21:14:17，Dainotti 直译行标 4046 有误）；GCN 10464 Crni Vrh 单帧限锚首帧中点 224 s、coadd 补 time_err=600；GCN 10459 DAO 行 upperlimit n→y（原文 We do not detect）、补 time_err=2240、telescope/instrument 溯源修正；GCN 10469 Ondrejov 行补窗口中点 21414 s，Dainotti 转写行 discard=y；GCN 10465 Gemini i′ 行改曝光中点 49524 s，Dainotti 转写行 discard=y；GCN 10480 Lulin 7 行补 time_err=半曝、LOAO i>20.8 上限补录 1 行；GCN 10461（Lulin 初报 R~21/I~19.9）为 GCN 10480 精化值的同测初报，不入库。测光检索（2026-12-18）：仓内 gcn/archive 全文检索 100302/1000302/414592 命中本源 13 篇（10458–10469、10480，逐篇实读）；external/rssgrbag 0 行、grbsn_webtool 无此源；UKSSDC Burst Analyser 官方产品 UVOT qdp 8 文件实取逐点核对；ADS/SciX 无凭据 HTTP 401（search-limited），回退 OpenAlex/Crossref/arXiv/WebSearch：命中研究文献 Tanvir+2019（已用）与 Dainotti+2024（VoR MNRAS 533, 4023，OUP 403 反爬未通读，已登记 audit/unverified.tsv，其 BA 行值改以更上游一手 BA 产品核对）；结论：无其他可用光学测光表，本 PR 补 3 行（BA 136 行经官方产品核对原库转录完整，未增删）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -47,15 +50,27 @@
         "v": 3.0875623602270776
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An optical gamma-ray burst catalogue with measured redshift – I. Data release of 535 gamma-ray bursts and colour evolution},\n       journal = {Monthly Notices of the Royal Astronomical Society},\n       year = {2024},\n       volume = {533},\n       pages = {4023-4043},\n       doi = {10.1093/mnras/stae1484},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D/abstract},\n}",
       "name": "Dainotti+2024",
-      "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "An optical gamma-ray burst catalogue with measured redshift – I. Data release of 535 gamma-ray bursts and colour evolution",
+      "url": "https://doi.org/10.1093/mnras/stae1484"
+    },
+    {
+      "bibtex": "@ARTICLE{2019MNRAS.483.5380T,\n       author = {N. R. Tanvir and J. P. U. Fynbo and A. de Ugarte Postigo and J. Japelj and P. Jakobsson and others},\n       title = {The fraction of ionizing radiation from massive stars that escapes to the intergalactic medium},\n       journal = {Monthly Notices of the Royal Astronomical Society},\n       year = {2019},\n       volume = {483},\n       pages = {5380-5408},\n       doi = {10.1093/mnras/sty3460},\n       eprint = {1805.07318},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019MNRAS.483.5380T/abstract},\n}",
+      "name": "Tanvir+2019",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The fraction of ionizing radiation from massive stars that escapes to the intergalactic medium",
+      "url": "https://doi.org/10.1093/mnras/sty3460"
     }
   ],
   "host_galaxy": null
