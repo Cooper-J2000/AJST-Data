@@ -7,8 +7,8 @@
   ],
   "ra": 25.481458,
   "dec": -3.289611,
-  "T0": "2022-07-24T14:21:50Z",
-  "T0_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）Discovery date（发现时刻）",
+  "T0": "2022-07-24T14:21:50.400Z",
+  "T0_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）目录行 Discovery date=2022-07-24 14:21:50.400；同值见 TNS 发现证书 AT 报告 #153015（ATLAS_Bot1，2022TNSTR.2086....1T）与 TNS 对象页 Discovery Date",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": null,
@@ -17,17 +17,22 @@
     "tde"
   ],
   "pos_error": null,
-  "pos_ref": "TDECat（Langis+2026）坐标（J2000）",
-  "redshift_type": "value",
-  "redshift_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）",
-  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；仅基础元数据，光变待补",
+  "pos_ref": "TDECat（Langis+2026）目录行坐标＝TNS 系统坐标（AT 报告 #154371 GaiaAlerts 2022-08-07 更新）01:41:55.550 −03:17:22.60（25.481458 −3.289611，J2000）",
+  "redshift_type": "spec",
+  "redshift_ref": "TNS 分类报告 #13507（ZTF_Bot1：Y. Yao, W. Meynardie, M. Chu, C. Fremling，Caltech/ZTF，2022-10-04，2022TNSCR.2892....1Y）z=0.095（P200/DBSP 光谱 ID 13580，2022-09-25）；TDECat（Langis+2026）目录行同值",
+  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；仅基础元数据，光变待补。2026-12-20 Rusty-Harpoon@Zcode(A) 完成单源审核（PR #2160）并补光变 4803 行。\n\n【身份核验（2026-12-20，TNS 对象页＋TDECat 目录行＋ALeRCE/IceCube 样本互证一致）】ra/dec 25.481458/−3.289611＝TDECat 目录行 01:41:55.550 −03:17:22.60＝TNS 系统坐标（2022-08-07 按 AT 报告 #154371 GaiaAlerts 更新；此前 2022-07-28 按 #153331 ZTF 为 01:41:55.553 −03:17:22.68、初值 #153015 ATLAS 01:41:55.544 −03:17:22.36）。三别名均有出处：「ATLAS22wax」＝TNS AT 报告 #153015（ATLAS_Bot1，2022TNSTR.2086....1T）Internal name 原文用名＋TDECat Discovery internal name 列（发现 cyan-ATLAS 18.677）；「Gaia22dgl」＝TNS AT 报告 #154371（Gaia_Bot1）Internal name 原文用名＋TDECat Gaia alert name 列（原文 remarks「1.5 mag brightening in galaxy WISEA J014155.56-031722.7」）；「ZTF22aavvqyh」＝TNS AT 报告 #153331（ALeRCE）Internal name 原文用名＋TDECat ZTF name 列；IceCube TDE 样本表（arXiv:2609.00657）行「AT2022pna/ZTF22aavvqyh Non-jetted 25.48 −3.29 59784 0.095」互证一致。Trigger_Instrument 留空（TDE 无高能触发；发现设备 ATLAS）。\n\n【T0 口径】TDE 按现行口径取发现时刻：TDECat 目录行 Discovery date=2022-07-24 14:21:50.400＝TNS 对象页 Discovery Date 与发现证书 #153015 同值（ATLAS 首探测，cyan-ATLAS 18.677；发现前 28.2 h orange 限 18.97）；原库建源时截断了来源已给的毫秒精度（.400），本审核按 SCHEMA「T0 只写来源给到的精度」补足（先例 AT2022bdw PR #1122 同做法）；T0_offset 不用（发现时刻为约定锚点、非设备自动触发）。注意 ZTF 有更早探测（2022-07-24 11:18:45.996，g 18.47，AT 报告 #153331），TNS/TDECat 发现口径取 ATLAS 报告（先提交方），lc 各行按各自来源时刻入库、未随 ZTF 首探测改锚。\n\n【红移】z=0.095：TDECat 目录行＝TNS 对象页＝TNS 分类报告 #13507（ZTF_Bot1，2022-10-04，P200/DBSP 光谱 ID 13580 2022-09-25，2022TNSCR.2892....1Y）→ redshift_type 由 value 改判 spec。TDECat spectral_classes.csv：AT2022pna=TDE-H+He（出处 this paper）；tags.json 无 TDE 子类受控词，sub_tag 留空待决（先例 #888/#890/#1113/#1122 同判）。\n\n【光变入库（2026-12-20，共 4803 行）】①TDECat 官方补充仓库 target_AT2022pna_photometry.csv（GitHub API git/blobs base64 完整重取，git blob sha1=3c226cdec86fb2aac70dd71f8141b714f819c99f 校验一致，5416 数据行）同值去重后入库 4707 行：709 组同历元同值多误差实现按 §3.4 保留 1 行（行 comment 注明）；CRTS 57297.41584 一历元 2 非同值行（20.59±0.39 与 18.52±0.14，值差 2.07 mag）并存待决。②UVOT 机读表 AT2022pna_uvot_lightcurve.csv（sha1=039bf0c65980dc2fd8ceb6917f6e56eb85d7a72c）12 行（2024-02/03 两历元×6 波段；Gext_corr=y、Vega；magerr=0 的 3 行误差列留空、仍按探测处理——先例 AT2023kvy/AT2024as 同判，AT2021jjm 曾按上限处理，全库口径不一已列 PR 待决）。③TNS 对象页 phot 8 行（含 3 行 [Last non detection] 上限；其中 ZTF 4 行与 ALeRCE 同曝光同值互证、ATLAS 2 行与 TDECat 编译同历元矛盾〔294195 限 18.97 vs 编译探测 17.802；294196 发现值 18.677 vs 编译 17.909，Δ0.77 mag〕已如实并存待决）。④ALeRCE API（api.alerce.online/ztf/v1/objects/ZTF22aavvqyh/lightcurve，2026-12-20 实取）det 50＋non-det 26 行（差分 magpsf/diffmaglim 口径，与 TDECat 总流量口径并存互注）。段位约定（审核自行约定，行 comment 注明）：MJD<59780 耀发前档案段（宿主基线）；59780–60000 2022 爆发段（耀发起降；上升起点取 07-23 前后基线缺口、下降止于 MJD 59995.95 之后约 4 个月的观测间隙）；MJD>60000 耀发后缓慢衰减尾段。\n\n【星等系统与口径】CSV 数值为各巡天原生星等系统（Langis+2026 §3.1 原文：ZTF 按 g−r=0 校准 AB；ATLAS、iPTF、Pan-STARRS、ASAS-SN g=AB；CRTS、ASAS-SN V、Swift、NEOWISE=Vega；Gaia 内部定标非 AB 非 Vega→mag_system 留空；SDSS 原生 AB）：论文分析口径全文统一转 AB 但 CSV 值未转（AT2024pvu 审核确证；本源 NEOWISE W1≈15.0–15.7 为 Vega 原生值域、AB 将 +2.7 mag 同证）；巡天编译与 UVOT 均为总流量含宿（§3.3 UVOT 段原文 not host subtracted）；CRTS(CL) 无滤光片宽口径→band=G。\n\n【Gext_corr】逐行明确：TDECat 编译巡天行/ALeRCE/TNS 行=n（全文检索 Langis+2026 §3：论文对巡天编译行无银消光改正声明，§3.3 银消光改正句限定 UVOT 段）；UVOT 12 行=y（§3.3 原文 All magnitudes were corrected for Galactic extinction using reddening estimates from Schlafly & Finkbeiner (2011) and the extinction model from Fitzpatrick & Massa (2007).——已引于行 comment 留证）。\n\n【测光检索（2026-12-20）】仓内 gcn/archive 46198 篇全文（AT2022pna/ATLAS22wax/Gaia22dgl/ZTF22aavvqyh 均 0 命中；TDE 无高能触发、无 GCN 通告）、external/rssgrbag 射电余辉 74 源无记录、external/grbsn_webtool 63 事件集无记录、external/uvot_grb 626 源无该源；arXiv API abs 检索 4 别名 0 命中；Web 检索命中 3 篇 2026 样本论文（arXiv:2609.00657 IceCube TDE 样本表、2602.12970 宿主环境表、2601.14483 光学光变 M_BH 推断表）逐篇打开核对，均只列目录/导出参数、无逐源测光表；TNS 对象页 phot 8 行、ALeRCE API 76 行已全量入库 → 共补 4803 行。ADS/SciX 无 API token（HTTP 401），通道级受限已登记 audit/unverified.tsv，未据此下「无文献」结论。\n\n【Gaia Alerts 上游】gsaweb.ast.cam.ac.uk 整站本机不可达（2026-12-20 curl 45 s 超时×2、浏览器 goto 32 s 超时），GSA(G) 103 行按 TDECat 编译值入库、上游 untrusted 过滤列未能执行，已登记 audit/unverified.tsv（substituted）。\n\n【X 射线】TDECat 官方补充仓库 AT2022pna_xray_lightcurve.csv 含 2 行 Swift/XRT 观测（MJD 60460.98/60465.79，src_flux≈1e-13 erg/cm²/s 量级；sha1=ab2274f022239bbba16f7e26c1488c08d9c117af）——X 射线数据不在审核范围，未入库，仅此备注。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "discovery_filter": "cyan-ATLAS",
     "discovery_mag": "18.677",
-    "ingest_source": "scix_tdecat_20261104"
+    "ingest_source": "scix_tdecat_20261104",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [
     {
@@ -37,5 +42,10 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2026A&A...707A.171L"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "ra": 25.48151,
+    "dec": -3.28964,
+    "comment": "宿主＝WISEA J014155.56-031722.7（TDECat 目录 Host name 列）＝SDSS J014155.56-031722.6（TNS AT 报告 #153331 Host name）；NED 同名对象 type=G、J2000 25.48151 −3.28964（2026-12-20 检索），距瞬变位置约 0.2″（核瞬变）；宿主独立红移 NED 未载，目录行 Redshift 0.095 即瞬变分类光谱值；宿主测光未单独发表，档案段测光为宿主+核总流量口径（见 lc 行 comment）；arXiv:2602.12970 样本表宿主 log(M⋆/M⊙)=9.88±0.10（z=0.095）供参考",
+    "source": "TDECat（Langis+2026）目录行 Host name＋TNS AT 报告 #154371/#153331 Host name＋NED（2026-12-20 检索）"
+  }
 }
