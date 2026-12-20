@@ -1,28 +1,43 @@
 {
   "transient_id": "GRB201017A",
-  "alias": [],
-  "ra": 36.6186,
-  "dec": 66.6787,
-  "T0": "2020-10-17T09:46:32Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 201017A",
+    "BAT 1000613",
+    "GRB201017407",
+    "bn201017407",
+    "GRB 201017.407"
+  ],
+  "ra": 36.62108,
+  "dec": 66.67859,
+  "T0": "2020-10-17T09:46:31.267800Z",
+  "T0_ref": "Swift/BAT 官方目录快照 external/swift_bat（trigger 1000613）trigger_time=2020-10-17T09:46:31.267800Z；GCN 28666 整秒 09:46:31 UT 互证；Fermi/GBM 目录（external/fermi_gbm bn201017407）09:46:32.630Z 与之矛盾、有 Swift 取 Swift（§3.2/§3.8）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 2.4,
-  "pos_ref": "GCN 28666",
+  "pos_ref": "Swift-XRT catalogue（external/swift_xrt_live 快照 2026-07-21；Evans et al. 2009 MNRAS 397 1177 在线版 https://www.swift.ac.uk/xrt_live_cat/）；中间值 GCN 28671（36.62010,+66.67877，2.6″ 90%）与初值 GCN 28666 （36.6186,66.6787，2.4″ 90%）备查",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核 2026-12-19 Rusty-Harpoon@Zcode(A)（claim PR #2119）。身份：Swift/BAT 触发（trigger 1000613，GCN 28666）＋Fermi/GBM 触发（trigger 624620797／bn201017407，GCN 28665/28675）确为同一事件，无重名混淆。T0：bot 原值 2020-10-17T09:46:32Z（整秒、t0_basis=meta_trigger）→ 触发仪器官方目录亚秒值 2020-10-17T09:46:31.267800Z（external/swift_bat 快照 trigger 1000613 的 trigger_time；GCN 28666 整秒 09:46:31 UT 互证）；δ=T0_new−T0_old=−0.7322 s，全表 11 行按文献绝对时刻锚重推 time（含 bot 起点口径→中点修正）并 mjd:=T0+time（7 位小数），行数 9→11、行序按 time 升序（时间口径修正明细见各行 comment）。多仪器对表：Fermi/GBM 官方目录（external/fermi_gbm，bn201017407）trigger_time=2020-10-17T09:46:32.630Z（GCN 28675 同值），与 BAT 目录矛盾，按「有 Swift 以 Swift 为准」取 BAT（§3.2/§3.8）。bot 原注 t0_basis=「meta_trigger」／t0_note=「t0 为 meta trigger-time（真实触发时刻）」已按 §3.10 改写，原值留此备查。定位：bot 原值 ra,dec=36.6186,66.6787（GCN 28666 XRT enhanced，2.4″ 90%）→ GCN 28671 enhanced 位 36.62010,+66.67877（2.6″ 90%）→ 采用 UKSSDC Swift-XRT catalogue 最终值（external/swift_xrt_live 快照 2026-07-21，Evans+2009 在线版）36.62108,66.67859、2.4″、90% 包含半径；无已发表文献光学对应体坐标，XRT enhanced 位为最高可得级（§3.1）。GCN 28679 报边缘光学候选 02:26:28.31 +66:40:44.74（±0.5″／坐标），距采用 XRT 位约 4.8″（XRT 90% 半径外），且 SAO RAS（GCN 28692）／MASTER（GCN 28667）／iTelescope（GCN 28693）／Xinglong TNT（GCN 28672）均未在 XRT 圈内探测到对应体 → 仅记录不采信、不建 host_galaxy。分类：tag=grb；sub_tag=lgrb——T90=22.08±6.25 s（15-350 keV，GCN 28682 BAT refined；external/swift_bat 目录 t90=22.08±6.252424 s）按目录 t90 判；GBM 目录 t90=8.96±3.43 s（50-300 keV，external/fermi_gbm）；GCN 28665 原文 likely LONG GRB 同向。redshift=null（无任何测量；GCN 28678 XRT 掉本征 N_H=1.6e22 cm^-2 不作红移推断）。alias：GRB 201017A（GCN 28666 原文用名）；BAT 1000613（external/swift_bat name_alt）；GRB201017407／bn201017407／GRB 201017.407 为 Fermi GBM 官方目录原文用名（external/fermi_gbm name_alt；GCN 28665 原文 trigger 624620797.629664 / 201017407）。测光检索（2026-12-19）：仓内 gcn/archive 全文检索「201017A／1000613／624620797」共命中 13 篇（GCN 28665-28693 系列）逐篇精读，其中 8 篇含光学数值/上限；external/rssgrbag、external/grbsn_webtool 无该源；external/swiftgrbba／swift_xrt_live／mpe_greiner 仅目录参数；arXiv API 元数据检索「GRB 201017A」0 命中；Web 检索 2 轮无专文（仅 GCN 与 MPE 暴页）；ADS/SciX API 无凭据（api.adsabs.harvard.edu 401、api.scixplorer.org 人机验证页）已登记 audit/unverified.tsv（search-limited，不据此断言无文献）；TNS 不适用（无 AT 号）。本 PR 补入 2 行（MASTER-Tunka GCN 28667、iTelescope T5 GCN 28693），其余 9 行全部按中点口径与 T0 平移重算（9→11 行；本源无 X 射线行）。Gext_corr：GCN 28666 原文声明未做银消改正（E(B-V)=1.20）→ UVOT 行 n 留证；其余行全文检索无改正声明 → n（检索依据写入 PR 说明）。articles=[]：本源无研究文献实际用于取值（仅有 GCN 通告与官方目录），通告出处见各行 reference/comment。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "Swift/BAT 触发时刻：GCN 28666 整秒 09:46:31 UT＋触发仪器官方目录快照 external/swift_bat（trigger 1000613）亚秒 trigger_time=2020-10-17T09:46:31.267800Z；原值 meta_trigger 已废、见 comment",
+    "t0_note": "T0 为 Swift/BAT 触发时刻（GCN 28666＋external/swift_bat 目录亚秒）；原值「t0 为 meta trigger-time（真实触发时刻）」已废、留 comment 备查",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
   "articles": [],
   "host_galaxy": null
