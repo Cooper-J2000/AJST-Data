@@ -1,28 +1,38 @@
 {
   "transient_id": "GRB210217A",
-  "alias": [],
-  "ra": 97.58305,
-  "dec": 68.72516,
-  "T0": "2021-02-17T23:25:42Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 210217A",
+    "BAT 1033264"
+  ],
+  "ra": 97.58507,
+  "dec": 68.72536,
+  "T0": "2021-02-17T23:25:42.306620Z",
+  "T0_ref": "GCN 29521（Swift/BAT trigger 1033264：2021-02-17T23:25:42 UT）；external/swiftgrbba 目录 trigger_time=2021-02-17T23:25:42.000Z 整秒互证；亚秒按 §3.2 默认动作直接改进 T0：触发仪器官方目录 external/swift_bat trigger_time=2021-02-17T23:25:42.306620Z（不写 T0_offset）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
-  "redshift": null,
-  "tag": [],
+  "Trigger_Instrument": "Swift/BAT",
+  "redshift": 0.55,
+  "tag": [
+    "grb"
+  ],
   "pos_error": 1.9,
   "pos_ref": "GCN 29525",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "redshift_type": "phot",
+  "redshift_ref": "Dimple+2022（JApA 43:39，DOI 10.1007/s12036-022-09822-x）§4.1：联合 XRT/UVOT SED 拟合测光红移（100–200 s）",
+  "comment": "2026-12-19 审核（Rusty-Harpoon@Zcode(A)、PR #2039、基线 695c68a2）。【T0】旧 bot 值 2021-02-17T23:25:42Z（GCN 29521 整秒）。触发仪器 Swift/BAT（trigger 1033264）；external/swift_bat 目录 trigger_time=2021-02-17T23:25:42.306620Z，按 §3.2 亚秒规则直接改进 T0（δ=+0.306620 s、不写 T0_offset），lc 全表 mjd 按新 T0 重算（time 同步改正曝光中点口径、见各行 comment）；lc 无 X 射线（keV）行。external/swiftgrbba trigger_time=2021-02-17T23:25:42.000Z 整秒互证。extra_data 原 t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」系 bot 未核实标记（Issue #68），已按实证改写（原值留本段）。【定位】旧值 ra=97.58305、dec=68.72516 系 GCN 29521 UVOT FC 快查位（90% 0.63″）——bot 坐标用 UVOT 位而 pos_error/pos_ref 用 GCN 29525、字段错配；现按 §3.1 优先级②取 Swift-XRT enhanced（GCN 29525：RA 97.58507、Dec +68.72536、1.9″ radius、90% confidence，XRT-UVOT 对齐 USNO-B1，自动化产品）；已发表文献无 OT 天体测量位（Dimple+2022 未给坐标）；GCN 29555 UVOT 精化位 97.58291/+68.72517（0.46″、90% 统计误差、未含 WCS 系统差）留备查。【分类】tag=grb 确凿（BAT 触发+多台光学余辉确认）。sub_tag 留空待决：T90(15-350 keV)=4.22±1.15 s（GCN 29534）/4.0±1.41 s（external/swift_bat 目录）/3.76±0.26 s（Dimple+2022 重测）；Fermi-GBM 亚阈值 T100=1.024 s（GCN 29536）；谱滞后 186(+68/−65) ms、HR(25-50/15-25 fluence 比)=1.40（Dimple+2022 表 1）；Dimple+2022 结论=ambiguous burst（T90-HR/T90-Ep/T90-t_mvts 三法判短概率 98.2%/96%/28%、Amati 平面居长短边界）；Curtin+2024 按 GBM 1.024 s 归入 SGRB 样本——研究文章间与目录间冲突，按 §3.9 留空。【红移】z=0.55(+0.90/−0.40)：Dimple+2022 §4.1 由 ~100-200 s 联合 XRT/UVOT SED 拟合（MW 消光律、谱指数 1.85±0.13、银河前景 E(B-V)=0.0847 固定）得测光红移、非宿主实测。【物理量备查】E_gamma,iso=(2.61±1.4)×10^51 erg（15-150 keV、按测光红移、Dimple+2022 表 1）；fluence=6.7±0.39×10^-7 erg/cm2（15-150 keV、Dimple+2022）与 GCN 29534 的 6.8±0.7×10^-7 及 swift_bat 目录 6.305×10^-7 并列；Ep=230 keV（Fermi-GBM targeted search Band 函数、GCN 29536）；t_mvts=0.512 s（15-350 keV、Dimple+2022）；XRT 衰减 α=0.79±0.05（GCN 29538）。【alias】「GRB 210217A」←GCN 29521 原文用名（eventId 空格形、仓内 Swift 源惯例）；「BAT 1033264」←external/swift_bat name_alt（trigger 号）。【检索留证（2026-12-19）】仓内 gcn/archive 全文检索「210217A」命中 12 篇（29521/29523/29525/29533/29534/29535/29536/29538/29539/29555/29577/29591，逐篇通读，其中 8 篇含光学数值）、触发号「1033264」3 篇（无新增）；external/rssgrbag 0 命中、external/grbsn_webtool 无 2021-02 事件；OpenAlex 检索「GRB 210217A」命中 11 条：研究论文仅 Dimple+2022（JApA 43:39 VoR 已核、表 3 全表 11 行逐条对账）与 Curtin+2024（ApJ 972:125 VoR 已核、表 3 该行 CHIME 上限、附录表 5/6 为样本级范围值无逐源行）；其余为 GCN 索引与仅提及文献（JATIS 2023 ADFOSC 仪器文、BSRL 2024 高红移短暴样本、JHEA 2024 LISA 文，均无新测光）。本 PR 补 5 行：UVOT u（GCN 29555+VoR）、UVOT white 晚期点（VoR 独有）、KAIT coadd（GCN 29533）、AZT-33IK 两晚合并 UL（GCN 29577）、CHIME/FRB 600MHz 上限（Curtin+2024 线索卡采纳）；GCN 29536/29538 无光学测光；VoR 表 3 的 r 行（18.60±0.20@0.0012 d）误标 Liverpool/Shrestha、实为 NEXT 值（详见 lc 行 comment）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "external/swift_bat trigger_time（GCN 29521 整秒互证）",
+    "t0_note": "T0 已实核为 Swift/BAT 触发时刻：external/swift_bat trigger_time=2021-02-17T23:25:42.306620Z（trigger 1033264）；原 bot 标记 t0_basis=meta_trigger 已按实证改写（原值留 info comment）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
   "articles": [
     {
@@ -31,6 +41,13 @@
       "source": "bot",
       "title": "GRB 210217A: a short or a long GRB?",
       "url": "https://ui.adsabs.harvard.edu/abs/2022JApA...43...39D"
+    },
+    {
+      "bibtex": "@ARTICLE{2024ApJ...972..125C,\n       author = {{Curtin}, Alice P. and {Sirota}, Sloane and {Kaspi}, Victoria M. and {Tendulkar}, Shriharsh P. and {Bhardwaj}, Mohit and {Cook}, Amanda M. and {Fong}, Wen-Fai and {Gaensler}, B.~M. and {Main}, Robert A. and {Masui}, Kiyoshi W. and {Michilli}, Daniele and {Pandhi}, Ayush and {Pearlman}, Aaron B. and {Scholz}, Paul and {Shin}, Kaitlyn and others},\n        title = \"{Constraining Near-simultaneous Radio Emission from Short Gamma-Ray Bursts Using CHIME/FRB}\",\n      journal = {The Astrophysical Journal},\n         year = 2024,\n        month = sep,\n       volume = {972},\n       number = {1},\n          eid = {125},\n        pages = {125},\n          doi = {10.3847/1538-4357/ad5c65},\narchivePrefix = {arXiv},\n       eprint = {2404.09242}\n}",
+      "name": "Curtin+2024",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Constraining Near-simultaneous Radio Emission from Short Gamma-Ray Bursts Using CHIME/FRB",
+      "url": "https://doi.org/10.3847/1538-4357/ad5c65"
     }
   ],
   "host_galaxy": null
