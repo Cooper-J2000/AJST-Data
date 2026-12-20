@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB060312",
-  "alias": [],
-  "ra": 45.78,
-  "dec": 12.827,
-  "T0": "2006-03-12T01:36:13Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 060312",
+    "GRB060312",
+    "BAT 201391",
+    "Swift 201391"
+  ],
+  "ra": 45.77466,
+  "dec": 12.83356,
+  "T0": "2006-03-12T01:36:12.758340Z",
+  "T0_ref": "Swift/BAT 触发时刻：GCN 4859（At 01:36:12 UT, trigger=201391）；亚秒取触发仪器官方目录 external/swift_bat 的 trigger_time=2006-03-12T01:36:12.758340Z（HEASARC swift_grb 快照同值互证），按 §3.2「只差亚秒直接改进 T0」处理、不写 T0_offset",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +17,48 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 180.0,
-  "pos_ref": "GCN 4859",
+  "pos_error": 3.3,
+  "pos_ref": "swift_xrt_live（UKSSDC Swift-XRT GRB Catalogue，Evans+2009 MNRAS 397,1177；external/swift_xrt_live 快照 2026-07-21）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。审核 2026-12-18，Rusty-Harpoon@Zcode(A)，PR #1968。T0：原 2006-03-12T01:36:13Z 为整秒（bot 取自 external/swiftgrbba 快照 trigger_time=2006-03-12T01:36:13.000Z），改为触发仪器官方目录亚秒值 2006-03-12T01:36:12.758340Z（external/swift_bat，Lien+2016 第三版 BAT 目录在线版；HEASARC swift_grb 快照同值互证；GCN 4859 通告 At 01:36:12 UT, trigger=201391 互证），δ=T0_new−T0_old=−0.241660 s；全表 time 不动、mjd:=新T0+time；X 射线 keV 行只动 mjd、source 恒空；bot ETL 时标家族排查通过（swift_bat 目录 2006-03-12 当日仅此一触发，无同日他事件错锚）。定位：原 ra=45.78, dec=12.827（pos_error=180″、pos_ref=GCN 4859）与 external/swiftgrbba（HEASARC BA 汇编表）快照位一致（bot 导入；180″=GCN 4859 BAT 船上位 3′ 口径，坐标与 pos_ref 口径混挂备查），现按 §3.1 优先级②取 UKSSDC XRT enhanced 位 ra=45.77466, dec=12.83356（pos_error=3.3″；该目录明示全部误差为 90% 置信，故 pos_error_confidence=90）；备查：GCN 4862 XRT 精化位 45.7755/12.834306（3.7″, 90%）、GCN 4859 XRT 初位 45.775417/12.834444（5.0″, 90%）、external/uvot_grb（Roming+2017 HLSP）Butler 位 45.774666/12.833889（2.0″）、GCN 4864 BAT 地面位 45.777/12.825（0.9′, 90%）、GCN 4859 BAT 船上位 45.768/12.820（3′, 90%）。红移：无（无光学余辉探测与宿主认证；external/uvot_grb Z=-1.0 缺失，不建 host_galaxy）。sub_tag=lgrb：external/swift_bat 目录 t90=44.656±3.234 s（15-350 keV，按目录 t90 判 lgrb）；并列 GCN 4864 T90=43±3 s（15-350 keV）、external/swift_grb t90=42.26 s（15-150 keV）。alias 出处：GRB 060312（GCN 4859 原文用名）、GRB060312（GCN 4865 原文用名）、BAT 201391（external/swift_bat name_alt）、Swift 201391（external/swift_grb name_alt）。BAT 量值备查（GCN 4864，90% c.l.）：fluence 1.8±0.1e-6 erg/cm2（15-150 keV）、1-s 峰光子流 1.5±0.1 ph/cm2/s（T+5.63 s）、Epeak=62.8±21.5 keV；XRT NH=2.3±0.3e21 cm-2（GCN 4862）。测光检索留证（2026-12-18，R1 复查修复后）：仓内 gcn/archive 全文命中 5 篇（GCN 4859/4860/4862/4864/4865）均已通读；external/rssgrbag（Radio-Selected GRB Afterglow Catalog，HEASARC 表 304 源×74 列，一审误记「74 源」实为列数）、external/grbsn_webtool（63 事件）无该源/事件；SciX API（api.scixplorer.org/v1，token 认证）字段限定全文检索（full:）实际执行：full:\"GRB 060312\" 命中 10 条=4 GCN（4859/4860/4862/4864）+6 研究论文、full:\"GRB060312\" 命中 1 条（GCN 4865，两查询合计 5 GCN+6 论文）、full:\"201391\" 命中 78 条、GRB 相关 0；6 论文逐篇 arXiv OA 实读：仅 Yost+2007（ApJ 669,1107，The Dark Side of ROTSE-III Prompt GRB Observations）含本源逐源光学测光表（Table 1 无滤光单帧 5 帧、历元锚 burst onset 01:36:12.8 UT、USNOB1.0 统一再定标 R 当量、明示未做银消改正），已补第 2-5 帧 4 行；首帧同帧分歧（论文 >14.1 vs GCN 4860 >14.6，定标零点不同）按「已发表>通告」裁决双向留证：GCN 4860 首帧行保原值原 reference、论文值入其 comment、不另入重复论文行；其余 5 篇（Margutti+2013 X 射线光变统计样本、Sonbas+2013 X 射线最小时标表、Jia+2016 X 射线耀发表、Zhao+2019 XRT/BAT 样本参数表、Xin+2026 X 射线拟合样本表）均无本源逐源测光表（X 射线量按范围排除不入库）；arXiv API 题录检索命中 0 条；TNS 不适用（2006 年 Swift GRB，非 AT/SN/CV 类）。新增 8 行光学上限：ROTSE-IIIb 3 行（GCN 4860）+ UVOT V 1 行（GCN 4865）+ Yost+2007 Table 1 第 2-5 帧 4 行（窗口中点 29.9/36.9/44.0/51.2 s、半跨 2.5 s、限值 14.1/14.2/14.3/14.3 mag）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20077530",
+      "title": "An online repository of Swift/XRT light curves of gamma-ray bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Lien+2016",
+      "url": "https://arxiv.org/abs/1606.01956",
+      "title": "The Third Swift Burst Alert Telescope Gamma-Ray Burst Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Yost+2007",
+      "url": "https://doi.org/10.1086/521668",
+      "title": "The Dark Side of ROTSE-III Prompt GRB Observations",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
