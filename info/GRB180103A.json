@@ -1,28 +1,40 @@
 {
   "transient_id": "GRB180103A",
-  "alias": [],
-  "ra": 159.6016,
+  "alias": [
+    "GRB 180103A",
+    "BAT 803066"
+  ],
+  "ra": 159.60155,
   "dec": -53.556,
-  "T0": "2018-01-03T01:08:30Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/XRT",
+  "T0": "2018-01-03T01:08:29.322Z",
+  "T0_ref": "external/swift_bat 目录 trigger 803066 trigger_time=20180103T01:08:29.322Z（name=GRB 180103A/name_alt=BAT 803066）；GCN 22305 通告只给整秒 01:08:30 UT，差 0.678 s，按触发仪器目录亚秒值改 T0",
+  "T0_offset": -6.4,
+  "T0_offset_ref": "GCN 22314（Konus-Wind）：光变起于 ~T0_KW-19.5 s，T0_KW=4122.424 s UT=01:08:42.424，反算爆发起点 ≈01:08:22.9 UT，较 BAT 触发（01:08:29.322）早 ≈6.4 s；原文带 ~ 号，精度受其限制",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 3.8,
   "pos_ref": "GCN 22326",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "【定位】维持 Swift-XRT enhanced 位（优先级②）：GCN 22326 给 RA,Dec=159.60155,-53.55600（3.8 arcsec radius、90% confidence，pos_error_confidence=90 按原文置信口径填写）；原库 ra=159.6016 与 GCN 22308 的四位小数舍入值一致，本次统一改挂 pos_ref（GCN 22326）原值 159.60155（dec=-53.55600 与原库 -53.556 数值相同），旧坐标 159.6016 留此备查；external/swiftgrbba 快照另给 159.60146,-53.556、3.8 arcsec，并列备查。文献与通告检索均未见已发表光学/NIR 对应体天体测量坐标（GCN 22315 LCO 两源原文自述 likely to be unrelated to the GRB，此后亦无 OT 通告），不升①级。原库 Trigger_Instrument=Swift/XRT 系 bot 错挂：GCN 22305 明载 BAT 速率触发（Trigger #803066，ground analysis；因无 on-board 图像触发 Swift 未立即 slew），XRT/UVOT 均为事后 ToO 后随（GCN 22306/22308/22309/22326），已改 Swift/BAT。【T0】原库 T0=2018-01-03T01:08:30Z 取自 GCN 22305 整秒表述（extra_data.t0_basis=meta_trigger 为 bot 残留叙述，按 v2.37 骨架保留原值）；触发仪器 Swift/BAT 官方目录（external/swift_bat，trigger 803066）trigger_time=20180103T01:08:29.322Z，与通告差 0.678 s，按触发仪器目录亚秒值直接改 T0、不写 T0_offset；互证：Konus-Wind 触发 T0=4122.424 s UT=01:08:42.424（GCN 22314，较 BAT 触发 01:08:29.322 晚 13.102 s）、AstroSat-CZTI 最强峰 01:10:08.500 UT（GCN 22310，~98 s post BAT trigger）、external/swiftgrbba 表 01:08:30.000Z（整秒口径）备查；lc 全表 time 不动、mjd:=新 T0+time 整体平移 δ=-0.678 s（本源无 X 射线 keV 行）。【T0_offset】=-6.4 s：GCN 22314 原文光变起于 ~T0_KW-19.5 s（T0_KW=4122.424 s UT），反算爆发起点 ≈01:08:22.9 UT，即 BAT 触发前已有辐射约 6.4 s（GCN 22305 亦称事件数据取自 rising edge 且与 slew start 重叠）；Konus 原文带 ~，精度受其限制；纯元数据、不改写光变时间轴。【sub_tag】t90=150.4±1.6 s（15-350 keV，Swift/BAT 目录 external/swift_bat）按目录 t90 判 lgrb；互证：GCN 22310（AstroSat-CZTI）T90=147.1 s、GCN 22314 明言 bright long-duration、Chattopadhyay+2022（arXiv:2207.09605）脚注 Konus-Wind burst interval 169.984 s（该文未标 CZTI T90）。【红移】无任何来源给出 z（UVOT/LCO 观测均仅上限或无关场源、无光谱），保持 null。【alias】GRB 180103A ← GCN 22305 原文用名（subject 即 GRB 180103A，同 external/swift_bat name）；BAT 803066 ← external/swift_bat name_alt（GCN 22305 原文 Trigger #803066）。【测光检索留证】2026-12-20：仓内 gcn/archive 全库检索（GRB180103A、803066）命中 8 篇（22305/22306/22308/22309/22310/22314/22315/22326）逐篇核读，其中含可用光学测光/上限的 2 篇：GCN 22309（UVOT v/u 3σ 上限）、GCN 22315（LCO i 两源 + i<20.8 上限），共新增 3 行、修改 2 行；external/rssgrbag（304 GRB、其中 95 个有射电探测）、external/grbsn_webtool（63 事件）、external/uvot_grb 均无本源记录；GCN 站（gcn.nasa.gov）与仓内 archive 为同一全文库，以仓内检索为准；ADS/SciX 通道受限（API 无凭据 401、SciX 网页 405 Human Verification，已登记 audit/unverified.tsv source_id=* status=search-limited），经 WebSearch+arXiv 全文核对 Chattopadhyay+2022（arXiv:2207.09605）与 Gupta+2024（arXiv:2406.13755）：均为 CZTI 伽马偏振研究、无本源余辉测光；HAWC Albert+2022 为 VHE 上限、非余辉测光；external/mpe_greiner 无触发时刻（其 X-ray 位即 BAT 地面位，IPN=y）。综上无更多可入库测光。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [],
   "host_galaxy": null
