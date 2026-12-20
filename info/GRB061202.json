@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB061202",
-  "alias": [],
-  "ra": 105.255,
-  "dec": -74.602,
-  "T0": "2006-12-02T08:11:45Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 061202",
+    "BAT 241963",
+    "Swift 241963"
+  ],
+  "ra": 105.52544,
+  "dec": -74.69858,
+  "T0": "2006-12-02T08:11:44.696300Z",
+  "T0_ref": "Swift/BAT GRB Catalog（Lien+2016 在线版，external/swift_bat）trigger_time=2006-12-02T08:11:44.696300Z（MET 186739906.304）；GCN 5886 整秒 08:11:44 UT，差 −0.3037 s 属亚秒直接改进 T0（§3.2）；HEASARC SWIFTGRB 同值互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,16 +16,43 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 348.0,
-  "pos_ref": "GCN 5887",
-  "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 1.4,
+  "pos_ref": "UKSSDC Swift-XRT GRB Catalogue（Evans+2009，external/swift_xrt_live 快照 2026-07-21，ra=105.52544 dec=-74.69858 poserr=1.4″）；HEASARC SWIFTGRB 同值（105.52525/-74.698528，1.4″）；旧值 ra=105.255 dec=-74.602 pos_error=348″（pos_ref GCN 5887）留备查",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Krühler+2015（A&A 581, A125，DOI 10.1051/0004-6361/201425561，X-shooter 宿主光谱 z=2.2543）；旧值 catalog:mpe_greiner 留备查",
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)\n【审核 2026-12-20 Rusty-Harpoon@Zcode(A)（claim PR #2225）】\nT0：旧 2006-12-02T08:11:45Z → 新 2006-12-02T08:11:44.696300Z。依据：触发仪器官方目录 external/swift_bat（Lien+2016 在线版）trigger_time=2006-12-02T08:11:44.696300Z（MET 186739906.304）；GCN 5886 整秒写 08:11:44 UT；HEASARC SWIFTGRB（external/swift_grb）与 uvot_grb/SGA（TRIG_UT 2006-336-08:11:44）同值互证。差 −0.3037 s 属亚秒，按 §3.2 直接改进 T0，不写 T0_offset。交叉检验：Suzaku/WAM 独立触发于 08:12:59.625 UT（GCN 5907）＝BAT 主峰 T+75 s（GCN 5887），触发纪元自洽。X 射线行（band=10keV 共 201 行）按「保 time、重算 mjd:=T0+time」对齐（BA 时间本以 BAT 触发为纪元，Evans+2009），其余列未动、source/comment 恒空。\n定位：旧 ra=105.255, dec=-74.602, pos_error=348″（pos_ref GCN 5887；旧值与 GCN 5887 文面 105.180/-74.587 不一致，dec 与 HEASARC SWIFTGRB BAT 位 105.38/-74.602（4.3′，Sakamoto+2011）吻合、ra 不吻合，疑管线转写残差，留备查）→ 新 ra=105.52544, dec=-74.69858, pos_error=1.4″、pos_error_confidence=90（UKSSDC Swift-XRT live catalogue 明示全部误差为 90% 含半径；external/swift_xrt_live 快照 2026-07-21）。无光学/NIR 对应体被发现（GCN 5886/5888/5889/5891/5892/5897 全为上限；Perley+2016 Table 4 OT 列空白），按定位优先级取 ② XRT enhanced 位；HEASARC SWIFTGRB best 位 105.52525/-74.698528（1.4″）与 Perley+2016 Table 4（07:02:06.09 −74:41:54.7，1.40″，ref Evans+2009）同值互证。\n红移：z=2.2543 首发正式发表为 Krühler+2015（A&A 581, A125，2015-09，DOI 10.1051/0004-6361/201425561；X-shooter 宿主发射线光谱，观测 2014-11-29；arXiv:1505.06743 v3 表 A2/A3/A4 三处实核均 2.2543）→ redshift_type=spec-host、redshift_ref=Krühler+2015（旧 ref \"catalog:mpe_greiner\" 留备查）。Perley+2016（ApJ 817, 7，IOP VoR HTML 2026-12-20 实核）§5.1 同值 z=2.2543（其 Fig.2 标注 2.2542、Table 4 舍位 2.253，以 §5.1 精确值为准，与 Krühler 表一致）。线索卡 audit/leads/GRB061202.md（PR #1124 交出，Perley+2016 注记）采纳后随本 PR 删除。\nsub_tag=lgrb：t90=94.188±35.344 s（15-350 keV，Swift/BAT 目录 external/swift_bat）；GCN 5887 T90=91±5 s；GCN 5907（Suzaku/WAM）亦称 long burst（WAM 口径 T90≈64 s）；按目录 t90 判 lgrb。\nalias：「GRB 061202」＝GCN 5886/5887/5893/5897/5907 主题行原文用名（带空格形；5888/5889/5891/5892 主题行为无空格连写形 GRB061202）；「BAT 241963」＝external/swift_bat name_alt（Swift/BAT 官方目录）；「Swift 241963」＝external/swift_grb name_alt（HEASARC SWIFTGRB 官方目录）。\n【测光与检索留证（2026-12-20，按维护者裁定）】按 2026-12-20 维护者裁定（宽视场误差框扫描上限/指向中心极限/区域平均极限/典型深度上限不入 lc）撤回 5 行：GCN 5897 TORTORA 宽视场快相机（20°×25° FOV，帧扫描，起帧 08:13:16 UT 后 100 帧求和）B>11.3（3σ）1 行（其傅里叶周期振幅限量 B=14.0 非测光，亦不入）；GCN 5891 Pi of the Sky 误差框扫描无滤波限量 13.0/13.7/14.0/14.3 共 4 行。另检索到 GCN 5892 FRAM 宽场 R~15.0（3×20 s，起 +134/+152/+200 s）未入库。保留源位置限量：GCN 5888 UVOT 8 行（逐次曝光官方 Tmid/Exposure/3σ 限，子图覆盖 100% XRT 误差圈）与 GCN 5889 REM 4 行（60 cm 指向跟踪，原文「does not show any new source inside the XRT error box」，堆叠 3σ 限，起点 08:14 UT＋总积分换中点）；GCN 5886 白光 18.5 行原文「typical 3-sigma upper limit」且被 GCN 5888 同一 FC 曝光精化值 20.4 取代 → discard=y 留证。检索留证：仓内 gcn/archive 全文命中 9 篇（5886/5887/5888/5889/5891/5892/5893/5897/5907 全部读毕）；rssgrbag 140 行无本源；grbsn_webtool 无；uvot_grb 目录级互证；外部 OpenAlex「GRB 061202」命中 18 条（GCN×3、Krühler+2015、Perley+2016、Evans+2007/2009、Goad+2007、TORTORA 仪器文等），无新增源位置测光；ADS/SciX 无 token 未发起 API（见 audit/unverified.tsv search-limited 行，不据此断言无文献）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
+  },
+  "articles": [
+    {
+      "name": "Krühler+2015",
+      "url": "https://doi.org/10.1051/0004-6361/201425561",
+      "title": "GRB hosts through cosmic time - VLT/X-Shooter emission-line spectroscopy of 96 GRB-selected galaxies at 0.1 < z < 3.6",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Perley+2016",
+      "url": "https://doi.org/10.3847/0004-637X/817/1/7",
+      "title": "The Swift Gamma-Ray Burst Host Galaxy Legacy Survey. I. Sample Selection and Redshift Distribution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRB afterglows",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": {
     "comment": "Krühler+2015: Host emission-line spectroscopy from the X-shooter sample; no per-source redshift uncertainty is stated in the CDS table. Coordinates are J2000 eq_FK5 positions from Simbad via the CDS/VizieR table, not new astrometry measured by this paper. The paper states that fluxes, spectra, and photometry are corrected for Galactic foreground reddening; incidental AB magnitudes therefore have gext_corr=true.\nKrühler+2015: Source access: CDS/VizieR J/A+A/581/A125 plus arXiv HTML for paper-only values and appendices; the A&A full-text route returned 403.\nMerged-field decision: host coordinates taken from Krühler+2015 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Krühler+2015 according to the recency/method priority rule.",
     "dec": -74.69858,
