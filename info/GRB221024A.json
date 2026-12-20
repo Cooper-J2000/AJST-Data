@@ -1,28 +1,39 @@
 {
   "transient_id": "GRB221024A",
-  "alias": [],
-  "ra": 169.7408,
-  "dec": 33.0418,
-  "T0": "2022-10-24T13:00:27Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 221024A",
+    "BAT 1131029",
+    "GRB221024542"
+  ],
+  "ra": 169.74055,
+  "dec": 33.04226,
+  "T0": "2022-10-24T13:00:27.123520Z",
+  "T0_ref": "Swift/BAT 官方目录 trigger_time=2022-10-24T13:00:27.123520Z（external/swift_bat 快照，trigger 1131029）；GCN 32827 整秒 13:00:27 UT 互证",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 2.6,
-  "pos_ref": "GCN 32839",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 2.5,
+  "pos_ref": "external/swift_xrt_live（UKSSDC Swift-XRT Catalogue 快照 2026-07-21，Evans et al. 2009 在线更新版）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-20，PR #2206）。身份：Swift/BAT trigger=1131029 于 2022-10-24 13:00:27 UT 触发（GCN 32827，BAT 在板位 RA,Dec=169.718,+33.041，3 arcmin 90%）；Fermi/GBM 亦触发（trigname GRB221024542/bn221024542，external/fermi_gbm 快照 trigger_time=2022-10-24T13:00:28.984Z，比 BAT 晚 1.860 s——目录间差，非真实爆发偏移；两触发仪器不一致按「有 Swift 取 Swift」取 BAT）。||定位：采用 UKSSDC Swift-XRT Catalogue 增强位 RA,Dec=169.74055,+33.04226，误差 2.5 arcsec（90% 置信，目录文档声明全部误差为 90%），pos_ref=external/swift_xrt_live 快照（2026-07-21 获取，Evans et al. 2009 在线更新版；目录 RA 列优先 enhanced position）——该目录持续更新、晚于 GCN 32839 增强位（169.74062,+33.04199，2.6 arcsec 90%），按 §4「目录晚于通告取目录」采用；旧 bot 值 169.7408,+33.0418 系 GCN 32839 的位数噪声，备查。GCN 级光学对应体位（GIT 11:18:57.78 +33:02:30.64，GCN 32841；AZT-33IK 11:18:57.58 +33:02:32.1 ±0.14″，GCN 32863）为通告级、未达文献级优先，备查（与 XRT 增强位角距约 1.6″/1.9″，身份自洽）。||T0：GCN 32827 只给整秒 13:00:27 UT，亚秒取触发仪器 Swift/BAT 官方目录值 trigger_time=2022-10-24T13:00:27.123520Z（external/swift_bat 快照，trigger 1131029；swiftgrbba 快照 13:00:27.000 整秒互证）。旧 bot 值 2022-10-24T13:00:27Z（t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」），δ=+0.123520 s；lc 全部 4 行既有光学行按「保 mjd、time=mjd−T0 复算」处理，本源无 X 射线（keV）行。T0_offset 不写（差异仅亚秒，§3.2 默认动作表）。||T90：Swift/BAT 官方目录 122.176±108.8623 s（15-350 keV，external/swift_bat；GCN 32854 给 120±111 s）与 Fermi/GBM 目录 8.448±1.557 s（50-300 keV，external/fermi_gbm）冲突——BAT 15-350 keV 含 T+200 s 附近低能软尾（GCN 32854 原文 possible peak at approximately T+200 seconds），GBM 50-300 keV 只含硬脉冲；两触发仪器目录判据矛盾，sub_tag 留空待决（§3.9）。||红移：无（GCN 无光谱/吸收红移报道；UKSSDC XRT 目录 Redshift=N/A）。GCN 32848 由 uvm2 上限与 r′ 探测差约 3 mag 推测 z≳1.5，仅推测；Zhou+2026（ApJL，DOI 10.3847/2041-8213/ae7329）样本表中 z=1.90 为 Amati 关系 pseudo-redshift（原文摘要自述对无红移爆发估计 pseudo-redshifts），Lan+2025（ApJS，DOI 10.3847/1538-4365/adefe4）对无红移源占位 z=1.0——均非实测，不填值。||测光核对：原 4 行逐条对 GCN 原文核对——GIT 两行（GCN 32841 表，JD 起点+300 s 曝光）改中点口径并补 time_err=150 s；Ondrejov 行（GCN 32838）原文只给系列起点 Oct 25 3:18 UT、总跨度未给，保持起点口径留注；AZT-33IK 行（GCN 32863，29×120 s）改中点口径（原文表 t−T0(mid)=2.35534 d 自洽）、time_err=1740 s，其 UL(3σ)=22.5 为场极限不入库；另修 bot 望远镜名误置 instrument 列（4 行）。新增 3 行：UVOT uvm2 3σ 上限×2（GCN 32848 表，窗口中点/半窗宽口径；第二窗口 Exp=3306 s 与跨度 618 s 矛盾，照录窗口留注）、GRANDMA/KNC ps1/r 5σ 上限 1 行（GCN 32859，MJD 照录）。GCN 32848 另述初始图像（uvw1/uvm2/uvw2）整体上限 ~19.7 mag、无逐滤光片时刻，不入库。||测光检索（2026-12-20）：仓内 gcn/archive 全文检索 221024 命中 10 篇，其中本源 9 篇（32827/32838/32839/32841/32846/32848/32854/32859/32863，另一篇为无关源名巧合），9 篇全部逐篇读取；含光学数值的 5 篇（32838/32841 探测、32848/32859 上限、32863 探测）已全部入库或核对。external/rssgrbag（74 源射电光变）、external/grbsn_webtool（63 事件）无本源记录。GCN 官方通告列表确认编号 32835、32836 不存在（GCN 32863 引「Fermi: J. Wood et al. GCN 32835」为死链；GBM 触发参数以 external/fermi_gbm 快照为准）。文献：OpenAlex 全文检索 221024A 命中 2 篇（Lan+2025 ApJS、Zhou+2026 ApJL，arXiv 2507.11110 / 2605.13440 全文实读），仅 XRT 平台期拟合样本表与导出参数（T90、Ejet、Bp、P0），无本源光学/NIR/射电测光，无一取值；Crossref 检索 15 篇均无关；ADS/SciX 无 API token（通道受限，audit/unverified.tsv 已登记 search-limited，不据此下「无文献」结论）。结论：该源测光以 GCN 通告为准，无已发表文献测光表可补，无 X 射线行。||alias：GRB 221024A（GCN 32827 通告原文用名）、BAT 1131029（external/swift_bat name_alt 官方目录形态）、GRB221024542（external/fermi_gbm name_alt 官方 trigname）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog_trigger_1131029",
+    "t0_note": "T0=Swift/BAT 触发时刻（GCN 32827 整秒 13:00:27 UT＋swift_bat 目录亚秒 .123520，trigger 1131029）；原 bot 值 2022-10-24T13:00:27Z（meta_trigger），δ=+0.123520 s，原 t0_basis/t0_note 见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [],
   "host_galaxy": null
