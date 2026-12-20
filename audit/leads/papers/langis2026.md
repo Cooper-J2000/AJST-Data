@@ -70,7 +70,7 @@ Alternative name 直配 + Swift J1644+57→SwiftJ164449.3+573451、Swift J2058+0
 | AT2020vdq | target_AT2020vdq_photometry.csv（原文记名 AT 2020vdq） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
 | AT2020vwl | target_AT2020vwl_photometry.csv（原文记名 AT 2020vwl） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
 | AT2020wey | target_AT2020wey_photometry.csv（原文记名 AT 2020wey） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
-| AT2020ysg | target_AT2020ysg_photometry.csv（原文记名 AT 2020ysg） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
+| AT2020ysg | target_AT2020ysg_photometry.csv（原文记名 AT 2020ysg） | 本 PR #2205（已审核入库） | 已审核（2026-12-20，#2205） | 已按 24 列契约入库 2401 行（TDECat 光学/红外 1864〔blob b87ef447，2640 行去同值双行 776〕＋UVOT 21〔含 2 行 magerr=0 上限，blob b89cc3af〕＋Yao+2023 VoR 表 6 SNR≥3 强制测光 375＋Yao+2025 VoR 表 6 VLA 射电 5＋TNS phot 5＋ALeRCE 探测 112＋上限 19）；口径与未收行判读见 info comment |
 | AT2020yue | target_AT2020yue_photometry.csv（原文记名 AT 2020yue） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
 | AT2020zso | target_AT2020zso_photometry.csv（原文记名 AT 2020zso） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
 | AT2021ack | target_AT2021ack_photometry.csv（原文记名 AT 2021ack） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
