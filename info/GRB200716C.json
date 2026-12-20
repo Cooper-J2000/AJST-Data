@@ -1,30 +1,38 @@
 {
   "transient_id": "GRB200716C",
   "alias": [
-    "GRB 200716957"
+    "GRB 200716.957",
+    "GRB200716957",
+    "BAT 982707"
   ],
-  "ra": 195.57000732421875,
-  "dec": 29.8700008392334,
-  "T0": "2020-07-16T22:57:46.400000Z",
-  "T0_ref": null,
+  "ra": 196.01029,
+  "dec": 29.64407,
+  "T0": "2020-07-16T22:57:41.424000Z",
+  "T0_ref": "external/swift_bat（SWIFTBATGRBCAT）trigger_time=2020-07-16T22:57:41.424000Z（trigger 982707）；多仪器触发亚秒矛盾取 Swift（先例 GRB130427A/GRB190106A）；GCN 28124 BAT 触发 22:57:41 UT",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 28130",
+  "pos_error": 1.5,
+  "pos_ref": "GCN 28128",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)",
+  "comment": "2026-12-19 审核（Rusty-Harpoon@Zcode(A)，PR #2061）。\n\n【定位】ra/dec 由 195.57000732421875/+29.8700008392334（FERMILGRB 目录位，error_radius=0.17 deg；旧 pos_ref 误记 GCN 28130——该通告实给 RA,Dec=195.7,29.9、0.3 deg 90%）改为 196.01029/+29.64407＝Swift-XRT enhanced 位（GCN 28128：1666 s PC + 4 UVOT 图、XRT-UVOT 对齐＋USNO-B1 匹配天测改正；1.5 arcsec radius、90% confidence → pos_error=1.5、pos_error_confidence=90 照原文口径）。已发表文献光学对应体天测位未检索到（Giarratana+2023 为候选宿主 VLBI/光谱、非余辉对应体；UVOT/MASTER 位仅 GCN 级）。旧值留此备查。\n\n【T0】原值 2020-07-16T22:57:46.400000Z＝FERMILGRB trigger_met=616633066.4 按 2001-01-01 纪元直译（漏扣闰秒 +5.000 s，Issue #67 家族；与 GBM 目录 UTC 22:57:41.180 差 5.220 s、与 BAT 目录差 4.976 s）。新 T0=2020-07-16T22:57:41.424000Z＝触发仪器官方目录 external/swift_bat（SWIFTBATGRBCAT）trigger_time（trigger 982707）；多仪器触发（Fermi/GBM 616633066/200716957 亦触发）：Swift/BAT 目录 41.424 与 Fermi/GBM 目录 41.180 亚秒矛盾、按规则取 Swift。互证：GCN 28124 BAT 触发 22:57:41 UT、GCN 28135（GBM Team）22:57:41.18 UT、GCN 28130（LAT）T0=22:57:41 UT、GCN 28145 HXMT T0=22:57:41.18、GCN 28139 CALET 22:57:41.346、GCN 28133 AGILE/MCAL 22:57:41.38±0.01、GCN 28147/28148 Konus-Wind 自触发 22:57:38.337（其触发零点早于其他仪器约 2.9 s，备查）。δ=T0_new−T0_old=−4.976 s。全表 time/mjd 已按新 T0 重算（原 12 行全部修订；lc 无 X 射线 keV 行）；T0_offset 不写（亚秒/目录口径差非真偏移）。\n\n【分类】sub_tag 只保留 Fermi-LAT（GCN 28130：LAT >100 MeV 光子流量 5.3e-6±2.0e-6 ph/cm2/s（0-1000 s）；external/fermi_lat 在册）。时长分类来源冲突→lgrb/sgrb 留空待决：GBM 目录 t90=5.312±0.389 s（50-300 keV，external/fermi_gbm）与 BAT 目录 t90=86.572±15.17 s（15-350 keV，external/swift_bat）按目录口径均判 lgrb；GCN 28123 GBM 实时通告称 likely LONG；而 Wang+2021/Yang+2021 提出短暴透镜模型、Zhao+2025（VoR）按短暴处理并以脉冲滞后等诊断否证透镜、Konus（GCN 28148）位置符合 short-hard Type I、HXMT t90=2.16 s（GCN 28145）、CALET t90=5.3±1.1 s（GCN 28139）、Yang+2026（arXiv:2609.20787v2）将其列入无 SN 长 GRB 样本。不自行现算分类（§3.9）。\n\n【红移/宿主】redshift 留空：候选宿主 SDSS J130402.36+293840.6（J1304+2938）SDSS photoz=0.348±0.053（GCN 28132）→ TNG/DOLORES 光谱 z=0.341±0.004 确认并精化（Giarratana+2023 VoR §3）；但该文与 Yang+2026 均仅称 candidate/putative host，且若透镜成解则该星系可为前置透镜，宿主关联未定论 → redshift 不写入、host_galaxy 不建（§3.10 候选宿主不建立），数值备查于此。VLBI 未检出 mas 级对应源（3σ 约 30 μJy/beam）；VLASS 双历元限余辉 ≤180 μJy（Giarratana+2023）。\n\n【alias】旧「GRB 200716957」（bot 拼接形）改录有出处形态：GRB 200716.957＝FERMIGBRST/FERMILGRB name_alt 原形（external/fermi_gbm、external/fermi_lat）；GRB200716957＝FERMIGBRST name_alt（external/fermi_gbm；GCN 28123 原文用名 200716957）；BAT 982707＝SWIFTBATGRBCAT name_alt（external/swift_bat；GCN 28124 trigger=982707）。\n\n【测光检索留证（2026-12-19）】仓内 gcn/archive 46,198 篇全文检索（200716C/200716957/982707/616633066/200716.96）命中 24 篇（23 篇本源通告逐篇实读＋GCN 30949 IPN 提及），其中含光学测光值 10 篇（28122/28124/28125/28126/28138/28146/28149/28151/28152/28154）；external/rssgrbag 0 行、external/grbsn_webtool 无该事件、external/uvot_grb 无该源；arXiv API 元数据检索 all:200716C 命中 5 篇（Wang+2021/Yang+2021/Giarratana+2023/Mukherjee+2024/Zhao+2025，均无光学测光表；另 Yang+2026 arXiv:2609.20787v2 全文含本源、无光学测光表）；ADS/SciX API 无 token（登记 audit/unverified.tsv search-limited）；GCN 站事件页与仓内档案同源。结论：光学测光仅 GCN 通告所载；本 PR 补 4 行（MASTER 上限×2＋MASTER 探测＋BOOTES-1B），原 12 行逐行修订（时间轴随 T0 重算＋中点/半曝口径改正），FRAM 峰值行因原文无时刻置 discard=y。\n\n【旧导入注记】由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)——实为 FERMILGRB（2FLGC 同表扩展段、覆盖至 GRB220527，external/fermi_lat）在册源，保留备查。",
   "sub_tag": [
     "Fermi-LAT"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2021ApJ...918L..34W,\n       author = {{Wang}, Yun and {Jiang}, Lu-Yao and {Li}, Cheng-Kui and {Ren}, Jia and {Tang}, Shao-Peng and {Zhou}, Zi-Min and {Liang}, Yun-Feng and {Fan}, Yi-Zhong},\n        title = \"{GRB 200716C: Evidence for a Short Burst Being Lensed}\",\n      journal = {\\apjl},\n     keywords = {Gamma-ray bursts, Gravitational lensing, 629, 670, Astrophysics - High Energy Astrophysical Phenomena, General Relativity and Quantum Cosmology},\n         year = 2021,\n        month = sep,\n       volume = {918},\n       number = {2},\n          eid = {L34},\n        pages = {L34},\n          doi = {10.3847/2041-8213/ac1ff9},\narchivePrefix = {arXiv},\n       eprint = {2107.10796},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2021ApJ...918L..34W},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
@@ -67,6 +75,13 @@
       "source": "bot",
       "title": "A Reidentification of Six Candidate Gravitationally Lensed Gamma-Ray Bursts",
       "url": "https://ui.adsabs.harvard.edu/abs/2025ApJ...992...78Z"
+    },
+    {
+      "bibtex": "@ARTICLE{2026arXiv260920787Y,\n       author = {{Yang}, Yu-Han and {Troja}, Eleonora and {Monsalves}, Nicolas and {El Kabir}, Massine and {Shahamat}, Narjes and {Waseem}, Hira},\n        title = \"{A systematic search for long GRBs without supernovae: global properties and rate of events}\",\n         year = 2026,\narchivePrefix = {arXiv},\n       eprint = {2609.20787},\n primaryClass = {astro-ph.HE},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Yang+2026",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A systematic search for long GRBs without supernovae: global properties and rate of events",
+      "url": "https://arxiv.org/abs/2609.20787"
     }
   ],
   "host_galaxy": null
