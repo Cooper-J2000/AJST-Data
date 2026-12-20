@@ -1,12 +1,14 @@
 {
   "transient_id": "GRB131209A",
   "alias": [
-    "GRB 131209547"
+    "GRB 131209A",
+    "GRB 131209.547",
+    "bn131209547"
   ],
-  "ra": 137.05999755859375,
-  "dec": -33.900001525878906,
-  "T0": "2013-12-09T13:07:59.960000Z",
-  "T0_ref": null,
+  "ra": 136.5,
+  "dec": -33.2,
+  "T0": "2013-12-09T13:07:56.968Z",
+  "T0_ref": "external/fermi_gbm（FERMIGBRST）trigger_time=2013-12-09T13:07:56.968Z（bn131209547 / trig 408287279）；GCN 15587/15591 同给 13:07:56.97 UT",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -14,17 +16,37 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 3240,
+  "pos_ref": "GCN 15587（Fermi/LAT on-ground：RA=136.5、Dec=−33.2 J2000，error radius 0.9°=3240″，68% containment、statistical error only）；同值见 external/fermi_gbm（FERMIGBRST）与 Greiner+2024 CDS J/A+A/691/A158 tablea2",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)",
+  "comment": "由 Fermi LAT 2FLGC（Ajello+2019，ApJ 878, 52）导入新建。审核 2026-12-18（Rusty-Harpoon@Zcode(A)）：身份＝Fermi/GBM trigger 408287279/131209547（GCN 15587/15591），Fermi-LAT 探测（GCN 15587）、Konus-Wind（GCN 15589）、INTEGRAL SPI-ACS、IPN 三角定位（GCN 15588：annulus 中心 64.917/+21.195、r=87.724±0.105°，与 LAT 误差圈交截出 559 sq arcmin 误差盒）、Swift tiled 跟踪（GCN 15590/15592/15683）。定位：原 2FLGC blind-search 位 137.05999755859375/−33.900001525878906（float32 残渣，2FLGC error_radius=1.16°）改判 GCN 15587 Fermi/LAT on-ground 位 136.5/−33.2（error radius 0.9°=3240″，原文标注 68% containment、statistical error only）；同值互证：external/fermi_gbm（FERMIGBRST error_radius=0.9°）、external/mpe_greiner（54′）、Greiner+2024 CDS J/A+A/691/A158 tablea2（RA=136.50000 DE=−33.20000）。T0：原 2013-12-09T13:07:59.960000Z＝2FLGC trigger_met 408287279.96 s 按 2001-01-01T00:00:00 UTC 纪元直译（漏扣 2005/2008/2012 三颗闰秒）的机械产物（Issue #67 家族），改取触发仪器自家目录 FERMIGBRST trigger_time=2013-12-09T13:07:56.968Z（bn131209547；GCN 15587/15591 给 13:07:56.97），δ=T0旧−T0新=+2.992 s，lc 全表 mjd 按 mjd=T0+time 重算（本源无 keV 行）；2FLGC 自带 trigger_time=2013-12-09T13:07:55.998Z 与 GBM 目录自差 0.970 s，按提示词 §3.8 只作交叉验证未采用。t90=13.5682±1.14488 s（FERMIGBRST，50-300 keV；GCN 15591 给 T90≈14 s；2FLGC t90=13.568±1.145 s 同值），按目录 t90 判 lgrb；sub_tag 保留 Fermi-LAT（LAT 有探测，GCN 15587）。alias：GRB 131209A（GCN 15587 subject 原文用名；external/fermi_lat 与 external/mpe_greiner 目录 name、CDS tablea2 SimbadName）；GRB 131209.547 与 bn131209547（external/fermi_gbm name_alt 原文形态）；原 alias「GRB 131209547」为日期+触发序列拼接伪形（全库 GCN 与目录均无该逐字写法）删去。无红移测定值；GCN 15592 未证认 XRT 源经 GCN 15683 证认为变化 AGN（幅度 2.5 倍增减），Greiner+2024 附录 A.33 提出其对应体为高红移 blazar J090718.8-335122（z=3.84±0.17）而非 GRB 余辉——故不建 host_galaxy、redshift 留空。测光：GCN 15592 UVOT 3 条 3σ 上限逐值核对（white/v/u；UVOT 星等为 Vega 系统据 Breeveld+2011（GCN 15592 原文引用该文定标）；未改正银消 E(B-V)=0.36 亦原文声明）；bot 旧行按曝光起点计且 u 行少 3600 s（原按 T_start=31.94 h，原文为 32.94 h），统一改窗口中点口径并补 time_err（§3.8）；新增 Greiner+2024（A&A 691, A158）Table 2/CDS tablea2 GROND JHK 3 条 3σ 上限（mid=2013-12-11 08:59 UT、T−T0=43.85 h、NIR-only 12 min；观测指向上述 XRT 源、仅覆盖 IPN 并合误差盒约 10%，A.33 原文声明）。测光检索（2026-12-18）：仓内 gcn/archive 全文检索 131209/408287279/131209547 命中 7 篇（15587-15592、15683；仅 15592 含光学上限表）；external/rssgrbag/grbsn_webtool/uvot_grb/swift_bat/swift_grb/konus_wind/heasarc_grbcat 均无本源测光或触发记录（mpe_greiner 仅目录行）；ADS/SciX API 无 token 实测 HTTP 401（audit/unverified.tsv 留 search-limited 行），经 arXiv API（命中 1 篇）/OpenAlex（命中 7 条，article 型 3 篇：相关研究论文 2 篇——Greiner+2024 与 Ajello+2019；另 Wang+2015 ApJ 806,194 系 Fermi 样本表提及本源、无本源测光）/Crossref 回退：Greiner+2024（补 3 行 GROND 上限）与 Ajello+2019（2FLGC，无逐暴测光表）；GCN 站与仓内 7 篇一致；该暴无 TNS 编号与 AT/SN 关联报道 → 共补 3 行 GROND 上限。",
   "sub_tag": [
-    "Fermi-LAT"
+    "Fermi-LAT",
+    "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "68",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
+  "articles": [
+    {
+      "name": "Ajello+2019",
+      "url": "https://doi.org/10.3847/1538-4357/ab1d4e",
+      "title": "A Decade of Gamma-Ray Bursts Observed by Fermi-LAT: The Second GRB Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND gamma-ray burst sample. I. Overview and statistics",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
