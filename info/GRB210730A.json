@@ -1,28 +1,41 @@
 {
   "transient_id": "GRB210730A",
-  "alias": [],
-  "ra": 149.5915,
-  "dec": 69.6899,
-  "T0": "2021-07-30T04:57:28Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 210730A",
+    "BAT 1062150",
+    "GRB210730207"
+  ],
+  "ra": 149.59241,
+  "dec": 69.68937,
+  "T0": "2021-07-30T04:57:29.213460Z",
+  "T0_ref": "external/swift_bat（Swift/BAT GRB Catalog 快照）trigger_time=2021-07-30T04:57:29.213460Z；GCN 30548 整秒口径 04:57:29 UT 一致（trigger 1062150）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/UVOT",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 4.5,
-  "pos_ref": "GCN 30550",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 2.3,
+  "pos_ref": "Swift-XRT enhanced position（UKSSDC XRT Catalogue，external/swift_xrt_live 2026-07-21 快照，Err90=2.3\"）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "定位：原值 ra=149.5915/dec=+69.6899 系 bot ETL 误取 GCN 30560 TNG 场源坐标（RA 09:58:21.96 Dec +69:41:23.6 ±1.0\"；TNG 原文以 Pan-STARRS 档案差分测光判定该源无变光、likely not related to GRB 210730A，或为宿主星系），已废弃；XRT 增强位 GCN 30550 = RA 149.59012/Dec +69.68936（4.5\"，90%）；本库取 UKSSDC XRT Catalogue 后期精化值（external/swift_xrt_live 快照 2026-07-21）RA 149.59241/Dec +69.68937（2.3\"，90%）。无已发表光学对应体坐标（唯一候选即上述 TNG 场源，已被发现者自否），按定位优先级（提示词 §3.1）取 XRT enhanced 位。T0：触发仪器 Swift/BAT（GCN 30548，trigger 1062150）；GCN 整秒口径 04:57:29 UT，亚秒取触发仪器目录 external/swift_bat trigger_time=2021-07-30T04:57:29.213460Z；互证：Fermi/GBM 触发 04:57:29.03 UT（GCN 30557；FERMIGBRST trigger_time=MJD 59425.206586037）、AstroSat/CZTI 最强峰 04:57:28.55 UT（GCN 30555，非触发时刻）；原 bot T0=2021-07-30T04:57:28Z（t0_basis=meta_trigger，无 T0_ref）→δ=+1.213460 s，全表（本源无 X 射线行）mjd=T0+time 重算。t90=3.86±0.66 s（15-350 keV，Swift/BAT 精化分析 GCN 30554；external/swift_bat 目录同值）→按 BAT 目录 t90 判 lgrb；CZTI t90=3.3(+1.1,−1.9) s（GCN 30555）、GBM 目录 t90=4.16±0.47 s（50-300 keV，FERMIGBRST bn210730207）同证长暴。alias 出处：GRB 210730A（GCN 30548 原文用名）；BAT 1062150（external/swift_bat name_alt，目录名）；GRB210730207（FERMIGBRST 目录 name/trigger_name=bn210730207；GCN 30557 原文 trigger 649313854 / 210730207）。警示：IceCube-210730A（GCN 30559 中微子径迹事件，RA 105.73/Dec +14.79）与本源仅日期后缀同名、非同一天体，GCN 30559/30566/30581/30650 不产生本源任何数据。GCN 30548 注明本暴位置接近 M82 但在主盘之外、无成协证据→不建 host_galaxy，红移未知。测光检索（2026-12-20）：仓内 gcn/archive 全文命中 16 篇含\"210730A\"（属本 GRB 的 11 篇：30548/30550/30552/30553/30554/30555/30557/30560/30562/30563/30629；另 GCN 30556 经触发号1062150/649313854 反查命中，为 MASTER 对 Fermi 侧同暴报告；30566/30581/30650 属 IceCube 同名事件），含光学上限数据的 6 篇（30552/30556/30560/30562/30563/30629）全部入库；external/rssgrbag、external/grbsn_webtool 无该源；arXiv API 元数据检索 \"210730A\" 0 篇、web 检索无该暴已发表测光表（2026-12-20）；ADS/SciX API 无凭据（HTTP 401/人机验证页），已登记 audit/unverified.tsv（search-limited），不据此下\"无文献\"结论。本 PR 新增 66 行：UVOT white_FC 补录 1 行（GCN 30552 原表 8 行、bot 只入 7 行）、BOOTES-5/JGT 1 行（GCN 30563）、MASTER 64 行（GCN 30556 全表 7 行＋GCN 30562 表 58 行去重后 57 行）；GCN 30564 Campo Imperatore（r 26x180s＋z 15x180s，起 19:50:29 UT）未给极限星等、无值不入库；GCN 30551 为 GRB 210724A，非本源。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog",
+    "t0_note": "原 t0_basis=meta_trigger、t0_note=\"t0 为 meta trigger-time（真实触发时刻）\"已失真（原 T0=2021-07-30T04:57:28Z 无出处）；2026-12-20 审核改按 Swift/BAT 目录亚秒触发时刻，原值留 comment 备查",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [],
   "host_galaxy": null
