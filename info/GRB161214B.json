@@ -1,29 +1,55 @@
 {
   "transient_id": "GRB161214B",
-  "alias": [],
-  "ra": 3.8511,
-  "dec": 7.3524,
+  "alias": [
+    "GRB 161214B",
+    "BAT 726885",
+    "GRB161214722"
+  ],
+  "ra": 3.85122,
+  "dec": 7.35236,
   "T0": "2016-12-14T17:20:10.661200Z",
-  "T0_ref": null,
+  "T0_ref": "external/swift_bat 目录 trigger 726885 trigger_time=2016-12-14T17:20:10.661200Z（GCN 20257 整秒 17:20:10 UT 一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/XRT",
-  "redshift": null,
-  "tag": [],
+  "Trigger_Instrument": "Swift/BAT",
+  "redshift": 1.2,
+  "tag": [
+    "grb"
+  ],
   "pos_error": 1.5,
   "pos_ref": "GCN 20264",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "redshift_type": "upperlimit",
+  "redshift_ref": "GCN 20319",
+  "comment": "触发仪器改判 Swift/BAT：GCN 20257 原文 BAT 于 2016-12-14 17:20:10 UT 触发（trigger=726885）、XRT 为后随设备（原 Trigger_Instrument=Swift/XRT 系 bot 误挂；2026-12-17 契约明文禁止后随设备充当触发仪器）。定位改用 GCN 20264 天体测量改正 XRT 位（XRT-UVOT 对齐匹配 USNO-B1）：旧 ra/dec=3.8511/7.3524 与 pos_ref=GCN 20264 不符（疑 float32 残渣、Issue #69），改 3.85122/7.35236、pos_error=1.5″（radius、90% confidence → pos_error_confidence=90）；GCN 20259 早期增强位 3.8510/7.3522（2.1″、90%）备查。T0=2016-12-14T17:20:10.661200Z 未改、照录 external/swift_bat 目录 trigger 726885 的 trigger_time 全值（GCN 20257 整秒 17:20:10 UT 一致；GCN 20345 MASTER 亦印证 T0+900.34 s=17:35:11 UT），本次仅补 T0_ref。extra_data 原 t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」（bot 留存，Issue #68 判不可信）改写为目录对表结论，原值留本句备查。别名证据：GRB 161214B（GCN 20257 原文用名，亦 external/swift_bat 目录 name）；BAT 726885（external/swift_bat name_alt）；GRB161214722（external/fermi_gbm name_alt，GBM 独立触发 bn161214722、trigger_time=2016-12-14T17:20:11.225Z、同一事件）。t90=24.896±3.183 s（external/swift_bat，15-350 keV；GCN 20270 T90=24.8±3.1 s 一致），按目录 t90 判 lgrb。红移无实测值：z<1.5（GCN 20268，UVOT w2 探测无 Lyman 系限跌落）、z≲1.2（GCN 20319，NOT 光谱分析，取严者入字段 redshift_type=upperlimit）；Chen+2023（ApJ 943, 126 表 2）L−T−E 关系拟合伪红移 zest=17.15 非实测、与 w2 观测上限矛盾，仅备查不采纳。对应体为余辉+前景银河星 SDSS J001524.26+072108.5（r=19.09）混合（GCN 20260/20268/20319），全部光学测光含该星贡献。银消改正检索：GCN 20261/20262/20263/20266/20268 明文未做银消改正；GCN 20275/20279/20345 全文无改正声明；AMI 射电行改正物理上不适用 → 全部行 Gext_corr=n（本源无 y 行）。lc 时间轴修正：bot ETL 原 mjd 按 17:20:00 旧历元计算（较真值系统性早 10.66 s）、time 在 T0 更新后被平移为 mjd−T0（=GCN 中点−10.66 s），本次按 GCN 原窗口中点与标准 T0 重算全部 28 行（time/mjd/time_err 三列、行数行序不变、mjd=T0+time 全表自洽）；bot 旧中点与 GCN 中点的亚秒/1 s 级出入一并归位（62.0→62.4、914→913.5、18070→18069.5、28442→28441.5、1967→1966）；新增 10 行：MASTER 1（discard=y 存疑）、AbAO 2、ISON 2、Rhodes+2026 AMI 目录 5；GCN 20453 四行被 Rhodes+2026 同批观测再归约值取代置 discard=y（版本裁决）。测光检索（2026-12-18）：仓内 gcn/archive 全文命中 16 篇并全部通读（16 篇即 Swift 全链条 + 地基测光 + 射电）；external/rssgrbag、external/grbsn_webtool、external/uvot_grb 均 0 记录；OpenAlex 命中 17 条（13 条 GCN + 4 篇期刊：Becerra+2023 MNRAS 526 stad2513 仅样本表无测光、Ror+2025 MNRAS staf1514 仅 UVOT/XRT 拟合参数、Chen+2023 ApJ 943 伪红移、Xin+2026 arXiv:2608.07060 仅 X 射线 BPL 拟合）；arXiv 全文实读核对（2608.13697/2308.07882/2509.07560/2212.01990/2608.07060 五篇均下载）；ADS/SciX API 无 token 未直接检索（audit/unverified.tsv search-limited 行），不据此断言无遗漏；共补 10 行。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog_trigger_time",
+    "t0_note": "T0=external/swift_bat 目录 trigger 726885 trigger_time 全值 2016-12-14T17:20:10.661200Z（GCN 20257 整秒 17:20:10 UT 一致）；原 bot 值 t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」改写依据见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Rhodes+2026",
+      "url": "https://arxiv.org/abs/2608.13697",
+      "title": "The second Arcminute Microkelvin Imager - Large Array Gamma-ray burst radio afterglow catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Chen+2023",
+      "url": "https://doi.org/10.3847/1538-4357/acaefd",
+      "title": "Pseudo Redshifts of Gamma-Ray Bursts Derived from the L-T-E Correlation",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
