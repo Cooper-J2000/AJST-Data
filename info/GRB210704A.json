@@ -1,30 +1,42 @@
 {
   "transient_id": "GRB210704A",
-  "alias": [],
-  "ra": 158.1,
-  "dec": 58.3,
-  "T0": "2021-07-04T19:33:24Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 210704A",
+    "GRB210704815"
+  ],
+  "ra": 159.020333,
+  "dec": 57.21625,
+  "T0": "2021-07-04T19:33:24.588Z",
+  "T0_ref": "external/fermi_gbm（FERMIGBRST 目录）trigger 647120009 / bn210704815：trigger_time=2021-07-04T19:33:24.588Z（§3.2 触发仪器目录亚秒值直接改进 T0，δ=+0.588 s 不写 T0_offset）；GCN 30380（GBM team）19:33:24.59 UT 与目录差 2 ms<60 ms；GCN 30369 BALROG 19:33:24、GCN 30375 LAT T0=19:33:24.59 互证",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi",
-  "redshift": 0.203,
+  "Trigger_Instrument": "Fermi/GBM",
+  "redshift": 2.34,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
-  "sub_tag": [],
+  "pos_error": 0.5,
+  "pos_ref": "GCN 30384（Kim et al. AZT-20 Assy-Turgen，光学对应体 10:36:04.88 +57:12:58.5 ±0.5″）；Pieterse+2026 §2.2.2 采用该位为余辉亚角秒位置",
+  "redshift_type": "spec",
+  "redshift_ref": "Pieterse+2026, MNRAS 548, doi:10.1093/mnras/stag555 §3.3/结论：GTC 余辉光谱 Lyα 4050 Å + 低电离金属线 stacking z=2.34，取为本源红移",
+  "comment": "审核 2026-12-18，Rusty-Harpoon@Zcode(A)，PR #1917。定位：原值 ra=158.1, dec=58.3 为 Fermi GBM BALROG 地面位（GCN 30369，1σ 统计 ±1.2°/±0.5°，另有 1° 系统误差），pos_error 原为空；现按 §3.1 优先级①升级为已发表光学对应体天体测量位 RA(J2000)=10:36:04.88, Dec(J2000)=+57:12:58.5=159.020333,+57.216250（AZT-20，±0.5″，GCN 30384；Pieterse+2026 §2.2.2 采用为亚角秒余辉位；来源未标注置信水平，pos_error_confidence 留空）；备查：TNG 位 10:36:04.92,+57:12:59.3 ±0.5″（GCN 30385）；XRT enhanced 159.02219,+57.21636（3.2″ 90%，GCN 30379）→现行 UKSSDC 产品 159.02158,+57.21639（2.6″，external/swiftgrbba 快照）；LAT 位 159.08,57.31（0.11° 90%，GCN 30375）。T0：原 bot 整秒 2021-07-04T19:33:24Z（GCN 30369 BALROG「at 19:33:24」截断，t0_basis=meta_trigger 说明失真，原值留此备查），按 §3.2/§3.8 触发仪器目录亚秒直接改进为 external/fermi_gbm（FERMIGBRST）trigger 647120009 trigger_time=2021-07-04T19:33:24.588Z；全表 time 与其余列不动、mjd:=新 T0+time 整体平移 δ=+0.588 s，行数行序不变，本源 lc 无 X 射线 keV 行；bot ETL 时标家族逐项排查通过（T0 与 647120009 对表吻合，非同日另一事件 GRB210704684@16:25:18.887Z 触发）；备查各仪器自有触发锚：AGILE/MCAL T0=19:33:25.27±0.01（GCN 30372）、Konus-Wind T0=19:33:20.814（GCN 30388）、AstroSat/CZTI 最强峰 19:33:24.4（GCN 30378）、INTEGRAL/SPI-ACS 19:33:24.5（GCN 30444），均非本库 T0 历元。红移：原 0.203 系星系团 400d J1036+5713（GCN 30381 前景候选）误用，删除；按 VoR Pieterse+2026 取 z=2.34（GTC 1.1 d 余辉光谱 Lyα 宽吸收 ~4050 Å + Si II/C II 低显著检出 + 线 stacking，SNR 3–5/px，原文自评 tentative 但 stacking 与宿主 SED phot-z 2.63+0.21/−1.34 一致、结论定为 most likely redshift；GCN 30392 连续谱至 3800 Å 给 z<3.15 互证；LBT 宿主谱无发射线与该值自洽）；Becerra+2023 之 z≈0.2 集团假设已被该 VoR 取代（备查）。分类：sub_tag=lgrb——external/fermi_gbm 目录 t90=4.672±0.181 s（50-300 keV，按目录 t90 判 lgrb）；GCN 30380 T90≈4.7 s；Pieterse+2026 图 3 formally long-soft（P=66%）；EE——Pieterse+2026 结论明文 GRB 210704A can be classified as an EE-GRB（短初始脉冲后跟更弱更软 extended emission 至 T+20 s；GCN 30380 faint emission extending to T+20 s；Becerra+2023 Table 1 同列 soft tail，T90 各能段 1.0–4.7 s 不一系能段选择效应）；Fermi-LAT——GCN 30375 探测（>100 MeV 光子流量 (1.60±0.31)e-3 ph/cm2/s，最高能光子 16 GeV @T0+1.5 s；Pieterse+2026 §2.1 LAT 分析 0.75–3.6 s TS 60–119）。宿主：Pieterse+2026 判定 GRB 位置 underlying source 为宿主星系（爆前 CFHT/Subaru 档案 + 晚期 HST compact knot+SE 延展成分，宿主 phot-z 与 z=2.34 一致，结论与 §4.3 明文 host galaxy；Becerra+2023 P_chance=0.02），host_galaxy 已按 §3.10 建立；HST 晚期 5 点（F336W/F438W/F606W/F105W/F160W，107/194 d）含可能 SN 贡献、宿主瞬变混叠，不入 lc 也不入宿主测光表（Pieterse Table 2/Becerra Table 3，理由备查）。alias：GRB 210704A（GCN 30380 subject 原文用名）；GRB210704815（external/fermi_gbm name_alt 官方目录名；GCN 30369 subject 原文 GRB 210704815）。测光检索留证（2026-12-18）：①仓内 gcn/archive 全文命中 29 篇并逐篇读毕（18 篇含光学/IR 测光或上限：30383/30384/30385/30389/30390/30391/30392/30401/30411/30432/30433/30436/30440/30442/30443/30445/30451/30465）；②external/rssgrbag 0 行、external/grbsn_webtool 无本源事件；external/fermi_gbm、swiftgrbba、mpe_greiner、uvot_grb 快照仅目录参数用于身份/T0 互证；③外部：arXiv API all:\"GRB 210704A\" 命中 2 篇（2303.06909 Becerra+2023、2604.14343 Pieterse+2026，逐表对账入库），ADS/SciX 无 token 通道受限（audit/unverified.tsv 已留 source_id=* 行，不据此得出无文献结论）；TNS 不适用（GRB 类，无独立 AT 命名）；④AMI-LA 射电 43 行（28 探测+15 上限）经线索卡 audit/leads/GRB210704A.md → 在线目录 CSV 2026-12-18 实取逐行核对一致入库（Rhodes+2026 §4.3 专节；其自用 T0=19:33:45 UT 与官方触发差 +20.412 s 已如实换算）。lc 逐行处置（24 行→112 行，无 X 射线 keV 行）：原 bot 24 行中 20 行 GCN 原测保留（其中 19 行修正时间锚/补 time_err、1 行仅随 T0 平移 mjd）（bot 系统性误用窗口/序列起点当曝光中点：DDOTI/CAHA/TNG 4.1 d/LDT/Gemini J/AZT-20 3.9 d 6 行，以及 T80 四行 mid 循环错配——原表 z′=1.081/i′=1.093/g′=1.104/r′=1.116 d 被错配给 g/r/i/z，按 GCN 30401 明文 respectively 改正；GCN 30384/30440/30465 原表自标 mid 列与 UT start+Exp/2 不自洽处取 mid 列为锚并如实记矛盾）；4 行 Gemini/LDT GCN 初报被 Becerra+2023 VoR 重归算取代置 discard=y（K 4.45 d 23.0±0.3、J 5.50 d 22.20±0.30 探测、K 6.45 d 23.10±0.20、LDT 23.14±0.27）；Becerra+2023 Table 2 新增/默认有效 14 行（GTC 两历元 r/z、Gemini K/J、GMOS、HSC/Subaru、NIRI 161 d 上限；其中 GTC 两历元 GCN 30436 初报 r~23.3 由 VoR 精确值取代）；Pieterse+2026 Table 1（This work，PS1 DR2 定标独立归算）31 行全量入库——其中首发历元 9 行（WHT/TWFC2×4、NIRI K 5.474/7.468 d、TNG r 13.091 d UL、NOT R 30.081 d UL+32.088 d）、同数据独立归算 22 行按 §3.4 与 GCN/Becerra 版本并存不合并（两文管线/定标不同，0.1–0.7 mag 差异如实保留）；其 DDOTI>20.3（5σ→3σ 换算）与 Zeiss 8.946 d UL>23.5（对 23.8 S/N=2 边缘探测的语义改判）系原测换算不另立行，注记见原行；UVOT/AZT-20/RATIR/CAHA/LDT/Zeiss/GMOS z 11.44/HSC 等 10 行为对库内既有值的纯转引（并入行注不重复入库）。mag_system：GCN 30389 UVOT=Vega（原文 UVOT photometric system, Breeveld+2011）；GCN 30385/30390/30391 推定依据、GCN 30401/30432/30433/30442/30443/30445/30451 原文明确 AB；Becerra/Pieterse This work 行 AB（各文 §2.3/开篇声明）；DDOTI（APASS 定标）推定 AB；AZT-20 两行 SDSS-DR12/PS1 定标推定 AB；GTC acq（SDSS 定标）推定 AB；CAHA 22.7 上限与 Zeiss-1000 两行（USNO-B1 R2 定标）原文未声明系统，mag_system 留空；射电行不适用留空。Gext_corr：全部 n——GCN 30389/30390/30451 原文声明未做银消改正，Becerra/Pieterse This work 原文声明未做银消改正，其余 GCN 行全文检索无银消改正声明，射电行银消不适用；全源 E(B−V)=0.007（GCN 30389 Schlegel+1998）。去重：无 X 射线行不参与问题；同测转引按最早原始出处保留（GCN 原测 20 行 discard=n：19 行修锚/补 err、1 行仅随 T0 平移），同数据 VoR 重归算取代初报的 4 行 discard=y 留证；Becerra/Pieterse 独立归算按 §3.4「确证独立可保留」并存（两文均明文 independent analysis，管线与定标不同：Becerra SDSS DR12/2MASS，Pieterse PS1 DR2+DRAGONS/hotpants）。articles[]：Becerra+2023/Pieterse+2026（bot 原登记，本次实际使用其 Table 2/Table 1 与全部结论）；新增 Rhodes+2026（AMI 射电 43 行来源）。VoR 情况：OUP 两文落地页/PDF 均 403（Cloudflare 整站反爬），CDS/VizieR TAP 超时、无 J/MNRAS/522/5204 与 J/MNRAS/548/stag555 目录快照；按 §3.3 以 arXiv 全文逐表（Becerra v2=2303.06909v2、Pieterse v1=2604.14343v1，表 2/表 1 完整随文）+ Crossref 题录 + 出版社页不可达记录处理并登记 audit/unverified.tsv（status=substituted）。",
+  "sub_tag": [
+    "lgrb",
+    "EE",
+    "Fermi-LAT"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "fermi_gbm_catalog_trigger_647120009",
+    "t0_note": "T0=触发仪器 Fermi/GBM 目录 trigger_time（external/fermi_gbm，trigger 647120009）亚秒值 19:33:24.588Z；bot 原标记 t0_basis=meta_trigger（Issue #68 类失真）已改写，原值见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
   },
   "articles": [
     {
@@ -40,7 +52,77 @@
       "source": "bot",
       "title": "GRB 210704A: a luminous fast blue transient in a GRB afterglow at z=2.34",
       "url": "https://ui.adsabs.harvard.edu/abs/2026MNRAS.548ag555P"
+    },
+    {
+      "bibtex": "@ARTICLE{2026arXiv260813697R,\n       author = {{Rhodes}, L. and {Anderson}, G.~E. and {van der Horst}, A.~J. and others},\n        title = \"{The second Arcminute Microkelvin Imager - Large Array Gamma-ray burst radio afterglow catalog}\",\n      journal = {arXiv e-prints},\n     keywords = {Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2026,\n        month = aug,\n          eid = {arXiv:2608.13697},\n        pages = {arXiv:2608.13697},\narchivePrefix = {arXiv},\n       eprint = {2608.13697},\n primaryClass = {astro-ph.HE},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Rhodes+2026",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The second Arcminute Microkelvin Imager - Large Array Gamma-ray burst radio afterglow catalog",
+      "url": "https://arxiv.org/abs/2608.13697"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "redshift": 2.63,
+    "redshift_type": "phot",
+    "photometry": [
+      {
+        "band": "u",
+        "mag": 26.51,
+        "mag_err": 0.57,
+        "mag_sys": "AB",
+        "source": "CFHT/MegaCam MP9301, Pieterse+2026 Table 3"
+      },
+      {
+        "band": "g",
+        "mag": 24.99,
+        "mag_err": 0.24,
+        "mag_sys": "AB",
+        "source": "CFHT/MegaCam MP9401, Pieterse+2026 Table 3"
+      },
+      {
+        "band": "r",
+        "mag": 25.38,
+        "mag_err": 0.19,
+        "mag_sys": "AB",
+        "source": "CFHT/MegaCam MP9601, Pieterse+2026 Table 3"
+      },
+      {
+        "band": "i",
+        "mag": 25.48,
+        "mag_err": 0.35,
+        "mag_sys": "AB",
+        "source": "CFHT/MegaCam MP9701, Pieterse+2026 Table 3"
+      },
+      {
+        "band": "z",
+        "mag": 23.6,
+        "mag_err": null,
+        "mag_sys": "AB",
+        "source": "CFHT/MegaCam MP9801, 3σ 上限, Pieterse+2026 Table 3"
+      },
+      {
+        "band": "g",
+        "mag": 25.57,
+        "mag_err": 0.08,
+        "mag_sys": "AB",
+        "source": "Subaru/HSC, Pieterse+2026 Table 3"
+      },
+      {
+        "band": "i",
+        "mag": 25.54,
+        "mag_err": 0.18,
+        "mag_sys": "AB",
+        "source": "Subaru/HSC, Pieterse+2026 Table 3"
+      },
+      {
+        "band": "z",
+        "mag": 25.63,
+        "mag_err": 0.42,
+        "mag_sys": "AB",
+        "source": "Subaru/HSC, Pieterse+2026 Table 3"
+      }
+    ],
+    "comment": "Pieterse+2026 §3.2/§4.3/结论：GRB 位置 underlying source 判为宿主星系（爆前 CFHT 2003–2012 MegaPrime 与 Subaru HSC 档案 + 晚期 HST compact knot + SE 延展成分；宿主 SED phot-z=2.63+0.21/−1.34（68%，prospector，低质量 log10(M/M⊙)≈9.6、低金属丰度、年轻星族）与 GRB 余辉 光谱 z=2.34 一致；LBT/MODS 216 d 宿主谱弱连续无发射线，与吸收红移自洽；Becerra+2023 该源 P_chance=0.02）。上表 8 点为爆前档案宿主测光（Pieterse+2026 Table 3，AB、未银消改正；CFHT z>23.6 为 3σ 上限）；redshift 误差非对称（+0.21/−1.34）不填 redshift_err、原值见本栏；无独立发表的宿主坐标（HST 上与余辉同位），ra/dec 省略；HST 晚期 5 点测光含可能 SN 贡献，宿主/瞬变混叠不入本表。",
+    "source": "Pieterse+2026, MNRAS 548, doi:10.1093/mnras/stag555"
+  }
 }
