@@ -1,27 +1,31 @@
 {
   "transient_id": "GRB070429B",
-  "alias": [],
-  "ra": 328.01592,
-  "dec": -38.82839,
-  "T0": "2007-04-29T03:09:04Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 070429B",
+    "BAT 277582",
+    "Swift 277582"
+  ],
+  "ra": 328.01537916666666,
+  "dec": -38.828561111111114,
+  "T0": "2007-04-29T03:09:04.446800Z",
+  "T0_ref": "GCN 6358（Swift/BAT trigger 277582：2007-04-29T03:09:04 UT 触发）；GCN 6365 refined 同源互证；亚秒按 §3.2「只差亚秒以触发仪器给出的亚秒值为准」直接改进 T0：external/swift_bat trigger_time=2007-04-29T03:09:04.446800Z（external/swift_grb 同值互证；亚秒差异 <1 s 不写 T0_offset）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 0.904,
+  "redshift": 0.902,
   "tag": [
     "grb"
   ],
-  "pos_error": 0.6,
-  "pos_ref": "GCN 7145",
-  "redshift_type": null,
-  "redshift_ref": "catalog:minaev2020",
-  "comment": "catalog-only: Minaev & Pozanenko 2020 (MNRAS 492, 1919) Type I/II sample",
+  "pos_error": 0.3,
+  "pos_ref": "Fong+2022（ApJ 940, 56, doi:10.3847/1538-4357/ac91d0）Table 2 宿主位（Gold，Pcc=3×10⁻³）",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Fong+2022（ApJ 940, 56, doi:10.3847/1538-4357/ac91d0）Table 2（refs Leibler+2010+Cenko+2008；谱测量 Cenko+2008 Keck/LRIS [OII]λ3727）",
+  "comment": "审核 2026-12-20，Rusty-Harpoon@Zcode(A)，PR #2199。身份：GRB070429B＝Swift/BAT trigger 277582（GCN 6358：03:09:04 UT 触发的短暴，T90≈0.5 s）；同日另有 GRB070429A＝trigger 277571（01:35:10 UT，GCN 6355），坐标完全不同，bot ETL 时标家族逐项排查通过、无混淆；T0_offset 无 >1 s 证据。定位：原 ra=328.01592, dec=-38.82839 为 Swift-XRT 精化位（GCN 6360，5.1″ 90%），而原 pos_error=0.6″ 实为 GCN 7145 UVOT 位误差（90%），坐标与误差口径原不一致；现按 §3.1 优先级①升级为 Fong+2022（ApJ 940, 56, doi:10.3847/1538-4357/ac91d0）Table 2 宿主（＝对应体所在星系）天体测量位 RA(J2000)=21:52:03.691, Dec(J2000)=-38:49:42.82（Gaia DR2/PS1/SDSS/2MASS 定标，Gold 样本 Pcc=3×10⁻³）；Fong+2022 §4.1（Astrometry）：全样本 1σ 绝对天测不确定度 σ_abs≈0.1–0.3″，逐源值未列，pos_error 取保守端 0.3″、confidence=1sigma；备查：Cenko+2008（arXiv:0802.0874，未发表）GMOS 位 21:52:03.729,-38:49:42.84（0.3″/坐标，USNO-B1；GCN 6370 修正值同）；GCN 7145 UVOT 晚辉位 21:52:03.68,-38:49:43.6（0.6″ 90%，距宿主质心 0.6″）；对应体认定链：GCN 6368 首测 r=23.18±0.15（~4.8 h）→ GCN 6604/7140 两历元均无变化（排除晚辉）→ GCN 7145 UVOT 晚辉 591–2661 s 求和 3.9σ 探测、距 A 仅 0.6″（宿主延展 ~1″）→ Cenko+2008 Pcc≈3.1×10⁻³ → Fong+2022 Gold。T0：原 2007-04-29T03:09:04Z（整秒，GCN 6358 通告口径）即 Swift/BAT trigger 277582 触发时刻；亚秒按 §3.2 默认动作直接取触发仪器目录值：external/swift_bat trigger_time=2007-04-29T03:09:04.446800Z，external/swift_grb 同值互证，T0 改 2007-04-29T03:09:04.446800Z（δ=+0.4468 s）。lc 行级时间轴（§3.8 二选一按 time 历元判定，脚本 scripts/build_lc.py 逐行断言）：触发历元行（原文给相对 BAT 触发时标：X 射线 BA 2 行、GCN 6358/6366、新增 GCN 7145 十行）保 time、mjd := T0+time（keV 行同样只动 mjd、source 恒空）；绝对 UTC 行（原文给绝对时刻/日期：GCN 6367 VLA、6368 GMOS、6372 VLT 两行、6604 ISPI、7140 三行）保源 mjd 不动、time 平移 −δ，其中 GCN 6368/6372 三行 mjd 随起点→中点语义修正改为中点 UTC，GCN 7140 三行 mjd 保持源日粒度 54299.0/54431.0 不被亚秒化改写、time_err=43200 s（±0.5 d 锚点不确定度）；新增 ROTSE 三行 time=UT 中点−T0、mjd=T0+time。既有 18 行相对顺序保持、新增 13 行按 time 升序追加表尾、行数 18→31。红移：原 0.904（catalog:minaev2020 转引）为 GCN 7140 初步值（[OII] 线心 7098 Å 口径）；现按 VoR>GCN 取 Fong+2022 Table 2 z=0.902±0.001（该行 refs 8,19＝Leibler+2010 与 Cenko+2008；谱测量本体＝Cenko+2008 Keck/LRIS [OII]λ3727 线心 7091.2±0.6 Å → z=0.9023±0.0002，其正文与图注误差互异如实并记）→ redshift_type=spec-host（宿主星系光谱）；备查：swift_bat 目录快照 z=0.9023、Minaev+2020 目录快照 0.904（外部快照只读不改）。sub_tag=sgrb：external/swift_bat 目录 t90=0.488±0.043 s（15-350 keV，按目录 t90 判 sgrb）；GCN 6365 T90=0.5±0.1 s；Minaev+2020 判 Type I（params.grb_type=I）；Fong+2022 附录 Table B1 分类 SGRB（T90=0.47 s）。alias：GRB 070429B（GCN 6358 subject 原文用名）；BAT 277582（external/swift_bat name_alt 官方目录名）；Swift 277582（external/swift_grb name_alt 官方目录名）。lc 逐行核对（原 18 行→31 行，新增 13 行、修改 18 行（含 X 射线 2 行仅 mjd）、删除 0 行）：① GCN 6358 UVOT White FC：原文起点 247 s、时长 100 s → time 改中点 297 s、time_err=50 s；② GCN 6366 七行 coadd 上限：原文 T_mid 直给，补 time_err=Exp/2（净曝光半值口径，原文未给窗口跨度）；③ GCN 6368 GMOS r=23.18±0.15：起点 07:59:55 UT +900 s → 中点 08:07:25 UT（time=17900.5532 s、mjd 改中点 UTC 54219.3384838，bot 旧 mjd 54219.33327546297 为起点 UTC）；④ GCN 6372 R 两行：历元一起点 09:26:00 UT +900 s → 中点 09:33:30 UT（time=23065.5532 s、mjd=54219.39826389；Object A）；历元二起点 Apr 30 09:10:56 UT +1800 s → 中点 09:40:56 UT（time=109011.5532 s、mjd=54220.39300926），其中 R=24.6±0.3 属 Object B（21:52:03.4,-38:49:43.1，XRT 误差圈边缘另一延展场源，Cenko+2008 Pcc≈0.3）→ discard=y 留证；⑤ GCN 6367 VLA 8.46 GHz：原文 peak flux 4±100 μJy（无探测）→ 原行以带符号测量充当上限，按 3σ 口径改存 0.3 mJy（=3×100 μJy），原值留行注；时刻 15.73 UT（mjd 保持源 UTC 不动、time 平移 −δ）；⑥ GCN 6604 ISPI J~21.5：原文 mean time 06:10:28 UT、18×60 s → time_err=540 s（总曝半值）、mjd 保持源 UTC、time 平移 −δ；⑦ GCN 7140 Keck g=24.79±0.14/R=23.24±0.05（2.1″ 孔径）与 GMOS R>24.5：原文只给观测日期（2007-07-18 夜/2007-11-27），时间锚日级精度 → mjd 保持源日粒度 54299.0/54431.0、time 平移 −δ、time_err=43200 s；GCN 7145 转引 g=24.29 与 GCN 7140 原文 24.79 不符，以原文为准；⑧ 新增 ROTSE 三行（GCN 6359，unfiltered → band=G，窗口中点+半宽，限值 15.5/17.3/18.5；原文 t_start−tGRB=26.5/26.4/1119.1 s 与 UT 起点自差恒 0.4 s，自证其相对时标按触发≈03:09:04.4 计算，与 BAT 目录亚秒相容）与 UVOT 十行（GCN 7145：v/b/white 弱探测 2.2–2.5σ＋七滤片 3σ 上限，窗口中点+半宽；其 Object B 限值表 7 行属他源不入库）；⑨ UVOT 各行 mag_system=Vega（Swift/UVOT 出厂系统，Poole+2007，GCN 7145 明确声明；原 bot 行留空按 §3.3 惯例推定补记）；USNO-B1/Landolt 定标行（6368/6372/7140）与 ROTSE 行原文未声明系统 → mag_system 留空＋行注。银消口径：GCN 6358（E(B-V)=0.026 未改正）、GCN 6366/7145（E(B-V)=0.03 未改正）、GCN 6367/6368/6372/6604/7140 全文均无银消改正声明 → 本源全部测光行 Gext_corr=n（依据逐行留注）。检索留证（2026-12-20）：仓内 gcn/archive 全文检索「070429」通配命中 22 篇——本源专文 12 篇（6358/6359/6360/6365/6366/6367/6368/6370/6372/6604/7140/7145）逐篇读文，旁及 2 篇（6363 属 070429A 提及本源、7889 属 070809 引本源作对比），其余 8 篇属 GRB070429A（6355/6356/6357/6361/6362/6364/6371/6373）；含本源测光值的专文 8 篇（6358/6359/6366/6368/6372/6604/7140/7145）全部核对，可补行已全部入库（ROTSE 3 行、UVOT 7145 十行）。external/rssgrbag 主表有本源记录（t90=0.5 s、z=0.902、11h R<0.3 μJy、radio_ag_flag=N）：其 11h R 上限为 Nysewander+2009（arXiv:0806.3607）「择近 11h 观测按 α_S,opt=−0.68±0.20、β=−1 外推标度」的衍生值且已做银消改正，非实测历元，按契约不入库；lightcurve.jsonl 无本源射电探测行（Chandra & Frail 2012 table4 无 070429B）。external/grbsn_webtool 无本源事件。ADS/SciX API 无凭据（HTTP 401，search-limited，已登记 audit/unverified.tsv），文献走 arXiv/出版社实取：Cenko+2008（0802.0874 全文）、Fong+2022（2206.01763 LaTeX 源码逐表＋IOP VoR 全文页 Table 2 逐值一致）、Leibler+2010（1009.1147；VoR 订阅墙不可得，已登记 unverified.tsv）、Nysewander+2009（0806.3607，仅用其方法学判断 11h 值口径）；TNS 不适用（GRB 官方命名源）。多目标：Cenko+2008 另涉库内未审源 GRB070714B（宿主谱 z=0.9225±0.0001，确证 GCN 6836；线心 7166.2±0.4 Å、[OII] 流量 1.6±0.3×10⁻¹⁷）→ 已留 audit/leads/GRB070714B.md（mention-only）随本 PR。articles[]：新增 Fong+2022、Cenko+2008、Leibler+2010；保留 Minaev+2020（分类与 params 来源）。",
   "sub_tag": [
     "sgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "1sigma",
   "extra_data": {
     "params": {
       "eiso": {
@@ -47,7 +51,12 @@
         "v": 0.17
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
   "articles": [
     {
@@ -56,6 +65,24 @@
       "source": "bot",
       "title": "The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method",
       "url": "https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract"
+    },
+    {
+      "name": "Fong+2022",
+      "url": "https://doi.org/10.3847/1538-4357/ac91d0",
+      "title": "Short GRB Host Galaxies I: Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Cenko+2008",
+      "url": "https://arxiv.org/abs/0802.0874",
+      "title": "GRBs 070429B and 070714B: The High End of the Short-Duration Gamma-Ray Burst Redshift Distribution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Leibler+2010",
+      "url": "https://doi.org/10.1088/0004-637X/725/1/1202",
+      "title": "The Stellar Ages and Masses of Short GRB Host Galaxies: Investigating the Progenitor Delay Time Distribution and the Role of Mass and Star Formation in the Short GRB Rate",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
