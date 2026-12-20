@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB140629A",
-  "alias": [],
-  "ra": 248.983333,
-  "dec": 41.883333,
-  "T0": "2014-06-29T14:17:30Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 140629A",
+    "BAT 602884"
+  ],
+  "ra": 248.97716,
+  "dec": 41.87689,
+  "T0": "2014-06-29T14:17:30.326760Z",
+  "T0_ref": "external/swift_bat 目录 trigger_time=2014-06-29T14:17:30.326760Z（trigger 602884）；GCN 16477 整秒 14:17:30 UT 与目录仅差亚秒，按触发仪器目录亚秒值照录",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,16 +15,16 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 16489",
-  "comment": null,
+  "pos_error": 1.7,
+  "pos_ref": "GCN 16479 Enhanced Swift-XRT（RA 248.97716, Dec +41.87689, 1.7″, 90%）；Hu+2019 正文引用同值",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 16489（BTA 吸收线 z=2.275±0.003）；TNG GCN 16493 独立确认 z≈2.29",
+  "comment": "审核(Rusty-Harpoon@Zcode(A), 2026-12-19)。\n[定位] 旧值 ra=248.983333, dec=41.883333（bot 导入的 BAT onboard 家族圆整值，GCN 16477 onboard=248.982,+41.890；BAT 地面位 GCN 16481=249.017,+41.897）→ 新值 ra=248.97716, dec=+41.87689（GCN 16479 Enhanced Swift-XRT，1.7″, 90% containment；Hu+2019 正文引用同一坐标），旧值留此备查；UVOT OT（GCN 16494: 248.97676,+41.87690,0.42″）、NOT（GCN 16485 ±0.3″）、RTT150（GCN 16482 ±0.1″）均落在 1.7″ 内互证。\n[T0] 旧值 2014-06-29T14:17:30Z（GCN 16477 整秒口径）→ 新值 2014-06-29T14:17:30.326760Z，取触发仪器目录 external/swift_bat trigger_time 全值（trigger 602884；δ=+0.326760 s）；external/konus_wind trigger_time=14:17:30.327Z 与 BAT 目录差 <1 ms，互证。全表 time 与其余列不动、mjd:=新T0+time 整体平移 δ（X 射线 10keV 行 111 行同样只动 mjd、source 恒空；行数行序不变）。\n[alias] 「GRB 140629A」（GCN 16477 原文用名，trigger=602884）；「BAT 602884」（external/swift_bat、external/konus_wind 的 name_alt，GCN 16481 原文 trigger #602884）。\n[sub_tag] lgrb：GCN 16495 原文 'The long GRB 140629A'；Swift/BAT t90=42.0±14.3 s（GCN 16481），目录 swift_bat t90=38.272±11.62 s——按目录 t90 判 lgrb；Minaev+2020 grb_type=II。\n[redshift] z=2.275±0.003 为 BTA 吸收线谱红移（GCN 16489，AlIII/CIV/CII/FeII/MgII/SiIV），TNG 独立确认 z≈2.29（GCN 16493），Xin+2018/Hu+2019 采用同值；redshift_type=spec。\n[lc 审核摘要] 511 行 → 519 行（X 射线 111 行未动、仅随 T0 平移 mjd）。对照 Hu+2019 表 6（251 行，含补录 Spitzer 行）与 Xin+2018 表 1（95 行）逐值对账全过；GCN 行 55 行逐条按原文修正（起点→中点、time_err=exp/2、星等系统补记，含 TNG 16493 按原文明示 (AB) 补记 mag_system）；UVOT 早期行(<2000s)按起点+Exp/2 转中点（Hu 表注称中点，但 white/u 分箱序列(101+10k/313+10k,exp=5)恰铺满 GCN 16494 的 FC 窗口 101–251s/u 窗口 313–563s、v/b/w1 行与窗口 T_start 逐值相同，判起点并留注）；uvw2@628/uvm2@677 两行与 GCN 16494 窗口中点(628.5/676.5)一致、起点证据不适用，按原值保留（口径并入待决③）；>2000s 行 Exp=bin 宽（Hu 表注），按原值保留。新增 8 行：GCN 16488 MITSuME Ishigakijima 2 历元×3 波段、GCN 16518 SAO Zeiss-1000 22×300s 叠加（R=22.1±0.2@116262.5s）、Hu 表 6 Spitzer/IRAC 3.6um（22.01±1.00@2.9e7s）。版本裁决（discard=y 共 6 行）：GCN 16477 UVOT White FC 首报 14.81±0.14、GCN 16480 TNT 叙事端点 2 行、GCN 16494 u-coadd/uvw2 上限/uvm2 上限 3 行——均被 Hu+2019 表 6（同曝光逐帧/测量值）按 §4 优先级取代。bot 误标块改正：T150(1.5m)/CCDT150→OSN 1.5m（27 行，Hu 表 6 该块为 OSN）。GTC R/I 行改回原文 Sloan r/i + AB 并清派生缓存（Hu 正文 GTC=AB）；TNT/Vega 经 Xin VoR 证实为 Johnson-Cousins（SDSS 转换），维持 Vega。MASTER 偏振通道 P\\/P-/P| 与白光 C 按 Hu 表 6 在行注记 orig_band（暂记 G，偏振通道键待决）。GTC 8.2e7s×3、Spitzer 2.9e7s 为宿主星系测光、GTC 2.1e7s×3 为宿主方向上限（Hu §3.4），行注已标记，宿主记录见 host_galaxy。\n[Gext_corr] 全表 n：Hu+2019 表 6 注 'No correction for galactic extinction is applied'（E(B−V)=0.01）；Xin+2018 表 1 注 'All data are not corrected for the Galactic extinction (E(B−V)=0.01)'；GCN 16484/16488/16491/16492/16493/16494/16496/16498/16499/16501/16517/16518 全文检索均无银消改正声明。\n[测光检索留证 2026-12-19] 仓内 gcn/archive 全文检索 '140629A/602884' 命中 26 篇（21 篇含光学/NIR 测光数值：16 篇留有默认有效行、3 篇仅 discard=y 留证行〔GCN 16477/16480/16494〕、2 篇〔GCN 16478/16500〕早期通告值被 Hu+2019 表 6 取代未另立行；全部逐篇核对入库情况）；external/rssgrbag 0 行；external/grbsn_webtool 0 事件；文献 Hu+2019 表 6（251 行）、Xin+2018 表 1（95 行）逐值对账；线索卡 Ershova+2020 Table 20 本暴行（m_OT=15.3@ΔT_trigger=33s、首帧 P 15.7(100)）核对为 GCN 16478 早期通告值，已被 Hu+2019 表 6 MASTER-Amur 逐帧值（14.26±0.06@37s 等 10 行）取代，无新增可入库数值；GCN 16500 'max ~150s 13.8mag' 即 Hu 表 6 Amur@151s=13.78±0.13，不另立行。本 PR 新增 8 行。\n[文献渠道] Hu+2019：aanda.org（PDF/full_html）403 DataDome 整站反爬，VizieR 无 J/A+A/632/A100 → arXiv:1910.10747 v1 TeX 全文（表 6 完整）+ arXiv 摘要页（journal-ref A&A 632 A100）+ ADS/SciX 元数据交叉，未通读 VoR，登记 audit/unverified.tsv。Xin+2018：IOP VoR HTML 全文可达（表 1 与 arXiv v1 逐值一致）。\n[待决] ① MASTER 偏振通道与白光 C 的 filters.json 键（P0/P45/P90/C，Hu+2019 表 6 共 100 行现暂记 G）；② GCN 16492 VATT 的时间锚不自洽（16.33h=58788s vs 观测日期 58770s+2×300s）；已取原文 16.33h 留注；③ Hu+2019 UVOT 分箱行 T−T0 起点/中点口径原文未明示（>2000s 共 44 行，及与 GCN 16494 窗口中点一致的 uvw2@628/uvm2@677 两行；均按原值保留、time_err=Exp/2 覆盖）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -79,7 +82,12 @@
         "v": 11.686106870229008
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
   "articles": [
     {
@@ -116,7 +124,49 @@
       "source": "bot",
       "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
       "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+    },
+    {
+      "name": "Ershova+2020",
+      "url": "https://doi.org/10.1134/S1063772920020018",
+      "title": "Observations of GRBs with the MASTER Global Robotic Telescopes Network in 2011-2017",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "redshift": 2.276,
+    "redshift_err": 0.001,
+    "redshift_type": "spec",
+    "photometry": [
+      {
+        "band": "g",
+        "mag": 25.01,
+        "mag_err": 0.2,
+        "mag_sys": "AB",
+        "source": "Hu+2019 表 6 GTC/OSIRIS 2.7yr（150×7s）"
+      },
+      {
+        "band": "r",
+        "mag": 24.94,
+        "mag_err": 0.24,
+        "mag_sys": "AB",
+        "source": "Hu+2019 表 6 GTC/OSIRIS 2.7yr（120×7s）"
+      },
+      {
+        "band": "i",
+        "mag": 24.71,
+        "mag_err": 0.32,
+        "mag_sys": "AB",
+        "source": "Hu+2019 表 6 GTC/OSIRIS 2.7yr（90×8s）"
+      },
+      {
+        "band": "Spitzer-IRAC.I1",
+        "mag": 22.01,
+        "mag_err": 1.0,
+        "mag_sys": "Vega",
+        "source": "Hu+2019 表 6 Spitzer/IRAC 3.6μm ~1yr（100×72s）"
+      }
+    ],
+    "source": "Hu+2019（A&A 632, A100; DOI 10.1051/0004-6361/201834959; arXiv:1910.10747）§3.4 宿主 SED 拟合（logM*=8.3±0.9, logSFR=1.1, DLA logN_HI=21.0±0.3）",
+    "comment": "宿主确证链：GTC 第二历元（2.7yr）在 XRT/UVOT 误差圆内明确探测（Hu 原文 'The host galaxy is clearly found at the burst location'）+ 宿主吸收系统 z=2.276±0.001（DLA）与余辉红移 z=2.275 同源 + 4 波段宿主测光 SED 拟合。宿主坐标原文未单独给出（仅图示位于误差圆内），按 SN2019myn 先例省略 ra/dec。lc 中 GTC 2.1e7s×3 为宿主搜索首历元上限、8.2e7s×3 与 Spitzer 2.9e7s 为宿主主导测光，均按 Hu 表 6 原样保留在 lc 并已在行注标记。"
+  }
 }
