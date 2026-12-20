@@ -1,33 +1,48 @@
 {
   "transient_id": "GRB200125A",
-  "alias": [],
-  "ra": 228.04708,
-  "dec": -8.14403,
-  "T0": "2020-01-25T23:06:52Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "alias": [
+    "GRB 200125A",
+    "BAT 952164"
+  ],
+  "ra": 228.047083,
+  "dec": -8.144167,
+  "T0": "2020-01-25T11:31:39.198280Z",
+  "T0_ref": "Swift/BAT Trigger Catalog（external/swift_bat 快照，trigger 952164）trigger_time=2020-01-25T11:31:39.198280Z；GCN 26876 通告整秒 11:31:39 UT 与目录整秒一致，亚秒按触发仪器目录值照录（硬规则 §3.2，d8da5ea6 口径）；GCN 26883 「11.59 h after the BAT trigger」、GCN 26876 XRT 11:33:30.7 UT=触发+111.5 s 互证；旧值 2020-01-25T23:06:52Z 系 GCN 26883 NEXT 观测起点被误作 T0",
+  "T0_offset": -36.224,
+  "T0_offset_ref": "Swift/BAT 目录 summary_T100：T100 区间 -36.224～+427.736 s（PL 模型），T100_start=-36.224 s 辐射早于自动触发取负；GCN 26897（Swift-BAT 精化分析）原文 mask-weighted light curve starts at ~T-40 s 互证（原文近似读数）；纯元数据，不改写 lc time 轴",
   "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": 2.5,
-  "pos_ref": "GCN 26878",
+  "pos_error": 2.1,
+  "pos_ref": "UKSSDC Swift-XRT enhanced position（www.swift.ac.uk/xrt_positions，取数 2026-12-20）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-20，PR #2200）。【身份】GRB 200125A = Swift/BAT trigger 952164：GCN 26876 原文 At 11:31:39 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 200125A (trigger=952164)；external/swift_bat 官方目录快照同行互证（trigger_time=2020-01-25T11:31:39.198280Z、name_alt=BAT 952164、XRT_detection=Yes）；Swift-BAT GCN 26897 与 Konus-Wind GCN 26935（waiting mode）独立指认；同日 GRB 200125B（Fermi GBM trigger 601677816，20:43:31.188Z，external/fermi_gbm）为另一事件，未混入。【位置】原 ra=228.04708, dec=-8.14403 实为 GCN 26887 TNG Ks 候选体坐标（15:12:11.30, -08:08:38.5，±0.5″，bot 录入），却挂 GCN 26878 XRT enhanced 的 2.5″(90%) 误差，坐标与误差口径不配套；现改采 UKSSDC 最终 Swift-XRT enhanced 位 RA=228.047083, Dec=-8.144167（2.1″ radius 90%，www.swift.ac.uk/xrt_positions 取数 2026-12-20，pos_error_confidence=90 沿 XRT 产品口径）；旧值留此备查。备查并列：GCN 26878 早期 enhanced 位 228.04801, -8.14452（2.5″ 90%，1010 s PC 数据）；TNG 候选体 GCN 26887（±0.5″）；实算互距：最终 enhanced 位↔TNG 候选体 0.49″、↔早期 enhanced 位 3.54″、TNG↔早期 3.75″，两两相容（均在 90% 误差圈量级内）。已发表文献光学对应体坐标：文献检索无（见检索留证段），按 §3.1 优先级取 XRT enhanced（官方精化终值）。【T0】原 T0=2020-01-25T23:06:52Z 系 GCN 26883 NEXT 观测起点被当 T0（旧表首行 time=0 锚定于此；旧 t0_note 称「真实触发时刻」不实），非触发时刻：GCN 26883 原文明言该起点=BAT 触发后 11.59 h；GCN 26876 通告整秒 11:31:39 UT、XRT 起镜 11:33:30.7 UT=触发+111.5 s 互证。现改 T0=2020-01-25T11:31:39.198280Z（触发仪器 Swift/BAT 官方目录亚秒照录，硬规则 §3.2/2026-12-06 d8da5ea6 口径），δ=+41712.80172 s（旧表整体错锚量）；全表 16 行按各 GCN 原始锚点重建 time/mjd（非整体平移：旧 5 行锚在观测起点/序列起点等错误历元），本源 lc 无 X 射线行。bot ETL 时标家族排查：旧 T0 23:06:52 与同日任何目录触发时刻均不吻合（swift_bat 当日仅 952164、fermi_gbm 同日仅 200125B 20:43:31.188Z、konus_wind/swift_grb 无该源），确认为观测起点错锚，家族特征逐项排除。【T0_offset=-36.224 s】Swift/BAT 目录 summary_T100：T100 区间 -36.224～+427.736 s（PL 模型），T100_start 辐射早于自动触发取负；GCN 26897（Swift-BAT 精化分析）原文 mask-weighted light curve starts at ~T-40 s 互证；纯元数据，不改写 lc time 轴。【分类】lgrb：Swift/BAT 目录 t90=350.336±32.96678 s（external/swift_bat，15-350 keV）按目录 t90 判 lgrb；GCN 26897 T90=350.83±34.03 s、Becerra+2023 表3 t90=350.34±32.97 s、GCN 26935 长暴表述相符。红移：无任何来源报告（GCN 14 篇无 z；Becerra+2023 表3 z 列空），保持 null。alias 新增「GRB 200125A」（GCN 26876 等 14 篇通告 subject 原文用名）、「BAT 952164」（external/swift_bat name_alt 官方目录名）。【测光检索（2026-12-20）】仓内 gcn/archive 46198 篇全文检索 「200125A/GRB 200125/952164」命中 22 篇，其中 1 篇系 GRB010220 通告（GCN 956）「February 20.952164 UT」数字巧合误命中、非本源；本源 14 篇（26876/26878/26881/26882/26883/26884/26885/26887/26889/26891/26892/26894/26897/26935 逐篇读文；另 7 篇属 GRB 200125B，未混入），含光学/NIR 数值 7 篇（26881/26882/26883/26887/26889/26891/26892）；external/rssgrbag、grbsn_webtool、uvot_grb、swift_grb、konus_wind 均无该源记录；ADS/SciX（api.adsabs.harvard.edu，本机凭据）q=\"GRB 200125A\" 命中 14 篇全部为 GCN；full:\"200125A\" 非 GCN 命中 3 篇（FRB 200125A 撞名 2 篇不入库；Qu+2025 MNRASL 540, L2 多祖先样本名录仅列名、无数据）；full:\"GRB 200125\" 0 篇；arXiv 元数据检索 0 篇专文。唯一相关研究文章 Becerra+2023（MNRAS 525, 3262，TAROT/COATLI/RATIR 样本）表3 本暴行仅 E(B-V)=0.08、z 无、t90=350.34±32.97 s，无测光表（OUP VoR Cloudflare 整站反爬未通读，数值取自 arXiv v2，已登记 audit/unverified.tsv）；TNS 不适用（无 AT/SN 命名）。【入库变化（2026-12-20）】新增 11 行：GCN 26882 RATIR r/i 首批探测 2 行（bot 漏收）、GCN 26881 MASTER-SAAO 无滤光片上限 1 行、GCN 26892 UVOT 8 波段 3σ 上限 8 行；原有 5 行（GCN 26883/26887/26889/26891）重锚并补 time_err/telescope/instrument/mag_system/Gext_corr 语义（流量数值未动）；无 discard 行、无去重（各仪器独立测量）。X 射线：本源 lc 无能量串行；GCN 26884/26885/26894 为 XRT 精化分析（X 射线），不在审核范围。原文矛盾记录：GCN 26889 表列 t-T0(mid)=0.520 d 与其自身观测起点 01:32:27 UT+半曝 1680 s（BAT 历元 0.603 d）不自洽（差约 7.2 ks，恰为 2 h），按观测起点+半曝锚定。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Becerra+2023",
+      "url": "https://doi.org/10.1093/mnras/stad2513",
+      "title": "Understanding the nature of the optical emission in gamma-ray bursts: analysis from TAROT, COATLI, and RATIR observations",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
