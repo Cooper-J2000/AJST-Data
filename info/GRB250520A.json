@@ -1,32 +1,41 @@
 {
   "transient_id": "GRB250520A",
-  "alias": [],
-  "ra": 282.265,
-  "dec": -11.852,
-  "T0": "2025-05-20T02:42:21Z",
-  "T0_ref": null,
+  "alias": [
+    "BAT 1315630",
+    "GRB250520.11",
+    "sb25052002"
+  ],
+  "ra": 282.28613,
+  "dec": -11.86896,
+  "T0": "2025-05-20T02:42:16.844680Z",
+  "T0_ref": "GCN 40491 原文 'At 02:42:16.84 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 250520A (trigger=1315630)'；Swift/BAT 官方目录 trigger_time=2025-05-20T02:42:16.844680Z（external/swift_bat 快照，name BAT 1315630，t90=0.464 s）；取触发仪器目录亚秒值",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Konus-Wind",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
   ],
   "pos_error": 2.0,
-  "pos_ref": "GCN 40492",
+  "pos_ref": "GCN 40492（Swift-XRT enhanced position，2.0 arcsec, radius, 90% confidence）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "T0 改判（旧值 2025-05-20T02:42:21Z，bot 自 Konus-Wind 触发截整秒，Trigger_Instrument 原记 Konus-Wind）：触发仪器实为 Swift/BAT（GCN 40491，trigger 1315630，02:42:16.84 UT），按 §3.2『多仪器触发互相矛盾有 Swift 取 Swift』并照录触发仪器目录亚秒值 2025-05-20T02:42:16.844680Z（external/swift_bat 快照），新旧 T0 差 −4.155320 s；他仪器触发/峰时刻并列备查：SVOM/GRM 02:42:16.900 （GCN 40495）、CALET/CGBM 02:42:16.72（GCN 40519）、AstroSat/CZTI 峰 02:42:16.94（GCN 40497）、GRBAlpha 峰 02:42:16.5（GCN 40540）、Konus-Wind 02:42:21.866=9741.866 s UT（GCN 40512，其触发判据晚约 5 s，属触发判据差异而非真实爆发偏移，不写 T0_offset）。原 extra_data t0_basis=meta_trigger/t0_note『t0 为 meta trigger-time（真实触发时刻）』已随改判改写（§3.10）。定位改判：旧 ra/dec=282.265/−11.852 实为 Swift/BAT 地面位（GCN 40565 同值，1.6 arcmin，90%），与原 pos_error=2.0″/pos_ref=GCN 40492 来源错配；现取 GCN 40492 enhanced XRT 位 282.28613/−11.86896（2.0 arcsec，radius，90% confidence，故 pos_error_confidence=90）。备查：Gemini-South GMOS 差分成像光学余辉位 RA 18:49:08.58 Dec −11:52:07.9（~0.3″，GCN 40559）＝282.28575/−11.868861，与 XRT 位相距约 1.4″（误差圈内一致）；VLA 10 GHz 射电余辉位 18:49:08.57 −11:52:07.7（~0.8″/坐标，GCN 40518）；SVOM/VT 候选体位 282.28578/−11.86939（0.5″，GCN 40500）经 GCN 40559 差分成像确认为与余辉不同源，不采用。sub_tag=sgrb 判据：BAT T90=0.46±0.15 s（15–350 keV，GCN 40565 refined）、SVOM/GRM T90=0.34(+0.12/−0.16) s（15–5000 keV，GCN 40495）、CALET T90=0.21±0.04 s（40–1000 keV，GCN 40519）、Konus-Wind 单脉冲 ~0.26 s 定性 short/hard（GCN 40512）、external/swift_bat t90=0.464 s，均 ≪2 s。红移：24 篇相关 GCN 通读均无红移报告，留空。重消光：E(B−V)=0.754（GCN 40509）、A_V=2.1 mag（GCN 40504）。宿主：GCN 40504 提及 PS1 存档 i/z 波段疑似暗源（原文自述需更精细天测量判别），候选宿主不建立（§3.10）。alias 证据串：BAT 1315630（external/swift_bat name_alt）；GRB250520.11（GCN 40490 MASTER 原文用名『Swift GRB250520.11』）；sb25052002（GCN 40495 SVOM 原文 trigger reference『sb25052002』）。测光检索（2026-12-19）：仓内 gcn/archive 全文命中 24 篇（GCN 40490–40565，全部通读，其中未入库测光 10 篇已补入 lc）；external/rssgrbag（Chandra & Frail 2012 样本，早于 2025 事件）0 命中、external/grbsn_webtool/SourceData 无此事件；ADS/SciX API 无凭据 HTTP 401（audit/unverified.tsv 记 search-limited，不据此断言无文献）、arXiv API 标题/摘要检索 0 命中、Web 检索命中 2 篇均无本源增量：Li+2026（RAA，SVOM/VT 综述，arXiv 2604.24266）表 3 仅转引 GCN 40500 的 2.140 h/23.2±0.1，Belkin+2026（arXiv 2602.16559，GRB 250818B 专文）仅样本列表一句提及 → 无已发表文献测光表可补。本 PR 保留并修正 9 行、新增 21 行（MASTER-SAAO 8、Swift/UVOT 8、GOTO 1、VLT/FORS2 1、Gemini 差分余辉 1、MeerKAT 1、VLA 3.36 d 上限 1），全表 time 统一为新 T0 历元；本源 lc 无 X 射线（keV）行。原文笔误两处已在行 comment 备查：GCN 40498 正文误写 GRB 250520B/GCN 40314（250520B 为 Fermi GBM 10:36 UT 事件，晚于 DDOTI 观测窗口，主题/T+4.3–6.2 h/GOTO 一致性均指 250520A）；GCN 40545 日期 May 21 与两次声明的 3.36 d post-burst 自相矛盾（按 3.36 d 取 May 23 11:24 UT）。",
   "sub_tag": [
     "sgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_trigger",
+    "t0_note": "T0=Swift/BAT 触发时刻（trigger 1315630）：GCN 40491 原文 02:42:16.84 UT + external/swift_bat 快照 trigger_time=2025-05-20T02:42:16.844680Z；旧值 2025-05-20T02:42:21Z 为 Konus-Wind 触发（GCN 40512，9741.866 s UT）截整秒，改判详见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
   "articles": [],
   "host_galaxy": null
