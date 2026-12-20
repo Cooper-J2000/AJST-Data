@@ -1,26 +1,45 @@
 {
   "transient_id": "GRB130211A",
-  "alias": [],
-  "ra": 147.524,
-  "dec": -42.33,
-  "T0": "2013-02-11T03:36:32Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 130211A",
+    "BAT 548276"
+  ],
+  "ra": 147.53608333333332,
+  "dec": -42.34388888888889,
+  "T0": "2013-02-11T03:36:32.164500Z",
+  "T0_ref": "GCN 14195（Swift/BAT 触发 03:36:32 UT，trigger=548276，整秒精度）；亚秒取触发仪器官方目录 The Swift/BAT GRB Catalog（external/swift_bat 快照）Trig_time_UTC=2013-02-11T03:36:32.164500Z（rate trigger 条目，整数秒与 GCN 一致，按《数据审核提示词》§3.2/§3.8 触发仪器亚秒值优先，同 GRB130912A 先例）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": null,
+  "redshift": 3.0,
   "tag": [
     "grb"
   ],
-  "pos_error": 3.6,
-  "pos_ref": "GCN 14198",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 0.3,
+  "pos_ref": "Greiner+2024",
+  "redshift_type": "phot",
+  "redshift_ref": "Greiner+2024",
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。【定位】原 ra/dec=147.524/-42.33 为 BAT 地面定位（GCN 14197，2.1 arcmin 90% containment），却配 pos_ref=GCN 14198 与 3.6 arcsec，坐标与误差出处错配；现按定位优先级改用已发表文献光学对应体（新确认余辉）天体测量坐标 RA,Dec=147.536083,-42.343889（09h50m08s.66,-42°20′38.0″，误差 ±0.3″，来源未标注置信水平；Greiner+2024 A&A 691 A158 §4.1.6，GROND 基于 UVOT 增强 X 射线位重分析发现）；旧值备查：XRT 精化位 147.53616,-42.34237（3.6 arcsec 90%，GCN 14198）、UKSSDC UVOT 增强位 147.53597,-42.34455（7.3 arcsec 90%，2026-12-20 取自 https://www.swift.ac.uk/xrt_positions/00548276，误差大于精化位故未采用）、BAT 地面位 147.524,-42.33（GCN 14197；external/swift_bat 目录更新值 147.5182,-42.33152）。【T0】原 2013-02-11T03:36:32Z（整秒），按触发仪器官方目录亚秒精化为 2013-02-11T03:36:32.164500Z（δ=+0.1645 s）；lc 全表 time 不动、mjd:=T0+time 整体重算（X 射线 10keV 行 81 行同样只动 mjd、source 恒空；BA time 本以 BAT 触发为纪元，§3.3/§3.8/§7）。【GCN 14196/14358 撤回链】GCN 14196 报告的变源（09:50:08.736,-42:20:32.64，0.3″）被 GCN 14358 撤回：T+47d 无显著时间变化、判非 GRB 130211A 余辉（疑 z~0.8 星系）；Greiner+2024 用 UVOT 增强 X 射线位（较 2013 年所用精化位移约 8″）重分析 GROND 数据，在 XRT 误差圈内新发现渐暗光学源（即上文新定位），其表 3 该源行脚注 5 明确「属新识别余辉、非 Sudilovsky & Greiner (2013) 撤回的那个源」；lc 中 GCN14196/14358 共 14 行系被撤回对象的测光，全部 discard=y 留证。GCN 14196 的 z~4.3 判断随撤回作废；红移取 Greiner+2024 z≈3（phot，g′ Ly-α drop + SED，论文仅给近似值，非精确定值）。【2026-12-20 裁定】GCN 14195 的 UVOT White FC「typical 3-sigma upper limit 约 19.6 mag」属典型深度上限，按 2026-12-20 维护者裁定不入 lc，撤回 bot 原行 1 行（原行：time=+125 s、upperlimit=y、19.6 mag、reference=GCN14195）。【sub_tag】t90=30.752±6.355 s（15-350 keV，external/swift_bat 快照 The Swift/BAT GRB Catalog），GCN 14197 精化分析 T90=25.1±6.3 s 一致，Greiner+2024 表 4 分类 L；按目录 t90 判 lgrb。【alias】GRB 130211A（GCN 14195/14196/14197/14198/14199/14358 通告原文用名）；BAT 548276（external/swift_bat 快照 name_alt，官方目录名）。【宿主】Greiner+2024 仅给余辉位置周围深上限、无宿主探测，host_galaxy 不建。【测光检索（2026-12-20）】仓内 gcn/archive 全文检索 130211A 与 548276 命中 6 篇通告（14195/14196/14197/14198/14199/14358，均含本源信息；其中检索 548276 命中 5 篇、14199 仅含源名；另 11889 命中为数字巧合、属 GRB 110402A，无关）；external/rssgrbag（74 源射电光变）、external/grbsn_webtool 无本源记录；SciX API 无凭据 HTTP 401（audit/unverified.tsv 已登记 search-limited），改用 web 检索定位文献：命中 Greiner+2024（A&A 691 A158，本源唯一含测光表的已发表文献）与 Lucarelli+2022（IceCube 10 年中微子样本，无本源测光）；Greiner+2024 VoR（aanda.org）被 DataDome 整站反爬拦截、CDS-VizieR 网关不可达（unverified.tsv 登记 substituted），按三方交叉以 arXiv:2410.14441v1 全文 HTML（§4.1.6 + 表 3 + 脚注 5 + 表 4 日志）逐行取值，补 12 行：首 25 min r′/i′（中点 04:10 UT）、表 3 叠加行 g′r′i′z′J 探测 + H/K 上限（中点 06:57 UT，3.34 h，94/85 min）、2016-01-10 深上限 r′>25.8/i′>24.9/z′>24.4（Δ>2 mag 渐暗证据）；TNS 不适用（Swift GRB，无 AT 指定名）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
+  },
+  "articles": [
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND gamma-ray burst sample. I. Overview and statistics",
+      "bibtex": "@ARTICLE{2024A&A...691A158G,\n       author = {{Greiner}, J. and {Kr{\"u}hler}, T. and {Bolmer}, J. and {Klose}, S. and {Afonso}, P. M. J. and {Elliott}, J. and {Filgas}, R. and {Graham}, J. F. and {Kann}, D. A. and {Knust}, F. and {K{\"u}pc{\"u} Yolda{\\c s}}, A. and {Nardini}, M. and {Nicuesa Guelbenzu}, A. M. and {Olivares Estay}, F. and {Rossi}, A. and {Schady}, P. and {Schweyer}, T. and {Sudilovsky}, V. and {Varela}, K. and {Wiseman}, P.},\n        title = {The GROND gamma-ray burst sample. I. Overview and statistics},\n      journal = {A\\&A},\n         year = 2024,\n       volume = {691},\n          eid = {A158},\n         pages = {A158},\n          doi = {10.1051/0004-6361/202449659},\narchivePrefix = {arXiv},\n       eprint = {2410.14441},\n primaryClass = {astro-ph.HE}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
