@@ -1,29 +1,50 @@
 {
   "transient_id": "GRB181126A",
-  "alias": [],
-  "ra": 152.34775,
-  "dec": -29.68611,
-  "T0": "2018-11-26T09:54:09Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 181126A",
+    "BAT 873539",
+    "GRB181126413",
+    "bn181126413"
+  ],
+  "ra": 152.34888,
+  "dec": -29.68673,
+  "T0": "2018-11-26T09:54:08.097180Z",
+  "T0_ref": "GCN 23453（Swift/BAT 触发通告：At 09:54:08 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 181126A, trigger=873539；整秒）；亚秒取触发仪器官方目录 Swift/BAT Catalog trigger_time=2018-11-26T09:54:08.097180Z（仓内 external/swift_bat 快照；external/swiftgrbba 快照 trigger_time=09:54:08.000 整秒一致）；GCN 23453 内证：XRT 起观测 09:55:23.1 UT=T+75.0 s ⇒ BAT 触发=09:54:08.1，与目录亚秒一致。bot 原值 2018-11-26T09:54:09Z 与 BAT 目录差 −0.902820 s（<1 s）→ 只精化 T0、不写 T0_offset（《数据审核提示词》§3.2/§3.8）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 2.3,
-  "pos_ref": "GCN 23455",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 2.9,
+  "pos_ref": "external/swift_xrt_live（UKSSDC Swift-XRT GRB Catalogue，astrometric enhanced 位，Err90=2.9″，快照获取日期 2026-07-21）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "身份：Swift/BAT trigger 873539（GCN 23453 09:54:08 UT 触发；BAT refined GCN 23463；Fermi GBM 同暴亦触发，GCN 23457 trigger 564918854/181126413；XRT refined GCN 23459）。同日辨析（2026-12-20 仓内 gcn/archive 全文检索 181126 → 17 文件）：本暴相关 10 篇（23453/23454/23455/23457/23458/23459/23460/23462/23463/23531）；同日另有 GBM 触发 GRB 181126B（external/fermi_gbm 快照 bn181126162=trigger 564897175，03:52:50.350 UT，RA 80.58/Dec 18.71，GCN 23515/23523 ZTF/KAIT 所称即此暴）与 bn181126729（17:29:48.081 UT），时刻位置均不同、非同一事件；GCN 4736/4738/4751/4757/4760 的 trigger #181126 系 GRB 060211(A) 的 Swift 触发编号撞车、与本源无关。别名出处：GRB 181126A ← GCN 23453 subject/eventId 原文用名（10 篇相关通告一致）；BAT 873539 ← external/swift_bat name_alt（Swift/BAT Catalog 官方目录名）；GRB181126413（GCN 23457 原文 trigger 564918854/181126413 写法）与 bn181126413 ← external/fermi_gbm name_alt（Fermi GBM 官方目录名）。T0：bot 原值 2018-11-26T09:54:09Z（建库标记 bot_created=true、src=gcn_llm_extract、t0_basis=meta_trigger、t0_note=『t0 为 meta trigger-time（真实触发时刻）』——随审核改写删除，原值留档于此）改取触发仪器 Swift/BAT 官方目录亚秒 2018-11-26T09:54:08.097180Z（见 T0_ref）；差 −0.902820 s（<1 s）→ 直接精化 T0、不写 T0_offset（§3.2/§3.8）；机制备查：bot 原值整秒恰为 Fermi GBM 触发 09:54:09.943（GCN 23457/fermi_gbm 快照）的整秒截断值，疑 ETL 误取 GBM 触发锚（推断，留注）。定位：bot 原值 ra/dec=152.34775/−29.68611 系 GCN 23453 初报 XRT 位（3.9″，90%），而 bot 的 pos_error/pos_ref 却挂 GCN 23455（2.3″）——位与引用错位。本暴无任何光学/NIR 对应体（GCN 23460 UVOT 各波段、GCN 23458 z 限量 25.4 AB、GCN 23462 Ks 限量 23.6 AB，全部为限量），按 §3.1 优先级②取 X 射线增强位链最终值：external/swift_xrt_live（UKSSDC live 目录，快照获取日期 2026-07-21）astrometric enhanced 位 152.34888/−29.68673、Err90=2.9″（目录 README 列文档明示全部误差为 90% 置信）→ pos_error_confidence=90。备查链：GCN 23453 初报 152.34775/−29.68611（3.9″）→ GCN 23454 prompt enhanced 152.3477/−29.6875（2.5″）→ GCN 23455 enhanced 152.34848/−29.68747（2.3″）→ swiftgrbba 快照 xrt 位 152.34867/−29.68686（1.9″）→ swift_xrt_live 152.34888/−29.68673（2.9″，采纳）。分类：Swift/BAT 目录 t90=2.092±0.119 s（15–350 keV，external/swift_bat trigger 873539）与 Fermi GBM 目录 t90=2.112±0.405 s（50–300 keV，external/fermi_gbm bn181126413）均 >2 s（按目录 t90 判 lgrb）；但 external/mpe_greiner 快照分类 short_grb=true、GCN 23463 报谱滞 26/10 ms 且『intermediate between short and long GRBs』、无延伸发射，Zhang+2022（ApJL 939, L25）列其为带显著前兆 sGRB——来源冲突 → sub_tag 留空、列 PR 待决①（§3.9）。GCN 23457 初步 T90≈0.6 s（50–300 keV）系初报快值，与 GBM 目录终值 2.112 s 并列备查。测光检索（2026-12-20）：①仓内 gcn/archive 全文检索 181126 → 17 文件、本暴 10 篇全部核读（Swift 初报/XRT enhanced×2/XRT refined/BAT refined/GBM/UVOT UL 表/Gemini/Keck/MeerKAT），光学/NIR/射电限量全部入库；②external/rssgrbag（Chandra & Frail 2012 射电光变 74 源）0 命中；external/grbsn_webtool 0 命中；external/uvot_grb 快照无本源；③文献检索：审核端无 ADS/SciX API token（实测 HTTP 401，已登记 audit/unverified.tsv search-limited 行，ADS 侧结论记为未覆盖）→ 改用 OpenAlex（检索 GRB 181126A：11 命中=9 篇 GCN+2 篇研究文）、arXiv API（all:GRB 181126A、all:873539、all:181126.413 均 0 命中）、Crossref；两篇候选研究文 Zhang+2022（ApJL 939, L25）与 Perera+2026（ApJ 1012, 139）经 IOP VoR PDF 实取全文核读：均无本源测光表或新数值（前者仅列表提及本暴为带显著前兆 sGRB，后者仅联合探测框架表 C1 转引目录级触发参数）→ 无可补测光；本 PR 补入 GCN 23460 white 合成行与 GCN 23531 MeerKAT 射电限量行共 2 行，GCN 23453 FC 初报行按 §3.4 置 discard=y。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
-    "bot_created": true,
-    "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Zhang+2022",
+      "url": "https://doi.org/10.3847/2041-8213/ac9b55",
+      "title": "Tidally-induced Magnetar Super Flare at the Eve of Coalescence with Its Compact Companion",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Perera+2026",
+      "url": "https://doi.org/10.3847/1538-4357/aeb7e5",
+      "title": "A Multimission Detection Framework for High-energy Transients: Application to a 13 yr Fermi/GBM and Swift/BAT Sample",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
