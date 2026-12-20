@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB100514A",
-  "alias": [],
-  "ra": 328.82257080078125,
-  "dec": 29.15999984741211,
-  "T0": "2010-05-14T18:53:58Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 100514A",
+    "BAT 421962",
+    "Swift 421962"
+  ],
+  "ra": 328.82257,
+  "dec": 29.16001,
+  "T0": "2010-05-14T18:53:58.170320Z",
+  "T0_ref": "GCN 10759（Swift/BAT trigger 421962：At 18:53:58 UT the Swift Burst Alert Telescope (BAT) triggered and located GRB 100514A）；external/swift_bat 目录 trigger_time=2010-05-14T18:53:58.170320Z，external/swift_grb 目录同值互证；亚秒按 §3.2「只差亚秒以触发仪器给出的亚秒值为准」直接改进 T0（不写 T0_offset）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,45 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.7000000476837158,
-  "pos_ref": "SGA (UVOTGRB)",
+  "pos_error": 1.7,
+  "pos_ref": "GCN 10762（Swift-XRT enhanced，1.7 arcsec radius 90% confidence）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-18，Rusty-Harpoon@Zcode(A)，PR #1921。定位：原值 ra=328.82257080078125, dec=29.15999984741211 系 external/uvot_grb 目录快照 float32 残差（POS_REF=SGA、POS_ERR=1.7″），即 Swift-XRT enhanced 位；现清洗为 GCN 10762 精确值 ra=328.82257, dec=29.16001（astrometrically corrected XRT position，1.7 arcsec radius 90% confidence→pos_error_confidence=90），pos_ref 改指 GCN 10762；本源无已发表文献光学对应体精化位（检索见下），维持 §3.1 优先级② XRT enhanced；备查：GCN 10759 初始 XRT 位 328.82244,29.15989（4″）、BAT 地面位 328.757,29.175（2.5′）、GCN 10767 CrAO 光学对应体位 21:55:17.46 +29:09:36.13（USNO-B1 定标，±0.3″/坐标，在 XRT 误差圆内；GCN 级证据按 §3.1 不升级 pos）、swiftgrbba 快照 xrt 位 328.82246,29.15992（1.7″）。T0=2010-05-14T18:53:58.170320Z 为 Swift/BAT 触发时刻（trigger 421962，GCN 10759 整秒 18:53:58 UT）；原整秒值 2010-05-14T18:53:58Z 直接改为触发仪器目录亚秒：external/swift_bat trigger_time=2010-05-14T18:53:58.170320Z，external/swift_grb 同值互证（§3.2 只差亚秒以触发仪器亚秒为准，δ=+0.170320 s，不写 T0_offset）；bot ETL 时标家族排查通过（同日 AGILE 100514b 触发 01:09:49 UT 与本 T0 无整秒/整毫秒吻合，T0 未错锚他事件）。sub_tag=lgrb：external/swift_bat 目录 t90=23.016±6.615 s（15-350 keV，按目录 t90 判 lgrb）；GCN 10761 refined T90=26.2±8.2 s 同向；备查 Bi et al. 2018（arXiv:1810.03079）按 BAT3 归 XRR（X-ray rich，其 Table 2 T90=23.02 s 与目录同值；该文自述 most XRFs/XRRs are long GRBs，与 lgrb 不冲突；tags.json 无 xrr 键故不入 tag）。红移：无任何文献/GCN 给出（Tello+2012 FREDs 表 z=none；SHOALS Perley+2016 Paper I 样本未含本源），redshift 留 null。alias：GRB 100514A（GCN 10759 subject 原文用名）；BAT 421962（external/swift_bat name_alt 官方目录名）；Swift 421962（external/swift_grb name_alt 官方目录名）。银消口径备查：E(B-V)=0.10（Schlegel+1998，GCN 10759/10766 原文），各光学行 Gext_corr=n 依据见行 comment；UVOT 星等系统：GCN 10766 原文 using the UVOT photometric system（Poole et al. 2008）=Vega 系统，该块各行 mag_system=Vega；GCN 10759/10760/10763/10765/10767/10819 与 noc-db 块外行均未声明系统→mag_system 留空（noc-db 2 行 bot 已记 Vega，按 UVOT 惯例留用）。lc 逐行核对（93 行：10keV 77 行 + 非 keV 16 行）：77 行 Swift/XRT Burst Analyser 行只随 T0 平移 mjd（保 time 重算 mjd，BA 行 time 以 BAT 触发为纪元，§3.8），其余列与行序不动、source 恒空；UVOT noc-db 2 行（Roming+2017 MAST HLSP noc-db.fits 逐行核对：FILTER=NORM_TO=WHITE 且 SCALE_FACT=1.0，真星等非归一化伪星等；TIME=曝光加权时刻，time_err=半窗宽）保留；GCN 10766 九块窗口行全部由曝光起点改窗口中点+半宽；GCN 10759 white FC typical UL ~19.6 与 GCN 10766 white_FC 21.1±0.3 与 noc-db 同一 FC 曝光同测（初步/典型值被 VoR 数据库取代）置 discard=y；GCN 10760 R 行时间 bot 取整 2062.0→2061.6 s（原表 Mid 34.36 min），i′ 行按 SDSS i 键近似映射留注；GCN 10767 CrAO R 行按原表 mid(d)=0.2390 补 time_err=1710 s；新增 2 行（GCN 10763 MASTER-II 首帧 20 s 未滤光 UL 17.0、GCN 10819 CrAO I>22.9），行数 93→95。检索留证（2026-12-18）：仓内 gcn/archive 全文检索源名+触发号 421962 命中 10 篇并逐篇读文（含光学测光值 7 篇：10759/10760/10763/10765/10766/10767/10819；10761/10762 仅定位与 BAT 分析、10764 为 X 射线内容暂不处理）；external/rssgrbag 0 行、external/grbsn_webtool 无本源事件；ADS/SciX 无凭据（search-limited，登记 audit/unverified.tsv），改用 OpenAlex（命中 6 条均为 GCN 通告）+ Crossref + arXiv API + WebSearch + VoR PDF 直取核对：Gorbovskoy+2013（MASTER-II 网络，Astronomy Reports 57,233）Table 1 与 GCN 10763 一致，Roming+2017（ApJS 228,13）arXiv 全文 + noc-db FITS 逐行核对，Zhang+2014（log tburst=2.646±0.024，非 T90，无分类冲突）、Tello+2012（z=none）、SHOALS Paper I （Perley+2016，ApJ 817,7）未含本源，逐一排查通过。X 射线时间轴：T0 改亚秒后 77 行 keV 保 time 重算 mjd（整体 +0.170320 s），行数行序不变、source 恒空；GCN 10764 的 XRT 谱/光变参数（break 560±60 s、alpha1=5.15）属 X 射线范畴暂不处理。articles[]：登记 Roming+2017（noc-db 两行数值来源）、Gorbovskoy+2013（MASTER 行 VoR 互证）、Bi+2018（分类备查）；GCN 通告 0 条。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
+  "articles": [
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "bibtex": null,
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Gorbovskoy+2013",
+      "url": "https://doi.org/10.1134/S1063772913040033",
+      "title": "The MASTER-II network of robotic optical telescopes. First results",
+      "bibtex": null,
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Bi+2018",
+      "url": "https://arxiv.org/abs/1810.03079",
+      "title": "Statistical Study of the Swift X-ray Flash and X-ray Rich Gamma-Ray Bursts",
+      "bibtex": null,
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
