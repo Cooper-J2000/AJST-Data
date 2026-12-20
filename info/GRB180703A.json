@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB180703A",
-  "alias": [],
-  "ra": 6.541667,
-  "dec": -67.083333,
-  "T0": "2018-07-03T21:01:40.500000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 180703A",
+    "GRB180703876",
+    "GRB 180703.876",
+    "bn180703876"
+  ],
+  "ra": 6.4699,
+  "dec": -67.1802,
+  "T0": "2018-07-03T21:01:40.495Z",
+  "T0_ref": "触发仪器官方目录 external/fermi_gbm（HEASARC FERMIGBRST）trigger_time=2018-07-03T21:01:40.495Z（bn180703876 / trigger 552344505）；GCN 22896（GBM 团队）与 GCN 22883（LAT）均给 21:01:40.50 UT，与目录值差 5 ms<60 ms（取整）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -14,15 +19,15 @@
   ],
   "pos_error": 4.8,
   "pos_ref": "GCN 22931",
-  "redshift_type": null,
+  "redshift_type": "spec-host",
   "redshift_ref": "GCN 23889",
-  "comment": null,
+  "comment": "审核 2026-12-19（Rusty-Harpoon@Zcode(A)，claim PR #2106）。①定位改判（§3.1）：原 ra/dec=6.541667/−67.083333 系 mpe_greiner 快照粗位（快照原文 GRB X-ray position 00h26m10s −67°05′；Dainotti+2024 grbLC grbinfo.txt 同值），该值距 GCN 22931 位置约 6.0′（362.9″）、实为 Fermi/LAT 地面位量级，与原 pos_ref=GCN 22931／pos_error=4.8″ 不匹配（bot 挂错）；现按 §3.1 优先级②改取 Swift-XRT 确认余辉位置（GCN 22931）RA(J2000)=6.4699, Dec=−67.1802（=00:25:52.79, −67:10:48.7），误差 4.8″（radius, 90% confidence）→ pos_error_confidence=90（pos_ref 沿用 GCN 22931，现与坐标一致）；并列备查：LCO 光学候选体位（GCN 22892）RA=00:25:52.35, Dec=−67:10:43.4（~1″，USNOB-UCAC4 定标，GCN 级、非正式发表），在 XRT 误差圈边缘，与 MUSE 宿主一致（GCN 23889）；仓内检索未见已发表文献给出更高精度的对应体天体测量位。②T0 精化：旧值 2018-07-03T21:01:40.500000Z（bot ETL 取 GCN 22883 LAT 探测通告值 21:01:40.50 UT）→ 2018-07-03T21:01:40.495Z＝触发仪器 Fermi/GBM 官方目录 external/fermi_gbm trigger_time（bn180703876 / trigger 552344505）；GBM 团队通告 GCN 22896 同给 21:01:40.50 UT，差 5 ms<60 ms 系目录值取整，按「只差亚秒以触发仪器目录亚秒值为准」直接改进 T0（δ=T0新−T0旧=−0.005 s，全表 time 不动、mjd:=新T0+time 平移）。③alias：GRB 180703A（GCN 22883 原文用名）；GRB180703876（GCN 22896 原文用名 trigger 名，同 external/fermi_gbm name_alt）；GRB 180703.876（external/fermi_gbm name_alt 目录名，即 GCN 22883/22896 trigger 552344505 / 180703876 之日期.小数形）；bn180703876（external/fermi_gbm name_alt）。④分类：t90=20.7363±1.55722 s（external/fermi_gbm，50-300 keV），按目录 t90 判 lgrb（GCN 22896 T90≈20.2 s（50-300 keV）、GCN 22925 long duration、GCN 22900 AstroSat T90=20.9 s 互证）；Fermi-LAT 探测见 GCN 22883，sub_tag 保留 Fermi-LAT。⑤红移：z=0.6678 为 VLT/MUSE 宿主星系 [O III]4960,5008＋[O II]3727/29 发射线（GCN 23889），redshift_type=spec-host。⑥测光检索（2026-12-19）：仓内 gcn/archive 全文检索 13 篇涉本源（22882/22883/22891/22892/22896/22898/22900/22925/22926/22927/22931/22944/23889；另有 7 篇为同日他暴 GRB 180703B 不涉本源），其中含光学数值 4 篇（22892/22898/22944/22926）；external/rssgrbag、external/grbsn_webtool 无记录；ADS/SciX API 无凭据（WAF 拦截，已登记 audit/unverified.tsv search-limited），改经 Web 检索复核：本源无专文，Tak+2019（ApJ 883, 134，closure relations）仅 X 射线/高能时变分析、Sharma+2021／Polzin+2023／Aldowma+2024 均无光学测光表；Dainotti+2024 grbLC 数据已实际下载核对（github.com/SLAC-Gamma-Rays/grbLC grblc/data/mag_files/180703A_mag.txt，恰 6 行、其 source 列自注 GCN 22892/22898/22944，即全部为 GCN 转录）→ lc 去重置 discard=y 6 行、GCN 行按窗口中点/曝光中点修正 6 行、新增 MASTER-SAAO 18.3 上限 1 行（GCN 22926 第二次指向，LAT 误差框内），全表 12→13 行。MASTER-SAAO 首次指向（T0+576 s，limit 18.0）覆盖 ra=349.946 dec=−65.5794 区域、不含本暴场，不入库。",
   "sub_tag": [
     "lgrb",
     "Fermi-LAT"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -89,15 +94,20 @@
         "v": 0.25
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An optical gamma-ray burst catalogue with measured redshift -- I. Data release of 535 gamma-ray bursts and colour evolution},\n       journal = {Monthly Notices of the Royal Astronomical Society},\n       year = {2024},\n       month = sep,\n       volume = {533},\n       page = {4023-4043},\n       doi = {10.1093/mnras/stae1484},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D/abstract},\n}",
       "name": "Dainotti+2024",
-      "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "An optical gamma-ray burst catalogue with measured redshift – I. Data release of 535 gamma-ray bursts and colour evolution",
+      "url": "https://doi.org/10.1093/mnras/stae1484"
     },
     {
       "bibtex": "@ARTICLE{2024A&A...690A.261G,\n       author = {C. Guidorzi and R. Maccary and A. Tsvetkova and S. Kobayashi and L. Amati and L. Bazzanini and M. Bulla and A. E. Camisasca and L. Ferro and D. Frederiks and F. Frontera and A. Lysenko and M. Maistrello and A. Ridnaia and D. Svinkin and M. Ulanov},\n       title = {New results on the gamma-ray burst variability-luminosity relation},\n       journal = {A&A, 690, A261 (2024)},\n       year = {2024},\n       doi = {10.1051/0004-6361/202451401},\n       eprint = {2409.01644},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract},\n}",
