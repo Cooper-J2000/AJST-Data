@@ -1,10 +1,16 @@
 {
   "transient_id": "GRB131024B",
-  "alias": [],
-  "ra": 144.464,
-  "dec": 44.284,
-  "T0": "2013-10-24T21:35:31Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 131024B",
+    "BAT 575754",
+    "GRB131024900",
+    "GRB 131024.900",
+    "bn131024900"
+  ],
+  "ra": 144.50329,
+  "dec": 44.2715,
+  "T0": "2013-10-24T21:35:31.401340Z",
+  "T0_ref": "Swift/BAT GRB Catalog trigger_time=2013-10-24T21:35:31.401340Z（external/swift_bat summary_general.txt，trigger 575754；GCN 15371 整秒值 21:35:31 UT 为同值取整）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +18,31 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 2.1,
-  "pos_ref": "GCN 15371",
+  "pos_error": 2.6,
+  "pos_ref": "Swift-XRT enhanced 终位（UKSSDC，external/swiftgrbba xrt_ra/xrt_dec ±2.6″ 90%）；GCN 15374",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "Swift/BAT 触发（trigger 575754，GCN 15371），Fermi/GBM 亦触发（trigger 404343331/131024900，21:35:28.85 UT，GCN 15382）。T0：旧值 2013-10-24T21:35:31Z（GCN 15371 整秒）→ 改取触发仪器官方目录亚秒值 2013-10-24T21:35:31.401340Z（Swift/BAT GRB Catalog，external/swift_bat summary_general.txt GRB131024B 行），δ=+0.401340 s，全表 time 不动、mjd:=T0+time 重算（45 行 10keV X 射线行仅动 mjd；行数 50→71：新增 16 行光学上限 + 5 行 AMI 射电）。定位：旧值 ra=144.464/dec=44.284 实为 GCN 15383 BAT 地面位（误差 2.1 arcmin，90%，bot 曾误标 2.1 arcsec 且 pos_ref 误挂 GCN 15371）→ 改用 Swift-XRT enhanced 终值 ra=144.50329/dec=44.2715（±2.6″，90%，external/swiftgrbba xrt_ra/xrt_dec/xrt_error_radius；链条备查：GCN 15371 初步 enhanced 144.5032/44.2715 ±2.1″、GCN 15374 增强位 144.50331/+44.27151 ±2.8″，均 90% 置信）。光学/NIR 对应体从未探测（8 篇光学 GCN 全为上限），按《数据审核提示词》§3.1 优先级取② X 射线增强位；无红移。分类 lgrb：t90=96.816±27.406 s（15-350 keV，Swift/BAT 官方目录 external/swift_bat，按目录 t90 判 lgrb）；另并列 GCN 15383 t90=64.0±22 s、Fermi/GBM 目录 t90=45.3±5.5 s（50-300 keV，external/fermi_gbm）、Suzaku/WAM 称 long GRB（GCN 15453）。别名出处：GRB 131024B 为 GCN 15371 原文用名；GRB131024900、GRB 131024.900 为 external/fermi_gbm（FERMIGBRST）目录 name_alt 且 GCN 15382 原文用名 trigger 404343331/131024900；bn131024900 同目录名；BAT 575754 为 external/swift_bat 目录 name_alt。BAT 注量 1.2±0.2e-6 erg/cm2（15-150 keV，90%，GCN 15383）。射电：Zhang+2021（MNRAS stab465，arXiv:2010.12749）Table 1 radio-loud 样本行给本源 f_p,radio=610 μJy、RMS=70 μJy（15.7 GHz，AMI；z/Eγ,iso/n/Lν,p 四列为 ···），值转引自 Anderson+2018（MNRAS 473, 1512）→ 一手实取：OUP VoR 整站 Cloudflare 403 未通读（2026-12-18 实测，ORA 机构库同 403），按 arXiv:1709.06232 v1 TeX 源 tables_ami_cat_mnras.tex Table 2 本源行逐值＋VizieR CFA 镜像 J/MNRAS/473/1512/table2 机读表逐值交叉一致（SciX API 题录 bibcode 2018MNRAS.473.1512A 已核，登记 audit/unverified.tsv）。本源在 Anderson 目录为 Table 2 非探测（Radio Flag=N）：5 历元（2013-10-25/26/31、11-02/06）均为 Swift-XRT 位 PySE forced Gaussian fit，Sig=1.4–3.7σ_s 均低于 4σ_s 检出阈值——首历元 0.61±0.38 mJy/beam @ 0.19 d 即 Zhang 转引的 610 μJy（其 ±70 μJy 为图象 RMS 列而非 PySE 误差 ±380 μJy）；5 行已按库内同目录先例（GRB130625A/121128A 等）upperlimit=y 原值入库、Concat 行（−4.57±437.88 mJy）无单一历元锚点不入库；articles 登记实际采用值的 Anderson+2018（Zhang+2021 仅转引线索，未采用其数值）。测光检索（2026-12-18）：仓内 gcn/archive 13 篇（8 篇含光学上限/观测：15371/15376/15379/15380/15381/15390/15391/15392，共 21 个光学上限条目全部入库——既有 5 行（uvot-u FC、Nanshan、Xinglong、Mondy×2）修正后保留、新增 16 行光学；射电 5 行见上，13 篇 GCN 通告中无 AMI 本暴观测通报）；external/rssgrbag 无记录、external/grbsn_webtool 无该事件；OpenAlex 命中 12 条=9 篇 GCN+3 篇研究论文：Zhang+2014（ApJ 787,66，VoR 已核）仅给 prompt log t_burst=2.519±0.086、Perera+2026（ApJ，DOI 10.3847/1538-4357/aeb7e5，VoR 已核）为 GBM 检测框架样本，两篇无余辉测光表；Zhang+2021 AMI radio-loud 样本行为转引线索、追至 Anderson+2018 一手（见上）；arXiv 元数据检索 131024B 0 命中；一审时 ADS/SciX API 无 token 且 SciX 整站 WAF 拦截（已登记 audit/unverified.tsv search-limited 行），修复复核（2026-12-18）SciX API token 实测可用并核对题录。结论：光学/NIR 从未探测（全部上限，21 条目已入库）；射电有已发表 AMI 15.7 GHz 逐历元观测（非探测强制拟合，5 行已入库）。由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-18"
+    }
+  },
+  "articles": [
+    {
+      "name": "Anderson+2018",
+      "url": "https://doi.org/10.1093/mnras/stx2407",
+      "title": "The Arcminute Microkelvin Imager catalogue of gamma-ray burst afterglows at 15.7 GHz",
+      "bibtex": "@ARTICLE{2018MNRAS.473.1512A,\n       author = {{Anderson}, G.~E. and {Staley}, T.~D. and {van der Horst}, A.~J. and {Fender}, R.~P. and {Rowlinson}, A. and {Mooley}, K.~P. and {Broderick}, J.~W. and {Wijers}, R.~A.~M.~J. and {Rumsey}, C. and {Titterington}, D.~J.},\n        title = \"{The Arcminute Microkelvin Imager catalogue of gamma-ray burst afterglows at 15.7 GHz}\",\n      journal = {\\mnras},\n     keywords = {gamma-ray burst: general, radio continuum: transients, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2018,\n        month = jan,\n       volume = {473},\n       number = {2},\n        pages = {1512-1536},\n          doi = {10.1093/mnras/stx2407},\narchivePrefix = {arXiv},\n       eprint = {1709.06232},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2018MNRAS.473.1512A},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
