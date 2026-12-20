@@ -1,29 +1,58 @@
 {
   "transient_id": "GRB220118A",
-  "alias": [],
-  "ra": 192.26888,
-  "dec": 22.91562,
-  "T0": "2022-01-18T18:20:35Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 220118A",
+    "BAT 1093742",
+    "bn220118764",
+    "GRB220118764"
+  ],
+  "ra": 192.26849,
+  "dec": 22.91528,
+  "T0": "2022-01-18T18:20:38.099740Z",
+  "T0_ref": "Swift/BAT 触发（trigger 1093742）；external/swift_bat 目录 trigger_time=2022-01-18T18:20:38.099740Z，与 GCN 31490 整秒（18:20:38 UT）一致",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 2.2,
   "pos_ref": "GCN 31495",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "身份：Swift/BAT 触发（trigger 1093742，GCN 31490 整秒 18:20:38 UT）；Fermi/GBM 于 18:20:35.838 UT 亦触发（trigger 664222840.838306/220118764，GCN 31489/31506），T0 依「多仪器触发有 Swift 则以 Swift 为准」取 BAT 触发时刻。T0：原 bot 值 2022-01-18T18:20:35Z 为 Fermi GBM 整秒触发（extra_data.t0_basis=meta_trigger 错锚，触发仪器错取家族机制），现取 external/swift_bat 目录亚秒 trigger_time=2022-01-18T18:20:38.099740Z（GCN 31490 整秒一致），δ=+3.09974 s，全表（无 keV 行）按「保 mjd 平移 time」重算；原 t0_note「t0 为 meta trigger-time（真实触发时刻）」已随 t0_basis 一并改写迁移至本 comment。定位：原库 192.26888/+22.91562 为 GCN 31490 UVOT FC 候选体位置（0.75″ 90%），现按 §3.1 优先级改 GCN 31495 增强 XRT 位 192.26849/+22.91528（2.2″ 半径，90% 包含半径→pos_error_confidence=90）；GCN 31498 UVOT 精化 192.26885/+22.91562（0.44″ 90%）与 external/swiftgrbba uvot_ra=192.26883 备查；文献检索（2026-12-19）未见已发表光学对应体天测坐标。分类：lgrb——Fermi GBM 通告「likely LONG GRB」（GCN 31489）；t90=10.61±1.78 s（Swift/BAT 精化分析 15-350 keV，GCN 31499；external/swift_bat t90=10.608±1.780）与 GBM t90=18.944±2.611 s（50-300 keV，external/fermi_gbm；GCN 31506 给约 19 s），按目录 t90>2 s 判 lgrb。红移：无任何测量（13 篇相关 GCN 与检索文献均无 z）。alias 出处：GRB 220118A（<GCN 31490> 原文用名）、BAT 1093742（external/swift_bat 目录 name_alt）、bn220118764/GRB220118764（external/fermi_gbm 目录 name_alt，FERMIGBRST trigger_name）。测光检索（2026-12-19）：仓内 gcn/archive 全文命中 13 篇（31489/31490/31491/31493/31495/31496/31498/31499/31502/31505/31506/31507/31519，其中 9 篇含光学测光/上限数值；GCN 31494 为同日另一事件 GRB220118.50=Swift trigger 1093693（16h20m32.69s −15d50m45.2s）已排除，与本源 1093742 无关联）；external/rssgrbag、external/grbsn_webtool 无记录；ADS/SciX API 无凭据实测 HTTP 401（记 audit/unverified.tsv search-limited，ADS 侧结论未覆盖、不据此断言无文献），以 OpenAlex（命中 2 篇：Becerra+2023 表 3 仅样本行 E(B-V)=0.03/T90=10.61±1.78、无逐行测光；Zhang+2024 ApJS 972,39 GBM 深度学习分类样本）与 arXiv API（题录检索 0 命中）替代；GCN 站内容以仓内 46,198 篇全文档案为准。Rhodes+2026（AMI-GRB-2）在线目录 1 行 15.5 GHz 上限已入库。本 PR 新增 9 行（MASTER 3、NUTTelA-TAO 5、AMI-LA 1），基线 37 行全部逐行核对修订（无 keV 行）。X 射线：Swift/XRT 有观测（GCN 31490/31495），lc 原无 keV 行，按 §3.3 X 射线暂不入库。UVOT FC 早段白光（GCN 31490，17.83±0.15）与官方定标行（GCN 31498，17.73±0.07）的版本裁决见 lc 行注（FC 行 discard=y 留档）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog",
+    "t0_note": "T0=Swift/BAT 触发时刻（external/swift_bat 目录 trigger 1093742 trigger_time=2022-01-18T18:20:38.099740Z；GCN 31490 整秒一致）；原 bot 值 t0_basis=meta_trigger、t0_note「t0 为 meta trigger-time（真实触发时刻）」实为 Fermi GBM 整秒触发（18:20:35），已改写并留 info.comment 备查",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-19"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Becerra+2023",
+      "url": "https://doi.org/10.1093/mnras/stad2513",
+      "title": "Understanding the nature of the optical emission in gamma-ray bursts: analysis from TAROT, COATLI, and RATIR observations",
+      "bibtex": null,
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Rhodes+2026",
+      "url": "https://arxiv.org/abs/2608.13697",
+      "title": "The second Arcminute Microkelvin Imager - Large Array Gamma-ray burst radio afterglow catalog",
+      "bibtex": null,
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
