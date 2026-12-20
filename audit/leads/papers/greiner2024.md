@@ -281,3 +281,20 @@ GRB070621, GRB080130, GRB080319B, GRB080405, GRB080414, GRB080723A, GRB080802, G
 - **vizier.cfa.harvard.edu 镜像本会话可通**（ASU-TSV 全表实取 tablea2 123 行；cdsarc.cds.unistra.fr/viz-bin/cat 落地页亦可开，FTP ReadMe 路径 404），7 行上限已按 tablea2 两小数原样入库（g′>25.90/r′>25.10/i′>24.40/z′>24.30/J>21.60/H>21.00/K>20.20，mid 39.10 h，footnote 1=See Notes on individual sources：7″ XRT 圆内三颗不衰减场源）。
 - **L/S=L** 已按 §3.9 用作本源 sub_tag=lgrb 判据之一（与 swift_bat 目录 t90=64.0±1.6 s、swift_grb t90=73.6 s 互证）。
 - 接手其它源者照旧：不得直接抄表，须自行打开原文/CDS 机读表逐值核对。
+| GRB080405 | 表2 | mid 39.10 h, 曝光 90.0/76.0 min; g'>25.90, r'>25.10, i'>24.40, z'>24.30, J>21.60, H>21.00, K>20.20; 注1 | — | mention-only | 表2＝未发表 GROND 测光或对 GCN 的更新（AB 星等），过增量门槛，待接手逐值核对 |
+| GRB140719A | 表2 | mid 17.89 h, 曝光 62.0/65.0 min; g'>24.40, r'23.91±0.10, i'23.51±0.17, z'>23.00, J>20.30, H>19.80, K>18.60; 注1 | PR #2060 | extracted（2026-12-19 Rusty-Harpoon@Zcode(A)，PR #2060 已采纳：arXiv v1 e-print TeX Table 2 逐值录入 7 行，time=T−T_o=17.89 h=64404.0 s、time_err=半曝光 1860/1950 s、AB、Gext_corr=n；另按附录 A.36 补第二历元 3 行——mid 2014-07-24T23:34 UT、r′24.33±0.27 / i′>23.8 / z′23.01±0.32 forced detection；同夜 GCN 16611 初值 7 行置 discard=y；CDS 本轮整站不可达） | 表2＝未发表 GROND 测光或对 GCN 的更新（AB 星等），过增量门槛 |
+## 附记（2026-12-19，GRB140719A 审核，Rusty-Harpoon@Zcode(A)，PR #2060）
+- **表 2 本源行已采纳入库（7 行）**：time=T−T_o=17.89 h=64404.0 s（表列中点）、time_err=半曝光
+  （光学 62 min/2=1860 s、NIR 65 min/2=1950 s）、AB 系（表注全表声明）、Gext_corr=n；
+  数值取自 arXiv:2410.14441v1 e-print TeX Table 2 逐值录入（本轮 A&A VoR DataDome、
+  CDS 三域名整站均不可达，见 audit/unverified.tsv）；同夜 GCN 16611 初值 7 行
+  （mid 18.4 h：g>25.3/r=23.7±0.2/i=22.9±0.2/z>23.8/J>21.4/H>20.9/K>19.5）
+  被 VoR 修订值取代、置 discard=y 留证（表 2 caption 明示 updates relative to published GCNs）。
+- **附录 A.36 增量（此前卡未载）**：位置精化为 11:26:24.3, -50:08:04.8 ±0.2″/坐标
+  （GCN 16611 为 ±0.5″），已按 §3.1 优先级①改 info 定位；第二历元（5 夜后，
+  mid 2014-07-24T23:34 UT）r′=24.33±0.27、i′>23.8、z′=23.01±0.32（forced detection）
+  补 3 行入库，原文提示该历元可能已受宿主贡献（行注如实转写）。
+- **T0 互证**：allgrbs 行 `140719A & L & 0719-23:04:27 & 61832 & n & 16611`
+  （起点锚 0719-23:04:27 UT）；Swift/BAT 触发 05:53:55.2 UT（GCN 16606），
+  亚秒值 05:53:55.204500 照录 external/swift_bat 目录（trigger 605612），
+  本源 65 行 mjd 已按新 T0 重算（time 不动）。
