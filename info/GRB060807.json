@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB060807",
-  "alias": [],
-  "ra": 252.52,
-  "dec": 31.591,
-  "T0": "2006-08-07T14:41:35Z",
-  "T0_ref": null,
+  "alias": [
+    "BAT 223217",
+    "Swift 223217"
+  ],
+  "ra": 252.510833333,
+  "dec": 31.591861111,
+  "T0": "2006-08-07T14:41:35.402420Z",
+  "T0_ref": "external/swift_bat（Swift/BAT 官方在线目录 batgrbcat，Lien+2016 在线版，2026-07-21 快照）summary_general trigger_time=2006-08-07T14:41:35.402420Z；external/swift_grb 同值；GCN 5409 通告整秒 14:41:35 UT 为其整数秒近似",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +15,38 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 180.0,
-  "pos_ref": "GCN 5409",
-  "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 0.5,
+  "pos_ref": "GCN 5420（NOT 光学余辉位置；变暗确认 GCN 5424）",
+  "redshift_type": "upperlimit",
+  "redshift_ref": "Fynbo+2009（2009ApJS..185..526F，DOI 10.1088/0067-0049/185/2/526）",
+  "comment": "bot 由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。审核（Rusty-Harpoon@Zcode，2026-12-20）。【身份】Swift/BAT trigger 223217（GCN 5409 原文 'At 14:41:35 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 060807 (trigger=223217)'；external/swift_bat name_alt 'BAT 223217'、external/swift_grb name_alt 'Swift 223217'（HEASARC SWIFTGRB, Donato+2012）、external/uvot_grb TRIG_UT 2006-219-14:41:35 互证）。【T0】原 2006-08-07T14:41:35Z（GCN 5409 通告整秒值）；改 2006-08-07T14:41:35.402420Z＝触发仪器官方目录亚秒值（external/swift_bat 即 batgrbcat 在线目录 Lien+2016 版 summary_general trigger_time，external/swift_grb 同值，两快照均 2026-07-21 取），δ=+0.402420 s，按 §3.2「只差亚秒的 T0 直接改进 T0」执行（2026-12-06 维护者强制口径，commit d8da5ea6）；行级：86 行 X 射线 BA 行 time 本以 BAT 触发为纪元 → 保 time、重算 mjd（9 位小数），11 行光学行（GCN 绝对 UT/整秒通告历元）→ 保 mjd/绝对 UT 锚、time 平移 −0.402420 s，逐行断言 |mjd−(T0+time)|≤1e-3 s（scripts/verify_timebase.py）。T90=54.048±11.69 s（Swift/BAT 目录，15-350 keV；external/swift_grb t90=53.74 s、GCN 5421 精化 34±4 s，三者皆长暴量级），按目录 t90 判 lgrb。【定位】改光学余辉位置 252.510833333/31.591861111（±0.5″，GCN 5420 NOT 原文 '(RA,Dec)=16:50:02.6, +31:35:30.7 (J2000.0) with an uncertainty of about 0.5\"'；该源经 GCN 5424 相对测光 6.69–8.93 h 变暗 0.61±0.06 mag 确认为余辉；HEASARC SWIFTGRB 主坐标同此值、pos_flag=G、pos_ref=2006GCN..5420....1F；external/uvot_grb POS_ERR=0.5 POS_REF=GCN5420）；来源未标注置信水平，pos_error_confidence 留空。旧值 252.52/31.591 为 BAT 地面位（GCN 5409 on-board 3′=180″，90% containment）备查；X 射线增强位备查：UKSSDC live 252.51087/31.59168（1.4″@90%，external/swift_xrt_live 2026-07-21 快照）、Goad+2007（A&A 476, 1401）UVOT astrometry 增强位 16:50:02.62 +31:35:30.2 ±1.6″（90%）、GCN 5423 XRT 精化位 16:50:02.97 +31:35:30.5 ±3.5″（90% containment）。【红移】z=3.4 为光谱上限而非测量值：Fynbo+2009（ApJS 185, 526；VoR IOP 全文已核，arXiv v2 同值交叉）附录 A.26 'There is a single marginal line at 5200 Å...If it is due to Lyα, then the redshift of the burst would be 3.28. From the absence of a spectral break we set a conservative upper limit of z<3.4'（表 27 该线 EW 0.6±0.3 无认证）；redshift_type=upperlimit（原 catalog:mpe_greiner 记 z=3.4，其 z_flag=ul 即上限口径；swift_grb redshift_type='SL' 引 2009ApJS..185..526F 同此上限；uvot_grb/SGA redshift=3.4 亦为转录）。Butler GCN 5435 X 射线谱线解 z=0.4/1.0/1.6/4.5（dz/z~0.2）仅备查。宿主：GCN 5672 NOT/ALFOSC 在余辉位探测扩展源（V=24.9±0.1、R=24.26±0.05、i=22.1±0.2；Sep 20/22 两夜，8×600 s V/R + 9×600 s i）称 'very likely the host galaxy' 但仅日期级时间锚、且作者自言需更多波段定论——属候选宿主，不建 host_galaxy，其测光不入 lc。【测光检索】（2026-12-20）仓内 gcn/archive 全文检索 '060807'/'223217' 命中 16 篇（5409/5410/5411/5412/5415/5417/5420/5421/5422/5423/5424/5425/5426/5430/5435/5672，逐篇核对；5426 为同日 SGR 1806-20 活动表、非本源）：含光学内容 8 篇——5409/5410/5411/5412/5417/5425/5430 已入 lc、5420 仅有位置与 'detected in V,R,i' 无星等、5672 宿主仅日期锚不入；5415 为 SDSS 震前场数据（GCN 5420 证 'not detected in SDSS'，无瞬变锚点）；5422 仅 R−K~5 相对色、5424 仅 0.61±0.06 mag 相对变暗、5423/5435 为 X 射线内容不入库。external/rssgrbag、grbsn_webtool、konus_wind、saxgrbmgrb、fermi_lat、heasarc_grbcat 无本源记录，uvot_grb/swift_bat/swift_grb/mpe_greiner 仅目录级参数。ADS/SciX 无 token 走 OpenAlex+arXiv+Crossref 回退链（audit/unverified.tsv 已登记 search-limited）：OpenAlex \"GRB 060807\" 21 works（10 篇 GCN + 11 篇论文），论文逐篇判读——Fynbo+2009（z<3.4 上限 + 表 2 Magacq R≈22.9@9.5 h，新入 1 行）、Goad+2007（定位备查）、Zheng+2009（RAA 9, 1103 表 1 'Flux Density R@11h=16.84 µJy' 系按 Duscha GCN 5417 限值标度的派生值，脚注 'supplemented by us... Duscha et al. (2006)'，不入库）、Zafar+2011（A&A 532, A143 原文 'GRB 060807 has no redshift estimation' 排除）、Perley+2013（ApJ 778, 128 明确排除）、Kann+2010 I（ApJ 720, 1513）/Kann+2011 II（ApJ 734, 96）全文 0 命中。GCN 5425 五行旧 time=166/190/214/238/266 s 为 bot ETL 整块错锚：5 行同差 −455 s（166+455=621 恰为原文 M2/W1/U/B/W2 T_range 起点）且以窗起当时刻，按原文 T_range 重锚取窗口中点，并补 WHITE/V 两行共加限值；GCN 5409 找图行改曝光中点；GCN 5410/5412 改窗口中点+半窗；GCN 5417 band w→G（白光无滤光片口径）+ 半曝光；GCN 5430 Gnosca 行改堆叠中心 20:45 UT、新增 Durig 行。UVOT 各行未银消改正（原文声明 E(B-V)=0.03）、地面各行全文无改正声明 → Gext_corr=n；各行原文未声明星等系统，UVOT 惯例 Vega（Breeveld+2011），本库按 §3.3 留空并在行注注明。新增 4 行（GCN 5425 WHITE/V、GCN 5430 Durig、Fynbo+2009 Magacq），X 射线 86 行仅按 §3.8 重算 mjd。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-20"
+    }
+  },
+  "articles": [
+    {
+      "bibtex": "@ARTICLE{2009ApJS..185..526F,\n       author = {J. P. U. Fynbo and P. Jakobsson and J. X. Prochaska and D. Malesani and C. Ledoux and A. de Ugarte Postigo and M. Nardini and P. M. Vreeswijk and K. Wiersema and J. Hjorth and J. Sollerman and H.-W. Chen and C. C. Th\\\"one and G. Bj\\\"ornsson and J. S. Bloom and A. J. Castro-Tirado and L. Christensen and A. De Cia and A. S. Fruchter and J. U. Gorosabel and J. F. Graham and A. O. Jaunsen and B. L. Jensen and D. A. Kann and C. Kouveliotou and A. J. Levan and J. R. Maund and N. Masetti and B. Milvang-Jensen and E. Palazzi and D. A. Perley and E. Pian and E. Rol and P. Schady and R. L. C. Starling and N. R. Tanvir and D. J. Watson and D. Xu and T. Augusteijn and F. Grundahl and J. H. Telting and P.-O. Quirion},\n       title = {Low-Resolution Spectroscopy of Gamma-ray Burst Optical Afterglows: Biases in the Swift Sample and Characterization of the Absorbers},\n       journal = {The Astrophysical Journal Supplement Series},\n       year = {2009},\n       volume = {185},\n       pages = {526},\n       doi = {10.1088/0067-0049/185/2/526},\n       eprint = {0907.3449},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2009ApJS..185..526F/abstract}\n}",
+      "name": "Fynbo+2009",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Low-Resolution Spectroscopy of Gamma-ray Burst Optical Afterglows: Biases in the Swift Sample and Characterization of the Absorbers",
+      "url": "https://doi.org/10.1088/0067-0049/185/2/526"
+    },
+    {
+      "bibtex": "@ARTICLE{2007A&A...476.1401G,\n       author = {M. R. Goad and L. G. Tyler and A. P. Beardmore and P. A. Evans and S. R. Rosen and J. P. Osborne and R. L. C. Starling and F. E. Marshall and V. Yershov and D. N. Burrows and N. Gehrels and P. W. A. Roming and A. Moretti and M. Capalbi and J. E. Hill and J. A. Kennea and S. Koch and D. Vanden Berk},\n       title = {Accurate early positions for Swift GRBs: enhancing X-ray positions with UVOT astrometry},\n       journal = {Astronomy & Astrophysics},\n       year = {2007},\n       volume = {476},\n       pages = {1401},\n       doi = {10.1051/0004-6361:20078436},\n       eprint = {0708.0986},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2007A%26A...476.1401G/abstract}\n}",
+      "name": "Goad+2007",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Accurate early positions for Swift GRBs: enhancing X-ray positions with UVOT astrometry",
+      "url": "https://doi.org/10.1051/0004-6361:20078436"
+    }
+  ],
   "host_galaxy": null
 }
