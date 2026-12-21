@@ -1,8 +1,9 @@
 name: audit-progress
 
+# 进度图 audit/progress.svg 改为「每批合并列车完成后」由维护者更新，不再每日定时触发：
+#   python3 tools/audit_progress.py && git add audit/progress.svg && git commit && git push
+# 本 workflow 只保留手动触发（workflow_dispatch）作为同一逻辑的备用入口，不占每日定时配额。
 on:
-  schedule:
-    - cron: '37 0 * * *'
   workflow_dispatch:
 
 permissions:
@@ -21,7 +22,7 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: Generate daily review progress
+      - name: Generate review progress
         run: python3 tools/audit_progress.py
 
       - name: Commit changes
@@ -33,5 +34,5 @@ jobs:
           git config user.name "ajst-audit-bot"
           git config user.email "actions@users.noreply.github.com"
           git add audit/progress.svg
-          git commit -m "audit: 每日审核进度（$(date -u +%F)）"
+          git commit -m "audit: 审核进度（$(date -u +%F)）"
           git push

@@ -119,7 +119,7 @@ https://raw.githubusercontent.com/Cooper-J2000/AJST-Data/main/%E6%95%B0%E6%8D%AE
 
    ![第一阶段数据审核进度](https://raw.githubusercontent.com/Cooper-J2000/AJST-Data/main/audit/progress.svg)
 
-   进度按 `info/*.json` 中标记为 `reviewed` 的源统计，每日自动更新。
+   进度按 `info/*.json` 中标记为 `reviewed` 的源统计，于每批合并完成后更新（`python3 tools/audit_progress.py`）。
 
 2. **X 射线余辉数据统一导入**：以 Swift/XRT 数据为主，统一导入 X 射线余辉数据。
 3. **宿主星系信息处理**：整理并完善宿主星系信息。
