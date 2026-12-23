@@ -3,26 +3,26 @@
   "alias": [
     "SN2005nc"
   ],
-  "ra": 278.13575000000003,
-  "dec": 26.33961111111111,
+  "ra": 278.1359166666667,
+  "dec": 26.3393333333333,
   "T0": "2005-05-25T00:02:53.517080Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 3466 (Swift/BAT trigger 00:02:53 UT); Swift/BAT catalog trigger_time=2005-05-25T00:02:53.517080Z",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 0.61,
+  "redshift": 0.606,
   "tag": [
     "grb",
     "sn"
   ],
-  "pos_error": 0.5,
-  "pos_ref": "https://www.wis-tns.org/object/2005nc",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.2,
+  "pos_ref": "Blustin+2006 §2.3 (UVOT counterpart)",
+  "redshift_type": "spec",
+  "redshift_ref": "Della Valle+2006 (z=0.606)",
+  "comment": "Step-5 审核（2026-12-23）：身份由 Swift/BAT GCN 3466、Blustin+2006 UVOT 对应体与 SN2005nc 互证。定位由旧宿主坐标 RA=278.13575、Dec=26.339611（TNS）改为 Blustin+2006 §2.3 UVOT 对应体 RA=18h32m32.62s、Dec=+26d20'21.6''（278.1359167, 26.3393333），误差 0.2''；原文未标注置信水平，pos_error_confidence 留空。红移由 0.61 修正为 Della Valle+2006 的 0.606（spec）。T0 保持 Swift/BAT 目录触发时刻 2005-05-25T00:02:53.517080Z；GCN 3466 只给整数秒 00:02:53 UT，目录值用于亚秒精度。GCN 3479 给 T90=8.8±0.5 s，按通告 t90 判 lgrb，移除旧 XRR。独立复查修复（2026-12-24）：光变全量回原表/通告：Blustin+2006 Table 3 119 行（补回 52162 s UVW2 上限）；Klotz+2005 Table 1 36 行（恢复 CR 原值、2σ→1σ，原表两条 18.931 min 保留一活跃一弃点，删除误导入第三条并补回 108.318 min/17.91 行）；Kann+2010 Table 1 26 行（恢复各望远镜，原文已做银河消光改正）；Roming+2017 MAST NOC 261 行与 FITS 逐行核对，64 行与 Blustin 同曝光重叠者弃点；GCN 3480 prompt 两条 9.0 mag 上限、GCN3485 三行 time_err=300 s；GCN 3486/3487/3488/3489/3507/3550/3567/3568 时刻按原文 UTC/相对时长重算。GCN3492/3493 与 GCN3506 第一历元六行及第二历元 I 上限为 Kann+2010 同观测后续修订版取代，早期版弃点留证。Blustin+2006 Table 4 三条白色光 equivalent V 按窗口中点/半窗宽留证，采用后续 Roming+2017 MAST NOC 默认版，早期版弃点。BOOTES 线索卡已回 Jelinek+2010 arXiv 全文：正文 V=15.0 探测与表内 V>18.1 上限同列 383 s，且未给曝光时长/中点，VoR 403；为避免臆造中点，本轮不补 BOOTES 行，列待决。测光检索（2026-12-23）：仓内 gcn/archive 本工作树未提供；rssgrbag 1 条、grbsn_webtool 1 事件；GCN 站实际打开 25 篇；SciX 39 条主检索 + 2 条 DOI 补查；Crossref/arXiv/OpenAlex 已交叉→首轮补 3 行（GCN3485 R、Blustin 52162、Klotz 重复行留证）；独立复查修复轮补回 Klotz 108.318 min 行，并新增 13 行（GCN3465 一条、GCN3480 两条、GCN3491 一条、GCN3506 第一历元六条、Blustin Table 4 三条留证），累计净 +16 行；GCN3480 时间字段按标准 T0 改正为 21.48292/81.48292 s；GCN3491 首曝光 R=18.9±0.2 已补录；因与 Kann+2010 首条 SARA 的时间语义/版本关系未确证，保留为活跃候选并列待决，不擅自弃点。 | 溯源专项复审（2026-12-24）：Chandra & Frail VoR 已核，rssgrbag 的 8.46 GHz/0.164 mJy/13.5 d 二手点不在正式表中，弃点留证并登记 missing。",
   "sub_tag": [
     "SN-lc",
-    "XRR"
+    "lgrb"
   ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
@@ -89,7 +89,12 @@
         "v": 5.488198757763976
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@StepCode(R)",
+      "date": "2026-12-24"
+    }
   },
   "articles": [
     {
@@ -161,6 +166,30 @@
       "source": "bot",
       "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
       "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@StepCode(R)"
+    },
+    {
+      "name": "Jelinek+2010",
+      "url": "https://doi.org/10.1155/2010/432172",
+      "title": "Four Years of Real-Time GRB Followup by BOOTES-1B (2005-2008)",
+      "source": "Rusty-Harpoon@StepCode(R)"
+    },
+    {
+      "name": "Kann+2010",
+      "url": "https://doi.org/10.1088/0004-637X/720/2/1513",
+      "title": "The Afterglows of Swift-era Gamma-Ray Bursts. I.",
+      "source": "Rusty-Harpoon@StepCode(R)"
+    },
+    {
+      "name": "Chandra & Frail+2012",
+      "url": "https://doi.org/10.1088/0004-637X/746/2/156",
+      "title": "Radio Afterglows of Gamma-Ray Bursts",
+      "source": "Rusty-Harpoon@StepCode(R)"
     }
   ],
   "host_galaxy": {
