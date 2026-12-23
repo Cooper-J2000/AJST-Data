@@ -1,22 +1,22 @@
 {
   "transient_id": "GRB070411A",
   "alias": [],
-  "ra": 107.3375,
-  "dec": 1.083333,
-  "T0": "2007-04-11T20:12:33Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "ra": 107.33304,
+  "dec": 1.064667,
+  "T0": "2007-04-11T20:12:33.316Z",
+  "T0_ref": "Tsvetkova+2021 Table 1 (BAT trigger 275087)",
+  "T0_offset": -16.416,
+  "T0_offset_ref": "Tsvetkova+2021 Table 1",
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 2.95,
+  "redshift": 2.9538,
   "tag": [
     "grb"
   ],
-  "pos_error": 4.7,
-  "pos_ref": "GCN 6267",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.6,
+  "pos_ref": "Roming+2017 MAST UVOTGRB grb-cat (SGA)",
+  "redshift_type": "spec",
+  "redshift_ref": "Tsvetkova+2021, ApJ 908, 83, Table 1",
+  "comment": "审核2026-12-23：Swift/BAT trigger 275087 与 GCN 6267、Roming+2017 MAST 目录互证身份。定位由旧 BAT 位 107.3375,+1.083333（3 arcmin）改为已发表光学对应体目录值 107.33304,+1.064667、pos_error=0.6 arcsec（Roming+2017 MAST UVOTGRB grb-cat, POS_REF=SGA）；来源未标注置信水平，pos_error_confidence 留空。复查修复2026-12-24：T0 采用 Tsvetkova+2021 Table 1 的 BAT 触发 20:12:33.316Z；GCN 6487 的 20:12:33.120 为另一通告亚秒值，按触发仪器正式表优先。Table 1 同时给出 BB 分解爆发起始 t0=-16.416 s，满足 |offset|>1 s，写入 T0_offset 且不改写光变时间轴。全表原 time 均为旧整数秒历元，故统一 time-=0.316 s、mjd 不变；X 射线行仅按 §3.8 例外改 time，其余字段不动。红移采用 Tsvetkova+2021 Table 1 的 2.9538（spec）；GCN 6283 初步值 2.954。测光检索（2026-12-23）：仓内 gcn/archive 不存在，rssgrbag 0、grbsn_webtool 0；SciX 数字片段召回 31 条（25 条 GCN/GCN Report、6 篇研究文献），实际读取 22 篇 GCN 原文、Dainotti+2024 MRT 78 行、Roming+2017 MAST NOC 24 行及 Bi+2018 Table 2 MRT；补 1 行 Crni Vrh B>20.0 上限。TLS 原 GCN dt 已是曝光中点，旧库再加半曝光；Crni Vrh/UVOT 起点与窗口已按原文改为中点并填 time_err。XRR 标签由 Bi+2018 Table 2 MRT 的 XRR 070411 行证实。既有 extra_data.params.variability.src=guidorzi2025 是 external/guidorzi2025/README.md 明示的目录短名，对应 articles 中 Guidorzi+2024（bibcode 2024A&A...690A.261G），并非年份冲突；params 为只读派生缓存，未改。 | 溯源专项复审（2026-12-24）：active 行 reference 已全部规范为实际核验的 GCN/Melandri/Roming 原始来源，Dainotti 仅作交叉核对。",
   "sub_tag": [
     "XRR"
   ],
@@ -92,22 +92,27 @@
         "v": 0.243
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@StepCode(R)",
+      "date": "2026-12-24"
+    }
   },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {MNRAS},\n       volume = {533},\n       pages = {4023-4043},\n       doi = {10.1093/mnras/stae1484},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
       "name": "Dainotti+2024",
-      "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "source": "Rusty-Harpoon@StepCode(R)",
+      "title": "An optical gamma-ray burst catalogue with measured redshift – I. Data release of 535 gamma-ray bursts and colour evolution",
+      "url": "https://doi.org/10.1093/mnras/stae1484"
     },
     {
       "bibtex": "@ARTICLE{2021ApJ...908...83T,\n       author = {A. Tsvetkova and D. Frederiks and D. Svinkin and R. Aptekar and T. L. Cline and S. Golenetskii and K. Hurley and A. Lysenko and A. Ridnaia and M. Ulanov},\n       title = {The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT},\n       journal = {ApJ 908 83 (2021)},\n       year = {2021},\n       doi = {10.3847/1538-4357/abd569},\n       eprint = {2012.14849},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract},\n}",
       "name": "Tsvetkova+2021",
-      "source": "bot",
+      "source": "Rusty-Harpoon@StepCode(R)",
       "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
-      "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+      "url": "https://doi.org/10.3847/1538-4357/abd569"
     },
     {
       "bibtex": "@ARTICLE{2024A&A...690A.261G,\n       author = {C. Guidorzi and R. Maccary and A. Tsvetkova and S. Kobayashi and L. Amati and L. Bazzanini and M. Bulla and A. E. Camisasca and L. Ferro and D. Frederiks and F. Frontera and A. Lysenko and M. Maistrello and A. Ridnaia and D. Svinkin and M. Ulanov},\n       title = {New results on the gamma-ray burst variability-luminosity relation},\n       journal = {A&A, 690, A261 (2024)},\n       year = {2024},\n       doi = {10.1051/0004-6361/202451401},\n       eprint = {2409.01644},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract},\n}",
@@ -115,6 +120,24 @@
       "source": "bot",
       "title": "New results on the gamma-ray burst variability-luminosity relation",
       "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
+    },
+    {
+      "name": "Roming+2017",
+      "source": "Rusty-Harpoon@StepCode(R)",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13"
+    },
+    {
+      "name": "Melandri+2008",
+      "source": "Rusty-Harpoon@StepCode(R)",
+      "title": "The Early-Time Optical Properties of Gamma-Ray Burst Afterglows",
+      "url": "https://doi.org/10.1086/591243"
+    },
+    {
+      "name": "Bi+2018",
+      "source": "Rusty-Harpoon@StepCode(R)",
+      "title": "Statistical Study of the Swift X-Ray Flash and X-Ray Rich Gamma-Ray Bursts",
+      "url": "https://doi.org/10.3847/1538-4357/aadcf8"
     }
   ],
   "host_galaxy": null
