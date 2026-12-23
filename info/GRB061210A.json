@@ -1,29 +1,30 @@
 {
   "transient_id": "GRB061210A",
   "alias": [
-    "GRB 061210"
+    "GRB 061210",
+    "Swift 243690"
   ],
-  "ra": 144.52196,
-  "dec": 15.62147,
+  "ra": 144.5218333,
+  "dec": 15.62125,
   "T0": "2006-12-10T12:20:39Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 5904",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Suzaku/WAM",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 0.4095,
   "tag": [
     "grb"
   ],
-  "pos_error": 138.0,
-  "pos_ref": "GCN 5905",
-  "redshift_type": null,
-  "redshift_ref": "catalog:minaev2020; GCN 5946",
-  "comment": "catalog-only: Minaev & Pozanenko 2020 (MNRAS 492, 1919) Type I/II sample",
+  "pos_error": 3.4,
+  "pos_ref": "GCN 5983",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Fong+2022 Table 2 MRT; GCN 5946",
+  "comment": "审核（2026-12-23）：T0=2006-12-10T12:20:39Z 由 GCN 5904 的 Swift/BAT 触发时刻确认，GCN 5917 的 Suzaku/WAM 触发同为该整秒；Trigger_Instrument 采用首先官方报告的 Swift/BAT。复查修复（2026-12-24）：顶层暂现源位置采用 GCN 5983 的 XRT 天体测量修正后 S2 位置 RA=09:38:05.24, Dec=+15:37:16.5（144.5218333, 15.62125），pos_error=3.4 arcsec、90% containment、pos_ref=GCN 5983。Fong+2022 Table 2 的 S2-G2 是宿主星系坐标，仅保留在 host_galaxy，不替代暂现源对应体位置；GCN 5983 明确 S2 与潜在宿主 S2-G2 相距约 2.6 角秒。红移 z=0.4095±0.0001 为宿主光谱值（Fong+2022 Table 2；GCN 5946 由 S2-G2 的 [OII]/[OIII]/H I 发射线测得）。sub_tag=sgrb 由 GCN 5905 的 short-hard 描述与 T90=85±5 s、Fong+2022 Table B1 的 SGRB 分类支持；Minaev+2020 Table A1 标 I+EE，但其 arXiv 版数值列与仓内目录抽取不一致，未据此改动只读 params。测光检索（2026-12-23）：仓内 gcn/archive 在本工作树不存在；external/rssgrbag、grbsn_webtool 无本源光变；GCN 官方事件页 13 篇全读；SciX API token 实测 401，改 arXiv/OpenAlex/Crossref 命中并实取 6 篇研究文章；Fong+2022/Fong+2015 MRT 与 GCN 通告共补 9 行，另将 2 个早期版本行置 discard=y；X 射线 4 行完全保持原样。",
   "sub_tag": [
     "sgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "eiso": {
@@ -49,7 +50,12 @@
         "v": 0.07
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@StepCode(R)",
+      "date": "2026-12-23"
+    }
   },
   "articles": [
     {
@@ -58,10 +64,28 @@
       "source": "bot",
       "title": "The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method",
       "url": "https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract"
+    },
+    {
+      "name": "Fong+2022",
+      "source": "Rusty-Harpoon@StepCode(R)",
+      "title": "Short GRB Host Galaxies. I. Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets",
+      "url": "https://doi.org/10.3847/1538-4357/ac91d0"
+    },
+    {
+      "name": "Fong+2015",
+      "source": "Rusty-Harpoon@StepCode(R)",
+      "title": "A Decade of Short-Duration Gamma-Ray Burst Broad-Band Afterglows: Energetics, Circumburst Densities, and Jet Opening Angles",
+      "url": "https://doi.org/10.1088/0004-637X/815/2/102"
+    },
+    {
+      "name": "Ghosh+2024",
+      "source": "Rusty-Harpoon@StepCode(R)",
+      "title": "Search for merger ejecta emission from late-time radio observations of short GRBs using GMRT",
+      "url": "https://doi.org/10.1093/mnras/stad3614"
     }
   ],
   "host_galaxy": {
-    "comment": "Fong+2022: Fong+2022 Table 2 Gold host association; Silver, Bronze, and Inconclusive associations were not imported. Host J2000 coordinates are from Table 2; Table A1 supplies the photometry. All magnitudes are AB and explicitly uncorrected for Galactic extinction in the burst direction. The table does not unambiguously identify the redshift method; redshift_type is null unless explicitly marked D. Host upper limits have no single uniformly stated confidence level; no 3-sigma label was invented.\nMerged-field decision: host coordinates taken from Fong+2022 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Fong+2022 according to the recency/method priority rule.",
+    "comment": "Fong+2022: Fong+2022 Table 2 Gold host association; Silver, Bronze, and Inconclusive associations were not imported. Host J2000 coordinates are from Table 2; Table A1 supplies the photometry. All magnitudes are AB and explicitly uncorrected for Galactic extinction in the burst direction. Table 2 does not mark this redshift as afterglow (flag D); the host redshift type is spec-host based on the S2-G2 emission-line spectrum in GCN 5946. Host upper limits have no single uniformly stated confidence level; no 3-sigma label was invented.\nMerged-field decision: host coordinates taken from Fong+2022 according to the direct-measurement priority rule.\nMerged-field decision: redshift and error taken as one tuple from Fong+2022; redshift type from GCN 5946.",
     "dec": 15.621910277777777,
     "photometry": [
       {
