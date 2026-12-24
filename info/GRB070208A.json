@@ -1,27 +1,31 @@
 {
   "transient_id": "GRB070208A",
-  "alias": [],
-  "ra": 197.920833,
-  "dec": 61.966667,
-  "T0": "2007-02-08T09:10:34Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 070208",
+    "BAT 259714",
+    "Swift 259714"
+  ],
+  "ra": 197.885863,
+  "dec": 61.965103,
+  "T0": "2007-02-08T09:10:34.281260Z",
+  "T0_ref": "Swift/BAT 官方目录（仓内 external/swift_bat 快照）trigger_time=2007-02-08T09:10:34.281260Z（trigger 259714）；GCN 6074 通告整秒 09:10:34 UT 一致；konus_wind 目录 2007-02-08T09:10:34.281Z 互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 1.17,
+  "redshift": 1.165,
   "tag": [
     "grb"
   ],
-  "pos_error": 180.0,
-  "pos_ref": "GCN 6074",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.35,
+  "pos_ref": "GCN 6079 (Bloom 2007; PAIRITEL 2MASS astrometry of the OT, rms 0.35 arcsec)",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 6083 (Cucchiara+2007; Gemini-N/GMOS [OII] 3727 + MgII/FeII/MnII absorption at the OT)",
+  "comment": "「T0」旧值 2007-02-08T09:10:34Z（GCN 6074 整秒通告值）；2026-12-25 审核按触发仪器官方目录补亚秒（维护者 2026-12-06 d8da5ea6 裁定）：external/swift_bat trigger_time=2007-02-08T09:10:34.281260Z（trigger 259714），δ=+0.281260 s。全表 mjd=T0+time 重算（光学行恰 7 位小数）；X 射线 10keV 行（UKSSDC Burst Analyser）保源发布 mjd 不动、time 平移 −0.281260 s（该行 time 原为 mjd−旧整秒 T0 的推得值，平移后即 BA 相对真实触发的发布口径），行数行序不变、source 恒空。「定位」旧值 ra=197.920833 dec=61.966667、180″/90%（pos_ref=GCN 6074 BAT onboard 位；经查实为 mpe_greiner 目录值，其 dec 与 GCN 6074 原文 +61°57′31″ 不符）→ 新值 13:11:32.607 +61:57:54.37、0.35″（GCN 6079 Bloom：PAIRITEL 对 OT 的 2MASS 天测解，原文 rms 350 mas；按 2026-11-30 定位优先级以光学/NIR 对应体天测位采用；pos_error_confidence=1sigma 取原文 rms 口径，未沿用 XRT 90%）。Swift-XRT enhanced 位（external/swift_grb 与 external/swiftgrbba xrt_error_radius=1.5″/90%）与之相同；GCN 6085 XRT refined 13:11:32.73 +61:57:55.20（3.7″/90%）互证。「红移」旧值 1.17（Dainotti+2024 grbLC grbinfo.txt 舍入值）→ 1.165（GCN 6083 Cucchiara+2007 Gemini-N/GMOS：OT 谱上 [OII] 3727 发射 + MgII/FeII/MnII 吸收，光谱；swift_bat/swift_grb/konus_wind/uvot_grb 目录均 1.165）。「分类」lgrb 按 Swift/BAT 目录 t90=64±22.63 s（15-350 keV）判（按目录 t90 判 lgrb）；GCN 6081 refined T90=48±2 s（同能段）备查，两口径均为长暴。「alias」GRB 070208（GCN 6074 原文用名）；BAT 259714（external/swift_bat name_alt）；Swift 259714（external/swift_grb name_alt）。「测光检索留证 2026-12-25」仓内 gcn/archive 全文检索 070208/259714 命中 15 篇全读（6074-6085、6090、6093、6222；含光学数值的为 6076/6078/6079/6082/6084/6090/6222，6077、6093 无星等）；external/rssgrbag、external/grbsn_webtool 无该源记录；外部入口：Dainotti+2024 grbLC 机读表 070208A_mag.txt（124 行逐行对账）、Cenko+2009 Table 1（26 行全对上）、Kann+2010 Table 1、UVOTGRB HLSP noc-db 与 image-event-3db（STScI）；arXiv API/Crossref/WebSearch 补充检索。GCN 6076 ROTSE-IIIb 三条限时上限为本次新增（+3 行），有明确时间锚故入库。「时间锚机制」Dainotti grbLC 转录的 GCN 6082/6090/Sayan 行时间锚比原文晚 ~35 s（其 T0≈09:11:09，疑取 GCN 通告分发时刻——GCN 6076 首帧 09:11:14.8 UT 为通告后 5.8 s → 通告≈09:11:09.0——被当作触发时刻），已按原文绝对时刻改锚并入行注。「UVOT」lc 内 80 行 UVOT 数值与 UVOTGRB HLSP noc-db 逐值一致（Roming2017 来源确认）；77 行为归一化伪星等（FILTER≠NORM_TO=V 且 SCALE_FACT≠1）或时间与自身窗口不自洽，已按 noc-db 伪星等裁定 discard=y；原始 image-event-3db 表可作回灌源（见 PR 说明）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "1sigma",
   "extra_data": {
     "params": {
       "alpha": {
@@ -79,7 +83,12 @@
         "v": 29.493087557603687
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
   },
   "articles": [
     {
@@ -95,6 +104,30 @@
       "source": "bot",
       "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
       "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+    },
+    {
+      "name": "Cenko+2009",
+      "url": "https://doi.org/10.1088/0004-637X/693/2/1484",
+      "title": "Dark Bursts in the Swift Era: The Palomar 60 inch-Swift Early Optical Afterglow Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Melandri+2008",
+      "url": "https://doi.org/10.1086/591243",
+      "title": "The Early-Time Optical Properties of Gamma-Ray Bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Kann+2010",
+      "url": "https://doi.org/10.1088/0004-637X/720/2/1513",
+      "title": "The Afterglows of Swift-era Gamma-Ray Bursts. I. Comparing pre-Swift and Swift era Long/Soft (Type II) GRB Optical Afterglows",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
