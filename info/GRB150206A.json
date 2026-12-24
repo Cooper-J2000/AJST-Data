@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB150206A",
-  "alias": [],
-  "ra": 10.0875,
-  "dec": -63.183333,
-  "T0": "2015-02-06T14:31:20.265000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 150206A",
+    "BAT 630019"
+  ],
+  "ra": 10.07317,
+  "dec": -63.18224,
+  "T0": "2015-02-06T14:30:02.849200Z",
+  "T0_ref": "Swift/BAT 官方目录（external/swift_bat 快照）trigger 630019 trigger_time=2015-02-06T14:30:02.849200Z（image trigger）；GCN 17413 通告整秒值 14:30:02 UT 同值。旧值 2015-02-06T14:31:20.265000Z 系 Konus-Wind 等待模式触发（GCN 17427；external/konus_wind 快照同值），属触发仪器错取，本次改正",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,16 +15,16 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 17420",
-  "comment": null,
+  "pos_error": 1.9,
+  "pos_ref": "UKSSDC Swift-XRT enhanced position（external/swift_xrt_live 快照 2026-07-21：RA=10.07317, Dec=−63.18224, Err90=1.9″；目录文档声明所有误差均为 90% 置信）；GCN 17418 早期通告增强位 10.07362, −63.18223 ±1.4″（90%）；UVOT 位 GCN 17424 10.07346, −63.18214 ±0.52″（90%）备查",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 17420（VLT/X-shooter 4×600 s 吸收谱：ZnII/FeII/MgII 共同 z=2.087）；Selsing+2019（A&A 623, A92）附录 B.89 同值，并补 log(NHI/cm−2)=21.7±0.4",
+  "comment": "审核（2026-12-25，Rusty-Harpoon@Zcode(A)）。① T0 锚修正（触发仪器错取，bot ETL 时标家族·B26①，同先例 GRB190106A）：旧 T0=2015-02-06T14:31:20.265000Z 为 Konus-Wind 等待模式触发时刻（GCN 17427：T0=52280.265 s UT=14:31:20.265；external/konus_wind 快照同值），而本源触发仪器为 Swift/BAT（trigger 630019，image trigger）。现取触发仪器官方目录亚秒值 T0=2015-02-06T14:30:02.849200Z（external/swift_bat 快照 trigger_time；GCN 17413 整秒值 14:30:02 UT 同值），δ=T0_old−T0_new=+77.4158 s。lc 中 1012 个 X 射线行（UKSSDC Burst Analyser，time 本以 BAT 触发为纪元）按 §3.3/§3.8 「保 time、重算 mjd」全表重算（mjd 恰 7 位小数）；光学/UV 行按 GCN 17424/17419 观测窗口中点重锚（明细见各行 comment）。不写 T0_offset（纯锚修正，非真实爆发偏移）。② 定位（§3.1 优先级②）：旧 ra/dec=10.0875/−63.183333 为 MPE Greiner 目录 X-ray position（Error 3′ 级，external/mpe_greiner 快照），留此备查。新 ra/dec=10.07317/−63.18224 为 UKSSDC Swift-XRT enhanced 位（external/swift_xrt_live 快照 2026-07-21，Err90=1.9″，该目录文档声明误差均为 90% 置信）；与 GCN 17418 早期通告增强位（10.07362, −63.18223，1.4″ 90%）相距约 0.7″、互相印证；UVOT 通告位（GCN 17424：10.07346, −63.18214，0.52″ 90%；GCN 17413 找图位 0.78″ 90%）列此备查。已发表文献无光学对应体天体测量位（Selsing+2019 XS-GRB 附录 B.89 仅光谱、无天体测量位；Dainotti+2024/Guidorzi+2024 表内坐标均系 XRT 位转录），故按优先级②取 XRT enhanced 位；pos_error_confidence=90 为来源声明口径。③ sub_tag=lgrb 依据：t90=83.2±7.8 s（GCN 17426 Swift/BAT refined，15–350 keV）；t90=75.0±12.7 s（external/swift_bat 目录快照，15–350 keV）；按目录 t90 判 lgrb（两值一致，均≫2 s）；Minaev+2020 分类 type II 一致（见 params.grb_type）。④ alias 证据：GRB 150206A ← GCN 17413 原文用名（Swift 团队通告）；BAT 630019 ← external/swift_bat 快照 name_alt（官方目录触发号别名）。GCN 17415/17417 的 GRB 150206B 为另一事件（Fermi 触发 444908790，09:46:27.485 UT），不入本源 alias。⑤ Gext_corr：全部光学/UV 行=n。依据：GCN 17413「No correction has been made for the expected extinction」、GCN 17419「not corrected for the Galactic foreground extinction」、GCN 17424「The magnitudes in the table are not corrected for the Galactic extinction」（均 E(B−V)=0.02，Schlegel+1998）；本源无 Gext_corr=y 行。⑥ 测光检索留证（2026-12-25）：仓内 gcn/archive 全文检索命中 11 篇（17413/17414/17415/17417/17418/17419/17420/17423/17424/17426/17427），其中 17413/17419/17424 含本源光学数值、已全部入库；external/rssgrbag 0 命中、external/grbsn_webtool 无本源条目；SciX（GET+Bearer，主 token）题录/摘要检索 9 条全为 GCN 通告；全文 \"GRB 150206A\" 13 条 = 9 GCN + Rakotondrainibe+2024（A&A 690, A373：表 A.3 系 GCN 17419 GROND 同值转录，佐证 AB 系/未做银消改正）+ Selsing+2019（A&A 623, A92：附录 B.89 仅光谱，无测光表、无天体测量位）+ Ruffini+2018（ApJ 852, 53：明确剔除本源）+ Qu+2025（MNRAS 540, L6：仅样本列表）；变体 \"GRB150206A\" 另 2 条（Lien 2016 BAT 目录会议稿、Amelino-Camelia+2026 JCAP，均无本源测光）。结论：无其他可入库测光；本 PR 新增 1 行= GCN 17424 White 精化值 18.76±0.17（此前仅存于 Dainotti+2024 转引行）。⑦ lc 行级处置：光学/UV 27 行全部重锚+去重——15 行置 discard=y（Dainotti+2024 转引 14 行〔white×2+UVOT×5+GROND×7〕、GCN 17413 White 早期值 1 行〔同曝光被 GCN 17424 精化值取代〕，明细见各行comment）；新增 1 行；保留 13 行（GCN 17424 UVOT 6 波段 + GCN 17419 GROND 7 波段）。1012 个 X 射线行只动 mjd（保 time 重算，source 恒空）。Dainotti+2024 表将 GCN 17424 UVW2 点误标为 uvw1（已知 UVOT uvw1/uvw2 误标家族），本表以 GCN 17424 原表为准，该转引行已 discard。⑧ 报告（不改数据）：external/swift_bat 快照 z_ref 字段记「de Ugarte Postigo et al. GCN 17198 (VLT/x-shooter)」，但 GCN 17198 实为 GRB 141220A 的红移通告（z=1.3195）；GRB 150206A 的红移通告是 GCN 17420（Kruehler et al.）——目录错挂，建议上游修；info 的 redshift_ref 一直指向 GCN 17420，未受影响。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -78,7 +81,12 @@
         "v": 0.356
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
   },
   "articles": [
     {
@@ -108,6 +116,18 @@
       "source": "bot",
       "title": "New results on the gamma-ray burst variability-luminosity relation",
       "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
+    },
+    {
+      "name": "Selsing+2019",
+      "title": "The X-shooter GRB afterglow legacy sample (XS-GRB)",
+      "url": "https://doi.org/10.1051/0004-6361/201832835",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Rakotondrainibe+2024",
+      "title": "A simple model of dust extinction in gamma-ray burst host galaxies",
+      "url": "https://doi.org/10.1051/0004-6361/202450601",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
