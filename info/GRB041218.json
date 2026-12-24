@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB041218",
-  "alias": [],
-  "ra": 24.773,
-  "dec": 71.335,
+  "alias": [
+    "GRB 041218",
+    "Swift 20001",
+    "I2072"
+  ],
+  "ra": 24.7806410218,
+  "dec": 71.3414531888,
   "T0": "2004-12-18T15:45:25Z",
-  "T0_ref": "Torii+2005（2005A&A...437L..23T）§2：INTEGRAL/IBIS 于 2004-12-18 15:45:25 UT 触发",
+  "T0_ref": "GCN 2858（INTEGRAL/IBAS 官方通告，触发仪器①级）：IBAS 于 2004-12-18 15:45:25 UT 触发（60 s 长暴，IBAS Alert #2072）；Torii+2005 §2 同值互证；external/swift_grb 快照 trigger_time=2004-12-18T15:45:25Z 互证；通告与目录均只给整秒、无亚秒来源，不自行补亚秒",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "INTEGRAL/IBIS",
@@ -12,15 +16,23 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 5.1,
+  "pos_ref": "Swift-XRT enhanced position（UKSSDC Swift-XRT live catalogue，external/swift_xrt_live 快照，Err90=5.1″）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)\nT0 由错误的 Swift/BAT 15:47:34Z 改为 INTEGRAL/IBIS 15:45:25Z；全表保留来源绝对 MJD，time 统一增加 129 s",
-  "sub_tag": [],
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)\nT0=2004-12-18T15:45:25Z 依 GCN 2858（INTEGRAL/IBAS 官方通告：IBAS 于 2004-12-18 15:45:25 UT 触发，60 s 长暴，IBAS Alert #2072）；旧 T0 锚 15:47:34Z 实为 ART 首帧曝光起点（GCN 2860/Torii+2005 §2），并非 Swift/BAT 触发（external/swift_grb 快照 bat_detection=U），已改锚并全表 time 平移 +129 s\n定位：旧值 ra=24.773/dec=71.335（IBAS GCN 2858，2.5′ 90% c.l.）→ Swift-XRT enhanced 24.78064102/71.34145319（Err90=5.1″，90%，external/swift_xrt_live 快照 2026-07-21 取）；OA 天测位置备查：GCN 2860 (01 39 07.6,+71 20 30)±1.5″、GCN 2861 (01:39:07.7,+71:20:28.8)、GCN 2877 (01:39:07.57,+71:20:28.5,USNOA2 残差 0.4″)，与 XRT 位差 1.3″–1.7″（GCN 2861 处 1.72″）\n别名：GRB 041218（GCN 2858 原文用名）；Swift 20001、I2072（external/swift_grb 快照 name_alt，I2072=IBAS Alert #2072）\nsub_tag=lgrb 依 GCN 2858「A 60 s long GRB」与 Torii+2005（研究文章）「A long (60 s) duration gamma-ray burst」\nT90≈60 s（15-200 keV，GCN 2858 原文；Torii+2005 同述）；无红移记录（Melandri+2008 明示该源无光谱红移）\n测光检索（2026-12-25）：仓内 gcn/archive 全文 46198 篇扫描命中 15 篇（2858/2860/2861/2863/2869/2873/2875/2877/2878/2879/2880/2888/2892/2897/2904，全部通读）；external/rssgrbag（Chandra & Frail 2012 射电遴选 GRB 余辉目录）有 GRB 041218 一行（t90=60.0、radio_ag_flag=N、opt_flux_11h=35.2 µJy (R,0.7µm) 汇编值、ref_codes \"55\"；该 11h 汇编光学流量折合 R≈19.9，与表内 6–13h 衰减序列（R 21.37→22.41→22.15）明显不符，系转引汇编值、与入库逐帧测光不符、未采纳）、external/grbsn_webtool 无 041218 事件；GCN 站命中=archive 全集；web 检索另见 Torii+2005 专文（唯一专文）、Melandri+2008（ApJ 686, 1209；DOI 10.1086/591243，样本提及，041218 无测光表，仅拟合参数 α1=1.25±0.10/α2=1.47±0.13/tbreak=0.11±0.01 d）、Vianello+2009（INTEGRAL 谱目录，仅谱演化提及）；TNS 不适用（2004 年 GRB 无 TNS 条目）；结论：有可用测光，本 PR 补 27 行（Torii+2005 Table 1 共 26 行 + GCN 2892 一行）",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2005A&A...437L..23T,\n       author = {{Torii}, K. and {Fukazawa}, Y. and {Tsunemi}, H.},\n        title = \"{Early BVRcIc imaging and the discovery of the optical afterglow of GRB 041218}\",\n      journal = {\\aap},\n     keywords = {gamma rays: bursts, Astrophysics},\n         year = 2005,\n        month = jul,\n       volume = {437},\n       number = {2},\n        pages = {L23-L25},\n          doi = {10.1051/0004-6361:200500125},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0505239},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2005A&A...437L..23T},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
