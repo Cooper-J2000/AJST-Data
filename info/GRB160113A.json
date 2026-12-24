@@ -1,28 +1,42 @@
 {
   "transient_id": "GRB160113A",
-  "alias": [],
-  "ra": 192.718034,
-  "dec": 12.070614,
-  "T0": "2016-01-13T00:00:00Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 160113A",
+    "GRB160113398",
+    "GRB 160113.398",
+    "bn160113398"
+  ],
+  "ra": 187.26,
+  "dec": 11.53,
+  "T0": "2016-01-13T09:32:30.524Z",
+  "T0_ref": "GCN 18861（Fermi/GBM 官方通告：At 09:32:30.52 UT on 13 January 2016, trigger 474370354 / 160113398）+ external/fermi_gbm 目录 trigger_time=2016-01-13T09:32:30.524Z（bn160113398，亚秒照录触发仪器目录值）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
-  "redshift": 0.165,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "redshift": null,
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 4320.0,
+  "pos_ref": "GCN 18861（地面位 RA=187.3 DEC=11.5，uncertainty 1.2 deg radius, 1-sigma containment, statistical only）+ external/fermi_gbm 目录 ra=187.26 dec=11.53 error_radius=1.2 deg",
   "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
-  "sub_tag": [],
+  "redshift_ref": null,
+  "comment": "定位修正（§3.1）：原 ra=192.718034、dec=12.070614 是 GCN 18859 中 P48 误差盒搜索候选体iPTF15flo 的坐标（bot 误把候选体当源位）。该候选与本暴成协被否定：① GCN 18871 IPN 三角定位（GBM+Konus-Wind+SPI-ACS+BAT+HEND）误差盒内唯一一致的光学候选体是 iPTF15fln（192.218146 +15.660583，距最窄 Konus-HEND annulus 中心线 5.2'），iPTF15flo 在盒外；② GCN 18862 Swift-XRT ToO 指向 iPTF15flo（T0+46.7–53.0 ks，2.7 ks PC）其位置无 X 射线源（3σ 上限 0.005 ct/s ≈ 2.1e-13 erg/cm2/s）；③ SciX 检索无已发表文献确证任何对应体。无已发表对应体坐标、无 XRT 增强位 → 回退触发仪器地面位（优先级③）：ra=187.26、dec=11.53、pos_error=4320\"（external/fermi_gbm 目录 error_radius=1.2 deg；GCN 18861 原文 RA=187.3 DEC=11.5，uncertainty 1.2 deg radius、1-sigma containment、statistical only → pos_error_confidence=1sigma；另有 core-plus-tail 系统误差模型未计入该 1.2 deg）。旧值备查：ra=192.718034、dec=12.070614（iPTF15flo）。external/mpe_greiner 快照另列 11h34m29s +10°42' ±425'（单位 arcmin，Instrument=Fermi，系 GBM 机载位，误差约 7.1°）不采用。红移修正：原 0.165（redshift_ref=gcn_llm:circulars_meta）是 GCN 18859 中另一候选体 iPTF15flq 的宿主光谱红移，bot 误配到本源；GRB 160113A 自身无红移 → null。候选体宿主 z 备查（GCN 18859）：flq=0.165、flm=0.155、fly=0.090、fln=0.081、flr=0.087、flk=0.382(phot)、flp=0.296（BL Lac）、fls 近椭圆星系 0.175。分类：GCN 18871、GCN 18876 均明言 long-duration；external/fermi_gbm 目录 t90=24.5764±0.263879 s（50–300 keV）→ sub_tag=lgrb（GCN 分类＋目录 t90）。T0 备查：Konus-Wind 自家触发 T0=34379.515 s UT（09:32:59.515，GCN 18876）晚 GBM 约 29 s，系 Konus 触发判据时刻而非矛盾；IPN 通告报 ~34350 s UT（GCN 18871）与 GBM 一致。旧 T0=2016-01-13T00:00:00Z（extra_data 旧 t0_basis=meta_trigger、旧 t0_note=「t0 为 meta trigger-time（真实触发时刻）」）为日期直译非触发时刻，改锚 δ=+34350.524 s；lc 全表 time 改为相对触发时刻（原文 hours since GBM trigger）、mjd:=T0+time 重算（7 位小数）。alias 证据串：GCN 18861 原文用名「triggered and located GRB 160113A (trigger 474370354 / 160113398)」，本条窗口内并记目录名 GRB160113398 与 GRB 160113.398；bn160113398 亦为 external/fermi_gbm 目录 name_alt（官方目录出处）。测光检索留证（2026-12-25）：仓内 gcn/archive 全文检索「160113」命中 7 篇——18859/18860/18861/18862/18871/18876 共 6 篇属本源、28505 系 createdOn 毫秒时间戳误命中（GRB 200922A 通告）；仅 GCN 18859 含光学测光（P48 误差盒搜索 10 个候选体各 1 点，全部入库：fln 保 discard=n，其余 9 行经 GCN 18871 IPN 排除改 discard=y 留档）；external/rssgrbag 0 行、external/grbsn_webtool 无本源、heasarc_grbcat 快照止于 2005、konus_wind 快照（1997–2018）未收录本源；SciX api.scixplorer.org「GRB 160113A」命中 6 篇（全为上述 GCN 通告）、iPTF15flo / iPTF15fln / iPTF15flq 各命中 0、iPTF-GBM 搜索项目文献（Singer+2015, ApJ 806, 52）不含本源 → 无已发表测光可补、无研究文章可登记（articles=[]）；TNS 不适用（GRB 源）。lc 现有 10 行全部修改（本源无 X 射线行，行数行序不变）；GCN 18859 全文无银消改正声明 → 各行 Gext_corr=n（检索依据见 PR 正文）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "1sigma",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "GCN 18861（Fermi/GBM 09:32:30.52 UT）+ external/fermi_gbm bn160113398 trigger_time=2016-01-13T09:32:30.524Z（亚秒取触发仪器目录值）",
+    "t0_note": "旧 T0=2016-01-13T00:00:00Z 为 bot meta_trigger 日期直译（旧 t0_basis=meta_trigger、旧 t0_note=「t0 为 meta trigger-time（真实触发时刻）」），非触发时刻；审核改锚为触发仪器目录亚秒值，δ=+34350.524 s，原值留 comment 与 PR 正文",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
   },
   "articles": [],
   "host_galaxy": null
