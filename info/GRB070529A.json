@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB070529A",
-  "alias": [],
-  "ra": 283.75,
-  "dec": 20.633333,
-  "T0": "2007-05-29T12:48:28Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 070529",
+    "GRB070529",
+    "Swift 280706",
+    "BAT 280706"
+  ],
+  "ra": 283.7425,
+  "dec": 20.6594,
+  "T0": "2007-05-29T12:48:28.349220Z",
+  "T0_ref": "Swift/BAT 官方目录 trigger_time=2007-05-29T12:48:28.349220Z（external/swift_bat 与 external/swift_grb 一致，触发号 280706；external/konus_wind trigger_time=2007-05-29T12:48:28.349Z 互证；GCN 6466 通告整秒 12:48:28 UT 一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -14,14 +19,14 @@
   ],
   "pos_error": 0.5,
   "pos_ref": "GCN 6466",
-  "redshift_type": null,
+  "redshift_type": "spec",
   "redshift_ref": "GCN 6470",
-  "comment": null,
+  "comment": "【身份】GRB070529A = Swift/BAT 触发 280706（GCN 6466 原文用名「GRB 070529」；GCN 6473 原文用名 「GRB070529」；external/swift_grb name_alt「Swift 280706」；external/swift_bat 与 external/konus_wind name_alt「BAT 280706」）。BAT 多峰 15-350 keV，T90=108.9±20.73 s（目录）/109±3 s（GCN 6468），UVOT 即探测光学余辉（GCN 6466），XRT/UVOT 余辉链完整（GCN 6469/6473），Gemini 吸收谱 z=2.4996（GCN 6470）。\n【定位】旧 ra=283.75, dec=20.633333 为 BAT onboard 3′ 粗位（external/mpe_greiner 同值，与原 pos_ref「GCN 6466」0.5″ 矛盾）→ 改 GCN 6466 UVOT 位 ra=283.7425, dec=+20.6594（0.5″，radius 90% 包含半径 → pos_error_confidence=90）。备查：SGA 目录位 283.7426,+20.65944（external/uvot_grb POS_REF=SGA；Roming+2017 表3 RA=283.743,DEC=20.6594,POS_ERR=0.5,POS_REF=SGA；external/swiftgrbba uvot_ra/dec=283.74246,+20.65944,0.5″）；XRT enhanced 283.74279,+20.65936（1.4″，external/swiftgrbba）；GCN 6469 XRT 18h54m58.2s +20°39′31.5″（3.8″ 90%）；GCN 6466 BAT onboard 283.750,+20.639（3′ 90%）。\n【T0】旧值 2007-05-29T12:48:28Z → 取触发仪器目录亚秒值 2007-05-29T12:48:28.349220Z（external/swift_bat 与 external/swift_grb trigger_time 一致，触发号 280706；external/konus_wind 12:48:28.349 互证；GCN 6466 整秒一致），δ=+0.349220 s；行级处置=全表 time 与其余列不动、mjd:=新T0+time 重算（恰 7 位小数）；X 射线 10keV 行（37 行，BA 纪元同为本触发）同样只动 mjd、source 恒空、行数行序不变。\n【分类】sub_tag=lgrb 按 t90=108.9±20.73 s（15-350 keV，external/swift_bat 目录）判；GCN 6468 给 T90=109±3 s 一致并列；按目录 t90 判 lgrb。\n【红移】z=2.4996 spec（GCN 6470 Gemini-N GMOS 900 s 谱 5000-7900 Å，CIV/SiII/FeII/AlII/AlIII 吸收线）；原文笔误：该通告正文「GRB 050729 (GCN 6466)」应为 GRB 070529，不影响取值；同通告 Eiso=3.8e52 erg（params 另有 Konus 值）。\n【UVOT 数据】lc 41 行 V/U = Roming+2017（ApJS 228,13，DOI 10.3847/1538-4365/228/2/13）表2 NOC 归一化最优共加库（非 noc-db 伪星等家族），bot 经 Dainotti+2024 grbLC（github SLAC-Gamma-Rays/grbLC, 070529A_mag.txt）转抄——39 V 行 SCALE_FACT=1.0/NORM_TO=V；2 U 行 SCALE_FACT=1.098068/NORM_TO=V（NOC 归一化，含 −0.1016 mag），各行数值均按论文表2发表值如实入库、逐值核证（IOP VoR 机读表 datafile2.fits 41/41，mag/err/time 全等）；MAG 为 UVOT 系统星等（Vega 惯例，Poole+2008 零点）；论文表5 MAG=RATE 直接定标、银消改正仅用于谱斜率产品（R2/F2 列），GCN 6473 原文声明未做银消改正（E(B-V)=0.3，Schlegel+1998；Schlafly+2011 E_MW=0.2697）→ Gext_corr=n；行 time=原文曝光加权时刻（表5 定义），time_err 由 0.0 补为共加窗半宽（(TSTOP−TSTART)/2，约定口径）。GCN 6466 V=17.4 行为 FC 早版（且 time 误用曝光起点 134 s），同帧 UVOT 团队精细版 GCN 6473 V=17.1±0.1 取代 → discard=y 留溯源；GCN 6473 既有 4 行上限（B/UVW1/UVM2/UVW2，窗口中点已正确）补 time_err/清伪精度 err/清派生列；V×3+U 上限共 4 行本 PR 补入；NOC 最优共加与 GCN 直共加为同数据不同归算口径，按 §3.4 并录。\n【Gext_corr=n 其余依据】GCN 6466 FC 行原文「No correction has been made for the expected extinction of about 1.0 magnitudes」；GCN 6467（TNT）/6472（AEOS，USNO-B1.0 R2 定标）/6474（SARA）地面行原文无改正声明，全文检索确认无声明；原文未声明星等系统处按 Vega 惯例推定（UVOT=Poole+2008；R 波段 USNO-B1.0 R2≈Vega 系）。\n【测光检索留证 2026-12-25】仓内 gcn/archive 全文检索「070529」命中 12 = 9 篇本源通告（GCN 6466/6467/6468/6469/6470/6471/6472/6473/6474，含全部测光/上限）+ 3 篇无关撞名（GCN 24957 LIGO S190630ag 坐标串、GCN 32960/32971 GRB 221121A 触发号 690705294）；GCN Report 61.1/61.2 仅作站外 404 记录（gcn.gsfc.nasa.gov/gcn.nasa.gov 多路径请求均 404 未获原文；其为同批 Swift 数据汇总，数据已被上述 9 篇通告与官方目录覆盖）；external/rssgrbag（射电余辉 140 行/74 源）、external/grbsn_webtool（63 事件）无本源；SciX（api.scixplorer.org/v1/search/query，GET+Bearer 主 token ~/.config/scix/token，HTTP 200，备胎未动用）q=\"GRB 070529\" 命中 10（8 GCN 通告 + 2 GCN Report；GCN 6473 未被该查询返回，其 8 行数据已由仓内快照逐值入库）、q=\"070529\" 命中 16（余 6 条为无关地学/蛋白文献）——本源无专属已发表研究论文，Roming+2017 为唯一收录其 UVOT 测光的 VoR（表1-3 已下载解析，存 batch71/GRB070529A/downloads/roming2017_mrt）。结论：非零测光源；本 PR 补 4 行（GCN 6473 V 17.1 / V 19.3 / V>20.4 / U>20.1）、修订非 X 射线行 49 行，总行数 86→90。GCN 6471 MIRO 1.2m 有观测（12×180 s R + 5×V）仅「very faint source」描述无数值，不入库。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -79,7 +84,12 @@
         "v": 31.11784203909018
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
   },
   "articles": [
     {
@@ -95,6 +105,13 @@
       "source": "bot",
       "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
       "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {{Roming}, Peter W. A. and {Koch}, T. Scott and {Oates}, Samantha R. and {Porterfield}, Blair L. and {Bayless}, Amanda J. and {Breeveld}, Alice A. and {Gronwall}, Caryl and {Kuin}, N. P. M. and {Page}, Mat J. and {de Pasquale}, Massimiliano and {Siegel}, Michael H. and {Swenson}, Craig A. and {Tobler}, Jennifer M.},\n       title = {A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution},\n       journal = {ApJS 228 13 (2017)},\n       year = {2017},\n       doi = {10.3847/1538-4365/228/2/13},\n       eprint = {1701.03713},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2017ApJS..228...13R/abstract},\n}",
+      "name": "Roming+2017",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13"
     }
   ],
   "host_galaxy": null
