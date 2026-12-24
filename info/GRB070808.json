@@ -1,26 +1,52 @@
 {
   "transient_id": "GRB070808",
-  "alias": [],
-  "ra": 6.761,
-  "dec": 1.18,
-  "T0": "2007-08-08T18:28:00Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 070808",
+    "GRB070808",
+    "BAT 287260",
+    "Swift 287260"
+  ],
+  "ra": 6.76402,
+  "dec": 1.17621,
+  "T0": "2007-08-08T18:28:00.545880Z",
+  "T0_ref": "Swift/BAT 官方目录（external/swift_bat 快照）trigger_time=2007-08-08T18:28:00.545880Z（trigger 287260；external/swift_grb 同值；GCN 6718 通告整秒 18:28:00 UT 一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 2.2,
+  "redshift": 3.5,
   "tag": [
     "grb"
   ],
-  "pos_error": 4.5,
-  "pos_ref": "GCN 6718",
-  "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 1.7,
+  "pos_ref": "UKSSDC Swift-XRT live catalogue（external/swift_xrt_live 快照，Err90=1.7 arcsec，90%）",
+  "redshift_type": "upperlimit",
+  "redshift_ref": "Jakobsson+2012, ApJ 752, 62（doi:10.1088/0004-637X/752/1/62）§3.20/Table 1：z≲3.5",
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。2026-12-25 审核（Rusty-Harpoon@Zcode(A)）：【定位】旧值 ra=6.761,dec=1.180 实为 GCN 6724 BAT 地面精化位（1.2 arcmin，90%），原导入 pos_ref 误指 GCN 6718（其 XRT 初位 6.7628,1.1758，4.5″ 90% 留备查）——按 2026-11-30 定位优先级改用 XRT 增强位 ra=6.76402,dec=1.17621、pos_error=1.7 arcsec（90%，UKSSDC Swift-XRT live catalogue，external/swift_xrt_live 快照 2026-07-21，Evans+2009 在线更新版）；备查：GCN 6725 增强位 6.76402,1.17635（1.9″ 90%）、SGA/TOUGH I 表列同位（1.5″）；无光学/NIR 对应体发表（全部后续光学观测均为上限）。【T0】旧整秒 2007-08-08T18:28:00Z → 新 2007-08-08T18:28:00.545880Z（external/swift_bat 目录 trigger_time，trigger 287260；external/swift_grb 同值；external/uvot_grb TRIGTIME 208290480 s MET 复算同秒；GCN 6718 通告整秒 18:28:00 UT 一致），δ=+0.545880 s；全表 time 与其余列不动、mjd:=新 T0+time 重算并统一 7 位小数；X 射线 keV 行只动 mjd、source 恒空、comment 不动（BA 行 time 本以 BAT 触发为纪元，按 §3.8 例外取保 time 路径）。【红移】旧值 2.2 出自 external/mpe_greiner（z_flag=ul 上限口径，同值正文出处不可溯，疑与 TOUGH III 表 1 中 GRB 070419B 行「0.9≲z≲2.2」的上界 2.2 混淆——外部目录疑笔误备查）；改按 Jakobsson+2012（TOUGH III，doi:10.1088/0004-637X/752/1/62）§3.20：暴红移未确证，由 X 射线谱过剩柱密度得 z≲3.5，故 redshift=3.5、redshift_type=upperlimit（external/swift_grb SGA 同记 3.5、SL=光谱限值；external/swift_xrt_live 红移栏 N/A 一致）。候选宿主：圈内较暗源 R=26.71±0.33、Ks=21.77±0.37（TOUGH I 表 3，ERO，R−Ks≈5；Jakobsson+2012 §3.20 记其混合概率 25%，且最亮源 object A z=0.681 位于 UVOT 增强 XRT 误差圈外）——宿主未确证，host_galaxy 不建立。【分类】t90=58.432±11.509 s（external/swift_bat，15-350 keV），按目录 t90 判 lgrb；备查：GCN 6724 精分析 T90=32±3 s、external/swift_grb 58.43 s、external/uvot_grb 32.0 s，均为长暴。【alias】GRB 070808（GCN 6718 原文用名）、GRB070808（GCN 6721 等原文写法）、BAT 287260（external/swift_bat name_alt 官方目录名）、Swift 287260（external/swift_grb/SGA name_alt）。【测光检索留证】（2026-12-25）仓内 gcn/archive 全文检索 070808/287260 命中 10 篇（GCN 6718-6725、6727、6730，其中 6 篇含光学限量）；external/rssgrbag、external/grbsn_webtool 无记录；external 目录（swift_bat/swift_grb/swift_xrt_live/uvot_grb/mpe_greiner）仅参数互证无新测光；SciX 主 token（api.scixplorer.org/v1/search/query，GET+Bearer 实测 HTTP 200）短语 GRB 070808 命中 8 篇、GRB070808 与触发号 287260 命中 4 篇——除本源 GCN 通告外无含正文数值的研究论文（TOUGH I/III 经 SGA 引文链独立取用）；TNS 不适用（Swift GRB 无 TNS 命名）。处置：补 2 行（GCN 6722 Xinglong TNT White ~19.7 @~330 s、GCN 6723 OPTIMA R 22.0 @13229 s）；GCN 6718 UVOT white ~18.5 原文自称 typical 3-sigma upper limit，按 2026-12-20 维护者裁定（宽视场/典型深度限量不入 lc）置 discard=y，同曝光源位置官方复测值见 GCN 6730 white(FC) >20.6 行；其余 GCN 限量 bot 已入库，本次按中点/半宽口径修正 time 并统一重算 mjd。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
+  },
+  "articles": [
+    {
+      "name": "Jakobsson+2012",
+      "url": "https://doi.org/10.1088/0004-637X/752/1/62",
+      "title": "The Optically Unbiased GRB Host (TOUGH) Survey. III. Redshift Distribution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Hjorth+2012",
+      "url": "https://doi.org/10.1088/0004-637X/756/2/187",
+      "title": "The Optically Unbiased Gamma-Ray Burst Host (TOUGH) Survey. I. Survey Design and Catalogs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
