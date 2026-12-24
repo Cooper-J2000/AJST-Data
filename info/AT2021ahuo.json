@@ -1,13 +1,15 @@
 {
   "transient_id": "AT2021ahuo",
-  "alias": [],
+  "alias": [
+    "ZTF21abbxiyd"
+  ],
   "ra": 307.087872,
   "dec": -9.073229,
   "T0": "2021-05-18T10:11:42.720Z",
-  "T0_ref": "TNS",
+  "T0_ref": "TNS 对象页 Discovery Date=2021-05-18 10:11:42.720（AT 报告 #172057=2023TNSTR.526....1H、ZTF/P48 bot 批量上报）；本源无高能触发、取首个 ZTF 告警探测（发现）时刻为历元（循库内 FBOT 先例 AT2019van/AT2020mlq/SN2019myn）；TNS phot 331490 JD 2459352.9248 与该 Discovery Date 同一告警自洽；TNS 字串为 4 位小数 JD 截断（真实曝光起点见 info comment T0 口径）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "ZTF",
+  "Trigger_Instrument": null,
   "redshift": null,
   "tag": [
     "fbot"
@@ -16,15 +18,21 @@
   "pos_ref": "https://www.wis-tns.org/object/2021ahuo",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "2026-12-25 Rusty-Harpoon@Zcode(A) 完成单源审核（claim PR #2268；bot 2026-12 新录入源、原 info 仅基础元数据、无 lc）；同日复查修复：一审「ALeRCE 锥检无本源/告警流未能枚举」系检索缺陷假阴性，经 ALeRCE 公开 API oid 直查实有本源 ZTF21abbxiyd（8 探测＋15 非探测），补 7 条 broker 探测行入 lc 并新增 alias（详见零测光段与光变入库段复查标记）。\n【身份核验（2026-12-25）】TNS 对象页实抓（https://www.wis-tns.org/object/2021ahuo）：ra/dec=20:28:21.089 −09:04:23.62（J2000）=307.087872/−9.073229、与 bot 建源值逐位一致、保留；TNS AT 报告 #172057（2023TNSTR.526....1H「ZTF Transient Discovery Report for 2023-03-13」、Anna Y. Q. Ho 批量上报、2023-03-13 收到）——发现日期 2021-05-18 10:11:42.720、晚约 2 年才批量上报 TNS；TNS photometry 表恰 2 行（1 探测＋1 last non-detection）、无分类报告/光谱（Type=---、AT Type=PSN）、无红移、Internal name 空白；SciX 全库检索本源名仅命中该发现报告。复查（2026-12-25）新增 alias「ZTF21abbxiyd」：ALeRCE 公开 API oid 直查（https://api.alerce.online/ztf/v1/objects/ZTF21abbxiyd、响应 JSON 存 work downloads/alerce_object_ZTF21abbxiyd.json）实有本源记录，身份三重互证——①位置：ALeRCE meanra/meandec=307.0878722/−9.0732133、与 TNS 位角距实算 0.056″；②firstmjd=59352.4248611＝发现帧 IRSA obsjd（2459352.9248611＝expid 159842486）逐位一致；③首探测 candid 1598424864215015004 前 9 位内嵌 expid 159842486——循 AT2019van=ZTF19acsakuv（TNS Internal name＋ALeRCE/Lasair oid 用名）先例；一审「ALeRCE 锥检无本源、ZTF 内部名（ZTF21xxxx 形）未能取得、alias 维持空」结论作废（假阴性见零测光段复查标记）；SIMBAD/CDS 整站不可达、Fink 连接失败、Lasair 需 token——其余通道缺口如实留证。定位：TNS 未给 pos_error 与置信水平 → 均留空（§3.9）。pos_ref 维持 TNS 对象页 URL。\n【事件类别与触发仪器】tag=fbot 保留：Ho+2023（Nature 623, 927–931、DOI 10.1038/s41586-023-06673-6、2023-11-15 出版）Methods §6 「Search for Flares in Other LFBOTs」明列 AT2021ahuo 为 2018–2022 年六个 LFBOT 之一（与 AT2018cow/AT2018lug/AT2020xnd/AT2022abfc/AT2020mrf 并列；VoR HTML 实抓确认题录/摘要/卷页、Methods 正文经 arXiv v1（2311.10195v1）实读——VoR Methods 不可提取、见 audit/unverified.tsv 登记）；无光谱分类 → sub_tag 留空。Trigger_Instrument 由 ZTF 改为 null：ZTF 为光学巡天警报发现、无高能触发设备（循库内已审 FBOT 先例 AT2019esf/AT2020xnd/SN2019rsq/AT2018cow/AT2019van）。\n【T0 口径】T0 维持 TNS Discovery Date=2021-05-18T10:11:42.720Z（首个 ZTF 告警探测＝发现告警时刻；无高能触发、循库内 FBOT 先例取发现时刻为历元：AT2019van/AT2020mlq/SN2019myn 等）。TNS 字串系 4 位小数 JD 截断产物：真实曝光起点＝IRSA ibe ztf/products/sci 实核 obsjd=2459352.9248611（=2021-05-18T10:11:48.0 UT、expid 159842486、field 388、exptime=30.000 s、zr 帧、本位当夜唯一 r 帧覆盖；ZTF AVRO 官方 schema 明文 jd=「Observation Julian date at start of exposure」）、TNS phot JD 2459352.9248 即其 4 位截断（差 5.27904 s）；循 AT2019van 先例维持 TNS 字串为 T0（显示截断非真实爆发偏移 → T0_offset 留空）、lc 行按各行权威 mjd 与本 T0 自洽换算；复查补证：ALeRCE firstmjd=59352.4248611 与该曝光起点逐位一致（见身份核验段）。\n【零测光检索留证（2026-12-25）】仓内：gcn/archive 46,198 篇全文 grep「2021ahuo/ahuo」0 命中（archive 语料覆盖 GCN 1–46319、至 2026-11、与 GCN 站同语料；GCN 站 API 自本机仅回 SPA 页不可用）；external/rssgrbag（140 行/74 源）0；external/grbsn_webtool（61 事件）0。外部：SciX API（api.scixplorer.org、token GET 实测 200）「2021ahuo」命中 1 篇＝TNS 发现报告 2023TNSTR.526....1H、「AT 2021ahuo」同 1 命中、「ahuo」仅 1 无关命中（医学论文作者名）；TNS 对象页 photometry 2 行（已入库）；Ho+2023b（2023ApJ...949..120H、ZTF FBOT 搜索样本论文、arXiv:2105.08811v2 全文实读）不含本源（其样本为光谱分类 FBOT、本源无谱）；Ho+2023（Nature）Methods §6：对六个 LFBOT（含本源）做 ZTF forced photometry「identifying no significant flares」、仅「two tentative 3σ detections in the r band, 60 d after the discovery of AT2021ahuo」——原文无数值无表、按 §7 不入库仅此备查。复查（2026-12-25）：ALeRCE 公开 API 实有本源 ZTF21abbxiyd——oid 直查＋锥检实测（radius 参数单位为角秒、无需换算：radius=0.01 返回空、radius=0.1 即命中本源［位差 0.056″］、radius=10/30 亦命中本源且一并返回 5.0″ 处无关 2026 警报源 ZTF26abeldac；响应存 work downloads/alerce_conesearch_radius0.1arcsec_hit_ZTF21abbxiyd.json 等），实取 8 探测＋15 非探测（alerce_lightcurve/detections/non_detections_ZTF21abbxiyd.json）；一审「锥检（10″/30″）无本源（仅 ZTF26abeldac）」「告警流逐点测光未能枚举/无公开可溯源数值」系检索缺陷所致假阴性、不可据以「无」结论（radius 参数取角秒直查本可命中；一审失败成因细节不可复考、复查以 oid 直查与多半径锥检留证）；Fink 通道连接失败、Lasair 需 token（两通道缺口如实留证）；IRSA 图像档案（ibe ztf/products/sci）2021-05-18 至 06-16 共 43 帧覆盖本位曝光（zg 19/zr 17/zi 7、全部 exptime=30.000 s、quad maglimit 17.69–20.99；清单存 work downloads/ztf_sci_inventory_*.csv），ALeRCE 八探测帧 obsjd 已逐帧勘合（见光变入库段）。→ 结论：已发布可溯源测光＝TNS 对象页 2 行＋ALeRCE broker 告警流测光（8 探测＋15 非探测）；共补入 9 行（8 探测＋1 上限）、无 X 射线行。\n【光变入库与去重】9 行＝TNS phot 2 行（331490 探测 r/331489 last-non-detection g；TNS 无重复上报行）＋ALeRCE broker 告警流探测 7 行（2026-12-25 复查新增：zg 5/r 2、magpsf/sigmapsf 原始值照录、mjd=告警 jd（曝光起点）+15 s 中点恰 7 位小数、time_err=半曝光 15.0 s——7 帧 exptime=30.000 s 经 IRSA ibe 曝光目录逐帧实核、IRSA obsjd 与告警 mjd 逐位勘合、candid 前 9 位内嵌 expid 勘合）；无 X 射线行。去重：ALeRCE 首探测 candid 1598424864215015004（firstmjd=59352.4248611）与 TNS phot 331490 同一曝光（＝发现帧 expid 159842486），按 §3.4 保留 TNS 行不重录（行 1 注有补记）；15 条 ALeRCE 非探测中 1 条与 TNS phot 331489 同历元同值（mjd 59347.4538310/lim 19.6396、行 2 注已补锚、是否抬精度留维护者裁决），其余 14 条循 AT2019van 批次先例不入库、历元＋lim 备查（mjd 7 位/lim AB/zg-zr 标注）：zr 59329.4436574/19.291、zg 59329.4773611/19.2429、zg 59335.4391667/18.6573、zg 59339.4261458/20.1143、zr 59339.4783565/20.136、zr 59342.4406597/20.4902、zg 59342.4624074/20.4546、zg 59345.4223958/19.8393、zg 59369.3987037/20.3851、zr 59369.4417130/20.5058、zg 59371.3989005/20.4745、zr 59371.4585764/20.6692、zg 59374.3994444/20.3508、zr 59374.4393056/19.2261；Gext_corr 九行均 n（录入值皆为未做银消改正的原始测光：TNS 两行原文无改正声明、ALeRCE 七行为告警流原始 magpsf、其库内 magpsf_corr 系含银消/参考模板改正的派生列未采用）；mag_system=AB（TNS 按 Units=ABMag 照录、ALeRCE 按 ZTF 告警流 AB 口径）；band 按原文 r-ZTF/g-ZTF/zg/zr 记 filters.json 键 r/g（近似映射、原文写法留行注）；本源无已发表测光表（Ho+2023/Nature 与 Ho+2023b/ApJ 均无本源表）不变。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
+  },
   "articles": [
     {
       "name": "Ho+2023",
-      "url": "https://arxiv.org/abs/2311.10195",
+      "url": "https://doi.org/10.1038/s41586-023-06673-6",
       "source": "bot"
     }
   ],
