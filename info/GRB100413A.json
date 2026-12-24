@@ -1,28 +1,85 @@
 {
   "transient_id": "GRB100413A",
-  "alias": [],
+  "alias": [
+    "GRB 100413A",
+    "GRB 100413",
+    "GRB100413732",
+    "bn100413732",
+    "Swift 419404",
+    "BAT 419404"
+  ],
   "ra": 266.22175,
   "dec": 15.834,
-  "T0": "2010-04-13T17:37:19Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "T0": "2010-04-13T17:33:28.376380Z",
+  "T0_ref": "swift_bat 目录 trigger_time=2010-04-13T17:33:28.376380Z（BAT 触发 419404；swift_grb 目录同值）；GCN 10581 原文 17:33:28 UT triggered；GCN 10589『17:37:19 UT=触发后 231 s』反算同值",
+  "T0_offset": -45,
+  "T0_offset_ref": "GCN 10600（BAT final refined：emission starts at ~T-45 sec；GCN 10585 initial 同）；swift_bat T100 快照 T100_start=-3.408 s 系模型口径仅备查",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 3.9,
   "tag": [
     "grb"
   ],
   "pos_error": 1.8,
   "pos_ref": "GCN 10584",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": "由 rssgrbag 射电余辉目录导入新建 (Chandra & Frail 2012)",
+  "redshift_type": "est",
+  "redshift_ref": "GCN 10588（Campana+，XRT N_H(z) 推断 tentative 值）",
+  "comment": "定位采用 enhanced Swift-XRT 位（GCN 10584，266.22175 +15.83400，1.8″ 半径 90% 置信，pos_error_confidence=90 据原文口径）；备查：CXO 余辉位 17:44:53.13 +15:50:03.70（Chrimes+2019 Table 3，CXO WCS，观测中点 MJD 55305.05，0.3–8 keV 计数率 (3.51±0.18)e-3 s-1，ObsID 11772）；EVLA 射电对应体位 17:44:53.16 +15:50:03.2 ±0.6″(1σ)（GCN 10611，8.5 GHz 159±15 μJy）；两备查位与 XRT enhanced 圆一致，是否改锚列 PR 待决①。T0 更正：旧值 2010-04-13T17:37:19Z 实为 GCN 10589 Faulkes South 观测起点错锚（原文 17:37:19 UT=触发后 231 s，反算触发 17:33:28 UT；GCN 10583 TNT 起点 17:44:03 UT=爆发后 10 min35 s 独立同值；Greiner+2024 GROND 起点 05:43:07 UT − T_T0 43779 s 亦同）；新 T0=触发仪器目录亚秒值：swift_bat 与 swift_grb 目录 trigger_time=2010-04-13T17:33:28.376380Z（GCN 10581 原文整秒 17:33:28 UT；uvot_grb 快照 TRIG_UT 2010-103-17:33:28 相容）；全表 248 行 mjd:=T0+time 重算（δ=−230.62362 s，恰 7 位小数）；X 射线 225 行只动 mjd、source 恒空、行数行序不变。Fermi/GBM 同一事件触发（fermi_gbm 目录 bn100413732，trigger_time=17:33:31.924Z）；Konus-Wind waiting mode（GCN 10590）；Suzaku WAM（GCN 10604，17:33:28 UT=T0）。T0_offset=−45 s：GCN 10600（BAT final refined；GCN 10585 initial 同）光变自 ~T−45 s 起，取①级通告原值；swift_bat T100 快照 T100_start=−3.408 s 系模型口径备查。t90=192.64±12.09 s（swift_bat 目录 15–350 keV；GCN 10600 原文 191±14 s），按目录 t90 判 lgrb；β_ox<0.2（Chrimes+2019 引 Filgas GCN 10592），光学暗暴。红移 z=3.9(+1.7/−0.7)（2σ tentative，Campana GCN 10588 XRT N_H(z) 推断，低红移 3σ 解未排除）记 est；swift_grb 目录 3.9±1.7（ref 2010GCN.10588....1C）；Chandra & Frail 2012 发表 z<3.5（上限，Table 6 编译列，其引用码 54 因 CDS refs.dat 404 未溯源）；Zhang+2015（ApJ 806,15，VoR 脚注 b 已核：tentative redshift; Campana 2010）与 Chrimes+2019 均采用 z≈3.9–4；Konus GCN 10590 按 z~3.9 得 Eiso~8e53 erg。alias 证据串：「GRB 100413A」← GCN 10581 subject 原文用名；「GRB 100413」← GCN 10583 原文用名（EAFON/TNT）；「GRB100413732」（external/fermi_gbm name 原文用名＝FERMIGBRST 触发名；GBM 17:33:31.924Z 与 GCN 10581 BAT 触发为同一事件）；「Swift 419404」← external/swift_grb name_alt（HEASARC SwiftGRB 目录）；「BAT 419404」← external/swift_bat name_alt（Swift BAT 目录）；「bn100413732」← external/fermi_gbm name_alt（GBM 目录）。测光检索留证（2026-12-25）：仓内 gcn/archive 46198 篇全文命中 18 篇（本源 16：10581–10592〔含 10583，其原文仅作 GRB 100413/GRB100413 无精确短语〕+10600/10604/10611/10623；GRB100413B 2；GCN 35260 为 createdOn 时间戳误中）；external/rssgrbag 1 行射电峰值（Table 3 峰值 80 μJy@8.8 d，radio_ag_flag=Y）；external/grbsn_webtool 无此事件；SciX（api.scixplorer.org/v1/search/query，Bearer 实测 HTTP 200）精确短语 \"GRB 100413A\" 命中 16 条＝15 篇本源 GCN + GCNR 276（GCN 10649 为 GRB 100414A 通告勘误注记误中），无期刊论文专文本源；引文闭包：GCN 10588 被引 2 篇（Zhang+2015、Chrimes+2019，均已取读）、GCN 10611 被引 0 篇、Chandra & Frail 2012 被引 258 篇（抽查 Greiner+2024 GROND 样本：本源仅观测日志行 0414-05:43:07/T_T0=43779 s/未探测，无新表）；TNS 不适用（GRB 命名，无条目）。本 PR 新增 10 行：UVOT 9 波段上限（GCN 10591）+ GMRT 1.28 GHz 上限（GCN 10623）。MASTER GCN 10582（两台 MASTER，触发后 65 s 起 20 s 无滤光片曝光，XRT 误差盒内 no OT brighter 17.0/16.6）按 2026-12-20 维护者裁定（宽视场误差框扫描限量不入 lc）不入库、不入 unverified.tsv，仅此留证；原文「There is now OT」系 MASTER 2010 年通告系统性笔误（archive 内「There is no OT」47 篇 vs「now OT」5 篇，后者含 GRB 100302A 的 mlim 列与 brighter-X 限量句式），判读为非探测；C&F12 Table 6 光学 flag Y?（观测了但探测未确认）即源于该通告。宿主：Chrimes+2019 Table 4 HST F160W=23.667±0.077、F606W=25.947±0.134（AB，已做银消改正，A_F606W=0.281 mag），Pchance=7.38e-4，与余辉 CXO 位成协（Rphys≤1.10 kpc，z=1.6 假设尺度≈0.13″）；原文未印宿主显式坐标。X 射线行（10keV，UKSSDC Burst Analyser）维持 BA 的 BAT 触发历元：保 time、mjd:=T0+time；X 射线数据本身未审核。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
-  "host_galaxy": null
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
+  },
+  "articles": [
+    {
+      "name": "Chandra+2012",
+      "url": "https://doi.org/10.1088/0004-637X/746/2/156",
+      "title": "A Radio-selected Sample of Gamma-Ray Burst Afterglows",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Chrimes+2019",
+      "url": "https://doi.org/10.1093/mnras/stz1039",
+      "title": "Chandra and Hubble Space Telescope observations of dark gamma-ray bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Zhang+2015",
+      "url": "https://doi.org/10.1088/0004-637X/806/1/15",
+      "title": "An Analysis of Chandra Deep Follow-up Gamma-Ray Bursts: Implications for Off-axis Jets",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND gamma-ray burst sample: I. Overview and statistics",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
+  "host_galaxy": {
+    "photometry": [
+      {
+        "band": "F160W",
+        "mag": 23.667,
+        "mag_err": 0.077,
+        "mag_sys": "AB",
+        "source": "Chrimes+2019"
+      },
+      {
+        "band": "F606W",
+        "mag": 25.947,
+        "mag_err": 0.134,
+        "mag_sys": "AB",
+        "source": "Chrimes+2019"
+      }
+    ],
+    "comment": "宿主经 HST F160W/F606W 探测确证（Chrimes+2019 Table 4，星等为原文银消改正后 AB 星等，A_F606W=0.281 mag）；Pchance=7.38e-4；与余辉 CXO 位 17:44:53.13 +15:50:03.70 成协，余辉-宿主分离 Rphys≤1.10 kpc（z=1.6 假设尺度，≈0.13″）；原文未印宿主显式坐标，红移未实测（暴红移为 X 射线推断 tentative 值，见 info comment）。",
+    "source": "Chrimes+2019 (doi:10.1093/mnras/stz1039)"
+  }
 }
