@@ -1,13 +1,18 @@
 {
   "transient_id": "GRB200303A",
-  "alias": [],
-  "ra": 212.7173,
-  "dec": 51.3583,
-  "T0": "2020-03-03T02:34:23Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "alias": [
+    "GRB 200303A",
+    "GRB200303.11",
+    "BAT 959431",
+    "bn200303107"
+  ],
+  "ra": 212.71895,
+  "dec": 51.3593,
+  "T0": "2020-03-03T02:34:57.451340Z",
+  "T0_ref": "Swift/BAT trigger 959431：GCN 27297 原文 02:34:57 UT；亚秒取 external/swift_bat 目录 trigger_time=2020-03-03T02:34:57.451340Z",
+  "T0_offset": -36.548,
+  "T0_offset_ref": "external/swift_bat T100 快照 summary_burst_durations：T100_start=-36.548 s（BAT 官方分析，相对触发时刻）；佐证 GCN 27311 原文『starting at T-45 sec』",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
@@ -16,17 +21,22 @@
   "pos_ref": "GCN 27300",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "定位：无已发表光学对应体（本源 8 处深限均未检出，见 lc），按定位优先级取 XRT enhanced 位（GCN 27300：RA,Dec=212.71895,+51.35930，astrometrically corrected，1.7 arcsec radius、90% confidence→pos_error_confidence=90）；旧值 ra=212.7173, dec=51.3583（GCN 27297 XRT 首报位，4.7 arcsec radius/90%）留档备查。T0：旧值 2020-03-03T02:34:23Z 为 bot ETL 误取 Fermi GBM 触发（604895668/bn200303107，GCN 27294 只给整秒）；本源触发仪器为 Swift/BAT（trigger 959431），新 T0=2020-03-03T02:34:57.451340Z（GCN 27297 原文整秒一致，亚秒取 external/swift_bat 目录 trigger_time），并由 GCN 27307（02:35:38.75 UT=41.3 s post trigger）与 GCN 27297（XRT 起观测 02:36:25.1 UT=87.7 s after BAT trigger）反算互证；全表 12 行（无 keV 行）随 δ=+34.45134 s 重算 time/mjd，行数行序不变，source 列署名审核人。T0_offset=-36.548 s（真实爆发早于 BAT 自动触发 >1 s）：依据 external/swift_bat T100 快照 summary_burst_durations T100_start=-36.548 s，佐证 GCN 27311 原文『starting at T-45 sec』、Fermi GBM 触发 02:34:23.847 UT（GCN 27314；fermi_gbm 目录 bn200303107）、CALET 触发 02:34:20.728 UTC 且起始 T+2.3 s（GCN 27301）、Konus-Wind 触发 02:34:28.336 UT 且起始 ~T0-4 s（GCN 27316）。t90=94.2±6.4 s（15-350 keV，Swift/BAT 精化分析 GCN 27311；swift_bat 目录 94.22±6.40 s），按目录 t90 判 lgrb；Fermi GBM 目录 t90=82.18±3.87 s（50-300 keV）一致。alias 证据：GRB 200303A←GCN 27297 原文用名「GRB 200303A」（located GRB 200303A, trigger=959431）；GRB200303.11←GCN 27296 原文用名「Swift GRB200303.11」（MASTER 通告标题，trigger 959431）；BAT 959431←external/swift_bat 目录 name_alt；bn200303107←external/fermi_gbm 目录 name_alt（FERMIGBRST，trigger 604895668）。E(B-V)=0.02（GCN 27297/27308，Schlegel et al. 1998）；NOT GCN 27309 由 R>23.0/z>21.5 (AB) 与 XRT 推 beta_OX<-0.09，称『dark』性质。测光检索（2026-12-25）：仓内 gcn/archive 全文检索（按 200303A/959431/604895668/200303107/1267237773/9268.336 六组关键词）命中 15 篇（GCN 27294/27295/27296/27297/27300/27301/27303/27304/27307/27308/27309/27311/27312/27314/27316，其中含测光限量 8 篇）；external/rssgrbag 无该源记录、external/grbsn_webtool 无该事件；SciX 检索（api.scixplorer.org GET+Bearer，主通道）5 组查询共 22 次命中，去重后 15 篇、全部为 GCN 通告、无研究论文；TNS 不适用（GRB 类，非 AT/SN/CV）。结论：无已发表文献测光，可用测光全部来自 GCN 并已入库；本 PR 无新增行，12 行全部按新 T0 与原文锚点重算；MASTER GCN 27295/27296 共 18 条误差盒/视场中心限量按 2026-12-20 裁定不入 lc（宽视场/指向中心限量）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog",
+    "t0_note": "t0 为 Swift/BAT trigger 959431 触发时刻（external/swift_bat 目录亚秒值）；旧值 2020-03-03T02:34:23Z=meta_trigger（误取 GBM 触发），δ=+34.45134 s，见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
   },
   "articles": [],
   "host_galaxy": null
