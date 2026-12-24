@@ -25,7 +25,7 @@ TESS 对触发时刻位于其视场内的 Swift-XRT 定位 GRB 的强制测光�
 | GRB190630C | 表 1 | 无 | mention-only | 仅表 1 样本行、无逐点测光；TESS 键已落地，后续按原表补录 |
 | GRB191016A | 表 1 | 无 | mention-only | 仅表 1 样本行、无逐点测光；TESS 键已落地，后续按原表补录 |
 | GRB200303A | 表 1 | 无 | mention-only | 仅表 1 样本行、无逐点测光；TESS 键已落地，后续按原表补录 |
-| GRB200324A | 表 1 | 无 | mention-only | 仅表 1 样本行、无逐点测光；TESS 键已落地，后续按原表补录 |
+| GRB200324A | 表 1 | 无 | mention-only | 仅表 1 样本行（3σ 上限 T=18.87，无逐点测光）；TESS prompt 上限已随 PR #2299 逐值核对入库（J25 表 1 同值交叉核对；J24 表 1 触发 BTJD 1933.19817 已核为触发时刻 barycentric 值，prompt FFI 窗口经 MAST s0023 FFI 时间戳网格锁定） |
 | GRB200412B | 表 1＋表 2（MRT 96 行）＋表 3/4＋表 5 | 无 | mention-only | TESS 键已落地，后续按 MRT 补录并去重 |
 | GRB200901A | 表 1＋表 2（MRT 281 行）＋表 4 | 无 | mention-only | TESS 键已落地，后续按 MRT 补录并去重 |
 | GRB210204A | 表 1＋表 2（MRT 288 行）＋表 3/4 | 无 | mention-only | TESS 键已落地，后续按 MRT 补录并去重 |
