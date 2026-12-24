@@ -26,7 +26,7 @@ Jayaraman+2024（ApJ 972,162，见 `audit/leads/papers/jayaraman2024.md`）样�
 | GRB190630C | 表 1 | 无 | mention-only | 同上 |
 | GRB191016A | 表 1＋附录 A（Smith+2021 光变引文） | 无 | mention-only | 同上 |
 | GRB200303A | 表 1 | 无 | mention-only | 同上 |
-| GRB200324A | 表 1 | 无 | mention-only | 同上 |
+| GRB200324A | 表 1 | 无 | mention-only | 仅表 1 样本行；prompt Tmag >18.87 已随 PR #2299 入库（本表 Prompt Flux <0.07 mJy 为 AB 口径，Vega Tmag 以 J24 表 1 为准） |
 | GRB200412B | 表 1 | 无 | mention-only | jayaraman2024 卡已列其表 2/3/4/5；本表 1 新增 prompt Fν=6810±6740 mJy 一值 |
 | GRB200901A | 表 1 | 无 | mention-only | ⚠ 表 1 本行 Estimated Prompt Tmag/Fν 与 220623A 行完全相同（13.8–15.6 / 4.64±3.15 mJy），疑 VoR 排印串行，须对 J24 表 4 原值复核 |
 | GRB210204A | 表 1 | 无 | mention-only | jayaraman2024 卡已列其表 2/3/4 |
