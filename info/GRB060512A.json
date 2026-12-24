@@ -1,22 +1,26 @@
 {
   "transient_id": "GRB060512A",
-  "alias": [],
-  "ra": 195.770833,
-  "dec": 41.216667,
-  "T0": "2006-05-12T23:13:20Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "alias": [
+    "GRB 060512",
+    "BAT 209755",
+    "Swift 209755"
+  ],
+  "ra": 195.77387,
+  "dec": 41.19081,
+  "T0": "2006-05-12T23:13:20.730480Z",
+  "T0_ref": "GCN 5117（'At 23:13:20 UT, the Swift BAT triggered'，整秒）；亚秒 .730480 s 取触发仪器官方目录 external/swift_bat（trigger_time=2006-05-12T23:13:20.730480Z，external/swift_grb 同值）",
+  "T0_offset": -4.364,
+  "T0_offset_ref": "external/swift_bat summary_general_info/summary_burst_durations.txt：T100_start=-4.364 s（T100=9.288 s）；GCN 5124 原文 'single peak from about T-4 sec to T+8 sec' 互证",
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 0.44,
+  "redshift": 0.4428,
   "tag": [
     "grb"
   ],
-  "pos_error": 180.0,
-  "pos_ref": "GCN 5117",
-  "redshift_type": null,
-  "redshift_ref": "GCN 5217",
-  "comment": null,
+  "pos_error": null,
+  "pos_ref": "Melandri+2008 Table 1（ApJ 686,1209，CDS J/ApJ/686/1209/table1）GRB 060512 OT 天体测量位置；UKSSDC XRT enhanced 13:03:05.74 +41:11:27.0（1.4″，90%）差 0.15″ 互证",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 5217（Keck I/LRIS 发射线 z=0.4428）；Melandri+2008 表 2、Oates+2009 表 3 同采用（Fynbo+2009 持 z~2.1? 异说，见 comment）",
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-25）。【身份】Swift/BAT trigger 209755（GCN 5117 原文 'At 23:13:20 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 060512 (trigger=209755)'），XRT 亮源+UVOT/LT 光学对应体互证（GCN 5117/5118）；external/swift_bat name='GRB 060512'、name_alt='BAT 209755'，external/swift_grb name_alt='Swift 209755'。【T0】旧整秒 2006-05-12T23:13:20Z → 2006-05-12T23:13:20.730480Z：亚秒取触发仪器官方目录值（external/swift_bat 与 external/swift_grb 的 trigger_time 一致；按 d8da5ea6 先例直接改进 T0），δ=+0.730480 s，全表 mjd:=T0+time 重算（恰 7 位小数）、time 列不动；GCN 5140 自记 t_trig=23:13:20.640（TAROT，差 90.5 ms，非触发仪器不采用）。【T0_offset】=-4.364 s：external/swift_bat summary_general_info/summary_burst_durations.txt T100_start=-4.364 s（T100=9.288 s），GCN 5124 原文 'single peak from about T-4 sec to T+8 sec' 互证。【定位】旧 ra/dec=195.770833/+41.216667、pos_error=180″（mpe_greiner 目录 3′ X 射线位）→ 195.77387/+41.19081（Melandri+2008 Table 1 GRB 060512 OT 天体测量位，CDS J/ApJ/686/1209/table1，20 行共用）；与 UKSSDC XRT enhanced 位 13:03:05.74 +41:11:27.0（1.4″，90%）差 0.15″ 互证；UVOT FC 位（GCN 5117，195.7742/+41.1909，0.5″ 1σ）与 LT 位（GCN 5118/5119，±0.5″）两快速位在 ~0.9″ 外；Melandri 表未附误差列→pos_error/pos_error_confidence 留空（来源未标注置信水平，未沿用 XRT 90% 口径）。【红移】0.44→0.4428（GCN 5217 Keck I/LRIS 发射线 [O II]3727/Hβ/[O III]4959,5007 双线分辨，源似宿主；redshift_type=spec）；Melandri+2008 表 2 与 Oates+2009 表 3 同采用；Fynbo+2009 A.16 主张 z~2.1?（FORS1 谱 3750 Å 宽吸收=Lyα，并称 0.44 星系偏余辉 0.7″ 疑为前景）——两说并列备查，字段维持高置信证据值 0.4428（待决①）。【分类】sub_tag=XRF：Oates+2009 表 4（27 源样本唯一 XRF 即 GRB 060512，正文 '1 XRF, which is GRB 060512'）、Fynbo+2009 原文 'GRB 060512 is an XRF'；t90=8.4±1.73 s（external/swift_bat，15-350 keV）、GCN 5124 T90=8.6±2 s（15-350 keV）、谱指数 2.49±0.30；研究文章分类，非自算。【测光检索（2026-12-25）】仓内 gcn/archive 全文检索 '060512' 命中 21 篇全读（含测光通告 GCN 5117/5118/5119/5121/5122/5125/5126/5127/5129/5130/5140/5156/5267 全部逐值核对入库；5120=SDSS 前身场数据、5122=TNG R 仅给两历元差值 0.58±0.04 mag 无绝对星等、5124=BAT 精化、5131/5145/5149=光谱（5131 z~2.7-2.9 被 5149 撤回）、5217=红移，均无新增测光）；external/rssgrbag、external/grbsn_webtool 无该源记录；SciX（api.scixplorer.org，主 token）'GRB 060512' 命中 14 篇（13 GCN+2009BaltA..18..374N），另按 bibcode 定位 VoR：Melandri+2008（Table 1 电子版 060512 共 20 行全对账）、Oates+2009（VoR 无逐点表）、Roming+2017+MAST HLSP uvotgrb noc-db（GRB060512 73 行逐行对账）、Fynbo+2009、Nekola+2009（BART 唯一探测点）、Dainotti+2024=2024MNRAS.533.4023D（grbLC 060512A_mag.txt 92 行逐行对账）；TNS 不适用（Swift GRB，非 AT/SN 类）。结论：无漏收测光，新增 0 行；处置 53 行 discard=y（43 行 noc-db 伪星等+9 行重复转引+1 行 GCN 5117 FC 版本取代）。【行级处置摘要】X 射线行 41 行只动 mjd（BA 时间本以 BAT 触发为纪元）；Melandri 20 行 time 改 Table 1 tmean 精确中点、time_err=半曝、镜列清空（MuSCAT3 系 2020 年设备时代错挂）；NOTCam 4 行 time 改回原文 'T0+(Mid time,s)'（bot 一致偏早 436 s）；GCN 5130 各行 time_err=半窗宽补齐、3 行 Dainotti UL 行（W1/M2/W2）时刻系起点+曝光/2 口径已 discard；noc-db 非 V 行（SCALE_FACT≠1.0）43 行按维护者裁定 discard=y；noc-db V 行（SCALE_FACT=1.000）为真星等保留；'Oates' 23 行仅可溯源至 Dainotti+2024 发表表（Oates+2009 VoR 无逐点表），与官方产品同历元抽查（432/9919/5620 s 附近）Δ≤0.22 mag，无 1.6–3.4 mag 冲突。【UVOT 星等系统】GCN 5130/5117 未声明系统，按 UVOT 惯例推定 Vega（Breeveld+2011 零点）并逐行注记。",
   "sub_tag": [
     "XRF"
   ],
@@ -47,15 +51,51 @@
         "v": 5.833333333333333
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
   },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution},\n       journal = {Monthly Notices of the Royal Astronomical Society},\n       year = {2024},\n       volume = {533},\n       pages = {4023},\n       doi = {10.1093/mnras/stae1484},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D/abstract},\n}",
       "name": "Dainotti+2024",
       "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "title": "An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution",
+      "url": "https://doi.org/10.1093/mnras/stae1484"
+    },
+    {
+      "bibtex": "@ARTICLE{2008ApJ...686.1209M,\n       author = {A. Melandri and C. G. Mundell and S. Kobayashi and C. Guidorzi and A. Gomboc and I. A. Steele and others},\n       title = {The Early-Time Optical Properties of Gamma-Ray Burst Afterglows},\n       journal = {The Astrophysical Journal},\n       year = {2008},\n       volume = {686},\n       pages = {1209},\n       doi = {10.1086/591243},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2008ApJ...686.1209M/abstract},\n}",
+      "name": "Melandri+2008",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The Early-Time Optical Properties of Gamma-Ray Burst Afterglows",
+      "url": "https://doi.org/10.1086/591243"
+    },
+    {
+      "name": "Oates+2009",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A statistical study of gamma-ray burst afterglows measured by the Swift Ultraviolet Optical Telescope",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14544.x"
+    },
+    {
+      "name": "Roming+2017",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13"
+    },
+    {
+      "name": "Fynbo+2009",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Low-resolution Spectroscopy of Gamma-ray Burst Optical Afterglows: Biases in the Swift Sample and Characterization of the Absorbers",
+      "url": "https://doi.org/10.1088/0067-0049/185/2/526"
+    },
+    {
+      "name": "Nekola+2009",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Burst Alert Robotic Telescope and Optical Afterglows",
+      "url": "https://ui.adsabs.harvard.edu/abs/2009BaltA..18..374N/abstract"
     }
   ],
   "host_galaxy": null
