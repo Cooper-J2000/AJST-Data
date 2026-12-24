@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB060204B",
-  "alias": [],
-  "ra": 211.795833,
-  "dec": 27.683333,
-  "T0": "2006-02-04T14:34:24Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 060204B",
+    "BAT 180241",
+    "Swift 180241"
+  ],
+  "ra": 211.812042,
+  "dec": 27.676722,
+  "T0": "2006-02-04T14:34:24.092080Z",
+  "T0_ref": "Swift/BAT 目录（external/swift_bat）trigger_time=2006-02-04T14:34:24.092080Z；GCN 4655（trigger=180241，14:34:24 UT 整秒）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,11 +16,11 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 4671",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 1.1,
+  "pos_ref": "Perley+2016（ApJ 817, 7）Table 3（2MASS 系最佳余辉位，unc 1.10″ 含系统误差；原始探测 GCN 4661）",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Krühler+2015（A&A 581, A125，宿星 X-Shooter 发射线光谱，CDS 表 list 第11行）；Perley+2016 Table 3（origin=host）",
+  "comment": "定位（2026-12-25 审核，按 2026-11-30 裁定采用已发表文献光学对应体位）：旧值 ra=211.795833, dec=27.683333（GCN 4655 BAT on-board 位，3′ 90%）→ 新值 14:07:14.89 +27:40:36.2 J2000（=211.812042, +27.676722），取自 Perley+2016（ApJ 817, 7）表 3：最佳余辉位、2MASS 天测参考系、位置类型 O（光学）、unc=1.10″（含系统误差估计；未标注置信水平，故 pos_error_confidence 留空）；Perley 表 3 该位出处即 GCN 4661（FTN 探测位 14:07:14.9 +27:40:36.4）。备查：XRT enhanced（SGA）211.812546 +27.677055（1.4″，90%，external/uvot_grb 目录）；GCN 4669 XRT team refined 14:07:14.8 +27:40:34（4″ 90%）。\nT0：旧值 2006-02-04T14:34:24Z（整秒）→ 2006-02-04T14:34:24.092080Z，取 Swift/BAT 目录（external/swift_bat）trigger_time 亚秒值（§3.2 查表行「只差亚秒的 T0 → 直接改进 T0」，swift_grb 目录同值）；GCN 4655 原文只给 14:34:24 UT（trigger=180241）；δ=+0.092080 s，全表 mjd := T0+time 重算并统一 7 位小数（time 及其余列不动；BA/GCN 时间均为 BAT 触发历元，故按「保 time、重算 mjd」），X 射线 147 行仅 mjd 平移、source 恒空。\nsub_tag=lgrb 依据：t90=139.464±31.457 s（Swift/BAT 目录 15-350 keV）；GCN 4671 原文 T90(15-350 keV)=134±5 s。\n红移：z=2.3393 为宿星系光谱红移（Krühler+2015 A&A 581 A125 X-Shooter 发射线，CDS/VizieR J/A+A/581/A125 list 表第 11 行 z=2.3393——首发正式文献；Perley+2016a 表 3 同值、origin=host），redshift_type=spec-host。线索卡 audit/leads/GRB060204B.md（#1124，Perley §5.1 注记 z=2.3393）已按其备注复核：与 Krühler+2015 CDS 值一致，首发为 Krühler+2015，本 PR 删除该卡。GCN 4704 pz=3.1±1.1 为谱参数伪红移（spectral pseudo-redshift），未采用。\n测光检索留证（2026-12-25）：仓内 gcn/archive 大小写变体检索命中 13 篇（4655/4657/4658/4660/4661/4667/4669/4670/4671/4674/4677/4704/4829，全部通读；其余同日命中属 GRB 060204A/060204C 或无关）；SciX（api.scixplorer.org/v1/search/query，Bearer 主通道）三组查询（「GRB 060204B」8 篇 /「GRB060204B」5 篇 /「GRB 060204b」5 篇，合计去重 13 篇）全为 GCN，无研究论文；external/rssgrbag 0 行、external/grbsn_webtool 无该事件。结论：GCN 测光已全部在 lc 内（含 GCN 4658 视场限量与 GCN 4655 典型深度限量，按 2026-12-20 裁定不入 lc），本 PR 新增 0 行；处置=修正 14 行、去重 discard 9 行、按裁定删除 5 行、误归属 discard 1 行。\n2026-12-20 裁定撤回（宽视场/典型深度限量不入 lc）：删 GCN 4655 UVOT FC 典型深度上限 V~18 mag @101 s 1 行；删 GCN 4658 宫崎 30cm 误差圆视场限量（~15.1、~16.34，原文只给误差圆视场框限量）2 行及其 Dainotti+2024 grbLC 同源转引 2 行（630.0/649.5 s，后者中点 739.5 s 亦误）。\n误归属：Dainotti2024;4673 行（Copernico R~21.8 @5220 s）discard——GCN 4673 实为 GRB 060204C 观测（subject「GRB 060204C: optical observations」，「1.45 hr after the GRB」锚定 C 的触发），grbLC 060204B_mag.txt 第 8 行误收并按 B 触发反锚。\n去重：GCN 4674 六值（V 探测/B/U/UVW1/UVM2/UVW2 上限）、GCN 4670、GCN 4660 的 grbLC 转引行共 9 行 discard，保留 GCN 原始出处行（逐值与 GCN 原文核对一致；GCN 4674 的 ETL 行时间系「窗口起点 −101 s」错锚，已改为区间中点/半窗）。\nGext_corr：GCN 4674 行 n 依据原文「These magnitudes are uncorrected for Galactic extinction; E(B-V)=0.018」；其余 GCN 行全文检索无改正声明 → n；grbLC 行按 060204B_mag.txt extcorr 列全 n；USNO-A2.0/B1.0 对比行原文未声明系统，mag_system 留空（grbLC 原标 Vega 系误标）；SDSS i' 行按 SDSS 近 AB（GCN 4657）记 AB；UVOT 行按惯例 Vega（Breeveld+2011）。SDSS 前爆测光（GCN 4657，无爆后时间锚）不入库；其 SFD98 消光备查：A_U=0.101, A_g=0.074, A_r=0.054, A_i=0.041, A_z=0.029 mag。\n别名：GRB 060204B ← GCN 4655 原文用名（subject 与正文）；BAT 180241 / Swift 180241 ← external/swift_bat、external/swift_grb name_alt（官方目录），GCN 4655 原文「trigger=180241」。",
   "sub_tag": [
     "lgrb"
   ],
@@ -47,7 +51,12 @@
         "v": 41.76444164944749
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
   },
   "articles": [
     {
@@ -56,6 +65,20 @@
       "source": "bot",
       "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
       "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2016ApJ...817....7P,\n       author = {{Perley}, D.~A. and {Kr{\\\"u}hler}, T. and {Schulze}, S. and {de Ugarte Postigo}, A. and {Hjorth}, J. and {Berger}, E. and {Cenko}, S.~B. and {Chary}, R. and {Cucchiara}, A. and {Ellis}, R. and {Fong}, W. and {Fynbo}, J.~P.~U. and {Gorosabel}, J. and {Greiner}, J. and {Jakobsson}, P. and {Kim}, S. and {Laskar}, T. and {Levan}, A.~J. and {Micha{\\l}owski}, M.~J. and {Milvang-Jensen}, B. and {Tanvir}, N.~R. and {Th{\\\"o}ne}, C.~C. and {Wiersema}, K.},\n       title = {The Swift Gamma-Ray Burst Host Galaxy Legacy Survey. I. Sample Selection and Redshift Distribution},\n       journal = {The Astrophysical Journal},\n       year = {2016},\n       volume = {817},\n       pages = {7},\n       doi = {10.3847/0004-637X/817/1/7},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2016ApJ...817....7P/abstract},\n}",
+      "name": "Perley+2016",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The Swift Gamma-Ray Burst Host Galaxy Legacy Survey. I. Sample Selection and Redshift Distribution",
+      "url": "https://doi.org/10.3847/0004-637X/817/1/7"
+    },
+    {
+      "bibtex": "@ARTICLE{2015A&A...581A.125K,\n       author = {{Kr{\\\"u}hler}, T. and {Malesani}, D. and {Fynbo}, J.~P.~U. and {Hartoog}, O.~E. and {Hjorth}, J. and {Jakobsson}, P. and {Perley}, D.~A. and {Rossi}, A. and {Schady}, P. and {Schulze}, S. and {Tanvir}, N.~R. and {Vergani}, S.~D. and {Wiersema}, K. and {Afonso}, P.~M.~J. and {Bolmer}, J. and {Cano}, Z. and {Covino}, S. and {D'Elia}, V. and {de Ugarte Postigo}, A. and {Filgas}, R. and {Friis}, M. and {Graham}, J.~F. and {Greiner}, J. and {Goldoni}, P. and {Gomboc}, A. and {Hammer}, F. and {Japelj}, J. and {Kann}, D.~A. and {Kaper}, L. and {Klose}, S. and {Levan}, A.~J. and {Leloudas}, G. and {Milvang-Jensen}, B. and {Nicuesa Guelbenzu}, A. and {Palazzi}, E. and {Pian}, E. and {Piranomonte}, S. and {S{\\'a}nchez-Ram{\\'i}rez}, R. and {Savaglio}, S. and {Selsing}, J. and {Tagliaferri}, G. and {Vreeswijk}, P.~M. and {Watson}, D.~J. and {Xu}, D.},\n       title = {GRB hosts through cosmic time. VLT/X-Shooter emission-line spectroscopy of 96 gamma-ray-burst-selected galaxies at 0.1<z<3.6},\n       journal = {Astronomy and Astrophysics},\n       year = {2015},\n       volume = {581},\n       pages = {A125},\n       doi = {10.1051/0004-6361/201425561},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2015A&A...581A.125K/abstract},\n}",
+      "name": "Krühler+2015",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "GRB hosts through cosmic time. VLT/X-Shooter emission-line spectroscopy of 96 gamma-ray-burst-selected galaxies at 0.1<z<3.6",
+      "url": "https://doi.org/10.1051/0004-6361/201425561"
     }
   ],
   "host_galaxy": {
