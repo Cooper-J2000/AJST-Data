@@ -1,10 +1,12 @@
 {
   "transient_id": "GRB071109",
-  "alias": [],
-  "ra": 289.974583,
-  "dec": 2.046528,
-  "T0": "2007-11-09T22:21:50Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 071109"
+  ],
+  "ra": 289.913,
+  "dec": 2.048,
+  "T0": "2007-11-09T20:36:05Z",
+  "T0_ref": "GCN 7046（INTEGRAL/IBAS 触发 2007-11-09 20:36:05 UT；trigger 4761 见 GCN 7052）；swift_grb/uvot_grb/swiftgrbba 快照 trigger_time 同值互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "INTEGRAL",
@@ -12,20 +14,35 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 7054",
+  "pos_error": 150,
+  "pos_ref": "GCN 7046",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "T0 改判（旧值备查）：bot 原 T0=2007-11-09T22:21:50Z 实为 GCN 7050 的 Swift-XRT 观测起始（Issue #84 家族残留），非触发时刻；新 T0=2007-11-09T20:36:05Z 按 GCN 7046 原文（INTEGRAL/IBAS 触发，on November 9 at 20:36:05 UT，trigger 4761 见 GCN 7052）；Swift 官方目录快照 swift_grb/uvot_grb/swiftgrbba 的 trigger_time 均为同值互证；IBAS 通告为整秒精度、本机无 INTEGRAL 亚秒目录快照，故取整秒。t0_basis 原值 meta_trigger、t0_note 原值「t0 为 meta trigger-time（真实触发时刻）」已失真，据实改写为 gcn_and_catalog_verified。定位改判（旧值备查）：bot 原 ra/dec=289.974583/+2.046528 为 GCN 7050 的 Swift-XRT「可能对应体」（±9″/90%），但位于 INTEGRAL/IBAS 2.5′ 误差圈外 3.7′；GCN 7053 两次观测计数率不衰减（判常源），且 9.7 ks 内误差圈与 VLA 源位均无 X 射线源；GCN Report 102.2（Swift 团队最终报告）明文「The best position is that determined from the INTEGRAL detection」（RA=289.913, Dec=+2.048, ±2.5′），其第二次跟踪（触发后~4.4 d）源#2 虽有变暗迹象（衰减指数~−0.3）但成员关系未确认；Chandra & Frail 2012 表1 该源 X-ray AG=N、optical AG=N、radio AG=Y?（观测有但探测未确证）。故按定位优先级降回触发仪器地面位ra=289.913/dec=+2.048（GCN 7046，2.5′=150″）；GCN 7046 未标注置信水平，pos_error_confidence 留空；VLA 射电源位（GCN 7049，19:19:51.67 +02:01:49.88）亦在误差圈外约 3.3′、次日未证实，备查。t90≈30 s（GCN 7046 原文 lasting about 30s；uvot_grb 快照 t90=30.0 s，T90_REF=GCN7046），按目录 t90 判 lgrb；GCN 7046 主题行亦称「A long GRB detected by INTEGRAL」。别名「GRB 071109」为 GCN 7046 等通告原文用名（含空格形）。测光检索留证（2026-12-25）：仓内 gcn/archive 全文命中 10 篇（GCN 7046-7056；另 GCN 39343 系 createdOn 时间戳假阳性已排除），其中 GCN 7051（Chandra & Frail）系同晚 VLA 观测（0.0 UT 10-Nov，与 GCN 7049 同一 run）在 Swift-XRT 候选位（GCN 7050）的非探测通告——该位已按定位改判判为无关常源、按「仅源位置测光/探测入库」不得立行，不入库；正文不含「071109」字串，经 GCN 7050 引用+时刻比对识别；其中 GCN 7054 UVOT 6 条位置专属 3σ 上限、GCN 7056 R>19.7、GCN 7049 VLA 探测 188±42 uJy、GCN 7055 上限 33±28 uJy 全部入库；GCN 7047 BOOTES-2 ~13.0（unfiltered，INTEGRAL 误差盒内扫描）与 GCN 7052 TAROT R>15.4/15.5（帧级深度）为宽场误差盒扫描限量，按 2026-12-20 维护者裁定不入 lc、不入 unverified.tsv，在此留证；GCN 7054 的 U 波段 3σ 候源（u=20.9±0.6）被原文自判 spurious、非本源位置测光，不入库；GCN 7053 X 射线计数率上限属 X 射线数据暂不处理。SciX（api.scixplorer.org，GET+Bearer）：「GRB 071109」命中 9 篇、「GRB071109」命中 2 篇、071109+abs:gamma-ray burst 命中 10 篇，均为 GCN/GCNR，无研究论文；引用闭包：GCN 7046/7049/7054 与 GCNR 102.2 的施引论文均 0 篇；Chandra & Frail 2012（ApJ 746,156）表1 收录本源（X=N/O=N/R=Y?）但逐历元射电测量未以机读形式发表（CDS table4 无本源行；仓内 rssgrbag 快照核实；其 arXiv v2 表格不可文本抽取，VoR 表以 CDS/HEASARC 机读表为准）；VizieR TAP 本轮连接超时；GCN Report 102.1/102.2 已取回全文核对（UVOT 表与 GCN 7054 同值，无新增测光）。本 PR：lc 原 8 行全部原位修订（T0 历元+窗口中点口径），新增 VLA GCN 7049 探测行 1 条，共 9 行；本源无 band 含 keV 的 X 射线行，X 射线行集合 1:1 不变。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gcn_and_catalog_verified",
+    "t0_note": "T0=INTEGRAL/IBAS 触发 2007-11-09 20:36:05 UT（GCN 7046，trigger 4761）；swift_grb/uvot_grb/swiftgrbba 快照 trigger_time 同值互证；原 meta_trigger 记录失真，旧值见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Chandra & Frail 2012",
+      "url": "https://doi.org/10.1088/0004-637X/746/2/156",
+      "title": "A Radio-selected Sample of Gamma-Ray Burst Afterglows",
+      "bibtex": "@ARTICLE{2012ApJ...746..156C,\n  author = {{Chandra}, P. and {Frail}, D. A.},\n  title = {A Radio-selected Sample of Gamma-Ray Burst Afterglows},\n  journal = {The Astrophysical Journal},\n  year = 2012,\n  volume = 746,\n  pages = 156,\n  doi = {10.1088/0004-637X/746/2/156}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
