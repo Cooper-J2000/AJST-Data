@@ -1,24 +1,29 @@
 {
   "transient_id": "GRB070714B",
-  "alias": [],
-  "ra": 57.854167,
-  "dec": 28.3,
-  "T0": "2007-07-14T04:59:29.247000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 070714B",
+    "BAT 284856",
+    "Swift 284856"
+  ],
+  "ra": 57.842625,
+  "dec": 28.297444,
+  "T0": "2007-07-14T04:59:29.626060Z",
+  "T0_ref": "external/swift_bat 目录 trigger_time=2007-07-14T04:59:29.626060Z（触发仪器 Swift/BAT 官方目录；external/swift_grb 同值互证；GCN 6620 仅整秒 04:59:29 UT；原亚秒 .247 系 GCN 6637 Suzaku-WAM 触发钟被误取，§3.2 只差亚秒直接改进 T0，δ=+0.379060 s）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 0.92,
+  "redshift": 0.923,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.8,
-  "pos_ref": "GCN 6627",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.4,
+  "pos_ref": "GCN 6652（Perley&Bloom，Keck I/LRIS 光学对应体天体测量位，±0.4″；Cenko+2008 同采）",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Graham+2009（ApJ 698, 1620，doi:10.1088/0004-637X/698/2/1620）宿主 Gemini N&S 光谱 [OII]λ3727，z=0.923",
+  "comment": "审核 2026-12-25，Rusty-Harpoon@Zcode(A)，PR #2250（线索卡 Kann+2011/Cenko+2008 已逐值复核采纳并随本 PR 删除）。身份：GRB070714B＝Swift/BAT trigger 284856（GCN 6620：04:59:29 UT 触发的短硬暴）；同日 GRB070714A＝trigger 284850（03:20:30 UT，X 射线闪，GCN 6619/6636，坐标 42.93,+30.24 完全不同），GCN 6624→6625 澄清 Nugent&Bloom 预成像归属 070714B，无混淆。T0：原 2007-07-14T04:59:29.247000Z 的亚秒 .247 实为 GCN 6637 Suzaku-WAM 自家触发钟 T0（bot ETL 时标家族·触发仪器错取他家触发亚秒），按 §3.2 默认动作改取触发仪器官方目录值：external/swift_bat trigger_time=2007-07-14T04:59:29.626060Z（external/swift_grb 同值互证；GCN 6620 仅整秒 04:59:29 UT），δ=+0.379060 s；T0_offset 无 >1 s 证据。lc 行级时间轴（§3.8，build_lc.py 逐行断言）：全表 time 语义均为「相对 BAT 触发」，故 time 不动、mjd := 新 T0+time（恰 7 位小数；77 行 10keV BA 行同样只动 mjd、source 恒空、行数行序不变）；仅绝对 UTC 锚行（Graham+2009 表 1 六行、GCN 6630/6635/6652/6685）在起点/中点语义修正时以 time=UTC−T0 重算。定位：原 ra=57.854167, dec=28.3 为 mpe_greiner 快照「GRB X-ray position 03h51m25s +28°18′」（实为 GCN 6620 BAT on-board 位 57.854,+28.295，误差 3′），而原 pos_error=1.8″/pos_ref=GCN 6627 为 XRT 增强位口径——坐标与误差原不匹配。现按 §3.1 优先级升级为 GCN 6652 Keck I/LRIS 光学对应体天体测量位：RA=03:51:22.23, Dec=+28:17:50.8（±0.4″ J2000；Cenko+2008 §3.1 亦采该值为 most precise astrometric position），pos_error=0.4、confidence 留空（原文未标注置信水平）。备查：GCN 6627 XRT 增强位 57.84287,28.29782（1.8″ 90%）；GCN 6621 LT 位 03:51:22.2,+28:17:51.4（0.5″）；Fong+2022 宿主位 57.8428,+28.297484（host_galaxy 块本次不动）。红移：原 0.92（GCN 6836 整值口径，type/ref 空）。现按 VoR>GCN 取 Graham+2009（ApJ 698, 1620）z=0.923（宿主 Gemini N&S 单线 7167 Å，grizJHK 光度红移以 0.88 相对概率判 [OII]λ3727）→ redshift_type=spec-host。备查：Cenko+2008（arXiv:0802.0874，INSPIRE 证实无 DOI/无发表版）Keck I/LRIS 宿主谱 [OII] 线心 7166.2±0.4 Å → z=0.9225±0.0001（正文；其图注 0.9224±0.0001 自不互洽，原样并记）；[OII] 线流量 1.6±0.3e-17 erg/cm²/s、SFR≥0.5±0.2 M☉/yr、sSFR=8.3±2.8；宿主 g/r/i/z raw 25.79/24.90/23.97/24.01（SDSS）、J/H/K raw 22.27/22.28/21.13（Vega，Gemini/NIRI）。分类：sub_tag=[sgrb,EE]。依据：GCN 6623（t90=64±5 s，主峰 ~3 s + T+20–70 s 软延展，「likely that this burst is in the short category」）；GCN 6631 谱滞后 ~零（9±4 ms）；Graham+2009「places this burst securely in the short category」→ sgrb；Cenko+2008「short-duration with extended emission」→ EE；Minaev+2020 Type I（params.grb_type=I）；目录 t90=65.636±9.509 s（15-350 keV，external/swift_bat，按目录 t90 判 sgrb）。能量备查（params 只读不动）：Graham+2009 Eiso=1.61±0.20×10^51 erg（Swift 波段）；Cenko+2008 Eiso=1.2±0.1×10^51；GCN 6836 Eiso=1.6×10^51；GCN 6638 BAT+WAM 联合谱 fluence 7.2×10^-7（15-150 keV）。lc 逐行核对（121→127 行：修改 44 行非 X 射线行、77 行 10keV 仅 mjd、置 discard=y 16 行、新增 6 行表尾按 time 升序）：① GCN 6689 五行合并探测（white/v/uvm2/uvw1/uvw2）：原文只给窗口 Tstart–Tstop → time 改窗口中点 3606.5/3147/3452/3567.5/4018.5 s、time_err=半宽（§3.8 coadd 口径）；同法四行合并上限 → 47462/54575.5/55482/60335.5 s；全部补 mag_system=Vega（UVOT 官方 Vega 系统，Poole+2008 惯例推定）、无银消声明 → n。② GCN 6632 上限：原 white/b 两行补 time_err=半宽与溯源（reference 改 GCN6632）＋新增 v/u/uvw1/uvw2 四行（grbLC 只转引 white/b）；原文明示未银消改正（E(B-V)=0.14）→ n。③ Dainotti grbLC（github SLAC-Gamma-Rays/grbLC color-evolution 分支 070714B_mag.txt）30 行逐值核对：14 行 Roming2017＝MAST HLSP UVOTGRB noc-db（OPTCOADD FITS 实取逐值一致）——V 4 行（SCALE_FACT=1.0）为真 V 星等保留；U/UVW1/UVW2 10 行 FILTER≠NORM_TO(=V) 且 SCALE_FACT≠1.0，MAG 为按 V 归一的伪星等（638.97 s 处 u=18.28 异常亮值即伪星等机制）→ discard=y 留证（系统性问题见 PR 说明）；补 time_err=EXPOSURE/2。④ Graham+2009 表 1 六行（LT r×4/i×1＋WHT R）：Date(UT) 列经 WHT 行与 GCN 6630「July 15 04:17 UT 起 2700 s」交叉验证为中点语义（中点语义下 WHT 起点 04:16:59.9≈04:17 吻合）→ time=Date−T0（bot 旧值误按 ΔT 起点+半曝）、time_err=总曝半值；r/i=SDSS→AB、R=Vega（表注明示）；表 1 无银消声明（改正仅施宿主 Table 2）→ n；相邻 r/i 帧 Date 相距 97.6 s<120 s 曝光的原表不自洽如实记录。⑤ Kann+2011 表 1 两行（arXiv v2 逐表核对）：J>21.2/K=20.63±0.52，midtime 0.973776/0.996403 d；bot 旧 J 行望远镜 Liverpool(2m)/RATCAM 系 grbLC 误挂（J 为近红外而 RATCAM 无 J；表 1/附录 B 均 TNG）→ TNG/NICS；time_err=总曝半值 660/750 s（附录 B 22×2×30/25×4×15 s）；2MASS 定标→Vega 推定；K 行 2σ 边缘显著、宿主未扣除（附录 B）；Rc 23.95±0.21@1d 置 discard=y（Kann「Results」表 mag 列为 z=1 框架 1 d 拟合内插值，表注 d，非实测）。⑥ Rossi et al. 2020（arXiv:1901.05792 Table A2）转引链五行置 discard=y：K 21.0±0.3（=GCN 6635 TNG K~21，grbLC 误挂 WHT）、R 23.5±0.3（=GCN 6630，±0.3 与 88920 s 时刻非原文）、R 25.5±0.3@379800 s（=GCN 6652，grbLC 又误挂 WHT）、R 25.5@379504 s（grbLC 转引 GCN 6652：379504 s 时刻原文无可溯源锚点、R~25.5 无 ±0.3）、uvm2 上限 22.3@54575.5 s（=GCN 6689，与直接行重复）；±0.3 均为 Rossi/grbLC 添加。⑦ GCN 6630 WHT R~23.5：窗口 July 15 04:17:00–05:02:00 UT → 中点 04:39:30 UT−T0=85200.374 s；GCN 6652 Keck R~25.5：780 s 起 14:30 UT → 中点 380220.374 s（均约值、USNO 相对定标、系统未声明留空）；GCN 6635 J>20.7/K~21：~05 UT → time=86430.374 s、time_err=1800 s（±0.5 h）。⑧ GCN 6685 VLA 8.46 GHz：「July 29th at 17.47 UT」按同作者系列惯例（GCN 6853/6901/6915/6941 等 starting at X.XX UT）为十进制小时=17:28:12 UT → time=1340922.374 s（bot 旧 1342050.753 按 17:47 误读）；原文测量 −42±45 μJy（undetected、无显式限值）→ 按 3σ 口径存 135 μJy=0.135 mJy（与 ATLAS 3σ 同规），原值留行注。⑨ GCN 6657 PROMPT B=19.9/V=19.8 3σ 上限（mean time 4.9/5.5 h，13×80 s/20×80 s）新增两行（USNO-B1.0/NOMAD 定标、系统未声明留空）。⑩ 不入库留证：GCN 6624/6625 NEAT+Palomar-Quest 2002–2006 叠加 3σ R~22.7 深预成像（无时间锚，§3.3 历史上限条）；GCN 6652 g' 探测未给数值；GCN 6621 LT 发现通报无星等；GCN 6689 提及的 UVOT 谱型红移上限 z≲1.3 为推导量不属测光。检索留证（2026-12-25）：仓内 gcn/archive 46,198 篇全文三路检索（「070714B」命中 15 篇、「070714」通配、「284856」触发号）——070714B 专文 17 篇（6620/6621/6623/6624/6625/6627/6630/6631/6632/6635/6637/6638/6652/6657/6685/6689/6836）逐篇读文，含测光/上限值的 9 篇（6630/6632/6635/6652/6657/6685/6689/6625/6621）全部核对、可入库者已全部入库（新增 6 行）；7889/7140 仅顺带提及本源；6619/6622/6636 属 070714A。external/rssgrbag 主表 normalized.jsonl 含本源目录级行（t90/z/eiso/11h 流量等参数、radio_ag_flag=N），光变表无本源射电峰值行，0 测光行可入库；external/grbsn_webtool 无本源事件；external/uvot_grb（Roming2017 HLSP 快照）仅目录级参数，光变经 MAST noc-db FITS 实取核对。文献实取：Graham+2009（arXiv:0808.2610 v1 LaTeX 全文；IOP VoR 被 Cloudflare 人机验证拦截、CDS 无表、INSPIRE 有题录无全文，见 audit/unverified.tsv substituted）、Kann+2011（arXiv v2 0804.1959，同前）、Cenko+2008（arXiv:0802.0874 全文）、Rossi+2020（arXiv:1901.05792 PDF Table A2）、Dainotti+2024 grbLC 仓库 070714B_mag.txt、Swift/UVOT noc-db FITS；ADS/SciX API 无凭据（通道级 search-limited 已登记，不据此断言无文献）；TNS 不适用（GRB 官方命名源）。alias：GRB 070714B（GCN 6630/6689 subject 原文用名）；BAT 284856（external/swift_bat name_alt 官方目录名）；Swift 284856（external/swift_grb name_alt 官方目录名）。articles[]：新增 Cenko+2008、Kann+2011、Roming+2017、Rossi+2020（source=审核人）；保留 bot 既有 5 篇（Graham+2009/Gao+2017/Dainotti+2024/Minaev+2020/Tsvetkova+2021）。",
   "sub_tag": [
-    "sgrb"
+    "sgrb",
+    "EE"
   ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
@@ -73,7 +78,12 @@
         "v": 34.18541666666667
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
   },
   "articles": [
     {
@@ -110,6 +120,30 @@
       "source": "bot",
       "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
       "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+    },
+    {
+      "name": "Cenko+2008",
+      "url": "https://arxiv.org/abs/0802.0874",
+      "title": "GRBs 070429B and 070714B: The High End of the Short-Duration Gamma-Ray Burst Redshift Distribution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Kann+2011",
+      "url": "https://doi.org/10.1088/0004-637X/734/2/96",
+      "title": "The Afterglows of Swift-era Gamma-Ray Bursts II.: Type I GRB versus Type II GRB Optical Afterglows",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Rossi+2020",
+      "url": "https://arxiv.org/abs/1901.05792",
+      "title": "A comparison between short GRB afterglows and kilonova AT2017gfo: shedding light on kilonovae properties",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
