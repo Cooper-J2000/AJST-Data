@@ -1,28 +1,37 @@
 {
   "transient_id": "GRB140819A",
-  "alias": [],
+  "alias": [
+    "GRB 140819A",
+    "GRB140819A",
+    "GRB140819.58"
+  ],
   "ra": null,
   "dec": null,
-  "T0": "2014-08-19T23:42:00Z",
-  "T0_ref": null,
+  "T0": "2014-08-19T13:49:30.04Z",
+  "T0_ref": "GCN 16730（Fermi GBM 团队官方通告）原文「At 13:49:30.04 UT on 19 August 2014, Fermi GBM triggered on an event」；Fermi 通告页 gcn.gsfc.nasa.gov/other/430148973.fermi 实取 GRB_TIME 49770.04 SOD {13:49:30.04} UT 一致；旁证 GCN 16720（MASTER 2014-08-19 13:50:28 UT=触发后 58 s，反算 13:49:30 UT）；仓内 external/fermi_gbm（FERMIGBRST）快照无 trigger 430148973/GRB140819576 条目（该触发未入 GBM GRB 目录），按 §3.2/§3.8 取触发仪器①级通告原值（含亚秒）；旧值 2014-08-19T23:42:00Z 系 GROND 观测起点误锚（GCN 16724「Observations started … at 23:42 UT」），见 comment",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi",
+  "Trigger_Instrument": "Fermi/GBM",
   "redshift": null,
   "tag": [],
   "pos_error": null,
   "pos_ref": null,
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "【否证定性 §3.7】Fermi GBM trigger 430148973（自动名 140819576）被触发仪器官方判为最可能非天体事件：GCN 16730（GBM 团队 Connaughton）原文「The preliminary classification of this event was an accidental trigger」「The complete data set has since been analyzed and we find no reason to revise this classification」「the GBM trigger is unrelated to the OT detected by MASTER and is most likely an accidental trigger」（仅留「a very weak short GRB from an undetermined location」的小概率可能）。MASTER 候选体（GCN 16720，m(unfiltered)=10.4）被 GROND 证伪：GCN 16724 以 0.42 d 深场极限（g'>25.0 等 7 波段）推出衰减率>2 不物理，原文「We therefore propose the optical transient is unassociated with the GRB, and may be due to, e.g., a glint off a tumbling object in near Earth orbit」；OSN I>20.2 Vega（GCN 16722）、LCO r'>20.4/i'>19.6（GCN 16723）均无源；Swift/XRT 5 ks 观测候选体位无源 3σ 1.7e-3 cts/s（GCN 16727）。独立证据为零：仓内 external 9 个目录快照（swift_bat/swift_grb/swiftgrbba/uvot_grb/mpe_greiner/heasarc_grbcat/konus_wind/fermi_lat/fermi_gbm）按 140819A/430148973/140819576 多路检索均无本源；FERMIGBRST（第 4 版 GBM GRB 目录）未收录该触发；MPE Greiner 目录 2014-08-19 无 GRB 140819A。按 §3.7 报维护者删源（PR #2320 待决①），建议 audit/denied.tsv 记 reason_code=noise（同 GRB171013A/GRB211203A/GRB260113A/GRB060209「official 非天体事件」先例现行归类）；删源裁定前全部数据保留并补全证据链。 || 【T0 处置】旧值 2014-08-19T23:42:00Z 系 bot 误取 GROND 观测起点当触发时刻（GCN 16724「Observations started on August 19, 2014, at 23:42 UT」；旧 t0_basis=meta_trigger、旧 t0_note「t0 为 meta trigger-time（真实触发时刻）」标注失真，原值留档，Issue #84 家族）→ 新值 2014-08-19T13:49:30.04Z（GCN 16730 ①级通告原文亚秒，目录快照无该触发），Δ=T0_new−T0_old=−35549.96 s；lc 全表 11 行（无 X 射线行）mjd=T0+time 重算、恰 7 位小数，time 按各自主导历元重锚（GROND 起点+半曝、LCO 原文 mid、OSN 起点、MASTER 起点+半曝）。 || 【定位】ra/dec/pos_error 维持 null：GBM Flight Software 位（RA 251.033 Dec −10.967，35.27° radius stat+sys，Fermi 通告页与 GCN 16720 同）被 GCN 16730 明示 unreliable（「classified by the Flight Software as having an unreliable location」「determined by the automated Ground software to be inconsistent with an astrophysical source location」），自动地面位从未发布，无任何更优定位存在；MASTER/XRT/GROND/OSN/LCO 全部指向被证伪候选体位 RA 16h45m20.22s Dec −10d06m43.0s（=251.33425,−10.111944，备查），非本源位置，不采。 || 【行级修订】lc 原 7 行 GROND（GCN16724）：bot 原行 time=0.0/mjd=56888.9875 系「观测起点当 T0」错锚 → 全部重锚曝光中点：g/r/i/z 行 time=36299.96 s、time_err=750 s（起点 23:42:00 UT+25 min/2）；J/H/K 行 time=36149.96 s、time_err=600 s（+20 min/2）；GCN 16724 自述 midtime 0.42 d post burst（=36288 s）与之相容（原文圆整）；telescope=GROND→MPG-ESO(2.2m)、instrument 补 GROND（仓内 GROND 行惯例）。新增 4 行（均有明确时间锚）：LCO r'/i'（GCN16723 原文表给 Mid time from trigger 4.51/4.57 hr+总曝 1080/960 s→窗口中点/半宽）、OSN I（GCN16722 起点 20:27:42 UT，无曝光时长→中点不可恢复，time 取起点、time_err 留空，同 PR #1797 GRB060209 MASTER 行先例）、MASTER 候选体探测行（GCN16720，discard=y 留档，证伪链见行注）。MASTER 5σ 12.6 mag 帧级极限与「next images 无 OT」均无时刻锚，按 2026-12-20 裁定不入库（行注已记）。 || 【Gext_corr】全部 11 行 n：GROND 7 行原文明示「not corrected for the expected Galactic foreground extinction corresponding to a reddening of E_(B-V) = 0.58 mag in the direction of the burst」（GCN 16724）；GCN 16720/16722/16723 全文均无银消改正声明（2026-12-25 全文检索确认）。mag_system：GROND=AB（原文「(AB magnitudes system)」）、OSN=Vega（原文「I=20.2 (Vega)」）、LCO 留空（USNO-B1 定标、系统未声明）、MASTER 留空（无滤光片、原文未声明系统）。 || 【测光检索留证 §3.3】2026-12-25：仓内 gcn/archive 46,198 篇全文检索（140819A/430148973/140819576/GRB 140819/GRB140819.58 多路）命中 6 篇＝16720（MASTER 探测+误差盒）、16722（OSN 上限）、16723（LCO 上限）、16724（GROND 7 波段上限+证伪）、16727（XRT 无源）、16730（GBM 否证）——本源全部测光数值已尽收；external/rssgrbag 0、external/grbsn_webtool 0。外部检索：GCN 站在线 6 篇逐句核对与仓内存档一致；SciX API（https://api.scixplorer.org，主 token 通道 HTTP 200）命中：GRB140819A→1 篇、430148973→5 篇、140819576→1 篇（均上述 GCN 通告本身），「GRB 140819」/「140819.58」/「MASTER OT+19 August 2014」→0 篇，研究文献 0；TNS 搜索页 HTTP 200（JS 表单检索；本源非 AT/SN 类、无 TNS 名，非关键入口）；Fermi 通告页 gcn.gsfc.nasa.gov/other/430148973.fermi 实取（GRB_TIME 49770.04 SOD、35.27° 误差、TRIGGER_SIGNIF 5.0σ、TRIGGER_DUR 0.064 s、DETECTORS NaI 1+6，与 GCN 16730 一致）。结论：除 6 篇 GCN 通告外无任何已发表测光或研究文献；本 PR 补 4 行。 || 【X 射线】GCN 16727 Swift/XRT 5 ks 观测候选体位无源（3σ 计数率上限 1.7e-3 cts/s）——X 射线数据按 §7 暂不入库，本源 lc 无 keV 行。 || 【alias 证据串】新增 3 项：「GRB 140819A」← GCN 16724 eventId/正文「field of GRB 140819A」原文用名；「GRB140819A」← GCN 16724 subject 原文「GRB140819A: Deep GROND Upper Limits」；「GRB140819.58」← GCN 16720 正文「was pointed to the GRB140819.58」原文用名（MASTER 日期.日分数形）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gcn_trigger",
+    "t0_note": "T0=2014-08-19T13:49:30.04Z 系触发仪器官方通告 GCN 16730 原文触发时刻（FERMIGBRST 目录快照无 trigger 430148973，未入 GBM GRB 目录）；旁证 GCN 16720（MASTER 13:50:28 UT=触发+58 s）与 Fermi 通告页 GRB_TIME 49770.04 SOD；旧值 2014-08-19T23:42:00Z 为 GROND 观测起点误锚，见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
   },
   "articles": [],
   "host_galaxy": null
