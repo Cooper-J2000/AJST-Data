@@ -19,7 +19,7 @@ TOUGH I（The Optically Unbiased GRB Host survey）覆盖整个 TOUGH 样本：T
 | GRB050714B | Table 2/3 | 无（本 PR #1663 即审该源） | reviewed（本 PR） | 已消化：Table 3 宿主天测位/R/Ks 入 info（pos_ref/host_galaxy），Table 2 XRT 位在 comment 并列备查 |
 | GRB050820A | Table 3 | 无（待各源认领） | reviewed | Table 3 巡天目录行（位置/R/Ks，Vega）；接手者比对各自 host_galaxy 是否已覆盖 |
 | GRB050915A | Table 3 | 无（待各源认领） | free | 同上 |
-| GRB051001 | Table 3 | 无（待各源认领） | free | 同上 |
+| GRB051001 | Table 2/3 | 无（本 PR #2309 即审该源） | reviewed（本 PR） | 已消化：Table 3 宿主位 23:23:48.800/-31:31:23.45、R=24.36±0.13、Ks=21.13±0.35（Vega）经 IOP VoR HTML（2026-12-25 实取）逐格复核，与 host_galaxy 既有原值一致；Table 2 XRT 增强位 23:23:48.72/-31:31:23.4（1.7″）采信入 info 定位（pos_ref/pos_error_confidence=90） |
 | GRB060306 | Table 3 | 无（待各源认领） | free | 同上 |
 | GRB060805A | Table 3 | 无（待各源认领） | free | 同上 |
 | GRB060923C | Table 3 | 无（待各源认领） | reviewed | 同上 |
