@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB051008",
-  "alias": [],
-  "ra": 202.86708,
-  "dec": 42.13472,
-  "T0": "2005-10-08T16:33:20.762000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 051008",
+    "BAT 158855",
+    "Swift 158855"
+  ],
+  "ra": 202.873125,
+  "dec": 42.098139,
+  "T0": "2005-10-08T16:33:21.316200Z",
+  "T0_ref": "Swift/BAT 官方目录（Lien+2016 在线版）trigger 158855 trigger_time=2005-10-08T16:33:21.316200Z（external/swift_bat summary_general.txt 逐字；external/swift_grb 同值）；GCN 4069 整秒 16:33:21 UT 一致",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,16 +16,16 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 48.0,
-  "pos_ref": "GCN 4075",
-  "redshift_type": null,
-  "redshift_ref": "catalog:minaev2020",
-  "comment": "catalog-only: Minaev & Pozanenko 2020 (MNRAS 492, 1919) Type I/II sample",
+  "pos_error": 1.2,
+  "pos_ref": "Volnova+2014 (MNRAS 442,2586) §XRT 转引 Butler SDSS-enhanced Swift-XRT 位 13:31:29.55,+42:05:53.3（1.2″，90% CL）",
+  "redshift_type": "phot",
+  "redshift_ref": "Volnova+2014 (doi:10.1093/mnras/stu999) LePhare photo-z (95% CL)",
+  "comment": "审核改判（2026-12-25，§3.1/§3.2）。\n定位：原 ra/dec 202.86708/+42.13472 是 GCN 4070 on-board V 图候选星坐标（13:31:28.1,+42:08:05），GCN 4079 已证伪（远离 XRT 误差盒、各历元不变化、与 GRB 无成协）；external/konus_wind 与 external/minaev2020 快照的 _RA/_DE 为 VizieR 自 SIMBAD 补列（非论文原始数据）恰同此伪位，系目录导入侧错位（快照不改动，PR 说明报告）；旧 pos_error=48″/pos_ref=GCN 4075（BAT 地面位 202.851,+42.101，0.8′ 90%，GCN 4075；external/swift_bat 目录地面位 202.8656,+42.09971，0.72′）留作备查。新值取已发表文献转引的 Butler SDSS-enhanced Swift-XRT 位 RA 13:31:29.55 Dec +42:05:53.3（1.2″,90% CL；Volnova+2014 §Swift/XRT observations；本暴无光学/NIR 余辉探测，X 射线余辉位为最高优先级可得定位），Swift GRB 目录（SGA）XRT 位 202.873417,+42.098167 与之一致。宿主 Id3 天测位 13:31:29.510,+42:05:53.67（0.08″，Volnova+2014）见 host_galaxy。\nT0：原 16:33:20.762Z 是 Konus-Wind 触发时刻（GCN 4078：T0=59600.762 s UT；Tsvetkova+2017 目录 Trig=59600762 ms 同值）而非触发仪器（Swift/BAT）口径；按 §3.2 改取触发仪器目录亚秒值 16:33:21.316200Z（external/swift_bat summary_general.txt trigger 158855 逐字；external/swift_grb 同值；GCN 4069 整秒 16:33:21 一致），δ=+0.554200 s；全表时间轴对齐：X 射线（10keV）行保 mjd、平移 time（−0.5542 s），非 X 射线行按各自证据重锚后重算 mjd（恰 7 位小数）；Suzaku WAM 自有触发 16:33:18 UT（GCN 4297）不采用。\n红移：z=2.77(+0.15/−0.20) 为测光红移（95% CL，LePhare 12 波段 SED 拟合，Volnova+2014）；备查并列：Keck-only 再分析 z=2.90(−0.16,+0.29)（=Perley+2013 表值）、Lyman-break 目测估计 ≈2.8（VoR 摘要）、GCN 4086 Konus 伪红移 pz=5.2±1.3（非红移测量）；Konus 目录 z_type=phot、Minaev+2020 f_z=PH 与本判一致。\n分类：sub_tag=lgrb 依据 t90=208.838±25.774 s（Konus-Wind 目录 Paper I，Tsvetkova+2017，观测系）——按目录 t90 判 lgrb；BAT 数据在 T+32 s 被截断（GCN 4077），BAT 目录 t90=12.408±1.355 s 与 GCN 4077 的 T90>16±1 s 均为下限、不可用作分类；Volnova+2014 分类 long、Minaev+2020 grb_type=II 相容。\nalias：GRB 051008 为 GCN 4070/4072/4074/4085/4246 等通告标题原文用名；BAT 158855 取 external/swift_bat 官方目录 name_alt；Swift 158855 取 external/swift_grb（HEASARC SWIFTGRB）name_alt。\nprompt 备查（不参与判定）：Konus 目录（Tsvetkova+2017 Paper I）fluence S=46.1±3.4 ×1e-6 erg/cm²=4.61e-5 erg/cm²（20 keV–14 MeV）；VoR TableFluence：T0−25..T0+98 为 5.9±1.0、T0+98..T0+311 为 0.8±0.5、整暴 6.7±1.1（均 ×1e-5 erg/cm²，20–14000 keV）；GCN 4078 ~5.4e-5 erg/cm2（20 keV–4 MeV）；BAT fluence>5.8±0.2 ×1e-6 erg/cm2（15–150 keV，T−24.9 至 T+21，截断下限，GCN 4077）；Konus Ep=865(−136,+178) keV （GCN 4078，T0–T0+8.192 s；VoR CPL 表值 770(−123,+162) keV，T90=208.838±25.774 s、T50=47.808±3.179 s、T100=248.39 s 均目录值）；Suzaku WAM fluence 3.2±0.2 ×1e-5 erg/cm2（100 keV–2 MeV，GCN 4297）；BatT90 目录 12.408±1.355 s（截断）。\n外部目录报告（不改快照）：konus_wind/minaev2020 的 ra/dec 见上；swift_bat 目录 XRT_detection=Yes、Image_SNR=48.43。\n检索留证（§3.3，2026-12-25）：仓内 gcn/archive 全文命中 19 篇（18 篇为本暴相关通告，GCN 4094 系 GRB051006 正文 URL 误命中；其中 8 篇含光学/射电测光或上限，均已逐行核对入库或弃用留档）；external/rssgrbag 74 源射电光变、external/grbsn_webtool 63 事件均无本源记录；SciX 检索 「GRB 051008」命中 18 篇（本暴通告 9+他事件 GCN 2+研究/会议/仪器文献 7）；相关研究论文 4 篇：Vol'nova+2010、Volnova+2014、EAS proc 2013，另 Perley&Perley+2013 经 VoR 转引另取 arXiv:1305.2941 实读；TNS 不适用（GRB 非 AT/SN 命名）；新增 31 行（Volnova+2014 Table 1 观测日志 28 行 3σ 上限 + VLA/JVLA 射电 3 行），弃用留档 14 行（CrAO 对象#1/#2 与 4070 伪候选 5 行、被 VoR 重析取代的 GCN 4085/4076/4074/4246 行），GCN 4079 UVOT 11 行重锚保留。Volnova+2014 VoR（OUP）整站 403 反爬未通读，取 arXiv v1 全文（唯一预印本版）逐行核对，见 audit/unverified.tsv。\n宿主/候选辨析：GCN 4081/4087 CrAO 对象#1 为恒定源非余辉；对象#2（6.5″ SW of #1）曾为余辉候选，Butler XRT 增强位之下 VoR 未探测任何光学余辉且 #2 在误差盒外数角秒，GCN 4246 复测该位无源——均 discard=y 留档；Volnova+2014 证认宿主 Id3（光度证认为 LBG，意外成协概率 1.96%，Bloom 公式）；P&P2013 5.23 GHz 在宿主位点源 7.1±3.3 μJy 弱超出（2.2σ）按非探测处理（与 Volnova+2014 同口径），视为宿主恒星形成发射（SFR≈12.2 M⊙/yr，k 改正 α=−0.75 假设）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "eiso": {
@@ -60,7 +64,12 @@
         "v": 55.4
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
   },
   "articles": [
     {
@@ -73,9 +82,9 @@
     {
       "bibtex": "@ARTICLE{2014MNRAS.442.2586V,\n       author = {{Volnova}, A.~A. and {Pozanenko}, A.~S. and {Gorosabel}, J. and {Perley}, D.~A. and {Frederiks}, D.~D. and {Kann}, D.~A. and {Rumyantsev}, V.~V. and {Biryukov}, V.~V. and {Burkhonov}, O. and {Castro-Tirado}, A.~J. and {Ferrero}, P. and {Golenetskii}, S.~V. and {Klose}, S. and {Loznikov}, V.~M. and {Minaev}, P. Yu. and {Stecklum}, B. and {Svinkin}, D.~S. and {Tsvetkova}, A.~E. and {de Ugarte Postigo}, A. and {Ulanov}, M.~V.},\n        title = \"{GRB 051008: a long, spectrally hard dust-obscured GRB in a Lyman-break galaxy at z {\\ensuremath{\\approx}} 2.8}\",\n      journal = {\\mnras},\n     keywords = {gamma-ray burst: individual: dark, galaxies: distances and redshifts, galaxies: high-redshift, galaxies: photometry, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2014,\n        month = aug,\n       volume = {442},\n       number = {3},\n        pages = {2586-2599},\n          doi = {10.1093/mnras/stu999},\narchivePrefix = {arXiv},\n       eprint = {1405.4139},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2014MNRAS.442.2586V},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Volnova+2014",
-      "source": "bot",
+      "source": "Rusty-Harpoon@Zcode(A)",
       "title": "GRB 051008: a long, spectrally hard dust-obscured GRB in a Lyman-break galaxy at z ensuremathapprox 2.8",
-      "url": "https://ui.adsabs.harvard.edu/abs/2014MNRAS.442.2586V"
+      "url": "https://doi.org/10.1093/mnras/stu999"
     },
     {
       "bibtex": "@ARTICLE{2019arXiv191209810M,\n       author = {P. Y. Minaev and A. S. Pozanenko},\n       title = {The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method},\n       journal = {arXiv e-prints},\n       year = {2020},\n       doi = {10.1093/mnras/stz3611},\n       eprint = {1912.09810},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract},\n}",
@@ -85,16 +94,30 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract"
     },
     {
-      "bibtex": "@ARTICLE{2021ApJ...908...83T,\n       author = {A. Tsvetkova and D. Frederiks and D. Svinkin and R. Aptekar and T. L. Cline and S. Golenetskii and K. Hurley and A. Lysenko and A. Ridnaia and M. Ulanov},\n       title = {The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT},\n       journal = {ApJ 908 83 (2021)},\n       year = {2021},\n       doi = {10.3847/1538-4357/abd569},\n       eprint = {2012.14849},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract},\n}",
-      "name": "Tsvetkova+2021",
+      "bibtex": "@ARTICLE{2017ApJ...850..161T,\n       author = {{Tsvetkova}, A.~E. and {Frederiks}, D. and {Golenetskii}, S. and {Lysenko}, A. and {Oleynik}, P. and {Pal'shin}, V. and {Svinkin}, D. and {Ulanov}, M. and {Cline}, T. and {Hurley}, K. and {Aptekar}, R.},\n        title = \"{The Konus-Wind Catalog of Gamma-Ray Bursts with Known Redshifts. I. Bursts in the Triggered Mode}\",\n      journal = {\\apj},\n         year = 2017,\n       volume = {850},\n       number = {2},\n        pages = {161},\n          doi = {10.3847/1538-4357/aa96af},\narchivePrefix = {arXiv},\n       eprint = {1710.08746},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2017ApJ...850..161T},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Tsvetkova+2017",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The Konus-Wind Catalog of Gamma-Ray Bursts with Known Redshifts. I. Bursts in the Triggered Mode",
+      "url": "https://doi.org/10.3847/1538-4357/aa96af"
+    },
+    {
+      "bibtex": "@ARTICLE{2013ApJ...778..128P,\n       author = {{Perley}, D.~A. and {Levan}, A.~J. and {Tanvir}, N.~R. and {Cenko}, S.~B. and {Bloom}, J.~S. and {Hjorth}, J. and {Kruehler}, T. and {Filippenko}, A.~V. and {Fruchter}, A. and {Fynbo}, J.~P.~U. and {Jakobsson}, P. and others},\n        title = \"{A Population of Massive, Luminous Galaxies Hosting Heavily Dust-Obscured Gamma-Ray Bursts}\",\n      journal = {\\apj},\n         year = 2013,\n       volume = {778},\n       number = {2},\n        pages = {128},\n          doi = {10.1088/0004-637X/778/2/128},\narchivePrefix = {arXiv},\n       eprint = {1301.5903},\n primaryClass = {astro-ph.CO},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2013ApJ...778..128P},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Perley+2013",
       "source": "bot",
-      "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
-      "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+      "title": "A Population of Massive, Luminous Galaxies Hosting Heavily Dust-Obscured Gamma-Ray Bursts",
+      "url": "https://doi.org/10.1088/0004-637X/778/2/128"
+    },
+    {
+      "bibtex": "@ARTICLE{2013ApJ...778..172P,\n       author = {{Perley}, D.~A. and {Perley}, R.~A.},\n        title = \"{Radio Constraints on Heavily Obscured Star Formation within Dark Gamma-Ray Burst Host Galaxies}\",\n      journal = {\\apj},\n         year = 2013,\n       volume = {778},\n       number = {2},\n        pages = {172},\n          doi = {10.1088/0004-637X/778/2/172},\narchivePrefix = {arXiv},\n       eprint = {1305.2941},\n primaryClass = {astro-ph.CO},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2013ApJ...778..172P},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Perley&Perley+2013",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Radio Constraints on Heavily Obscured Star Formation within Dark Gamma-Ray Burst Host Galaxies",
+      "url": "https://doi.org/10.1088/0004-637X/778/2/172"
     }
   ],
   "host_galaxy": {
-    "comment": "Perley+2013: Perley+2013 Tables 1–2 identified host; Redshift method as published: host_photometric. Host coordinates use the RAH/DEH columns, not the afterglow RAJ2000/DEJ2000 columns. Table 3 magnitudes are uncorrected for foreground Galactic extinction; measurement errors are 1 sigma. Figure 3 describes the upper limits as 2 sigma. Table 4 photometric-redshift 95% uncertainty: lower=-0.15, upper=+0.28; redshift_err remains null because AJST cannot represent asymmetric errors.\nMerged-field decision: host coordinates taken from Perley+2013 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Perley+2013 according to the recency/method priority rule.",
-    "dec": 42.09816666666667,
+    "comment": "宿主 = Volnova+2014 (VoR) 证认的 Id3（Lyman-break 星系，R=24.06±0.10）；Id3 落于 Butler XRT 增强位（1.2″,90%）误差盒内，Bloom 公式意外成协概率约 1.96%。\n坐标：原记录 Perley+2013 Table 1–2 RAH/DEH 202.872875,+42.098167（RAH/DEH 为宿主列，非余辉 RAJ2000/DEJ2000 列）；现按「多次精化取最终发表值」改取 Volnova+2014 图 3 天测位 RA 13:31:29.510 Dec +42:05:53.67（0.08″，仅统计误差）。\n红移：z=2.77(+0.15/−0.20) 测光（95% CL，LePhare SED 12 波段，LMC 消光律最佳，Volnova+2014）；原记录 Perley+2013 光度红移 2.9（95% 不确定 −0.15/+0.28，Keck-only 再分析同值）留作并列备查；redshift_err 留 null（AJST 不支持非对称误差）。Keck LRIS 2009-06-25 谱（3×900 s）无线特征、无谱线红移。\n测光：Perley+2013 Table 3 9 点（AB/Vega 混合如各 source 标注，未作前景银消改正、误差 1σ；图 3 上限为 2σ；光测红移 95% 不确定 −0.15/+0.28）。Volnova+2014 Table 2 Id3 18 点并入 photometry（Vega、已作银消改正 dereddened（gext_corr=true，Schlegel E(B−V)≈0.01）、仪器/历元见各条 source；原文 g′/Z/K′ 按近似键 g/z/K-prime 记录；UVOT 4 点与 TLS Rc 为上限）。\n射电：Perley & Perley 2013 5.23 GHz（2012-06-11，70 min，RMS 3.4 μJy/beam）点源 7.1±3.3 μJy、积分 5.0±3.6 μJy（弱超出按非探测处理，Volnova+2014 同口径取 2σ 点源限 13.7 μJy=0.014 mJy）；按 α=−0.75 k 改正推 SFR≈12.2 M⊙/yr（P&P2013 Table 4，星系射电潜力，留档不参与判定）。",
+    "dec": 42.098241667,
     "photometry": [
       {
         "band": "u",
@@ -176,10 +199,172 @@
         "mag_sys": "Vega",
         "source": "Perley+2013 Table 3 recno 16 (Spitzer/IRAC; ref=not stated)",
         "upperlimit": false
+      },
+      {
+        "band": "uvot-uvw2",
+        "gext_corr": true,
+        "mag": 23.3,
+        "mag_err": null,
+        "mag_sys": "Vega",
+        "source": "Volnova+2014 Table 2 Id3 (Swift/UVOT; t−t0=0.819 d 共 11474 s)",
+        "upperlimit": true
+      },
+      {
+        "band": "uvot-uvm2",
+        "gext_corr": true,
+        "mag": 22.8,
+        "mag_err": null,
+        "mag_sys": "Vega",
+        "source": "Volnova+2014 Table 2 Id3 (Swift/UVOT; t−t0=0.845 d 共 11887 s)",
+        "upperlimit": true
+      },
+      {
+        "band": "uvot-uvw1",
+        "gext_corr": true,
+        "mag": 22.6,
+        "mag_err": null,
+        "mag_sys": "Vega",
+        "source": "Volnova+2014 Table 2 Id3 (Swift/UVOT; t−t0=0.824 d 共 10822 s)",
+        "upperlimit": true
+      },
+      {
+        "band": "uvot-u",
+        "gext_corr": true,
+        "mag": 22.6,
+        "mag_err": null,
+        "mag_sys": "Vega",
+        "source": "Volnova+2014 Table 2 Id3 (Swift/UVOT; t−t0=0.887 d 共 11181 s)",
+        "upperlimit": true
+      },
+      {
+        "band": "U",
+        "gext_corr": true,
+        "mag": 25.32,
+        "mag_err": 0.23,
+        "mag_sys": "Vega",
+        "source": "Volnova+2014 Table 2 Id3 (Keck I/LRIS; t−t0=2349.6 d, 930 s)",
+        "upperlimit": false
+      },
+      {
+        "band": "B",
+        "gext_corr": true,
+        "mag": 25.2,
+        "mag_err": 0.23,
+        "mag_sys": "Vega",
+        "source": "Volnova+2014 Table 2 Id3 (NOT/ALFOSC; t−t0=308.2 d, 3300 s)",
+        "upperlimit": false
+      },
+      {
+        "band": "B",
+        "gext_corr": true,
+        "mag": 25.27,
+        "mag_err": 0.13,
+        "mag_sys": "Vega",
+        "source": "Volnova+2014 Table 2 Id3 (Keck I/LRIS; t−t0=856.9 d, 930 s)",
+        "upperlimit": false
+      },
+      {
+        "band": "g",
+        "gext_corr": true,
+        "mag": 24.57,
+        "mag_err": 0.07,
+        "mag_sys": "Vega",
+        "source": "Volnova+2014 Table 2 Id3 (Keck I/LRIS; t−t0=856.9 d, 960 s; 原文 g′)",
+        "upperlimit": false
+      },
+      {
+        "band": "uvot-v",
+        "gext_corr": true,
+        "mag": 22.8,
+        "mag_err": null,
+        "mag_sys": "Vega",
+        "source": "Volnova+2014 Table 2 Id3 (Swift/UVOT; t−t0=4.128 d 共 125336 s)",
+        "upperlimit": true
+      },
+      {
+        "band": "V",
+        "gext_corr": true,
+        "mag": 24.45,
+        "mag_err": 0.13,
+        "mag_sys": "Vega",
+        "source": "Volnova+2014 Table 2 Id3 (NOT/ALFOSC; t−t0=265.2 d, 4800 s)",
+        "upperlimit": false
+      },
+      {
+        "band": "R",
+        "gext_corr": true,
+        "mag": 24.07,
+        "mag_err": 0.11,
+        "mag_sys": "Vega",
+        "source": "Volnova+2014 Table 2 Id3 (NOT/ALFOSC; t−t0=255.3 d, 4800 s)",
+        "upperlimit": false
+      },
+      {
+        "band": "R",
+        "gext_corr": true,
+        "mag": 24.01,
+        "mag_err": 0.24,
+        "mag_sys": "Vega",
+        "source": "Volnova+2014 Table 2 Id3 (CrAO 2.6m Shajn ZTSh; t−t0=202.3 d, 4260 s)",
+        "upperlimit": false
+      },
+      {
+        "band": "Rc",
+        "gext_corr": true,
+        "mag": 24.06,
+        "mag_err": 0.1,
+        "mag_sys": "Vega",
+        "source": "Volnova+2014 Table 2 Id3 (Keck I/LRIS; t−t0=856.9 d, 780 s)",
+        "upperlimit": false
+      },
+      {
+        "band": "Rc",
+        "gext_corr": true,
+        "mag": 22.7,
+        "mag_err": null,
+        "mag_sys": "Vega",
+        "source": "Volnova+2014 Table 2 Id3 (TLS 1.34m Schmidt; t−t0=21.47 d 90 min 叠加)",
+        "upperlimit": true
+      },
+      {
+        "band": "I",
+        "gext_corr": true,
+        "mag": 23.88,
+        "mag_err": 0.11,
+        "mag_sys": "Vega",
+        "source": "Volnova+2014 Table 2 Id3 (Keck I/LRIS; t−t0=2325.7 d, 810 s)",
+        "upperlimit": false
+      },
+      {
+        "band": "i",
+        "gext_corr": true,
+        "mag": 24.01,
+        "mag_err": 0.15,
+        "mag_sys": "Vega",
+        "source": "Volnova+2014 Table 2 Id3 (NOT/ALFOSC 干涉 i; t−t0=1289.9 d, 8400 s)",
+        "upperlimit": false
+      },
+      {
+        "band": "z",
+        "gext_corr": true,
+        "mag": 23.8,
+        "mag_err": 0.13,
+        "mag_sys": "Vega",
+        "source": "Volnova+2014 Table 2 Id3 (Keck I/LRIS; t−t0=2349.6 d, 720 s; 原文 Z)",
+        "upperlimit": false
+      },
+      {
+        "band": "K-prime",
+        "gext_corr": true,
+        "mag": 22.86,
+        "mag_err": 0.29,
+        "mag_sys": "Vega",
+        "source": "Volnova+2014 Table 2 Id3 (Gemini-N/NIRI; t−t0=1719.0 d, 1620 s; 原文 K′)",
+        "upperlimit": false
       }
     ],
-    "ra": 202.872875,
-    "redshift": 2.9,
+    "ra": 202.872958333,
+    "redshift": 2.77,
     "redshift_type": "phot",
     "source": "Perley+2013"
   }
