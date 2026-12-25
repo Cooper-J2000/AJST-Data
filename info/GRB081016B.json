@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB081016B",
-  "alias": [],
-  "ra": 14.582,
-  "dec": -43.536,
-  "T0": "2008-10-16T19:47:14Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 081016B",
+    "BAT 331856",
+    "Swift 331856"
+  ],
+  "ra": 14.56434,
+  "dec": -43.53015,
+  "T0": "2008-10-16T19:47:14.515960Z",
+  "T0_ref": "GCN 8381（Swift/BAT 触发，trigger 331856，19:47:14 UT 整秒）；亚秒照录 external/swift_bat 目录 trigger_time=2008-10-16T19:47:14.515960Z（external/swift_grb 同值；GCN 8382/8381 相对时长互证，见 comment）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +20,38 @@
   "pos_ref": "GCN 8383",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。【定位变更 2026-12-25】原值 ra=14.582, dec=-43.536 实为 GCN 8387 BAT 地面位（2.3′ 90%），bot 却错挂 GCN 8383 的 2.1″ 误差；现改 GCN 8383 XRT enhanced 位 RA,Dec=14.56434, -43.53015（2.1″，GCN 原文 90% confidence，pos_error_confidence 同步填 90）；无已发表光学对应体（ROTSE/UVOT/SMARTS 跟随均未探测到 OT），XRT enhanced 位为现行最高优先级。【T0 亚秒照录】旧 T0=2008-10-16T19:47:14Z（整秒）→ 新 T0=2008-10-16T19:47:14.515960Z，δ=+0.515960 s；全表 mjd:=T0+time 重算至恰 7 位小数（time 不动；X 射线 6 行同样只动 mjd）；GCN 8382 ROTSE 首帧 t_start−tGRB=44.9 s、GCN 8381 XRT 开测 +90.6 s 与该亚秒锚自洽（整秒锚则为 45.4/91.1 s，不符），external/swift_grb 目录同值。【分类】t90=2.616±0.793 s（external/swift_bat，15-350 keV）；GCN 8387 T90=2.6±0.8 s；sub_tag=sgrb 按 Grupe+2013（ApJS 209, 20，§4.4 聚类分析）研究文章分类：短暴（观测 T90=2.6 s 但低注量 ~1e-7 erg/cm2、硬谱 Γ=0.79），研究文章分类优先于目录 t90 数值判据。【alias 证据】「GRB 081016B」←GCN 8381 原文用名；「BAT 331856」←external/swift_bat name_alt；「Swift 331856」←external/swift_grb name_alt（Swift 目标 ID 331856）。【测光检索留证 2026-12-25】仓内 gcn/archive 46,198 篇全文检索「081016」命中 13 篇（7 篇属本暴：8381/8382/8383/8384/8386/8387/8534，全读；余为 081016A 与 LIGO/2MASS 同名撞车）、触发号「331856」命中 4 篇（均属上述）；external/rssgrbag、external/grbsn_webtool 无记录；SciX API（主 token 实测 200）q=\"GRB 081016B\" 命中 7、q=081016B 命中 7、q=331856 命中 0、abs:\"081016B\" 命中 7（全为 GCN/GCNR，无研究论文测光表），备胎 token 复核同 7；arXiv API 三试 HTTP 400/400/429 无结果（PDF 直取通道正常）；Crossref 20 条皆无关样本文；WebSearch 指向 Hascoët「裸暴」归类线索，经 2012A&A 542 L29 与 2014ApJ 782,5 两文全文核对均无 081016 字样，未采纳；TNS 不适用（GRB 类）。结论：除 7 篇 GCN 外无新增可用测光；本 PR 补 0 新行，17 行全部随 T0 重算 mjd，其中 11 行重锚 time/err/mag_system、6 行仅 mjd。【lc 行级处置】ROTSE 两行按 GCN 8382 原表窗口中点重锚（原导入误取窗口起点）；UVOT 七行按 GCN 8386 原表 T_start–T_stop 窗口中点重锚并补 time_err=半窗宽，mag_system=Vega（原文声明 UVOT photometric system, Poole+2008；原文明确未做银消改正→Gext_corr=n）；ANDICAM 两行 time=原文 mid-exposure（2008-10-17 00:06 UT）不动，补 time_err=半曝，Landolt/2MASS 定标→Vega；X 射线 6 行（band=10keV，UKSSDC BA）不改不删、source 恒空。",
+  "sub_tag": [
+    "sgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20077530",
+      "title": "An online repository of Swift/XRT light curves of gamma-ray bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Grupe+2013",
+      "url": "https://doi.org/10.1088/0067-0049/209/2/20",
+      "title": "Evidence for New Relations between Gamma-Ray Burst Prompt and X-Ray Afterglow Emission from 9 Years of Swift",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
