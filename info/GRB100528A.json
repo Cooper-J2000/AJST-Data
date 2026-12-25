@@ -1,26 +1,52 @@
 {
   "transient_id": "GRB100528A",
-  "alias": [],
-  "ra": 311.1413269042969,
-  "dec": 27.806610107421875,
+  "alias": [
+    "GRB 100528A",
+    "GRB100528A",
+    "GRB 100528.075",
+    "GRB100528075"
+  ],
+  "ra": 311.1413,
+  "dec": 27.8066,
   "T0": "2010-05-28T01:48:05Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 10810（SuperAGILE 触发 2010-05-28 01:48:05 UT，整秒精度；无 SuperAGILE 目录快照提供亚秒）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "AGILE/MCAL",
+  "Trigger_Instrument": "SuperAGILE",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": 0.6000000238418579,
-  "pos_ref": "SGA (UVOTGRB)",
+  "pos_error": 0.6,
+  "pos_ref": "GCN 10813（Swift UVOT 光学对应体位；Roming+2017 POS_REF=SGA 同值）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)",
-  "sub_tag": [],
+  "comment": "身份：GRB 100528A，SuperAGILE 于 2010-05-28 01:48:05 UT 触发并定位（GCN 10810，5′ 半径误差，RA/Dec=311.119,27.810，20-60 keV 约 20 s）。共触发仪器对表（T0 备查）：Fermi/GBM 01:48:01.110（trigger 296704083 / bn100528075，GCN 10811；external/fermi_gbm 同值）；Konus-Wind 01:48:03.610（GCN 10817 原文 T0=6483.610 s UT；external/konus_wind 快照无该触发条目）；AGILE MCAL 01:48:02.69（Ursi et al. 2022, ApJ, 925, 152 CDS table2.dat，external/agile_mcal MET=202096082.691）。Swift 未触发，作为 TOO 于触发后 42.5 ks 开始观测（GCN 10813）。各探测器触发时刻仅差 1.4–3.9 s，为不同仪器阈值触发时刻之差、非真实爆发偏移 → 不设 T0_offset；差值 ≥60 ms 已按 §3.8 在 PR 说明报告。旧 Trigger_Instrument=AGILE/MCAL（bot 由 uvot_grb noc-db 导入，DISC_BY=AGILE），本次改记 SuperAGILE：事件由 SuperAGILE 探测定位、Swift TOO 随其定位展开、noc-db/XRT BA 全部时标以 01:48:05 为历元（uvot_grb TRIG_UT=2010-148-01:48:05、swift_grb trigger_time 同值）；仓内 SuperAGILE 源先例（GRB080229B/080408A/081001/080828）同记法。T0：维持 2010-05-28T01:48:05Z（GCN 10810 原文整秒精度；无 SuperAGILE 目录快照可补亚秒，按 §3.2 不自行补亚秒）。定位：ra/dec=311.1413,27.8066 为 GCN 10813 Swift UVOT 光学对应体位（90% 置信 0.60″；Roming+2017 Table 3 POS_REF=SGA 同值，SGA=Swift GRB archive），XRT UVOT-enhanced 位同坐标（2.1″ 90%，GCN 10813）备查；旧值 311.1413269042969,27.806610107421875 为 noc-db 导入的 float32 残渣（=float32(GCN 10813 值)），本次清为原文精度、坐标含义未变；pos_error_confidence=90（原文口径）；pos_error 旧值 0.6000000238418579 为 uvot_grb 目录 float32 残渣，清为 GCN 10813 原文 0.60″；NOT/GROND/FTN 均未发表独立天测位，无更高优先级坐标。分类：sub_tag=lgrb —— external/fermi_gbm（FERMIGBRST 目录）t90=22.46±0.75 s（bn100528075），按目录 t90 判 lgrb；旁证：GCN 10811 T90≈24.6±0.5 s（50-300 keV）、GCN 10817 原文「The long GRB」、external/agile_mcal t90=14.85±0.26 s（0.4-100 MeV）、external/uvot_grb t90=24.6（T90_REF=GCN10811）。别名证据：GRB 100528A ← GCN 10810/10813/10814/10815/10816/10817 subject 原文用名；GRB100528A ← external/agile_mcal name_alt 及 uvot_grb OBJECT 原文用名；GRB100528075 ← GCN 10811 原文「trigger 296704083 / 100528075」；GRB 100528.075 ← FERMIGBRST 官方目录 trigger_name 形（external/fermi_gbm name_alt，同 GCN 10811 触发）。光变（30→35 行；X 射线 10keV 13 行整行未动）：①noc-db UVOT 6 行经 MAST HLSP uvotgrb noc-db FITS （hlsp_uvotgrb_swift_uvot_all_multi_v1_noc-db.fits，2026-12-25 实抓）逐值核对一致：3 行 U （NORM_TO=U、SCALE_FACT=1.0，真实 U 测光）保留，3 行 white（FILTER≠NORM_TO、SCALE_FACT=0.20542408≠1）为折算到 U 标度的归一化伪星等（VoR Table 5 定义）→ discard=y；time_err 统一改为 EXPOSURE/2 口径（旧值=(TSTOP−TSTART)/2 已留行注）。②GCN 10813 UVOT coadd 补 3 行（white/v 入库、u 置 discard=y——同批曝光已被 noc-db VoR 分段测光取代，初步值与分段加权差约 0.28 mag 已留行注；v 为该源唯一 v 测光）。③NOT 4 行（GCN 10814）按原文 mid_time（26.4417/26.6751/26.9090/27.1415 hr）重锚（旧 bot 值差约 −4 s 无出处），time_err=270 s（3×180 s 之半）。④GROND 7 行（GCN 10815）改叠加窗口口径：光学 g'r'i'z' time=195955 s/time_err=1500 s、JHK time=195655 s/time_err=1200 s（起点 07:49 UT + 总积分一半；旧 bot 值 194455 s 为起点未加半曝；原文日期「March 30」为笔误应为 May 30）。⑤FTN 补 2 行（GCN 10816）：r′ 20.98±0.06、i′ 20.88±0.08（AB，SDSS 定标），T−To=1.51/1.48 d → time=130464/127872 s、time_err=432 s（原文 2 位小数天报尾精度；原文观测日期「May 27」为笔误应为 May 29）。红移：全部 7 篇 GCN 与检索文献均无红移报道 → 保持 null。测光检索（2026-12-25）：仓内 gcn/archive 全文检索「100528」7 篇（GCN 10810/10811/10813/10814/10815/10816/10817，即本源全部通告；触发号 296704083 与位置名检索无新增）、rssgrbag 1（目录级参数条目：instrument_code \"sA, F\"＝superAGILE+Fermi、radio_ag_flag=N/EVLA 非探测、t90=25 s、opt_flux_11h=32.2 µJy(R)、xray_flux_11h=2.23e-12 erg/s/cm²、坐标距 UVOT 位 0.11″；按 compiled 值/射电上限口径不新增 lc 行；instrument_code \"sA\"=superAGILE 顺引作触发仪器归属①旁证）、grbsn_webtool 0、external 各目录命中 swift_grb/uvot_grb/agile_mcal/fermi_gbm/mpe_greiner/rssgrbag 6 条（均目录级参数、无新测光）；SciX API 题录检索（GET，Bearer）「GRB 100528A」8 篇（7 篇 GCN 同上 + Basak & Rao 2014, MNRAS, 442, 419 prompt 谱学样本——已开 arXiv:1405.0119 全文：仅 GBM 时间分辨谱，无本源测光）、「GRB100528A」0 篇；TNS 未单独检索：非 AT/SN 关联源、无任何 SN 伴生报道。结论：光学/NIR 测光共 5 个来源块（noc-db、GCN 10813 coadd、GCN 10814 NOT、GCN 10815 GROND、GCN 10816 FTN）全部入库，本 PR 补 5 行；无射电探测（rssgrbag 1 命中、EVLA 非探测上限，不入 lc）。noc-db 白波段伪星等与 GCN 初步 coadd 弃点为行级处置，noc-db 伪星等系统性问题已在 PR 说明单独列出。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
+  },
+  "articles": [
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Ursi+2022",
+      "url": "https://doi.org/10.3847/1538-4357/ac3df7",
+      "title": "The Second AGILE MCAL Gamma-Ray Burst Catalog: 13 yr of Observations",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
