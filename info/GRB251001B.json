@@ -1,28 +1,43 @@
 {
   "transient_id": "GRB251001B",
-  "alias": [],
+  "alias": [
+    "GRB 251001B",
+    "GRB251001595",
+    "GRB 251001.595",
+    "bn251001595",
+    "GOTO25icy"
+  ],
   "ra": 42.651328,
   "dec": -23.02001,
-  "T0": "2025-10-01T02:40:56Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "T0": "2025-10-01T14:17:20Z",
+  "T0_ref": "swiftgrbba（HEASARC Swift Burst Advocate 汇编，external/swiftgrbba 快照）trigger_time=2025-10-01T14:17:20.000Z（target_id 1400467，整秒）＋GCN 42039（At 14:17:20 UT the Swift BAT triggered，trigger=1400467）；swift_bat 快照止于 GRB 250605A（2026-07-21 取）、batgrbcat 在线 summary_general.txt（2026-12-25 实取，1668 行仍止于 GRB 250605A）均未含 1400467 → 无 BAT 亚秒可用，照录①级通告整秒（§3.2 例外）；Fermi/GBM 触发 781021044.051374/251001595＝14:17:19.05 UT（GCN 42047 ①级；fermi_gbm 快照 trigger_time=2025-10-01T14:17:19.051Z 一致）亚秒备查——双触发值差 0.949 s ≥60 ms，按 §3.2/§3.8 有 Swift 取 Swift（先例 GRB140304A/GRB251103B/GRB260101A）",
+  "T0_offset": -5.0,
+  "T0_offset_ref": "GCN 42058（BAT 精化分析 mask-weighted 光变 single FRED pulse from ~T0-5 s to ~T0+20 s，触发前已有辐射取负；~为原文约值）",
+  "Trigger_Instrument": "Swift/BAT+Fermi/GBM",
   "redshift": 2.162,
-  "tag": [],
-  "pos_error": 1.9,
-  "pos_ref": "GCN 42039",
-  "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
-  "sub_tag": [],
+  "tag": [
+    "grb"
+  ],
+  "pos_error": null,
+  "pos_ref": "GCN 42040",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 42053",
+  "comment": "审核 Rusty-Harpoon@Zcode(A) 2026-12-25（PR #2326）。［身份与触发］Swift/BAT trigger 1400467（GCN 42039：At 14:17:20 UT triggered）与 Fermi/GBM trigger 781021044.051374/251001595（GCN 42038/42047：14:17:19.05 UT，likely LONG GRB）双触发同暴；Trigger_Instrument 原仅记 Fermi/GBM，改 Swift/BAT+Fermi/GBM（仓内双触发源惯例）。同日 GRB 251001A（Fermi trigger 780979261/251001112，GCN 42037：02:40:56.95 UT 触发）为另一事件、已严格切分；bot 原 T0=2025-10-01T02:40:56Z 恰为 GRB251001A 触发整秒值（同日双暴错锚，bot ETL 时标家族新样本 δ=+41764 s）。［T0］改锚 Swift/BAT 触发 2025-10-01T14:17:20Z（依据见 T0_ref）；T0_offset=-5.0 s（GCN 42058 BAT mask-weighted 光变 single FRED pulse from ~T0-5 s to ~T0+20 s，触发前已有辐射取负，~为原文约值；GBM t90_start=-2.048 s→T0-3.0 s 备查）；全部 11 行原 time 均锚于旧 T0（错误），已按各 GCN 原文绝对 UT/t−T0 重锚（其中 6 行另存在起点当中点或取整误差：AbAO +765 s、NOT +950 s、WINTER +900 s、COLIBRI-42097 +570 s、COLIBRI-42054 +0.5 s、SVOM −1.0/−0.6 s），mjd 全表按新 T0+time 重算恰 7 位；lc 无 band 含 keV 行（X 射线 0 行），无 X 射线时间轴处理需求。［定位］ra/dec 维持 GCN 42040 GOTO 光学对应体位（原文 RA,DEC=42.651328,-23.02001，ATLAS-REFCAT2 定标，未标误差与置信水平→pos_error 置空；与 Legacy Survey DR10 g~25 星系相距 ~0.4″）；bot 旧值 pos_ref=GCN 42039、pos_error=1.9″ 系 GCN 42039 XRT 增强位（42.65098,-23.02014，1.9″ 90%）误差误挂于 GOTO 坐标，已改 pos_ref=GCN 42040；备查：TRT（GCN 42041）02:50:36.33,-23:01:11.96 ±0.6″、XRT enhanced GCN 42045 42.65089,-23.02048 2.1″/90%、swiftgrbba 快照 xrt_ra/dec 42.65108,-23.02022 1.9″、BAT 地面位 GCN 42058 42.668,-22.990 1.1′/90%、GBM 地面位 GCN 42038 52.0,-11.2 5.6°。［红移］z=2.162 spec（GCN 42053 GTC/OSIRIS+ R1000B 3×900 s，NV/SiII/OI/CII/SiIV/CIV/FeII/AlII/ZnII/CrII 吸收线+Lyα 发射同红移，SiII*/FeII* 成协）；redshift_ref 原 gcn_llm:circulars_meta 改 GCN 42053。［分类］lgrb：GCN 42038 likely LONG GRB；t90=19.2±2.9 s（fermi_gbm 快照 params.t90，50-300 keV；GCN 42047 ~19 s）、t90=75.33±46.90 s（Swift/BAT refined GCN 42058；swiftgrbba 快照 15-150 keV）——按目录 t90 与通告分类判 lgrb。［alias 证据］GCN 42047 原文用名 GRB 251001B；fermi_gbm 快照（FERMIGBRST）name_alt 目录用名 GRB251001595、GRB 251001.595、bn251001595（GCN 42038 原文 trigger 781021044.051374/251001595）；GCN 42040 原文用名 GOTO25icy。［测光检索（2026-12-25）］仓内 gcn/archive 全文 19 篇全读（42038–42102；光学/UV 测光与上限见 42040/42041/42043/42046/42050/42051/42054/42055/42083/42097/42102）；external/rssgrbag 0 行、grbsn_webtool 无该事件、mpe_greiner 仅目录参数；SciX API（api.scixplorer.org/v1/search/query，Bearer 200）：251001B 19 命中全为 GCN 通告、GOTO25icy 2 命中（另一条为 TNS 快报 2025TNSTR3944，无测光表）、trigger 781021044 2 命中（GCN）；TNS 站 GOTO25icy 对象页 404 无公开记录 → 无已发表研究论文、articles 留空；检索所得 10 行全部入库（GOTO 3、UVOT 6、TRT 1）。MASTER-Kislovodsk（GCN 42048）指向误差盒视场限量（Tmid−T0=35517 s，C，180 s，18.4/18.2 mag 两值原文互异）按 2026-12-20 宽视场/视场中心限量裁定不入 lc、不入 unverified.tsv。原文笔误：GCN 42055 引 An et al. (GCN Circ. 2041) 应为 GCN 42041。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gcn_trigger",
+    "t0_note": "T0=Swift/BAT 触发时刻 2025-10-01T14:17:20Z（swiftgrbba 快照 trigger_time=2025-10-01T14:17:20.000Z，target_id 1400467；GCN 42039 整秒一致）；原 bot 值 t0_basis=meta_trigger、t0_note='t0 为 meta trigger-time（真实触发时刻）'、T0=2025-10-01T02:40:56Z（2026-12-25 审核改写，原值留档于此）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
   },
   "articles": [],
   "host_galaxy": null
