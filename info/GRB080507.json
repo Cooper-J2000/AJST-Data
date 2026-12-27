@@ -1,28 +1,57 @@
 {
   "transient_id": "GRB080507",
-  "alias": [],
-  "ra": 233.68104553222656,
-  "dec": 56.435279846191406,
+  "alias": [
+    "GRB 080507",
+    "GRB080507",
+    "Swift 20068"
+  ],
+  "ra": 233.68143,
+  "dec": 56.4354,
   "T0": "2008-05-07T07:45:00Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 7697",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "AGILE/MCAL",
+  "Trigger_Instrument": "SuperAGILE",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": 2.299999952316284,
-  "pos_ref": "SGA (UVOTGRB)",
+  "pos_error": 2.9,
+  "pos_ref": "external/swift_xrt_live (UKSSDC XRT live catalogue, Evans+2009; GCN 7699)",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)",
+  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)。本源是 2008-05-07 当日 AGILE 相关两事件中的 07:45 UT SuperAGILE 事件；external/agile_mcal 快照 2008-05 唯一条目 GRB 080507B（trigger_time=2008-05-07T21:44:05Z，T90=0.192 s，0.4-100 MeV）为 21:44 UT 的另一 MCAL 触发，与本源无关、数据不得混。Swift 未触发（external/swift_bat 无本触发；HEASARC swiftgrb det_flag=O、bat_detection=U），XRT/UVOT 系 ToO 后随（GCN 7699/7702/7707）。T0=2008-05-07T07:45:00Z（GCN 7697 通告原值，整秒）；亚秒检索：触发仪器自家目录 external/agile_mcal 无本触发（事件处于 SAA，自动触发搜索未检出，GCN 7697），无亚秒目录值，按提示词 §3.2 维持通告整秒值，T0 不改（X 射线 BA 行 mjd/time 无需平移）；互证：GCN 7708 Suzaku/WAM T0=07:45:00 UT、external/swift_grb trigger_time=2008-05-07T07:45:00Z、external/swiftgrbba trigger_time=2008-05-07T07:45:00.000Z、external/uvot_grb TRIG_UT=2008-128-07:45:00；备查（其他仪器自身触发时刻，非本源 T0）：Konus-Wind T0=07:45:02.194（GCN 7711）、INTEGRAL SPI-ACS 2008-05-07T07-44-58.8545（GCN 7705 所附 ISDC 触发链接触发号 18523）。Trigger_Instrument 旧值 AGILE/MCAL 改为 SuperAGILE（GCN 7697 原文 SuperAGILE detected and localized；MCAL 因 SAA 未自动触发，external/agile_mcal 无该触发）。定位改判（§3.1 优先级②）：旧值 ra=233.68104553222656, dec=56.435279846191406（external/uvot_grb grb-cat 导入值，POS_REF=SGA，float32 残渣；external/swiftgrbba xrt_ra/xrt_dec 同源 233.68104/56.43528 ±2.3″）→ 新值 ra=233.68143, dec=56.4354（UKSSDC Swift-XRT enhanced 位，external/swift_xrt_live 快照 2026-07-21，Err90=2.9″，目录声明全部误差 90% 置信；在线增强位页 swift.ac.uk/xrt_positions/20068 于 2026-12-28 实取同值 233.68143/56.43540 ±2.9″(90%)，与快照交叉一致），两值相距 0.88″；备查：GCN 7699 早期 XRT 位 (233.68085, 56.43520) ±2.5″(90%, astrometrically corrected)；GCN 7706 Keck I+LRIS 光学位 (233.680792, 56.435633) ±0.7″（GCN 级非正式发表，HEASARC swiftgrb 与 rssgrbag 目录均已采用该坐标，与新位相距 1.52″）。红移：无任何来源给出，维持 null。分类：t90=40.0 s（external/uvot_grb 目录快照 t90，T90_REF=GCN7697，即 GCN 7697 原文 20-60 keV duration about 40 seconds）；GCN 7708 WAM T90 约 30 s、Konus-Wind 积分至 T0+47.6 s（GCN 7711）；GCN 7708/7711 原文均称 The long GRB 080507，按通告分类判 lgrb；alias 证据：<GCN 7697> 主题行与正文原文用名 GRB 080507；<GCN 7702> 主题行原文用名 GRB080507；Swift 20068 ← external/swift_grb（HEASARC swiftgrb）name_alt。宿主星系：不建立。Eyles-Ferris+2023（MNRAS 524, 3958，DOI 10.1093/mnras/stad2023）LOFAR 交叉源 ILT J153442.14+562609.0（144 MHz，距本源 XRT 位 11.74″）被作者列入 7/19 最可能为 AGN 的候选（其 Table 5 标 AGN*），大概率无关，仅候选不建立 host_galaxy（§3.10）。noc-db 行说明：lc 中 4 行 Roming+2017 noc-db 行数值本 PR 未动；noc-db 原始 FITS 仅存于 MAST HLSP（archive.stsci.edu，本任务网络白名单外未取；CDS/VizieR 实测整站 Page unavailable），FILTER/NORM_TO/SCALE_FACT 伪星等判据与银消改正声明无法核实，已登记 audit/unverified.tsv 并列待决。宽场上限：GCN 与文献未给误差框扫描/区域平均类限量，0 行。测光检索（2026-12-28）：仓内 gcn/archive 46,198 篇全文检索 080507 命中 11 篇（7697/7699/7701/7702/7705/7706/7707/7708/7711/7731/7732，其中 7731 主题行笔误 GRB 080705、7732 为勘误），11 篇正文数值已逐篇核对；external/rssgrbag normalized.jsonl 有主表条目（radio_ag_flag=N，无逐历元射电测光，lightcurve.jsonl 140 行无本源）；external/grbsn_webtool 无本源；external/uvot_grb 目录行 1 条；ADS/SciX（api.scixplorer.org，token 可用）：q=「GRB 080507」OR「GRB080507」命中 10 篇均为 GCN Circular；full-text 检索命中 12 条 = 上 10 篇 GCN + Liang+2010（ApJ 725, 2209，Gamma0 样本，无本源测光表）+ Eyles-Ferris+2023（LOFAR 宿主搜寻，无可用测光）；citations(7697/7701/7702/7705/7706) = 0 篇；TNS 未检索（2008 年 OT 无 TNS/AT 命名）。结论：无新增可入库测光，本 PR 新增 0 行；GCN 行错锚/错值修复 7 行见 PR 差异明细。X 射线 3 行 10keV（UKSSDC Burst Analyser）不动，source 恒空；T0 未改，时间轴无需平移。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
+  },
+  "articles": [
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Eyles-Ferris+2023",
+      "url": "https://doi.org/10.1093/mnras/stad2023",
+      "title": "Finding LoTSS of hosts for GRBs: a search for galaxy-gamma-ray burst coincidences at low frequencies with LOFAR",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
