@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB140413A",
-  "alias": [],
-  "ra": 65.439,
-  "dec": -51.188,
-  "T0": "2014-04-13T00:09:40Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 140413A",
+    "BAT 595616"
+  ],
+  "ra": 65.455125,
+  "dec": -51.182778,
+  "T0": "2014-04-13T00:09:40.120580Z",
+  "T0_ref": "external/swift_bat 触发仪器官方目录（trigger 595616，trigger_time=2014-04-13T00:09:40.120580Z，快照 summary_general.txt）；GCN 16098 通告整秒 00:09:40 UT 一致（https://gcn.nasa.gov/circulars/16098）；GCN 16101 XRT 起始 00:46:31.37 UT＝触发后 2211.2 s，实算反算 00:09:40.17 一致；Konus-Wind GCN 16107 T0(BAT)=00:09:40 UT 同值；external/swiftgrbba 快照整秒 2014-04-13T00:09:40.000Z 一致；external/swift_grb 快照无该触发条目。bot 原值 2014-04-13T00:09:40Z 系 UKSSDC Burst Analyser 导入整秒，与亚秒目录差 δ=+0.120580 s",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -13,16 +16,22 @@
     "grb"
   ],
   "pos_error": null,
-  "pos_ref": null,
+  "pos_ref": "GCN 16099（GROND 光学对应体天测位 RA(J2000)=04:21:49.23, Dec(J2000)=-51:10:58.0＝65.455125/-51.182778，2MASS 定标；来源未标注误差与置信水平→pos_error/pos_error_confidence 留空）https://gcn.nasa.gov/circulars/16099",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
+  "comment": "审核 2026-12-27，Rusty-Harpoon@Zcode(A)，PR #2353。\n身份：Swift/BAT trigger 595616（GCN 16098 通告 00:09:40 UT 触发、BAT onboard 65.449/-51.205、3′ 90%；BAT refined GCN 16105 地面位 65.439/-51.188、1.3′ 90%＝bot 原坐标）；XRT 位置距 BAT onboard 约 80″（GCN 16101 自述 80″；GROND 位距 BAT onboard 约 81″）。光学对应体经 GCN 16172 复测证认：1/2/3/5 d 后 r′ 变暗约 3 mag，后期 g′r′i′z′J 恒定或为宿主。\n定位：原值 ra=65.439, dec=-51.188 为 BAT 地面位（GCN 16105，1.3′ 半径 90%）；按《数据审核提示词》§3.1 光学对应体坐标优先升级为 GROND 天测位（GCN 16099：RA 04:21:49.23, Dec -51:10:58.0 J2000＝65.455125/-51.182778；2MASS 定标，来源未标注误差与置信水平→pos_error/pos_error_confidence 留空）。实算角距（逐对）：GROND↔UVOT（GCN 16109，65.45512/-51.18278，1.79″ r 90%）＝0.014″；GROND↔XRT enhanced（GCN 16106，65.45475/-51.18310，1.6″ r 90%）＝1.436″；GROND↔external/swift_xrt_live 快照位（65.45486/-51.18295，Err90 2.3″）＝0.861″；GROND↔BAT ground（GCN 16105）＝40.956″（1.3′ 圈内）；GROND↔BAT onboard（GCN 16098）＝81.185″（3′ 圈内）。\n红移：全链路无测量（GCN 16172 仅定性称后期恒定测光若为宿主则指示较低红移，无值）→redshift 留空。\nT0：原整秒 2014-04-13T00:09:40Z（UKSSDC BA 导入）→ 触发仪器官方目录亚秒值 2014-04-13T00:09:40.120580Z（external/swift_bat trigger_time，trigger 595616；互证见 T0_ref），δ=+0.120580 s；全表 953 行 mjd:=T0_new+time（time 与其余列不动，行数行序不变；938 行 keV 行同样只动 mjd、source 恒空），mjd 恰 7 位小数；T0_offset 无 >1 s 证据。\nsub_tag=lgrb：external/swift_bat 目录 t90=132.976±14.367 s（15-350 keV，按目录 t90 判 lgrb）；GCN 16105 refined T90=139.6±12.6 s 一致；Konus-Wind（GCN 16107）waiting mode 探测、主脉冲约 T0(BAT)-65 s 至 +120 s，无独立触发时刻。\nalias：GRB 140413A（GCN 16098 正文原文用名，subject 为 Swift Trigger 595616: a possible GRB）；BAT 595616（external/swift_bat name_alt 官方目录名）。\nlc 逐行核对（941→953 行；X 射线 938 行仅 mjd 平移、其余列不动）：GROND 3 行（GCN 16099）r′/i′/z′ 值与 AB 系统逐值核对一致，time=440 s＝原文 midtime 00:17 UT−T0(00:09:40)，原文未给曝光时长→time_err 留空，telescope/instrument 补规范形 MPG-ESO(2.2m)/GROND，Gext_corr=n 证据入行 comment（原文 not corrected for Galactic foreground extinction, E(B-V)=0.02 mag, Schlegel+1998）；新增 TAROT 4 行上限（GCN 16102：Rlim 17.0/17.6/19.3/19.3，USNO-B1 定标、原文 not corrected for galactic dust extinction、未声明星等系统→mag_system 留空；窗口中点+半宽）与 UVOT 8 行（GCN 16109：v/b/u/uvw1/uvm2/uvw2/white(FC) 3σ 上限 7 行＋white 21.10±0.29（3.8σ）探测 1 行；UVOT photometric system（Breeveld+2011）＝Vega；原文 not corrected for Galactic extinction E(B-V)=0.01 mag Schlafly+2011；6 个 coadd 行窗口中点+半窗宽，white 两行原文给曝光起点+时长→起点+半曝）；GCN 16172 后期 GROND 原文未给数值、无法入库；GCN 16105/16106/16107 为伽马/X 射线谱与能参数据、无光学测光；GCN 16101/16098 为定位与触发通告。\n测光检索（2026-12-27）：仓内 gcn/archive 全文检索「140413A」命中 9 篇（16098/16099/16101/16102/16105/16106/16107/16109/16172，其中 3 篇含光学数值或上限：16099/16102/16109，已全部入库）；「595616」命中 9 篇（7 篇与上述重叠，另 2 篇 GCN 36514/36529 为 EP240518a 通告内 Gaia DR3 源号 5899529595616014848 内嵌数字误命中）；external/rssgrbag、external/grbsn_webtool 无记录；external/uvot_grb、external/swift_grb 无该源条目（grep「140413」「2014-04-13」均 0 命中）；SciX（api.scixplorer.org，2026-12-27）q=\"GRB 140413A\" numFound=8（全为 GCN 通告）、q=\"140413A\" numFound=8、q=\"GRB140413A\" numFound=0，对 GCN 16099/16102/16107/16109/16172 的 citations 检索均 0 篇→无已发表研究论文测光表；TNS 不适用（GRB、无 AT/SN 名）。共补 12 行（TAROT 4＋UVOT 8）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
