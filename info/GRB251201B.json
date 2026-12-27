@@ -1,22 +1,27 @@
 {
   "transient_id": "GRB251201B",
-  "alias": [],
+  "alias": [
+    "GRB 251201B",
+    "GRB251201685",
+    "GRB 251201.685",
+    "bn251201685"
+  ],
   "ra": 6.39414,
   "dec": -44.23374,
-  "T0": "2025-12-01T00:00:00Z",
-  "T0_ref": null,
+  "T0": "2025-12-01T16:26:30Z",
+  "T0_ref": "GCN 42924（Swift/BAT 触发 16:26:30 UT；external/swift_bat 快照止于 GRB 250605A 无此触发，故取①级通告原值）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "SVOM/VT",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 1.599,
   "tag": [
     "grb"
   ],
   "pos_error": 0.5,
   "pos_ref": "GCN 42931",
-  "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 42994",
+  "comment": "T0：原 bot 值 2025-12-01T00:00:00Z（t0_basis=meta_trigger，观测日零点占位，旧 t0_note 『t0 为 meta trigger-time（真实触发时刻）』不实）→ 2025-12-01T16:26:30Z＝Swift/BAT 触发时刻（GCN 42924 原文 16:26:30 UT；external/swift_bat 快照止于 GRB 250605A 无此触发，按规则取①级通告原值；XRT 起观 16:28:03.7 UT＝触发后 93.4 s 与之互洽，GCN 42924）；δ=+59190 s，全表 time/mjd 已按新 T0 重算（本源无 keV 行）。其他触发：Fermi/GBM 2025-12-01T16:26:24.217Z（external/fermi_gbm 目录 trigger_time，与 GCN 42923/42965 的 16:26:24.22 一致）、GECAM-B 16:26:32.950（GCN 42952）、Insight-HXMT/HE 16:26:24.000（GCN 42971）；多仪器触发有 Swift 取 Swift。Trigger_Instrument 原值 SVOM/VT（后续光学望远镜，非触发仪器）改为 Swift/BAT，旧值留此备查。定位：保留 SVOM/VT 光学对应体 6.39414,−44.23374、0.5″（GCN 42931）；备查：UVOT FC 6.39413,−44.23364（0.75″，90%，GCN 42924；与 VT 位角距实算 0.36″）、XRT enhanced 6.39463,−44.23233（3.8″，90%，GCN 42927；角距 5.23″）、XRT live 目录 6.39446,−44.23364（2.0″，external/swift_xrt_live 快照；角距 0.90″）、BAT onboard 6.409,−44.237（3′，GCN 42924；角距 0.67′）；SciX（2026-12-28）检索研究论文 0 篇，无更高优先级的文献天测量定位；0.5″ 来源未标注置信水平，pos_error_confidence 留空。红移：z=1.599，SALT/RSS 吸收线（Mg I 2852、Mg II 2804/2796、Fe II 2600/2587/2383）共同红移，原文另给安全上限 z<2（GCN 42994）；external/mpe_greiner 快照同载 z=1.599；redshift_type=spec（余辉光谱吸收线，非宿主发射线）。sub_tag=lgrb 依据（按来源分类/T90，非自行现算）：Fermi/GBM T90≈91 s（50-300 keV，GCN 42965；external/fermi_gbm 目录 t90=91.39±2.83 s）、GECAM-B T90=65(+6/−5) s（70-6000 keV，GCN 42952）、Insight-HXMT/HE T90=42(+11/−8) s（GCN 42971）、GCN 42923 原文分类 likely LONG GRB。alias 证据：「GRB 251201B」←GCN 42924 等通告原文用名；「GRB251201685」「GRB 251201.685」「bn251201685」←external/fermi_gbm 目录 name_alt（GCN 42923/42965 trigger 786299189/251201685）。检索留证（2026-12-28）：仓内 gcn/archive 全文检索式 251201B 命中 14 篇（42923/42924/42927/42928/42929/42930/42931/42936/42952/42954/42955/42965/42971/42994），其中含光学测光或上限 8 篇（42924/42928/42929/42930/42931/42954/42955/42994）；GCN 站（gcn.nasa.gov）同式检索亦 14 篇、最高 42994，与仓内一致；SciX 命中 14 条全为 GCN newsletter（研究论文 0 篇）；external/rssgrbag 0 行、grbsn_webtool 无此事件、mpe_greiner 1 行（身份互证，无测光）；TNS 锥形检索（00:25:34,−44:14，半径 1′）0 命中。检索式与命中数均可复算；取数日期均为 2026-12-28。入库：GCN 42954 UVOT 5 探测+2 上限、42929 LCO 1 行、42930 MASTER 1 行、42955 KNC 1 行，共新增 10 行、修改 6 行；GCN 42928 MASTER 首曝 180 s 误差盒扫描上限 17.9 mag 按 2026-12-20 维护者裁定不入 lc；GCN 42936 X 射线数据暂不处理。",
   "sub_tag": [
     "lgrb"
   ],
@@ -25,8 +30,13 @@
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "Swift/BAT trigger（GCN 42924）",
+    "t0_note": "T0 经 Rusty-Harpoon@Zcode(A) 2026-12-27 审核修正为 Swift/BAT 触发时刻 2025-12-01T16:26:30Z（GCN 42924；external/swift_bat 快照无此触发，故取①级通告原值）；原 bot 值 2025-12-01T00:00:00Z（t0_basis=meta_trigger，观测日零点占位）已废弃，δ=+59190 s 见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
   },
   "articles": [],
   "host_galaxy": null
