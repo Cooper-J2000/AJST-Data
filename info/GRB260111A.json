@@ -1,30 +1,40 @@
 {
   "transient_id": "GRB260111A",
-  "alias": [],
+  "alias": [
+    "GRB 260111A",
+    "bn260111690"
+  ],
   "ra": 229.58679,
   "dec": 51.97384,
-  "T0": "2026-01-11T16:33:14Z",
-  "T0_ref": null,
+  "T0": "2026-01-11T16:33:14.013Z",
+  "T0_ref": "external/fermi_gbm（FERMIGBRST 目录快照）trigger 789841999 / bn 260111690 trigger_time=2026-01-11T16:33:14.013Z；GCN 43370/43384",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Fermi/GBM",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": 300.0,
-  "pos_ref": "GCN 43377",
+  "pos_error": 0.5,
+  "pos_ref": "GCN 43386（COLIBRÍ/DDRAGO 光学对应体，0.5″）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "身份与 T0：GRB 260111A = Fermi GBM trigger 789841999 / bn 260111690（GCN 43370：16:33:14 UT triggered，final real-time 定位 RA=224.7、Dec=50.4，统计误差 2.7°；GCN 43384：16:33:14.01 UT，T90≈31 s，Epeak=140±30 keV）。Swift/BAT 未 onboard 触发：BAT-GUANO 由 Fermi 通告触发、离线恢复 200 s BAT 数据并给 5′ 定位（RA,Dec=229.57340,51.97470，GCN 43377）；Swift-XRT/UVOT 为 ToO 跟随（GCN 43379）；GECAM-B 地面触发记 T0=2026-01-11T16:33:15.000 UTC（GCN 43385，备查）。原 Trigger_Instrument=Swift 系 bot 误记（Swift 仅 GUANO 恢复与 ToO 跟随，非触发仪器），改为 Fermi/GBM。T0 按触发仪器目录亚秒直录（2026-12-06 收尾裁定）：external/fermi_gbm（FERMIGBRST 目录快照）trigger_time=2026-01-11T16:33:14.013Z，原整秒值 2026-01-11T16:33:14Z（t0_basis=meta_trigger，无可溯源亚秒）→ δ=+0.013 s，lc 全表 time 不动、mjd:=T0+time 重算；互证：external/swiftgrbba 快照同事件 trigger_time=2026-01-11T16:33:14.010Z（与 fermi_gbm 差 3 ms）、GCN 43370 原文 trigger 789841999.012866（MET 直译含 +5 s 闰秒差即 16:33:19.012866）、GCN 43384 原文 16:33:14.01 UT。external/swift_bat/heasarc_grbcat 快照无该触发（无 onboard 触发，符合 GUANO 情形）。\n\n位置（2026-11-30 优先级裁定）：ra/dec 保持 COLIBRÍ/DDRAGO 光学对应体天体测量坐标 229.58679,+51.97384、误差 0.5″（GCN 43386；GCN 43426 复测不检出、确认变暗并提出为 光学余辉）；pos_error 由误沿 BAT-GUANO 的 300″ 改 0.5″、pos_ref GCN 43377→GCN 43386，旧值备查：BAT-GUANO RA,Dec=229.57340,51.97470（5 arcmin radius，GCN 43377）。原文「with an uncertainty of 0.5 arcsec」未标注置信水平，pos_error_confidence 留空（§3.9 不自行声称）。备查：Swift-XRT source 2 RA=229.5858,Dec=+51.9736，误差 6.3″ (radius, 90% conf.，GCN 43388)，与光学位置实算角距 2.36″；BAT-GUANO 位与光学位置实算 角距 29.86″（GCN 43388 原文记 XRT 距 BAT 位 27″，实算 27.78″）；external/fermi_gbm 目录位 229.573,51.97 与 BAT-GUANO 位实算角距 16.94″。\n\n红移与分类：无红移报道，redshift 留空。t90=31.2327±1.81023 s（external/fermi_gbm 目录快照，50-300 keV），按目录 t90 判 lgrb；GCN 43370 原文 likely LONG GRB、GCN 43384 T90≈31 s 相符。\n\nalias（裸名，出处备查）：GRB 260111A（GCN 43370/43384/43386/43426 原文用名）、bn260111690（external/fermi_gbm name_alt，GCN 43370 原文链接用名 bn260111690）。注意：IceCube-260111A（GCN 43374：2026-01-11 20:10:33.91 UT，RA=70.88 (+1.55/-1.4)、Dec=34.59 (+0.76/-0.64) deg 90% PSF）为同日另一独立事件（时刻/方向均不同，MASTER GCN 43373 亦分列观测），不并入本源、不列 alias。\n\nlc 行级核对：4 行均 COLIBRÍ/DDRAGO r/z（PanSTARRS DR1 定标，AB 系统，两通告均原文明示 「not corrected for Galactic extinction」→ Gext_corr=n）。GCN 43386 探测行 r=22.87±0.07、z=22.33±0.14 与原文一致；GCN 43426 上限行 3-sigma r>24.4、z>23.0 与原文一致。原文只给观测窗口（43386：2026-01-12 10:06-13:26 UTC，即 17.55-20.88 h after trigger；43426：2026-01-16 10:52-13:22 UTC，即 4.77-4.87 d after trigger；相对时长为舍入值，按绝对 UTC 窗口取中点），time=窗口中点（11:46 UTC / 12:07 UTC）、补 time_err=窗口半宽 6000 s / 4500 s（§3.8 约定口径，真实曝光中点不可恢复）；T0 改亚秒后 time 不动、mjd:=T0+time 重算（δ=+0.013 s），行数行序不变。\n\n未入库限量（2026-12-20 裁定：宽视场/误差框扫描/区域平均/典型深度上限不入 lc）：GCN 43371 MASTER-Tunka 对 GBM 误差盒 4 个视场 15 条 C 波段上限（17.8-19.5 mag，Tmid-T0=262-797 s）；GCN 43381 GOTO 对 GBM 定位区 9 pointing 109 帧（平均 5σ 深度 20.0 mag）及 GUANO 区 2026-01-12 06:37:29 UT（+14.1 h post trigger）单 epoch L>20.1 mag；GCN 43397 Fermi-LAT 系 IceCube-260111A 观测（非本源）。\n\n测光检索（2026-12-27）：仓内 gcn/archive 快照（实测最末篇 GCN 46319，createdOn 2026-11-18）python3 -I 全文检索 body 含 260111A|260111690|789841999 命中 12 篇、eventId/subject 另含 260111 命中 2 篇（43373/43374，正文无命中），合计 14 篇＝本源 10 篇（43370/43371/43377/43379/43381/43384/43385/43386/43388/43426，含本源位置测光/上限的仅 43386/43426，已入库）＋IceCube-260111A 4 篇（43373/43374/43393/43397，另一事件）；external/rssgrbag 光变 0 行（lightcurve.jsonl 无 260111 命中）、external/grbsn_webtool SourceData 无 260111 事件；SciX 检索（api.scixplorer.org，检索式 abs/title=(\"GRB 260111A\" OR \"GRB260111A\" OR \"260111690\") 命中 10 篇、扩为 (\"260111A\" OR \"260111690\") 命中 14 篇）均系 GCN Circular（doctype=newsletter），arXiv API 同式 0 篇——无已发表研究论文；TNS 不适用（GRB，无 AT/SN 命名，各通告亦未报 TNS 名）。结论：新增 0 行、修改 4 行（补 time_err、mjd 时间轴、comment/source），无可入库的新测光。\n\nextra_data 原值：t0_basis=「meta_trigger」、t0_note=「t0 为 meta trigger-time（真实触发时刻）」，无可溯源亚秒出处（Issue #68 同族），已改写。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "Fermi GBM trigger 789841999（external/fermi_gbm 快照 trigger_time=2026-01-11T16:33:14.013Z；GCN 43370/43384）",
+    "t0_note": "T0 经 Rusty-Harpoon@Zcode(A) 2026-12-27 审核由整秒 2026-01-11T16:33:14Z 修正为触发仪器目录亚秒值 2026-01-11T16:33:14.013Z（δ=+0.013 s；原 t0_basis=meta_trigger 无亚秒出处）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
   },
   "articles": [],
   "host_galaxy": null
