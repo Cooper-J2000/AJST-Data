@@ -1,12 +1,15 @@
 {
   "transient_id": "GRB141222A",
   "alias": [
-    "GRB 141222298"
+    "GRB 141222A",
+    "GRB141222298",
+    "GRB 141222.298",
+    "bn141222298"
   ],
-  "ra": 178.0,
-  "dec": -57.310001373291016,
-  "T0": "2014-12-22T07:09:00.390000Z",
-  "T0_ref": null,
+  "ra": 178.04,
+  "dec": -57.35,
+  "T0": "2014-12-22T07:08:57.398Z",
+  "T0_ref": "Fermi/GBM trigger 440924940（GCN 17220 原文 'At 07:08:57.40 UT on December 22 2014, the Fermi Gamma-Ray Burst Monitor triggered and located GRB 141222A (trigger 440924940/141222298)'）；亚秒按《数据审核提示词》§3.2 照录触发仪器目录值：external/fermi_gbm（HEASARC FERMIGBRST）快照 trigger_time=2014-12-22T07:08:57.398Z；旧值 2014-12-22T07:09:00.390000Z 为 2FLGC trigger_met=440924940.39 s 漏扣 3 闰秒的天真换算值（δ=−2.992 s），原值与推导详见 comment",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -14,17 +17,31 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 17218",
+  "pos_error": 360.0,
+  "pos_ref": "GCN 17218（Fermi-LAT on-ground：原文 'RA, Dec 178.04, -57.35 (J2000) with an error radius of 0.1 deg (90% containment, statistical error only)'）；external/fermi_gbm（FERMIGBRST）快照 ra/dec/error_radius 同值",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)",
+  "comment": "由 Fermi LAT 2FLGC (HEASARC fermilgrb) 光变数据导入新建 (Ajello+2019)。审核 Rusty-Harpoon@Zcode(A)，claim PR #2354，批次日期 2026-12-27（文献/目录检索实作 2026-12-28）。身份：Fermi/GBM 触发 440924940/141222298（GCN 17220 原文 'At 07:08:57.40 UT on December 22 2014, the Fermi Gamma-Ray Burst Monitor triggered and located GRB 141222A (trigger 440924940/141222298)'）；Fermi-LAT 同船探测（GCN 17218，原文 'which was also detected by Fermi-GBM (trigger 440924940/141222298)'）；IPN 三边定位（GCN 17223）；Konus-Wind 触发（GCN 17225，原文 'triggered Konus-Wind at T0=25735.342 s UT (07:08:55.342)'，比 GBM 触发早 2.056 s，系 Konus 自家触发时刻、仅备查）；2FLGC 快照 gcn_name='GRB 141222A'（external/fermi_lat）。同日相邻 GBM 触发 bn141222691（trigger_time=2014-12-22T16:34:30.340Z、RA 97.43/Dec +40.13，external/fermi_gbm 快照）晚本源 9.43 h、相距 118.4 deg，无混淆。T0 改判：旧值 2014-12-22T07:09:00.390000Z 系 2FLGC trigger_met=440924940.39 s（MET）按 2001-01-01T00:00:00 纪元直接换算的值、漏扣 2005/2008/2012 三次闰秒（偏晚约 3 s；Issue #67 家族同款，本源差 2.992 s=3 闰秒−0.008 s，因 2FLGC trigger_met 末位 .398 舍入为 .39）；按 §3.2 取触发仪器自家目录亚秒值，新 T0=2014-12-22T07:08:57.398Z（external/fermi_gbm HEASARC FERMIGBRST 快照 trigger_time=2014-12-22T07:08:57.398Z，trigger 440924940；GCN 17220 '07:08:57.40 UT' 与之相合、差 0.002 s 为十分位舍入）；IPN GCN 17223 原文 'at about 25737 s UT (07:08:57)' 互证；2FLGC 自带 UTC 列 2014-12-22 07:08:56.996 与 GBM 目录差 0.402 s（表间换算口径差，按触发仪器目录取值）；亚秒级差异直接改进 T0、不设 T0_offset；新旧差 δ=T0_new−T0_old=−2.992 s。本源 lc 无 band 含 keV 的 X 射线行；光学 2 行按 GCN 17226 原文窗口在新 T0 历元下重算 time/mjd（窗口中点口径，逐行 comment 详见）。bot 原两行 mjd=57013.78383101852/57013.79818287037（=18:48:43.000/19:09:23.000 UTC）恰等于 bot 整秒触发锚 07:08:57.000+T_start（41986/43226 s），佐证 GCN 17226 历元即 GBM 触发时刻。定位改判：旧 ra/dec=178.0/−57.31（external/fermi_lat 2FLGC LAT transient factory 定位、error_radius 0.08 deg=288″；库内 dec 存为 float32 残渣 −57.310001373291016；旧 pos_ref 误写 'GCN 17218'，而 GCN 17218 原文坐标并非该值）→ 现取 GCN 17218 原文 'The best LAT on-ground location is found to be RA, Dec 178.04, -57.35 (J2000) with an error radius of 0.1 deg (90% containment, statistical error only) based on a 500s integration'，external/fermi_gbm（FERMIGBRST）快照 ra/dec 同为 178.04/−57.35（error_radius 0.1 deg）；pos_error=360″、pos_error_confidence=90（GCN 17218 原文明示 90% containment、statistical error only）；新旧位置相差 163.6″，均在两者误差半径内；IPN 3σ 误差盒（GCN 17223，盒心 178.156/−57.280、面积 138 sq. arcmin，原文 'with the center of the circle lying slightly outside the box'）仅备查；Swift/XRT 无探测（GCN 17226 原文 'No source is detected within the LAT error circle; we determined a 3 sigma upper limit of 2.3e-3 count/s at the LAT coordinates'）故无 enhanced XRT 位；全部 GCN 与文献检索均无光学/NIR 对应体探测，按 §3.1 定位优先级取触发仪器/LAT 地面位终值。alias 证据：'GRB 141222A' 为 GCN 17218/17220/17223/17224/17225/17226 六篇主题行原文用名、2FLGC gcn_name 同；'GRB141222298' 与 'GRB 141222.298' 均为 external/fermi_gbm（FERMIGBRST）name_alt 原文用名（GCN 17218/17220 原文 'trigger 440924940/141222298'）；'GRB 141222.298' 亦为 external/fermi_lat（2FLGC）name_alt 原文用名；'bn141222298' 为 FERMIGBRST trigger_name（bn 形，external/fermi_gbm name_alt）。sub_tag 判据：GBM 目录 t90=2.752±0.264 s（50-300 keV，external/fermi_gbm 快照；GCN 17220 原文 'The duration (T90) is about 2.4 s (50-300 keV)'），Konus-Wind GCN 17225 原文 'The long-duration, hard-spectrum, very intense GRB 141222A'（'The total burst duration is about 3.2 s'）；AGILE/MCAL t90=0.832±0.032 s（0.4-100 MeV 能段、external/agile_mcal 快照，仅备查）；按目录 t90>2 s 判 lgrb；Fermi-LAT 子标签沿用（GCN 17218 LAT 探测）。红移：无实测红移（GCN 六篇均无红移通告、2FLGC 快照 redshift 列空、文献检索无宿主测量），redshift 保持 null。测光检索留证（检索实作 2026-12-28）：仓内 gcn/archive 46,198 篇递归全文检索，'141222A' 命中 6 篇（17218/17220/17223/17224/17225/17226，全部核读）、'141222' 命中 8 篇（另 2 篇与本源无关：16874 为 Be 星 HD 305560 Swift 观测、24416 为 IceCube-190504A MASTER 分析，其表内 'GRB141222.41' 系同日另一 GBM 触发 09:53:57）、'440924940' 命中 2 篇（17218/17220）；external/rssgrbag/lightcurve.jsonl 0、external/grbsn_webtool/SourceData 无本源目录（共 63 事件）、external/uvot_grb 0、external/heasarc_grbcat 0、external/konus_wind 目录表 0（本暴仅 GCN 17225 通报）、external/swift_xrt_live 0、external/swift_bat 0（Swift 未触发本源）；SciX API（api.scixplorer.org/v1，Bearer token，2026-12-28）：abs/title '141222A' 命中 6 条（5 篇 GCN newsletter + Arkhangelskaja+2025（Bull. Russ. Acad. Sci. Phys. 89:922，DOI 10.1134/S1062873825711389）Fermi/LAT-CORONAS-PHOTON 高能辐射样本文章，无本源测光表、未实际使用故不入 articles[]），'GRB141222A'/'141222.298'/'bn141222298' 组合检索另命中 GCN 17226 newsletter；arXiv API 'GRB 141222A'/'GRB141222A' 均 0 命中（2026-12-28）；TNS 未查（本源为 GRB 编号、无 AT/SN/CV 命名）。结论：本源无任何已发表测光研究，唯一光学数据为 Swift/UVOT（GCN 17226）v/u 两行上限与 MASTER-SAAO（GCN 17224）误差盒扫描上限。按 2026-12-20 维护者裁定（宽视场误差框扫描上限/指向中心极限/区域平均极限/典型深度上限不入 lc）撤回口径与行数留证：MASTER-SAAO GCN 17224 误差盒限量 1 条不入 lc、不入 unverified.tsv（原文 'after error box rised at 2014-12-22 22:34:35 UT (15.5 hours after trigger time) in unfiltered regime'、'There is no any optical transients brighter 20.8 unfiltered magnitude inside error box (between 2014-12-22 22:34:35 and 2014-12-23 00:26:09)'，DSS 定标、无参考图；实距触发 15.43 h、窗口跨 6694 s；原文另注 error box 银纬 b=4.3、Schlafly & Finkbeiner 2011 R/I 吸收 0.9/0.7 mag）。入库：Swift/UVOT GCN 17226 光学上限 2 行（uvot-v/uvot-u）修锚与补列（time=窗口中点、time_err=半宽、mag_system=Vega、source 署名），原 2 行 → 新 2 行，新增 0 行、删除 0 行。",
   "sub_tag": [
-    "Fermi-LAT"
+    "Fermi-LAT",
+    "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
+  },
+  "articles": [
+    {
+      "name": "Ajello+2019",
+      "url": "https://doi.org/10.3847/1538-4357/ab1d4e",
+      "title": "A Decade of Gamma-Ray Bursts Observed by Fermi-LAT: The Second Fermi-LAT Gamma-Ray Burst Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
