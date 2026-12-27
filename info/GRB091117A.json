@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB091117A",
-  "alias": [],
-  "ra": 30.94542,
-  "dec": -16.94389,
-  "T0": "2009-11-17T17:44:25.253000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 091117A",
+    "GRB 091117",
+    "BAT 376211",
+    "Swift 20121"
+  ],
+  "ra": 30.95843,
+  "dec": -16.94588,
+  "T0": "2009-11-17T17:44:25.451Z",
+  "T0_ref": "external/swift_bat summary_general.txt Trig_time_UTC=2009-11-17T17:44:25.451（Swift/BAT 官方目录，Lien+2016 在线版；触发仪器自家目录；BAT GCN 通告 10171/10180 未给绝对触发时刻）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,16 +17,16 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 3.6,
-  "pos_ref": "GCN 10177",
-  "redshift_type": null,
-  "redshift_ref": "catalog:minaev2020",
-  "comment": "catalog-only: Minaev & Pozanenko 2020 (MNRAS 492, 1919) Type I/II sample",
+  "pos_error": 167.175,
+  "pos_ref": "external/swift_bat summary_general.txt RA_ground/DEC_ground（Image_position_err=2.786258′=167.175″，90% 惯例推定）；GCN 10171/10180 备查",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 10176（Gemini-North GMOS 星系光谱 z=0.096）；Minaev+2020 (doi:10.1093/mnras/stz3611)",
+  "comment": "身份：Swift/BAT 触发 376211 地面分析发现（GCN 10171，非在轨触发，pcode 0.079）、IPN（Konus-Wind+BAT+Suzaku-WAM+INTEGRAL SPI-ACS）三角定位确认（GCN 10171/10175）。T0：旧值 2009-11-17T17:44:25.253000Z 系 GCN 10186 Suzaku/WAM 触发时刻（非触发仪器值误锚）→ 新值取触发仪器 Swift/BAT 官方目录亚秒 17:44:25.451Z（external/swift_bat summary_general.txt Trig_time_UTC，Lien+2016 在线版；BAT 通告 GCN 10171/10180 未给绝对触发时刻）；δ(T0)=+0.198 s，全表 mjd 按 T0+time 重算恰 7 位；备查：HEASARC SWIFTGRB 17:44:22.891000Z（Sakamoto+2011，差 −2.560 s）、SWIFTGRBBA 17:44:29.000Z（IPN 通告时刻，GCN 10171 原文 occurred at 17:44:29 UT）、Konus-Wind 17:44:29.513Z（GCN 10175）；亚秒差直接改进 T0、不写 T0_offset。定位：旧值 ra=30.94542, dec=-16.94389（GCN 10171/10180 BAT 地面位 02h03m46.9s −16d56m38.0s 转写，2.6′=156″/90%）但 pos_error=3.6″/pos_ref=GCN 10177 系 XRT Source #1 enhanced 位（RA=30.97240, Dec=-16.97490, 3.6″/90%）误差与引文误挂的混合体 → 新值取 external/swift_bat RA_ground/DEC_ground=30.95843/-16.94588（BAT 精化位，Image_position_err=2.786258′=167.175″；目录晚于通告且为发布目录，按权威级取目录值，90% 为惯例推定、同 GCN 10180 对 2.6′ 的 90% containment 声明）；XRT 两源均与 AGN 核重合且非余辉（Chandra GCN 10232 原文 neither of these objects is associated with GRB 091117；晚期 XRT GCN 10292 原文 neither source is the X-ray afterglow of GRB091117），故不采纳 XRT enhanced 位。红移：z=0.096 为与 XRT 源#1 重合的 DSS 星系 APMUKS B020129.84-171252.3 的 Gemini-North GMOS 光谱红移（GCN 10176）；该星系为 AGN 宿主、与 GRB 成协未经证实（GCN 10232/10292），候选宿主不建 host_galaxy；备查：XRT 源#2 旁 2MASX J02035665-1656585 z=0.092（GCN 10171/10232）或 z=0.096220（GCN 10177，原文疑笔误）、HyperLEDA PGC890767（B≈17.0）位于 BAT 误差区内（Dichiara+2020, doi:10.1093/mnras/staa124）。分类：sgrb 按目录 t90 判——GCN 10180 T90=0.43±0.05 s（15-350 keV）、external/swift_bat 目录 t90=0.64 s（15-350 keV）、Konus-Wind T90=0.26±0.054 s（Tsvetkova+2017, ApJ 850, 161，konus_wind 快照 J_ApJ_850_161_grbs；Tsvetkova+2021/ApJ 908, 83 不含本暴）；Minaev+2020 归 Type I。params 为 konus_wind/minaev2020 目录迁移值（只读未动）。别名出处：GRB 091117A ← GCN 10171 通告标题原文用名；GRB 091117 ← GCN 10180 通告标题原文用名（无字母形全库通行）；BAT 376211 ← external/swift_bat name_alt；Swift 20121 ← external/swift_grb name_alt（HEASARC SWIFTGRB target_id=20121）。测光检索（2026-12-27）：仓内 gcn/archive 主题+全文检索 091117|376211 命中 18 篇（GCN 10171–10186、10232、10292），其中 7 篇含光学/UVOT/射电数值（10172/10174/10178/10182/10183/10184/10185）；external/rssgrbag、external/grbsn_webtool、external/heasarc_grbcat、external/swift_xrt_live 均无该源记录；external/uvot_grb 有 GRB 091117 目录条目（trigger_time 2009-11-17T17:44:29Z、POS_ERR=156″=2.6′、DISC_BY=IPN）仅目录级参数无光变表；SciX（api.scixplorer.org，Bearer 实测可用）三查询合并去重命中 24 条：GRB 091117（短语）13 条、GRB 091117A（短语）4 条（以上 17 条全为 GCN）、full:GRB 091117 20 条（=上述 13 GCN + 7 篇研究论文）——7 篇研究论文为（2010ApJ...723.1711T 前兆分析、2016ApJ...829....7L 即 BAT 目录、2012MNRAS.424.2392K 排除名单、2020MNRAS.492.5011D 无余辉样本表、2016ApJ...832..108M 中 SN 2009nz/GRB 091117 系 GRB 091127 笔误、2013arXiv1307.6897L 未观测、2011ApJ...734...96K 不入样本段）逐篇核对均无新测光（Kann+2011 VoR 原文 did not reveal any afterglow candidates）；本源无可用余辉测光新增。本 PR 光变 6→9 行（6 行按 GCN 原文窗口/起点重锚并全表重算 mjd 恰 7 位 + 新增 GCN 10184 UVOT 3σ 上限 3 行；无 X 射线行，时间轴无需对齐）。",
   "sub_tag": [
     "sgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "eiso": {
@@ -60,22 +65,41 @@
         "v": 0.24
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
   },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2019arXiv191209810M,\n       author = {P. Y. Minaev and A. S. Pozanenko},\n       title = {The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method},\n       journal = {arXiv e-prints},\n       year = {2020},\n       doi = {10.1093/mnras/stz3611},\n       eprint = {1912.09810},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract},\n}",
+      "bibtex": "@ARTICLE{2020MNRAS.492.1919M,\n       author = {P. Y. Minaev and A. S. Pozanenko},\n       title = {The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method},\n       journal = {Monthly Notices of the Royal Astronomical Society},\n       year = {2020},\n       volume = {492},\n       pages = {1919},\n       doi = {10.1093/mnras/stz3611},\n       eprint = {1912.09810},\n       archivePrefix = {arXiv},\n}",
       "name": "Minaev+2020",
-      "source": "bot",
+      "source": "Rusty-Harpoon@Zcode(A)",
       "title": "The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method",
-      "url": "https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract"
+      "url": "https://doi.org/10.1093/mnras/stz3611"
     },
     {
-      "bibtex": "@ARTICLE{2021ApJ...908...83T,\n       author = {A. Tsvetkova and D. Frederiks and D. Svinkin and R. Aptekar and T. L. Cline and S. Golenetskii and K. Hurley and A. Lysenko and A. Ridnaia and M. Ulanov},\n       title = {The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT},\n       journal = {ApJ 908 83 (2021)},\n       year = {2021},\n       doi = {10.3847/1538-4357/abd569},\n       eprint = {2012.14849},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract},\n}",
+      "bibtex": "@ARTICLE{2021ApJ...908...83T,\n       author = {A. Tsvetkova and D. Frederiks and D. Svinkin and R. Aptekar and T. L. Cline and S. Golenetskii and K. Hurley and A. Lysenko and A. Ridnaia and M. Ulanov},\n       title = {The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT},\n       journal = {The Astrophysical Journal},\n       year = {2021},\n       volume = {908},\n       pages = {83},\n       doi = {10.3847/1538-4357/abd569},\n       eprint = {2012.14849},\n       archivePrefix = {arXiv},\n}",
       "name": "Tsvetkova+2021",
-      "source": "bot",
+      "source": "Rusty-Harpoon@Zcode(A)",
       "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
-      "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+      "url": "https://doi.org/10.3847/1538-4357/abd569"
+    },
+    {
+      "bibtex": "@ARTICLE{2011ApJ...734...96K,\n       author = {D. A. Kann and S. Klose and B. Zhang and S. Covino and N. R. Butler and D. Malesani and E. Nakar and A. C. Wilson and others},\n       title = {The Afterglows of Swift-era Gamma-Ray Bursts. II. Type I GRB versus Type II GRB Optical Afterglows},\n       journal = {The Astrophysical Journal},\n       year = {2011},\n       volume = {734},\n       pages = {96},\n       doi = {10.1088/0004-637X/734/2/96},\n       eprint = {0804.1959},\n       archivePrefix = {arXiv},\n}",
+      "name": "Kann+2011",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The Afterglows of Swift-era Gamma-Ray Bursts. II. Type I GRB versus Type II GRB Optical Afterglows",
+      "url": "https://doi.org/10.1088/0004-637X/734/2/96"
+    },
+    {
+      "bibtex": "@ARTICLE{2020MNRAS.492.5011D,\n       author = {S. Dichiara and E. Troja and B. O'Connor and F. E. Marshall and P. Beniamini and J. K. Cannizzo},\n       title = {Short gamma-ray bursts within 200 Mpc},\n       journal = {Monthly Notices of the Royal Astronomical Society},\n       year = {2020},\n       volume = {492},\n       pages = {5011},\n       doi = {10.1093/mnras/staa124},\n       eprint = {1912.08698},\n       archivePrefix = {arXiv},\n}",
+      "name": "Dichiara+2020",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Short gamma-ray bursts within 200 Mpc",
+      "url": "https://doi.org/10.1093/mnras/staa124"
     }
   ],
   "host_galaxy": null
