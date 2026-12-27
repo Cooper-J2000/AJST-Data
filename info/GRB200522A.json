@@ -1,28 +1,31 @@
 {
   "transient_id": "GRB200522A",
-  "alias": [],
-  "ra": 5.666667,
-  "dec": -0.283333,
-  "T0": "2020-05-22T11:41:34Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 200522A",
+    "BAT 973628"
+  ],
+  "ra": 5.6822375,
+  "dec": -0.2826336,
+  "T0": "2020-05-22T11:41:34.120260Z",
+  "T0_ref": "Swift/BAT trigger 973628（GCN 27778：At 11:41:34 UT triggered，整秒）；GCN 27793 同值互证；GCN 27789 MASTER「52358 sec after trigger time at 2020-05-23 02:14:12 UT」反算同值；亚秒按 §3.2 以触发仪器目录值为准：external/swift_bat 目录 trigger_time=2020-05-22T11:41:34.120260Z（δ=+0.120260 s，不写 T0_offset）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 0.554,
+  "redshift": 0.5536,
   "tag": [
     "grb",
     "kilonova"
   ],
-  "pos_error": 3.2,
-  "pos_ref": "GCN 27780",
-  "redshift_type": null,
-  "redshift_ref": "GCN 28038",
-  "comment": "2026-11-04 SciX 补充：亮千新星（Fong+2021），加 kilonova 标签与文献（仅元数据）。\n2026-11-04 SciX 补充：亮千新星（Fong+2021），加 kilonova 标签与文献（仅元数据）。\n2026-11-04 SciX 补充：亮千新星（Fong+2021），加 kilonova 标签与文献（仅元数据）。",
+  "pos_error": 0.07,
+  "pos_ref": "O'Connor+2021 (doi:10.1093/mnras/stab132) §2.2.3：NIR counterpart 绝对位 RA,Dec(J2000)=00:22:43.737,-00:16:57.481，1σ 0.07″（SDSS DR12 定标）",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Fong+2021 (doi:10.3847/1538-4357/abc74a) §2.6：宿主 Keck/LRIS 光谱发射线交叉相关 z=0.5536±0.0003；GCN 28038 Gemini/GMOS 发射线 z=0.554 同源舍入值（旧值备查）",
+  "comment": "审核 2026-12-27/28，Rusty-Harpoon@Zcode(A)，PR #2351。定位：原值 ra=5.666667, dec=-0.283333（bot 导入 mpe_greiner 快照位「00h22m40s -00°17'」、Error=3'），而 pos_ref 记 GCN 27780（XRT enhanced 5.68182,-0.28273，3.2″ radius 90% confidence），坐标与依据原不一致；现按 §3.1 优先级①升级为已发表文献 NIR 对应体天体测量位 RA,Dec(J2000)=00:22:43.737,-00:16:57.481（O'Connor+2021 §2.2.3，SDSS DR12 定标，1σ=0.07″，故 pos_error_confidence=1sigma）；Fong+2021 §2.5 差分位 00:22:43.727,-00:16:57.43 与之逐对实算差 0.16″（ΔRA=0.010s×15″=0.15″、ΔDec=0.051″）；备查：XRT enhanced 5.68182,-0.28273（3.2″, 90%, GCN 27780）、BAT onboard 5.667,-0.282（3′, 90%, GCN 27778）、VLA 6 GHz 射电余辉 00:22:43.72,-00:16:57.9（~1″, GCN 27786）。T0：原整秒 2020-05-22T11:41:34Z，按 §3.2 取触发仪器目录亚秒 external/swift_bat trigger_time=2020-05-22T11:41:34.120260Z（δ=+0.12026 s；swiftgrbba 快照 2020-05-22T11:41:34.000Z 整秒互证；GCN 27789 MASTER 通告「52358 sec after trigger time at 2020-05-23 02:14:12 UT」反算同值）；全表 mjd 已按新 T0 重算恰 7 位小数（time 列不动）；与同日另一事件 GRB200522650（fermi_gbm 目录，trigger_time=2020-05-22T15:36:39.467Z，RA 87°）无混淆。红移：原 0.554（GCN 28038 GMOS 宿主发射线）→ 0.5536±0.0003（Fong+2021 宿主 LRIS 光谱交叉相关，redshift_type=spec-host；GCN 28038 的 0.554 为同源舍入值）。sub_tag=sgrb 依据：external/swift_bat 目录 t90=0.616±0.079 s（15-350 keV），GCN 27793 T90=0.62±0.08 s 同值。alias：「GRB 200522A」（GCN 27778 原文用名）、「BAT 973628」（external/swift_bat name_alt 官方目录名）。tag=kilonova 沿用（2026-11-04 增，依据 Fong+2021 亮 NIR 对应体论证）。测光检索（2026-12-28）：仓内 gcn/archive 46198 篇全文检索（检索式「GRB200522A」「GRB 200522A」「200522A」「GRB200522」「973628」五式取并集）命中 18 篇（GCN 27778-28127）全部读毕，捞回 GCN 27786 VLA 6 GHz 探测通告（含 ~1″ 射电位，无流量值故不入 lc）；external/rssgrbag 0 命中、grbsn_webtool SourceData 63 事件无此源、uvot_grb 无此源；SciX API 检索「GRB 200522A」命中 23 条（18 篇 GCN + Fong+2021 + O'Connor+2021 + Bruni+2021 + AAS 237 会议摘要，会议摘要无数表），三篇论文原文均已取得核对（Fong+2021 VoR PDF；O'Connor+2021 CaltechAUTHORS 接受稿；Bruni+2021 arXiv v1 + SciX VoR 摘要互证，OUP 整站反爬见 audit/unverified.tsv）；Dainotti+2024 逐源机读表托管于 GitHub（网络纪律白名单外未访问，arXiv v2 全文 20 页无逐源表），其转引行全部回溯一手来源（Fong+2021 Table 1 VoR、GCN 通告）逐行对账。lc：33 行 → 47 行（新增 14 行：Fong VLA 6.05/9.77 GHz 7 行、Bruni 6 GHz 1 行、O'Connor UVOT 2 行 + Gemini r 1 行 + HST 3 行）；14 行置 discard（Dainotti 转引重复、宿主/延展源测光、外推期待值、<3σ 差分残差，逐行 comment 留证）；X 射线行 0 行（本源 lc 本无 keV 行）。HST/LCO/Gemini/BOOTES 块的时间锚口径与原文不自洽处（Fong 表 δt 实为窗口起点/止点而非中点等）逐行 comment 如实记录并按 §3.2/§3.8 实算；O'Connor Table 3 的 u 295 s 行 UT 列（印 4:41:43）与 δT 列（0.19 d）自相矛盾、无独立渠道可裁决，未入库（待决③）。",
   "sub_tag": [
     "sgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "1sigma",
   "extra_data": {
     "params": {
       "alpha": {
@@ -48,7 +51,12 @@
         "v": 0.39639633204633207
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
   },
   "articles": [
     {
@@ -62,7 +70,7 @@
       "bibtex": "@ARTICLE{2021MNRAS.502.1279O,\n       author = {{O'Connor}, B. and {Troja}, E. and {Dichiara}, S. and {Chase}, E.~A. and {Ryan}, G. and {Cenko}, S.~B. and {Fryer}, C.~L. and {Ricci}, R. and {Marshall}, F. and {Kouveliotou}, C. and {Wollaeger}, R.~T. and {Fontes}, C.~J. and {Korobkin}, O. and {Gatkine}, P. and {Kutyrev}, A. and {Veilleux}, S. and {Kawai}, N. and {Sakamoto}, T.},\n        title = \"{A tale of two mergers: constraints on kilonova detection in two short GRBs at z {\\ensuremath{\\sim}} 0.5}\",\n      journal = {\\mnras},\n     keywords = {stars: jets, neutron star mergers, gamma-ray bursts, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2021,\n        month = mar,\n       volume = {502},\n       number = {1},\n        pages = {1279-1298},\n          doi = {10.1093/mnras/stab132},\narchivePrefix = {arXiv},\n       eprint = {2012.00026},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2021MNRAS.502.1279O},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "O'Connor+2021",
       "source": "bot",
-      "title": "A tale of two mergers: constraints on kilonova detection in two short GRBs at z ensuremathsim 0.5",
+      "title": "A tale of two mergers: constraints on kilonova detection in two short GRBs at z ~ 0.5",
       "url": "https://ui.adsabs.harvard.edu/abs/2021MNRAS.502.1279O"
     },
     {
@@ -84,6 +92,12 @@
       "source": "bot",
       "title": "Uniform Modeling of Observed Kilonovae: Implications for Diversity and the Progenitors of Merger-driven Long Gamma-Ray Bursts",
       "url": "https://ui.adsabs.harvard.edu/abs/2025ApJ...979..190R"
+    },
+    {
+      "name": "Fong+2022",
+      "url": "https://doi.org/10.3847/1538-4357/ac91d0",
+      "title": "Short GRB Host Galaxies. I. Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
