@@ -1,12 +1,16 @@
 {
   "transient_id": "GRB061222A",
   "alias": [
-    "GRB061222"
+    "GRB 061222",
+    "GRB061222A",
+    "GRB 061222A",
+    "BAT 252588",
+    "Swift 252588"
   ],
-  "ra": 358.241667,
-  "dec": 46.533333,
-  "T0": "2006-12-22T03:30:14.682000Z",
-  "T0_ref": null,
+  "ra": 358.26424583,
+  "dec": 46.53294444,
+  "T0": "2006-12-22T03:28:52.110840Z",
+  "T0_ref": "external/swift_bat trigger_time=2006-12-22T03:28:52.110840Z（trigger 252588；external/swift_grb 同值；GCN 5954 原文 At 03:28:52 UT 整秒一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -14,11 +18,11 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.2,
+  "pos_ref": "GCN 5978（Gemini-North/NIRI Ks 余辉精化位置 RA 23:53:03.419 Dec +46:31:58.60，±0.2″/每坐标）；Chandra & Frail 2012 ApJ 746,156 表 1 同位置 23:53:03.42 +46:31:58.6",
+  "redshift_type": "spec",
+  "redshift_ref": "Perley+2009, AJ 138, 1690, §4.10（DOI 10.1088/0004-6256/138/6/1690）：宿星系（源 A）LRIS 谱 Lyα 3758 Å → z=2.088",
+  "comment": "T0 改锚：原 T0=2006-12-22T03:30:14.682000Z 系 Konus-Wind 触发时刻（GCN 5984：triggered Konus-Wind at T0=12614.682 s UT(03:30:14.682)），bot 误取非触发仪器时刻（触发仪器错取家族）；改取触发仪器 Swift/BAT（trigger 252588）目录亚秒值 2006-12-22T03:28:52.110840Z（external/swift_bat、external/swift_grb 同值；GCN 5954 原文 03:28:52 UT 整秒一致），δ=T0_new−T0_old=−82.571160 s；lc 全表 mjd 已随新 T0 重推（X 射线 10keV 行保 time 重算 mjd；GCN 直引行改按原文窗口中点锚；Dainotti2024 转引行保 time 重算 mjd）。定位改锚：旧 ra=358.241667（=GCN 5954 BAT on-board 23h52m58s）+ dec=46.533333（=GCN 5954 XRT 初位 +46d32′00″ 取整）为两源混拼且无 pos_error，旧值留档备查；改取 GCN 5978 光学（NIR Ks）余辉天体测量位置（±0.2″/每坐标，原文未声明置信水平 → pos_error_confidence 留空）；与 XRT enhanced 位（external/swift_xrt_live 快照 2026-07-21：358.2643, 46.53256, 1.4″ 90%）实算相距 1.39″（在其误差圆内），与 Perley+2013 宿主位相距 0.37″（Perley+2009 图 5 注：源 A 与 IR 余辉位成协）。红移 z=2.088 为宿星系 LRIS 光谱 Lyα（Perley+2009 §4.10）→ redshift_type=spec。sub_tag=lgrb：BAT 精化 T90=72±3 s（GCN 5964，15-350 keV）；目录 t90 互证：swift_bat 100.0±12.16553 s、konus_wind 60.162±4.778 s、swift_grb 96 s、uvot_grb 71.4 s，均远大于 2 s，按目录 t90 判 lgrb。别名证据：GRB 061222 ← GCN 5954 通告用名 + external/mpe_greiner 目录名；GRB061222A ← GCN 5973 通告用名（无空格形，原文 GRB061222A Swift/UVOT: Upper Limits）与 GCN 5986 通告用名（原文小写 GRB061222a）；GRB 061222A ← GCN 5955/5964/5966/5969/5975/5978/5979 原文用名 + external/swiftgrbba name 目录名；BAT 252588 ← external/swift_bat name_alt；Swift 252588 ← external/swift_grb name_alt；旧别名 GRB061222（无空格形）无出处证据，已换成带空格的 GRB 061222。测光检索（2026-12-27）：仓内 gcn/archive 全文检索『061222』命中 30 篇（A 暴相关 13 篇 5954/5955/5964/5966/5969/5973/5975/5976/5978/5979/5984/5986/5997，全部逐一打开核对）；external/rssgrbag（Chandra & Frail 2012）光变表无本源行、external/grbsn_webtool 无本源；SciX 检索式 (abs:\"061222A\" OR abs:\"GRB 061222\" OR title:\"061222A\") 命中 12 条（全部为 GCN/GCN Report，无独立研究论文表）；已发表文献补查：Perley+2009（dark-GRB 样本）表 1 给 P60 Rc>22.1@1000 s（已入库为 Rc 新行）与 NIR『K ∼ 18』（与 GCN 5978 Ks=20.7±0.3 冲突，未入库，待决①）；Cenko+2009（ApJ 693,1484）逐帧机读表因 CDS 整站阻断未取得（audit/unverified.tsv）；Vielfaure+2021 宿主量写入 host_galaxy.comment。共新增 1 行（P60 上限）。UVOT 两 finding 行（@160/@415）波段标签互换已按 GCN 5954/5973 改回（GCN Report 22.1 表 1 标签互换所致）。X 射线 412 行（10keV）数值列未审核未改动，仅按新 T0 保 time 重算 mjd。",
   "sub_tag": [
     "lgrb"
   ],
@@ -80,15 +84,20 @@
         "v": 0.487
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
   },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution},\n       journal = {Monthly Notices of the Royal Astronomical Society},\n       year = {2024},\n       volume = {533},\n       pages = {4023},\n       doi = {10.1093/mnras/stae1484},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D/abstract},\n}",
       "name": "Dainotti+2024",
-      "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution",
+      "url": "https://doi.org/10.1093/mnras/stae1484"
     },
     {
       "bibtex": "@ARTICLE{2019arXiv191209810M,\n       author = {P. Y. Minaev and A. S. Pozanenko},\n       title = {The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method},\n       journal = {arXiv e-prints},\n       year = {2020},\n       doi = {10.1093/mnras/stz3611},\n       eprint = {1912.09810},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract},\n}",
@@ -110,10 +119,31 @@
       "source": "bot",
       "title": "New results on the gamma-ray burst variability-luminosity relation",
       "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
+    },
+    {
+      "name": "Perley+2009",
+      "url": "https://doi.org/10.1088/0004-6256/138/6/1690",
+      "title": "The Host Galaxies of Swift Dark Gamma-ray Bursts: Observational Constraints on Highly Obscured and Very High Redshift GRBs",
+      "bibtex": "@ARTICLE{2009AJ....138.1690P,\n       author = {D. A. Perley and S. B. Cenko and J. S. Bloom and H.-W. Chen and N. R. Butler and D. Kocevski and J. X. Prochaska and M. Brodwin and K. Glazebrook and M. M. Kasliwal and S. R. Kulkarni and S. Lopez and E. O. Ofek and M. Pettini and A. M. Soderberg and D. Starr},\n       title = {The Host Galaxies of Swift Dark Gamma-ray Bursts: Observational Constraints on Highly Obscured and Very High Redshift GRBs},\n       journal = {The Astronomical Journal},\n       year = {2009},\n       volume = {138},\n       pages = {1690},\n       doi = {10.1088/0004-6256/138/6/1690},\n       eprint = {0905.0001},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2009AJ....138.1690P/abstract},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Chandra+2012",
+      "url": "https://doi.org/10.1088/0004-637X/746/2/156",
+      "title": "A Radio-selected Sample of Gamma-Ray Burst Afterglows",
+      "bibtex": "@ARTICLE{2012ApJ...746..156C,\n       author = {P. Chandra and D. A. Frail},\n       title = {A Radio-selected Sample of Gamma-Ray Burst Afterglows},\n       journal = {The Astrophysical Journal},\n       year = {2012},\n       volume = {746},\n       pages = {156},\n       doi = {10.1088/0004-637X/746/2/156},\n       eprint = {1110.4124},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2012ApJ...746..156C/abstract},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Vielfaure+2021",
+      "url": "https://doi.org/10.1051/0004-6361/202140355",
+      "title": "Gamma-ray bursts as probes of high-redshift Lyman-α emitters and radiative transfer models",
+      "bibtex": "@ARTICLE{2021A&A...653A..83V,\n       author = {J.-B. Vielfaure and S. D. Vergani and M. Gronke and J. Japelj and J. T. Palmerio and J. P. U. Fynbo and D. B. Malesani and B. Milvang-Jensen and R. Salvaterra and N. R. Tanvir},\n       title = {Gamma-ray bursts as probes of high-redshift Lyman-alpha emitters and radiative transfer models},\n       journal = {Astronomy & Astrophysics},\n       year = {2021},\n       volume = {653},\n       pages = {A83},\n       doi = {10.1051/0004-6361/202140355},\n       eprint = {2105.09314},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2021A%26A...653A..83V/abstract},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
-    "comment": "Perley+2013: Perley+2013 Tables 1–2 identified host; Redshift method as published: nonphotometric_in_VizieR; Table 1 says GRB or host. Host coordinates use the RAH/DEH columns, not the afterglow RAJ2000/DEJ2000 columns. Table 3 magnitudes are uncorrected for foreground Galactic extinction; measurement errors are 1 sigma. Figure 3 describes the upper limits as 2 sigma.\nMerged-field decision: host coordinates taken from Perley+2013 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Perley+2013 according to the recency/method priority rule.",
+    "comment": "Perley+2013: Perley+2013 Tables 1–2 identified host; Redshift method as published: nonphotometric_in_VizieR; Table 1 says GRB or host. Host coordinates use the RAH/DEH columns, not the afterglow RAJ2000/DEJ2000 columns. Table 3 magnitudes are uncorrected for foreground Galactic extinction; measurement errors are 1 sigma. Figure 3 describes the upper limits as 2 sigma.\nMerged-field decision: host coordinates taken from Perley+2013 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Perley+2013 according to the recency/method priority rule.\nVielfaure+2021（A&A 653, A83；VoR 被 DataDome 阻断，数值取自 arXiv:2105.09314 LaTeX 附录表并逐值核对，audit/unverified.tsv 登记）：log(M*/M☉)=9.55；EW(Lyα)=31.0 Å（静止系）、F(Lyα)=16.80×10⁻¹⁷ erg s⁻¹ cm⁻²、L(Lyα)=5.39×10⁴² erg s⁻¹（宿主谱 Keck/LRIS；论文 §2 声明 Lyα 流量已作银消与狭缝损失改正）。",
     "dec": 46.53304722222222,
     "photometry": [
       {
