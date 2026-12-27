@@ -1,20 +1,22 @@
 {
   "transient_id": "sb25072103",
-  "alias": [],
+  "alias": [
+    "SVOM J195836+32283"
+  ],
   "ra": 299.6512,
   "dec": 32.4738,
-  "T0": "2025-07-22T04:09:09Z",
-  "T0_ref": null,
+  "T0": "2025-07-21T08:43:10Z",
+  "T0_ref": "GCN 41131（SVOM 团队触发通告：\"The SVOM alert sb25072103 (08:43:10 UTC)\"，触发仪器 SVOM/ECLAIRs ①级；通告只给整秒、仓内无 SVOM 触发仪器目录快照、未寻得亚秒官方值→整秒原值照录）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "SVOM/ECLAIRs",
   "redshift": null,
   "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 0.5,
+  "pos_ref": "GCN 41131",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "否证与处置（§3.7）：GCN 41146（Götz & Maggi，SVOM/MXT 团队）官方否证——对含 2025-07-22T11:26:07 UT 起 ToO（net 7 ks）在内的全部 MXT 数据重分析后，认定 GCN 41131 通告的暂现源 SVOM J195836+32283 「is in reality an artifact due to single reflection photons induced by the bright X-ray source Cyg X-1, which lies at 2.7 degrees from the source position, outside the MXT field of view」（Cyg X-1 单反射光子伪源）。佐证：GCN 41144 二次 VT 观测 22.2±0.3 mag 与首测 22.2±0.4 无变化，原文自认「it is likely that this object is the extended source」（延展定源天体；GCN 41138 存档 UKIDSS J/H/K 已见该源、GCN 41143 i′/z′ 亦呈延展形态）；Swift/XRT 无探测（GCN 41139）。文献侧无任何研究论文（见检索段）。按 §3.7 报维护者删除（建议 reason_code=retracted，evidence 引 GCN 41146 原文；同型先例 GRB070510/GRB060209），删源三处（文件 git rm、库侧 DELETE、audit/denied.tsv 登记）由维护者执行，审核员不自行删文件；tag/sub_tag 留空（非 GRB 且无受控类目可指）。||T0：bot 原值 2025-07-22T04:09:09Z（MJD 60878.1730208）系 GCN 41138 中 WINTER Hs 波段观测起点（「2025-07-22T04:09:09 in the Hs band」），bot ETL 错取后续观测锚当触发（t0_basis=meta_trigger 不可信，Issue #68 家族）；现取触发仪器 SVOM/ECLAIRs 官方通告 GCN 41131 原值 2025-07-21T08:43:10Z（「The SVOM alert sb25072103 (08:43:10 UTC)」，①级；通告只给整秒、仓内无 SVOM 目录快照、未寻得亚秒官方值→整秒照录；δ = T0_new − T0_old = −69959 s（实算 2025-07-21T08:43:10Z − 2025-07-22T04:09:09Z = −19h25m59s）。旁证：GCN 41139 观测窗起点 14:24:46 UT 自称 106.9 ks post-trigger（反算 T0=08:43:06，0.1 ks 舍入内一致）；GCN 41144 「from 26.7 hours 30.6 hours after trigger」（实算 26.674/30.592 h，0.1 h 舍入内一致）；GCN 41138 「~19 hours after the SVOM trigger」（实算 18.886 h）；GCN 41143 「approximately 41 hours」与其显式起点 23:43:39 UT 反算 39.008 h 不符（原文措辞矛盾，照录、行时间锚取显式 UT 时刻）；alert 名 sb25072103 日期段 250721 与触发日一致。||定位：ra/dec 不改＝SVOM/VT 光学源位 RA 19h58m36.29s Dec +32°28′25.7″（GCN 41131，bot 原值即此位）；pos_error 0.5″（原文「with an error of 0.5 arc sec」）、pos_ref=GCN 41131（原 null）；来源未标注置信水平→pos_error_confidence 留空。层级备查：MXT X 射线位 19h58m36s +32°28′20″（90% c.l. 30″，其中统计 18″，GCN 41131）→ VT 光学位 0.5″（§3.1 最高优先级，现值）；Swift/XRT 在 MXT 位 25″ 半径 0 counts（GCN 41139），无精化位。||alias：「SVOM J195836+32283」← GCN 41131 原文用名（「we propose to classify this source as a new galactic transient, SVOM J195836+32283」）；id sb25072103 即 GCN subject/eventId 的 SVOM alert 名，不另列。||lc 修订：bot 5 行全部锚定于错误 T0，且 UVOT 行把窗口中点舍入到 14:33:00（真实中点 14:32:49）、LT 4 行把曝光起点 23:43:39 当中点（行内 time 与 mjd 彼此自洽但锚点语义错）。现按 §3.2/§3.8 全表重锚并补 4 行：WINTER J（起 03:36:20 UT，15×120 s，中点=起点+900 s）、WINTER Hs（起 04:09:09 UT，30×60 s，中点=起点+900 s）新增自 GCN 41138；SVOM/VT VT-R 2 行（band 用 filters.json 既有键 VT-R＝7750 Å/SVOM/VT，先例 GRB250706B，telescope=SVOM/VT、mag_system=AB 推定）新增自 GCN 41131（窗 2025-07-21T11:11:09–11:42:49，中点 11:26:59、time=9829 s、time_err=半宽 950 s，VT_R 22.2±0.4）与 GCN 41144（窗 2025-07-22T11:23:37–15:18:41，中点 13:21:09、time=103079 s、time_err=半宽 7052 s，22.2±0.3；原文 VT_B/VT_R 双通道同测未写明该值通道归属，按与首测 VT_R 对比推定 VT_R，备案见 PR 待决②）；UVOT u 行 time=窗口中点 14:32:49、time_err=半宽 483 s（窗口 14:24:46–14:40:52，UVOT 曝光 950 s 未给起止）；LT 4 行 time=名义总窗口中点 2025-07-23T00:13:39、time_err=1800 s（6×150 s×4=3600 s，原文未给逐滤波时刻与间隔，约定口径）；mjd=T0+time 全表重算 7 位小数；X 射线行 0 行。||Gext_corr：UVOT 行 GCN 41139 全文无银消改正声明→n；LT 4 行原文明示「calibrated to Pan-STARRS and not corrected for Galactic extinction」→n；WINTER 2 行 GCN 41138 全文无改正声明→n；SVOM/VT 行1 GCN 41131 原文明示「The VT magnitude is not corrected for the Galactic extinction」→n、行2 GCN 41144 全文无改正声明→n。||测光检索（2026-12-28）：① 仓内 gcn/archive 46,198 篇全文按 'sb25072103'（命中 5 篇）/'J195836'（命中 6 篇）/'4U 1954'（命中 1 篇）多路检索，命中集合={41131,41138,41139,41143,41144,41146}（41131 触发+判非 GRB、41138 WINTER、41139 Swift、41143 LT、41144 二次 VT、41146 官方否证）；② external/rssgrbag（140 行/74 源）0 命中、grbsn_webtool（63 事件档）0 命中、swift_bat/swift_grb/swiftgrbba/uvot_grb/swift_xrt_live/heasarc_grbcat/mpe_greiner/fermi_gbm/konus_wind/fermi_lat 十个目录快照按触发号 '25072103' 逐目录 0 命中（仓内无 SVOM 触发仪器目录快照）；③ SciX API（q=\"SVOM J195836+32283\" 命中 8、q=\"sb25072103\" 命中 5、q=\"J195836\" 命中 8）＝上述 6 篇 GCN＋ATel 17297（发现通告，内容同 41131）＋ATel 17305（否证通告，内容同 41146），无研究论文、无 2026 年后续通告（archive 快照止于 GCN 46319/2026-11-18，SciX 索引覆盖至检索日）；④ GCN 站在线页 gcn.nasa.gov/circulars/{41131,41138,41139,41143,41144,41146} 已逐篇实际访问，与仓内存档一致（api.gcn.nasa.gov 本机 DNS 不解析，无法走 API 全文比对）；⑤ TNS API POST /api/get/search 实测 HTTP 403（无凭据；本源无 AT/SN 命名，义务性记录）。结论：无独立研究文献、无遗漏测光入口；本 PR 补 4 行（WINTER J/Hs＋SVOM/VT VT-R 2 行〔filters.json 既有键〕）＋重锚原 5 行；GCN 41144 通道归属推定备案见待决②。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
@@ -22,7 +24,12 @@
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
   },
   "articles": [],
   "host_galaxy": null
