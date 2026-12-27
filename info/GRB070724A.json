@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB070724A",
-  "alias": [],
-  "ra": 27.816667,
-  "dec": -18.616667,
-  "T0": "2007-07-24T10:53:50Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 070724",
+    "GRB 070724A",
+    "BAT 285948"
+  ],
+  "ra": 27.808629,
+  "dec": -18.594258,
+  "T0": "2007-07-24T10:53:50.211640Z",
+  "T0_ref": "GCN 6654（Swift/BAT trigger 285948：2007-07-24T10:53:50 UT）；亚秒按 §3.2「只差亚秒以触发仪器给出的亚秒值为准」直接改进 T0：external/swift_bat 目录 trigger_time=2007-07-24T10:53:50.211640Z（external/swift_grb 目录同值互证）；不写 T0_offset",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,11 +16,11 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 4.7,
-  "pos_ref": "GCN 6654",
-  "redshift_type": null,
-  "redshift_ref": "GCN 6665",
-  "comment": null,
+  "pos_error": 0.15,
+  "pos_ref": "Berger+2009, ApJ 704, 877 (DOI 10.1088/0004-637X/704/1/877)",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Kocevski+2010, MNRAS 404, 963（DOI 10.1111/j.1365-2966.2010.16327.x）；初报 GCN 6665（GMOS-S [OII]/Hβ/[OIII] 发射线 z=0.457），GCN 6666 VLT 确认",
+  "comment": "审核 2026-12-27，Rusty-Harpoon@Zcode(A)，PR #2336。定位：原值 ra=27.816667, dec=-18.616667 与 external/mpe_greiner 快照坐标（01h51m16s, -18°37′，GCN 6654 BAT onboard 位 3′ 口径的截断转写）全同，而 pos_error=4.7″/pos_ref=GCN 6654 实为该通告 XRT initial 位（27.8077,-18.5951，radius 90%）口径——坐标与误差原不一致；现按 §3.1 优先级①升级为 Berger+2009 VoR §3.1 光学对应体天体测量位 RA(J2000)=01h51m14.071, Dec(J2000)=-18°35′39.33″（27.808629,-18.594258；Gemini-N GMOS i 图像对 USNO-B 天体测量归算，13 星 rms 0.15″，来源未标注置信水平故 pos_error_confidence 留空）；备查：NIRI NIR 位 01:51:14.066,-18:35:39.34（27.808608,-18.594261，总 rms 0.18″）；XRT enhanced 27.80815,-18.59448（2.2″, 90%, GCN 6659）；XRT initial 27.8077,-18.5951（4.7″, 90%, GCN 6654）。T0=2007-07-24T10:53:50.211640Z 为本源 Swift/BAT 触发时刻（trigger 285948，GCN 6654 整秒 10:53:50 UT）；亚秒按 §3.2「只差亚秒以触发仪器给出的亚秒值为准」直接改进 T0：external/swift_bat 目录 trigger_time=2007-07-24T10:53:50.211640Z（external/swift_grb 目录同值互证），不写 T0_offset（δ=+0.211640 s）；bot ETL 时标家族排查：同日另一事件 GRB 070724B（Swift target 20055，23:25:09 UT，SuperAGILE）触发时刻无时差吻合，swift_bat 与 swift_grb 两目录亚秒同值、非目录算法差家族（非 2FLGC+3 s/Fermi 闰秒/别名日分数模式）。红移：0.457（GCN 6665 初报 GMOS-S [OII]/Hβ/[OIII] 发射线、GCN 6666 VLT 确认、Kocevski+2010 VoR 同值），redshift_type 补 spec-host；备查 Berger+2009 VoR §2 记 z=0.4571，库值 0.457 与宿主 Fong+2022（0.457±0.0007）一致故不改。sub_tag=sgrb：external/swift_bat 目录 t90=0.432±0.086 s（15-350 keV，按目录 t90 判 sgrb）；GCN 6656 T90=0.4±0.04 s；Minaev+2020 归为 Type I（external/minaev2020 grb_type=I）。alias：GRB 070724（GCN 6654 subject/正文原文用名）；GRB 070724A（GCN 6673 原文用名）；BAT 285948（external/swift_bat name_alt 官方目录名）。lc 逐行核对（89 行，其中 X 射线 10keV 25 行未动、仅随 T0 平移 mjd）：UVOT 9 行与 GCN 6660 表逐值一致，补窗口半宽 time_err、reference 改指 GCN 6660、UVOT=Vega 惯例推定留证；GCN 6664 六行（P60/GMOS/NIRI）时列证明为中点口径（NIRI 两历元 dt 与 Berger+2009 VoR mid 吻合），bot 的 dt+半曝重复偏移已全改并补 Exp/2 半宽，P60 行 SEDM 错挂改 P60/P60、USNO-B 定标未声明系统置空，GMOS i′>24.5 与 NIRI Ks>20.0 两历元经 §3.4 判为 Berger+2009 VoR 同曝光初报（VoR 定稿 i=23.79±0.07、Ks=19.59±0.16/19.64±0.17）置 discard=y，J>22.0/H>21.0 为该两波段唯一发表限值保留；Berger+2009 VoR Table 1 四行 time 按 Δt=中点历元改正（bot 曾 +半曝：8301.6→8121.6、8560.8→8380.8、10645.2→10195.2、13755.6→13305.6），g/i mag_system 改 AB（VoR 原文 optical=AB/NIR=Vega），两行 mag_system 变更后派生消光缓存已清空；Kocevski+2010 Table 1 全 45 行与 lc 一一对应（机读对账：原表 45=入库 45+并入 0+不入库 0），time 按 Day=起点（正文 NOT 04:18/VLT 09:08/Keck 13:40/ANDICAM 08:14 UT 互证）+Exp/2 精算并补 time_err，4 处实质时标修正（R 25.1 行 1565279→1565329.2、g′ 23.32 行 1565189→1565194.2、g′ 25.7 行 1567621→1567801.08、ANDICAM I 21.33 行 1807920→1809000（漏加半曝）），其余 ≤1 s 截断差一并精算，VLT i 行表列 Exp=119 s 与正文 600 s/GCN 6666 10 min 矛盾按正文改正（80160.9→80401.44），两行 Keck coadd（R 27.40/g′ 26.25）按仓内先例 time=Day+总积分/2 并注明窗跨。检索留证（2026-12-27）：仓内 gcn/archive 命中 12 篇 GRB 070724/A 并逐篇读文（6654/6656/6658/6659/6660/6661/6662/6664/6665/6666/6667/6673；070724B 系 SuperAGILE 另一事件不属本源），其中含本源测光值 3 篇（6660/6664/6667）；external/rssgrbag lightcurve 0 行、external/grbsn_webtool 无本源事件；GCN 6667 VLA 8.46GHz 四射电源（25.4 h）系误差盒内未证认场源、非对应体测光不入库；SciX 检索 \"GRB 070724A\" 命中 6 篇：Berger+2009/Kocevski+2010（已审）、GCN Report 74.2（Final Swift observations，gcn.gsfc.nasa.gov 四种 URL 404 未取到，其 Swift 值已被 GCN 6654/6656/6659/6660 覆盖）、GCN 6673（D'Avanzo 2007 further VLT observations，仓内 archive 已读、无新增测光）、Noriega+2024 两篇会议摘要（统计类无测光）；另 D'Avanzo+2009（A&A 498,711）系经 SciX bibcode 直查 2009A&A...498..711D 与 arXiv:0901.4038 摘要核实仅含 051227/061006/071227、不属上述 6 命中，排除；新增 Fong+2016 VLA 6.0GHz 3σ 上限 <19.1 μJy 1 行（线索卡 audit/leads/GRB070724A.md #1148 数值经 VoR PDF 逐字核对一致，卡随本 PR 删除），本 PR 行数 89→90（新增 1、删除 0）。Kocevski+2010 VoR 未通读（OUP 整站 Cloudflare 403：article-pdf/DOI-lookup/abstract 三入口 2026-12-27 实测；CDS-VizieR 无 J/MNRAS/404/963），按 §3.3 三方交叉（arXiv v1 排版源 Table 1 全 45 行逐值＋SciX 题录 bibcode 2010MNRAS.404..963K＋OUP 403 记录）处理并登记 audit/unverified.tsv；Berger+2009/Fong+2016 均取 IOP VoR PDF 通读（iopscience.iop.org 实取）。articles[]：保留 bot 登记 4 篇，新增 Fong+2016（新增 VLA 行来源）与 Fong+2022（host_galaxy 实际来源，bot 导入时未登记）。X 射线时间轴：T0 平移 δ=+0.211640 s，25 行 10keV 行只动 mjd（=T0+time，恰 7 位小数）、time/其余列/source 恒不动，行数行序不变；check_t0_timebase 认领态平凡通过，另以工作区逐行断言 |mjd−(T0+time)|≤1 s 补证。银消口径备查：GCN 6660 原文 No correction has been done（E(B-V)=0.01，Schlegel+1998）→UVOT 行 n；Berger+2009/Kocevski+2010/GCN 6664 全文无银消改正声明→n；射电行不适用→n；既有行 Gext_corr=n 逐行复核维持。",
   "sub_tag": [
     "sgrb"
   ],
@@ -57,7 +61,12 @@
         "v": 0.2964996568291009
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
   },
   "articles": [
     {
@@ -87,6 +96,20 @@
       "source": "bot",
       "title": "The Ep,i - Eiso correlation: type I gamma-ray bursts and the new classification method",
       "url": "https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract"
+    },
+    {
+      "name": "Fong+2016",
+      "url": "https://doi.org/10.3847/0004-637X/831/2/141",
+      "title": "Radio Constraints on Long-Lived Magnetar Remnants in Short Gamma-Ray Bursts",
+      "bibtex": "@ARTICLE{2016ApJ...831..141F,\n       author = {{Fong}, W. and {Metzger}, B.~D. and {Berger}, E. and {{\\\"O}zel}, F.},\n        title = \"{Radio Constraints on Long-Lived Magnetar Remnants in Short Gamma-Ray Bursts}\",\n      journal = {\\apj},\n         year = 2016,\n        month = nov,\n       volume = {831},\n       number = {2},\n       pages = {141},\n          doi = {10.3847/0004-637X/831/2/141},\narchivePrefix = {arXiv},\n       eprint = {1607.00416},\n primaryClass = {astro-ph.HE},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Fong+2022",
+      "url": "https://doi.org/10.3847/1538-4357/ac91d0",
+      "title": "Short GRB Host Galaxies. I. Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets",
+      "bibtex": "@ARTICLE{2022ApJ...940...56F,\n       author = {{Fong}, W. and {Nugent}, A.~E. and {Dong}, Y. and {Berger}, E. and {Paterson}, K. and others},\n        title = \"{Short GRB Host Galaxies. I. Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets}\",\n      journal = {\\apj},\n         year = 2022,\n        month = jun,\n       volume = {940},\n       pages = {56},\n          doi = {10.3847/1538-4357/ac91d0},\narchivePrefix = {arXiv},\n       eprint = {2206.01763},\n primaryClass = {astro-ph.HE},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
