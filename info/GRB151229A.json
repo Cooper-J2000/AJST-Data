@@ -1,26 +1,58 @@
 {
   "transient_id": "GRB151229A",
-  "alias": [],
-  "ra": 329.363,
-  "dec": -20.732,
-  "T0": "2015-12-29T06:50:27Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 151229A",
+    "BAT 668689",
+    "GRB 151229AS",
+    "bn151229285"
+  ],
+  "ra": 329.36981,
+  "dec": -20.73203,
+  "T0": "2015-12-29T06:50:27.963280Z",
+  "T0_ref": "external/swift_bat trigger_time=2015-12-29T06:50:27.963280Z（Swift/BAT trigger 668689 官方触发目录亚秒值，2026-12-06 维护者裁定 d8da5ea6 口径：GCN 18745 只给整秒 06:50:27 UT 而目录给亚秒→直接取目录值）；external/fermi_gbm（trigger 473064631）trigger_time=2015-12-29T06:50:27.954Z 互证（差 9.3 ms<60 ms）；external/swiftgrbba 快照 06:50:27.000 同整秒一致",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 1.4,
+  "redshift": 0.63,
   "tag": [
     "grb"
   ],
   "pos_error": 1.8,
-  "pos_ref": "GCN 18750",
-  "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_ref": "GCN 18750（Enhanced Swift-XRT position：RA,Dec=329.36981,-20.73203，1.8″ 半径 90% confidence，XRT-UVOT 对齐 + USNO-B1 天测修正；Goad+2007/Evans+2009 方法）",
+  "redshift_type": "phot",
+  "redshift_ref": "Fong+2022（ApJ 940, 56, doi:10.3847/1538-4357/ac91d0）Table 2 宿主光度红移 z=0.63（+0.49/−0.35，68% 置信，Prospector/Nugent+2022 方法）；Nugent+2022（doi:10.3847/1538-4357/ac91d1）Table 2 同源行 0.63（+0.47/−0.34）一致；旧值 1.4（catalog:mpe_greiner，z_flag=phh；O'Connor+2022 Prospector 1.4±0.2，默认先验 z_phot=0−3，151229A 无 UV 探测故适用 0−3）留 comment 备查",
+  "comment": "审核 2026-12-27，Rusty-Harpoon@Zcode(A)，PR #2356。身份：GRB151229A＝Swift/BAT trigger 668689（GCN 18745：At 06:50:27 UT the Swift Burst Alert Telescope (BAT) triggered and located GRB 151229A，副题即 short burst）；Fermi/GBM 亦触发（GCN 18756：trigger 473064631 / 151229285，06:50:27.95 UT，GBM 位与 Swift 一致）。同日另有 GRB151229B＝极亮长暴（Konus-Wind GCN 18854、IPN GCN 18852），坐标与数据均与本源无关，检索勿混；SciX 题录 2015GCN.18755 标题为 GRB 151229A: Fermi GBM observation 系勘误前旧标题（本地 archive 18755.json 原文＝GRB 151228B，文末 GCN OPS NOTE(29dec15)：per author's request Subject-line 29A 改 28B），不属本源。bot ETL 时标家族逐项排查：T0 整秒值与 trigger 668689 一致、与 swift_bat 目录亚秒值仅差亚秒，无 +NNN 秒/别名日分数/观测窗口当触发等错配模式。||定位：原 ra=329.363, dec=-20.732 为 GCN 18751 BAT ground 位（1.0′ 半径 90% containment），而原 pos_error=1.8″、pos_ref=GCN 18750 实为 XRT enhanced 位误差——坐标与误差口径原不一致；现按 §3.1 优先级②改坐标为 GCN 18750 enhanced Swift-XRT 位 RA,Dec=329.36981,-20.73203（XRT-UVOT 对齐 + USNO-B1 天测修正，1.8″ 半径 90% confidence），pos_error_confidence=90；旧值 329.363/-20.732（BAT ground）留此备查。未升级①级光学/NIR 对应体：Fong+2022（ApJ 940, 56, doi:10.3847/1538-4357/ac91d0）Table 2 宿主候选 RA(J2000)=21:57:28.701, Dec(J2000)=-20:43:54.80（全样本 1σ 绝对天测 σ_abs≈0.1–0.3″，Gaia DR2/PS1/SDSS/2MASS 定标），Pcc=0.040、关联等级 Silver（0.02<Pcc≤0.10，moderately robust）——按 GRB070429B（PR #2199）先例仅 Gold 关联才导入定位与 host_galaxy，Silver 只留 comment 备查；本源无光学/NIR 对应体探测（Fong+2022 Table 4 Afterglow=X，UVOT/MITSuME 全为上限）；宿主其他参数备查：i=24.924±0.134（AB，表注未做银消改正）、X 射线位—宿主偏移 1.18″±0.88″（=8.16±6.05 kpc @z=0.63 假设，Fong+2022 Table 4）。||T0：原 2015-12-29T06:50:27Z（GCN 18745 通告整秒口径）即 Swift/BAT trigger 668689 触发时刻；亚秒按 §3.2 默认动作直接取触发仪器官方目录值：external/swift_bat trigger_time=2015-12-29T06:50:27.963280Z（2026-12-06 维护者裁定 d8da5ea6 口径：GCN 只给整秒而目录给亚秒→直接取目录值），external/fermi_gbm（trigger 473064631）trigger_time=2015-12-29T06:50:27.954Z 互证（两设备各自触发时刻差 9.3 ms<60 ms；多仪器触发且互不矛盾、本源以 Swift/BAT 为触发仪器→取 BAT 值），external/swiftgrbba 快照 06:50:27.000 同整秒一致；T0 改 2015-12-29T06:50:27.963280Z（δ=+0.96328 s）。T0_offset 无 >1 s 证据（null）。lc 行级时间轴（§3.8 二选一按 time 历元判定，scripts/build_lc.py 逐行断言）：全表 88 行 time 均为相对 BAT 触发的 T−T0（X 射线 72 行＝UKSSDC Burst Analyser 本以 BAT 触发为纪元；UVOT/MITSuME 16 行原文给 T_start/T_stop/T0+[sec]/MID-UT 亦相对触发）→「保 time、重算 mjd := T0+time」全表重算（7 位小数统一）；X 射线 10keV 72 行同样只动 mjd 一列、source 恒空、其余列不动；行数 88→88、行序不变。||红移：原 1.4（catalog:mpe_greiner，z_flag=phh＝宿主光度红移）→ 按 VoR 优先与更高优先级来源改 Fong+2022 Table 2 宿主光度红移 z=0.63（+0.49/−0.35，68% 置信，Prospector/Nugent+2022 方法），redshift_type=phot；Nugent+2022（ApJ 940, 57, doi:10.3847/1538-4357/ac91d1）Table 2 同源行 0.63（+0.47/−0.34）一致（fit type P＝纯测光拟合）；O'Connor+2022（MNRAS 515, 4890, doi:10.1093/mnras/stac1982）Prospector 拟合 1.4±0.2（默认先验 z_phot=0−3、原文仅对 Swift 探得 UV afterglow 的 sGRB 110402A/140129B 收窄 z_phot=0−1.5；151229A 无 UV 探测故适用默认 0−3，与 Greiner 目录 1.4 一致；Nugent+2022 正文转述其为 0≤z≤1.5，与 O'Connor v2 原文不一致），Fong+2022 明言含 151229A 在内五个源的 photoz 与文献不同（归因他作截断红移先验、数据集不全、宿主关联错误）→ 取 Fong+2022/Nugent+2022 值，1.4 备查；红移证据上限：Keck/LRIS 3×1200 s 谱 Lines Identified=None（Fong+2022 Table 3），无 spec-z。宿主仅 Silver 关联（候选）→ host_galaxy 不建（§3.10），宿主候选光度（i 波段）不属瞬变测光、不入 lc。||sub_tag=sgrb：external/swift_bat 目录 t90=1.44±0.45 s（15-350 keV，按目录 t90 判 sgrb）；GCN 18751 refined T90=1.78±0.44 s（15-350 keV）；GCN 18760 BAT 迟延 25-50→100-300 keV =-47.6±31 ms、15-25→50-100 keV=+12±24 ms，与零一致判 short burst category（no evidence for extended emission）；Fong+2022 分类表 SGRB（T90=1.44 s）；备查：external/fermi_gbm t90=3.456±1.03 s（50-300 keV）。||alias 四项出处：GRB 151229A＝GCN 18745 subject 原文用名（external/swift_bat name 同形）；BAT 668689＝external/swift_bat name_alt（官方触发目录名；GCN 18745/18751 原文 trigger=668689）；GRB 151229AS＝external/mpe_greiner name_alt（MPE Greiner 目录用名）；bn151229285＝external/fermi_gbm name_alt（GBM 官方触发名；GCN 18756 原文 trigger 473064631 / 151229285）。alias 均存裸名、证据串留本 comment。||lc 逐行核对（原 88 行→88 行：修改 16 行非 X 射线 + 72 行 X 射线仅 mjd 平移 δ；新增 0、删除 0）：① GCN 18745 UVOT White FC 行（time=90 s、上限 19.6）：原文 finding chart 150 s 起于 T+90 s、初版典型 3σ 上限≈19.6、原文 No correction has been made for the expected extinction E(B-V)=0.03→Gext_corr=n、未声明星等系统；与 GCN 18753 white_FC 行为同一次 FC 曝光的早期通告版→按 §3.4 置 discard=y 留证，默认有效行＝GCN 18753 white_FC（窗口 90–240 s、上限 20.0、time=165 中点）；本行 time=90 保留原文曝光起点口径、未按中点改写；GCN 18745 另给的 8′×8′ onboard 源表区典型 18 mag 完整度属宽视场/典型深度极限，按 2026-12-20 维护者裁定不入 lc。② GCN 18753 UVOT 九行：原文表给 T_start/T_stop/Exp/3σ 上限（white_FC 90–240/147/>20.0；u_FC 302–552/246/>19.3；white 90–5493/378/>20.5；v 632–5904/413/>18.8；b 558–5288/236/>19.5；u 302–6513/653/>19.8；w1 681–6314/413/>19.7；m2 4474–6108/393/>19.9；w2 4064–5699/393/>20.0）→ time=窗口中点、time_err=半窗（§3.8 coadd 行中点/半宽口径，真实曝光中点不可恢复）；其中 white/u/w1/w2 四行 bot 旧值 2791.0/3407.0/3497.0/4881.0 偏 0.5 s（起点+跨度/2 实算 2791.5/3407.5/3497.5/4881.5）已改；原文 magnitudes not corrected for the Galactic extinction E(B-V)=0.03→Gext_corr=n；mag_system=Vega（原文声明采用 UVOT photometric system，Breeveld et al. 2011, AIP Conf. Proc. 1358, 373，UVOT 定标为 Vega 系统）。③ MITSuME 六行（GCN 18765 Akeno g'/Rc/Ic 上限 19.5/19.4/18.6、GCN 18761 Okayama 18.7/18.7/18.2）：数值与上限逐格核对一致；time=原文 MID-UT 列口径（Akeno 09:20:52 UT＝T0+9025 s、Okayama 09:39:59 UT＝T0+10172 s＝其 T0+[day]=0.11774 d）；time_err=半曝（2700/2940→1350/1470 s）；原文 MID-UT 与观测起点+半曝不自洽（Akeno 起点 08:56:00=T0+7533 s+1350 s=09:18:30≠09:20:52 差 142 s；Okayama 起点 09:07:26+1470 s=09:31:56≠09:39:59 差 483 s）——按原文 MID-UT 列取中点、矛盾如实记录、不臆造净积分；GSC2.3 定标、原文未声明星等系统（mag_system 留空）；无银消改正声明→Gext_corr=n。④ X 射线 72 行（UKSSDC Swift Burst Analyser，band=10keV）：不改不删不新增不参与去重，仅随 T0 平移重算 mjd（其余列与 source 恒不动）。||测光检索留证（2026-12-27/28，Rusty-Harpoon@Zcode(A)）：（a）仓内 gcn/archive 全文检索 regex 151229（subject+eventId+body）46,198 篇命中 14 篇（18745/18750/18751/18753/18756/18757/18760/18761/18765/18786/18803/18824/18852/18854）；本源相关 9 篇（18745/18750/18751/18753/18756/18757/18760/18761/18765）全部逐篇通读，除已入库的 UVOT 9+1 行、MITSuME 6 行与 X 射线 BA 行外无其他瞬变测光/上限；其余 5 篇与本源无关：GRB151229B（18852/18854，subject/eventId/body 命中）＋LIGO/Virgo G211117 独立巡天暂源（18786/18803/18824，仅 body 内 20151229 观测日期命中）；18755.json 不在命中之列（已勘误为 GRB 151228B、全文不含「151229」字符串）。（b）external/rssgrbag 140 行 0 命中；grbsn_webtool 63 事件 0 命中；external/swift_bat、fermi_gbm、swiftgrbba、swift_grb、uvot_grb、heasarc_grbcat、konus_wind、fermi_lat、mpe_greiner 逐目录对表：只提供身份/T0/目录参数，无新测光。（c）SciX API（api.scixplorer.org，2026-12-28）：q=full:\"151229A\" 命中 19 条＝10 GCN + 9 研究文章（Fong+2022 ApJ 940,56、Nugent+2022 ApJ 940,57、O'Connor+2022 MNRAS 515,4890、Jain?+2024 ApJ 974,114、Zhao?+2019 ApJ 883,97、Zhang?+2024 ApJ 972,190、Wang?+2024 MNRAS 533,743、A&A 701,A83 (2025)、arXiv:2502.14417 (2025)）；q=\"GRB 151229A\" 精确短语命中 10 条（全为 GCN）。Fong+2022/Nugent+2022 VoR 全文（IOP HTML，CC-BY）已实际取读；O'Connor+2022 VoR 出版社 403（DataDome）→按 arXiv:2204.09059 表 1 取被取代值备查并登记 audit/unverified.tsv；其余 6 篇按题录/摘要判读为 X 射线/GBM 统计或宿主性质研究、未见本源瞬变测光表（未逐篇通读）。结论：无新增测光可补，本 PR 新增 0 行（检索到的全部有锚点上限已在该表或已入库）。",
+  "sub_tag": [
+    "sgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
+  },
+  "articles": [
+    {
+      "name": "Fong+2022",
+      "url": "https://doi.org/10.3847/1538-4357/ac91d0",
+      "title": "Short GRB Host Galaxies. I. Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Nugent+2022",
+      "url": "https://doi.org/10.3847/1538-4357/ac91d1",
+      "title": "Short GRB Host Galaxies. II. A Legacy Sample of Redshifts, Stellar Population Properties, and Implications for Their Neutron Star Merger Origins",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "OConnor+2022",
+      "url": "https://doi.org/10.1093/mnras/stac1982",
+      "title": "A deep survey of short GRB host galaxies over z~0–2: implications for offsets, redshifts, and environments",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
