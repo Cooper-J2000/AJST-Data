@@ -1,27 +1,33 @@
 {
   "transient_id": "GRB100816A",
-  "alias": [],
-  "ra": 351.741667,
-  "dec": 26.566667,
-  "T0": "2010-08-16T00:37:50.940000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 100816A",
+    "BAT 431764",
+    "Swift 431764",
+    "GRB100816026",
+    "GRB 100816.026",
+    "bn100816026",
+    "303611872"
+  ],
+  "ra": 351.739833,
+  "dec": 26.578583,
+  "T0": "2010-08-16T00:37:51.355600Z",
+  "T0_ref": "external/swift_bat trigger 431764 trigger_time=2010-08-16T00:37:51.355600Z（Swift/BAT 目录亚秒值）；GCN 11102（BAT 00:37:51 UT 触发；XRT 00:39:14.2 UT 起测=触发后 82.8 s 自洽）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
-  "redshift": 0.8049,
+  "Trigger_Instrument": "Swift/BAT",
+  "redshift": 0.8048,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.6,
-  "pos_ref": "GCN 11110",
-  "redshift_type": null,
-  "redshift_ref": "GCN 11123",
-  "comment": null,
-  "sub_tag": [
-    "sgrb"
-  ],
+  "pos_error": 0.5,
+  "pos_ref": "GCN 11102（UVOT refined position, radius 90% confidence）；Roming+2017 表3 POS_REF=SGA 同值",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Krühler+2015（A&A 581, A125, DOI 10.1051/0004-6361/201425561）宿主发射线谱 VoR 表",
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-27；PR #2368）。T0：原 2010-08-16T00:37:50.940000Z（Fermi/GBM 触发，GCN 11124 / external/fermi_gbm bn100816026）→ 2010-08-16T00:37:51.355600Z（external/swift_bat 触发 431764 目录亚秒值；GCN 11102 记 BAT 于 00:37:51 UT 触发，且其内证 XRT 00:39:14.2 UT 起测=触发后 82.8 s 与 BAT 目录值自洽）。BAT/GBM 触发时刻差 0.4116 s（GBM 00:37:50.944、Konus-Wind 00:37:53.983 备查），多仪器触发矛盾取 Swift 口径（§3.2）；δ=T0_new−T0_old=+0.4156 s，全表 mjd 已按 T0+time 重算：52 行 10keV X 射线行保 time 重算 mjd（BA 本以 BAT 触发为纪元）、time/其余列未动、source 恒空，其余行按各自原出处锚点重算 time/mjd（来源绝对 UT 行 mjd 不动、time 重算）。定位：原 ra/dec=351.741667,26.566667 系 external/mpe_greiner 目录粗位（23h26m58s +26°34'，Error 3'），且原 pos_error=1.6\" 误配自 GCN 11110 → 改为 GCN 11102 UVOT refined position RA=23:26:57.56, Dec=+26:34:42.9（351.739833,26.578583，0.5\"，radius 90% confidence，来源明确给出置信水平）；Roming+2017 表 3 同位（POS_REF=SGA, 0.5\"）、GCN 11110 XRT enhanced（351.74010,+26.57887,1.6\",90%）、GCN 11104 TNG（351.739917,26.578528,±0.5\"）备查。redshift：原 0.8049（GCN 11123 宿主第二成分；GCN 11125 GTC 余辉吸收 preliminary）→ 0.8048（Krühler+2015 A&A 581 A125 宿主发射线谱 VoR 表）；GCN 11123 记系统分成 z=0.8034/0.8049 两成分、Gemini GMOS 余辉吸收 z=0.8035；CDS 机读值 0.8034 保留于 host_galaxy。sub_tag：原 [sgrb] → 留空待决（PR 待决①：分类文献冲突——Tsvetkova+2017 Konus 目录 Type II、Minaev+2020 Type II、Greiner+2024 allgrbs 表 L/S=L；Liang+2023 Short/Type I、Selsing+2019 表 1 注 f 'Short burst' 且附录 C.20 称 this short GRB、GCN 11113 BAT 组 'consistent with being a short hard burst'、GCN 11102 'possibly short burst'、Tunnicliffe+2012 'genuinely intermediate'；t90：BAT 目录 2.884±0.625 s、GBM 目录 2.045±0.229 s、Konus 目录 2.036±0.355 s、GCN 11111 T90=2.9±0.6 s）。alias 证据：GRB 100816A（GCN 11102/11103/11104/11105/11106/11108/11109/11111/11112/11115/11117/11120/11123/11124/11125/11126/11127 等原文用名）；BAT 431764（external/swift_bat name_alt）；Swift 431764（external/swift_grb name_alt）；GRB100816026/GRB 100816.026/bn100816026（external/fermi_gbm name_alt）；303611872（GCN 11124 原文 'trigger 303611872 / 100816026'；external/swift_grb name_alt）。测光检索留证（2026-12-28）：仓内 gcn/archive 全文 '100816' 命中 25 篇 = 本暴 GCN 22 篇（11102–11128 批次，逐篇通读）+ GCN 20053 转引本暴为例 + XRF 011211 两篇数字误命中；external/rssgrbag/lightcurve.jsonl '100816' 0 命中；external/grbsn_webtool/SourceData 无本源目录；external/uvot_grb 含本源（目录级参数，无测光）；SciX API 'GRB 100816A' 22 条 = GCN 19 篇 + GCN Report 300 + Tunnicliffe+2012 IAUS 279 415 + Pérez-Ramírez+2013 EAS 61 345；greiner2024/selsing2019 线索卡已逐值核对并入库（GROND 3σ AB 上限 7 行、X-shooter acquisition R=21.6 1 行；kruehler2015/jeong2024 卡为宿主性质/目录转引，无测光增量）。UVOT 全部行 mag_system=Vega 系 UVOT photometric system（Poole+2008，GCN 11115 原文明示）≈Vega 惯例推定（依据 Breeveld+2011/Poole+2008）。Roming+2017 NOC 库 79 行与 ApJS 228, 13 机读表 2026-12-28 1:1 对账全合；FILTER≠NORM_TO=U 且 SCALE_FACT≠1.0 的 49 行为 U 归一化伪星等，已按 noc-db 伪星等口径 discard=y（系统性问题在 PR 说明单独提出）。",
+  "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -87,7 +93,12 @@
         "v": 0.038
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
   },
   "articles": [
     {
@@ -124,6 +135,36 @@
       "source": "bot",
       "title": "Revisiting the Spectral-Energy Correlations of GRBs with {\\it Fermi} Data I: Model-wise Properties",
       "url": "https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Krühler+2015",
+      "url": "https://doi.org/10.1051/0004-6361/201425561",
+      "title": "GRB hosts through cosmic time. VLT/X-Shooter emission-line spectroscopy of 96 gamma-ray-burst-selected galaxies at 0.1 < z < 3.6",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Tunnicliffe+2012",
+      "url": "https://doi.org/10.1017/S1743921312013610",
+      "title": "GRB 100816A and the nature of intermediate duration gamma-ray bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND GRB sample: I. Overview and Statistics",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Selsing+2019",
+      "url": "https://doi.org/10.1051/0004-6361/201832835",
+      "title": "X-shooter spectroscopy of GRB afterglows: The XS-GRB legacy sample",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
