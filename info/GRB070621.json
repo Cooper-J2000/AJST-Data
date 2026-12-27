@@ -1,29 +1,84 @@
 {
   "transient_id": "GRB070621",
-  "alias": [],
-  "ra": 323.806,
-  "dec": -24.809,
-  "T0": "2007-06-21T23:17:39Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "alias": [
+    "GRB 070621",
+    "BAT 282808",
+    "Swift 282808"
+  ],
+  "ra": 323.79209,
+  "dec": -24.81744,
+  "T0": "2007-06-21T23:17:39.850480Z",
+  "T0_ref": "GCN 6560（Swift/BAT trigger 282808：At 23:17:39 UT the Swift BAT triggered，整秒）；亚秒按 §3.2「只差亚秒的 T0→直接改进 T0」取触发仪器目录值：external/swift_bat trigger_time=2007-06-21T23:17:39.850480Z（external/swift_grb 同值互证；external/uvot_grb TRIGTIME MET=204160659.0 同锚）；亚秒差异不写 T0_offset",
+  "T0_offset": -5.192,
+  "T0_offset_ref": "Swift/BAT Catalog（Lien+2016）summary_burst_durations T100_start=-5.192 s（external/swift_bat 快照；与 GCN 6571 谱积分窗 T-5.2~T+36.4 s 精确吻合）；GCN 6571 掩模权重光变目测句 starting at ~T-20 sec 并列备查",
   "Trigger_Instrument": "Swift/BAT",
   "redshift": 5.5,
   "tag": [
     "grb"
   ],
-  "pos_error": 2.0,
-  "pos_ref": "GCN 6567",
-  "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 1.5,
+  "pos_ref": "UKSSDC Swift-XRT enhanced position（Goad+2007/Evans+2009 管线，external/swift_xrt_live 快照）",
+  "redshift_type": "upperlimit",
+  "redshift_ref": "Perley+2016（SHOALS I，ApJ 817,7）Table 1 与附录：z<5.5（XRT N_H 推出的弱上限，VoR 已实开核对）；external/mpe_greiner 主表 <5.5（z_flag=ul）同值备查",
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。审核 2026-12-25，Rusty-Harpoon@Zcode(A)，PR #2333。\n[定位] 原 ra=323.806, dec=-24.809 实为 Swift/BAT 地面位（GCN 6571 BAT ground-calculated position 原文同值 323.806,-24.809、1.0 arcmin 90% containment；external/swiftgrbba 快照同坐标，系 bot 值来源），却被挂 GCN 6567（UVOT-enhanced XRT position，2.0″ 90%）名下并记 pos_error=2.0″——坐标-误差错配缺陷（GRB151118A #2324 同族）。现按 §3.1 升级为 UKSSDC Swift-XRT enhanced 位 ra=323.79209, dec=-24.81744（1.5″，external/swift_xrt_live 仓内快照；enhanced 位 90% 口径依据 GCN 6567 原文声明 90% confidence 与 Goad+2007 Table 1 脚注 All errors 90% confidence radius）。备查链（同一 X 射线对应体的逐级精化）：GCN 6560 XRT 初位 323.7909,-24.8181（4.7″ 90%）→ GCN 6567 UVOT-enhanced 323.79225,-24.81752（2.0″ 90%）→ Goad+2007 发表表（A&A 476,1401；aanda.org 整站 DataDome 反爬未通读 VoR，经 arXiv:0708.0986 TeX Table 1）21:35:10.14,-24:49:03.3（1.7″ 90%）→ Hjorth+2012 TOUGH I Table 2 21:35:10.08,-24:49:03.1（1.4″）→ Perley+2016 SHOALS I Table 1 21:35:10.09,-24:49:03.1（1.40″）→ UKSSDC live 323.79209,-24.81744（1.5″，采用）。无已发表光学/NIR 对应体（OT 从未探测，全为上限），不再升级。\n[T0] 原 2007-06-21T23:17:39Z（整秒）→ 2007-06-21T23:17:39.850480Z：GCN 6560 At 23:17:39 UT the Swift BAT triggered (trigger=282808) 证明该值为触发时刻而非窗口起点（非 Issue #84 家族；XRT 23:19:30 UT 起观测未被误用作 T0）；亚秒按 §3.2「只差亚秒的 T0→直接改进 T0」取触发仪器目录值 external/swift_bat trigger_time=2007-06-21T23:17:39.850480Z（external/swift_grb 同值互证；external/uvot_grb TRIGTIME MET=204160659.0=23:17:39 UTC 同锚），不写 T0_offset。bot ETL 时标家族逐项排查：T0 即 trigger 282808 触发时刻，非同日另一事件错锚（三目录快照 trigger 对表一致）。行级=全表 137 行 mjd := T0_new + time 重算恰 7 位小数（δ=+0.850480 s，time/其余列不动；117 个 band=10keV X 射线行同样只动 mjd、source 恒空、comment/行序不变），行数 137→141（新增 4 行见下）。\n[T0_offset] null → -5.192 s（|offset|>1 s）：真实爆发起点早于设备自动触发。依据 Swift/BAT Catalog（Lien+2016）summary_burst_durations T100_start=-5.192 s（external/swift_bat 快照；与 GCN 6571 自身 time-averaged spectrum 窗 T-5.2~T+36.4 s 精确吻合）；并列备查：GCN 6571 掩模权重光变目测句 starting at ~T-20 sec（约值）。T0_offset 为纯元数据，不改写光变时间轴。\n[红移] 原 redshift=5.5、redshift_type=null、redshift_ref=catalog:mpe_greiner 系语义失真：external/mpe_greiner 主表该源 z 列原值为 <5.5（z_flag=ul 上限），其附属红移出处页 grbrsh.html 无该条目。现按发表文献语义改记 redshift_type=upperlimit、值仍 5.5；出处 Perley+2016（SHOALS I，ApJ 817,7）Table 1 记 <5.5、附录明文 the absorbing column inferred from the XRT spectrum ... places only a weak redshift limit of z<5.5（XRT N_H=(4.4±0.9)E21 cm^-2 出自 GCN 6569），VoR 已实开核对（iopscience HTTP 200）。备查：Hjorth+2012 TOUGH I Table 3 本源红移 \\nodata。\n[sub_tag=lgrb] external/swift_bat 目录 t90=33.264±2.507 s（15-350 keV，按目录 t90 判 lgrb）；并列：GCN 6571 T90=33.3±1.0 s（15-350 keV）、external/swift_grb t90=33.26 s、TOUGH I Table 2 T90=33.3±2.50 s、external/uvot_grb t90=33.3 s，无冲突。\n[alias] GRB 070621（GCN 6560 subject 原文用名 GRB 070621: Swift detection of a burst）；BAT 282808（external/swift_bat name_alt 官方目录名）；Swift 282808（external/swift_grb name_alt＝HEASARC SWIFTGRB target_id 282808）。\n[宿主与场天体] host_galaxy（Hjorth+2012 TOUGH I Table 3 identified host：R=25.77±0.23、Ks>21.51、红移 nodata）经 VoR 逐值核证一致（见 host_galaxy.comment）。lc 内 WHT 两行（GCN 6570）为误差圈内/外天体候选而非确认 OT：I=22.5±0.1（东缘源=Gemini s4=Keck l2，距 refined XRT 位 ~1.8″ 圈内）保留；I=21.21±0.05（南缘扩展体=GCN 6565 NOT 天体=VLT S1，距 refined 位 ~4.3″ 圈外；VLT GCN 6574 证恒定、RTT150 GCN 6575 同体 m_R=22.15±0.2）按 2026-12-20 裁定置 discard=y 留档。GCN 6572 Keck l1/l2、GCN 6574 VLT S1/S2 无星等值；Perley+2015（ApJ 801,102）宿主场 VLA 3 GHz（2012-10-31）11.35±6.45 uJy 非探测为宿主候选场测量，不入瞬变体 lc。\n[不入库/撤回留证（2026-12-20 裁定，硬规则 7b）] ① ROTSE-IIIc 4 行（GCN 6561，原在 lc）撤回 discard=y：原文 Comparison to the DSS reveals no new sources within the 3-sigma Swift/BAT error circle or the XRT error circle＝BAT 3′ 误差框区域扫描限量（与 GRB051001 #2309 撤回的 GCN 4050 同仪器同管线同措辞先例），时间锚同时按 §3.8 重锚中点/半窗；② RTT150 单帧 m_R~20.8（GCN 6575 any of 60s image）＝序列典型深度无特定历元，原行 discard=y；③ Keck II LGS-AO K-prime 合成像 5σ 阈 21.5 mag（GCN 6572，preliminary）＝典型深度限量，未入库；④ Gemini South griz（GCN 6568）无星等值未入库；GCN Report 67 UVOT 表与 GCN 6573 全同。\n[测光检索留证] 2026-12-25：仓内 gcn/archive 全文命中 15 篇（6560/6561/6562/6563/6564/6565/6567/6568/6569/6570/6571/6572/6573/6574/6575）全部逐篇读文，其中含光学数值 9 篇（6560/6561/6562/6563/6564/6565/6570/6573/6575）、仅定位/物理 4 篇（6567/6568/6569/6571）、成像无星等值 2 篇（6572/6574）；external/rssgrbag 0 行、external/grbsn_webtool 无本源事件、external/konus_wind/fermi_gbm/agile_mcal 无该触发、external/heasarc_grbcat 快照覆盖止于 2005-03 不含本源；GCN 站（gcn.nasa.gov/circulars/NNNN）抽查 6560/6573 线上可达且与仓内全文一致；SciX（api.scixplorer.org，主 token GET 200）：元数据精确短语 GRB 070621 命中 12 项（11 GCN＋GCN Report 67）＋无空格变体 4 项（6569/6570/6564/6575），全文 body: 精确短语 10 篇期刊论文（2007A&A...476.1401G Goad+2007、2016ApJ...817....7P SHOALS I、2009A&A...495..505A HESS、2017ApJS..228...13R Racusin+2017、2013PhRvD..88l2004A、2019ApJ...883...97Z、2019ApJ...884...59L、2016MNRAS.459..121C、2013APh....43..252I、2015PASA..32...46H）＋body:070621 增补 GRB 相关 5 篇（2015ApJ...808...73S TOUGH VII、2009RAA.....9.1103Z Zheng+2009、2015ApJ...801..102P Perley+2015、2009A&A...504...67H、2012ApJ...756..187H TOUGH I——其中 TOUGH I 系元数据/多口径交叉命中：2026-12-27 复跑 body:070621 全 93 项未见其入全文索引、疑为索引差异，不绑定单一查询归因）逐篇核验：本源已发表测光全部来自 GCN 通告链（暗暴 OT 从未探测）；TOUGH I/SHOALS I 载宿主属性（已核入 host_galaxy）与红移上限；Perley+2015 载宿主场射电测量（不入瞬变体 lc）；Zheng+2009 仅 β_ox=0.53 无红移无测光；Racusin+2017 正文仅顺带提及非本源数据；Racusin+2017/HESS/LIGO/CTA/PASA/Coulter/Zhao/Lei 类命中共 10 篇均无本源光学测光。本 PR lc 新增 4 行（OPTIMA 2＋NOT 2）、撤回 6 行 discard=y（ROTSE 4＋RTT150 单帧 1＋WHT S1 1）、UVOT FC 行同测重转引 discard=y 1 行，137→141 行。\n[文献] Hjorth+2012 TOUGH I 与 Perley+2016 SHOALS I VoR 已实开核对（host_galaxy 与红移上限）；Goad+2007 VoR 四路官方入口均不可达（aanda.org 与 doi.org 解析 403 DataDome、CDS VizieR J/A+A/476/1401 三入口 404/Page unavailable），按 §3.3 以 arXiv:0708.0986 TeX Table 1 作单行备查替代并登记 audit/unverified.tsv；替代仅覆盖 Goad+2007 Table 1 本源单行的备查引用，不作为任何字段值。articles[] 登记 7 篇实际使用的研究文章，GCN 通告 0 条。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20077530",
+      "title": "An online repository of Swift/XRT light curves of γ-ray bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Goad+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20078436",
+      "title": "Accurate early positions for Swift GRBs: enhancing X-ray positions with UVOT astrometry",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Lien+2016",
+      "url": "https://doi.org/10.3847/0004-637X/829/1/7",
+      "title": "The Third Swift Burst Alert Telescope Gamma-Ray Burst Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Donato+2012",
+      "url": "https://doi.org/10.1088/0067-0049/203/1/2",
+      "title": "The HEASARC Swift Gamma-Ray Burst Archive: The Pipeline and the Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Hjorth+2012",
+      "url": "https://doi.org/10.1088/0004-637X/756/2/187",
+      "title": "The Optically Unbiased Gamma-Ray Burst Host (TOUGH) Survey. I. Survey Design and Catalogs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Perley+2016",
+      "url": "https://doi.org/10.3847/0004-637X/817/1/7",
+      "title": "The Swift Gamma-Ray Burst Host Galaxy Legacy Survey. I. Sample Selection and Redshift Distribution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": {
-    "comment": "Hjorth+2012: TOUGH Table 3 identified host. Redshift note='\\\\nodata', reference(s)='\\\\nodata'; E/AE/AE* denote host emission-line redshifts, A/A* afterglow absorption spectroscopy, and P afterglow photometric redshift. Host R/Ks magnitudes are observed Vega magnitudes, uncorrected for foreground extinction; upper-limit confidence levels were not stated.\nHjorth+2012: Source access: arXiv v2 Table 3 TeX was used after the IOP VoR/MRT route was blocked; this is a documented substitution.\nMerged-field decision: host coordinates taken from Hjorth+2012 according to the direct-measurement priority rule.",
+    "comment": "Hjorth+2012: TOUGH Table 3 identified host. Redshift note='\\\\nodata', reference(s)='\\\\nodata'; E/AE/AE* denote host emission-line redshifts, A/A* afterglow absorption spectroscopy, and P afterglow photometric redshift. Host R/Ks magnitudes are observed Vega magnitudes, uncorrected for foreground extinction; upper-limit confidence levels were not stated.\nHjorth+2012: Source access: arXiv v2 Table 3 TeX was used after the IOP VoR/MRT route was blocked; this is a documented substitution.\nMerged-field decision: host coordinates taken from Hjorth+2012 according to the direct-measurement priority rule.\nVoR 核证（2026-12-25 审核，PR #2333）：IOP VoR 全文本次实开可达（iopscience.iop.org/article/10.1088/0004-637X/756/2/187，HTTP 200），Table 3 本源行 21:35:10.061 −24:49:02.18、R=25.77±0.23、Ks>21.51、红移 nodata 与 arXiv v2 TeX 逐值一致，原「IOP VoR/MRT 路线被封」的 arXiv 替代口径升级为 VoR 直接核对。另按 Perley+2016（SHOALS I）附录留 caveat：本源为全样本中 P_chance>0.05 的四个源之一（XRT 位 1.4″ 内 R>25 mag 天体巧合概率偏高），TOUGH 记 identified host、SHOALS 记 (probable) host——宿主关联保留本块并随此口径使用。",
     "dec": -24.817272222222222,
     "photometry": [
       {
