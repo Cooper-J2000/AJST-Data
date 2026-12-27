@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB260412A",
-  "alias": [],
+  "alias": [
+    "GRB 260412A",
+    "GRB260412260",
+    "bn260412260",
+    "sb26041206"
+  ],
   "ra": 79.9074,
   "dec": -44.5851,
-  "T0": "2026-04-12T06:13:35Z",
-  "T0_ref": null,
+  "T0": "2026-04-12T06:13:46.170Z",
+  "T0_ref": "external/fermi_gbm（FERMIGBRST 官方目录快照）bn260412260 trigger_time=2026-04-12T06:13:46.170Z；GCN 44275（At 06:13:46 UT，trigger 797667231.169604/260412260）；GCN 44279（At 06:13:46.17 UT）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -12,21 +17,26 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 161.4,
+  "pos_ref": "GCN 44276（SVOM/ECLAIRs IMT best alert：R.A.=79.9074, Dec.=−44.5851，90% C.L. r=2.69 arcmin 含 2 arcmin 系统误差）；external/fermi_gbm（FERMIGBRST）同位 error_radius=0.045 deg；external/mpe_greiner 同位（Error=2.7 arcmin，Instrument=SVOM）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "审核 Rusty-Harpoon@Zcode(A) 2026-12-27。(1) 身份：GRB 260412A＝Fermi/GBM trigger 797667231.169604（bn260412260，GCN 44275 触发通告：RA=70.0、Dec=−47.3、统计误差 5.7 deg）；SVOM/ECLAIRs 同暴独立触发（SVOM burst-id sb26041206，GCN 44276/44378）、GECAM-B （GCN 44281）、Insight-HXMT/HE（GCN 44294）四器互证同一事件（触发时刻均在 06:13:46 附近），external/fermi_gbm（FERMIGBRST 2026-07-19 版）快照 2026-04-12 当日仅此 1 个触发，无同日邻近触发误认。(2) T0 机制：bot 旧值 2026-04-12T06:13:35Z（extra_data 原标记 t0_basis=meta_trigger、t0_note「t0 为 meta trigger-time（真实触发时刻）」，已清空留档）实为 GCN 44276 的 ECLAIRs IMT 探测窗起点（原文「over a time window of 81.92 seconds starting at 2026-04-12T06:13:35」），窗口起点非触发时刻（Issue #84 家族）；SVOM 精化分析（GCN 44378）虽以 T0=06:13:35 为分析历元，但 SVOM 触发通告原文「At 2026-04-12T06:13:46 UTC (T0)」（GCN 44276）、GBM 触发 06:13:46.169604（GCN 44275 MET 797667231.169604 自 2001-01-01 纪元 naive 直译 06:13:51.169604，扣 5 闰秒；GCN 44279 原文 「At 06:13:46.17 UT」）、HXMT 06:13:46.169（GCN 44294）一致。按触发仪器官方目录亚秒值改锚：external/fermi_gbm bn260412260 trigger_time=2026-04-12T06:13:46.170Z，与 MET 直译值差 0.4 ms（<60 ms 不另报）；δ=+11.170 s，lc 全表 4 行（无 X 射线行）按新 T0 重算（行数行序不变）；GECAM-B on-ground 触发 06:13:49.000（GCN 44281，差 2.830 s）为该航天器自身触发定义、SVOM 精化历元（06:13:35，差 11.17 s）为分析锚，均无 >1 s 真实爆发偏移证据，不写 T0_offset。(3) 定位：维持 SVOM/ECLAIRs IMT best alert 位 RA=79.9074、Dec=−44.5851（GCN 44276：90% C.L. 半径 2.69 arcmin＝161.4 arcsec，含 2 arcmin 系统误差按 quadrature 计入，pos_error_confidence=90 从原文）；external/fermi_gbm 目录同位（error_radius=0.045 deg；该目录口径 0=由外部仪器定位，即已采纳 SVOM 位）、external/mpe_greiner 同位（05h19m38s −44°35′，Error=2.7 arcmin，Instrument=SVOM）；GBM 自身地面位（70.0, −47.3）与 SVOM 位相距 7.40 deg（5.7 deg 统计误差量级一致），更粗留档；无已发表文献光学对应体位（检索见 (7)）。(4) 分类：sub_tag=lgrb 按 external/fermi_gbm 目录 t90=80.0±6.08 s （50-300 keV）判（按目录 t90 判 lgrb）；GCN 44275「likely LONG GRB」同向；备查多器时长/注量：SVOM 精化 T90=165.0(+2.6/−1.6) s（4-120 keV，GCN 44378）、SVOM VHF 预览 T90≈321.20(+1.89/−2.00) s（5-120 keV，GCN 44276）、GECAM-B T90=32(+6/−4) s（约 70-6000 keV，GCN 44281）、HXMT T90=40(+4/−6) s（GCN 44294）、GBM T90≈80 s 与注量 (7.9±0.5)e-06 erg/cm2（10-1000 keV，GCN 44279）。(5) alias 证据：GCN 44275/44276 subject 原文用名「GRB 260412A」（GCN 44356 正文亦作 GRB260412A）；「GRB260412260」为 external/fermi_gbm 快照 name_alt，即 GCN 44275 原文 trigger 797667231.169604/260412260 的目录名形；「bn260412260」为 FERMIGBRST trigger_name（external/fermi_gbm name_alt）；「sb26041206」为 GCN 44276/44378 原文用名（SVOM burst-id）。(6) 红移/宿主：无任何红移测量与光学对应体探测（唯一深限 GCN 44356 亦为非探测），redshift/host_galaxy 均空。(7) 测光检索（2026-12-27）：仓内 gcn/archive 全文检索「260412A」命中 8 篇（44275/44276/44279/44280/44281/44294/44356/44378），「797667231」「260412260」各命中 44275/44279、「sb26041206」命中 44276/44378（均为同集子集），8 篇全部通读；external/rssgrbag 0 行、grbsn_webtool 无本源事件、mpe_greiner/fermi_gbm/konus_wind/fermi_lat/heasarc_grbcat 仅目录参数无测光；外部：SciX（api.scixplorer.org）检索「260412A」「GRB 260412A」「sb26041206」「bn260412260」「797667231」分别命中 8/8/2/0/2 条且全为 GCN newsletter（0 篇研究论文）、arXiv API 0 条、GCN 站搜索 8 篇（与仓内 archive 完全一致）、TNS 无结果。结论：可用测光仅 GCN 44356 LCOGT 4 条上限（已入库，本 PR 修正时间锚）与 GCN 44280 MASTER-OAFA 1 条误差盒扫描上限——其指向中心 (04h 21m 09.48s, −47d 04m 33.5s)=RA 65.2895/Dec −47.0760 距 SVOM 位 10.47 deg（未覆盖源位，属 GBM 盒内巡视），按维护者 2026-12-20 裁定（宽视场/误差盒扫描/指向中心限量不入 lc）不入库留证；本 PR lc 新增 0 行、修改 4 行。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": null,
+    "t0_note": null,
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
   },
   "articles": [],
   "host_galaxy": null
