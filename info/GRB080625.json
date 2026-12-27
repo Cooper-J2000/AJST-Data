@@ -1,26 +1,44 @@
 {
   "transient_id": "GRB080625",
-  "alias": [],
-  "ra": 298.4044189453125,
-  "dec": 56.277915954589844,
+  "alias": [
+    "GRB 080625",
+    "Swift 20076"
+  ],
+  "ra": 298.4044,
+  "dec": 56.2779,
   "T0": "2008-06-25T12:28:31Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 7903",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "AGILE/MCAL",
+  "Trigger_Instrument": "AGILE/SuperAGILE",
   "redshift": null,
   "tag": [
     "grb"
   ],
   "pos_error": 0.5,
-  "pos_ref": "SGA (UVOTGRB)",
+  "pos_ref": "GCN 7905 Swift/UVOT 对应体位（Roming+2017 uvotgrb noc-db 同值，POS_REF=SGA）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)",
-  "sub_tag": [],
+  "comment": "审核 Rusty-Harpoon@Zcode(A) 2026-12-27（PR #2399）。原 comment：由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)。［身份与触发］SuperAGILE 触发并定位（GCN 7903：SuperAGILE detected and localized a gamma ray burst on June 25th 2008, at 12:28:31 UT，20-60 keV 约 80 s，地面触发）；原 Trigger_Instrument=AGILE/MCAL 有误——2nd AGILE-MCAL GRB catalog（Ursi+2022，external/agile_mcal 快照 503 触发）2008-06 前后含 GRB080603B/080607A/080609A/080611A/080613B/080624A、无 080625，Suzaku WAM 为非触发探测（GCN 7930 自报其 T0=12:28:41 为 WAM 数据起点），故改 AGILE/SuperAGILE。别名证据串：GRB 080625 ← GCN 7903 主题/正文用名；Swift 20076 ← external/swift_grb 快照 name_alt（官方目录名；target_id 20076，det_flag=O 即非触发 TOO 观测、bat_detection=U）。［T0］2008-06-25T12:28:31Z 不变，T0_ref=GCN 7903；无亚秒来源：触发仪器 SuperAGILE 无目录条目（agile_mcal 目录无此触发）、external/swift_grb trigger_time=2008-06-25T12:28:31Z、external/uvot_grb TRIG_UT=2008-177-12:28:31（TRIGTIME Swift MET=236089711.0 恰为 12:28:31 整秒）→按 ①级 GCN 通告整数秒保留，不写 T0_offset。t90≈80 s（GCN 7903，20-60 keV；external/uvot_grb 目录 t90=80.0 s，T90_REF=GCN7903），Suzaku WAM T90≈62 s（GCN 7930，50 keV-5 MeV）且该通告原文分类 long GRB→按通告分类判 lgrb。［定位］ra/dec 原值 298.4044189453125,56.277915954589844 系 external/uvot_grb 快照 float32 残渣，实值即 GCN 7905 UVOT 光学对应体位 298.4044,+56.2779（1σ 0.5″）；pos_error_confidence 按原文 1-sigma 口径填 1sigma（不再沿用 XRT 90% 口径）；维持对应体位（§3.1 ①级）。备查：GCN 7906 XRT 298.40420,+56.27747（4″ 90%）；UKSSDC XRT enhanced external/swift_xrt_live 298.40435,+56.27793（1.8″）、external/swiftgrbba 298.40421,+56.27794（1.7″ 90%）；SuperAGILE 地面位 298.4423,+56.2653（3′，GCN 7903；external/mpe_greiner 同）。红移无测量（GCN 7906 仅给内禀柱密度 2.5e21 cm-2）。测光文献检索（2026-12-28）：仓内 gcn/archive 全文检索命中 7 篇（GCN 7903/7904/7905/7906/7907/7908/7930，全部读毕核对）；按文件级子串检索（grep 080625 全文件）则命中 8 文件，多出的 GCN 45755 系 GRB 260925A 通告，其 JSON createdOn 毫秒时间戳 1790408062546 内含数字串 0408062546 巧合命中子串 080625（subject/body 无 080625），非本源通告；external/rssgrbag 与 external/grbsn_webtool 无该源记录；SciX（api.scixplorer.org）检索式 GRB 080625 命中 7 篇、检索式 080625 命中 8 篇（7 篇 GCN + 1 篇无关论文）——无研究论文给出本源额外测光，已发表 UVOT 测光尽在 Roming+2017 noc-db/image-event 数据库（见 lc 处置摘要）。［lc 处置摘要 141→140 行］①GCN 7905/7907/7908 共 9 行原库 time 错锚 −8911 s（bot ETL 将触发钟面 12:28:31 误作时长叠加、T0_eff=T0+8911 s；GCN7905 六行 9452/10257/11052/11900/15234/15954、GCN7907 两行 21059/44257、GCN7908 一行 119012，各 +8911 s 后复得原文窗口中点或原文 t−t0（6 行恰等、3 行因 bot 整秒取整差 0.4–0.5 s，lc 写入值按原文精确重算）），按原文改正 time 并重算 mjd（恰 7 位小数）；②GCN 7904 同历元 4×300 s 合帧 I<21.5 系 AGILE 3′ 误差盒扫描限量（对应体位置未知时的宽场限量），且被 GCN 7907 同历元探测 I=19.3±0.2 取代——按 2026-12-20 裁定不入 lc，撤回 1 行；③noc-db 块 101 行逐值对账（MAST HLSP uvotgrb noc-db.fits，MD5 484c9d35b83165eccd8240c32592e065 与 external/uvot_grb/README.md 登记一致；2026-12-28 取证）：99 行 FILTER=WHITE≠NORM_TO=B 且 SCALE_FACT=0.38956645≠1.0 系 B 波段归一化伪星等→discard=y（Issue #2226 同款系统性缺陷；VoR 表 5：RATE=CSRC×SCALE_FACT/EXPOSURE、MAG 由归一化 RATE 计算），2 行 B（FILTER=B=NORM_TO、SCALE_FACT=1.0）为真实测光保留 discard=n；④GCN 7905 两行 B 与 noc-db B 行同窗同观测，按 §3.4 以 VoR 目录行为有效版、GCN 通告行 discard=y 留溯源；⑤X 射线 10keV 行 30 行未动（source 恒空）。image-event-3db 另有本源 162 行单次曝光真实测光（white 129/UVW2 10/UVM2 10/UVW1 8/U 2/B 2/V 1，与 GCN 7905 逐值互证）未整块入库，见 PR 待决①。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "1sigma",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
+  },
+  "articles": [
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
