@@ -1,29 +1,32 @@
 {
   "transient_id": "GRB200829A",
   "alias": [
-    "AT2020sfq"
+    "AT2020sfq",
+    "GRB 200829A",
+    "GRB200829582",
+    "BAT 993768"
   ],
-  "ra": 251.20495833333334,
-  "dec": 72.32919444444444,
-  "T0": "2020-08-29T13:58:29.990000Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "ra": 251.204709,
+  "dec": 72.329356,
+  "T0": "2020-08-29T13:59:34.457300Z",
+  "T0_ref": "GCN 28307（Swift/BAT trigger=993768，'At 13:59:34 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 200829A'）；亚秒取触发仪器官方目录 external/swift_bat trigger_time=2020-08-29T13:59:34.457300Z（Trigger_method=image trigger）",
+  "T0_offset": -79.7973,
+  "T0_offset_ref": "GCN 28326（Fermi GBM 于 13:58:14.66 UT 触发＝弱前兆尖峰）+ external/fermi_gbm trigger_time=2020-08-29T13:58:14.660Z；旁证 GCN 28325（'The overall structure starts at ~T-75 s'）与 Pankov+2023 §2.1（BAT/Swift 与 GBM/Fermi 触发相差 79.74 s）",
   "Trigger_Instrument": "Swift/BAT",
   "redshift": 1.25,
   "tag": [
     "grb"
   ],
-  "pos_error": 0.5,
-  "pos_ref": "https://www.wis-tns.org/object/2020sfq",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.35,
+  "pos_ref": "GCN 28311（Swift/UVOT 光学对应体位置 RA=251.204709 Dec=72.329356，0.35″ radius 90% confidence）；Pankov+2023 VoR §2.1 引用同值（R.A.=16:44:49.14 Dec.=+72:19:45.63 ±0.35″）",
+  "redshift_type": "phot",
+  "redshift_ref": "Oates et al. 2020, GCN 28338（Swift/UVOT-XRT 联合谱拟合光度红移 1.25±0.02）；Li+2023 沿用；external/swift_bat redshift=1.25（z_method=UVOT-XRT photometric redshift）",
+  "comment": "审核（2026-12-27，PR #2355）。T0：旧值 2020-08-29T13:58:29.990000Z 系 Konus-Wind 触发时刻（GCN 28323 原文 triggered Konus-Wind at T0=50309.99 s UT (13:58:29.990)），属「T0 取了非触发仪器时刻」错取家族（同 GRB190106A 先例）；现按 Trigger_Instrument=Swift/BAT 改取触发仪器官方目录时刻 T0=2020-08-29T13:59:34.457300Z（GCN 28307 整秒 At 13:59:34 UT triggered (trigger=993768) + external/swift_bat trigger_time 亚秒；该触发为 image trigger，Swift 正在 slew）。主爆发发生于 BAT 触发之前：T0_offset=-79.7973 s 记录 Fermi/GBM 触发（13:58:14.66 UT，弱前兆尖峰，GCN 28326 原文 'GBM initially triggered on a weak spike ~15-20 s before the very bright emission' + external/fermi_gbm trigger_time）相对 BAT 触发的偏移；旁证：GCN 28325（BAT refined：'The overall structure starts at ~T-75 s'）、GCN 28311（'The main burst took place around 60s earlier during a Swift Slew'）、Pankov+2023 §2.1（'the trigger time in the BAT/Swift experiment differs by 79.74 s from that in GBM/Fermi'）。全表 272 行 time/mjd 已按新历元重算（Pankov 类行 time=原值-79.797 s；GCN 类行按原文中点/窗口重排；弃用行保 mjd 平移 time 或同款换算），无 X 射线（keV）行，行数 272→274。定位：旧值 RA=251.20495833 Dec=+72.32919444（±0.5″，pos_ref=TNS AT2020sfq）留作备查；新值取已发表光学对应体位置 RA=251.204709 Dec=+72.329356（GCN 28311 Swift/UVOT，'0.35\" radius (90% confidence)'；Pankov+2023 VoR §2.1 引用同值 R.A.=16:44:49.14 Dec.=+72:19:45.63 ±0.35″），pos_error_confidence=90 按原文口径。红移：z=1.25 为光度红移（GCN 28338：'a photometric redshift for GRB 200829A of 1.25+-0.02 (1 sigma uncertainty)'；Li+2023 沿用；swift_bat 目录 z=1.25 z_method='UVOT-XRT photometric redshift'）；Pankov+2023 自行测光红移 z=1.29±0.04 备查（其文中称与 1.25±0.02 相容）。sub_tag=lgrb 依据：Li+2023/Pankov+2023 均分类 long GRB（GCN 28326 'exceptionally bright long GRB'）；目录 t90=6.91212 s （50-300 keV，external/fermi_gbm）＞2 s。alias：AT2020sfq（TNS 官方名，pos_ref 原出处）、GRB 200829A（<GCN 28307> 原文用名）、GRB200829582（<GCN 28326> 原文 'trigger 620402299 / 200829582'；external/fermi_gbm name_alt）、BAT 993768（external/swift_bat name_alt）。测光检索（2026-12-27）：仓内 gcn/archive 全文 '200829' 命中 24 篇（28307-28311、28313-28318、28322-28326、28328-28331、28333、28338、28359、28404），含光学测光/上限的 16 篇已逐值核对入库或去重；SciX（api.scixplorer.org）检索 '200829A' 命中 26 项＝研究论文 3 篇（Pankov+2023、Li+2023、Liao+2025）+ GCN 23 篇，两篇测光论文均已取全文；external/rssgrbag、external/grbsn_webtool 无本源记录。GCN 28309 的 MASTER 18.5 mag视场极限与 GCN 28310 的误差盒扫描上限按 2026-12-20 裁定不入 lc（撤回 1 行）；GCN 28359 仅给 R 波段光变图链接（无表），不入库。行级：新增 2 行（GCN 28311 white FC 精化值 14.29±0.02、GCN 28322 R=17.84±0.09 原漏收）；30 行 discard=y（同点转引去重 15 行＋GCN→Pankov 版本裁决 6 行＋Dainotti 错锚转引 7 行＋视场极限撤回 1 行＋GCN 28307 FC 版本去重 1 行，逐行 comment 留证）；Pankov+2023 表 1-4 全部 223 行（含 1 行原文重复印刷行、7 行上限）与 lc 逐行对账一致。mag_system：Pankov+2023 表注明示 UVOT/R/I/Clear=Vega、g/r/i/z=AB 逐行照录；GCN 28311 行按原文 'UVOT photometric system (Breeveld et al. 2011)' 记 Vega；GCN 28331 原文 'preliminary AB magnitudes'、GCN 28316/28324/28330 按 Pan-STARRS 定标记 AB；USNO-B1/NOMAD1 定标行与未声明定标行（GCN 28307/28308/28309/28315/28322/28328/28329/28333/28318/28404）mag_system 留空并在行注说明。Gext_corr：Pankov+2023 表注 'The values are given without any correction for the extinction in the Galaxy and the GRB 200829A host galaxy' → 全部 n；GCN 28307/28311 原文明示未做银消改正（E(B-V)=0.04）→ n；其余 GCN 行全文检索无改正声明 → n。Pankov+2023 VoR（Astronomy Letters 49 卷 81 页 DOI 10.1134/S1063773723030052）获取失败（Springer SIN 节点 503，curl+浏览器四次，2026-12-28），按 §3.3 以 arXiv v1（2308.02090）表 1-4 替代并登记 audit/unverified.tsv；派生消光列（Gext_*）本 PR 全表清空待后端重算。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -90,7 +93,12 @@
         "v": 0.178
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
   },
   "articles": [
     {
@@ -105,7 +113,7 @@
       "name": "Pankov+2023",
       "source": "bot",
       "title": "Chromatic Afterglow of GRB 200829A",
-      "url": "https://ui.adsabs.harvard.edu/abs/2023AstL...49...81P"
+      "url": "https://doi.org/10.1134/S1063773723030052"
     },
     {
       "bibtex": "@ARTICLE{2025ApJ...987L...7L,\n       author = {{Liao}, Tong-Lei and {Xiao}, Shuo and {Xiong}, Shao-Lin and {Zhang}, Yan-Qiu and {Xue}, Wang-Chen and {Yang}, Jiao-Jiao and {Jiang}, Zheng-Huo and {Yi}, Shu-Xu and {Zhang}, Zhen and {Zhang}, Shuang-Nan},\n        title = \"{Candidate Spectral Lines at 6 and 15 MeV from GRB 200829A and GRB 160905A}\",\n      journal = {\\apjl},\n     keywords = {Gamma-ray bursts, 629},\n         year = 2025,\n        month = jul,\n       volume = {987},\n       number = {1},\n          eid = {L7},\n        pages = {L7},\n          doi = {10.3847/2041-8213/ade4b8},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2025ApJ...987L...7L},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
