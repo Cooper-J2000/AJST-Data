@@ -1,28 +1,40 @@
 {
   "transient_id": "GRB170526A",
-  "alias": [],
-  "ra": 4.7074,
-  "dec": 1.2773,
-  "T0": "2017-05-26T13:35:08Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 170526A",
+    "BAT 754549"
+  ],
+  "ra": 4.7072,
+  "dec": 1.277,
+  "T0": "2017-05-26T13:35:08.944680Z",
+  "T0_ref": "Swift/BAT 官方目录（external/swift_bat 快照）trigger_time=2017-05-26T13:35:08.944680Z（trigger 754549）；GCN 21149/GCN 21156 触发整秒 13:35:08 UT 一致（亚秒照录触发仪器目录值，§3.2）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 2.1,
-  "pos_ref": "GCN 21151",
+  "pos_ref": "GCN 21151（Swift-XRT enhanced position，天测改正位 RA,Dec=4.70720/+1.27700 J2000，uncertainty 2.1 arcsec radius、90% confidence）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核 2026-12-25，Rusty-Harpoon@Zcode(A)，PR #2303。【身份】Swift/BAT rate trigger（trigger 754549，GCN 21149）；XRT 探测到衰减余辉（GCN 21154，decay alpha=0.87(+0.14/-0.12)）；GCN 全库 6 篇通告（21149/21151/21154/21155/21156/21213）即全部相关通告；external/swift_bat（name GRB 170526A、name_alt BAT 754549）与 mpe_greiner（obs_date 2017-05-26、Swift）互证；info/ 无孪生条目。【别名】GRB 170526A=GCN 21149 标题原文用名；BAT 754549=external/swift_bat 目录 name_alt。【T0】bot 原值 2017-05-26T13:35:08Z（extra_data 原 t0_basis=meta_trigger、t0_note「t0 为 meta trigger-time（真实触发时刻）」，Issue #68 已判该标记不可信，原值留此备查）改取触发仪器 Swift/BAT 官方目录亚秒值 trigger_time=2017-05-26T13:35:08.944680Z（external/swift_bat 快照；GCN 21149 触发整秒 13:35:08 UT、GCN 21156 引同一 trigger #754549 未另给时刻，差 δ=+0.944680 s<1 s，按 §3.2/默认动作表「只差亚秒的 T0 直接改进 T0、不写 T0_offset」，d8da5ea6 口径）；无「真实爆发早于/晚于自动触发」证据，T0_offset 保持 null；konus_wind/fermi_gbm/fermi_lat/heasarc_grbcat/swift_grb/swift_xrt_live/uvot_grb 快照均无该触发、无多仪器矛盾，单仪器（Swift/BAT）触发。【定位】bot 混装两通告字段：坐标 4.7074/+1.2773 实为 GCN 21149 首报 XRT 增强位（4.9″/90%）而 pos_error=2.1″/pos_ref 却挂 GCN 21151；现统一取 GCN 21151 天测改正位RA,Dec=4.70720/+1.27700（J2000）、pos_error=2.1″（radius、90% confidence、pos_error_confidence=90 从原文）；旧值 4.7074/+1.2773 留此备查。按 2026-11-30 定位优先级裁定查文献光学位：SciX（2026-12-25，检索式 GRB 170526A/170526A/full:170526A/trigger 754549）仅命中该 6 篇 GCN、无任何已发表研究论文，UVOT 亦未探测（GCN 21155），无光学位可升级、XRT 增强位维持。【分类】tag=grb；t90=8.312±2.446 s（15-350 keV，external/swift_bat 目录）按目录 t90 判 lgrb；GCN 21156 T90=7.9±1.6 s（15-350 keV）同向一致。红移：无任何来源给出、保持 null。【光变检索留证（§3.3）】2026-12-25：仓内 gcn/archive 全文检索（源名与触发号 754549 双路）命中 6 篇、其中含测光数值 2 篇（GCN 21155 UVOT 上限 8 值、GCN 21213 AMI 15GHz 上限 4 值）；external/rssgrbag 0 条；external/grbsn_webtool 无该事件；SciX 命中 6 篇（同上 6 篇 GCN、无研究论文）；TNS 不适用（GRB 类无 AT/SN 条目）。结论：除该 2 篇通告外无其他可用测光；本 PR 补 white_FC >19.9 上限 1 行（bot 漏收）、其余 11 行原位修订（7 行 UVOT 改窗口中点/半宽口径并补 mag_system、4 行 AMI 小数日照录 mjd 并随 T0 平移 time），X 射线行 0 行、无 keV 行需随 T0 对齐。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog_trigger_time",
+    "t0_note": "T0 取触发仪器 Swift/BAT 官方目录亚秒 trigger_time 2017-05-26T13:35:08.944680Z（原 t0_basis=meta_trigger、原 t0_note「t0 为 meta trigger-time（真实触发时刻）」已改写，原值留 comment 备查）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
   },
   "articles": [],
   "host_galaxy": null
