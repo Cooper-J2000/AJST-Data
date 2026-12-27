@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB110604A",
-  "alias": [],
-  "ra": 271.003,
-  "dec": 18.472,
-  "T0": "2011-06-04T14:49:45.666000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 110604A",
+    "BAT 454779",
+    "Swift 20162"
+  ],
+  "ra": 270.85885,
+  "dec": 18.39961,
+  "T0": "2011-06-04T14:49:47.567760Z",
+  "T0_ref": "external/swift_bat 快照 summary_general.txt：trigger 454779 trigger_time=2011-06-04T14:49:47.567760Z（MET 328891792.689，ground detected，XRT_detection=Yes）；Swift/BAT 无专属触发通告（GCN 12063 未给 BAT 触发时刻，仅给 Konus-Wind 触发 14:49:45.666），多仪器触发矛盾按有 Swift 取 Swift（提示词 §3.8）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +20,19 @@
   "pos_ref": "GCN 12067",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。身份与 T0 核验（2026-12-27，Rusty-Harpoon@Zcode(A)）：GRB110604A=Swift/BAT 地面触发 454779（external/swift_bat 快照 summary_general.txt trigger_time=2011-06-04T14:49:47.567760Z、MET 328891792.689、ground detected、XRT_detection=Yes），亦触发 Konus-Wind（GCN 12064，原文『triggered Konus-Wind at T0=53385.666s UT (14:49:45.666)』）与 Suzaku WAM（GCN 12075，原文『triggered the Suzaku Wide-band All-sky Monitor ... at 14:49:42 UT (=T0)』），经 IPN 三角定位联合证认（GCN 12063）。旧 T0=2011-06-04T14:49:45.666000Z 实为 Konus-Wind 触发时刻——bot 取了 Konus 触发而注册触发仪器为 Swift/BAT（与 GRB190106A 同型的触发仪器错取）；konus_wind 目录快照（Tsvetkova+2017/2021，317 行含 2011 年 17 行）无本触发条目，故按 §3.8『互相矛盾且有 Swift 取 Swift』改 T0=2011-06-04T14:49:47.567760Z，δ=T0_new−T0_old=+1.901760 s，无 T0_offset（亚秒/目录口径差不入 T0_offset）。\n\n【X 射线行时间轴】lc 既有 5 行 10keV（UKSSDC Burst Analyser）不审核、不改值不删不增；其 time 本以 BAT 触发为纪元（UKSSDC Swift 产品一律自 BAT 触发起算，仓内 external/swift_xrt_live README 明示『时间均为观测系、自 BAT 触发时刻起算的秒数』），按 §3.8『保 time、重算 mjd』仅重算 mjd=T0+time（7 位小数全表统一），行数行序与其余列（含 X 射线行 source 恒空）不变。\n\n【定位】旧 ra=271.003/dec=18.472 为 BAT 地面位（GCN 12063 原文『The BAT location is RA, Dec 271.003, +18.472 ... with an estimated uncertainty of 5 arcmin radius』），与 pos_ref=GCN 12067 不符（两值相距 557.0″=9.28′，与 GCN 12067 原文『This is 9.3 arcmin away from the initial IPN position』互证）；改 GCN 12067 XRT astrometrically corrected（enhanced）位 ra=270.85885/dec=18.39961，原文『RA, Dec = 270.85885, +18.39961 ... with an uncertainty of 2.4 arcsec (radius, 90% confidence)』→ pos_error=2.4″、pos_error_confidence=90（原文明示 90%）；external/swift_xrt_live 快照（2026-07-21）位 270.858596/18.400220（Err90=4.4″，90%）与采用值差 2.36″ 备查；GCN 12067 原文注明『No optical source is found within the XRT error circle』，无更高优先级的光学/NIR 对应体坐标可采用。\n\n【alias 证据】『GRB 110604A』← GCN 12063 原文用名；『BAT 454779』← external/swift_bat name_alt（官方目录名）；『Swift 20162』← external/swift_grb name_alt（HEASARC swiftgrb target_id=20162）。\n\n【sub_tag 依据】lgrb：t90≈27 s（GCN 12075 Suzaku WAM 原文『a duration (T90) of about 27 seconds』，按通告 t90 判 lgrb）；另 Konus GCN 12064 给总时长 ~45 s；external/swift_bat summary_burst_durations T90=N/A（无目录 t90，不参与判定）。\n\n【测光检索留证】(2026-12-27) 仓内 gcn/archive（46,198 篇 JSON 全文）：检索式『110604A』命中 5 篇（12063/12064/12067/12075/12080，其中仅 12067 含光学数值）、『454779』0 篇、『GRB 110604』5 篇（同前者）；external/rssgrbag 0 行、external/grbsn_webtool/SourceData 无本源、external/uvot_grb 无本源；GCN 站（gcn.nasa.gov/circulars/12063、12064、12067、12075、12080）逐篇实开核验，关键数值与仓内副本一致，GCNR 338（SciX 2011GCNR..338....1C，GCN 汇编非研究文章）全文 5 个入口 404 未取到、未据其取任何数值；SciX API（api.scixplorer.org/v1，2026-12-27）：q=『\"GRB 110604A\" OR \"GRB110604A\"』命中 6 条（=5 GCN Circulars+1 GCN Report）、q=『\"110604A\"』同 6 条、q=『\"GRB 110604\"』0 条——无研究文章给出本源测光表；TNS 不适用（GRB，非 AT/SN/CV 类）。结论：唯一可入库光学测光=GCN 12067 的 3 条 UVOT 3σ 上限（white/v/u，原文带 T_start/T_end/Exp 时间锚点），本次补 3 行（uvot-white/uvot-v/uvot-u）；GCN 12067 原文声明『The magnitudes in the table are not corrected for the Galactic extinction due to the reddening of E(B-V) = 0.24 in the direction of the burst (Schlegel et al. 1998)』→ 3 行 Gext_corr=n。红移：GCN 与 SciX 检索均无任何来源给出，留 null。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
