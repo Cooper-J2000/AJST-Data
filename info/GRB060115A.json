@@ -1,27 +1,30 @@
 {
   "transient_id": "GRB060115A",
-  "alias": [],
-  "ra": 54.045833,
-  "dec": 17.35,
-  "T0": "2006-01-15T13:08:00Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 060115",
+    "BAT 177408"
+  ],
+  "ra": 54.0346,
+  "dec": 17.34525,
+  "T0": "2006-01-15T13:08:00.643040Z",
+  "T0_ref": "external/swift_bat（Swift/BAT 目录，trigger 177408）trigger_time=2006-01-15T13:08:00.643040Z；亚秒按 §3.2 以触发仪器目录亚秒值直接改进 T0，不写 T0_offset；GCN 4509 通告仅整秒 13:08:00 UT；external/konus_wind 目录 trigger_time=2006-01-15T13:08:00.643Z 互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 3.53,
+  "redshift": 3.5328,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 4518",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 1.4,
+  "pos_ref": "UKSSDC Swift-XRT live catalogue（Evans+2009；external/swift_xrt_live 快照，获取 2026-07-21）",
+  "redshift_type": "spec",
+  "redshift_ref": "Fynbo+2009, ApJS 185, 526, DOI 10.1088/0067-0049/185/2/526（GCN 4520 初值 3.53）",
+  "comment": "审核 2026-12-27，Rusty-Harpoon@Zcode(A)，PR #2425。定位：原 ra=54.045833, dec=17.35 系 MPE Greiner 目录圆整位（03h36m11s +17°21′，3′ 盒；原 pos_ref 标 GCN 4518 与值不符——GCN 4518 的 BAT 地面位为 54.005,+17.336±2′），按 §3.1 未见已发表 OT 天体测量位（SciX 检索唯一本源专文 Vasquez+2008 为 HETE-2 瞬发谱分析、无 OT 位），改用② XRT enhanced：ra=54.0346, dec=17.34525, pos_error=1.4″（Err90，swift_xrt_live docs：全表误差为 90% confidence level；快照 external/swift_xrt_live 获取 2026-07-21）；备查：Hjorth+2012（TOUGH）Table 2 VoR 位 03:36:08.32,+17:20:43.1±1.4″（=54.034667,17.345306，与本位差 0.30″，表注注明列 3-5 取自 Goad+2007/Evans+2009 XRT 位）；GCN 4510 MITSuME OT 位 03:36:08.4,+17:20:43±2″（与本位差 1.38″）；TOUGH Table 3 宿主位与本位差 0.77″（host_galaxy 未动）。T0：原 2006-01-15T13:08:00Z 为 bot ETL 整秒截断（本机 Swift/BAT 触发 177408，非同日另一事件），改 2006-01-15T13:08:00.643040Z（external/swift_bat 目录 trigger_time；external/konus_wind 13:08:00.643Z 互证），δ=+0.643040 s；全表 time 列不动、mjd:=T0+time 重算恰 7 位小数（90 行 X 射线为 UKSSDC Burst Analyser 行、time 本以 BAT 触发为纪元，按 §3.8 保 time 重算 mjd；source 恒空）。redshift：原 3.53（GCN 4520 VLT/FORS1 初步吸收红移）改 3.5328（spec），据 Fynbo+2009 ApJS 185 526 VoR 表 1 及附录 F.5（z=3.5328，Lyα+SiII/CIV/NV 细线；原文注明该红移此前仅见于 GCN 4520）；TOUGH Table 3 宿主 z=3.5328（spec）一致。sub_tag=lgrb：external/swift_bat 目录 t90=139.092±15.210 s（15-350 keV，按目录 t90 判 lgrb）；备查 GCN 4518 T90≥142±5 s；Minaev+2020 归 II 型（params.grb_type）。alias：「GRB 060115」← GCN 4509 subject/正文原文用名（trigger=177408）＝external/swift_bat 目录 name；「BAT 177408」← external/swift_bat name_alt（GCN 4518 原文 trigger #177408）。lc 行级（原 119 行→118 行；X 射线 90 行仅动 mjd）：撤回 1 行——原 Dainotti2024;4509 行（T=219 s，uvot-v 18.0）源自 GCN 4509『The list of sources is typically complete to about 18.0 mag』，为机载源表区域典型深度限量、非源位测量，按 2026-12-20 维护者裁定（1f6f7da7/94e83ea0）不入 lc；去重 discard=y 11 行（Dainotti2024 转引 GCN 4516 七行、GCN 4511/4526/4530 各一行，均保留原始 GCN 行）；修改 17 行：GCN 4516 七行 time 窗口起点→中点、time_err 补半宽、mag_system 推定 Vega（UVOT 惯例，据 Breeveld+2011；GCN 原文未声明），GCN 4511 行观测起点→共加窗口中点 3280.357 s，MITSuME 六行/REM 两行补 time_err（半窗/半积分），PROMPT 行 time 按 GCN 4530 原文 mean time 13.6 h 改 48960 s（原 bot 51480 s 无原文锚点）并推定 AB。测光检索（2026-12-28）：仓内 gcn/archive 全文正则（GRB\\s?060115|060115A|trigger 177408）命中 11 篇（4509/4510/4511/4513/4514/4516/4517/4518/4520/4526/4530），全部打开核对，测光均已入库或按裁定处置；external/rssgrbag 0 行、grbsn_webtool 无事件；SciX（api.scixplorer.org）：短语 \"GRB 060115\" 命中 9 条、GRB060115 命中 3 条、abs:\"060115\" 命中 14 条（除本源 GCN 外命中 Vasquez+2008 会议文 2008AIPC.1000..150V \"Substructure spectral analysis of HETE-2 burst GRB060115\"：对象即本事件（2006-01-15 当日仅 trigger 177408 一个爆发，无同日另一事件），系 HETE-2 瞬发光变亚结构谱分析、无余辉测光表）；citations(2006GCN..4509....1T) 0 篇 → 无新增可用测光，补 0 行。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -79,7 +82,12 @@
         "v": 30.70463576158941
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
   },
   "articles": [
     {
@@ -102,6 +110,20 @@
       "source": "bot",
       "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
       "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2009ApJS..185..526F,\n       author = {Fynbo, J. P. U. and Jakobsson, P. and Prochaska, J. X. and Malesani, D. and Ledoux, C. and de Ugarte Postigo, A. and Nardini, M. and Vreeswijk, P. M. and Wiersema, K. and Hjorth, J. and Sollerman, J. and Chen, H.-W. and Th{\\\"o}ne, C. C. and Bj{\\\"o}rnsson, G. and Bloom, J. S. and Castro-Tirado, A. J. and Christensen, L. and De Cia, A. and Fruchter, A. S. and Gorosabel, J. and Graham, J. F. and Jaunsen, A. O. and Jensen, B. L. and Kann, D. A. and Kouveliotou, C. and Levan, A. J. and Maund, J. and Masetti, N. and Milvang-Jensen, B. and Palazzi, E. and Perley, D. A. and Pian, E. and Rol, E. and Schady, P. and Starling, R. L. C. and Tanvir, N. R. and Watson, D. J. and Xu, D. and Augusteijn, T. and Grundahl, F. and Telting, J. and Quirion, P.-O.},\n       title = {Low-resolution Spectroscopy of Gamma-ray Burst Optical Afterglows: Biases in the Swift Sample and Characterization of the Absorbers},\n       journal = {The Astrophysical Journal Supplement Series},\n       year = {2009},\n       volume = {185},\n       pages = {526},\n       doi = {10.1088/0067-0049/185/2/526},\n       eprint = {0907.3449},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2009ApJS..185..526F/abstract},\n}",
+      "name": "Fynbo+2009",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Low-resolution Spectroscopy of Gamma-ray Burst Optical Afterglows: Biases in the Swift Sample and Characterization of the Absorbers",
+      "url": "https://doi.org/10.1088/0067-0049/185/2/526"
+    },
+    {
+      "bibtex": "@ARTICLE{2012ApJ...756..187H,\n       author = {Hjorth, Jens and Malesani, Daniele and Jakobsson, P{\\'a}ll and Jaunsen, Andreas O. and Fynbo, Johan P. U. and Gorosabel, Javier and Kr{\\\"u}hler, Thomas and Levan, Andrew J. and Micha{\\l}owski, Micha{\\l} J. and Milvang-Jensen, Bo and M{\\o}ller, Palle and Schulze, Steve and Tanvir, Nial R. and Watson, Darach},\n       title = {The Optically Unbiased Gamma-Ray Burst Host (TOUGH) Survey. I. Survey Design and Catalogs},\n       journal = {The Astrophysical Journal},\n       year = {2012},\n       volume = {756},\n       pages = {187},\n       doi = {10.1088/0004-637X/756/2/187},\n       eprint = {1205.3162},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2012ApJ...756..187H/abstract},\n}",
+      "name": "Hjorth+2012",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The Optically Unbiased Gamma-Ray Burst Host (TOUGH) Survey. I. Survey Design and Catalogs",
+      "url": "https://doi.org/10.1088/0004-637X/756/2/187"
     }
   ],
   "host_galaxy": {
