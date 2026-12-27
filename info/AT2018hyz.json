@@ -6,10 +6,10 @@
     "ATLAS18bafs",
     "ZTF18acpdvos"
   ],
-  "ra": 151.711962,
-  "dec": 1.6928,
+  "ra": 151.7119667,
+  "dec": 1.6928056,
   "T0": "2018-11-06T15:21:36Z",
-  "T0_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）Discovery date（发现时刻）",
+  "T0_ref": "TNS Discovery Date 2018-11-06 15:21:36.000（TNS 对象页实查 2026-12-28；发现报告 2018TNSTR1708....1B）＝TDECat（Langis+2026, 2026A&A...707A.171L）Discovery date（原值维持）；Short+2020§2 记 2018-11-06.65（差 864 s，取 TNS 官方值）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": null,
@@ -17,18 +17,23 @@
   "tag": [
     "tde"
   ],
-  "pos_error": null,
-  "pos_ref": "TDECat（Langis+2026）坐标（J2000）",
-  "redshift_type": "value",
-  "redshift_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）",
-  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；仅基础元数据，光变待补",
+  "pos_error": 0.24,
+  "pos_ref": "Gomez+2020（MNRAS 497,1925）§3.2 Astrometry：FLWO i-band 模板差分像质心（Gaia-DR2 ICRS）10:06:50.872 +01:41:34.10（J2000），centroid uncertainty 0.24″",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Gomez+2020（MNRAS 497,1925）§2：E+A 宿主 2MASS J10065085+0141342 z=0.04573（SDSS 档案光谱）；Short+2020§2 同值",
+  "comment": "身份：TDE AT2018hyz＝ASASSN-18zj＝ZTF18acpdvos＝ATLAS18bafs（TNS 对象页 2026-12-28 实查，三巡天报告坐标同址）；宿主 2MASS J10065085+0141342（＝SDSS J100650.86+014134.0，E+A/post-starburst），tag=tde 依 TNS 分类报告 3007（Arcavi，TDE，z=0.04573）与 Hung+2020/Gomez+2020/Short+2020。alias 证据（TNS 对象页报告表原文用名）：ASASSN-18zj←发现报告 24133（2018TNSTR1708....1B）、ZTF18acpdvos←ZTF_Bot1 报告 32884、ATLAS18bafs←ATLAS_Bot1 报告 49232；1eRASS J100650.8+014132 为 eROSITA eRASS1 目录制式名（建源时自 TDECat 别名表带入，eROSITA 目录站不在本次网域白名单，未独立复核原目录行）。定位（2026-12-28 审核改）：由 TDECat/TNS 坐标 ra=151.711962,dec=+1.6928 改用 Gomez+2020（MNRAS 497,1925）§3.2 Astrometry 光学对应体质心 10:06:50.872 +01:41:34.10（J2000，FLWO i-band 模板差分像，Gaia-DR2 ICRS），centroid uncertainty 0.24″（原文未标注置信水平，pos_error_confidence 留空）；TNS 对象页坐标 151.711964138/+1.69279894089 与 ATLAS 报告一致，旧值留档备查。T0：维持 TDECat/TNS Discovery Date 2018-11-06 15:21:36.000（TNS 报告Remarks「On the rise」；Short+2020§2 记 2018-11-06.65，差 864 s，取 TNS 官方值）。文献另有更早探测与另一纪元口径：最早 ASAS-SN 探测 2018-10-14.48（Short+2020§2；Gomez+2020§3.1 同日 g=17.08±0.22，其前 2018-10-10 g>16.16）——已按规则入库为测光行（time 为负）；Cendes+2022/Cendes+2026/Sfaradi+2024 的 δt 以「optical discovery 2018 Oct 14」为纪元（van Velzen+2021/Gomez+2020 口径），与本 T0 差 23.16 d（实算 58428.64−58405.48），射电行均以绝对日期入库不受影响；Hung+2020 图轴以首个 Swift 观测 MJD 58432 为零点。TDE 时间语义备注（不参与判定）：MJD_disruption(MOSFiT)=58392±2 d（Gomez+2020§4）；测光峰 bol_max=MJD 58429（Gomez+2020 phase 0）／MJD 58428（van Velzen+2020，Hung+2020 转引）。测光检索（2026-12-28）：① 仓内 gcn/archive 46,198 篇全文检索 2018hyz／ASASSN-18zj／ZTF18acpdvos／ATLAS18bafs／J100650 各命中 0 篇；external/rssgrbag 与 external/grbsn_webtool 命中 0；② SciX API（api.scixplorer.org）两轮检索（\"AT2018hyz\" OR \"ASASSN-18zj\" OR \"ZTF18acpdvos\" OR \"ATLAS18bafs\" 与 \"AT 2018hyz\" 变体）分别命中 21/14 条，去重后含本源测光的研究文章 6 篇（Hung+2020、Gomez+2020、Short+2020、Cendes+2022、Sfaradi+2024、Cendes+2026）；③ TNS 对象页 3 条发现报告行全部入库；④ CDS/VizieR（J/ApJ/903/31）核实未成（整站停机，见 unverified.tsv）。→ 本 PR 新建 lc 共 476 行（光学/UV 282、射电/mm 194；上限 16 行），全部行级来源见各行 comment。文献 X 射线数据（Hung+2020 表A1 XRT、Gomez+2020/Cendes+2022 Chandra 分析）按 §3.3/§7 暂不入库。VoR 通道：IOP（Radware 反爬）/OUP（Cloudflare）/A&A（DataDome）curl 与浏览器均未通过，6 篇文献数值取 arXiv LaTeX 表源并逐篇登记 audit/unverified.tsv（status=substituted）；Gomez+2020 OUP 在线机读附表（FLWO/Las Cumbres/UVOT 个体历元）未获得（status=missing，未入库）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "discovery_filter": "V-Johnson",
     "discovery_mag": "16.4",
-    "ingest_source": "scix_tdecat_20261104"
+    "ingest_source": "scix_tdecat_20261104",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
   },
   "articles": [
     {
@@ -36,6 +41,42 @@
       "source": "bot",
       "title": "Repeating flares, X-ray outbursts and delayed infrared emission: A comprehensive compilation of optical tidal disruption events: TDECat",
       "url": "https://ui.adsabs.harvard.edu/abs/2026A&A...707A.171L"
+    },
+    {
+      "name": "Hung+2020",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Double-peaked Balmer Emission Indicating Prompt Accretion Disk Formation in an X-Ray Faint Tidal Disruption Event",
+      "url": "https://doi.org/10.3847/1538-4357/abb606"
+    },
+    {
+      "name": "Gomez+2020",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The Tidal Disruption Event AT 2018hyz II: Light-curve modelling of a partially disrupted star",
+      "url": "https://doi.org/10.1093/mnras/staa2099"
+    },
+    {
+      "name": "Short+2020",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The tidal disruption event AT 2018hyz - I. Double-peaked emission lines and a flat Balmer decrement",
+      "url": "https://doi.org/10.1093/mnras/staa2065"
+    },
+    {
+      "name": "Cendes+2022",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A Mildly Relativistic Outflow Launched Two Years after Disruption in Tidal Disruption Event AT2018hyz",
+      "url": "https://doi.org/10.3847/1538-4357/ac88d0"
+    },
+    {
+      "name": "Sfaradi+2024",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "An off-axis relativistic jet seen in the long lasting delayed radio flare of the TDE AT 2018hyz",
+      "url": "https://doi.org/10.1093/mnras/stad3717"
+    },
+    {
+      "name": "Cendes+2026",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Continued Rapid Radio Brightening of the Tidal Disruption Event AT2018hyz",
+      "url": "https://doi.org/10.3847/1538-4357/ae286d"
     }
   ],
   "host_galaxy": null
