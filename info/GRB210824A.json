@@ -1,28 +1,43 @@
 {
   "transient_id": "GRB210824A",
-  "alias": [],
-  "ra": 232.10513,
-  "dec": 11.15208,
-  "T0": "2021-08-24T04:10:03Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 210824A",
+    "BAT 1070157",
+    "GRB210824174",
+    "GRB 210824.174",
+    "bn210824174"
+  ],
+  "ra": 232.10583,
+  "dec": 11.15348,
+  "T0": "2021-08-24T04:10:01.645220Z",
+  "T0_ref": "触发仪器 Swift/BAT 官方目录快照 external/swift_bat trigger_time=2021-08-24T04:10:01.645220Z（trigger 1070157，name=GRB 210824A，name_alt BAT 1070157）；GCN 30700（Swift 官方通告）At 04:10:01 UT 整秒互证，GCN 30722（BAT refined）同整秒，external/swiftgrbba trigger_time=2021-08-24T04:10:01.000Z 同整秒；旧 bot T0=2021-08-24T04:10:03Z 实为 Fermi GBM 触发时刻（GCN 30699 整秒 04:10:03 UT；external/fermi_gbm trigger_time=2021-08-24T04:10:03.062Z，GBM MET 651471008.06188），触发仪器为 Swift/BAT、多仪器互有矛盾取 Swift（§3.2/§3.8），按 2026-12-06 commit d8da5ea6 口径直接照录触发仪器目录亚秒值改 T0、不写 T0_offset（δ=−1.354780 s）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 2.4,
-  "pos_ref": "GCN 30702",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 2.3,
+  "pos_ref": "UKSSDC Swift-XRT live catalogue（Evans+2009 MNRAS 397, 1177；仓内 external/swift_xrt_live 2026-07-21 快照）RA/Dec/Err90 列：232.10583 +11.15348 Err90=2.3″（90% 置信，目录页声明）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "(1) 身份与别名：本源=Swift/BAT trigger 1070157（GCN 30700，BAT 地面位 RA 232.115 Dec +11.169，1.2′ 90% 包含半径；external/swift_bat 目录 BAT 位 232.1121/+11.16974），Fermi/GBM 同暴触发（GCN 30699 trigger 651471008.06188 / bn210824174，实时定位 RA 235.1 Dec +10.4，5.3°），两位置互恰（BAT/XRT 位落于 GBM 误差框内）。别名出处：GRB 210824A ← GCN 30700/30699/30722 原文用名（GCN 30699 原文用名 GRB 210824A，trigger 651471008.06188 / 210824174）；BAT 1070157 ← external/swift_bat 官方目录 name_alt；GRB210824174、GRB 210824.174、bn210824174 ← external/fermi_gbm 官方目录（HEASARC FERMIGBRST 快照）name_alt，官方目录名非管线拼接。(2) T0 修订（依据见 T0_ref）：原 bot T0=2021-08-24T04:10:03Z 为 Fermi GBM 触发时刻（GCN 30699 整秒；external/fermi_gbm trigger_time=2021-08-24T04:10:03.062Z，系 GBM MET 651471008.06188 扣 5 闰秒），属触发仪器错锚（B26 时标家族①模式）；改判 T0=external/swift_bat trigger_time=2021-08-24T04:10:01.645220Z（GCN 30700/30722 与 external/swiftgrbba 整秒 04:10:01 UT 互证），δ=T0_new−T0_old=−1.354780 s。lc 无 X 射线行（band 含 keV 共 0 行），13 行全部保持 mjd=T0+time 自洽（7 位小数）：MITSuME 3 行保绝对中点（MID-UT）平移 time，UVOT/NEXT/BOOTES-5 10 行时间本就相对 BAT 触发、保 time 重算 mjd。(3) 定位修订：原库 ra/dec=232.10513/+11.15208、pos_error=2.4″ 实为 GCN 30700 XRT 初位（7.2″ 90% 包含半径）却挂 pos_ref=GCN 30702（30702 enhanced 位应为 RA,Dec=232.10583/+11.15351、2.4″ 90%）——导入错挂。按 §3.1 优先级文献检索无已发表光学/NIR 对应体坐标（见(5)），取 UKSSDC Swift-XRT live catalogue（external/swift_xrt_live 2026-07-21 快照，RA/Dec 列优先 enhanced position）最终值 RA=232.10583、Dec=+11.15348、Err90=2.3″（90%，目录页明示）→ pos_error_confidence=90；备查：GCN 30700 初位 232.10513/+11.15208（7.2″ 90%）、GCN 30702 enhanced 232.10583/+11.15351（2.4″ 90%）、external/swiftgrbba xrt 位 232.10587/+11.15353（2.2″，BA 产品口径）。(4) 分类：t90=77.632±16.682 s（15-350 keV，external/swift_bat 快照 trigger 1070157）；GCN 30722（BAT refined）报 T90=37.55±4.79 s（15-350 keV，含系统差，两值并列备查）；GBM 目录 t90=40.192±3.278 s（50-300 keV）；GCN 30699 分类 likely LONG GRB → 按 swift_bat 目录 t90 判 lgrb（目录与通告值不一致但均 ≫2 s，不影响分类）。(5) 测光检索（2026-12-28）：仓内 gcn/archive 46,198 篇全文检索：检索式 \"210824A\" 命中 12 篇（GCN 30699、30700、30702、30704、30705、30706、30707、30708、30709、30718、30722、30730），\"1070157\" 命中 3 篇、\"210824174\" 命中 2 篇均为其子集；含源位测光/上限 4 篇：GCN 30705（NEXT r~21.1）、GCN 30708（BOOTES-5 clear>19.9）、GCN 30718（MITSuME g'/Rc/Ic，既有 3 行）、GCN 30730（UVOT white/v/b/u/w1/m2/w2 共 8 行）→ 本 PR 补 10 行、修正既有 3 行；GCN 30706（MASTER 表 4 行指向坐标距 XRT 位 1.0664°–2.9163°，逐对实算）与 GCN 30709（MASTER 表 40 行，同口径误差框扫描）按 2026-12-20 维护者裁定不入 lc、不入 unverified.tsv，仅此留证；external/rssgrbag grep \"210824\" 命中 0、grbsn_webtool SourceData 无 210824 事件、uvot_grb 命中 0、liang2023/wang2022/guidorzi2025/minaev2020 命中 0；SciX api.scixplorer.org（2026-12-28）：q=\"GRB 210824A\" 命中 12 条全为 GCN Circular（2021GCN.30699....1F 至 2021GCN.30730....1L），q=GRB210824A 0 条、q=bn210824174 0 条、q=1070157 命中 7 条中除本源 2 GCN 外均为无关量子光学论文 → 无已发表研究论文、无期刊测光表，articles 留空（GCN 通告不入 articles）；TNS：本源各 GCN 均无对应体证认、非 AT/SN 类，未入 TNS。结论：零已发表测光，补 10 行。(6) 原文笔误备查：GCN 30718 正文称源位误差区域出处为 \"V. D'Elia et al. GCN Circular #30706\"——30706 实为 MASTER 通告，XRT refined 分析（D'Elia）实为 GCN 30704，该笔误不影响数值。原 extra_data.t0_basis=meta_trigger、t0_note=\"t0 为 meta trigger-time（真实触发时刻）\" （bot 值，已按 §3.10 改写）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog",
+    "t0_note": "T0 为触发仪器 Swift/BAT 官方目录 trigger_time 2021-08-24T04:10:01.645220Z（2026-12-28 审核改判；原 bot 值 2021-08-24T04:10:03Z 实为 Fermi GBM 触发时刻 GCN 30699，t0_basis 原 meta_trigger，已弃）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
   },
   "articles": [],
   "host_galaxy": null
