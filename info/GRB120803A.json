@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB120803A",
-  "alias": [],
-  "ra": 269.531,
-  "dec": -6.733,
-  "T0": "2012-08-03T07:22:16Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 120803A",
+    "BAT 529582",
+    "Swift 529582"
+  ],
+  "ra": 269.51257,
+  "dec": -6.76277,
+  "T0": "2012-08-03T07:22:16.104060Z",
+  "T0_ref": "external/swift_bat：BAT 529582 trigger_time=2012-08-03T07:22:16.104060Z（GCN 13565 通告整秒 07:22:16 UT 一致；external/swift_grb=2012-08-03T07:22:16Z）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,36 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 150.0,
-  "pos_ref": "GCN 13568",
+  "pos_error": 4.5,
+  "pos_ref": "UKSSDC Swift-XRT GRB Catalogue（external/swift_xrt_live 快照 2026-07-21，Evans+2009）：RA,Dec=269.51257,-6.76277，poserr=4.5″（90% containment）；交叉核 GCN 13569：269.5140,-6.7628，4″（90% containment）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "[导入] bot 由 UKSSDC Burst Analyser XRT 光变导入新建（Evans+2007,2009；bot 原 comment）。[身份] Swift/BAT 触发 GRB 120803A（trigger 529582，2012-08-03T07:22:16 UT，GCN 13565）；同日 GRB 120803B（BAT 529606，11:06:06 UT）为独立事件，无关联、未合并。[T0] bot 原值 2012-08-03T07:22:16Z（整秒，与 GCN 13565 一致）；按触发仪器目录亚秒补全 → 2012-08-03T07:22:16.104060Z（external/swift_bat「GRB 120803A」trigger_time 全值；external/swift_grb=2012-08-03T07:22:16Z 整秒互证）；δ=+0.104060 s，全表 time 数值不动、mjd:=新T0+time 整体平移重算（恰 7 位小数；X 射线 10keV 行同样只动 mjd、source 恒空）。[定位] bot 原值 BAT 地面位 ra/dec=269.531/-6.733（150″=2.5′、90% containment，GCN 13568）→ XRT 增强位 ra/dec=269.51257/-6.76277（UKSSDC Swift-XRT GRB Catalogue，external/swift_xrt_live 快照 2026-07-21，poserr=4.5″；目录 docs 明示「All errors in this table are given at the 90% confidence level」，Evans+2009）；与 GCN 13569 XRT 团队位（269.5140/-6.7628，4″、90% containment）实算角距 5.11″，同一对应体两次精化取目录最终值；实算距旧 BAT 地面位 125.8″≈2.1′（与 GCN 13569「only 2 arcmin from the refined BAT position」一致）；实算距 BAT on-board 位（269.565/-6.715，GCN 13565）254.4″≈4.2′（与 GCN 13569「4.2 arcmin」一致）；pos_error_confidence=90（两处来源原文均明示 90% containment）。[余辉证实] GCN 13615：XRT 2012-08-10 复测 4.1 ks，GCN 13569 源 3σ 上限 3.4e-3 ct/s 不再检出、显著衰减 → 确证为该 GRB 的 X 射线余辉。[分类] sub_tag=lgrb：t90=8.888±2.295 s（external/swift_bat，15-350 keV）、GCN 13568 给 T90=10.0±3.6 s，>2 s，按目录 t90 判 lgrb（GCN 13565 XRT 团队亦按 long GRB 处置）。[alias] GRB 120803A（GCN 13565 原文用名）、BAT 529582（external/swift_bat name_alt）、Swift 529582（external/swift_grb name_alt）。[测光修正] ISON-NM 两行（GCN 13617）与 MITSuME Okayama 三行（GCN 13574）均为 XRT 误差圈（GCN 13569）内源位 3σ 上限，保留并逐行修正（详见行 comment）：ISON time 由误录的观测起点 T+141 s 改照原表「T0+ mid」列（222.912/1283.904 s）、补 time_err=半曝光；MITSuME time 维持 MID-UT 中点 26565 s、补 time_err=1980 s；全部行 Gext_corr=n（GCN 13565 明示未做银消改正、E(B-V)=0.94，GCN 13574/13617 全文无改正声明）；UVOT White 行撤回（见文末留证）。[测光检索（2026-12-28）] 仓内 gcn/archive 46,198 篇全文检索「120803」命中 15 篇：本源 6 篇（13565/13568/13569/13574/13615/13617，逐篇实读，光学数值即上述上限）＋13570（MITSuME Akeno，经 erratum GCN 13576 判属 GRB 120803B）＋13576（erratum 本体）＋GRB 120803B 相关 7 篇（13566/13567/13571/13572/13575/13583/18183）；external/rssgrbag 0、grbsn_webtool 0、mpe_greiner 本源行无 OT 标记、liang2023/wang2022/guidorzi2025/minaev2020 各 0；ADS（api.adsabs.harvard.edu/v1，SciX 同平台 token）「GRB 120803A」命中 8 篇＝上述全部 GCN 通告、无期刊论文，「120803A」同 8 篇，「529582」0 篇；arXiv 元数据检索「GRB 120803A」0 篇；SciX api.scixplorer.org 被 AWS WAF 人机验证拦截（HTTP 405，token/token-back 均被拦，已登记 audit/unverified.tsv），不影响结论（ADS legacy 端点检索成功）；TNS 不适用（GRB 通告命名、无 AT/SN 条目）。结论：无已发表测光表、无红移测量（redshift=null），光学对应体从未探测到（仅上述上限）。本 PR lc 7→6 行（撤回 1 行、修正 5 行＋X 射线行只动 mjd），无新增行。【测光与检索留证（2026-12-20 维护者裁定，宽视场/典型深度上限不入 lc）】撤回 UVOT White 1 行：GCN 13565「The typical 3-sigma upper limit has been about 19.6 mag」系 2.7′×2.7′ FC sub-image（覆盖 BAT on-board 误差圈 25%、中心=指向位）典型深度，非源位测量——XRT 源距指向中心实算 254.4″≈4.2′，超出 sub-image 半对角 1.91′（半宽 1.35′）；同告 8′×8′ on-board 源表「typically complete to about 18 mag」同为典型深度；两者均不入 lc、不入 unverified.tsv。保留 5 行源位上限（ISON-NM×2、MITSuME×3，均显式在 GCN 13569 XRT 误差圈内）。lc 7→6 行。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20077530",
+      "title": "An online repository of Swift/XRT light curves of gamma-ray bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
