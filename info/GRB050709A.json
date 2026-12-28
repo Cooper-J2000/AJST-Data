@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB050709A",
-  "alias": [],
-  "ra": 345.375,
-  "dec": -38.983333,
-  "T0": "2005-07-09T22:36:37Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB050709.94",
+    "GRB 050709S"
+  ],
+  "ra": 345.362321,
+  "dec": -38.977711,
+  "T0": "2005-07-09T22:36:36.7Z",
+  "T0_ref": "GCN 3570（HETE Science Team）原文『The HETE FREGATE, WXM, and SXC instruments detected GRB 050709 at 22:36:37 UT (81396.7 SOD) on 9 July 2005』；81396.7 SOD=22:36:36.7 UT，按 §3.2 亚秒照录（不写 T0_offset）。备查：Villasenor+2005（Nature 437,855）经 Covino+2005 引述为 2005 Jul 9.94209 UT（=22:36:36.6，与 SOD 值差 0.12 s，≥60 ms 依 §3.8 于 PR 报告）；external/uvot_grb trigger_time=2005-07-09T22:36:37Z（Swift 侧整秒）。",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "HETE-2",
@@ -13,13 +16,13 @@
     "grb",
     "kilonova"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 3605",
-  "comment": "2026-11-04 SciX 补充：macronova（Jin+2016），加 kilonova 标签与文献（仅元数据）。\n2026-11-04 SciX 补充：macronova（Jin+2016），加 kilonova 标签与文献（仅元数据）。\n2026-11-04 SciX 补充：macronova（Jin+2016），加 kilonova 标签与文献（仅元数据）。",
+  "pos_error": 0.25,
+  "pos_ref": "Hjorth+2005（Nature 437,859，DOI 10.1038/nature04174）OT 天体测量位 RA(J2000)=23:01:26.957, Dec(J2000)=-38:58:39.76（误差 0.25″）",
+  "redshift_type": "spec",
+  "redshift_ref": "Covino+2005（A&A 447,L5，DOI 10.1051/0004-6361:200500228；宿主 FORS2 光谱 Hα/Hβ/[O II]，z=0.1606±0.0002）；首报 GCN 3605（Gemini GMOS，z≈0.16）",
+  "comment": "审核 2026-12-28，Rusty-Harpoon@Zcode(A)，PR #2459。\n定位：原值 ra=345.375, dec=-38.983333 为 HETE SXC 地面位（GCN 3570：R.A.=+23h 01m 30s, Dec.=-38d 58' 33\"（J2000），90% 置信圆 r=1.34'；external/mpe_greiner 快照同值），按 §3.1 优先级①升级为 Hjorth+2005（Nature 437,859，DOI 10.1038/nature04174）OT 天体测量位 RA(J2000)=23:01:26.957, Dec(J2000)=-38:58:39.76（误差 0.25″，来源未标注置信水平故 pos_error_confidence 留空）。备查：Covino+2005（A&A 447,L5）OT 位 23:01:26.96,-38:58:39.3（0.25″）；Chandra 位 23:01:26.96,-38:58:39.5（90% 0.5″，Fox GCN 3585/Fox+2005 Nature 437,845）。\nT0：原值 2005-07-09T22:36:37Z 为 GCN 3570 整秒四舍五入；现按原文亚秒记法『22:36:37 UT (81396.7 SOD)』改 T0=2005-07-09T22:36:36.7Z（§3.2 亚秒照录，不写 T0_offset）；δ=T0_old−T0_new=+0.3 s，lc 全表 mjd:=T0+time 重算（恰 7 位小数），行数行序不变。\n分类：sub_tag lgrb→sgrb。依据：GCN 3653 短脉冲 t90=0.07±0.01 s（30–400 keV）／t90=0.220±0.050 s（2–25 keV）；Minaev+2020 归 Type I（I+EE）；external/uvot_grb t90=0.1 s（30–400 keV，T90_REF=GCN3570 硬脉冲 100 ms）。按来源分类+目录/文献 t90 判 sgrb（§3.9）。\n红移：z=0.1606±0.0002，redshift_type=spec（Covino+2005 宿主 FORS2 光谱）；首报 GCN 3605（Gemini GMOS，z≈0.16）。\nalias：新增「GRB050709.94」（GCN 3589 原文用名 GRB050709.94，日分数形）；新增「GRB 050709S」（external/mpe_greiner name_alt，官方目录别名）。HETE2-SXC 应答触发号 3862 见 GCN 3569（PROMPT 自动响应记录）。\n测光检索（2026-12-28）：仓内 gcn/archive 全文检索「050709」命中 18 篇，其中本源 14 篇（GCN 3569/3570/3571/3572/3577/3578/3585/3589/3605/3612/3653/3686/3688/3702），另 4 篇仅顺带提及（3962/4384/5062/6661）；external/rssgrbag 140 行 0 命中；external/grbsn_webtool 无本事件目录；SciX API 两把 token 均遇 AWS WAF 人机验证（通道级受阻，未据此作「无文献」结论），改以 GCN 交叉引用链定位全部已知测光文献并经 arXiv 取原文：Hjorth+2005（astro-ph/0510096）、Fox+2005（astro-ph/0510110）、Covino+2005（astro-ph/0509144v2）、Watson+2006（astro-ph/0604153）、Jin+2016（arXiv:1603.07869）。检索到的无数值条目不入库：GCN 3569（~27h，仅『limit of the DSS』无数值）、GCN 3572 第二历元（Jul 11 10:19，无流量）、Hjorth+2005 Jul 19.40 B/V/I 三历元（表1 无流量值）、Jin+2016 371.8d HST（无值）。TNS 不适用（GRB 源）。本 PR 补入 6 行：Jin+2016 VLT V/R 独立再归算 2 行 + Fox+2005 表1 VLA 8.46GHz OT 位上限 4 行；lc 行数 41→47（X 射线行 0 行）。\n2026-12-20 裁定撤回（宽场/误差盒/指向中心限量不入 lc）：GCN 3571 Bronberg CR=20.0、R=19.5 两行（误差盒扫描限量），GCN 3577 UVOT V 21.08/21.64 两行（6″ 光阑测于 HETE 位，OT 距圆心约 36″），GCN 3578 VLA 5σ=0.1075 mJy（SXC 误差区扫描）——共 5 行置 discard=y 并逐行留证；维护者合并时可删。\n宿主测光处置：GCN 3702 两历元『探测』Rc=21.16±0.26／21.06±0.21 为宿主星系测量（原文明言探测 host、ISIS2 差分未见 afterglow），置 discard=y 留本表备查、未写入 host_galaxy.photometry（后者为 Fong+2022/Savaglio+2009 已审定集合）；Fox+2005 表1 du Pont R=21.05±0.15 与 Subaru K′=19.2±0.1 为括号宿主值，前者 discard 留证、后者未入库。\n2026-11-04 SciX 补充：macronova（Jin+2016），加 kilonova 标签与文献（仅元数据）。",
   "sub_tag": [
-    "lgrb"
+    "sgrb"
   ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
@@ -53,7 +56,12 @@
         "v": 0.06
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
   },
   "articles": [
     {
@@ -95,6 +103,13 @@
       "source": "bot",
       "title": "Uniform Modeling of Observed Kilonovae: Implications for Diversity and the Progenitors of Merger-driven Long Gamma-Ray Bursts",
       "url": "https://ui.adsabs.harvard.edu/abs/2025ApJ...979..190R"
+    },
+    {
+      "name": "Watson+2006",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Are short gamma-ray bursts collimated? GRB050709, a flare but no break",
+      "url": "https://doi.org/10.1051/0004-6361:20065380",
+      "bibtex": "@ARTICLE{2006A&A...454L.123W,\n       author = {D. Watson and J. Hjorth and P. Jakobsson and D. Xu and J. P. U. Fynbo and J. Sollerman and C. C. Th{\\'o}ne and K. Pedersen},\n       title = {Are short gamma-ray bursts collimated? GRB050709, a flare but no break},\n       journal = {Astron. Astrophys.},\n       year = {2006},\n       volume = {454},\n       pages = {L123-L126},\n       doi = {10.1051/0004-6361:20065380},\n       eprint = {astro-ph/0604153},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2006A%26A...454L..123W/abstract},\n}"
     }
   ],
   "host_galaxy": {
