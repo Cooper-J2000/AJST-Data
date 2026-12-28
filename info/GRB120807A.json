@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB120807A",
-  "alias": [],
-  "ra": 241.273,
-  "dec": -47.455,
-  "T0": "2012-08-07T07:09:37Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 120807A",
+    "BAT 530267"
+  ],
+  "ra": 241.26016,
+  "dec": -47.47972,
+  "T0": "2012-08-07T07:09:37.753700Z",
+  "T0_ref": "GCN 13602（Swift/BAT trigger 530267 原文 07:09:37 UT）；亚秒按 §3.2「只差亚秒以触发仪器给出的亚秒值为准」直接改进 T0：external/swift_bat 目录 trigger_time=2012-08-07T07:09:37.753700Z（不写 T0_offset）；互证：GCN 13602 原文 XRT 起测 07:10:49.4 UT＝触发后 71.6 s 与亚秒值自洽（若取整秒 37.000Z 应为 72.4 s）；external/swift_grb 目录 07:09:37Z 为整秒口径备查",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -13,14 +16,22 @@
     "grb"
   ],
   "pos_error": 1.8,
-  "pos_ref": "GCN 13603",
+  "pos_ref": "GCN 13603（Enhanced Swift-XRT position，astrometrically corrected，RA,Dec=241.26016,-47.47972，1.8″ radius, 90% confidence）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-28，Rusty-Harpoon@Zcode(A)，PR #2463。定位：原 ra=241.273, dec=-47.455 为 Swift-BAT 地面位（GCN 13604，2.1′ radius, 90% containment），而 pos_error=1.8″ 是 GCN 13603 XRT enhanced 的误差口径（bot 坐标与误差混装）；现按 §3.1 优先级②改为 XRT astrometrically corrected 位 RA,Dec=241.26016,-47.47972（1.8″ radius, 90% confidence，XRT-UVOT alignment 匹配 USNO-B1）；旧 BAT 地面位备查：241.273,-47.455（GCN 13604）；BAT onboard 位备查：241.211,-47.490（3′，GCN 13602）；SciX 全文检索无已发表光学对应体坐标，优先级①无适用项；来源明确 90% confidence，pos_error_confidence=90。T0：原 2012-08-07T07:09:37Z（GCN 13602 整秒）；触发仪器目录 external/swift_bat 亚秒 trigger_time=2012-08-07T07:09:37.753700Z，按 §3.2 直接改进 T0，δ=+0.7537 s，不写 T0_offset（无 >1 s 偏移证据）；trigger 530267 经 GCN 13602/13603/13604/13610 全链条互证，与 swift_bat/swift_grb/swiftgrbba 三快照 trigger_time 对表仅亚秒差（触发仪器目录精化），无 bot ETL 时标家族整秒/整毫秒机制差；GCN 13607 原文 RAPTOR 起测 07:09:38.7 UTC＝触发后 1 s 亦与亚秒值自洽。X 射线行时间轴：lc 内 17 行 10keV（UKSSDC Swift Burst Analyser）time 本为 BAT 触发纪元，按 §3.8「保 time、重算 mjd」仅改 mjd := 新 T0 + time（恰 7 位小数、全表统一），time/flux/band/comment/source 一律不动，source 恒空不署名，行数行序不变。sub_tag=lgrb：external/swift_bat 目录 t90=19.884±5.763 s（15-350 keV，按目录 t90 判 lgrb）；备查 GCN 13604 原文 T90 (15-350 keV)=20.0±5.8 s、external/swift_grb 目录 t90=20.59 s（15-150 keV）。alias 证据：GRB 120807A＝external/swift_bat/swift_grb 目录 name 与 GCN 13602 subject 原文用名；BAT 530267＝external/swift_bat name_alt（GCN 13602 原文 trigger=530267）。银消口径：GCN 13605 原文 magnitudes … not corrected for galactic dust extinction（R 波段银消约 4 mag，Schlegel+1998，银坐标 lon=333.3260 lat=+3.6420）→TAROT 两行 Gext_corr=n；GCN 13616 原文 not corrected for the Galactic extinction（E(B-V)=1.41，Schlegel+1998）→UVOT 九行 Gext_corr=n；GCN 13607 全文无改正声明（全文检索）→RAPTOR 行 Gext_corr=n。UVOT 星等系统：GCN 13616 原文 using the UVOT photometric system（Breeveld et al. 2011, AIP Conf. Proc. 1358, 373）＝Vega 系。TAROT/RAPTOR 原文未声明星等系统，mag_system 留空。Fermi/LAT：GCN 13608 给 0.1–10 GeV、47.5 s 内上限 1.27e-5 ph/cm²/s，被 GCN 13776 以方法错误更正为 5.42e-05 ph/cm²/s（100 MeV–300 GeV，T0–T0+47.5 s；链条 13608→13776）；积分光子流量上限非 Fν 单色测光，不入 lc（备查）。测光检索留证（2026-12-28）：仓内 gcn/archive 全文检索「120807」命中 13 文件，其中 eventId=GRB 120807A 9 篇（13602/13603/13604/13605/13607/13608/13610/13616/13776），另 4 篇无关（7597/7598/7599＝GRB 080413A/B、24239＝S190425z）；检索「530267」命中 5 文件（13602/13604/13605/13607/13610，均本源）；external/rssgrbag/lightcurve.jsonl 140 行 0 命中、external/grbsn_webtool/SourceData 0 事件、external/uvot_grb 目录覆盖 2005-01-17 至 2010-12-25 无本源；SciX（api.scixplorer.org）q=\"GRB 120807A\" OR \"GRB120807A\" 命中 10 条全为 GCN/GCNR（含 GCN Report 377.1 题录 2012GCNR..377....1M，reports 页 在线 404 未取到，UVOT 上限以 GCN 13616 为准）、abs:(530267) 命中 0、full:\"GRB 120807A\" 排除 GCN/GCNR bibstem 命中 0 → 无已发表研究论文、无光学对应体发表位、无红移。新增 10 行：TAROT 续帧窗口上限 1 行（GCN 13605）+ UVOT 上限 9 行（GCN 13616）；修改 2 行（GCN 13607 RAPTOR 曝光起点改中点、GCN 13605 TAROT 首帧窗口中点与半宽）；17 行 10keV X 射线行仅随 T0 平移 mjd。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
