@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB121024A",
-  "alias": [],
-  "ra": 70.466667,
-  "dec": -12.266667,
-  "T0": "2012-10-24T02:56:12Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 121024A",
+    "BAT 536580",
+    "Swift 536580"
+  ],
+  "ra": 70.472083,
+  "dec": -12.290694,
+  "T0": "2012-10-24T02:56:12.478460Z",
+  "T0_ref": "external/swift_bat trigger_time=2012-10-24T02:56:12.478460Z（Swift/BAT trigger 536580；GCN 13886 只给整秒 02:56:12 UT；external/konus_wind trigger_time=2012-10-24T02:56:12.478Z 互证）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,11 +16,11 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 13890",
-  "comment": null,
+  "pos_error": 0.4,
+  "pos_ref": "Varela+2016（A&A 589 A37）GROND 余辉天测位 RA=04:41:53.30 Dec=-12:17:26.5（0.4 arcsec/坐标）",
+  "redshift_type": "spec",
+  "redshift_ref": "Friis+2015（MNRAS 451 167）z=2.298（X-shooter 吸收谱）；GCN 13890 初报同值（备查）",
+  "comment": "定位：旧值 ra=70.466667，dec=-12.266667（external/mpe_greiner 快照坐标，≈Swift/BAT onboard 位 GCN 13886 70.467,-12.269，误差 3 arcmin radius 90% containment）→ 新值 ra=70.472083，dec=-12.290694（Varela+2016 A&A 589 A37：GROND 对余辉的天测位 RA(J2000)=04:41:53.30，Dec(J2000)=-12:17:26.5，原文不确定性 0.4 arcsec/坐标；原文未声明置信水平，pos_error_confidence 留空）；GCN 13894 Swift-XRT enhanced 位 70.47208,-12.29052 ±1.4 arcsec（radius, 90% confidence）—0.63″、UVOT fc 位 70.47201,-12.29079（0.78″ 90%，GCN 13886）—0.43″、external/swift_xrt_live 快照 70.47212,-12.29059（2.0″ 90%）—0.40″、external/konus_wind 70.47212,-12.29058—0.43″，角距逐对实算；旧 bot 位与 OT 位角距 88.57″（远超一切误差圆），佐证旧值系粗化 BAT 位。T0：旧值 2012-10-24T02:56:12Z（bot，GCN 13886 通告只给整秒）→ 新值 2012-10-24T02:56:12.478460Z（external/swift_bat 目录 trigger_time；external/konus_wind 02:56:12.478 互证）；全表 time 不动、mjd := 新 T0 + time 整体重算（δ=+0.478460 s；原 mjd 均为 bot 按 T0+time 的换算缓存而非来源发布绝对时刻；117 条 10keV X 射线行同样只动 mjd、source 保持空、行数行序不变）。sub_tag=lgrb 依据：t90=67.968±31.72367 s（external/swift_bat，15-350 keV）；GCN 13899 原文 T90 (15-350 keV) is 69 +- 32 sec；按目录 t90 判 lgrb。alias：GRB 121024A ← GCN 13886 标题原文用名（本案 19 篇相关通告 GCN 13886-13931 标题均用此名）兼 external/swift_bat name；BAT 536580 ← external/swift_bat name_alt（GCN 13886 原文 trigger=536580）；Swift 536580 ← external/swift_grb name_alt（官方目录名）。红移：z=2.298（GCN 13890 VLT/X-shooter 吸收谱 damped-Lya+金属线，Friis+2015 同值；宿主发射线 Hβ z=2.3012、[O III] 5007 z=2.3015，见 host_galaxy）。测光检索（2026-12-28）：仓内 gcn/archive 全文检索「121024」命中 20 篇（19 篇为本案 GCN 13886/13887/13888/13889/13890/13891/13892/13893/13894/13896/13897/13898/13899/13900/13901/13903/13904/13928/13931，1 篇 GCN 15377 为另一事件勘误与本案无关），19 篇中全部测光数值逐条核对入库或确认已在库（13889 无数值、13892/13894/13899 无光学数值）；external/rssgrbag 0 行、grbsn_webtool 无该源、uvot_grb/heasarc_grbcat/fermi_gbm/guidorzi2025/wang2022/liang2023/minaev2020 均 0 命中、mpe_greiner/swiftgrbba/konus_wind 各 1 行（身份互证）；SciX API WAF 拦截、命中数浏览器口述不可复算（unverified.tsv search-limited 行留证），研究论文全部实际取原文核对：Friis+2015（Skynet 附录 5 表 77 行=库内 PROMPT 块，全量对账；77 行 time 按 Time(h)=曝光中点全表重锚（待决①留维护者回退）、27 行非对称误差统一取均值、4 行 bot time 算术错一并更正）、Varela+2016（SED 表 42 行=库内 GROND 块全量对账；APEX 345GHz 1σ 上限 4 条新入库；CARMA/EVLA 补 VoR 误差）、Wiersema+2014（ED Table 3 七历元：晚期两历元 14 行新入库，其余五历元与 Varela+2016 同一 GROND 观测、按 §3.4 只留 Varela 版本并留证）、Varela+2025（121024A 仅复用 Varela+2016 结果、无新测光表）、Mao+2017/Baxter+2025（理论文章，无测光表，articles 不录）；UKSSDC UVOT Burst Analyser qdp 官方产品 46 行逐值复算（AB 证认）；uvot-white 3 行出处不可考置 discard=y（数值保留待裁；UVOT quicklook 产物 uproduct_lc.txt 实查仅 V/B/U/uvw1/uvw2/uvm2、无 white）；GCN 13901 初报 v 波段不发达判定亦被 quicklook（v=18.56±0.51 检出）与 BA（18.55AB）双官方产品推翻，佐证以 BA 为同曝光有效版的版本裁决；补 Friis 学位论文（arXiv:1512.03205）附录 i′ 表5 行（DAO i′ 数据仅载于学位论文，第 4 类来源入库并留注）；GCN 直录行 telescope/instrument 列规范化（bot 常将望远镜名塞入 instrument 列）；本 PR 新增 23 行、删除 0 行。",
   "sub_tag": [
     "lgrb"
   ],
@@ -79,7 +83,12 @@
         "v": 20.608853850818676
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
   },
   "articles": [
     {
@@ -104,20 +113,6 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2016A&A...589A..37V"
     },
     {
-      "bibtex": "@ARTICLE{2017ApJ...838...78M,\n       author = {{Mao}, Jirong and {Wang}, Jiancheng},\n        title = \"{Linear Polarization, Circular Polarization, and Depolarization of Gamma-ray Bursts: A Simple Case of Jitter Radiation}\",\n      journal = {\\apj},\n     keywords = {gamma-ray burst: general, radiation mechanisms: non-thermal, shock waves, turbulence, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2017,\n        month = apr,\n       volume = {838},\n       number = {2},\n          eid = {78},\n        pages = {78},\n          doi = {10.3847/1538-4357/aa6628},\narchivePrefix = {arXiv},\n       eprint = {1704.03602},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2017ApJ...838...78M},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Mao+2017",
-      "source": "bot",
-      "title": "Linear Polarization, Circular Polarization, and Depolarization of Gamma-ray Bursts: A Simple Case of Jitter Radiation",
-      "url": "https://ui.adsabs.harvard.edu/abs/2017ApJ...838...78M"
-    },
-    {
-      "bibtex": "@ARTICLE{2025MNRAS.543.1039B,\n       author = {{Baxter}, Thomas and {Kobayashi}, Shiho},\n        title = \"{Probing the axial symmetry of gamma-ray burst jets using afterglow polarimetry}\",\n      journal = {\\mnras},\n     keywords = {magnetic fields, polarization, radiation mechanisms: non-thermal, relativistic processes, gamma-ray bursts, High Energy Astrophysical Phenomena},\n         year = 2025,\n        month = oct,\n       volume = {543},\n       number = {2},\n        pages = {1039-1047},\n          doi = {10.1093/mnras/staf1547},\narchivePrefix = {arXiv},\n       eprint = {2503.07589},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2025MNRAS.543.1039B},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Baxter+2025",
-      "source": "bot",
-      "title": "Probing the axial symmetry of gamma-ray burst jets using afterglow polarimetry",
-      "url": "https://ui.adsabs.harvard.edu/abs/2025MNRAS.543.1039B"
-    },
-    {
       "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
       "name": "Dainotti+2024",
       "source": "bot",
@@ -130,14 +125,37 @@
       "source": "bot",
       "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
       "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+    },
+    {
+      "name": "Varela+2025",
+      "url": "https://doi.org/10.1051/0004-6361/202554710",
+      "title": "The GROND gamma-ray burst sample: II. Fireball parameters for four gamma-ray burst afterglows",
+      "bibtex": "@ARTICLE{2025A&A...701A..11V,\n  author = {{Varela}, K. and others},\n  title = \"{The GROND gamma-ray burst sample: II. Fireball parameters for four gamma-ray burst afterglows}\",\n  journal = {\\aap},\n  year = 2025,\n  volume = {701},\n  eid = {A11},\n  pages = {A11},\n  doi = {10.1051/0004-6361/202554710},\n  eprint = {2507.09002},\n  archivePrefix = {arXiv},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Friis2015-thesis",
+      "url": "https://arxiv.org/abs/1512.03205",
+      "title": "Exploring Gamma-Ray Bursts, Their Immediate Environment and Host Galaxies (PhD thesis, Dalarna University; DAO i' photometry table)",
+      "bibtex": "@PHDTHESIS{Friis2015thesis,\n  author = {{Friis}, M.},\n  title = \"{Exploring Gamma-Ray Bursts, Their Immediate Environment and Host Galaxies}\",\n  school = {Dalarna University},\n  year = 2015,\n  eprint = {1512.03205},\n  archivePrefix = {arXiv},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
-    "comment": "Krühler+2015: Host emission-line spectroscopy from the X-shooter sample; no per-source redshift uncertainty is stated in the CDS table. Coordinates are J2000 eq_FK5 positions from Simbad via the CDS/VizieR table, not new astrometry measured by this paper. The paper states that fluxes, spectra, and photometry are corrected for Galactic foreground reddening; incidental AB magnitudes therefore have gext_corr=true.\nKrühler+2015: Source access: CDS/VizieR J/A+A/581/A125 plus arXiv HTML for paper-only values and appendices; the A&A full-text route returned 403.\nMerged-field decision: host coordinates taken from Krühler+2015 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Krühler+2015 according to the recency/method priority rule.",
-    "dec": -12.26833,
-    "ra": 70.46667,
+    "comment": "宿主证认：Wiersema+2014（WHT/ACAM，2013-02-15，burst+114.8 d，14×180 s Sloan r）在余辉位置清晰检出源并判为宿主（r'=24.03±0.20，原文未声明定标系统）；Friis+2015 对该宿主做 X-shooter 发射线与吸收谱联合研究。坐标：宿主即余辉天测位（Varela+2016 GROND，0.4 arcsec/坐标），host 坐标由旧值 ra=70.46667，dec=-12.26833 改为 ra=70.472083，dec=-12.290694——旧值 ≈ Swift/BAT onboard 位（GCN 13886 70.467,-12.269），与 OT 位相距 82.7 arcsec，不可能为 z=2.3 宿主（Simbad 级 GRB 粗位误植），旧值留查。红移：Hβ 发射线 z=2.3012（Friis+2015 表：Hβ 2.3012、[O III] 5007 2.3015/2.3010、Hα 2.3010），保留 2.3012（spec）。Krühler+2015（CDS J/A+A/581/A125）本机不可达（CDS 整站阻断，2026-12-28 实测），其 CDS 表值未复核。Friis+2015 Table 4 另给晚期宿主测光（HAWK-I J=22.4±0.1/K=20.8±0.2 @355.1-355.2 d；NOT/ALFOSC B=24.2±0.2/R=23.8±0.3/i=23.8±0.3 @440.0-483.9 d；GTC/OSIRIS g'=24.9±0.1/z'=23.2±0.3 @491.3 d），定标系统未声明（GD71/SA95-193 Landolt 标准），仅 WHT r′=24.03±0.20 一点录入 host_galaxy.photometry（mag_sys 留空——原文未声明定标系统）。",
+    "dec": -12.290694,
+    "ra": 70.472083,
     "redshift": 2.3012,
     "redshift_type": "spec",
-    "source": "Krühler+2015"
+    "source": "Wiersema+2014;Friis+2015",
+    "photometry": [
+      {
+        "band": "r",
+        "mag": 24.03,
+        "mag_err": 0.2,
+        "mag_sys": "",
+        "source": "Wiersema+2014（WHT/ACAM Sloan r，定标系统原文未声明，mag_sys 留空）"
+      }
+    ]
   }
 }
