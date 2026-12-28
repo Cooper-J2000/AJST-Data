@@ -1,26 +1,36 @@
 {
   "transient_id": "GRB120308A",
-  "alias": [],
-  "ra": 219.123,
-  "dec": 79.674,
-  "T0": "2012-03-08T06:13:38Z",
-  "T0_ref": null,
+  "alias": [
+    "BAT 517234"
+  ],
+  "ra": 219.083542,
+  "dec": 79.686722,
+  "T0": "2012-03-08T06:13:38.654560Z",
+  "T0_ref": "Swift/BAT catalog trigger_time=2012-03-08T06:13:38.654560Z (external/swift_bat normalized.jsonl); GCN 13017: 06:13:38 UT",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 4.5,
+  "redshift": 2.22,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.9,
-  "pos_ref": "GCN 13023",
-  "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 0.55,
+  "pos_ref": "Perley+2016 Table 3 = Swift/UVOT position (GCN 13025)",
+  "redshift_type": "phot",
+  "redshift_ref": "Steele+2017 Table 3, doi:10.3847/1538-4357/aa79a2（z=2.22+0.25/−0.27；原始推导 Mundell+2013, doi:10.1038/nature12814）",
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-28）。身份：Swift/BAT 触发 517234（GCN 13017）；gcn/archive 全文检索 '120308' 命中 14 篇、'517234' 命中 4 篇（13017/13018/13022/13024），均属本源、无同日他事件混淆；GRB 120308（无 A 后缀）不存在对应通告。[T0] 旧值 2012-03-08T06:13:38Z 为 GCN 13017 整秒；按触发仪器目录快照（external/swift_bat trigger_time=2012-03-08T06:13:38.654560Z，与通告差 0.654560 s<1 s）取亚秒值；Swift 生态的相对时刻即以该历元为零点（GCN 13017：XRT 起观 06:15:11.3 UT=触发后 92.6 s 可证）；lc 全表 time 列不动、mjd:=T0+time 全表重算恰 7 位小数（X 射线 236 行仅动 mjd、source 恒空）。[定位] 原库 ra/dec=219.123/79.674 为 BAT 地面位（GCN 13022，1.3′、90%），bot 误配了 XRT enhanced 的 1.9″ 误差半径；按 2026-11-30 裁定改取已发表光学对应体位置：Swift/UVOT 光学对应体 14:36:20.05 +79:41:12.2（J2000）=219.083542/79.686722，误差 0.55″（90% 包含半径，GCN 13025 明示），Perley+2016 Table 3 采纳同值（best afterglow position，系于 2MASS 天测系统）；备查：XRT enhanced 219.08506/+79.68651 ±1.9″（90%，GCN 13023）、LT 候选体 14:36:19.97 +79:41:12.4（GCN 13018，USNO-B1）；旧值 219.123/79.674（BAT ground，1.3′）留档。[红移] 旧值 4.5 来自 catalog:mpe_greiner（该目录 z_flag=ul，即目录上限）弃用；改取测光红移 z=2.22(+0.25/−0.27)（Mundell+2013 推导，Steele+2017 Table 3 VoR 转载并注明 'derived photometric redshift is z≈2.2'）；相容上限：宿主 photo-z z<3.7（Perley+2016 Table 3）、UVOT u 波段非探测 z<4（GCN 13025）；Mundell+2013 VoR（nature.com）HTTP 503 不可达（×4，含 doi.org 跳转）、无 arXiv 版，登记 audit/unverified.tsv；其数值经由 Steele+2017 VoR（已取，与 Mundell 原文一致性由 Steele+2017 §4.10 'no changes to the results originally presented' 背书）。[分类] t90=61.256±16.815 s（15-350 keV，external/swift_bat 目录）＝GCN 13022 精化分析 60.6±17.1 s＝Steele+2017 Table 3 61.3 s（Lien+2016）——按目录 t90 判 lgrb。[alias] BAT 517234：Swift/BAT 触发号（GCN 13017/13022 原文 'trigger=517234'；external/swift_bat name_alt）。[lc] 基线 264 行（X 射线 236＋其他 28）→ 290 行（X 射线 236 未动＋其他 54）。删 1 行：GCN 13017 UVOT finding chart 'typical 3-sigma upper limit ~19.2 mag'（典型深度/指向中心限量，2026-12-20 维护者裁定 7b 不入 lc；源位置 u>20.9 由 GCN 13025 保留）。GCN 27 行逐行重锚：UVOT（GCN 13025）起点误锚改窗口/曝光中点并补 time_err（uvw2 原导入 498 s 应为 T_start 438 s、uvw1 原导入 514 s 应为 512 s）、mag_system=Vega（GCN 13025 引 UVOT photometric system, Breeveld+2011）、原文明示未做银消改正 E(B-V)=0.03；ISON-NM（GCN 13019）无滤光片（原文 unfiltered，USNO-B1.0 R2 定标）→ band=G、首帧 30 s 起点误锚改中点 212 s；LT r'=17.2（GCN 13018）同帧 RATCam 曝光被 Steele+2017 VoR Table 5 以 SDSS r' 定标＋银消改正重发布 17.19±0.08 → discard=y 留溯源；PAIRITEL（GCN 13020/13027）、IAC80（13021）、MITSuME（13026）、CAHA（13028）补 time_err；LOAO（13031）mid-point 原导入 17379 s 与原文 17274 s 不符、按原文改；RTT150（13030）'marginaly detected' 语义注记。新增 27 行来自 Steele+2017 VoR Table 5 机读表（IOP suppdata apjaa79a2t5_mrt.txt）：RINGO2×16（MRT 标注 'RINGO R'，§2.3 按 SDSS r' 定标 → band=r）＋RATCam r'×6/i'×3/z'×2（→ r/i/z），time=t_start(min)+Exp/2、time_err=Exp/2，mag_system=AB（SDSS 系统），Gext_corr=y（表注 'Magnitudes are corrected for the Galactic extinction'）；出版表 29 行中 2 行 0/0/0 占位伪行不入库；GCN 通告及该文其余行未做银消改正声明 → n（全文检索依据见 PR）。[测光检索留证]（2026-12-28）仓内 gcn/archive 全文检索 '120308' 命中 14 篇（全部通读：14 篇测光均已入库或已核；13031 的 R 合像无候选且未给限值不入库）、'517234' 命中 4 篇；external/rssgrbag（Chandra & Frail 2012）无记录、grbsn_webtool 无该事件；SciX 检索 '120308A' 命中 22 篇＝13 篇 GCN＋9 篇研究/会议文献，其中带测光表者仅 Steele+2017（27 行已入库）与 Mundell+2013（VoR 不可达，同批数据经 Steele+2017 §4.10 确认数值未变）；Zhang+2015/Lan+2016 为偏振理论文献、无新测光。共补 27 行、删 1 行、重锚/修订 27 行（含 uvw2/uvw1 起点值修订）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2013Natur.504..119M,\n       author = {{Mundell}, C.~G. and {Kopa{\\v{c}}}, D. and {Arnold}, D.~M. and {Steele}, I.~A. and {Gomboc}, A. and {Kobayashi}, S. and {Harrison}, R.~M. and {Smith}, R.~J. and {Guidorzi}, C. and {Virgili}, F.~J. and {Melandri}, A. and {Japelj}, J.},\n        title = \"{Highly polarized light from stable ordered magnetic fields in GRB 120308A}\",\n      journal = {\\nat},\n         year = 2013,\n        month = dec,\n       volume = {504},\n       number = {7478},\n        pages = {119-121},\n          doi = {10.1038/nature12814},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2013Natur.504..119M},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
@@ -49,6 +59,12 @@
       "source": "bot",
       "title": "Polarimetry and Photometry of Gamma-Ray Bursts with RINGO2",
       "url": "https://ui.adsabs.harvard.edu/abs/2017ApJ...843..143S"
+    },
+    {
+      "name": "Perley+2016",
+      "url": "https://doi.org/10.3847/0004-637X/817/1/7",
+      "title": "The Swift Gamma-Ray Burst Host Galaxy Legacy Survey. I. Sample Selection and Redshift Distribution",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
