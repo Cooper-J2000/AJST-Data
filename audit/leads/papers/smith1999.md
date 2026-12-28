@@ -25,7 +25,7 @@
 | GRB970815 | 表 2、4、5 | `audit/leads/GRB970815.md` | mention-only | **过门槛**：ASM 误差框（表 4 四角）+ 2–12 keV 流量（表 2）目录/GCN 拿不到；另给 ASCA 定位圆（表 5） |
 | GRB970828 | 表 2、4、5 | `audit/leads/GRB970828.md` | mention-only | **过门槛**：同上，另给 ASCA/ROSAT 定位圆（表 5） |
 | GRB971214A | 表 2、3、5 | `audit/leads/GRB971214A.md` | mention-only | **过门槛**：ASM 误差框（表 3）+ 2–12 keV 流量（表 2）；WFC/NFI 交叉圆表 5 与 GCN 同源仅索引 |
-| GRB980703A | 表 2、4、5 | `audit/leads/GRB980703A.md` | mention-only | **过门槛**：ASM 误差框（表 4 四角）+ 2–12 keV 流量（表 2）；NFI 圆表 5 与 GCN 同源仅索引 |
+| GRB980703A | 表 2、4、5 | 无（2026-12-28 已由 Rusty-Harpoon@Zcode(A) 在 PR #2476 审核：源级卡随该 PR 删除） | extracted | 已采纳：表 2 触发时刻 04:22:45（ub 旗标）与 2–12 keV 流量上限 >18.3±0.8×10⁻⁷ erg/cm² 入 info comment（X 射线量不入 lc）；表 4 四角/表 5 交叉圆备查记录；VoR（IOP，PR #2476 实取 PDF）逐值核对——表 4/表 5 数值与 2026-10-27 卡（arXiv v1 转抄）存在 3 处小差异，以 VoR 为准 |
 
 ## 增量门槛判读
 
