@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB110223A",
-  "alias": [],
-  "ra": 345.386,
-  "dec": 87.586,
-  "T0": "2011-02-23T20:56:59Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 110223A",
+    "BAT 446674",
+    "Swift 446674"
+  ],
+  "ra": 345.852167,
+  "dec": 87.557861,
+  "T0": "2011-02-23T20:56:59.226720Z",
+  "T0_ref": "external/swift_bat trigger_time=2011-02-23T20:56:59.226720Z（BAT trigger 446674）；external/swift_grb 同值；GCN 11753 整秒 20:56:59 UT 一致",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,23 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 150.0,
-  "pos_ref": "GCN 11764",
+  "pos_error": 2.0,
+  "pos_ref": "GCN 11759；external/swift_grb（HEASARC SWIFTGRB，trigger 446674）最终增强 XRT 位",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "2026-12-28 Rusty-Harpoon@Zcode(A) 单源审核（PR #2466，base 7745e81b）。【定位改锚（§3.1）】旧值 ra=345.386/dec=+87.586、pos_error=150″（radius，90% containment，Swift/BAT 地面位，GCN 11764）留作备查；新值取增强 Swift-XRT 位 ra=345.852167/dec=+87.557861、误差 2.0″（radius，90% confidence）＝external/swift_grb（HEASARC SWIFTGRB，trigger 446674）目录快照最终值，与 external/swiftgrbba 快照 xrt_ra/xrt_dec（345.85217/87.55786）一致；GCN 11759 早期精化值 345.85354/+87.55766（539 s PC 数据）与目录最终值角距 0.754″（实算），同一产品后续精化、按 §4 以晚出目录值为准；本源无任何已发表光学/NIR 对应体（UVOT 与全部地基跟随均为非探测），故按优先级取②XRT enhanced 位、置信水平照 GCN 11759 口径填 90。与 BAT on-board 位角距 50.84″（GCN 11753 原文 '50 arcseconds from the BAT onboard position' 互证）。\n【T0 改锚（§3.2，维护者 2026-12-06 亚秒裁定）】旧值 2011-02-23T20:56:59Z（GCN 11753 整秒通告值）留作备查；新值 2011-02-23T20:56:59.226720Z＝触发仪器目录 external/swift_bat（trigger 446674）trigger_time 全值，external/swift_grb 同值互证；δ=T0_new−T0_old=+0.226720 s。行级处置（§3.3/§3.8）：lc 全表 54 行 time 与其余列不动、mjd:=T0+time 重算（恰 7 位小数）；band=10keV 的 36 行 X 射线行只动 mjd、comment/source 恒空（#1415 不变量）；本源无 T0_offset。BA（Burst Analyser）行 time 本以 BAT 触发为纪元，故走「保 time、重算 mjd」。\n【分类】t90=7.0±2.2 s（15-350 keV，Swift/BAT 精化分析 GCN 11764）＝external/swift_bat 目录 t90=7.0±2.236068 s（15-350 keV），按目录 t90 判 lgrb（§3.9）；fluence=1.6±0.4e-7 erg/cm²（15-150 keV，GCN 11764）；XRT PC 谱总吸收 2.3(+0.9/−0.8)e21 cm⁻² 高于银河值 5.6e20 cm⁻²（4.5σ，GCN 11761）；无光学对应体、无红移测定（redshift=null）。\n【alias 证据（§3.10，裸名入库、证据串留本句）】'GRB 110223A' ← GCN 11753 原文用名（'the Swift Burst Alert Telescope (BAT) triggered and located GRB 110223A (trigger=446674)'）；'BAT 446674' ← external/swift_bat name_alt；'Swift 446674' ← external/swift_grb name_alt。同日另一事件 GRB 110223B（trigger 446677，RA/Dec 150.233/−68.302）与本源无关，其数据（GCN 11754/11756/11757/11758/11760/11765）未混入。\n【测光检索留证（§3.3，2026-12-28）】仓内 gcn/archive 全文检索含 '110223' 16 篇＝本源（110223A）10 篇（GCN 11753/11755/11759/11761/11762/11763/11764/11767/11769/11772）＋同日另事件 110223B 6 篇；含 '446674' 3 篇（11753/11761/11764）；external/rssgrbag/lightcurve.jsonl 0 行、external/grbsn_webtool/SourceData 无此事件；SciX（api.scixplorer.org，Bearer token）三式检索：\"GRB 110223A\" 9 条、\"110223A\" 9 条、full:\"110223A\" 14 条——GCN 9 篇＋非 GCN 5 篇（GCN 11769 系经 full:\"GRB110223A\" 无空格式另式命中，bibcode 2011GCN.11769....1D，SciX 内可达，10 篇 GCN 均可达）（Patricelli+2024 A&A 689 A286〔2026-12-28 R2 勘误：原误挂 Piano〕 FRB-GRB 搜索〔Swift/XRT 样本，无本源光学测光〕、Shen+2024 PASJ 76 841〔R2 勘误：原误挂 Shikazono〕〔X 射线光变形态搜索〕、Tello+2013 EAS 61 65〔R2 勘误：原误挂 Tukalenko〕〔Swift 目录恒星污染统计，mention-only〕、Jelinek+2016 Adv. Astron. 2016:1928465〔BOOTES 十年综述，表 2 该源行＝228 s R>17.6 转引 GCN 11755、无新数值；VoR 403 已按 arXiv:1610.04444 全文核对并登记 audit/unverified.tsv〕、Gorbovskoy+2013 ARep 57 233〔MASTER-II 首批结果，VWF 误差盒限量类，按 2026-12-20 裁定不入库〕）；GCN 站单篇可达抽查（gcn.nasa.gov/circulars/11772 正常返回）；TNS 不适用（GRB 类，非 AT/SN/CV）。合计新增 3 行（GCN 11769 UVOT uw1/uvm2/uvw2 上限，bot 漏抽）、删除 2 行（见下）。\n【宽视场/典型深度限量处置（2026-12-20 维护者裁定，7b）】GCN 11763 Pi of the Sky North（宽视场装置）误差盒扫描上限原库 2 行（V=11.0/12.0 mag，均 time=165.0 s〔t_start 口径〕；原文窗口 20:59:44–20:59:54〔中点 170 s〕与 20:59:44–21:00:45 UT〔中点 195.5 s〕）本次删除不入 lc；GCN 11767 MASTER VWF 误差盒限量（unfiltered 12/13 mag，T+149.5/177 s）未入库同口径；GCN 11753 'list of sources typically complete to about 18 mag' 为典型深度上限、不入库。仅源位置（增强 XRT 位）测光/限量入库：UVOT（GCN 11769 九行＋GCN 11753 一行）、TELMA/BOOTES-2（11755 三行）、Liverpool Telescope（11762 五行）、AZT-11（11772 一行）。\n【mag_system 与 Gext_corr 逐行处置（§3.3）】UVOT 行（GCN 11769/11753）按 UVOT photometric system（Poole+2008，原文引用）惯例推定＝Vega；GCN 11755（USNO-B1.0 比对）、11762（USNOB-1 R2/I 定标）、11772（USNO B1.0 R=17.73 假设）均未声明 AB/Vega→mag_system 留空。Gext_corr：UVOT 两篇原文明言未做银消改正（E(B-V)=0.34，Schlegel+1998）→n；11755/11762/11772 三篇 GCN 全文均无消光改正声明（本会话逐篇通读核对）→n；36 行 10keV X 射线行不参与审核、保持原样。\n【去重】GCN 11753 White FC 速报典型上限 >19.6 与 GCN 11769 同一 FC 曝光精化值 >20.81 为同一测量（§3.4），后者 discard=n 活跃、前者 discard=y 留溯源；其余各行分属不同仪器/不同曝光的独立测量；X 射线行不参与去重。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
