@@ -1,28 +1,40 @@
 {
   "transient_id": "GRB250331B",
-  "alias": [],
-  "ra": 71.37364,
-  "dec": 43.8108,
-  "T0": "2025-03-31T04:21:10Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 250331B",
+    "BAT 1299965"
+  ],
+  "ra": 71.37219,
+  "dec": 43.81221,
+  "T0": "2025-03-31T04:19:43.475160Z",
+  "T0_ref": "Swift/BAT 触发时刻（trigger #1299965）亚秒取触发仪器官方目录：external/swift_bat trigger_time=2025-03-31T04:19:43.475160Z（快照获取 2026-07-21）；GCN 39958 整秒 04:19:43 UT 同值；GCN 39962 反算（观测起点 04:21:10 UT−87 s）一致",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 1.9,
-  "pos_ref": "GCN 39958",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 3.6,
+  "pos_ref": "swift_xrt_live（Swift-XRT GRB Catalogue 在线版，UKSSDC，Evans+2009 MNRAS 397,1177；external/swift_xrt_live 快照获取 2026-07-21）71.37219/+43.81221；GCN 39974 enhanced 位 71.37215/+43.81257 同系列前值",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "2026-12-28 审核（Rusty-Harpoon@Zcode(A)，PR #2442）。\n【身份】GRB 250331B＝Swift/BAT 触发 #1299965（GCN 39958 原文「At 04:19:43 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 250331B (trigger=1299965)」；external/swift_bat name_alt「BAT 1299965」，快照获取 2026-07-21、覆盖 GRB 041217–250605A）。同日 Swift 另触发 GRB 250331C（BAT 1299967、04:37:40.659100Z，swift_bat 快照）等，与本源易混淆的相邻事件全部排除；SVOM sb25033102（GCN 39955）已被官方判为 false trigger（GCN 39965），与本源无关；GW 事件 S250331o（GCN 39953）与本源无任何成协声明（GCN 40109 仅为其 BAT-GUANO 定位加权上限）。Swift-XRT 后续（GCN 39974 enhanced 位；39995/39996 两篇同内容 refined analysis）均锚定同一位，身份无疑。Trigger_Instrument 由「Swift」改「Swift/BAT」（GCN 39958 明确触发仪器为 BAT）。\n【T0 改锚】旧值 2025-03-31T04:21:10Z 系 COLIBRÍ 观测起点错锚：GCN 39962 原文「We started observing at 2025-03-31 04:21:10 UTC (87 s after the trigger)」，bot 导入把观测起点当触发时刻（Issue #84 家族；原 extra_data.t0_basis=meta_trigger、t0_note「t0 为 meta trigger-time（真实触发时刻）」与该值矛盾，均废，原值留此备查）。新值＝触发时刻亚秒取触发仪器自家目录：external/swift_bat trigger_time=2025-03-31T04:19:43.475160Z（trigger 1299965，§3.2 查表行「只差亚秒的 T0 直接改进 T0」）；GCN 39958 整秒 04:19:43 UT 同值；GCN 39962 反算（04:21:10 − 87 s = 04:19:43）一致。交叉验证：GCN 39958「The XRT began observing the field at 04:24:57.3 UT, 313.9 seconds after the BAT trigger」实算 04:24:57.3−04:19:43.475160=313.825 s，与原文 313.9 s 差 0.075 s（XRT 起始仅给 0.1 s 精度，差值处在其舍入边缘，秒级一致；≥60 ms 差异已在 PR 说明报告）。T0_offset 不写（无 >1 s 真偏移）。\n【定位】旧值 ra=71.37364, dec=+43.81080、误差 1.9″（radius, 90% containment；GCN 39958 prompt enhanced 位）留此备查；GCN 39974 enhanced 位（astrometrically corrected，XRT-UVOT alignment 匹配 USNO-B1）71.37215/+43.81257、3.6″（radius, 90%）；现值取 swift_xrt_live 快照（获取 2026-07-21，UKSSDC XRT live catalogue，Evans+2009 MNRAS 397,1177 在线版）71.37219/+43.81221、3.6″（与 GCN 39974 位实算角距 1.30″，互为同一精化系列的先后值，取快照=最终值）。本源无光学对应体发现（COLIBRÍ i>20.96、UVOT 各波段仅上限，GCN 39962/40002），无 §3.1① 级坐标可用，取②级 XRT enhanced 最新值。备查：MPE Greiner 目录条目位 04h54m31s +43°48′（≈73.629/+43.800）与 XRT 位实算差 ~1.6°、远超其标称 3′ 误差（external/mpe_greiner 快照不改动，目录级异常在 PR 说明报告，§3.9）；Swift/BAT 地面位 71.377/+43.794 ±2.6′（GCN 40056，refined）。\n【分类】T90=3.95±0.77 s（15–350 keV，Swift/BAT refined analysis GCN 40056 原文；swift_bat 快照 t90=3.952±0.770631 s 同值），按目录 t90>2 s 判 lgrb（§3.9）；红移无任何测量，留空。\n【测光处置】原 2 行中：①COLIBRÍ/DDRAGO i>20.96（GCN 39962）保留改算——原文观测起点 04:21:10 UT、总曝光 100 s（coadd），time 按「窗口中点＝起点+总跨度/2＝触发+87+50＝137 s」、time_err＝半宽 50 s（§3.8 约定口径，真实 coadd 曝光中点不可恢复）；旧 T0 恰为观测起点，旧行 time=0.0 s、mjd=60765.18136574074 即观测起点，随 T0 改锚整行重算（mjd:=T0+time，7 位小数）；AB 系统原文声明（photometric calibration against Pan-STARRS DR1）；原文「not corrected for Galactic extinction」→Gext_corr=n（原文证据）。②Swift/UVOT white 19.6 mag（GCN 39958）撤回——原文「The typical 3-sigma upper limit has been about 19.6 mag」为典型深度上限（8′×8′ onboard 表「typically complete to about 18 mag」同类），非源位置实测限量，按 2026-12-20 维护者裁定（commit 1f6f7da7+94e83ea0）不入 lc；其时间轴旧值 time=230.0 s、mjd=60765.184027777774＝UVOT FC 曝光起点（触发+317 s＝04:25:00 UT）留此备查。\n【新增 8 行】GCN 40002（Swift/UVOT team）源位实测 3σ 上限表 8 行（white_FC/white/v/b/u/w1/m2/w2；原文「No optical afterglow consistent with the XRT position (GCN 39974) is detected」）：原文给 T_start/T_stop(s)/Exp(s)/Mag，time＝窗口中点、time_err＝半窗宽（§3.8：原文只给观测窗口，中点/半宽为约定口径）；星等系统＝UVOT photometric system（原文引 Breeveld et al. 2011, AIP Conf. Proc. 1358, 373，Vega 惯例）；原文「The magnitudes in the table are not corrected for the Galactic extinction due to the reddening of E(B-V) = 0.979 in the direction of the burst (Schlegel et al. 1998)」→Gext_corr=n（原文证据；银纬 b≈−1°，E(B−V) 0.979 高消光方向）。波段键映射：white→uvot-white（FC 与累积两行，Issue #384 同款）、w1→uvot-uvw1、m2→uvot-uvm2、w2→uvot-uvw2（filters.json 官方 UVOT 键）。\n【测光检索留证（2026-12-28）】仓内 gcn/archive 46198 篇全文检索（检索式＝subject+eventId+body 含子串「250331」）命中 36 篇，其中 GRB 250331B 专用 8 篇（39958 探测、39962 COLIBRÍ 上限、39974 XRT enhanced 位、39980 MASTER、39995/39996 XRT refined、40002 UVOT 上限、40056 BAT refined，逐篇全文实读）；external/rssgrbag lightcurve.jsonl 0 命中、grbsn_webtool SourceData 0 命中、heasarc_grbcat 0 命中；mpe_greiner 仅目录条目（见上）。外部：GCN 站（gcn.nasa.gov）8 篇 B 专用通告逐篇 HTTP 200 复核（题名与关键数值，内容与仓内一致），仓内 archive 快照实测覆盖至 GCN 46319；SciX API（token 实查）q=\"250331B\" 命中 8 篇、q=\"GRB 250331B\" 8 篇、q=\"1299965\" 2 篇——全部为 GCN newsletter（与 archive 8 篇一一对应），研究论文 0 篇；TNS 搜索 name=250331B 返回 0 条（CSV 仅表头行）。检索到的限量处置：MASTER-SAAO 3 行（GCN 39980，Tmid=触发+47702/47902/48101 s、Expt 180 s、C=clear 无滤光片、限 16.5/16.7/16.9 mag）为指向误差盒限量，按 2026-12-20 裁定不入库；GCN 40109 BAT-GUANO 系 GW 定位加权的 15–350 keV 流量上限、非光学测光，不入库。→ 净结果：撤回 1 行、改算 1 行、新增 8 行，lc 2 行→9 行。\n【alias】「GRB 250331B」＝GCN 39958 原文用名（subject/eventId 同）；「BAT 1299965」＝external/swift_bat name_alt（BAT 触发号官方目录名）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog_trigger_time（trigger 1299965 亚秒值 2025-03-31T04:19:43.475160Z；GCN 39958 整秒同值；原值 meta_trigger 与 bot T0=04:21:10（GCN 39962 观测起点错锚）已废，见 comment）",
+    "t0_note": "T0=BAT 触发时刻（swift_bat 目录亚秒 trigger_time）；旧 t0_note「t0 为 meta trigger-time（真实触发时刻）」已废，见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
   },
   "articles": [],
   "host_galaxy": null
