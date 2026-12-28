@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB090417B",
-  "alias": [],
-  "ra": 209.687,
-  "dec": 47.015,
-  "T0": "2009-04-17T15:20:03Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 090417B",
+    "BAT 349450"
+  ],
+  "ra": 209.694125,
+  "dec": 47.018056,
+  "T0": "2009-04-17T15:20:03.333200Z",
+  "T0_ref": "GCN 9135（Swift/BAT trigger 349450：At 15:20:03 UT triggered）；亚秒按 §3.2 照录触发仪器目录：external/swift_bat trigger_time=2009-04-17T15:20:03.333200Z（external/swift_grb 同值互证）；不写 T0_offset",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +15,23 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 1.0,
+  "pos_ref": "Perley+2013 Table 2（ApJ 778, 128, doi:10.1088/0004-637X/778/2/128）Best Afterglow Position：RA(J2000)=13:58:46.590, Dec(J2000)=+47:01:05.00，Unc 1.0″（90% confidence radius），Source=XRT（enhanced）",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Berger & Fox GCN 9156（Gemini-N/GMOS 发射线谱 z=0.345）；Holland+2010（ApJ 717, 223, doi:10.1088/0004-637X/717/1/223）§3.1 采用为暴红移",
+  "comment": "审核 2026-12-28，Rusty-Harpoon@Zcode(A)，PR #2472。【定位】原值 ra=209.687, dec=47.015（Swift/BAT 地面精化位，GCN 9173 对 GCN 9139 的勘误值，error radius ~1′ 90%）；本源为 optically dark burst、无光学/NIR 余辉探测（Holland+2010 §1 'no optical or infrared afterglow was detected'），按 §3.1 优先级②升级为已发表文献中的 XRT enhanced 位：Perley+2013 Table 2（ApJ 778, 128, doi:10.1088/0004-637X/778/2/128）Best Afterglow Position RA(J2000)=13:58:46.590, Dec(J2000)=+47:01:05.00（=209.694125, 47.018056），Unc 1.0″（footnote a：90% confidence radius），Source=XRT（enhanced，footnote b）；备查：GCN 9155＝Holland+2010 §2.2.1 XRT-UVOT astrometry-corrected 位 209.6942, 47.0182（1.4″ 90%，含 boresight）；UKSSDC 目录快照 209.6945, 47.017972（external/swift_grb 与 external/swiftgrbba xrt_ra/xrt_dec，1.4″）；宿主 SDSS J135846.65+470104（Perley+2013 Table 2 宿主位 13:58:46.65 +47:01:04.37）距 XRT 位 1.08″（Holland+2010 §3.1）。【T0】原 2009-04-17T15:20:03Z（GCN 9135 通告整秒）；按触发仪器目录亚秒直接改进为 2009-04-17T15:20:03.333200Z（external/swift_bat trigger_time；external/swift_grb 同值互证；GCN 9135 整秒一致），δ=+0.3332 s，亚秒差异不写 T0_offset；bot ETL 时标家族排查：swift_bat/swift_grb/swiftgrbba/uvot_grb 目录 trigger_time 与 GCN 9135 同锚，非同日另一事件 GRB 090417A（trigger 349447，13:17:23 UT，t90≈0.07 s 短暴，Sun 约束未 slewing、无 XRT/UVOT 数据，见 GCN 9133/9134/9136/9137/9138/9160）——两触发勿混。【行级时间轴】T0 改动后全表 time 不动、mjd:=T0+time 重算（恰 7 位小数）：BA 行（929 行 10keV）本以 BAT 触发为纪元、GCN 相对时刻同为触发历元；X 射线行只动 mjd、source 恒空、行数行序不变（脚本逐行断言）。【红移】z=0.345 保持；redshift_type=null→spec-host：Berger & Fox GCN 9156（Gemini-N/GMOS 谱 [OII]3727/[OIII]5006/Hα z=0.345，宿主星系光谱）＋Holland+2010 §3.1 采用为暴红移；redshift_ref 原 catalog:mpe_greiner 改指上述出处（external/mpe_greiner 快照同值 z=0.345 不变）。【分类】sub_tag=[]→lgrb：external/swift_bat 目录 t90=266.94±35.39 s（15-350 keV，按目录 t90 判 lgrb）；备查：external/swift_grb t90=282.49 s（15-150 keV）、GCN 9139 原文 'T90 (15-350 keV) is greater than 260 sec'、Holland+2010 §2.1 原文 'T90 duration of GRB 090417B was >2130±50 s in the 15-150 keV band'（多峰极长事件）。【alias】「GRB 090417B」（GCN 9135 subject 原文用名）；「BAT 349450」（external/swift_bat name_alt 官方目录名）。【银消口径备查】GCN 9135/9174 原文声明未做银消改正（E(B-V)=0.02，Schlegel+1998；Perley+2013 Table 2 给 E(B-V)=0.017）；GCN 9140/9141/9142/9143/9144/9145/9158 全文均无银消改正声明，射电行不适用→相应 lc 行 Gext_corr=n。【测光检索留证】2026-12-28：仓内 gcn/archive 全文检索（Python 全文正则 '090417'）25 篇命中，其中 subject 含 GRB 090417B 16 篇（9135/9139/9140/9141/9142/9143/9144/9145/9153/9155/9156/9158/9165/9173/9174/9180，逐篇读取）；external/rssgrbag lightcurve.jsonl 检索 '090417' 0 行（本源 radio_ag_flag=N、opt_ag_flag=N）；external/grbsn_webtool/SourceData 无本源目录（'0904' 仅命中 GRB060904B）；SciX api.scixplorer.org/v1（2026-12-28）：q=\"GRB 090417B\" numFound=20、q=090417B numFound=21，非 GCN 条目仅 Holland+2010（2010ApJ...717..223H，VoR 已通读）、会议摘要 2010AAS...21530301H / 2010HEAD...11.0207H、宿主样本 2017PASJ...69...27N、转引提及 2011ApJ...734L..33S——无其他瞬变测光表；TNS 不适用（GRB，非 AT/SN/CV 类）。光学/红外余辉从未探测。本 PR lc 新增 11 行（GCN 9174 UVOT 3σ 上限 7 行＋Holland+2010 §2.3 OA 差分上限 4 行）、撤回 1 行（GCN 9180 ARIES 104cm：原文 'No afterglow candidate was found ... within the error region of BAT ... upper limit of ~21 mag'，指向 follow-up 只给 BAT 误差区限量、非源位置测量，按 2026-12-20 裁定不入 lc，留证于此）。【宿主】host_galaxy 块（bot 自 Perley+2013 Tables 1–3 合入）逐值与 Perley+2013 VoR Table 2 复核一致（宿主位与红移 tuple）；Perley+2013 Table 3 recno 248/250/253/254（Gemini-N/GMOS）与 recno 255/257（Subaru/MOIRCS ±0.5）分别与 GCN 9158/9145 同值，已用于 lc 相应行的误差与宿主导判读；Perley+2013 已为 22 个库内源合入（bot 多源合并；样本 23 源中 070521A 由 Krühler+2015/Perley+2009 覆盖），无未合增量，按 §3.11 增量门槛不开线索卡。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2010ApJ...717..223H,\n       author = {{Holland}, Stephen T. and {Sbarufatti}, Boris and {Shen}, Rongfeng and {Schady}, Patricia and {Cummings}, Jay R. and {Fonseca}, Emmanuel and {Fynbo}, Johan P.~U. and {Jakobsson}, P{\\'a}ll and {Leitet}, Elisabet and {Linn{\\'e}}, Staffan and {Roming}, Peter W.~A. and {Still}, Martin and {Zhang}, Bing},\n        title = \"{GRB 090417B and its Host Galaxy: A Step Toward an Understanding of Optically Dark Gamma-ray Bursts}\",\n      journal = {\\apj},\n     keywords = {dust, extinction, galaxies: individual: SDS J135846.65+470104, gamma-ray burst: individual: GRB 090417B, Astrophysics - Cosmology and Extragalactic Astrophysics},\n         year = 2010,\n        month = jul,\n       volume = {717},\n       number = {1},\n        pages = {223-234},\n          doi = {10.1088/0004-637X/717/1/223},\narchivePrefix = {arXiv},\n       eprint = {1005.1675},\n primaryClass = {astro-ph.CO},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2010ApJ...717..223H},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
@@ -28,6 +39,12 @@
       "source": "bot",
       "title": "GRB 090417B and its Host Galaxy: A Step Toward an Understanding of Optically Dark Gamma-ray Bursts",
       "url": "https://ui.adsabs.harvard.edu/abs/2010ApJ...717..223H"
+    },
+    {
+      "name": "Perley+2013",
+      "url": "https://doi.org/10.1088/0004-637X/778/2/128",
+      "title": "A Population of Massive, Luminous Galaxies Hosting Heavily Dust-obscured Gamma-Ray Bursts: Implications for the Use of GRBs as Tracers of Cosmic Star Formation",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
