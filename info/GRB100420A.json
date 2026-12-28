@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB100420A",
-  "alias": [],
-  "ra": 296.09,
-  "dec": 55.755,
-  "T0": "2010-04-20T05:22:42Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 100420A",
+    "BAT 419932"
+  ],
+  "ra": 296.127375,
+  "dec": 55.769444,
+  "T0": "2010-04-20T05:22:42.276700Z",
+  "T0_ref": "external/swift_bat 目录（trigger 419932）trigger_time=2010-04-20T05:22:42.276700Z；external/swift_grb 同值互证；GCN 10628 整秒 05:22:42 UT 一致（差 0.2767 s<1 s，亚秒按 §3.2 取触发仪器目录亚秒值直接改进 T0，旧值留 comment）。内证：GCN 10628 自述 XRT 起观 05:24:52.8 UT＝触发后 130.5 s，仅与 42.2767 s 相洽（整秒口径得 130.8 s，不合）。",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +15,52 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 2.0,
-  "pos_ref": "GCN 10638",
+  "pos_error": 0.3,
+  "pos_ref": "GCN 10706",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "旧 comment：由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。｜定位改判（§3.1）：ra/dec 296.09/55.755 → 296.127375/+55.769444。旧值＝Swift-BAT 地面精化位（GCN 10660，4.6′，90% 含半径；bot 经 external/swiftgrbba ra/dec 导入）；旧 pos_ref=GCN 10638 系误标——该通告给的是 XRT enhanced 位 296.12761/+55.76926（2.0″，90% containment），坐标与旧入库值不符，留作备查。新值＝Gemini-N/NIRI K 波段红外余辉天体测量位（GCN 10706：19:44:30.57 +55:46:10.0，原文「error of 0.3″ in each axis」；第一历元 K~21 探测、第二历元暗于 3σ 极限 K~22 证认余辉）；external/swift_grb 目录 ra/dec=296.127375/55.769444 与新值一致；来源未标注置信水平→pos_error_confidence 留空（0.3″ 为每轴误差，不沿用 XRT 的 90% 口径）。｜T0：2010-04-20T05:22:42Z → 2010-04-20T05:22:42.276700Z（δ=+0.2767 s，external/swift_bat trigger_time；依据见 T0_ref）；lc 全表 33 行按 mjd=T0+time 重算恰 7 位小数，其中 X 射线 9 行（10keV）只动 mjd、time/source/comment 等 23 列逐列不变，EVLA 行 mjd=55317.5 按来源精度保留。｜t90=62.98±17.52 s（external/swift_bat，15-350 keV）；GCN 10660 报 T90=48±36 s（15-350 keV），external/swift_grb/swiftgrbba/uvot_grb 报 48.0 s（15-150 keV）——按目录 t90 判 lgrb（两来源均远大于 2 s，分类稳健）。｜alias 证据：GCN 10628 subject/正文原文用名「GRB 100420A」；「BAT 419932」＝external/swift_bat name_alt。｜测光检索（2026-12-28）：仓内 gcn/archive 全文检索「100420」命中 12 篇（GCN 10628/10629/10636/10638/10639/10640/10642/10660/10666/10704/10706/10707，全部为本源通告）；external/rssgrbag 有目录条目「GRB 100420」（Chandra & Frail 2012 目录行，radio_ag_flag=N，lightcurve.jsonl 140 行中无该源光变行）；external/grbsn_webtool 63 事件中无该源；SciX api.scixplorer.org 检索「GRB 100420A」与「100420A」共命中 11 篇（全部为 GCN 通告，无研究论文）；TNS 不适用（GRB 非 AT/SN 类源）。结论：无已发表研究论文给出该源测光，可用测光仅见于上述 12 篇 GCN；本 PR 补入 GCN 10640 Swift/UVOT 3σ 上限 9 行 + GCN 10636 SARA 上限 2 行（共 11 行，均有明确时间锚点），既有 13 行非 X 射线行按原文窗口/中点重算 time/time_err/mjd（明细见各行 comment 与 PR 说明）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20077530",
+      "title": "An online repository of Swift/XRT light curves of gamma-ray bursts",
+      "bibtex": "@ARTICLE{2007A&A...469..379E,\n       author = {{Evans}, P.~A. and {Beardmore}, A.~P. and {Page}, K.~L. and {Tyler}, L.~G. and {Osborne}, J.~P. and {Goad}, M.~R. and {O'Brien}, P.~T. and {Vetere}, L. and {Racusin}, J. and {Morris}, D. and {Burrows}, D.~N. and {Capalbi}, M. and {Perri}, M. and {Gehrels}, N. and {Romano}, P.},\n        title = \"{An online repository of Swift/XRT light curves of {\\ensuremath{\\gamma}}-ray bursts}\",\n      journal = {A&A},\n         year = 2007,\n        month = jul,\n       volume = {469},\n       number = {1},\n        pages = {379-385},\n          doi = {10.1051/0004-6361:20077530},\narchivePrefix = {arXiv},\n       eprint = {0704.0128},\n primaryClass = {astro-ph},\n       adsurl = {https://scixplorer.org/abs/2007A&A...469..379E},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "bibtex": "@ARTICLE{2009MNRAS.397.1177E,\n       author = {{Evans}, P.~A. and {Beardmore}, A.~P. and {Page}, K.~L. and {Osborne}, J.~P. and {O'Brien}, P.~T. and {Willingale}, R. and {Starling}, R.~L.~C. and {Burrows}, D.~N. and {Godet}, O. and {Vetere}, L. and {Racusin}, J. and {Goad}, M.~R. and {Wiersema}, K. and {Angelini}, L. and {Capalbi}, M. and {Chincarini}, G. and {Gehrels}, N. and {Kennea}, J.~A. and {Margutti}, R. and {Morris}, D.~C. and {Mountford}, C.~J. and {Pagani}, C. and {Perri}, M. and {Romano}, P. and {Tanvir}, N.},\n        title = \"{Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs}\",\n      journal = {MNRAS},\n         year = 2009,\n        month = aug,\n       volume = {397},\n       number = {3},\n        pages = {1177-1201},\n          doi = {10.1111/j.1365-2966.2009.14913.x},\narchivePrefix = {arXiv},\n       eprint = {0812.3662},\n primaryClass = {astro-ph},\n       adsurl = {https://scixplorer.org/abs/2009MNRAS.397.1177E},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Poole+2008",
+      "url": "https://doi.org/10.1111/j.1365-2966.2007.12563.x",
+      "title": "Photometric calibration of the Swift ultraviolet/optical telescope",
+      "bibtex": "@ARTICLE{2008MNRAS.383..627P,\n       author = {{Poole}, T.~S. and {Breeveld}, A.~A. and {Page}, M.~J. and {Landsman}, W. and {Holland}, S.~T. and {Roming}, P. and {Kuin}, N.~P.~M. and {Brown}, P.~J. and {Gronwall}, C. and {Hunsberger}, S. and {Koch}, S. and {Mason}, K.~O. and {Schady}, P. and {Vanden Berk}, D. and {Blustin}, A.~J. and {Boyd}, P. and {Broos}, P. and {Carter}, M. and {Chester}, M.~M. and {Cucchiara}, A. and {Hancock}, B. and {Huckle}, H. and {Immler}, S. and {Ivanushkina}, M. and {Kennedy}, T. and {Marshall}, F. and {Morgan}, A. and {Pandey}, S.~B. and {De Pasquale}, M. and {Smith}, P.~J. and {Still}, M.},\n        title = \"{Photometric calibration of the Swift ultraviolet/optical telescope}\",\n      journal = {MNRAS},\n         year = 2008,\n        month = jan,\n       volume = {383},\n       number = {2},\n        pages = {627-645},\n          doi = {10.1111/j.1365-2966.2007.12563.x},\narchivePrefix = {arXiv},\n       eprint = {0708.2259},\n primaryClass = {astro-ph},\n       adsurl = {https://scixplorer.org/abs/2008MNRAS.383..627P},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Breeveld+2011",
+      "url": "https://doi.org/10.1063/1.3621807",
+      "title": "An Updated Ultraviolet Calibration for the Swift/UVOT",
+      "bibtex": "@ARTICLE{2011AIPC.1358..373B,\n       author = {{Breeveld}, A.~A. and {Landsman}, W. and {Holland}, S.~T. and {Roming}, P. and {Kuin}, N.~P.~M. and {Page}, M.~J. and {McEnery}, J.~E. and {Racusin}, J.~L. and {Gehrels}, N.},\n        title = \"{An Updated Ultraviolet Calibration for the Swift/UVOT}\",\n      journal = {AIP Conference Proceedings},\n         year = 2011,\n       volume = {1358},\n        pages = {373-376},\n          doi = {10.1063/1.3621807},\narchivePrefix = {arXiv},\n       eprint = {1102.4717},\n primaryClass = {astro-ph.IM},\n       adsurl = {https://scixplorer.org/abs/2011AIPC.1358..373B},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
