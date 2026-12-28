@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB110414A",
-  "alias": [],
-  "ra": 97.876,
-  "dec": 24.349,
-  "T0": "2011-04-14T07:42:14Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 110414A",
+    "BAT 451343",
+    "Swift 451343"
+  ],
+  "ra": 97.87261,
+  "dec": 24.36241,
+  "T0": "2011-04-14T07:42:14.521920Z",
+  "T0_ref": "GCN 11931（Swift/BAT trigger 451343，'At 07:42:14 UT ... triggered'，整秒）；亚秒按触发仪器目录直接改进（§3.2，2026-12-06 口径）：external/swift_bat（Swift/BAT GRB Catalog 在线版，Lien+2016 基础，2026-07-21 快照）trigger_time=2011-04-14T07:42:14.521920Z；external/swift_grb（HEASARC SWIFTGRB，Donato+2012，2026-07-21 快照）trigger_time 同值互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -13,14 +17,29 @@
     "grb"
   ],
   "pos_error": 1.5,
-  "pos_ref": "GCN 11934",
+  "pos_ref": "GCN 11934 (Enhanced Swift-XRT position)",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。审核 2026-12-28，Rusty-Harpoon@Zcode(A)，PR #2449。【定位】原 ra=97.876, dec=+24.349 为 Swift/BAT 地面位（GCN 11937 原文 'RA, Dec = 97.876, 24.349 deg'，'an uncertainty of 1.6 arcmin, (radius, sys+stat, 90% containment)'），与原 pos_error=1.5″/pos_ref=GCN 11934（XRT enhanced 口径）错配（坐标与误差两处来自不同来源）；现按 §3.1 优先级取 GCN 11934 Enhanced Swift-XRT position 原文 'RA, Dec = 97.87261, +24.36241'（'an uncertainty of 1.5 arcsec (radius, 90% confidence)'，故 pos_error_confidence=90）；备查：BAT onboard 97.876,+24.361（GCN 11931）、BAT 地面位 97.876,+24.349（GCN 11937）、UKSSDC BA 快照 xrt 位 97.87288,+24.36242（1.4″）、GCN 11932 FTN SDSS-i 单帧疑似源 06:31:29.37, +24:21:45.9（±1″；原文无星等值、后续帧未复现，GROND GCN 11939 在该位非探测并称确认后即证变暗，不入 lc、不作定位依据）。【T0】原 2011-04-14T07:42:14Z（GCN 11931 原文 'At 07:42:14 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 110414A (trigger=451343)'，整秒）→ 按触发仪器目录亚秒直接改进 T0=2011-04-14T07:42:14.521920Z（external/swift_bat 即 Swift/BAT GRB Catalog 在线版 trigger_time 全值；external/swift_grb 即 HEASARC SWIFTGRB trigger_time 同值互证），δ=+0.521920 s，亚秒级不写 T0_offset；全表 107 行 mjd=T0+time 重算（恰 7 位小数），time 与其余列不动，行数行序不变（X 射线 84 行只动 mjd、source 恒空）。【分类】sub_tag=lgrb：external/swift_bat 目录 t90=153.116±68.9858 s（15-350 keV，按目录 t90 判 lgrb）；GCN 11937 原文 'T90 (15-350 keV) is 152.0 +- 73.2 sec' 一致；HEASARC SWIFTGRB t90=220.0 s（15-150 keV）同判；GCN 11931 初报 'a duration of about 50 sec' 为飞行估计、以精化值为准。【别名】'GRB 110414A' ←GCN 11931 等通告原文用名；'BAT 451343' ←external/swift_bat name_alt（Swift/BAT GRB Catalog）；'Swift 451343' ←external/swift_grb name_alt（HEASARC SWIFTGRB）。【红移】无任何测量或上限声明，redshift 留空。【测光检索】2026-12-28：仓内 gcn/archive 全文（46,198 篇）检索 110414A 命中 9 篇（GCN 11931–11940，均无红移声明）、检索 trigger 451343 命中 5 篇（11931/11932/11935/11937/11939，均为上述子集）；external/rssgrbag lightcurve.jsonl（140 行）0 命中、external/grbsn_webtool/SourceData（63 事件）0 目录命中、external/konus_wind（317 行）与 external/uvot_grb（626 行）0 命中；SciX（api.scixplorer.org）短语 \"GRB 110414A\" 命中 8 条、abs:(\"GRB 110414A\" OR \"GRB110414A\") 命中 10 条（9 篇 GCN + GCN Report 332.1），引文回查 citations(2011GCN.11931....1S)=1 → Bannister+2012（ApJ 757, 38，DOI 10.1088/0004-637X/757/1/38，VoR HTML 已通读：表 1 含本源行 trigger 451343、Duration=230 s、Ton=+192 s，12 m 望远镜 1.4 GHz 30 min 脉冲搜索无探测；其 'an upper limit on the flux density of radio pulses emitted between 200 and 1800 s after a GRB of 1.27 w^-1/2 Jy' 为实验级脉冲搜索限、非源位连续谱测光，不入 lc），citations(2011GCN.11937....1C)=1 → Wang+2020（ApJ 893, 77，VoR 机读表 apjab0a86t1/t3/t4/t5_mrt 已下：表 1 仅 prompt 参数转引（T90=159.87±4.14 s 等），t3/t4/t5 无本源，无测光无红移）；TNS 公共检索 \"GRB 110414A\" 无结果。结论：无已发表光学/NIR 对应体测光或天测位（定位保持 XRT enhanced），光学数据以 GCN 11932/11936/11938/11939/11940 为准，本 PR 修 22 行、新增 1 行（uvot-u 合并行），X 射线 84 行仅随 T0 平移 mjd。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
+  },
+  "articles": [
+    {
+      "name": "Bannister+2012",
+      "url": "https://doi.org/10.1088/0004-637X/757/1/38",
+      "title": "Limits on Prompt, Dispersed Radio Pulses from Gamma-Ray Bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
