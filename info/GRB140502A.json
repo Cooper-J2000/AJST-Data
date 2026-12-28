@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB140502A",
-  "alias": [],
-  "ra": 319.172,
-  "dec": 48.975,
-  "T0": "2014-05-02T08:30:20Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB140502354",
+    "BAT 597841"
+  ],
+  "ra": 319.18818,
+  "dec": 48.97021,
+  "T0": "2014-05-02T08:30:20.489Z",
+  "T0_ref": "Swift/BAT GRB Catalog trigger_time=2014-05-02T08:30:20.489000Z（trigger 597841；swift.gsfc.nasa.gov/results/batgrbcat/ summary_general，external/swift_bat 快照 2026-07-21）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +19,19 @@
   "pos_ref": "GCN 16206",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建（Evans+2007,2009）。审核 2026-12-28：身份 Swift/BAT trigger 597841（GCN 16202 检测，08:30:20 UT；Fermi GBM trigger 420712223/140502354 系同一事件，GCN 16203；GCN 全文库检索同日无其它 140502 事件、无 GRB 140502（无 A）条目）。定位改用 XRT enhanced 319.18818/+48.97021（GCN 16206，2.0″ radius，90%，pos_error_confidence=90 按原口径）；bot 原值 319.172/+48.975 实为 BAT 地面位（GCN 16208，1.2′，90%）却挂 pos_ref=GCN 16206，系 ETL 错配，旧值留此备查。T0 改取触发仪器目录亚秒：Swift/BAT 目录 trigger_time=2014-05-02T08:30:20.489000Z（trigger 597841；旧值 08:30:20.000 系 swiftgrbba 目录整秒，δ=+0.489 s）；Fermi GBM 目录 08:30:20.107 与 BAT 差 0.382 s（≥60 ms，已在 PR 说明报告），矛盾且有 Swift 取 Swift；GCN 16202「XRT 开拍 08:31:31.3 UT=触发后 70.8 s」与目录亚秒自洽。全表 mjd:=T0+time 重算、time 不动（X 射线 4 行只动 mjd，source 恒空）；ISON/MITSuME 行 time 按各自 MID 绝对钟时−新 T0 重算并留证。t90=15.12±1.89 s（15-350 keV，Swift/BAT 目录在线版 Lien+2016，external/swift_bat 快照 2026-07-21）；GBM 目录 t90=20.10±0.92 s（50-300 keV）；均>2 s，按目录 t90 判 lgrb。无红移测定值。alias：GRB140502354（FERMIGBRST trigger_name，GCN 16203 原文用名 trigger 420712223/140502354）；BAT 597841（Swift BAT 目录 name_alt，GCN 16202 原文 trigger=597841）。该方向银消很高：E(B-V)=2.97（GCN 16210 引 Schlegel+1998），多站深限未探测到光学余辉。测光检索（2026-12-28）：仓内 gcn/archive 46,198 篇全文检索「140502」命中 9 篇（8 篇本源通告逐篇核对；GCN 39259 为 2025 年 MASTER 表曝光序号，误命中）；external/rssgrbag（140 行）与 grbsn_webtool（63 事件）无记录；SciX 元数据+全文检索「GRB 140502A」9 篇（=8 通告+GCN Report 472.1 通告汇总，无新数据）、「597841」0 篇，无研究论文 → 无已发表测光表；本 PR 补 UVOT 上限 9 行（GCN 16210），修正 ISON/MITSuME 时间锚（GCN 16221/16209）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
