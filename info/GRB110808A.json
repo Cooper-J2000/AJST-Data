@@ -1,27 +1,31 @@
 {
   "transient_id": "GRB110808A",
-  "alias": [],
-  "ra": 57.2625,
-  "dec": -44.183333,
-  "T0": "2011-08-08T15:44:55.237000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 110808A",
+    "BAT 458918",
+    "Swift 458918"
+  ],
+  "ra": 57.26758,
+  "dec": -44.19492,
+  "T0": "2011-08-08T06:18:54.201560Z",
+  "T0_ref": "Swift/BAT 官方目录 trigger_time=2011-08-08T06:18:54.201560Z（trigger 458918，external/swift_bat 与 external/swift_grb 快照一致）；GCN 12256 整秒 06:18:54 UT 一致",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Konus-Wind",
-  "redshift": 1.348,
+  "Trigger_Instrument": "Swift/BAT",
+  "redshift": 1.349,
   "tag": [
     "grb"
   ],
-  "pos_error": 2.6,
-  "pos_ref": "GCN 12256",
-  "redshift_type": null,
-  "redshift_ref": "GCN 12258",
-  "comment": null,
+  "pos_error": 1.7,
+  "pos_ref": "external/swiftgrbba（UKSSDC Swift GRB summary 快照 trigger 458918，xrt_ra/xrt_dec/xrt_error_radius=1.7″）；GCN 12257",
+  "redshift_type": "spec",
+  "redshift_ref": "Krühler+2015（A&A 581, A125，DOI 10.1051/0004-6361/201425561）",
+  "comment": "身份与 T0（2026-12-28 审核，PR #2455）：GRB110808A=Swift/BAT rate trigger 458918（GCN 12256 原文「At 06:18:54 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 110808A (trigger=458918)」；external/swift_bat、external/swift_grb 目录亚秒 trigger_time=2011-08-08T06:18:54.201560Z 一致，照录亚秒）。旧 T0=2011-08-08T15:44:55.237000Z 为 GCN 12270 题名笔误串扰：该通告题名「Konus-Wind observation of GRB 110808A」而正文与 GCN 12271（GRB 110808B）除通告头与首句暴名（同一笔误）外逐字相同（Konus T0=56695.237 s UT=15:44:55.237、短硬暴 ~0.5 s、fluence (1.6±0.2)e-5 erg/cm2、ioffe 页 GRB110808_T56695），对应 IPN 定位的 GRB 110808B（GCN 12269，56693 s UT）；110808A 实为 Swift 长暴（GCN 12262 T90=48±23 s），两事件触发时刻差 33961.035 s，bot ETL 误信题名归源。Trigger_Instrument 旧值 Konus-Wind→Swift/BAT；T0_offset 不适用（>1 s 的时刻差即本次 T0 纠错本身，非真实爆发偏移）。external 各目录 2011-08-08 当日仅此一条触发（swift_bat/swift_grb 458918；fermi_gbm/konus_wind/batse/fermi_lat 当日 0 条），无同日他暴混淆；GRB110808B 无 info 条目。lc 全表 mjd:=T0_new+time 重算（旧 mjd=T0_old+time，δ=-33961.035 s）；30 条 10keV 行（UKSSDC BA）只动 mjd、time/comment/source 未动（BA time 本以 BAT 触发为纪元）；11 条光学行 time 为 BAT 触发纪元未动（仅 R 行时间锚改原文 09:19 UT）。定位：旧值 57.2625/-44.183333 为 mpe_greiner 分钟级取整值（03h49m03s -44°11'），距真实 XRT 位约 45″、与 pos_error=2.6″ 不自洽→按定位优先级②换 XRT enhanced 位：57.26758/-44.19492 ±1.7″（90%，external/swiftgrbba 快照 xrt_ra/xrt_dec/xrt_error_radius，trigger 458918）；UKSSDC 在线增强位页 2026-12-28 实取 57.26760/-44.19501 ±1.9″（90%，页面更新 2025-07-26）备查；GCN 12257 增强位 57.26664/-44.19536 ±3.2″（90%）、GCN 12256 初值 57.2666/-44.1944 ±2.6″（90%）、UVOT 余辉位 57.26780/-44.19448 ±0.64″（90%，GCN 12264）备查；无已发表文献光学对应体天体测量位可升①级（SciX 全文检索仅 GCN 与样本文）。红移：旧值 1.348（GCN 12258，原文注明基于档案定标 frames）→ Krühler+2015（A&A 581, A125）X-shooter 发射线 z=1.3490（VoR 表三处一致；A&A VoR 403、CDS/VizieR 2026-12-28 不可达，按 arXiv v3 HTML 取值并登记 audit/unverified.tsv）→ 取 1.349、type=spec；Selsing+2019（A&A 623, A92）B.29 同 1.349 交叉一致。alias 证据串：GRB 110808A ← <GCN 12256> 原文用名「GRB 110808A」；BAT 458918 ← <GCN 12262> 「trigger #458918」与 external/swift_bat name_alt；Swift 458918 ← external/swift_grb name_alt。sub_tag=lgrb 依据：swift_bat 目录 t90=40.704±9.029 s（15-350 keV，params.t90_obs）>2 s，按目录 t90 判 lgrb；GCN 12262 T90=48±23 s 一致。测光检索留证（2026-12-28）：仓内 gcn/archive 全文检索「110808A|458918」命中 7 篇（12256/12257/12258/12261/12262/12264 Swift 链 + 12270 Konus 误题名；另 12269/12271 属 110808B 不适用）；external/rssgrbag 0 条、external/grbsn_webtool 无此源、external/uvot_grb 无 458918、external/swift_xrt_live 含本源汇总行（2026-07-21 快照，同一增强位更早快照 ±1.9″，无逐点测光表）；SciX（api.scixplorer.org，token）abs:\"GRB 110808A\" 命中 8 条全为 GCN/GCN Report；full:\"110808A\" 命中 20 条（8 GCN + 12 研究/会议文，其中仅 Selsing+2019 XS-GRB 样本含本源观测：X-shooter 光谱、R=21.2、z=1.349，其余为统计样本转引，均无本源专属测光表）；TNS 不适用（GRB 命名、无 AT/SN 号）。lc 41 行=30 条 10keV + 11 条光学（10 UVOT 出 GCN 12264 表 + 1 VLT/X-shooter R 出 GCN 12258）；GCN 12264 的 10 条 UVOT 值逐格核对无遗漏（原库行数=原文行数+R 行，无未入库条目）；本次修订 11 条光学行（time_err 补窗口半宽、white-FC 行 discard=y 复原为 n、R 行 upperlimit/时间锚/派生列处置），30 条 X 射线行仅 mjd 重算，未新增行。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -47,7 +51,12 @@
         "v": 17.335604770017035
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
   },
   "articles": [
     {
@@ -56,6 +65,18 @@
       "source": "bot",
       "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
       "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+    },
+    {
+      "name": "Krühler+2015",
+      "url": "https://doi.org/10.1051/0004-6361/201425561",
+      "title": "GRB hosts through cosmic time. VLT/X-Shooter emission-line spectroscopy of 96 gamma-ray-burst-selected galaxies at 0.1 < z < 3.6",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Selsing+2019",
+      "url": "https://doi.org/10.1051/0004-6361/201832835",
+      "title": "The X-shooter GRB afterglow legacy sample (XS-GRB)",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
