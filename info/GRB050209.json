@@ -1,33 +1,50 @@
 {
   "transient_id": "GRB050209",
-  "alias": [],
+  "alias": [
+    "GRB 050209",
+    "U11568"
+  ],
   "ra": 126.5375,
-  "dec": 19.6839,
-  "T0": "2005-02-09T00:00:00Z",
-  "T0_ref": null,
+  "dec": 19.683889,
+  "T0": "2005-02-09T01:31:41Z",
+  "T0_ref": "GCN 3013（HETE 官方通告，Kawai et al. 2005）原文「The burst was detected at 01:31:41 UT」；heasarc_grbcat 快照 trigger_time=2005-02-09T00:31:41.000Z（time_def=Not specified）与通告及 GCN 3014/3015/3017/3020 四个独立相对时长锚恰差 −1 h，判目录误值不采（差 >1 s，按 §3.2 取①级通告原值）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": null,
+  "Trigger_Instrument": "HETE-2",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 420.0,
+  "pos_ref": "GCN 3013（HETE/WXM 地面位：RA=08h26m09s DEC=+19d41m02s J2000，「circle of radius 7' (90% confidence)」=420″）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "身份：HETE-2 事后分析检出暴（GCN 3013 原文「GRB050209 (=U11568): A Long GRB Detected by HETE」，untriggered、HETE 进入 SAA 时检出；触发号 11568 见 GCN 3012/3015 原文「HETE trigger #11568」）。新增别名：「GRB 050209」（GCN 3012/3016/3019/3020 通告标题原文用名；heasarc_grbcat/mpe_greiner 快照 name 同形）、「U11568」（GCN 3013/3019 标题原文「GRB050209 (=U11568)」内名）；GCN 3014 的「HETE 11568」为同号他形未单列。强制亚秒对表：external/swift_grb 含本源条目（别名 U11568）trigger_time=2005-02-09T01:31:41Z，与新 T0 逐位相等、整秒无亚秒——无亚秒可照录，维持①级通告整秒；Trigger_Instrument null→HETE-2（仓内 49 源同款写法；Aharonian+2009 表 1 记 satellite=HETE-II、U11568）。\nT0：2005-02-09T00:00:00Z→2005-02-09T01:31:41Z（GCN 3013 原文「The burst was detected at 01:31:41 UT」，触发仪器官方通告；δ=+5501 s，全表 7 行 time/mjd 重算，行数行序不变，本源无 band 含 keV 的 X 射线行）。旁证（相对时长实算与新 T0 逐一吻合、与目录 00:31:41 全部不符）：GCN 3015「03:57:30 UT…2.43 h after the burst」（实算 2.430 h）、GCN 3014「~4:15 UT（2.7 h）」（2.722 h）、GCN 3017「Feb 09.163…~2.4 h」（2.384 h）、GCN 3020「~2h25 after the event」（2.417 h）。heasarc_grbcat 快照 trigger_time=2005-02-09T00:31:41.000Z（time_def=Not specified）与通告差恰 −1 h，判目录换算误值不采（Issue #68 家族同型；目录快照不动，差异报 PR 说明）；目录值与通告差 >1 s，按 §3.2 取①级触发仪器通告原值。无 >1 s 触发时刻调整声明，T0_offset 留空。t0_basis 旧值 meta_trigger、t0_note 旧值「t0 为 meta trigger-time（真实触发时刻）」一并改写（旧 T0 系占位值，非触发时刻）。\n定位：ra=126.5375 不动（08h26m09s）；dec=19.6839→19.683889（+19d41m02s 精确转写，旧值为 4 位舍入）；pos_error null→420″（GCN 3013「circle of radius 7' (90% confidence)」）；pos_error_confidence null→90（GCN 3013 原文明示 90%）；pos_ref null→GCN 3013（HETE/WXM 地面位）。无已发表对应体坐标可升级（历次观测均为非探测；Aharonian+2009 表 1 同引该位 420″）。\n分类：sub_tag=[lgrb, XRR]。lgrb：GCN 3013 标题「A Long GRB Detected by HETE」+ GCN 3019 T90≈36/41/46 s（6-40/6-80/30-400 keV，原文「approximately」照录）、heasarc_grbcat 快照 t90=46 s（30-400 keV，mod=~），按通告分类+目录 t90 判。XRR：GCN 3019 原文「Technically, this makes GRB 050209 an 'X-ray rich' burst」（S(2-30 keV)/S(30-400 keV)=0.33）。\n物理量（不参与判定，GCN 3019）：T50≈16/17/15 s（6-40/6-80/30-400 keV）；fluence S(2-30)=1e-6、S(30-400)=2e-6、S(2-400)=3e-6 erg/cm2；2-400 keV 单幂律 α=−1.7±0.07；E_peak>120 keV（下限）；pseudo-redshift 下限约 2（HETE 团队关系式推算、非实测——redshift 字段保持 null，不设 redshift_type=est）。\n检索留证（2026-12-28）：仓内 gcn/archive 全文检索 q=「GRB050209」命中 7 篇（3012/3013/3014/3016/3017/3019/3020）、q=「11568」另命中 GCN 3015（其余命中 11568/1134/3399/5484-5488/31543/32607/35985/36892/38460 共 11 个为他暴/自身编号数字巧合，逐篇打开排除；11568 系本源 HETE 触发号自身/bibcode 命中），合计 8 篇全部通读：光学限值 REM V/R/I、TAROT R、NM Skies I、Swiss 1.2m R、Mitsume I 共 7 条已在库（时间轴本次重算），P60 第一历元 R~20.5 缺、本次补入（第二历元原文无限值，不入行）。external/rssgrbag（140 行射电光变）与 external/grbsn_webtool（63 事件）无 GRB050209 记录；heasarc_grbcat/mpe_greiner 快照仅身份与触发参数（mpe_greiner 无 trigger_time）。SciX API（api.scixplorer.org）：q=\"GRB 050209\" 3 篇、q=\"GRB050209\" 4 篇（并集=上述 7 篇 GCN，无期刊论文）、q=\"U11568\" 2 篇（GCN 3013/3019）、q=body:\"GRB 050209\" 命中 1 篇→Aharonian+2009（2009A&A...495..505A，DOI 10.1051/0004-6361:200811072，arXiv:0901.2187 PDF 已下载通读）：表 1 记 U11568/08h26m +19°41′/420″/T90=46 s（30-400 keV）与 GCN 一致；表 2 HESS 观测 T_start=1208.5 min、Exposure=168.6 min、Z.A.=48°，无显著信号（标准切 −1.6σ、软切 −2.8σ），99.9% c.l. 积分流量上限 F(>480 GeV)<4.4e-12、F(>340 GeV)<1.5e-11 cm^-2 s^-1，时间分析 χ2/d.o.f.=36.3/18（P=0.0065，原文结论「no significant deviation from zero」）——VHE 积分流量上限属能量串车道+积分限量，不入 lc（先例：GRB140619B comment「LAT 0.1-100 GeV 余辉点（能量串车道，不入库）」）。TNS 不适用（2005 年 HETE 暴、无 AT/SN 类命名）。lc 行数 7→8（7 行重算时间轴+新增 P60 一行）。",
   "sub_tag": [
-    "lgrb"
+    "lgrb",
+    "XRR"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gcn_trigger",
+    "t0_note": "T0=2005-02-09T01:31:41Z 取 GCN 3013（HETE 官方通告）触发时刻；旧 t0_basis=meta_trigger（t0_note 旧值「t0 为 meta trigger-time（真实触发时刻）」）已改写，旧 T0=2005-02-09T00:00:00Z 系 bot 占位值，δ=+5501 s",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Aharonian+2009",
+      "url": "https://doi.org/10.1051/0004-6361:200811072",
+      "title": "H.E.S.S. observations of gamma-ray bursts in 2003-2007",
+      "bibtex": "@ARTICLE{2009A&A...495..505A,\n       author = {{Aharonian}, F. and others},\n        title = \"{H.E.S.S. observations of gamma-ray bursts in 2003-2007}\",\n      journal = {\\aap},\n         year = 2009,\n       volume = {495},\n        pages = {505},\n          doi = {10.1051/0004-6361:200811072},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
