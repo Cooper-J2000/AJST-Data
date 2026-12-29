@@ -1,29 +1,48 @@
 {
   "transient_id": "GRB160313A",
-  "alias": [],
-  "ra": 183.7969,
-  "dec": 57.284,
+  "alias": [
+    "GRB 160313A",
+    "BAT 678929"
+  ],
+  "ra": 183.79649,
+  "dec": 57.28347,
   "T0": "2016-03-13T02:37:15.804900Z",
-  "T0_ref": null,
+  "T0_ref": "external/swift_bat trigger 678929 trigger_time=2016-03-13T02:37:15.804900Z（Swift/BAT 官方目录；GCN 19171 通告 02:37:15 UT 一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 1.9,
   "pos_ref": "GCN 19174",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "T0 未改：2016-03-13T02:37:15.804900Z＝触发仪器 Swift/BAT 官方目录值（external/swift_bat trigger 678929 的 trigger_time；GCN 19171 通告整秒 02:37:15 UT 一致；swiftgrbba 快照 trigger_time=2016-03-13T02:37:15.000Z 为整秒口径，亚秒以 BAT 目录为准）；原 bot 标记 t0_basis=meta_trigger、t0_note「t0 为 meta trigger-time（真实触发时刻）」不可信（Issue #68 家族），本次实测对表确认与触发仪器目录值一致，故数值保留、依据改写，原值留本 comment。定位修正：原 ra/dec=183.7969/57.284 为 GCN 19171 初步 enhanced XRT 位（2.2″ radius、90% containment），改 GCN 19174 astrometrically corrected 位 ra/dec=183.79649/+57.28347（1.9″ radius、原文 90% confidence → pos_error_confidence=90；pos_error=1.9″ 与 pos_ref=GCN 19174 不变）；swiftgrbba 快照（HEASARC 2026-03-16 导出版）XRT 位坐标相同、error_radius=1.7″ 为在线产品更新值，与 GCN 19174 并列备查；全部 13 篇 GCN 通告与文献均为上限/非检出、无已发表光学/NIR 对应体坐标，XRT enhanced 位保持最高优先级（§3.1）。红移：未测（无光学对应体/光谱，通告与文献均无值；Abe+2025 表 B.1 的 z=0.16–0.22 为 VHE 通量换算假设红移格点，非实测，不填）。sub_tag=lgrb 依据：t90=41.536±6.183 s（15-350 keV，Swift/BAT 目录 external/swift_bat；GCN 19181 T90=42.6±6.4 s 一致），按目录 t90 判 lgrb。alias：「GRB 160313A」＝GCN 19171 原文用名（Swift 官方名）；「BAT 678929」＝external/swift_bat name_alt（trigger 678929）。X 射线：Swift/XRT 探测并确认余辉（GCN 19174/19176，decay α=3.23、NH 超银河值 2.3σ），lc 无 band 含 keV 行，按审核范围未新增 X 射线数据。swiftgrbba 快照（external/swiftgrbba，HEASARC 2026-03-16 导出版）uvot_mag 串「UVW1>10.93」与 GCN 19194 uvw1>19.93 矛盾（数字错位），不改快照、PR 说明报告（§3.9）。测光检索（2026-12-28）：仓内 gcn/archive 全文检索（subject/body/eventId 含 160313A 或 678929）命中 13 篇、全部为本暴通告，其中 11 篇含光学/UV/射电上限或测光（19171 UVOT FC、19172 SAO RAS、19173 RATIR、19175 TAROT、19176 XRT、19177 LT、19178 MASTER、19179 Chante-Perdrix、19181 BAT、19194 UVOT、19201 AZT-33IK）、1 篇射电（19450 AMI）；external/rssgrbag 0 命中（lightcurve.jsonl 140 行）、external/grbsn_webtool 0 命中（63 事件）；GCN 站（gcn.nasa.gov 同 ID）与 archive 一致；SciX（api.scixplorer.org，token 实测可用）：q=\"GRB 160313A\" 13 篇（均 GCN）、q=\"160313A\" 13 篇（同上）、q=\"678929\" 0 篇、body:\"160313A\" 4 篇——Rhodes+2026（arXiv:2608.13697，AMI-GRB-2 目录：Table 5 六访视 15 GHz 3σ 上限，arXiv PDF 实取逐值核对，已按 §3.4/§4 取代 GCN 19450 同访视行并补 1 新历元，见 lc）、Abe+2025（A&A 700, A96，MAGIC VHE 测试：表 B.1 为假设红移格点的 TeV 积分通量上限，不属两车道 band 口径、与 Fermi-LAT/IceCube 积分灵敏度同口径不入 lc，mention-only）、Shen+2024（PASJ 76, 841，Swift/XRT 光变 FRB 搜索，X 射线不入库，mention-only）、Berti+2019（ICRC 36, 634，MAGIC 状态综述，mention-only，arXiv PDF 实取核对）；TNS 不适用（无光学对应体、无 AT 名）。lc 变动：15 行→39 行（补 24 行：UVOT 8、TAROT 6、SAO RAS 1、MASTER 1、Chante-Perdrix 2、Rhodes+2026 AMI 6），弃用 8 行（GCN 19171 UVOT FC 1 行被 GCN 19194 white_FC 取代；GCN 19450 AMI 5 行被 Rhodes+2026 同访视重归约取代；GCN 19201 邻源 R=23.3±0.2 1 行非本源测量）；全表 mjd 归一恰 7 位小数；改 9 行时间锚（LT/RATIR/AZT 时间语义修正见各行 comment）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog",
+    "t0_note": "T0＝触发仪器 Swift/BAT 官方目录 trigger_time（external/swift_bat trigger 678929＝2016-03-13T02:37:15.804900Z；GCN 19171 整秒 02:37:15 UT 一致）；原 bot 标记 t0_basis=meta_trigger、t0_note「t0 为 meta trigger-time（真实触发时刻）」不可信（Issue #68 家族），实测对表一致后改写依据（详见 comment）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Rhodes+2026",
+      "url": "https://arxiv.org/abs/2608.13697",
+      "title": "The second Arcminute Microkelvin Imager - Large Array Gamma-ray burst radio afterglow catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
