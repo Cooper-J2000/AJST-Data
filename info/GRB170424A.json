@@ -1,12 +1,13 @@
 {
   "transient_id": "GRB170424A",
   "alias": [
-    "GRB 170424425"
+    "GRB170424425",
+    "GRB 170424.425"
   ],
-  "ra": 343.70001220703125,
-  "dec": -45.119998931884766,
-  "T0": "2017-04-24T10:12:35.760000Z",
-  "T0_ref": null,
+  "ra": 343.7,
+  "dec": -45.12,
+  "T0": "2017-04-24T10:12:30.754Z",
+  "T0_ref": "external/fermi_gbm（FERMIGBRST）trigger_time=2017-04-24T10:12:30.754Z（trigger 514721555 / 170424425）；GCN 21033 原文 10:12:30.75 UT 同值互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -14,17 +15,31 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
+  "pos_error": 1620,
   "pos_ref": "GCN 21032",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)",
+  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)。2026-12-30 审核（Rusty-Harpoon@Zcode(A)）：（1）[身份] Fermi/GBM 触发长 GRB（trigger 514721555 / 170424425，GCN 21033 原文「At 10:12:30.75 UT on 24 April 2017, the Fermi Gamma-Ray Burst Monitor triggered and located GRB 170424A」）；Fermi-LAT 同时探测（GCN 21032：LAT 地面位 RA,Dec=343.7,-45.12、LLE 6σ、最高能光子 1 GeV 于 GBM 触发后 56 s）；INTEGRAL SPI-ACS 独立探测（GCN 21033）；Konus-Wind 于 GBM 触发后 18.34 s 触发（GCN 21036：T0_K=36769.094 s UT=10:12:49.094，其脉冲起于 T0_K−20 s≈10:12:29.1，与 GBM 触发自洽）。（2）[T0] 原 T0=2017-04-24T10:12:35.760000Z 系 bot ETL 将 2FLGC（external/fermi_lat）TRIGTIME_MET=514721555.76 按 2001-01-01 纪元直译、漏扣 2001 年以来 5 颗积闰秒所致（恰 +5.000000 s；Issue #67 家族，GRB200412B 同款；实算：MET 514721555.76 不扣闰秒→2017-04-24T10:12:35.760Z，与原 T0 逐位一致）。改取触发仪器官方目录亚秒值：external/fermi_gbm（FERMIGBRST）trigger_time=2017-04-24T10:12:30.754Z（GCN 21033 原文 10:12:30.75 UT 同值互证；2FLGC 同一 MET 扣闰秒后=10:12:30.760，与 GBM 目录差 0.006 s 亚秒级目录间差异，按 §3.2 从触发仪器）→ T0=2017-04-24T10:12:30.754Z，δ=−5.006 s，不写 T0_offset。lc 无 X 射线行（原 2 行均 R/I 光学上限行），且该 2 行按 2026-12-20 维护者裁定撤回（见(6)），撤回后全表 0 行、无时间轴平移问题。（3）[定位] 取 GCN 21032 LAT 地面位 RA,Dec=343.7,−45.12（J2000，触发仪器级，§3.1 层级③——无已发表光学对应体、无 XRT 确认余辉可升级）：补 pos_error=1620 arcsec（0.45 deg，原文「error radius of 0.45 deg (90 % containment, statistical error only)」→ pos_error_confidence=90 按原文口径）；pos_ref=GCN 21032（原值保留）。原 JSON ra/dec=343.70001220703125/−45.119998931884766 系 float32 存储伪影，规范为 GCN 原值 343.7/−45.12（数值等值，旧值留此备查）。备查：external/fermi_lat（2FLGC）同位 error_radius=0.69 deg（按目录论文惯例 1σ）；GBM 地面位 343.53/−45.2（error_radius 0.43 deg，external/fermi_gbm）；GCN 21033「The GBM on-ground location is consistent with the Fermi-LAT position」。GCN 21074 Swift-XRT 3 个未编目源（Source 2 判非余辉、Source 3/5 性质不确定）均非确认余辉。（4）[标签/别名] tag=grb 保留。sub_tag=[Fermi-LAT, lgrb]：Fermi-LAT 按 GCN 21032 LLE 6σ 探测＋2FLGC 收录（lle_t90=35.192 s、tl100=85.81 s、like_best_ts=43.69）；lgrb 按 §3.9 目录 t90 判据：t90=53.2489±3.1666 s（50-300 keV，FERMIGBRST/external/fermi_gbm），GCN 21033 通告 T90≈52 s（50-300 keV）、GCN 21036 Konus-Wind「long-duration」同证。alias 归一为官方目录原文用名：「GRB170424425」「GRB 170424.425」（GCN 21032/21033 原文 trigger 514721555 / 170424425；external/fermi_gbm FERMIGBRST name_alt 两者均录、「GRB 170424.425」另见 external/fermi_lat name_alt）；原 bot 别名「GRB 170424425」（带空格、非目录原形）归一为 name_alt 原形「GRB170424425」，旧值留此备查。（5）[测光检索（2026-12-30）] ① 仓内 gcn/archive 46,198 篇全文：grep「170424」7 命中＝本源 6 篇真命中（21032/21033/21034/21036/21037/21074，逐篇实读）＋1 篇坐标数字误命中（16760，iPTF14emo 坐标 352.170424 deg，非本源）；grep「514721555」2 命中（21032/21033）；grep「T36769」「TILED_GRB00066」各仅命中上述通告——无其他通告涉本源。② external 快照：rssgrbag、grbsn_webtool SourceData、konus_wind 目录表、swift_bat、swift_grb、swiftgrbba、swift_xrt_live、uvot_grb、heasarc_grbcat 均 0 命中（mpe_greiner 仅位形条目、trigger_time 空）。③ SciX API（api.scixplorer.org/v1，token 有效）：q=「GRB 170424A」6 命中（全部为上述 6 篇 GCN Circular 题录，无研究论文）；q=「170424425」「514721555」「170424.425」、all:「GRB 170424」均 0 命中。④ TNS 不适用（全程无任何光学对应体、无 AT/SN 命名）。结论：无已发表研究论文给出本源任何测光/对应体/红移，红移维持 null；articles[] 登记实际使用的 Ajello+2019（2FLGC 目录论文，ApJ 878, 52，DOI 10.3847/1538-4357/ab1d4e）。（6）[宽场限量撤回（2026-12-20 维护者裁定口径）] 原 lc 2 行＝GCN 21037 LCO（Las Cumbres Observatory 1m Sutherland，原文「On April 25.12 UT (T_0 +14.5h) we began observing」，每滤光片累计 6 min）：R>21.2、I>20.8 mag（3σ、USNO-B1 定标、原文「not corrected for Galactic Extinction」→Gext_corr=n；mag_system 空系原文仅称 USNO-B1 定标未声明 AB/Vega）。两行系宽视场误差框扫描/帧中心视场上限：原文「We covered 30% of the LAT error region」「no optical counterpart within the center of Swift-XRT tile #20753, out to a radius of ~13 arcmin」——限量半径 13′ 系 LCO 1m 整视场、锚在 XRT tile #20753 视场中心（tile 中心坐标未见于任何通告，角距不可实算），LAT 误差圆半径 0.45 deg=27′，同心假设面积比 169/729=23.2%（原文粗称 30%）；本源自始无任何源位置（无余辉），该限量非单源位置测量。按 2026-12-20 裁定（IceCube 批次先例 commit 1f6f7da7/94e83ea0）撤回 2 行、lc/GRB170424A.csv 删除（2→0 行，零测光条目；T0/定位/alias 照常审核）。被撤行原值：time=60012.24 s（=2017-04-25.12 UT 观测起点直录、无中点化，相对旧 T0）、mjd=57868.119999999995（float 伪影=57868.1200）、R 21.2/I 20.8 magnitude、upperlimit=y、weights=1.0、instrument=Las Cumbres Observatory 1m（bot 原行置于 instrument 列、telescope 空）、reference=GCN21037。存疑照录：GCN 21037 括注「(T_0 +14.5h)」与其绝对时刻 April 25.12 UT 不自洽（按触发 10:12:30.75 UT 反算 T0+14.5h=2017-04-25T00:42:31 UT，与 02:52:48 UT 差 2.17 h）；若未来该限量因口径变化回补，须先裁决该矛盾并按 §3.8 窗口中点化（起点+3 min、半宽 180 s）。",
   "sub_tag": [
-    "Fermi-LAT"
+    "Fermi-LAT",
+    "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-30"
+    }
+  },
+  "articles": [
+    {
+      "name": "Ajello+2019",
+      "url": "https://doi.org/10.3847/1538-4357/ab1d4e",
+      "title": "A Decade of Gamma-Ray Bursts Observed by Fermi-LAT: The Second GRB Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
