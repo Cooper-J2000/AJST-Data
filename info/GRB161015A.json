@@ -1,12 +1,13 @@
 {
   "transient_id": "GRB161015A",
   "alias": [
-    "GRB 161015710"
+    "GRB 161015710",
+    "GRB 161015.710"
   ],
-  "ra": 269.1300048828125,
-  "dec": 30.15999984741211,
-  "T0": "2016-10-15T17:03:11.040000Z",
-  "T0_ref": null,
+  "ra": 269.25178,
+  "dec": 30.37356,
+  "T0": "2016-10-15T17:03:07.042Z",
+  "T0_ref": "external/fermi_gbm（FERMIGBRST）trigger 161015710 trigger_time=2016-10-15T17:03:07.042Z（§3.2 触发仪器目录亚秒值直接改进 T0）；GCN 20056（GBM 团队）17:03:07.03 UT、GCN 20054（LAT 团队）17:03:07.04 UT 互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -14,17 +15,31 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 20054",
+  "pos_error": 2.7,
+  "pos_ref": "GCN 20057（Swift-XRT 余辉增强位，UVOT astrometry enhanced，2.7″ 90% confidence）；UKSSDC xrt_products/TILED_GRB00059",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)",
+  "comment": "审核 2026-12-28，Rusty-Harpoon@Zcode(A)，PR #2461。定位：旧值 ra=269.1300048828125, dec=30.15999984741211（2FLGC/FERMILGRB 目录位，external/fermi_lat snapshot 同值，LAT transient factory error_radius=0.42 deg；float32 残渣），旧 pos_ref=GCN 20054（LAT 地面位 269.15,30.19，0.21 deg 90% containment statistical only）；现按 §3.1 优先级②升级为 Swift-XRT 余辉增强位 RA(J2000)=269.25178, Dec(J2000)=+30.37356（2.7″ radius 90% confidence，UVOT astrometry enhanced；GCN 20057 给 269.2518,+30.37356 同值；UKSSDC xrt_products/TILED_GRB00059 同值），GCN 20085 第二次观测该源不再被探测（3σ<3.4e-3 ct/s ≈ 1.7e-13 erg/cm²/s）确认衰减、即余辉；实算与 GCN 20054 LAT 位角距 732.7″=12.21′（12.6′ 90% 圈内，与 GCN 20057 自述 12.2 arcmin 一致），与旧 2FLGC 位角距 857.0″=14.28′；pos_error=2.7、pos_error_confidence=90 均按来源声明口径。T0：旧值 2016-10-15T17:03:11.040000Z 恰等于 2FLGC（Ajello+2019 目录）trigger_met=498243791.04 s 按 2001-01-01 纪元直译值（57676.7105444=2016-10-15T17:03:11.04Z），与触发仪器官方值差整 δ=−3.998 s，属 bot ETL 时标家族·Fermi MET 直译漏闰秒口径（Issue #67 家族；GRB200412B 同族 +5.000000 s 实锤）；现取触发仪器（Fermi/GBM trigger 161015710）目录值 T0=2016-10-15T17:03:07.042Z（external/fermi_gbm FERMIGBRST trigger_time），GCN 20056（GBM 团队）17:03:07.03 UT、GCN 20054（LAT 团队）17:03:07.04 UT 互证，Konus-Wind 触发 17:03:06.899 UT（GCN 20062）、AstroSat CZTI 峰 17:03:08.04 UT（GCN 20060）同源旁证；亚秒级差异不写 T0_offset。lc 全表 5 行随 T0 重排（0 条 X 射线 keV 行）：UVOT 行窗口为触发历元，保 time 语义（并按 §3.8 窗口中点口径核改）、mjd:=T0+time；AMI 4 行 mjd 为原文发布值，保 mjd、time 平移 δ=+3.998 s。sub_tag 增 lgrb：external/fermi_gbm 目录 t90=15.1043±0.362039 s（50-300 keV，按目录 t90 判 lgrb）；GCN 20056 T90 约 15 s、Konus 总持续约 16 s（GCN 20062）、CZTI T90=22.0 s（GCN 20060）备查；保留 Fermi-LAT（tags.json 受控词条，LAT 有探测，GCN 20054；2FLGC 在册）。alias：GRB 161015710（GCN 20054/20056 trigger 161015710 原文用名，external/fermi_gbm name_alt）；GRB 161015.710（external/fermi_gbm name_alt 官方目录名）。测光检索（2026-12-28）：仓内 gcn/archive 全文检索式「161015」（库含 46192 个整号 Circular 0–46319，实测最晚 GCN 46319=2026-11-18）命中 10 篇，9 篇与本源相关（20054/20055/20056/20057/20060/20062/20065/20085/20116），1 篇为 HyperLEDA 161015 星系名误命中（GCN 24256，S190425z，与本源无关）；external/16 个非目录参数快照中 2 个命中：swift_xrt_live（X 射线余辉目录行，§7 口径不入 lc）、swiftgrbba（HEASARC BA 汇编行，含同一 UVOT U>20.35=GCN 20065 同一测量已转引去重，另载 XRT 位与本 PR 采位同源）；其余 14 个（rssgrbag、grbsn_webtool、uvot_grb、swift_bat、swift_grb、konus_wind、heasarc_grbcat、agile_mcal、batse、saxgrbmgrb、guidorzi2025、liang2023、minaev2020、wang2022）检索 161015 均 0 命中，external/fermi_gbm、fermi_lat、mpe_greiner 仅目录参数；SciX（api.scixplorer.org token 实查）「GRB 161015A」命中 8 篇（全部为上述 GCN，无研究论文）、「GRB161015A」命中 1 篇（GCN）、「161015A gamma-ray」「161015710」命中 0 篇；TNS 不适用（GRB 非 AT/SN/CV 类）。结论：可用测光仅 GCN 20065（Swift/UVOT u 1 条 3σ 上限）与 GCN 20116（AMI-LA 15 GHz 4 条 3σ 上限）共 5 条，全部已在库并本审修订，本 PR 新增 0 行。Swift-XRT 余辉探测（GCN 20057：0.3-10 keV 约 0.03 ct/s；GCN 20085：不再探测）为 X 射线数据，不在审核范围，仓内无该源 X 射线行、不新增。红移：无任何测值（光学/光谱对应体均未探测到），保持 null。建源备注：原 comment「由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)」与实测不符——5 条 lc 行实来自 GCN 20065/20116，2FLGC 仅提供建源与目录参数（位置/trigger_met 等）。",
   "sub_tag": [
+    "lgrb",
     "Fermi-LAT"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
+  },
+  "articles": [
+    {
+      "name": "Ajello+2019",
+      "url": "https://doi.org/10.3847/1538-4357/ab1d4e",
+      "title": "A Decade of Gamma-Ray Bursts Observed by Fermi-LAT: The Second GRB Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
