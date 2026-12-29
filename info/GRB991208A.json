@@ -1,10 +1,12 @@
 {
   "transient_id": "GRB991208A",
-  "alias": [],
-  "ra": 248.479167,
-  "dec": 46.433333,
+  "alias": [
+    "GRB 991208"
+  ],
+  "ra": 248.472917,
+  "dec": 46.455833,
   "T0": "1999-12-08T04:36:52Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 450 (Ulysses/Konus/NEAR IPN circular: 'at 04:36:52 UT'); Konus-Wind catalog trigger_time=1999-12-08T04:36:53.263Z 与通告差 +1.263 s>1 s, GRBCAT ECT=04:36:53.000Z 差 +1.0 s, 按 §3.2 从通告原值",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Ulysses",
@@ -12,11 +14,11 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 454",
-  "redshift_type": null,
-  "redshift_ref": "GCN 475",
-  "comment": null,
+  "pos_error": 0.2,
+  "pos_ref": "Castro-Tirado+2001, A&A, 370, 398 (astrometry vs 16 USNO-A stars); OT = GCN 454",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 475 (SAO-RAS z=0.707±0.002); Castro-Tirado+2001 (Dodonov z=0.7063±0.0017); GCN 481 (Keck z=0.7055±0.0005); Konus-Wind catalog (Tsvetkova+2021) z=0.7055",
+  "comment": "定位: 旧值 ra=248.479167, dec=46.433333 (即 16h33m55s +46°26'00\", 实为 mpe_greiner 目录快照的 IPN 粗盒中心 16h33m55s +46°26', pos_ref 误标 GCN 454) → 新值 16h33m53.50s +46°27'21.0\" (±0.2\"), 据 Castro-Tirado+2001 (A&A 370, 398) 对 16 颗 USNO-A 星的天测解 (§3.1 光学对应体坐标优先); 旁证: GCN 452 (16h33m53.51s +46°27'21.5\" ±1\"), GCN 454 (16:33:53.52 +46:27:21.0 ±0.4\"), VLA 射电对应体 GCN 451 (16:33:53.50 +46:27:20.9), Konus 目录快照 (ra=248.47296, dec=46.45597); ±0.2\" 未标注置信水平, pos_error_confidence 留空。\nT0=1999-12-08T04:36:52Z 保持不变 (GCN 450 原文 'an extremely intense, 60 s long gamma-ray burst on December 8, 1999, at 04:36:52 UT'); 对表: Hurley+2000 (ApJL 534, L23) VoR 给 Earth-crossing time 04:36:53 UT; Konus-Wind 目录快照 (external/konus_wind) trigger_time=1999-12-08T04:36:53.263Z (差 +1.263 s); GRBCAT 快照 ECT=1999-12-08T04:36:53.000Z (差 +1.0 s); 目录值与①级通告差 >1 s, 按 §3.2 取通告原值。\n红移链: GCN 475 (SAO-RAS) z=0.707±0.002 → Castro-Tirado+2001 引 Dodonov z=0.7063±0.0017 → GCN 481 (Keck) z=0.7055±0.0005 (Konus 目录快照同为 0.7055); 取 0.706 与各测定 3 位小数一致 (Savaglio+2009 宿主元组同值), type=spec。\nt90=63.056±0.481 s (Konus-Wind 目录快照, external/konus_wind GRB 991208, T100=76.436 s); GCN 450 原文 '60 s long'; Minaev+2020 分类 Type II; 按目录 t90 判 lgrb。\n别名: 'GRB 991208' ← GCN 450/452 等原文用名 (通告 subject 与正文)。\n测光检索 (2026-12-30): ① 仓内 gcn/archive (46,198 篇) 全文检索 '991208' 命中 22 篇 (GCN 450-462, 464, 467, 475, 480, 481, 531, 631, 764, 872), 含数值者逐条核 (452/453/454/456/457/458/459/461/462/480/531/872); ② external/rssgrbag lightcurve.jsonl 4 行 (3 行 method=fit 拟合峰值→discard, 1 行 method=data 为 Ryle 转引→discard); ③ external/grbsn_webtool SourceData/GRB991208 8 文件 (光学 73 行=CT+2001 表1 58 行+Sagar+2000 表1 15 行, 射电 80 行=Galama+2003 43+Smith+2001 2+Galama+2000 35), status=ADSExhausted, 无新来源; ④ SciX API (api.scixplorer.org/v1/search/query, q='GRB 991208') numFound=42 (2026-12-30 实测), 除上列文献与理论/宿主类文章外无新 OT 测光表; ⑤ TNS 不适用 (1999 年事件早于 TNS)。本 PR 新增 4 行: Smith+2001 表1 Dec 19.82 353GHz 1σ rms 上限, GCN 531 两观测窗口 8.42GHz 1σ 上限 3.5 mJy, Galama+2003 表1 末行 Sep 27.10 02:19:10-03:40:30UT 8.46GHz 48±20μJy 探测 (VoR p.900 该行通量格空缺, 值取 arXiv v1 astro-ph/0211221 TeX 表1 末行)。",
   "sub_tag": [
     "lgrb"
   ],
@@ -60,7 +62,12 @@
         "v": 37.0
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-30"
+    }
   },
   "articles": [
     {
@@ -85,46 +92,11 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2000ApJ...541L..45G"
     },
     {
-      "bibtex": "@ARTICLE{2001ApJ...551..940L,\n       author = {{Li}, Zhi-Yun and {Chevalier}, Roger A.},\n        title = \"{Wind Interaction Models for the Afterglows of GRB 991208 and GRB 000301C}\",\n      journal = {\\apj},\n     keywords = {Gamma Rays: Bursts, Gamma Rays: Theory, Stars: Mass Loss, Astrophysics},\n         year = 2001,\n        month = apr,\n       volume = {551},\n       number = {2},\n        pages = {940-945},\n          doi = {10.1086/320239},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0010288},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2001ApJ...551..940L},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Li+2001",
-      "source": "bot",
-      "title": "Wind Interaction Models for the Afterglows of GRB 991208 and GRB 000301C",
-      "url": "https://ui.adsabs.harvard.edu/abs/2001ApJ...551..940L"
-    },
-    {
       "bibtex": "@ARTICLE{2001A&A...370..398C,\n       author = {{Castro-Tirado}, A.~J. and {Sokolov}, V.~V. and {Gorosabel}, J. and {Castro Cer{\\'o}n}, J.~M. and {Greiner}, J. and {Wijers}, R.~A.~M.~J. and {Jensen}, B.~L. and {Hjorth}, J. and {Toft}, S. and {Pedersen}, H. and {Palazzi}, E. and {Pian}, E. and {Masetti}, N. and {Sagar}, R. and {Mohan}, V. and {Pandey}, A.~K. and {Pandey}, S.~B. and {Dodonov}, S.~N. and {Fatkhullin}, T.~A. and {Afanasiev}, V.~L. and {Komarova}, V.~N. and {Moiseev}, A.~V. and {Hudec}, R. and {Simon}, V. and {Vreeswijk}, P. and {Rol}, E. and {Klose}, S. and {Stecklum}, B. and {Zapatero-Osorio}, M.~R. and {Caon}, N. and {Blake}, C. and {Wall}, J. and {Heinlein}, D. and {Henden}, A. and {Benetti}, S. and {Magazz{\\`u}}, A. and {Ghinassi}, F. and {Tommasi}, L. and {Bremer}, M. and {Kouveliotou}, C. and {Guziy}, S. and {Shlyapnikov}, A. and {Hopp}, U. and {Feulner}, G. and {Dreizler}, S. and {Hartmann}, D. and {Boehnhardt}, H. and {Paredes}, J.~M. and {Mart{\\'\\i}}, J. and {Xanthopoulos}, E. and {Kristen}, H.~E. and {Smoker}, J. and {Hurley}, K.},\n        title = \"{The extraordinarily bright optical afterglow of GRB 991208 and its host galaxy}\",\n      journal = {\\aap},\n     keywords = {Gamma Rays: Bursts, Galaxies: General, Cosmology: Observations, Astrophysics},\n         year = 2001,\n        month = may,\n       volume = {370},\n        pages = {398-406},\n          doi = {10.1051/0004-6361:20010247},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0102177},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2001A&A...370..398C},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Castro-Tirado+2001",
       "source": "bot",
       "title": "The extraordinarily bright optical afterglow of GRB 991208 and its host galaxy",
       "url": "https://ui.adsabs.harvard.edu/abs/2001A&A...370..398C"
-    },
-    {
-      "bibtex": "@ARTICLE{2001ApJ...552...72D,\n       author = {{Dai}, Z.~G. and {Gou}, L.~J.},\n        title = \"{Gamma-Ray Burst Afterglows from Anisotropic Jets}\",\n      journal = {\\apj},\n     keywords = {Gamma Rays: Bursts, ISM: Jets and Outflows, Stars: Mass Loss, Astrophysics},\n         year = 2001,\n        month = may,\n       volume = {552},\n       number = {1},\n        pages = {72-80},\n          doi = {10.1086/320463},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0010261},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2001ApJ...552...72D},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Dai+2001",
-      "source": "bot",
-      "title": "Gamma-Ray Burst Afterglows from Anisotropic Jets",
-      "url": "https://ui.adsabs.harvard.edu/abs/2001ApJ...552...72D"
-    },
-    {
-      "bibtex": "@ARTICLE{2001A&A...372..438S,\n       author = {{Sokolov}, V.~V. and {Fatkhullin}, T.~A. and {Castro-Tirado}, A.~J. and {Fruchter}, A.~S. and {Komarova}, V.~N. and {Kasimova}, E.~R. and {Dodonov}, S.~N. and {Afanasiev}, V.~L. and {Moiseev}, A.~V.},\n        title = \"{Host galaxies of gamma-ray bursts: Spectral energy distributions and internal extinction}\",\n      journal = {\\aap},\n     keywords = {GALAXIES: STARBURST, GALAXIES: PHOTOMETRY, COSMOLOGY: OBSERVATIONS, GAMMA RAYS: BURSTS, ISM: DUST, EXTINTION, Astrophysics},\n         year = 2001,\n        month = jun,\n       volume = {372},\n        pages = {438-455},\n          doi = {10.1051/0004-6361:20010512},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0104102},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2001A&A...372..438S},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Sokolov+2001",
-      "source": "bot",
-      "title": "Host galaxies of gamma-ray bursts: Spectral energy distributions and internal extinction",
-      "url": "https://ui.adsabs.harvard.edu/abs/2001A&A...372..438S"
-    },
-    {
-      "bibtex": "@ARTICLE{2001BASI...29..215S,\n       author = {{Sagar}, Ram},\n        title = \"{Emission from GRBs and their afterglows : Indian observations}\",\n      journal = {Bulletin of the Astronomical Society of India},\n     keywords = {GAMMA-RAY BURSTS, SYNCHROTRON EMISSIONS, FOLLOW-UP OBSERVATIONS, GRB AFTERGLOWS},\n         year = 2001,\n        month = sep,\n       volume = {29},\n        pages = {215-229},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2001BASI...29..215S},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Sagar+2001",
-      "source": "bot",
-      "title": "Emission from GRBs and their afterglows : Indian observations",
-      "url": "https://ui.adsabs.harvard.edu/abs/2001BASI...29..215S"
-    },
-    {
-      "bibtex": "@ARTICLE{2001BASI...29..459P,\n       author = {{Pandey}, S.~B. and {Sagar}, R. and {Mohan}, V. and {Pandey}, A.~K. and {Bhattacharya}, Dipankar and {Castro-Tirado}, A.~J.},\n        title = \"{Optical follow-up of GRB afterglows from UPSO, Naini Tal}\",\n      journal = {Bulletin of the Astronomical Society of India},\n         year = 2001,\n        month = sep,\n       volume = {29},\n        pages = {459-461},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2001BASI...29..459P},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Pandey+2001",
-      "source": "bot",
-      "title": "Optical follow-up of GRB afterglows from UPSO, Naini Tal",
-      "url": "https://ui.adsabs.harvard.edu/abs/2001BASI...29..459P"
     },
     {
       "bibtex": "@ARTICLE{2001A&A...380...81S,\n       author = {{Smith}, I.~A. and {Tilanus}, R.~P.~J. and {Wijers}, R.~A.~M.~J. and {Tanvir}, N. and {Vreeswijk}, P. and {Rol}, E. and {Kouveliotou}, C.},\n        title = \"{SCUBA sub-millimeter observations of gamma-ray bursters. II. GRB 991208, 991216, 000301C, 000630, 000911, 000926}\",\n      journal = {\\aap},\n     keywords = {GAMMA RAYS: BURSTS, RADIO CONTINUUM: GENERAL, INFRARED: GENERAL, Astrophysics},\n         year = 2001,\n        month = dec,\n       volume = {380},\n        pages = {81-89},\n          doi = {10.1051/0004-6361:20011382},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0111028},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2001A&A...380...81S},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
@@ -134,25 +106,11 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2001A&A...380...81S"
     },
     {
-      "bibtex": "@ARTICLE{2002BASI...30..237S,\n       author = {{Sagar}, Ram},\n        title = \"{Observations of GRB afterglows from Nainital : Evidence in favour of jet model}\",\n      journal = {Bulletin of the Astronomical Society of India},\n     keywords = {Photometry, GRB afterglow, flux decay, spectra},\n         year = 2002,\n        month = mar,\n       volume = {30},\n        pages = {237-248},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2002BASI...30..237S},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Sagar+2002",
-      "source": "bot",
-      "title": "Observations of GRB afterglows from Nainital : Evidence in favour of jet model",
-      "url": "https://ui.adsabs.harvard.edu/abs/2002BASI...30..237S"
-    },
-    {
       "bibtex": "@ARTICLE{2003ApJ...585..899G,\n       author = {{Galama}, T.~J. and {Frail}, D.~A. and {Sari}, R. and {Berger}, E. and {Taylor}, G.~B. and {Kulkarni}, S.~R.},\n        title = \"{Continued Radio Monitoring of the Gamma-Ray Burst 991208}\",\n      journal = {\\apj},\n     keywords = {Cosmology: Observations, Gamma Rays: Bursts, Radio Continuum: General, Astrophysics},\n         year = 2003,\n        month = mar,\n       volume = {585},\n       number = {2},\n        pages = {899-907},\n          doi = {10.1086/346083},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0211221},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2003ApJ...585..899G},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Galama+2003",
       "source": "bot",
       "title": "Continued Radio Monitoring of the Gamma-Ray Burst 991208",
       "url": "https://ui.adsabs.harvard.edu/abs/2003ApJ...585..899G"
-    },
-    {
-      "bibtex": "@ARTICLE{2003PhLB..562..161D,\n       author = {{Dado}, Shlomo and {Dar}, Arnon and {de R{\\'u}jula}, A.},\n        title = \"{Fireballs and cannonballs confront GRB 991208}\",\n      journal = {Physics Letters B},\n     keywords = {Astrophysics},\n         year = 2003,\n        month = jun,\n       volume = {562},\n       number = {3-4},\n        pages = {161-165},\n          doi = {10.1016/S0370-2693(03)00593-8},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0211596},\n primaryClass = {astro-ph},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2003PhLB..562..161D},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Dado+2003",
-      "source": "bot",
-      "title": "Fireballs and cannonballs confront GRB 991208",
-      "url": "https://ui.adsabs.harvard.edu/abs/2003PhLB..562..161D"
     },
     {
       "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
@@ -174,10 +132,17 @@
       "source": "bot",
       "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
       "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2012ApJ...746..156C,\n       author = {{Chandra}, Poonam and {Frail}, Dale A.},\n        title = \"{A Radio-selected Sample of Long-duration Gamma-ray Burst Afterglows}\",\n      journal = {\\apj},\n         year = 2012,\n        month = feb,\n       volume = {746},\n          eid = {156},\n        pages = {156},\n          doi = {10.1088/0004-637X/746/2/156},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2012ApJ...746..156C},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Chandra+2012",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A Radio-selected Sample of Long-duration Gamma-ray Burst Afterglows",
+      "url": "https://ui.adsabs.harvard.edu/abs/2012ApJ...746..156C/abstract"
     }
   ],
   "host_galaxy": {
-    "comment": "Savaglio+2009: GRB type in Table 1: long. Table 2 is pseudophotometry in AB magnitudes, corrected for Galactic extinction; it is not a complete list of all original observed photometry. No host coordinates, redshift uncertainty, or redshift method are reported in Tables 1-2.\nSavaglio+2009: Source access: arXiv v3 Table 1–2 TeX was used after the IOP VoR/MRT route was blocked; this is a documented substitution.\nMerged-field decision: redshift, error, and type taken as one tuple from Savaglio+2009 according to the recency/method priority rule.",
+    "comment": "Savaglio+2009: GRB type in Table 1: long. Table 2 is pseudophotometry in AB magnitudes, corrected for Galactic extinction; it is not a complete list of all original observed photometry. No host coordinates, redshift uncertainty, or redshift method are reported in Tables 1-2.\nSavaglio+2009: Source access: arXiv v3 Table 1–2 TeX was used after the IOP VoR/MRT route was blocked; this is a documented substitution.\nMerged-field decision: redshift, error, and type taken as one tuple from Savaglio+2009 according to the recency/method priority rule.\nGCN 872 (2026-12-30 补录): HST/STIS 50CCD clear 于 2000-08-03 (burst+238 d) 测得 OT 位置处致密星系 V=24.6±0.15, 已录 photometry 末条; lc 中对应行置 discard=y (宿主测光非瞬变体)。",
     "photometry": [
       {
         "band": "B",
@@ -222,6 +187,15 @@
         "mag_err": 0.21,
         "mag_sys": "AB",
         "source": "Savaglio et al. 2009, Table 2",
+        "upperlimit": false
+      },
+      {
+        "band": "V",
+        "gext_corr": false,
+        "mag": 24.6,
+        "mag_err": 0.15,
+        "mag_sys": null,
+        "source": "Fruchter et al. 2000, GCN 872 (HST/STIS 50CCD clear, 5210s, burst+238d; 误差为保守值, 系统未声明)",
         "upperlimit": false
       }
     ],
