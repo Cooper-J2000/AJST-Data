@@ -1,28 +1,41 @@
 {
   "transient_id": "GRB241006A",
-  "alias": [],
-  "ra": 304.74258,
-  "dec": -40.80514,
-  "T0": "2024-10-07T01:01:42Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 241006A",
+    "GRB241006.91",
+    "BAT 1258721"
+  ],
+  "ra": 304.74261,
+  "dec": -40.80503,
+  "T0": "2024-10-06T21:51:58.270480Z",
+  "T0_ref": "GCN 37722（Swift/BAT 触发通告：At 21:51:58 UT, the Swift BAT triggered and located GRB 241006A (trigger=1258721)，整秒精度）；亚秒取触发仪器官方目录 external/swift_bat（2026-07-21 快照，覆盖至 GRB 250605A）trigger_time=2024-10-06T21:51:58.270480Z（整秒互证 external/swiftgrbba trigger_time=2024-10-06T21:51:58.000Z）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 1.9,
-  "pos_ref": "GCN 37722",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 2.2,
+  "pos_ref": "external/swift_xrt_live（UKSSDC Swift-XRT live catalogue，2026-07-21 快照，Err90=2.2″）；备查 GCN 37724 增强位、GCN 37722 快速位",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核 Rusty-Harpoon@Zcode(A) 2026-12-27。身份：GRB 241006A = Swift/BAT trigger 1258721，2024-10-06T21:51:58 UT 触发（GCN 37722；external/swift_bat 目录 trigger_time=2024-10-06T21:51:58.270480Z 亚秒；external/swiftgrbba trigger_time=2024-10-06T21:51:58.000Z 同秒互证；external/mpe_greiner、external/swift_xrt_live 均列本源但无触发时刻字段）。同日同名辨析：IceCube-241006A 中微子警报（GCN 37723，RA=58.36° Dec=+8.35°）及其 MASTER/Fermi-LAT/ZTF/IceCube 跟随（GCN 37726/37754/37739/37758）系同名不同天区事件、与本 GRB 无关，库内已单列 IceCube-241006A。T0：原 bot 值 2024-10-07T01:01:42Z（t0_basis=meta_trigger）实为 GCN 37738 GRANDMA/OPD 观测起点（原文 'The first images were taken at OPD starting from 2024-10-07T01:01:42'）被 ETL 误当触发时刻（Issue #84 家族：观测窗口起点写进 T0）；按触发仪器官方目录亚秒值改 T0=2024-10-06T21:51:58.270480Z（GCN 37722 整秒同秒，swiftgrbba 21:51:58.000 同秒互证）；δ=T0_old−T0_new=+11383.729520 s；lc 全表 mjd 统一取来源曝光/观测窗中点、time := mjd − T0_new 重算（本源无 band 为能量串的 X 射线行，无需 §3.3 时间轴对齐，无 T0_offset）。Trigger_Instrument 原 'Swift' 按 Swift/BAT 触发细化。定位：原 ra/dec=304.74258/−40.80514（pos_error=1.9″）为 GCN 37722 快速增强位（1.9″，90%）；GCN 37724 增强位=304.74263/−40.80500（2.2″，90%）；终值取最终发表口径 external/swift_xrt_live（UKSSDC Swift-XRT live catalogue，快照 2026-07-21、覆盖至 2026-01，README 明言全表误差均为 90% 置信水平）304.74261/−40.80503、Err90=2.2″ → pos_error_confidence=90；SciX 与全部 GCN 均无光学/近红外对应体发表（全部跟随为非探测），按定位优先级留 X 射线增强位。分类：t90=47.95±9.72 s（15–350 keV，GCN 37753 Swift-BAT 精化分析）；external/swift_bat 目录 t90=47.0±9.85 s（15–350 keV）、external/swiftgrbba t90=47.95 s（15–150 keV）同判 → 按目录/通告 t90 判 lgrb。alias：'GRB 241006A'＝GCN 37722/37724/37728/37729/37730/37738/37753/37770/37816 通告标题原文用名（带空格形；'GRB241006A' 无空格形与 transient_id 同形不另录）；'GRB241006.91'＝<GCN 37721>（MASTER）原文用名 'Swift GRB241006.91'（.91＝触发时刻当日分数 21:51:58/24h）；'BAT 1258721'＝external/swift_bat 目录 name_alt 字段（GCN 37722/37753 原文 trigger=1258721 同源）。红移：无任何测定（无对应体、无光谱）→ null。测光备注：原 9 行逐行溯源核对（GCN37728/37738/37770/37816），星等/流量值全部与原文一致；行级时间原为 bot 以错 T0 与观测起点计（OPD/TRT/VT 行 mjd=曝光序列起点、ATCA/VIRT 行 mjd=观测窗中点，全表无 time_err），按 §3.8 统一改取曝光/观测窗中点并补 time_err=半窗宽，ATCA/VIRT 原 mjd 已为中点口径仅重算 time；新增 GCN 37729 UVOT 6 行（T_start/T_stop 相对 BAT 触发→窗口中点、time_err=半跨度；UVOT photometric system＝原文引 Breeveld+2011 → Vega；明言未做银消改正 E(B−V)=0.065 → Gext_corr=n）与 GCN 37730 PRIME 1 行（增强 XRT 位置处 J<18.7 AB；原文仅给 '~45 minutes after Swift BAT detection' → time=2700 s、time_err=30 s 按分钟位精度）。按 2026-12-20 裁定不入库（宽视场/误差盒限量）：GCN 37738 第二张表（Swift-BAT 3′ 误差盒 5σ 上限 19.4/20.0/21.5/19.9 Vega）、GCN 37721 MASTER-SAAO 误差盒上限（C 18.3，Tmid-T0=108/147 s）——均非源位置测量。GCN 37738 表 MJD(start)=60590.0429 与正文 '01:01:42' 差约 4.6 s（表内 MJD(start) 与 T-T0=0.1318 d 列自洽），取表值；GCN 37730 原文将增强 XRT 位出处误写为 GCN 37728（实为 GCN 37724，原文笔误备查）。测光检索（2026-12-27）：仓内 gcn/archive 46196 篇编号 Circular 全文（实测最末 GCN 46319＝GRB 261118B Fermi GBM Final Localization，2026-11-18）检索 '241006' 命中 20 篇＝本源 11 篇（37721/37722/37724/37728/37729/37730/37732/37738/37753/37770/37816，逐篇通读）＋IceCube-241006A 同名警报 5 篇（37723/37726/37739/37754/37758，RA 58°/Dec +8° 不同天区）＋假命中 4 篇（37719 为 GW S241006k、34130 为 S230627c GRANDMA、9289/9290 为 GRB 090429A/B 精化分析的数字子串）；'1258721' 命中 4 篇（37721/37722/37732/37753，均含于本源集）；'241006A' 命中 14 篇（本源 10 篇＋同名警报 4 篇）；external/rssgrbag（Chandra & Frail 2012 射电光变 140 行/74 源）、external/grbsn_webtool（63 事件）、external/uvot_grb 均无本源记录；SciX 检索（2026-12-27，api.scixplorer.org）：abs:('GRB 241006A' OR 'GRB241006A') 命中 10 条＝上述 10 篇 GCN（bibcode 2024GCN.*，均 NOT REFEREED）；full:('GRB 241006A' OR 'GRB241006A' OR '1258721') 命中 15 条＝11 篇 GCN＋4 条无关噪声（SPIE 人工智能会议与期刊无关文），截至 2026-12-27 无任何研究论文提及本源；TNS 不适用（全部跟随均为非探测、无 AT/SN 命名记载）→ 新增可入库测光 7 行（UVOT 6＋PRIME 1）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog",
+    "t0_note": "T0=Swift/BAT 触发 2024-10-06T21:51:58.270480Z（GCN 37722 整秒 + external/swift_bat 亚秒）；原 bot 值 2024-10-07T01:01:42Z 系 GCN 37738 GRANDMA/OPD 观测起点误标 meta_trigger（δ=+11383.729520 s），原值与机制留 info comment 备查",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
   },
   "articles": [],
   "host_galaxy": null
