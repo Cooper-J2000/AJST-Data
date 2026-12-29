@@ -1,22 +1,25 @@
 {
   "transient_id": "GRB080825B",
-  "alias": [],
-  "ra": 209.283333,
-  "dec": -68.95,
-  "T0": "2008-08-25T17:46:52.487000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 080825B",
+    "Swift 20080"
+  ],
+  "ra": 209.200917,
+  "dec": -68.955139,
+  "T0": "2008-08-25T17:46:40Z",
+  "T0_ref": "GCN 8133（SuperAGILE 触发 2008-08-25 17:46:40 UT）；external/swiftgrbba（UKSSDC Burst Analyser 目录）trigger_time=2008-08-25T17:46:40.000Z（trigger_obs=AGILE，即本源 BA 光变历元）；external/swift_grb（HEASARC swiftgrb）trigger_time=2008-08-25T17:46:40Z（det_flag DISC_BY=AGILE）；external/uvot_grb TRIGTIME=241379200.0（同一时刻）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Konus-Wind",
-  "redshift": 4.3,
+  "Trigger_Instrument": "SuperAGILE",
+  "redshift": 4.31,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.7,
+  "pos_ref": "GCN 8135（Thoene+2008，Danish 1.54m/DFOSC 光学对应体，RA 13:56:48.22 Dec -68:57:18.5 J2000，±0.7\"）；external/swift_grb 与 external/uvot_grb 目录同载该位（209.200917/-68.955139，POS_ERR=0.7，POS_REF=GCN8135）",
+  "redshift_type": "phot",
+  "redshift_ref": "Kruhler+2011（A&A 526, A153, DOI 10.1051/0004-6361/201015327，z_phot）",
+  "comment": "2026-12-27 审核（Rusty-Harpoon@Zcode(A)），PR #2366。【T0】原 bot 值 2008-08-25T17:46:52.487Z 为 Konus-Wind 触发时刻（GCN 8142：T0=64012.487 s UT）；本暴发现/定位仪器为 SuperAGILE（GCN 8133，17:46:40 UT，3' 误差圆），HEASARC swiftgrb、UKSSDC uvot_grb/ba 目录均 DISC_BY=AGILE、trigger_time=17:46:40（swiftgrbba 为 17:46:40.000Z，BA 光变即以该历元计时），Swift/XRT（GCN 8140 'T0+44 ks to T0+78 ks'）、UVOT（GCN 8158 'about 45 ks after the SuperAGILE detection'）、Danish（GCN 8135 '5.53 hours after the burst'）全部后续观测均锚定 17:46:40，故 T0 改取 SuperAGILE 触发并换 Trigger_Instrument（先例 GRB080229B）；Konus 触发值留此备查，两者差 +12.487 s 属仪器间触发时刻差（§3.8 目录口径差），不写 T0_offset；目录亚秒核对：swiftgrbba 给 .000（无有效亚秒），swift_grb/uvot_grb 为整秒。T0 改动后全表 mjd=T0+time 重算（BA/XRT 行保 time 重算 mjd，其余行 time 锚同步核实），mjd 统一 7 位小数，本地断言与 check_t0_timebase 全表自洽。【定位】原 ra/dec=209.283333/-68.95（external/mpe_greiner 快照 'GRB X-ray position 13h57m08s -68°57''，Error 3'，SuperAGILE 误差盒中心级）→ 光学对应体天体测量位置 RA=13:56:48.22 Dec=-68:57:18.5（J2000，±0.7\"，GCN 8135 首帧，=209.200917/-68.955139；§3.1 优先级①）。备查：XRT enhanced 209.20246/-68.95539（r=2.8\"，external/swiftgrbba，GCN 8140 确认 'at the position of the optical afterglow'）；SuperAGILE 209.281/-68.943（r=3'，GCN 8133）。pos_error_confidence 留空：GCN 8135 未标注置信水平（±0.7\" 为天体测量误差）。【红移】原 4.3（mpe_greiner 快照 z_flag=ph 的舍入值）→ z=4.31，redshift_type=phot：z_phot=4.31(+0.14/-0.15)（Krühler+2011 A&A 526 A153 VoR 摘要/§3.2/表4；A_V^host=0.20±0.15，β=0.4(+0.3/-0.2)，GROND SED 双破缺）。GCN 8137 曾给下限论证 z>3（Lyα）或 z>4.3（Lyman 极限），与 z_phot 一致；GCN 8143 伪红移 pz=0.83±0.30（谱关系估计，HEASARC swiftgrb 目录 redshift=0.83 type=G 即此值）不采用、不参与判定。【sub_tag】lgrb：t90≈50 s（GCN 8133 SuperAGILE 'duration of about 50 s in 20-60 keV'；external/uvot_grb 目录 t90=50.0 s、T90_REF=GCN8133），按来源/目录 t90 判 lgrb。【alias】'GRB 080825B'=GCN 8133/8135/8140/8142/8143/8158 原文用名与 external/swift_grb name 字段；'Swift 20080'=external/swift_grb（HEASARC swiftgrb）name_alt/target_id。均裸名入库（规则 15）。【光变检索留证】（2026-12-27）：① 仓内 gcn/archive：grep -rilc '080825B' 命中 7 篇（8133 SuperAGILE 定位、8135 Danish 首帧 I=17.4±0.2、8137 淡化确认 I=18.1±0.2、8140 XRT、8142 Konus、8143 伪红移、8158 UVOT 上限）；grep -ril '080825' 另命中 6 篇均非本暴（8132/8139 SGR 0501+4516、8141/8183/8184 GRB 080825C、36480 GW 跟随）。② external/rssgrbag（74 源 140 行）、external/grbsn_webtool（63 事件）、external/konus_wind（Svinkin+2016/Frederiks+2023 快照 151 行无 080825B）、external/fermi_gbm（2008-08-25 仅 14:13:48 一触发=GRB 080825C，Fermi 未触发本暴）均无本暴记录。③ SciX API 检索 '080825B' 命中 6 条（5 条 GCN + Krühler+2011 2011A&A...526A.153K），无其他研究文章。结论：测光以 7 篇 GCN 与 Krühler+2011 VoR 为全部来源；本 PR 未新增行，重锚 4 行（Danish 两点按 GCN 原文绝对时刻、UVOT 7 行补窗口口径）、GROND 7 行按 VoR 核对一致、Danish 1 行同测转引置 discard=y，XRT BA 6 行仅随 T0 重算 mjd。④ Dainotti+2024（MNRAS 533, 4023, DOI 10.1093/mnras/stae1484）为 bot 行直接来源，其机读表仅在 GitHub grbLC 发布（网络纪律白名单外，不可取），VoR 正文/摘要经 OUP 与 SciX 核实，机读目录未逐值核对——已登记 audit/unverified.tsv，全部行改按原始出处（GCN 8135/8137/8158、Krühler+2011 VoR）取值。",
   "sub_tag": [
     "lgrb"
   ],
@@ -39,7 +42,12 @@
         "v": 50.0
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
   },
   "articles": [
     {
@@ -47,14 +55,14 @@
       "name": "Kruhler+2011",
       "source": "bot",
       "title": "Photometric redshifts for gamma-ray burst afterglows from GROND and Swift/UVOT",
-      "url": "https://ui.adsabs.harvard.edu/abs/2011A&A...526A.153K"
+      "url": "https://doi.org/10.1051/0004-6361/201015327"
     },
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@article{Dainotti_2024, title={An optical gamma-ray burst catalogue with measured redshift – I. Data release of 535 gamma-ray bursts and colour evolution}, volume={533}, ISSN={1365-2966}, url={http://dx.doi.org/10.1093/mnras/stae1484}, DOI={10.1093/mnras/stae1484}, number={4}, journal={Monthly Notices of the Royal Astronomical Society}, publisher={Oxford University Press (OUP)}, author={Dainotti, M G and De Simone, B and Mohideen Malik, R F and Pasumarti, V and Levine, D and Saha, N and Gendre, B and Kido, D and Watson, A M and Becerra, R L and Belkin, S and Desai, S and do E. S. Pedreira, A C C and Das, U and Li, L and Oates, S R and Cenko, S B and Pozanenko, A and Volnova, A and Hu, Y -D and Castro-Tirado, A J and Orange, N B and Moriya, T J and Fraija, N and Niino, Y and Rinaldi, E and Butler, N R and González, J d J G and Kutyrev, A S and Lee, W H and Prochaska, X and Ramirez-Ruiz, E and Richer, M and Siegel, M H and Misra, K and Rossi, A and Lopresti, C and Quadri, U and Strabla, L and Ruocco, N and Leonini, S and Conti, M and Rosi, P and Ramirez, L M T and Zola, S and Jindal, I and Kumar, R and Chan, L and Fuentes, M and Lambiase, G and Kalinowski, K K and Jamal, W}, year={2024}, month=June, pages={4023–4043} }",
       "name": "Dainotti+2024",
       "source": "bot",
       "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "url": "https://doi.org/10.1093/mnras/stae1484"
     }
   ],
   "host_galaxy": null
