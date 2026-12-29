@@ -1,29 +1,48 @@
 {
   "transient_id": "GRB131224A",
-  "alias": [],
-  "ra": 296.8337,
-  "dec": 31.6677,
-  "T0": "2013-12-24T00:00:00Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 131224A"
+  ],
+  "ra": 296.821,
+  "dec": 31.663,
+  "T0": "2013-12-24T16:54:37Z",
+  "T0_ref": "GCN 15607",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/XRT",
+  "Trigger_Instrument": "INTEGRAL/IBIS",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 60,
+  "pos_ref": "Pandey+2019 (DOI 10.1093/mnras/stz530) sec A2",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-28，PR #2429）。身份：INTEGRAL/IBAS 短暴——GCN 15607（IBAS/IBIS-ISGRI）2013-12-24 16:54:37 UT 触发、持续 ~0.8 s、IBAS 精化位 RA=296.8337 Dec=+31.6677（2′，90% c.l.）；Swift-XRT/UVOT 与 VLA 均为后随观测（GCN 15610/15615/15626），bot 原 Trigger_Instrument=Swift/XRT 系误挂后随仪器，改为 INTEGRAL/IBIS。T0：原值 2013-12-24T00:00:00Z（bot 日期占位，Issue #84 家族；t0_basis=meta_trigger，δ=+60877 s）→ 2013-12-24T16:54:37Z，依据触发仪器官方通告 GCN 15607（Pandey+2019 §A2 复述同值 16:54:37 UT）；external/ 各触发仪器目录快照无本源触发（swift_bat/swiftgrbba 仅 GRB 131224B 他事件；mpe_greiner 本源 trigger_time=null；heasarc_grbcat 无），无亚秒目录值，故照录通告整秒，T0_offset 不用。GCN 15608 自述「pointed 39 sec after trigger at 16:55:24 UT」反推触发=16:54:45，与 GCN 15607 差 8 s，矛盾照录，取触发仪器 15607 值。定位：原 ra/dec=296.8337/31.6677（GCN 15607 IBAS 精化位，pos_error=120″ 90%）→ 296.821/31.663（Pandey+2019 MNRAS 485,5294 §A2 INTEGRAL/JEM-X 精化位，1′，90% c.l.；发表文献精化值优先，提示词 §3.1；两位置角距 42.4″，旧值备查）。pos_error=60″（arcsec），pos_error_confidence=90（原文 90% c.l. 明示）。分类：tag=grb、sub_tag=sgrb——GCN 15607 原文「a short gamma ray burst lasting about 0.8 s」，Pandey+2019 表6 T90=0.8 s（引 Mereghetti+2013=GCN 15607）并归入 sGRB 样本；同文 §A2/表6 comments 讨论「not a GRB」（偏软、>70 keV 不探测、银道面 b≈3°、疑 I 型 X 射线暴/burst-only 源），属假说性讨论且同表仍按 sGRB 收录，故保留 sgrb 并列待决①（是否改 xrb，维护者裁决）。红移 null：无任何实测值（Rastinejad+2021 表A1 的 z=0.5† 为 fiducial 占位，非测量，不采）。alias「GRB 131224A」← <GCN 15607> 原文用名（subject「GRB 131224A」；GCN 15608 连写作 GRB131224A）。测光检索（2026-12-28）：① 仓内 gcn/archive 46,198 篇全文检索「131224」命中 8 篇——本源 5 篇（15607/15608/15610/15615/15626，全读）；GRB 131224B 1 篇（15654，他事件）；27070/43497 两篇为字符串巧合（GL00592237+5131224、SDSS J094112.55+131224.9），逐篇排除；② external/rssgrbag（lightcurve.jsonl+normalized.jsonl）0 命中、grbsn_webtool SourceData 无本源、uvot_grb 626 源无本源、swift_bat/swiftgrbba 仅 131224B、mpe_greiner 有本源条目（无触发时刻，位置=15607 位四舍五入）、heasarc_grbcat 三表 0 命中；③ SciX（api.scixplorer.org，Bearer 实测 200）：q=\"GRB 131224A\" OR \"GRB131224A\"→5（全为 GCN newsletter）、full:\"GRB 131224A\"→9（5 GCN + 研究论文 4：Rastinejad+2021、Dichiara+2020、Veres+2015、Ershova+2020；Pandey+2019 不命中该短语查询——其原文用 sGRB 131224A/131224A，命中于 full:\"131224A\"→14）、full:\"GRB131224A\"→0、abs:\"131224\"→6（均无关）；论文处置（Pandey+2019 不属上式 9 命中）：Pandey+2019（MNRAS 485,5294）取 GTC 表5 测光+精化位+T90（VoR 反爬，三方交叉，见 unverified.tsv）；Rastinejad+2021（ApJ 916,89）表A1 转录本源 z 限值为 23.1，与 Pandey+2019 表5 原文 24.3 矛盾，未采纳（第三方转写，其自载 νLν=3.1e42 与 23.1 亦不自洽，与同表 fiducial 行换算比 24.3 更合）；Dichiara+2020（MNRAS 492,5011）表1 Group d 仅汇总 GCN 值（T90~0.8、位 19:47:20+31:40:03=15607 位舍入）；Veres+2015（ApJ 810,31）仅以 GCN 15626 作 delay 参考；Ershova+2020（ARep 64,126）为 MASTER 逐暴日志转写类，未取到表（Springer 页无表），按 2026-12-20 裁定 MASTER 限量不入库，无影响。TNS：GRB 类非 AT/SN/CV 源，按 §3.3 不适用。新增 7 行：VLA 2 行（Fong+2015 表8 VoR 默认行）+ GTC 5 行（Pandey+2019 表5）；改 3 行（UVOT 1 + GCN 15626 VLA 2，后者因 GCN→VoR 同次观测转引置 discard=y 留证）；行数 3→10，无 X 射线行。MASTER GCN 15608（2013-12-24 16:55:24 UT 起 10 s 曝光、5σ ~15.5 mag、INTEGRAL 误差盒内）为宽视场误差盒扫描限量，按 2026-12-20 维护者裁定不入 lc（行数=0，留证即本段；bot 亦未录）。Swift-XRT 3σ <3.5e-3 ct/s ≈ 1.4e-13 erg/cm2/s（GCN 15610）为 X 射线非测光行，不在审核范围；Fong+2015 表A1（1 keV 处 Fν，3σ）载同次观测 δt=1.3e4 s、Fν<4.1e-3 μJy（引 Gompertz+2013）。全表时间轴：新 T0 下 mjd=T0+time 全表重算（原 bot mjd 按午夜占位历元，全部作废重算）。",
+  "sub_tag": [
+    "sgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Pandey+2019",
+      "url": "https://doi.org/10.1093/mnras/stz530",
+      "title": "A multiwavelength analysis of a collection of short-duration GRBs observed between 2012 and 2015",
+      "bibtex": "",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
