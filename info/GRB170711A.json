@@ -1,28 +1,41 @@
 {
   "transient_id": "GRB170711A",
-  "alias": [],
-  "ra": 45.79854,
-  "dec": 47.84896,
-  "T0": "2017-07-11T22:20:25Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 170711A",
+    "BAT 761622",
+    "GRB170711931"
+  ],
+  "ra": 45.80053,
+  "dec": 47.84912,
+  "T0": "2017-07-11T22:20:25.381520Z",
+  "T0_ref": "GCN 21321（'At 22:20:25 UT, the Swift BAT triggered and located GRB 170711A (trigger=761622)'）；亚秒按维护者裁定（d8da5ea6 口径）直接照录触发仪器目录：external/swift_bat trigger_time=2017-07-11T22:20:25.381520Z（不写 T0_offset）；GBM 目录 2017-07-11T22:20:25.303Z（external/fermi_gbm，trigger 521504430 / GCN 21324 'At 22:20:25.30 UT'）差 +78.5 ms，多仪器触发有 Swift 取 Swift",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 2.0,
-  "pos_ref": "GCN 21322",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 2.1,
+  "pos_ref": "swift_xrt_live（UKSSDC Swift-XRT GRB Catalogue 在线版，Evans+2009 MNRAS 397, 1177；external/swift_xrt_live 快照 2026-07-21：RA=45.80053, Dec=47.84912, Err90=2.1″；在线页 2026-12-27 复核一致）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核 2026-12-27，Rusty-Harpoon@Zcode(A)，PR #2352。定位改锚：bot 原值 ra=45.79854, dec=47.84896 系 GCN 21321 通告内 XRT 地面位（3.7″ radius, 90% containment），而原 pos_error=2.0″/pos_ref=GCN 21322 为 prompt enhanced 位口径，坐标与误差原本错配（旧值备查）；本源无已发表光学/NIR 对应体（RATIR GCN 21328、UVOT GCN 21329、ISON/AbAO GCN 21333 跟随均仅上限，GCN 21333 检出天体 18.56±0.25 距 enhanced XRT 位 7.7″、原文 'it is not clear whether this object has any relation to the GRB 170711A'，不作对应体），按 §3.1 优先级②取 X 射线增强位：external/swift_xrt_live（UKSSDC Swift-XRT GRB Catalogue，Evans+2009 MNRAS 397, 1177）快照 2026-07-21 RA=45.80053, Dec=47.84912, Err90=2.1″（目录声明所有误差 90% 置信 -> pos_error_confidence=90）；在线页 2026-12-27 复核一致（03h03m12.13s +47°50′56.8″、2.1″）；备查：GCN 21322 prompt enhanced 45.8014/47.8489（2.0″ 90%）、GCN 21323 astrometrically corrected 45.80093/+47.84897（2.3″ 90%，RATIR GCN 21328 与 AMI GCN 21463 跟随均按其误差圈）。T0 改锚：旧值 2017-07-11T22:20:25Z（bot meta_trigger 整秒，原 t0_basis=meta_trigger/t0_note='t0 为 meta trigger-time（真实触发时刻）' 已失真，原值留本句备查）-> 新 T0=BAT 触发时刻 2017-07-11T22:20:25.381520Z（GCN 21321 'At 22:20:25 UT, the Swift BAT triggered and located GRB 170711A (trigger=761622)'；亚秒按维护者裁定 d8da5ea6 口径照录触发仪器目录 external/swift_bat trigger 761622 trigger_time）；δ=T0_new−T0_old=+0.381520 s，lc 全表 time 不动、mjd := 新 T0+time 整体平移（本源 X 射线行 0 行，无需 keV 时间轴对齐）；GBM 目录同暴 trigger_time=2017-07-11T22:20:25.303Z（external/fermi_gbm trigger 521504430；GCN 21324 'At 22:20:25.30 UT'）与 BAT 差 +78.5 ms（≥60 ms，已在 PR 说明报告），多仪器触发有 Swift 取 Swift。分类：t90=31.212±7.391 s（15-350 keV，external/swift_bat 目录）判 lgrb；互证 GCN 21331 T90=31.3±7.6 s（15-350 keV）、external/fermi_gbm t90=12.288±2.43 s（50-300 keV）。alias 证据：'GRB 170711A' ← GCN 21321 原文用名（Swift 官方命名，本源各 GCN 通用）；'BAT 761622' ← external/swift_bat name_alt；'GRB170711931' ← external/fermi_gbm name_alt（GCN 21324 原文 'trigger 521504430 / 170711931'）。GCN 21321 UVOT finding chart 'typical 3-sigma upper limit ~19.2 mag'（2.7′×2.7′ sub-image 覆盖 XRT 误差圈 100%）属典型深度上限，按 2026-12-20 维护者裁定不入 lc（位置专属 u_FC 上限以 GCN 21329 为准入库）。测光检索（2026-12-27）：仓内 gcn/archive 全文 '170711A' 命中 10 篇（21321/21322/21323/21324/21325/21328/21329/21331/21333/21463，全部通读；'761622' 命中 5 文件，其中 42497 系 createdOn 时间戳 1761622612200 子串误命中，其余 4 篇即本源）、external/rssgrbag 0 行、grbsn_webtool 无本事件、uvot_grb 0、mpe_greiner 1 条（仅目录级参数，IPN=y 标记无光变）；SciX API 'GRB 170711A' 与 '170711A' 各命中 10 条=同一批 GCN 通告、无研究论文，'761622' 0 命中；Anderson+2018（MNRAS 473,1512）Table 2 覆盖 120305A–150323C 无本暴（VizieR J/MNRAS/473/1512 实取核对）；Becerra+2023（MNRAS 525,3262）188 暴样本无本暴（arXiv 2308.07882 PDF 实取核对）；Dainotti+2022（ApJS 261,25）179 暴无本暴（VizieR J/ApJS/261/25/table1 实取核对）；Rhodes+2026（AMI-LA GRB 目录 II，arXiv:2608.13697，Accepted in ApJ 暂无 VoR）Table 5 机读全表不可得（arXiv PDF 表仅示例行、v1/v2 e-print 源码包均无 170711 字串、在线目录域外未访问），登记 audit/unverified.tsv、不据此断言无文献；TNS 不适用（Swift GRB 无 AT/SN 条目）。可用测光=GCN 21328/21329/21333/21463：本 PR 补 8 行（UVOT 6 + ISON/AbAO 2），RATIR 6 行改窗口中点口径并补 mag_system=AB，AMI 4 行仅随 T0 平移 mjd。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "Swift-BAT trigger 761622（GCN 21321 'At 22:20:25 UT'）；亚秒取 external/swift_bat 目录 trigger_time=2017-07-11T22:20:25.381520Z",
+    "t0_note": "T0=BAT 触发时刻（GCN 21321；亚秒=external/swift_bat 目录值）；旧值 2017-07-11T22:20:25Z 系 bot meta_trigger 整秒，2026-12-27 审核补目录亚秒（δ=+0.381520 s）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
   },
   "articles": [],
   "host_galaxy": null
