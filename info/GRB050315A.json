@@ -1,22 +1,26 @@
 {
   "transient_id": "GRB050315A",
-  "alias": [],
-  "ra": 306.470833,
-  "dec": -42.583333,
-  "T0": "2005-03-15T20:59:42Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 050315",
+    "BAT 111063",
+    "Swift 111063"
+  ],
+  "ra": 306.4754167,
+  "dec": -42.6006111,
+  "T0": "2005-03-15T20:59:42.518900Z",
+  "T0_ref": "external/swift_bat 快照 trigger_time=2005-03-15T20:59:42.518900Z（Swift/BAT 官方目录）；external/swift_grb 快照同值；GCN 3094 整秒 20:59:42 UT 一致",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 1.949,
+  "redshift": 1.95,
   "tag": [
     "grb"
   ],
-  "pos_error": 180.0,
-  "pos_ref": "GCN 3094",
-  "redshift_type": null,
-  "redshift_ref": "GCN 3101",
-  "comment": null,
+  "pos_error": 0.5,
+  "pos_ref": "GCN 3100（Magellan/LDSS3 r-band 光学对应体，Kelson & Berger）",
+  "redshift_type": "spec",
+  "redshift_ref": "Berger+2005 (ApJ 634, 501): z=1.9500±0.0008",
+  "comment": "【审核】Rusty-Harpoon@Zcode(A)，2026-12-30 一审 R1（batch 86，claim PR #2527）。\n【身份】Swift/BAT 触发（GCN 3094 原文 \"At 20:59:42 UT, the Swift Burst Alert Telescope (BAT) triggered and located on-board GRB 050315\"；trigger 111063：external/swift_bat name_alt \"BAT 111063\"、external/swift_grb name_alt \"Swift 111063\"、external/uvot_grb TRIG_UT 2005-074-20:59:42 互证）。\n【T0】旧值 2005-03-15T20:59:42Z（整秒，GCN 3094）→ 按触发仪器官方目录亚秒值改 2005-03-15T20:59:42.518900Z（external/swift_bat trigger_time；external/swift_grb 快照同值；external/swiftgrbba 记 2005-03-15T20:59:43.000Z 为整秒口径，弃用），δ=+0.5189 s；lc 全表 217 行（含 192 行 10keV X 射线行）mjd 已按 mjd=T0+time 重算（恰 7 位小数）：全表 time 本就是 BAT 触发历元口径（BA 行以 BAT 触发为纪元），故按「保 time、重算 mjd」路径整体平移 mjd，time 列与其余列、行数行序不动，X 射线行只动 mjd 一列、source 恒空（§3.2/§3.3/§3.8；工作区逐行断言 max|mjd−(T0+time)|=4.3e-3 s）。\n【定位】旧值 ra=306.470833, dec=-42.583333, pos_error=180″（GCN 3094 BAT 地面位，90% 包含半径，pos_ref 原为 GCN 3094）→ GCN 3100 光学对应体 20:25:54.1/-42:36:02.2（306.4754167/-42.6006111），原文 \"with an uncertainty of about 0.5\\\" in each coordinate\"（每坐标口径；官方 external/uvot_grb 目录 POS_REF=GCN3100、折算半径 0.7″ 备查）；来源未标注置信水平 → pos_error_confidence 留空。旁证（角距逐对实算）：GCN 3133 XRT 精化位 20:25:53.9/-42:36:01.4 距 2.3″（该通告原文亦声明 2.3″）；GCN 3102 VLA 射电余辉 20:25:54.17/-42:36:01.0 距 1.4″；Hjorth+2012 (TOUGH) Table 3 宿主 306.4757875/-42.6006 距 1.0″；UKSSDC XRT live 快照增强位 306.47569/-42.60053（Err90=1.6″）距 0.8″；与旧 BAT 地面位相距 63.4″。Berger+2005 (VoR §2) 记该组光学归算相对 USNO-B 做天体测量。\n【红移】旧值 1.949（GCN 3101，Al III 1854.7/1862.8 与 Si II 1808.0 吸收线）→ VoR 值 1.9500±0.0008（Berger+2005 Fig.1 caption；external/swift_grb 快照 redshift 1.95±0.0008 同引 2005ApJ...634..501B），redshift_type=spec（吸收光谱）；Hjorth+2012 TOUGH Table 3 宿主光谱 z=1.9500（Notes='A'）同值。\n【tag/sub_tag】lgrb 判据：t90=95.4±13.96 s（external/swift_bat 快照，15-350 keV）按目录 t90 判 lgrb；并列值：GCN 3105 T90=96±10 s、T50=25±5 s（15-350 keV），Vaughan+2006 T90=96 s，external/swift_grb 快照 t90=95.57 s（15-150 keV）。\n【alias】\"GRB 050315\"（GCN 3094 原文用名；external/swift_bat、external/swift_grb、external/uvot_grb 目录 name 均记 \"GRB 050315\"）；\"BAT 111063\"（external/swift_bat name_alt）；\"Swift 111063\"（external/swift_grb name_alt）。\n【测光检索留证】2026-12-30：① 仓内 gcn/archive 全文检索 'GRB050315|GRB 050315|111063' 命中 15 篇（3094/3095/3097/3098/3099/3100/3101/3102/3103/3104/3105/3110/3128/3133/3294），其中含可入库数值测光/上限 5 篇（3095 UVOT、3098 ATCA、3103 CTIO 4m、3104 ANDICAM、3110 SMARTS），另有 2 篇仅给对应体位置（3100 光学、3102 射电）；② external/rssgrbag（Chandra & Frail 2012 射电光变 140 行/74 源）主表含 GRB 050315（radio_ag_flag=Y，其行系已入库测量之汇编）、无可新增入库行、external/grbsn_webtool 无该事件、external/uvot_grb 与 external/swiftgrbba 仅目录参数（用于身份/T0 互证）；③ SciX API abs:\"GRB 050315\" 命中 25 篇，VoR 实取 4 篇逐行核对：Berger+2005（ApJ 634, 501，Table 1 R=20.9±0.1 Mag./LDSS3 @11.6 hr 与 8.46 GHz 300±62 μJy @0.81 d → 新增 2 行）、Kann+2010（ApJ 720, 1513，机读 Table 1 GRB 050315 12 行与本表 12 行 SMARTS 逐值一致、零缺漏）、Vaughan+2006（ApJ 638, 920，仅 X 射线光变图与 UVOT V>18.5 上限复述；X 射线不入库）、Hjorth+2012（宿主，见 host_galaxy）；Ruffini+2006（AIPC 836, 103，fireshell 理论）无入库数值，移出 articles（原 bot 登记）。④ TNS 站名检索 \"GRB 050315\" → No results found。本 PR 新增 2 行；无带时间锚点而未入库的检索命中。\n【Gext_corr】非 X 射线行全部记 n：GCN 3095/3098/3103/3104/3110 全文、Berger+2005 Table 1、Kann+2010 Table 1 均为观测星等/流量且无银消改正声明（已通读核对，检索依据即此句）；射电行（4.8/8.6/8.46 GHz）银消改正物理上不适用 → n。本 PR 未写入任何派生列值，新增行派生列留空；交付 lc 中 bot 继承的 13 行仍带 Gext_* 参考值，本 PR 未动。",
   "sub_tag": [
     "lgrb"
   ],
@@ -84,7 +88,12 @@
         "v": 0.183
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-30"
+    }
   },
   "articles": [
     {
@@ -110,21 +119,35 @@
     },
     {
       "bibtex": "@ARTICLE{2006ApJ...638..920V,\n       author = {S. Vaughan and M. R. Goad and A. P. Beardmore and P. T. O'Brien and J. P. Osborne and K. L. Page and S. D. Barthelmy and D. N. Burrows and S. Campana and J. K. Cannizzo and M. Capalbi and G. Chincarini and J. R. Cummings and G. Cusumano and P. Giommi and O. Godet and J. E. Hill and S. Kobayashi and P. Kumar and V. La Parola and A. Levan and V. Mangano and P. Meszaros and A. Moretti and D. C. Morris and J. A. Nousek and C. Pagani and D. M. Palmer and J. L. Racusin and P. Romano and G. Tagliaferri and B. Zhang and N. Gehrels},\n       title = {Swift observations of the X-ray bright GRB 050315},\n       journal = {Astrophys.J.638:920-929,2006},\n       year = {2005},\n       doi = {10.1086/499069},\n       eprint = {astro-ph/0510677},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2006ApJ...638..920V/abstract},\n}",
-      "name": "Vaughan+2005",
+      "name": "Vaughan+2006",
       "source": "bot",
       "title": "Swift observations of the X-ray bright GRB 050315",
       "url": "https://ui.adsabs.harvard.edu/abs/2006ApJ...638..920V/abstract"
     },
     {
-      "bibtex": "@ARTICLE{2006astro1708R,\n       author = {Remo Ruffini and Maria Grazia Bernardini and Carlo Luciano Bianco and Pascal Chardonnet and Federico Fraschetti and Roberto Guida and She-Sheng Xue},\n       title = {GRB 050315: A step in the proof of the uniqueness of the overall GRB structure},\n       journal = {AIP Conf.Proc. 836 (2006) 103-108},\n       year = {2006},\n       doi = {10.1063/1.2207866},\n       eprint = {astro-ph/0601708},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2006astro1708R/abstract},\n}",
-      "name": "Ruffini+2006",
-      "source": "bot",
-      "title": "GRB 050315: A step in the proof of the uniqueness of the overall GRB structure",
-      "url": "https://ui.adsabs.harvard.edu/abs/2006astro1708R/abstract"
+      "name": "Berger+2005",
+      "url": "https://doi.org/10.1086/491667",
+      "title": "Afterglows, Redshifts, and Properties of Swift Gamma-Ray Bursts",
+      "bibtex": "@ARTICLE{2005ApJ...634..501B,\n       author = {E. Berger and S. R. Kulkarni and D. B. Fox and A. M. Soderberg and F. A. Harrison and E. Nakar and D. D. Kelson and M. D. Gladders and J. S. Mulchaey and A. Oemler and A. Dressler and S. B. Cenko and P. A. Price and B. P. Schmidt and D. A. Frail and N. Morrell and S. Gonzalez and W. Krzeminski and R. Sari and A. Gal-Yam and D.-S. Moon and B. E. Penprase and R. Jayawardhana and A. Scholz and J. Rich and B. A. Peterson and G. Anderson and R. McNaught and T. Minezaki and Y. Yoshii and L. L. Cowie and K. Pimbblet},\n       title = {Afterglows, Redshifts, and Properties of Swift Gamma-Ray Bursts},\n       journal = {The Astrophysical Journal},\n       year = {2005},\n       volume = {634},\n       page = {501},\n       doi = {10.1086/491667},\n       eprint = {astro-ph/0505107},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2005ApJ...634..501B/abstract},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Kann+2010",
+      "url": "https://doi.org/10.1088/0004-637X/720/2/1513",
+      "title": "The Afterglows of Swift-era Gamma-ray Bursts. I. Comparing pre-Swift and Swift-era Long/Soft (Type II) GRB Optical Afterglows",
+      "bibtex": "@ARTICLE{2010ApJ...720.1513K,\n       author = {D. A. Kann and S. Klose and B. Zhang and D. Malesani and E. Nakar and A. Pozanenko and A. C. Wilson and N. R. Butler and P. Jakobsson and S. Schulze and M. Andreev and L. A. Antonelli and I. F. Bikmaev and V. Biryukov and M. Böttcher and R. A. Burenin and J. M. Castro Cerón and A. J. Castro-Tirado and G. Chincarini and B. E. Cobb and S. Covino and P. D'Avanzo and V. D'Elia and M. Della Valle and A. de Ugarte Postigo and Yu. Efimov and P. Ferrero and D. Fugazza and J. P. U. Fynbo and M. Gålfalk and F. Grundahl and J. Gorosabel and S. Gupta and S. Guziy and B. Hafizov and J. Hjorth and K. Holhjem and M. Ibrahimov and M. Im and G. L. Israel and M. Jeĺinek and B. L. Jensen and R. Karimov and I. M. Khamitov and Ü. Kiziloğlu and E. Klunko and P. Kubánek and A. S. Kutyrev and P. Laursen and A. J. Levan and F. Mannucci and C. M. Martin and A. Mescheryakov and N. Mirabal and J. P. Norris and J.-E. Ovaldsen and D. Paraficz and E. Pavlenko and S. Piranomonte and A. Rossi and V. Rumyantsev and R. Salinas and A. Sergeev and D. Sharapov and J. Sollerman and B. Stecklum and L. Stella and G. Tagliaferri and N. R. Tanvir and J. Telting and V. Testa and A. C. Updike and A. Volnova and D. Watson and K. Wiersema and D. Xu},\n       title = {The Afterglows of Swift-era Gamma-ray Bursts. I. Comparing pre-Swift and Swift-era Long/Soft (Type II) GRB Optical Afterglows},\n       journal = {The Astrophysical Journal},\n       year = {2010},\n       volume = {720},\n       page = {1513},\n       doi = {10.1088/0004-637X/720/2/1513},\n       eprint = {0712.2186},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2010ApJ...720.1513K/abstract},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Hjorth+2012",
+      "url": "https://doi.org/10.1088/0004-637X/756/2/187",
+      "title": "The Optically Unbiased Gamma-Ray Burst Host (TOUGH) Survey. I. Survey Design and Catalogs",
+      "bibtex": "@ARTICLE{2012ApJ...756..187H,\n       author = {J. Hjorth and D. Malesani and P. Jakobsson and A. O. Jaunsen and J. P. U. Fynbo and J. Gorosabel and T. Krühler and A. J. Levan and M. J. Michałowski and B. Milvang-Jensen and P. Møller and S. Schulze and N. R. Tanvir and D. Watson},\n       title = {The Optically Unbiased Gamma-Ray Burst Host (TOUGH) Survey. I. Survey Design and Catalogs},\n       journal = {The Astrophysical Journal},\n       year = {2012},\n       volume = {756},\n       page = {187},\n       doi = {10.1088/0004-637X/756/2/187},\n       eprint = {1205.3162},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2012ApJ...756..187H/abstract},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
-    "comment": "Hjorth+2012: TOUGH Table 3 identified host. Redshift note='A', reference(s)='1'; E/AE/AE* denote host emission-line redshifts, A/A* afterglow absorption spectroscopy, and P afterglow photometric redshift. Host R/Ks magnitudes are observed Vega magnitudes, uncorrected for foreground extinction; upper-limit confidence levels were not stated.\nHjorth+2012: Source access: arXiv v2 Table 3 TeX was used after the IOP VoR/MRT route was blocked; this is a documented substitution.\nMerged-field decision: host coordinates taken from Hjorth+2012 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Hjorth+2012 according to the recency/method priority rule.",
+    "comment": "Hjorth+2012: TOUGH Table 3 identified host. Redshift note='A', reference(s)='1'; E/AE/AE* denote host emission-line redshifts, A/A* afterglow absorption spectroscopy, and P afterglow photometric redshift. Host R/Ks magnitudes are observed Vega magnitudes, uncorrected for foreground extinction; upper-limit confidence levels were not stated.\nHjorth+2012: Source access: arXiv v2 Table 3 TeX was used after the IOP VoR/MRT route was blocked; this is a documented substitution.\nMerged-field decision: host coordinates taken from Hjorth+2012 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Hjorth+2012 according to the recency/method priority rule.\n2026-12-30 R1 audit: IOP VoR PDF (10.1088/0004-637X/756/2/187) downloaded directly this time; Table 3 row re-verified identical to stored values (RA 20:25:54.189, Dec -42:36:02.16, R=24.43+/-0.15, Ks=21.89+/-0.36, z=1.9500, Notes='A', Ref=1). GCN 3294 (Gorosabel+2005): tentative host candidate R=23.9+/-0.2 (Landolt calibration, 5-night stack 8/9/11/12/14 Apr 2005, 3-sigma limit 24.2, 'within an arcsec of the afterglow position') added as a separate photometry entry; superseded by the confirmed TOUGH host.",
     "dec": -42.6006,
     "photometry": [
       {
@@ -144,9 +167,18 @@
         "mag_sys": "Vega",
         "source": "Hjorth+2012 Table 3",
         "upperlimit": false
+      },
+      {
+        "band": "R",
+        "gext_corr": false,
+        "mag": 23.9,
+        "mag_err": 0.2,
+        "mag_sys": "Vega",
+        "source": "GCN 3294 (Gorosabel+2005, tentative host)",
+        "upperlimit": false
       }
     ],
-    "ra": 306.47578749999997,
+    "ra": 306.4757875,
     "redshift": 1.95,
     "redshift_type": "spec",
     "source": "Hjorth+2012"
