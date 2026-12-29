@@ -1,27 +1,51 @@
 {
   "transient_id": "GRB100802A",
-  "alias": [],
-  "ra": 2.468625068664551,
-  "dec": 47.755306243896484,
-  "T0": "2010-08-02T05:45:36Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 100802A",
+    "GRB100802240"
+  ],
+  "ra": 2.46825,
+  "dec": 47.755222,
+  "T0": "2010-08-02T05:45:36.166420Z",
+  "T0_ref": "external/swift_bat（Swift/BAT Catalog）trigger 430603 Trig_time_UTC=2010-08-02T05:45:36.166420（MET 302420742.208）；GCN 11031/11035 整秒一致",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 3.1,
+  "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": 0.7799999713897705,
-  "pos_ref": "SGA (UVOTGRB)",
+  "pos_error": 0.5,
+  "pos_ref": "Perley+2016 Table 3 (SHOALS, optical afterglow, 2MASS astrometry)",
   "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)",
-  "sub_tag": [],
+  "redshift_ref": null,
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-28，PR #2490）。【身份】Swift/BAT 触发 430603（GCN 11031 原文 \"At 05:45:36 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 100802A (trigger=430603)\"）；Fermi/GBM 同爆触发（GCN 11046 trigger 302420737 / 100802240，GBM 目录 trigger_time=2010-08-02T05:45:35.676Z，早 BAT 0.49 s，按触发仪器取 BAT）；UVOT/XRT/NOT 各定位同一对应体，身份无疑。【T0】原值 2010-08-02T05:45:36Z（整秒）→ 改 2010-08-02T05:45:36.166420Z，依据 external/swift_bat（Swift/BAT Catalog，trigger 430603）Trig_time_UTC 全值（MET 302420742.208）；GBM 目录亚秒（05:45:35.676Z）差 −0.49 s 备查；δ=+0.166420 s，全表 mjd=T0+time 重算（恰 7 位小数）；10keV X 射线行只动 mjd、保 time（UKSSDC Burst Analyser 本以 BAT 触发为纪元）、source 恒空。【定位】原 ra=2.468625068664551、dec=47.755306243896484、pos_error=0.78″（UVOTGRB noc-db/SGA 位＝GCN 11032 UVOT 候选体位，90% 置信）→ 改 ra=2.46825、dec=47.755222、pos_error=0.5″，依据 Perley+2016（ApJ 817, 7，DOI 10.3847/0004-637X/817/1/7）Table 3 SHOALS 光学对应体位（00:09:52.38 +47:45:18.8，Type=O，Unc 0.50″ 含系统差，2MASS 天测系；与 NOT GCN 11042 独立定位坐标一致）；两位置角距实算 0.956″（GCN 11042 原文自述 0.96″±0.85″ S-W）；XRT enhanced（GCN 11036）2.46849,+47.75479、2.0″/90% 备查；Perley+2016 未标注置信水平，pos_error_confidence 留空。【红移】原 redshift=3.1（redshift_ref=catalog:mpe_greiner）系把上限误存为值：Greiner 目录该源 z_flag=ul，Perley+2016 Table 3 亦仅 z<3.1（宿主 SED 测光上限，Origin=host；P60 griz 叠加测光不足以定测光红移）→ redshift/redshift_type/redshift_ref 置 null。【分类】sub_tag=lgrb：GCN 11035 T90(15-350 keV)=487±30 s，external/swift_bat 目录 t90=487.34±26.42 s 同值；GBM 目录 t90=28.672±3.17 s（50-300 keV 硬波段，GCN 11046 自述约 100 s）系能段口径差异，并列备查。【alias】「GRB 100802A」← GCN 11031 原文用名（\"At 05:45:36 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 100802A\"）；「GRB100802240」← GCN 11046 原文用名 \"100802240\"（trigger 302420737 / 100802240），external/fermi_gbm 目录补 GRB 前缀收录为 name_alt 官方目录名。【noc-db 行】external/uvot_grb noc-db FITS（MD5 484c9d35b83165eccd8240c32592e065）21 行逐值核对 TIME/MAG/MAG_ERR/(TSTOP−TSTART)/2 全同；7 WHITE（FILTER=WHITE≠NORM_TO=U、SCALE_FACT=1.589≠1）+3 B（SCALE_FACT=0.355≠1）为 Morgan+2008 NOC 归一化伪星等，按 noc-db 缺陷规则 discard=y；11 U 行（FILTER=NORM_TO=U、SCALE_FACT=1.0）为真实星等保留（SIGMA=2.0–6.6σ 已录行注）。【GCN 行】gcn/archive 14 篇（11031–11042 中 11 篇＋11046/11061/11082）全文读毕：UVOT 行按 GCN 11038 表列 T_start–T_stop 改中点/半宽；u_FC 取 11038 精化值 19.57±0.22（GCN 11032 初报 19.56±0.21 同曝光被取代）；GCN 11031 white FC 快报上限 19.6 被 11038 同曝光探测 20.7±0.24 取代置 discard=y；ROTSE 两行取其自身 UT 锚（11033 表列 t−tGRB=27.9 s 与 UT 05:46:10.1 矛盾 6.2 s，行注如实记录）；LT 行取原文 mid time 530 s；P60 行取原文 mid-point 06:02/06:04 UT；MITSuME 取 MID-UT 12:52:41＋半曝 4740 s；WIYN 行原导入 65664 s 恰为 08-03T00:00 UT 误锚，按原文 +26h13m 起、持续 26 min 改中点 +95160 s；NOT 行 mean epoch 21.6 hr=+77760 s（原导入 77766 s 系 +6 s 导入残差）；NOT 二次取 Aug 11.10 UT 锚。【Gext】逐篇核对：GCN 11031/11038/11040 原文明确未改正（E(B-V)=0.12，Schlegel+1998）；11033/11034/11041/11042/11061/11082 全文无改正声明；noc-db 未做银消改正——全部 Gext_corr=n（既有 y/n 复核无一改动）。【检索留证】（2026-12-28）仓内 gcn/archive 全库检索 100802A/GRB 100802/trigger 430603 命中 14 篇全读（明细见上）；SciX API（api.scixplorer.org/v1/search/query）q=\"GRB 100802A\" 与 q=100802A 各命中 14 条（全为 GCN Circular 2010 系＋GCN Report 296，无研究论文测光表）；external/rssgrbag（140 行/74 源）与 external/grbsn_webtool（63 事件）无本源记录；Perley+2016 Table 4 宿主测光已在 host_galaxy（P60 griz 叠加探测论文只述未给数值）；TNS 不适用（未编号源）→ 本源测光行已完备：0 新增行，全部为既有行修正（528 行=486 X 射线＋21 noc-db＋21 GCN）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
+  },
+  "articles": [
+    {
+      "name": "Perley+2016",
+      "url": "https://doi.org/10.3847/0004-637X/817/1/7",
+      "title": "The Swift Gamma-Ray Burst Host Galaxy Legacy Survey. I. Sample Selection and Redshift Distribution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": {
     "comment": "Perley+2016: Table 3 reports only a host photometric redshift upper limit z<3.1; the AJST redshift value is deliberately null. Table 3 coordinates are explicitly afterglow positions and were not imported as host coordinates. Table 4 photometry is uncorrected for foreground extinction.",
     "photometry": [
