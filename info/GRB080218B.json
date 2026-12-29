@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB080218B",
-  "alias": [],
-  "ra": 177.927,
-  "dec": -53.086,
-  "T0": "2008-02-18T23:57:47Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 080218B",
+    "BAT 303631"
+  ],
+  "ra": 177.95739,
+  "dec": -53.09712,
+  "T0": "2008-02-18T23:57:47.175420Z",
+  "T0_ref": "Swift/BAT trigger=303631（GCN 7314 原文 At 23:57:47 UT）；亚秒按 §3.2 查表行「只差亚秒的 T0→直接改进 T0」照录触发仪器目录：external/swift_bat trigger_time=2008-02-18T23:57:47.175420Z（external/swift_grb trigger_time 同值 2008-02-18T23:57:47.175420Z 互证）；不写 T0_offset（δ=0.175 s 为亚秒）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +19,20 @@
   "pos_ref": "GCN 7320",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-27，Rusty-Harpoon@Zcode(A)，PR #2372。定位更正：原库 ra/dec=177.927,-53.086 实为 BAT 精化地面位（GCN 7325，uncertainty 2.0 arcmin，90% containment），却被挂上 GCN 7320 的 2.4″ 误差，坐标与误差原不一致；按 §3.1 优先级改用 GCN 7320 enhanced XRT 位 RA,Dec=177.95739,-53.09712（2.4 arcsec radius，90% confidence），pos_error_confidence=90 照录原文口径；旧值留本注备查。无光学/NIR 对应体（GCN7316/7318/7319/7322/7323/7327 及 GCN 7314 的 UVOT white finding chart 全部为上限/非探测，GCN 7327 判 dark burst：β_OX≤0.24 按 Jakobsson+2004 定义），坐标保持 XRT enhanced 位级。T0 亚秒化：原整秒 2008-02-18T23:57:47Z（GCN 7314 原文 At 23:57:47 UT）→ swift_bat 目录 trigger_time=2008-02-18T23:57:47.175420Z（swift_grb 目录同值互证），δ=+0.175420 s；X 射线行（BA，本以 BAT 触发为纪元）保 time 重算 mjd，GCN 绝对 UTC 锚行保 mjd 平移 time，全表 mjd=T0+time 自洽。t90=6.2±1.2 s（15-350 keV，GCN 7325）与 swift_bat 目录 t90=6.528±1.428577 s 一致→按目录 t90 判 lgrb；GCN 7325 原文分类 X-ray flash（Epeak=23.6±14.6 keV，very likely around or below 30 keV）→XRF。红移：GCN 7324 由 XRT 超额吸收（nH=5.17e21 cm^-2，Galactic 1.35e21）给 z<3.3（90% confidence，Grupe+2007 关系），为约束非测量，redshift 保持 null。GCN 7327：XRT 误差圈外天体 RA 11:51:49.25, Dec -53:05:50.1（J2000）经光谱证认为银河系 M6V 星，非宿主，host_galaxy 不建立。GCN 7319 原文「379 min」为笔误（应为 39 min，与 00:37 UT 起始自洽）。alias 证据：GRB 080218B ← GCN 7314 subject 原文用名；BAT 303631 ← external/swift_bat name_alt（external/swift_grb name_alt=Swift 303631，同一触发号）。GCN 7325 正文把本源写作「GRB 080218」（无 B，与 GRB 080218A 日期名相撞），为原文笔误，不入 alias。测光检索（2026-12-28）：仓内 gcn/archive 46198 篇全文检索，源名/触发号/坐标三口径命中本源 11 篇（GCN 7314/7316/7318/7319/7320/7322/7323/7324/7325/7327/8466），其中 8 篇含光学/NIR/射电限值或 UVOT 上限（7314/7316/7318/7319/7322/7323/7327/8466）；external/rssgrbag lightcurve.jsonl 0 命中；external/grbsn_webtool SourceData 0 命中。SciX（api.scixplorer.org/v1，Bearer token）：q=\"GRB 080218B\" numFound=10、q=\"GRB080218B\" numFound=2、q=abs:\"080218B\" numFound=10，三者并集全部为 GCN Circular/GCNR（含 GCNR 117），无专题研究论文；q=\"XRF 080218\" numFound=0；TNS 不适用（GRB，无 AT 名）。本 PR 补 12 行：GCN7323 UVOT coadd 7 行、GCN7314 UVOT white FC 1 行、GCN7322 REM H/K 2 行、GCN7316 Watcher G 1 行、GCN8466 ATCA 8.456GHz 1 行（Watcher/REM/UVOT/ATCA 均为指向随访、限值明确绑定 XRT 误差圈或 BAT 精化位，不属 2026-12-20 四类宽视场/典型深度限量）。GCNR 117（Schady, Evans & Krimm 2008，Final Swift observations of GRB 080218B）全文未取得：gcn.nasa.gov 站内检索无 GCNR 系列、gcn.gsfc.nasa.gov/gcn_r/117.txt 与 /reports/117 实测 404、SciX 无 DOI/link，已登记 audit/unverified.tsv（status=missing），其可能的终版 XRT/UVOT 上限未入库。articles[] 留空依据：SciX 三组检索式命中并集 10 条全为 GCN/GCNR 通告，本源审核未实际使用任何研究文章（定位/分类/t90 均取自 GCN 与 external/ 目录快照）。",
+  "sub_tag": [
+    "lgrb",
+    "XRF"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
