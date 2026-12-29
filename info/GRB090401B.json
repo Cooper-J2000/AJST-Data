@@ -1,26 +1,38 @@
 {
   "transient_id": "GRB090401B",
-  "alias": [],
+  "alias": [
+    "GRB 090401B",
+    "BAT 348152",
+    "Swift 348152"
+  ],
   "ra": 95.0879135131836,
   "dec": -8.97208309173584,
-  "T0": "2009-04-01T08:35:24Z",
-  "T0_ref": null,
+  "T0": "2009-04-01T08:35:24.865740Z",
+  "T0_ref": "Swift/BAT 触发仪器目录亚秒：external/swift_bat 与 external/swift_grb trigger_time=2009-04-01T08:35:24.865740Z（trigger #348152）；GCN 9066 通告整秒 08:35:25 UT 为其四舍五入",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 3.0,
+  "redshift": 3.1,
   "tag": [
     "grb"
   ],
   "pos_error": 0.5,
   "pos_ref": "SGA (UVOTGRB)",
-  "redshift_type": null,
-  "redshift_ref": "catalog:swift_grb",
-  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)",
-  "sub_tag": [],
+  "redshift_type": "phot",
+  "redshift_ref": "Oates et al. 2012, MNRAS 426, L86, §2.2 joint XRT-UVOT SED 测光红移 z=3.1±0.1（DOI 10.1111/j.1745-3933.2012.01331.x）",
+  "comment": "2026-12-27 审核（Rusty-Harpoon@Zcode(A)），PR #2376。（1）身份与触发：Swift/BAT trigger #348152（GCN 9066「At 08:35:25 UT, the Swift BAT triggered and located GRB 090401B (trigger=348152)」）；Konus-Wind 触发 T0=08:35:22.964 UT（GCN 9083）、Suzaku WAM 触发 08:35:24.504 UT（GCN 9084）为多仪器触发时刻备查（互差 <2 s，均不采纳，触发仪器=Swift/BAT）；AGILE GRID >30 MeV 探测（GCN 9069/9075）。（2）T0：旧值 2009-04-01T08:35:24Z（bot 整秒）→ 新值 2009-04-01T08:35:24.865740Z（触发仪器目录亚秒：external/swift_bat 与 external/swift_grb 的 trigger_time 同值；GCN 9066 通告整秒 08:35:25 UT 为其四舍五入），δ=T0_new−T0_old=+0.865740 s，亚秒级直接改 T0、不写 T0_offset（BAT 快变曲线首峰起于 ~T−0.4 s，GCN 9068，<1 s 不构成偏移）。行级按 2026-12-06 维护者裁定（d8da5ea6 同款）：全表 time 与其余列不动、mjd:=T0_new+time 恰 7 位小数整体重算；X 射线 10keV 行 782 行仅动 mjd、source 恒空、行数行序不变；另有 7 行（NOT/Miyazaki×2/MITSuME×3/VLA/Xinglong）原文只给绝对 UTC 锚，按 §3.2 统一历元 time:=观测时刻−标准T0，见各行 comment。（3）定位：保留 noc-db SGA（UVOTGRB，Roming et al. 2017, ApJS, 228, 13 grb-cat 表）UVOT 对应体位 ra=95.08791、dec=−8.972083（info 原值即该目录 float32 发布精度，未改）、pos_error=0.5″；GCN 9067 对同一位明示「uncertainty of 0.5 arcsec (radius, 90% confidence)」→ pos_error_confidence=90。备查（角距均逐对实算）：enhanced XRT 位 95.08773,−8.97244 距 SGA 1.44″（1.7″ 90%，GCN 9070）、BAT 地面位 95.095,−8.963 距 SGA 41.3″（1.0′ 90%，GCN 9068）；SGA 位与 GCN 9067 同行 sexagesimal 位（−08:58:19.5）一致（差 0.0009″），而 GCN 9067 自身十进制位（95.08775,−8.97199）与 SGA 位差 0.67″（Δα·cosδ=−0.58″、Δδ=+0.34″）——该差源于 GCN 9067 十进制与六十进制不自洽（其十进制 Dec 对应 −08:58:19.164，与同行打印 −08:58:19.5 差 0.34″；external/swift_grb 目录位 95.08775,−8.97199 沿用其十进制值），原文笔误备案、不据此改位。无更高精度已发表对应体天体测量位（SciX 检索：本暴无专属研究论文发表光学对应体坐标）。（4）红移：旧值 3.0（redshift_ref=catalog:swift_grb，系该目录照录 GCN 9074「placing an upper limit on the redshift of z < 3」的上限值）→ 新值 3.1（redshift_type=phot，z=3.1±0.1，Oates et al. 2012, MNRAS 426, L86, §2.2「we were able to derive photometric redshifts from joint XRT-UVOT Spectral Energy Distributions (SEDs), following the method of Krühler et al. (2011): … z = 3.1 ± 0.1 for GRB 090401B」；VoR（OUP/Wiley）整站 403，取 arXiv:1208.1856 §2.2，audit/unverified.tsv 已登记）；GCN 9074/9076 的 z<3 上限（UVOT UV 滤光片非探测）备查。（5）alias：「GRB 090401B」＝Swift 官方目录名（external/swift_bat、external/swift_grb、external/uvot_grb 的 name）兼 GCN 9066 主题原文用名；「BAT 348152」＝external/swift_bat name_alt；「Swift 348152」＝external/swift_grb name_alt。（6）sub_tag=lgrb：T90=183±39 s（15–350 keV，GCN 9068 BAT 精化分析）与 external/swift_bat 目录 t90=186.504±39.50702 s、external/swift_grb 目录 t90=186.51 s 一致，按触发仪器目录 t90 判 lgrb；Konus-Wind ~11 s（GCN 9083）与 Suzaku WAM ~9 s（50 keV–5 MeV，GCN 9084）仅记录主峰时长，不采纳。（7）lc 行级（918 行，X 射线 10keV 782 行数值未动）：noc-db 106 行（Roming+2017 MAST HLSP uvotgrb noc-db）与 noc-db FITS（hlsp_uvotgrb all_multi_v1 OPTCOADD 表，2026-12-14 于 MAST 下载缓存）逐行核对一致——MAG/MAG_ERR 全对上、time=TIME（Table 5 定义 weighted time）、time_err=(TSTOP−TSTART)/2；其中 92 行 FILTER≠NORM_TO=V 且 SCALE_FACT≠1.0 为归一化伪星等 → discard=y（维护者裁定逐行处置，行级 comment 留证），14 行 V 波段（FILTER=NORM_TO=V、SCALE_FACT=1.0）为真星等保留；GCN 行处置：GCN 9066 white>19.6 UL 行删除（原文「The typical 3-sigma upper limit has been about 19.6 mag」系 2.7′×2.7′ sub-image 典型深度上限、非源位置测光，按 2026-12-20 裁定不入 lc，净 −1 行）；GCN 9074 行 10 行 time/time_err/mag_system 按原文窗口表修正（time=(T_start+T_stop)/2、time_err=半窗宽、mag_system=Vega 系推定；bot 旧 time 偏 +0.5/+1 s 系 ETL 错值）；GCN 9076 与 GCN 9074 为同作者 10.5 min 间隔的同表重复通告（archive createdOn=1238608253000/1238608883000 实测），11 行全部 discard=y 保留 GCN 9074 出处；v 波段第二行（4753–4953 s，19.10±0.25）bot 漏收于 GCN 9074 块、补入 1 行（净 +1 行）；NOT/Miyazaki×2/MITSuME×3/VLA/Xinglong 7 行按原文绝对 UTC/窗口锚独立实算修正 time/time_err（Xinglong 原文自相矛盾处如实记录于行 comment）。（8）Gext_corr：GCN 9066/9067/9074 光学行原文均声明未做银河消光改正（E(B−V)=0.67，Schlegel et al. 1998；SGA grb-cat E_MW=0.5879 备查）→ n；noc-db 管线无消光改正步骤（Table 5 数据字典）→ n；地面行 GSC2.3/USNO-A2.0/USNO-B1 定标无改正声明 → n；射电/X 射线行不适用 → n。（9）测光检索留证（2026-12-28）：仓内 gcn/archive 全文域检索（body/subject/eventId 含 '090401B' 或 '348152'）命中 16 篇＝GCN 9066,9067,9068,9069,9070,9073,9074,9075,9076,9078,9079,9080,9081,9082,9083,9084（全部通读，含光学数值的 9066/9067/9074/9076/9078/9079/9080/9081/9082 已逐行处置；9073/9083/9084 为 X 射线/伽马射线内容不入 lc）；external/rssgrbag 无该源、external/grbsn_webtool 无该事件、external/wang2022/liang2023/guidorzi2025/minaev2020 无命中；SciX（api.scixplorer.org/v1/search/query，检索式 q=\"GRB 090401B\" 命中 13 篇＝GCN 11 篇 + 2009GCNR..208....1S 汇编 + Wang et al. 2025, RNAAS 9, 65（KM3-230213A 关联 Table 1 列 GRB090401B，mention-only 无测光）；q=GRB090401B 命中 6 篇＝GCN 4 篇 + Amelino-Camelia et al. 2025, PhLB 868, 139764（以 GRB090401B 为对象的 KM3-230213A 关联分析：方向一致、z=3.1 引 Oates+2012、Δt=4.38e8 s，无测光表）+ Marisaldi et al. 2009 arXiv:0906.1446（AGILE 会议综述，mention-only））；TNS 不适用（源非 AT/SN/CV 类）。无未入库测光：本 PR lc 净变化 = 删 1 行（GCN 9066 典型深度上限）+ 增 1 行（GCN 9074 v2 补漏）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2025PhLB..86839764A,\n       author = {{Amelino-Camelia}, Giovanni and {D'Amico}, Giacomo and {Fabiano}, Giuseppe and {Frattulillo}, Domenico and {Gubitosi}, Giulia and {Moia}, Alessandro and {Rosati}, Giacomo},\n        title = \"{On testing in-vacuo dispersion with the most energetic neutrinos: KM3-230213A case study}\",\n      journal = {Physics Letters B},\n     keywords = {High Energy Astrophysical Phenomena, General Relativity and Quantum Cosmology},\n         year = 2025,\n        month = sep,\n       volume = {868},\n          eid = {139764},\n        pages = {139764},\n          doi = {10.1016/j.physletb.2025.139764},\narchivePrefix = {arXiv},\n       eprint = {2502.13093},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2025PhLB..86839764A},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
@@ -28,6 +40,18 @@
       "source": "bot",
       "title": "On testing in-vacuo dispersion with the most energetic neutrinos: KM3-230213A case study",
       "url": "https://ui.adsabs.harvard.edu/abs/2025PhLB..86839764A"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Oates+2012",
+      "url": "https://doi.org/10.1111/j.1745-3933.2012.01331.x",
+      "title": "A correlation between the intrinsic brightness and average decay rate of Swift/UVOT gamma-ray burst optical/ultraviolet light curves",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
