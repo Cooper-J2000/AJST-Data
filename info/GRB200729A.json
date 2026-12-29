@@ -1,32 +1,36 @@
 {
   "transient_id": "GRB200729A",
-  "alias": [],
-  "ra": 184.37782,
-  "dec": 45.5938,
+  "alias": [
+    "GRB 200729A",
+    "BAT 984929"
+  ],
+  "ra": 184.37617,
+  "dec": 45.59478,
   "T0": "2020-07-29T19:38:05.095420Z",
-  "T0_ref": null,
+  "T0_ref": "external/swift_bat（SWIFTBATGRBCAT）trigger_time=2020-07-29T19:38:05.095420Z（trigger 984929）；GCN 28165 BAT 触发 19:38:05 UT；external/swiftgrbba trigger_time=2020-07-29T19:38:05.000Z",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
-  "redshift": 0.00176,
+  "Trigger_Instrument": "Swift/BAT",
+  "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.7,
-  "pos_ref": "GCN 28168",
+  "pos_error": 1.4,
+  "pos_ref": "external/swiftgrbba（HEASARC swiftgrbba、2026-03-16 导出版）xrt_ra/xrt_dec/xrt_error_radius（trigger 984929）；GCN 28168 enhanced 位 1.7 arcsec 90%",
   "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
+  "redshift_ref": null,
+  "comment": "2026-12-28 审核（Rusty-Harpoon@Zcode(A)，PR #2446）。\n\n【定位】ra/dec 由 184.37782/+45.59380（＝GCN 28165 prompt XRT 位、3.5 arcsec radius、90% containment）改为 184.37617/+45.59478＝Swift-XRT enhanced 位最终精化值（external/swiftgrbba 快照 xrt_ra/xrt_dec/xrt_error_radius=1.4 arcsec；HEASARC swiftgrbba 表 2026-03-16 导出版、获取 2026-07-22；该列单位 arcsec、90% 置信 → pos_error=1.4、pos_error_confidence=90）。原库自相矛盾处：坐标为 GCN 28165 prompt 位、而 pos_error=1.7 与 pos_ref=GCN 28168 为 enhanced 位（GCN 28168：184.37626/+45.59476、1.7 arcsec radius、90% confidence）；本改统一为 enhanced 谱系并取最终精化值（目录晚于通告、以目录为准，§4；仓内快照优先于在线值）。已发表文献光学/NIR 余辉对应体不存在（UVOT/BOOTES-1B/NOT/MASTER/NEXT/VLA/RT-22/LDT 全部仅上限、无任何余辉探测），GCN 28172 PS1 持久源为候选宿主或背景星系、非余辉对应体（见【红移/宿主】）→ XRT enhanced 位保持最高优先级（§3.1）。旧值留此备查。\n\n【T0】T0 维持 2020-07-29T19:38:05.095420Z 不变＝触发仪器官方目录 external/swift_bat（SWIFTBATGRBCAT 在线目录、2026-07-21 快照、覆盖至 GRB250605A）trigger_time 全值（trigger 984929）；旧 T0_ref=null（bot t0_basis=meta_trigger）→ 本审核补 T0_ref。互证：GCN 28165 BAT 触发 19:38:05 UT；external/swiftgrbba trigger_time=19:38:05.000（整秒口径）；GCN 28179 BAT refined（T+0.54–136.54 s 谱、t90=122.0±34.2 s）；GCN 28192 Konus-Wind waiting mode（无独立触发时刻，谱窗 ~T0(BAT)–T0(BAT)+73.5 s）；GCN 28174 Fermi-GBM sub-threshold 候选（无 onboard 触发、targeted search 瞬变较 BAT 触发偏 ~7 s＝BAT 光变峰位，候选不改变锚）。无 T0_offset：GCN 集无 >1 s 真偏移证据（GBM 候选偏移为搜索窗内瞬变位置、非触发时刻修订）。本 PR 未改 T0 → 无 check_t0_timebase 时间轴重排义务；全表 time/mjd 系按本 T0 重算恢复 mjd=T0+time 自洽（原 bot 行时间轴含 −600.095 s 块级错锚，见 lc 行注）。\n\n【分类】sub_tag=lgrb：t90=122.0±34.2 s（15-350 keV，external/swift_bat；GCN 28179 一致）按目录 t90 判 lgrb；旁证：GCN 28165 BAT 复杂结构 ~40 s、GCN 28192 Konus-Wind 单个辐射 episode ~74 s，互不矛盾。\n\n【红移/宿主】redshift 由 0.00176 改为 null：该值是 GCN 28165 所引 SIMBAD 的 NGC 4242 红移（~7.4 Mpc）、非暴红移；XRT 位落在 NGC 4242 盘面内仅为位置符合。宿主关联未定论：GCN 28172（PS1 DR1 持久源 i=21.4±0.2/y=21.0±0.2/z=21.0±0.1 AB，1.5″ 孔径）提出该源亦可为 z~1.1 背景星系（i-z≈4000 Å break 解释；NGC 4242 内恒星解需 M_i~-9.3 过亮）；GCN 28178（NOT z=22.1±0.3 AB forced photometry、PS1 重测 z=22.5±0.5/i=22.45±0.18）确认无相对档案的变光；GCN 28175（HST SNAP-15922）TRGB 距离 ~7.5 Mpc（Sabbi+2018 为 5.3 Mpc）；GCN 28270（LDT i>21.8 AB @18.34 d 无 SN 成协）自认加强 chance alignment 假说 → redshift 不写入、host_galaxy 不建（§3.10 候选宿主不建立），上述数值备查于此。\n\n【alias】新增裸名 2 项：GRB 200729A＝GCN 28165 通告原文用名（subject 与正文同形）；BAT 984929＝external/swift_bat name_alt（SWIFTBATGRBCAT 官方目录名，GCN 28165 trigger=984929）。证据串按规则记于本 comment（alias 列只存裸名，B68-73 口径）。\n\n【测光检索留证（2026-12-28）】仓内 gcn/archive 46,198 篇全文检索式「200729」命中 20 篇（GCN 28165–28182、28192、28270），逐篇实读，其中含可用测光/上限 9 篇（28165/28169/28170/28177/28178/28180/28181/28182/28270）；external/rssgrbag/lightcurve.jsonl 检索「200729」0 行、external/grbsn_webtool/SourceData 无该事件目录、external/uvot_grb、external/konus_wind、external/heasarc_grbcat 检索无该源（grep 实测 2026-12-28）。SciX API（api.scixplorer.org，Bearer token，2026-12-28）：q=「GRB 200729A」numFound=20、q=「GRB200729A」numFound=2、q=「200729A」numFound=20、q=「984929」numFound=4、q=「NGC 4242」AND「GRB」numFound=9——全部命中 bibcode 均为 2020GCN.* 通告、无专门研究论文、无已发表（VoR 级）测光表 → articles[] 保持 0 条（GCN 通告不入 articles、出处记 lc.reference）。TNS 不适用（tag=grb、无 AT/SN 命名）。\n\n【不入库测光留证】按 2026-12-20 维护者裁定（宽视场/典型深度上限不入 lc）与 §3.3 无锚点条款：① GCN 28166 MASTER-IAC 误差盒扫描上限 2 行（Tmid−T0=3707/3946 s、P- 滤光、15.3/15.9 mag；原文 pointed to the ... errorbox）→ 不入 lc（按裁定撤回口径与行数：0 行）；② GCN 28167 BOOTES-1B clear 19.6 mag 共叠加（原文 co-adding of images taken later on 未给叠加窗口）→ 无可用时间锚点、不入库；③ GCN 28171 Spitzer/IRAC 持久源 ~11 μJy（21.3 AB、2012-08-06、PI van Zee）→ 原文未给 IRAC 通道、band 无键可依、不入库；④ GCN 28172 PS1 DR1 档案测光（见【红移/宿主】）与 GCN 28178 的 PS1 重测 → 档案像无观测历元、无锚不入库；⑤ GCN 28175 HST（2020-07-15 12:14:59 UT 起、F606W/F814W 各 760 s）1.7″ 区内多个点源（两最亮点 F606W/F814W=(23.556,23.509)/(26.182,23.833)）未指明何者与 XRT 位成协 → 不入库；⑥ GCN 28173 IceCube 中微子积分灵敏度上限 E^2 dN/dE=5.5e-5 TeV cm^-2（90% CL、2020-07-29 19:28:05–20:28:05 UT 窗口）→ 积分灵敏度不入 lc（§7 口径）。\n\n【X 射线】本源 lc 无 keV 行；Swift/XRT 光变（0.3-10 keV、衰减指数 1.45±0.05，GCN 28176）属 X 射线暂缓审核范围、未入库。\n\n【旧导入注记】bot 建库（extra_data.src=gcn_llm_extract、bot_created=true）；旧 t0_basis=meta_trigger、旧 t0_note=「t0 为 meta trigger-time（真实触发时刻）」；以上键随审核改写移除、原值留此备查（§3.10）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
-    "bot_created": true,
-    "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
   },
   "articles": [],
   "host_galaxy": null
