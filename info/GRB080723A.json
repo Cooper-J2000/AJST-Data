@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB080723A",
-  "alias": [],
-  "ra": 274.461,
-  "dec": -6.91,
-  "T0": "2008-07-23T04:19:24Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 080723A",
+    "GRB 080723",
+    "BAT 317662",
+    "Swift 317662"
+  ],
+  "ra": 274.49054,
+  "dec": -6.89958,
+  "T0": "2008-07-23T04:19:24.398120Z",
+  "T0_ref": "GCN 8000（Swift/BAT trigger 317662：04:19:24 UT，整秒）；亚秒照录触发仪器目录 external/swift_bat trigger_time=2008-07-23T04:19:24.398120Z（§3.2 只差亚秒以触发仪器亚秒值为准，不写 T0_offset）；external/swift_grb 亚秒同值独立互证（04:19:24.398120Z）、external/uvot_grb 整秒同值互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +17,23 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.7,
-  "pos_ref": "GCN 8001",
+  "pos_error": 1.4,
+  "pos_ref": "external/swiftgrbba xrt_ra/xrt_dec（UKSSDC XRT enhanced 终值，1.4″，90% containment）；初值 GCN 8001（1.7″）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-28，Rusty-Harpoon@Zcode(A)，PR #2510。定位：原 ra=274.461, dec=-6.91 实为 GCN 8007 BAT 地面位（uncertainty 1.6 arcmin，radius sys+stat 90% containment），bot 误挂 GCN 8001 的 1.7″ 误差与 pos_ref（坐标与引用不一致）；按 §3.1 优先级②改 UKSSDC XRT enhanced 终值 RA=274.49054, Dec=-6.89958（external/swiftgrbba xrt_ra/xrt_dec，xrt_error_radius 1.4″，90% containment，pos_error_confidence=90）；备查：GCN 8001 初值 274.49035, -6.89952（1.7″，radius 90% confidence）、external/swift_grb 274.490542, -6.899583 与 external/uvot_grb（POS_ERR 1.4″，POS_REF SGA）同值互证；本源无已发表光学对应体坐标（UVOT 与 Loiano 均仅上限），host_galaxy 不建立。T0：原 2008-07-23T04:19:24Z（GCN 8000/8007 整秒触发时刻）→ 2008-07-23T04:19:24.398120Z（触发仪器目录 external/swift_bat trigger_time 全值照录，δ=+0.398120 s，不写 T0_offset）；全表 mjd:=T0+time 重算并统一恰 7 位小数，time 列除 8 行光学行外不动；X 射线 40 行（band=10keV）仅动 mjd——BA 行本以 BAT 触发为纪元，按 §3.8「保 time、重算 mjd」，source 恒空、行数行序不变（批量重算按行集合 1:1 断言）。光学 8 行重锚：GCN 8012 UVOT coadd 上限表 7 行 time 由原入库 T_start 改窗口中点、time_err=半窗宽（§3.8：原文只给观测窗口，中点/半宽为约定口径，真实曝光中点不可恢复），mag_system=Vega（GCN 8012 原文 All photometry is on the UVOT flight system described in Poole et al. (2008, MNRAS, 383, 627)——UVOT flight system＝Vega 系统，UVOT 惯例据 Breeveld+2011），Gext_corr=n（GCN 8012 原文 The quoted upper limits have not been corrected for the expected Galactic extinction，E(B-V)=1.3 mag）；GCN 8018 Loiano Rc 行原 time=38004 s 系 bot 把 mean time 2008-07-23 20.62 UT 误作日分数 0.62 直译（38004 s 恰＝当日 0.62 d-T0），改 time=58667.60188 s（＝20:37:12 UT-T0）、time_err=600 s＝半曝光；R~20 原文带波浪号，flux_density 照录 20.0；原文未声明星等系统（NOMAD1 R 定标），mag_system 留空；原文仅述强消光 A_λ~4 mag in R（据 NED）未做改正，Gext_corr=n。sub_tag=lgrb：t90=17.336±2.034936 s（15-350 keV，external/swift_bat 目录），GCN 8007 T90=17.3±3.0 s（15-350 keV）一致，按目录 t90 判 lgrb（§3.9）。alias 证据串：GRB 080723A ← GCN 8004/8012/8018 原文用名；GRB 080723 ← GCN 8000/8007 原文用名（无后缀，080723B 分立前的通告名）；BAT 317662 ← external/swift_bat name_alt；Swift 317662 ← external/swift_grb name_alt。测光检索（2026-12-28）：仓内 gcn/archive 46,198 篇 grep『080723|317662』命中 20 篇，本源相关 6 篇（GCN 8000/8001/8004/8007/8012/8018）全读——含光学/UV 上限者仅 GCN 8012（7 波段 coadd 3σ 上限，已在库 7 行）与 GCN 8018（Loiano Rc 上限，已在库 1 行）；GCN 8000 的『list of sources is typically complete to about 18 mag』为 onboard 源表典型深度，按 2026-12-20 维护者裁定不入 lc；GCN 8004 仅 X 射线通量（暂不处理）；其余 14 篇命中为同日他事件 GRB080723B（INTEGRAL/SuperAGILE）相关或纯子串误命中（如 GCN 37089 触发号 240807238）；external/rssgrbag 0 命中、external/grbsn_webtool 0 命中、external/uvot_grb 与 external/swiftgrbba 仅目录级参数；SciX API（api.scixplorer.org，2026-12-28）：短语检索「GRB 080723A」命中 3（均 GCN 通告）、「GRB 080723」命中 4（GCN×3＋Augusto/Navia+2008 PRD 78, 122001）、OR 合并检索命中 7——Augusto+2008 为 Tupi 海平面 μ子望远镜 GLE 计数率主张（Swift 触发后 38.22 min），非源位置测光，不入库；arXiv API all:「GRB 080723A」命中 0；TNS 不适用（GRB 源，非 AT/SN/CV 类）→ 新增 0 行：两处上限表 8 行已在库，本 PR 仅行级重锚与元数据修正。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
