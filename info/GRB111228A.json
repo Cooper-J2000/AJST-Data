@@ -1,25 +1,33 @@
 {
   "transient_id": "GRB111228A",
-  "alias": [],
-  "ra": 150.079167,
-  "dec": 18.3,
-  "T0": "2011-12-28T15:45:30.800000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 111228A",
+    "GRB111228657",
+    "GRB 111228.657",
+    "GRB111228.66",
+    "BAT 510649"
+  ],
+  "ra": 150.06699,
+  "dec": 18.29781,
+  "T0": "2011-12-28T15:44:43.604140Z",
+  "T0_ref": "Swift/BAT trigger 510649（GCN 12737, 15:44:43 UT）；亚秒取 external/swift_bat trigger_time=2011-12-28T15:44:43.604140Z；多仪器触发（GBM 15:45:30.803Z 晚 47.2 s）取 Swift",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
-  "redshift": 0.714,
+  "Trigger_Instrument": "Swift/BAT",
+  "redshift": 0.71627,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 12759; GCN 12763",
-  "comment": null,
-  "sub_tag": [],
+  "pos_error": 1.4,
+  "pos_ref": "GCN 12747 Swift-XRT enhanced position (1.4 arcsec radius, 90% conf)",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 12770（VLT/X-shooter 吸收线 z=0.71627±0.00002）；external/swift_bat、external/swift_grb 目录同值；Klose+2019 采 z=0.716（称最准确值出自 X-shooter）",
+  "comment": "T0 改锚：原 T0=2011-12-28T15:45:30.800000Z（bot 按 Fermi/GBM 通告整秒/截断值）→ 2011-12-28T15:44:43.604140Z。本源为 BAT+GBM 双触发：BAT trigger 510649 于 15:44:43 UT 触发（GCN 12737），GBM trigger 346779932/111228657 于 15:45:30.803 UT 触发（GCN 12744；fermi_gbm 目录 trigger_time=2011-12-28T15:45:30.803Z），Konus-Wind 15:45:36.171（GCN 12790）。多仪器触发取 Swift（GRB130427A 先例，2026-12-06 d8da5ea6 口径），亚秒值取 external/swift_bat 目录 trigger_time=2011-12-28T15:44:43.604140Z（GCN 12737 整秒一致）。δ=T0_old−T0_new=+47.195860 s。Trigger_Instrument 原记 Fermi/GBM，改 Swift/BAT。lc 时间轴：304 条 X 射线行（UKSSDC Burst Analyser）的 time 本以 BAT 触发为纪元（经 swift.ac.uk/burst_analyser/00510649 的 xrt_flux_wt/pc_DENSITY.qdp 逐行核对，如首行 149.2295 s 即 WT 首点），故保 time、仅重算 mjd；其余 835 行按各来源原文锚点重算 time（多数 GCN 行曾被 bot 以 BAT=15:44:43.000 截断值平移 −47.8 s 或误用曝光起点，已逐条回原文重算），再统一重算 mjd=T0+time（7 位小数）；行数 1139→1185（新增 46：LJ2.4m R×3 与 UVOT white×6 为 bot 漏收、MASTER GCN12789 重建 28 行、GCN12746 TAROT 定标序列 6 行、GCN12798 CrAO 3 行、其余为恢复行），弃用 223 行（GROND 残块 140、GMG 初值 26、重复转引与错位行等），X 射线行 304 行其余 23 列未动、source 恒空。定位：原 ra=150.079167 dec=18.3（≈BAT onboard，GCN 12737）→ XRT enhanced 位 150.06699 +18.29781（GCN 12747，1.4″ 半径 90% 包含）。已发表文献无 OT 天体测量位：Xin+2016 仅称与 X 射线位一致，Klose+2019 仅给 OT−宿主偏移 0.26″±0.20；UVOT 位备查：GCN 12737 FC 150.06669/18.29773（0.75″ 90%）、GCN 12908 150.06684/18.297834。红移：原 0.714（redshift_ref GCN 12759; GCN 12763）→ 0.71627±0.00002（GCN 12770 VLT/X-shooter 吸收线；external/swift_bat 与 external/swift_grb 目录同值；Klose+2019 采 z=0.716 并称最准确值出自 X-shooter）。并列值备查：MMT 0.714（GCN 12759）、Gemini 0.716（GCN 12761）、TNG 0.7156±0.0005（GCN 12763）、NOT 0.713（GCN 12764）、[OIII] 发射线 z_em=0.71635（GCN 12770）、宿主 0.7164（Krühler+2015，见 host_galaxy）。Xin+2016 全文采用 0.714（早期 MMT 值）。sub_tag=lgrb 依据：按目录 t90 判 lgrb——swift_bat 目录 t90=101.244±5.448 s（15-350 keV）、fermi_gbm 目录 t90=99.8417±2.11106 s（50-300 keV）；Konus 目录 T90=50.576±2.175 s 备查。alias 证据：GRB 111228A（GCN 12737 原文用名）；GRB111228657 与 GRB 111228.657（GCN 12744 原文 trigger 111228657；external/fermi_gbm 目录 name_alt）；GRB111228.66（GCN 12756 MASTER 原文用名）；BAT 510649（external/swift_bat 目录 name_alt；GCN 12737 trigger=510649）。波段处置：TNT White 20 行 band 由 uvot-white 改 R（Xin+2016 VoR §2 正文按 R 定标处理，原文 W）；Klose+2019 UVOT B/U/V 51 行改 uvot-b/uvot-u/uvot-v 键（Swift/UVOT 滤光片，同 Issue #384 口径）；MASTER P|/P− 记 G（白光偏振两通道）；Ks/J/H 按原文（GROND Ks=2MASS 定标、CFHT JK=2MASS 定标）。Gext_corr 全表 n：Xin+2016 Table1 注「All data are not corrected for the Galactic extinction (E_B-V=0.03)」；Klose+2019 GROND/UVOT/TNG 表均注明未做银消改正；GCN 12752/12770 原文声明未改正；其余 GCN（12737-12798、12809、12832、13069 等）全文检索无银消改正声明。mag_system 依据：UVOT=Vega（GCN 12752 按官方 UVOT 光度系统，Breeveld+2011）或 AB（Klose+2019 UVOT 表原文 AB）；GROND=AB（GCN 12757 原文声明、Klose+2019 表题）；LOT g/r/i/z=AB、TNT W/R/V 与 LJ2.4m B/V/R 与 CFHT J/K=Vega（Xin+2016 VoR Table1 注）；USNO-B1/NOMAD R 定标各行按惯例记 Vega（原文未声明，行注注明）；SDSS 定标（GCN 12751/12771、GCN 12773 r/i、GCN 12743）记 AB；SMARTS Landolt+2MASS 记 Vega；GCN 12768 GSC2.3 与 MASTER 未声明留空。非对称星等误差：Klose+2019 UVOT 表 +x/−y 共 95 行按规则取均值记 err 并行注原文。测光检索留证（2026-12-28）：仓内 gcn/archive 全文检索（含 111228 且含 111228A/111228.6/111228657/510649 之一）命中 48 篇（全库 46,198 篇），其中 20 篇含光学/IR 数值并已逐条入库或核对；external/rssgrbag 检索 111228 命中 0 行；external/grbsn_webtool/SourceData/GRB111228A 存 6 个数据文件（xrtlc 303 行、UV_Optical 139、Optical_1 210、Optical_2 5、NIR_Optical 229、Optical_Master 583）已交叉核对；SciX API 需凭据（本端未复算，audit/unverified.tsv 2224 行同类记 search-limited），结论由仓内 archive 全量检索＋引用链独立佐证；Swift BA 现行文件（swift.ac.uk/burst_analyser/00510649）WT 160 行+PC 131 行与库存 304 行中 256 行逐值一致（其余为库存抓取后 BA 修订，X 射线行照库不动）。未入库留证：GCN 12918 乌克兰板档极限 6 条（LimMag 15.05–15.60 mag，原文「23′ 区域」口径）按 2026-12-20 维护者裁定（宽场/区域平均极限不入 lc）不入库；GCN 12908 UVOT 宿主 white=24.6(+0.4/−0.6) 为幂律衰减外推估计、无独立时间锚，不入库；GCN 12756 MASTER 首探 ~16.5 由 GCN 12789 表同曝光行覆盖。SN：GCN 13069 与 Klose+2019 报告 ~34.5d 起红暂现成分/SN bump 证据（无光谱确认、未给 SN 命名），TNG 后期测光已按 Klose+2019 最终值入库。SDSS J100015.45+181755.1（GCN 12741，z≈0.218）经 GCN 12746/12748/12763 确认与 OT 无关（9″ 东），非宿主。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -80,7 +88,12 @@
         "v": 0.588
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
   },
   "articles": [
     {
@@ -131,6 +144,12 @@
       "source": "bot",
       "title": "Revisiting the Spectral-Energy Correlations of GRBs with {\\it Fermi} Data I: Model-wise Properties",
       "url": "https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract"
+    },
+    {
+      "name": "Krühler+2015",
+      "url": "https://doi.org/10.1051/0004-6361/201425561",
+      "title": "GRB hosts through cosmic time. VLT/X-Shooter emission-line spectroscopy of 96 GRB hosts",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
