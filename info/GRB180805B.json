@@ -1,34 +1,63 @@
 {
   "transient_id": "GRB180805B",
-  "alias": [],
-  "ra": 25.7814,
-  "dec": -17.4926,
-  "T0": "2018-08-05T13:02:36Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 180805B",
+    "GRB180805543",
+    "GRB 180805BS"
+  ],
+  "ra": 25.78171,
+  "dec": -17.49345,
+  "T0": "2018-08-05T13:02:36.477100Z",
+  "T0_ref": "Swift/BAT official catalog, trigger 851855 (UT 2018-08-05T13:02:36.477100, MET 555166977.856; external/swift_bat summary_general, 2026-07-21 快照)；GCN 23076 gives 13:02:36 UT",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
-  "redshift": null,
+  "Trigger_Instrument": "Swift/BAT",
+  "redshift": 0.6612,
   "tag": [
     "grb"
   ],
   "pos_error": 1.8,
   "pos_ref": "GCN 23077",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "redshift_type": "spec-host",
+  "redshift_ref": "10.3847/1538-4357/ac91d0（Fong+2022 Keck/LRIS 宿主光谱 z=0.6612±0.002；OConnor2022 z=0.6609±0.0004、Nugent+2022 z=0.661 一致）",
+  "comment": "【2026-12-28 审核 Rusty-Harpoon@Zcode(A)，claim PR #2357】\n身份：Swift/BAT trigger 851855（GCN 23076：At 13:02:36 UT the Swift BAT triggered and located GRB 180805B；BAT 精析 GCN 23082），Fermi/GBM 同步触发（GCN 23078：trigger 555166961 / 180805543）。同日他源 GRB 180805A（trigger 851829，09:04:49 UT，另一位置）与本源无涉，检索已辨析无误挂。\nT0：bot 原整秒 2018-08-05T13:02:36（t0_basis=meta_trigger，原值留此备查）→按触发仪器官方目录亚秒值改 T0=2018-08-05T13:02:36.477100Z（§3.2 默认动作；external/swift_bat summary_general trigger 851855 trigger_time=2018-08-05T13:02:36.477100，MET 555166977.856），δ=+0.4771 s，亚秒级不写 T0_offset；互证：GCN 23076 整秒 13:02:36 UT 一致；GBM 目录（external/fermi_gbm，name_alt GRB180805543）trigger_time=2018-08-05T13:02:36.516（GCN 23078 原文 13:02:36.52）——多仪器触发有 Swift 取 Swift（§3.2）。行级时间轴（本源 lc 无 keV/X 射线行，行数行序不变）：GCN 相对时刻行（UVOT 块 9 行，time 本系真触发历元）time 不动、mjd:=T0_new+time；原文给绝对 UT 锚的行（OSN/VLT/NTT/LCO/COATLI/OConnor2022 共 11 行）mjd 保原文 UT 锚值、time:=UT−T0_new（bot 旧 time 按 T0_old 整秒历元所算，δ=−0.4771 s）；全表 |mjd−(T0+time)|<0.01 s，GCN 块换算 mjd 恰 7 位小数、日期锚行按日期精度短形（先例 GRB140516A/GRB070809）。\n定位：bot 旧值 ra=25.7814,dec=−17.4926 实为 GCN 23076 初步增强位（2.1″，90%），却挂 pos_ref=GCN 23077/pos_error=1.8″（坐标与误差口径错配），旧值留此备查→改采 GCN 23077 官方增强位 RA,Dec=25.78171,−17.49345（J2000；uncertainty 1.8 arcsec，radius，90% confidence→pos_error_confidence=90 照录原文口径）；备查：external/swift_xrt_live 快照（2026-07-21 取）25.78161,−17.49345,2.2″（同一 UKSSDC 增强管线后值）；OConnor2022 正文引 XRT 位 01:43:07.59,−17:29:36.4（2.1″）同源。无光学对应体（全部 13 篇通告与三篇文献均为上限，OConnor2022 明文 “There was no optical counterpart discovered for this event”）→按 §3.1 定位保持 XRT 增强位，不采用宿主星系坐标。\n分类：sub_tag=[EE, sgrb]。判据（以来源分类为准、非自算 T90）：GCN 23082 BAT 精析——short pulse（T−0.001–T+0.712 s，fluence 1.7e-7 erg/cm2）＋extended emission（T+0.712–T+126.532 s，fluence 6.8e-7 erg/cm2，均 15-150 keV），T90(15-350 keV)=122.5±18.3 s，通告题名即 “short GRB with extended emission”，正文称结构相似于 short GRBs with extended emission（Lien & Sakamoto 2016 样本）；研究文章：OConnor2022（MNRAS 515,4890）“we therefore classify GRB 180805B as an sGRBEE”，Fong+2022（ApJ 940,56）表分类 SGRB-EE。目录 t90 备查：Swift/BAT 目录 t90=122.24±18.01 s（15-350 keV，external/swift_bat）；GBM t90=0.96±0.59 s（50-300 keV，external/fermi_gbm，即短脉冲部分）；两目录值不同系口径差异（EE 计入与否），与 sGRBEE 分类不矛盾。\n红移与宿主（待决①）：redshift=0.6612（spec-host）取 Fong+2022 VoR 表（Keck/LRIS 2×1200 s 光谱，[O II]λ3727/Hγ/Hβ/[O III]λλ4959,5007，z=0.6612±0.002，星系 01:43:07.655,−17:29:33.09，r=22.153±0.063 AB，Pcc=0.042，Silver 级关联，距 XRT 位 3.4″N——即 GCN 23086 VLT 像中 R~22.5 星系）；OConnor2022 光谱 z=0.6609±0.0004 与之一致、Nugent+2022 表 z=0.661（SF，log(M*/M☉)=9.34±0.04）。宿主指认两文不完全一致：OConnor2022 于 XRT 位四周找出 4 星系（G1–G4，offset 2.8–4.2″），判 G3（offset 3.4±1.0″；G 23.46/V 22.79/I 22.31/Z 21.99/Ks 21.22 AB）为 putative host（Pcc=0.07），但其 Keck/LRIS 光谱（2018-09-10）z=0.6609±0.0004 文中归于 G1；XRT 定位圈内无源至 G≳26.0/V≳25.6/I≳25.4/Z≳24.4/Ks≳24.1 AB（3σ，已银消改正）。按仓内先例（GRB070809/GRB130822A/GRB130515A：Fong+2022 Silver 级关联不导入 host_galaxy），本源不建 host_galaxy，候选依据留此；Greiner 定位总表（external/mpe_greiner）z=0.661（宿主，标记 h）备查。\nalias：新增「GRB 180805B」（GCN 23076 subject 原文用名，带空格形）、「GRB180805543」（GCN 23078 原文用名 trigger 555166961/180805543；external/fermi_gbm name_alt 原形）、「GRB 180805BS」（Greiner 定位总表 external/mpe_greiner name_alt，S 后缀=其表内短暴标记）。\n测光检索（2026-12-28）：仓内 gcn/archive（46,198 篇）全文检索「180805B」命中 13 篇（23076/23077/23078/23080/23082/23083/23085/23086/23087/23088/23089/23090/23108）逐篇核读；补检「851855」「555166961」0 额外命中；「180805」另命中 4 篇（23074/23075/23081/23084）均属同日他源 GRB 180805A；external/rssgrbag（74 源射电光变）与 external/grbsn_webtool（63 事件）无本源条目；uvot_grb/swift_bat/swift_grb/fermi_gbm/swift_xrt_live 快照仅目录级参数（身份/T0/位置/分类互证）。SciX（api.scixplorer.org，2026-12-28，token 自备）：q=“GRB 180805B” 与 “180805B” 各命中 13 条（=全部 GCN）；abs:“180805” 2 条与本源无关；citations(2018GCN.23076....1D) 1 篇（DeLaunay & Tohuvavohu 2022，ApJ 941,169 BAT-GUANO/NITRATES 方法文，本源仅作算例，无新增测光）；宿主系列经 Fong+2022/Nugent+2022/OConnor2022 覆盖（三文均实取：Fong/Nugent 为 IOP VoR 页，OConnor 为 arXiv v2 TeX 全文）。TNS 不适用（无 AT/SN/CV 类证认）。结论：GCN 与文献覆盖已穷尽，本 PR 新增 6 行（GCN 23088 OSN 一行＋OConnor2022 五行深限）并改写既有 14 行。\n不入库（2026-12-20 维护者裁定口径，commit 1f6f7da7＋94e83ea0）：GCN 23085 MASTER-SAAO 误差盒巡天上限（触发后 38322 s 于 2018-08-05 23:46:00 UT 起测，首组 180 s 曝光 5σ≈20.5 mag，error-box 引 GCN 23077）与 GCN 23087 GOTO 宽视场 L 滤光片叠加深限（2018-08-06 04:37:59 UT 起 6×120 s，5σ V=20.4，APASS 定标）均属宽视场 pointing follow-up 只给误差盒/视场深度的限量（帧深非源位测光），不入 lc、不入 unverified.tsv，此处留证。\n银消口径：UVOT 行（GCN 23076/23080）原文声明未做银消改正（E(B−V)=0.02）→n；OSN/VLT/NTT/LCO/COATLI 全文核读无改正声明→n；OConnor2022 五行原文 “corrected for Galactic extinction”（表 2 另列 A_λ=0.06/0.03/0.04/0.02/0.005）→y（派生列全空）。\nmag_system：UVOT 行=Vega（出厂惯例推定，依据 Breeveld+2011；GCN 23080 声明 UVOT photometric system）；LCO r/EFOSC2 i/OConnor2022 行=AB（原文声明）；VLT J/R=Vega（原文声明 Limiting mag (Vega)）；COATLI=AB（原文声明 approximate AB）；OSN I 原文未声明→留空并注明。\nX 射线：本源 lc 无 keV 行；XRT 数据（GCN 23077/23083）不在审核范围，未处理。",
   "sub_tag": [
     "EE",
     "sgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Fong+2022",
+      "url": "https://doi.org/10.3847/1538-4357/ac91d0",
+      "title": "Short GRB Host Galaxies. I. Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets",
+      "bibtex": "@ARTICLE{2022ApJ...940...56F,\n       author = {{Fong}, Wen-fai and {Nugent}, Anya E. and {Dong}, Yuxin and {Berger}, Edo and {Paterson}, Kerry and {Chornock}, Ryan and {Levan}, Andrew and {Blanchard}, Peter and {Alexander}, Kate D. and {Andrews}, Jennifer and {Cobb}, Bethany E. and {Cucchiara}, Antonino and {Fox}, Derek and {Fryer}, Chris L. and {Gordon}, Alexa C. and {Kilpatrick}, Charles D. and {Lunnan}, Ragnhild and {Margutti}, Raffaella and {Miller}, Adam and {Milne}, Peter and {Nicholl}, Matt and {Perley}, Daniel and {Rastinejad}, Jillian and {Escorial}, Alicia Rouco and {Schroeder}, Genevieve and {Smith}, Nathan and {Tanvir}, Nial and {Terreran}, Giacomo},\n        title = \"{Short GRB Host Galaxies. I. Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets}\",\n      journal = {\\apj},\n     keywords = {Stellar populations, Gamma-ray bursts, Gravitational wave sources, Astrophysics - Astrophysics of Galaxies, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2022,\n        month = nov,\n       volume = {940},\n       number = {1},\n          eid = {56},\n        pages = {56},\n          doi = {10.3847/1538-4357/ac91d0},\narchivePrefix = {arXiv},\n       eprint = {2206.01763},\n primaryClass = {astro-ph.GA},\n       adsurl = {https://scixplorer.org/abs/2022ApJ...940...56F},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Nugent+2022",
+      "url": "https://doi.org/10.3847/1538-4357/ac91d1",
+      "title": "Short GRB Host Galaxies. II. A Legacy Sample of Redshifts, Stellar Population Properties, and Implications for Their Neutron Star Merger Origins",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "OConnor+2022",
+      "url": "https://doi.org/10.1093/mnras/stac1982",
+      "title": "A deep survey of short GRB host galaxies over z 0-2: implications for offsets, redshifts, and environments",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
