@@ -1,10 +1,10 @@
 {
   "transient_id": "GRB150910A",
-  "alias": [],
-  "ra": 5.675,
-  "dec": 33.5,
-  "T0": "2015-09-10T09:04:48Z",
-  "T0_ref": null,
+  "alias": ["GRB 150910A", "BAT 655097"],
+  "ra": 5.66723,
+  "dec": 33.47278,
+  "T0": "2015-09-10T09:04:48.885620Z",
+  "T0_ref": "Swift/BAT 目录 external/swift_bat：trigger 655097 trigger_time=2015-09-10T09:04:48.885620Z（GCN 18264 通告整秒 09:04:48 UT 一致；external/konus_wind 目录 09:04:48.886、Swift gnd_ana 通告页 09:04:48.88 互证）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,16 +12,16 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "GCN 18273",
-  "comment": null,
+  "pos_error": 1.4,
+  "pos_ref": "GCN 18271",
+  "redshift_type": "spec",
+  "redshift_ref": "Xie+2020 (doi:10.3847/1538-4357/ab8d2a, ApJ 896, 4)",
+  "comment": "【定位】原 ra/dec=5.675/+33.5（GCN 18264 BAT onboard，3 arcmin，90% containment 含系统差；dec 系 33.499 舍入）改用 Swift-XRT enhanced 位 RA,Dec=5.66723/+33.47278（GCN 18271，1.4 arcsec radius，90% confidence，pos_error_confidence=90 按原文口径）。UVOT 位（GCN 18270：5.66713/33.47274，0.58 arcsec 90%）与 VLA 射电对应体位（GCN 18285：00:22:40.120±0.021s / +33:28:21.750±0.036″）为 GCN 级证据，按定位优先级未作定位采用，备查。【T0】原整秒 2015-09-10T09:04:48Z（GCN 18264）→ 触发仪器目录亚秒值2015-09-10T09:04:48.885620Z（§3.2 查表行「只差亚秒的 T0 → 直接改进 T0」，δ=T0_new−T0_old=+0.885620 s）；全表 mjd:=新 T0+time 重算并恰 7 位小数、time 与其余列不动（X 射线 366 行同样只动 mjd、source 恒空）。【sub_tag】t90=112.272±36.480 s（15-350 keV，external/swift_bat 目录；GCN 18268 一致 112.2±38.3 s），按目录 t90 判 lgrb。【红移】GCN 18273 Kast 谱（MgII/FeII 吸收线）给 z=1.359 → Xie+2020 VoR 同谱给 z=1.3585（取 VoR 值，redshift_ref 改指论文）；GCN 18274 GTC 谱 z=1.360 备查；redshift_type=spec（吸收线光谱红移）。【别名证据】GRB 150910A ← GCN 18264/18268 等 32 篇通告 eventId 原文用名；BAT 655097 ← external/swift_bat name_alt（官方目录名）。【测光检索留证 2026-12-28】仓内 gcn/archive（46198 篇）全文检索「150910」命中 39 文件，其中 32 篇为 GRB 150910A 通告（18264-18327、18556，subject/eventId 核实，28 篇含本源测光数值，全部逐篇核对），另 7 文件（5276、22055-22060）为其他事件文中数字巧合，上下文核对非本源；external/rssgrbag 0 命中、external/grbsn_webtool SourceData 0 命中、external/konus_wind/swift_bat/swiftgrbba/uvot_grb 仅目录级参数（身份/T0/定位互证）。SciX（api.scixplorer.org，token 实测可用）检索「GRB 150910A」命中 33 篇、「150910A」命中 34 篇：研究论文仅 Xie+2020（2020ApJ...896....4X，VoR 正文+机读表 apjab8d2at1_ascii.txt 已核，Table 1 全 150 条逐行对账）与 Du+2020（2020ApJ...901...75D，磁星 X 射线 plateau 理论文，无本源测光表）及会议综述 Li 2019（2019mmag.conf..118L，样本综述无本源测光表），其余命中均为上述 GCN；Swift 官方 UVOT ground analysis product（gcn.gsfc.nasa.gov/notices_s/655097/UVOT/uproduct_lc.txt，2026-12-28 实测取得）逐行核对：rebinned 全 29 条中库内已有 21 条（uvw1/uvw2/uvm2 0 条），补 8 条缺失（uvw1×6、uvw2、uvm2；uvw1@702.3 与 GCN 18270 行同曝光并存）。GCN 站与仓内快照同源无额外通告；TNS 不适用（GRB 无 TNS 名）。结论：本 PR 新增 18 行（GCN 18270 缺收 9 行、UVOT gnd_ana rebinned 缺收 8 行、GCN 18285 VLA 1 行），其余测光完成中点/锚点订正与去重（37 行 GCN 原发行 time 改通告表值中点，43 行重复/被取代行 discard=y 留证）。Xie+2020 Table 1 上游错行注记（2 条）：① 其 MITSuME 行「12104 s / R=18.40±0.10 / GCN 18267」实为 GCN 18276（Ishigakijima）12,105 s 的 Ic=18.4±0.1 误标（GCN 18267 Okayama 的 Rc=18.4±0.2 在 4,864 s）；② 其「192,376 s / R=22.30±0.40 / TSHAO,18319」实为 GCN 18301 的 Rc=22.3±0.4@2.22658 d 误标（半曝光 1620=3240/2），Xie 表未收 18319 的 >22.3 UL 行；库内均按 GCN 原文分别正确入库，lc 未受影响。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -79,7 +79,8 @@
         "v": 47.603137587449645
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {"status": "reviewed", "auditor": "Rusty-Harpoon@Zcode(A)", "date": "2026-12-28"}
   },
   "articles": [
     {
