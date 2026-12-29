@@ -1,29 +1,47 @@
 {
   "transient_id": "GRB140118A",
-  "alias": [],
-  "ra": 330.999,
-  "dec": -17.937,
-  "T0": "2014-01-18T01:32:02Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 140118A",
+    "BAT 584136",
+    "GRB140118064",
+    "GRB 140118.064",
+    "bn140118064"
+  ],
+  "ra": 330.9949,
+  "dec": -17.93663,
+  "T0": "2014-01-18T01:32:02.739660Z",
+  "T0_ref": "GCN 15748（Swift/BAT trigger 584136：2014-01-18 01:32:02 UT，原文 At 01:32:02 UT the Swift Burst Alert Telescope (BAT) triggered and located GRB 140118A）；亚秒按 §3.2 取触发仪器官方目录值直接改进 T0：external/swift_bat summary_general_info/summary_general.txt GRB140118A 行 trigger_time=2014-01-18T01:32:02.739660（Trig_ID 584136，MET 411701534.272 备查），不写 T0_offset；多仪器互证：Fermi/GBM trigger 411701530/140118064 于 01:32:07.85 UT 触发（GCN 15751；external/fermi_gbm 目录 trigger_time=2014-01-18T01:32:07.848Z），与 BAT 触发差 +5.848 s（相对 GCN 15748 通告整秒 01:32:02.000；相对 BAT 目录亚秒 01:32:02.739660 为 +5.108340 s）属两仪器各自触发时刻、互相矛盾取 Swift（§3.2/§3.8）；swiftgrbba 快照 trigger_time=2014-01-18T01:32:02.000Z 与 GCN 15748 整秒一致",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 90.0,
-  "pos_ref": "GCN 15750",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 89.09,
+  "pos_ref": "Swift/BAT 目录 ground 精化位（external/swift_bat 快照 RA_ground/DEC_ground，Image_position_err=1.484753'）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "Swift/BAT trigger 584136（GCN 15748：At 01:32:02 UT the Swift Burst Alert Telescope (BAT) triggered and located GRB 140118A）= Fermi/GBM trigger 411701530/140118064（GCN 15751：01:32:07.85 UT 触发，T90 约 92 s [50-300 keV] 初值；FERMIGBRST 目录 trigger_time=2014-01-18T01:32:07.848Z、t90=90.112±2.2022 s）。审核 2026-12-28，Rusty-Harpoon@Zcode(A)，PR #2450。T0：旧值 2014-01-18T01:32:02Z（GCN 15748 整秒通告值；bot extra_data.t0_basis=meta_trigger）→ 直接取触发仪器 Swift/BAT 官方目录亚秒值 2014-01-18T01:32:02.739660Z（external/swift_bat Trig_ID 584136，MET 411701534.272 备查），δ=+0.739660 s 为亚秒级 → 按 §3.2 默认动作直接改进 T0、不写 T0_offset；多仪器触发且矛盾（GBM 01:32:07.848Z 相对通告整秒 +5.848 s、相对 BAT 目录亚秒 +5.108340 s）取 Swift（§3.2/§3.8）；bot ETL 时标家族排查：01:32:02 为本暴自身 BAT 触发时刻（GCN 15748 原文），非同日另一事件。Trigger_Instrument：原值 Fermi/GBM 与 T0 锚矛盾（T0 实为 BAT 触发时刻、GBM 于 01:32:07.848Z 即相对通告整秒 +5.848 s 触发）→ 改 Swift/BAT，旧值留此备查。定位（§3.1/§4）：原值 ra=330.999, dec=-17.937、pos_error=90\"（BAT ground 精化位 GCN 15750，1.5 arcmin radius sys+stat、90% containment）→ 改取 Swift/BAT 目录 ground 精化位 ra=330.9949, dec=-17.93663（external/swift_bat RA_ground/DEC_ground，Image_position_err=1.484753'=89.09\"）；目录在线版持续更新（快照 2026-07-21）、晚于 GCN 15750，同仪器精化冲突以目录为准；该列未标注置信水平 → pos_error_confidence 留空（勿沿用 GCN 的 90% 口径）；备查并列：GCN 15750 ground 位 330.999/-17.937（1.5'，90% containment）、BAT on-board 位 331.003/-17.948（3'，90%，GCN 15748）、FERMIGBRST 目录位 331.003/-17.948（同 on-board，GBM 沿用外部位）、swiftgrbba 快照 330.999/-17.937、mpe_greiner 快照 331.004167/-17.95（±3'，IPN=y 但 GCN 全文库无本暴 IPN 三角定位通告）。无更高优先级定位：RATIR/Skynet 均未探测、swift_bat 目录 XRT_detection=No（GCN 15748：sun-constrained 未 slew、该日前无 XRT/UVOT 数据），无光学对应体。tag=grb。sub_tag=lgrb：按目录 t90 判（§3.9）——external/swift_bat t90=84.092±9.746598 s （15-350 keV）；并列：GCN 15750 T90=84.15±10.79 s（同能段）、external/fermi_gbm t90=90.112±2.2022 s（50-300 keV）、GCN 15751 初值约 92 s——各来源中心值均远大于 2 s。红移：无任何测量（BAT 目录红移列表无本暴、RATIR 未探测无宿主候选、无光谱文献）→ redshift 留空。alias：GRB 140118A / GRB140118064 / GRB 140118.064 / bn140118064 / BAT 584136（GCN 15748 原文用名 GRB 140118A；GCN 15751 原文 trigger 411701530 / 140118064；external/swift_bat name=GRB 140118A、name_alt=BAT 584136；external/fermi_gbm name_alt=GRB140118064 / GRB 140118.064 / bn140118064 官方目录名）。lc 逐行核对（5 行全为光学上限、无 X 射线行）：GCN 15752 RATIR（1.5m Harold L. Johnson Telescope, OAN SPM）单窗口 3σ 上限 r>19.93 / i>19.37 / Z>19.06 / Y>18.99 / J>18.32（AB 系统、原文 These magnitudes are in the AB system and are not corrected for Galactic extinction → mag_system=AB、Gext_corr=n 均维持）；原文观测窗口 from 2014/01 18.09 to 2014/01 18.10 UTC (39.6 to 53.4 minute after the BAT trigger) → time=中点 46.5 min=2790.0 s、time_err=半窗宽 6.9 min=414.0 s（§3.8 窗口约定；日分数 18.09/18.10 系该分钟窗 2 位小数舍入、量化 14.4 min，原库 time=2686.0 s 系按日分数直译（02:09:36-02:24:00 UT 中点）、较正文明示相对窗短 104 s，按原文重算；原库 mjd=56675.095 恰等于旧 T0+2686 s（8208/86400=0.095 整）、无漂移，新 mjd=T0_new+time=56675.0962123（恰 7 位小数，行级 δ=+104.739660 s=时间重算 104 s+T0 亚秒 0.739660 s）；telescope/instrument/reference/数值列不动，source 署名。不入库与排除：GCN 15753 Skynet 上限系 GCN 15755 勘误确认误并——实为 MAXI J1421-613（Swift trigger 584155，GCN 15749）Swift-XRT 误差圈的观测，与本暴无关，全部不入；Littlejohns+2015（MNRAS 449, 2919，DOI 10.1093/mnras/stv479）本暴行仅为观测日志（Delay 39.6 min、Duration 4 min、RATIR 分类空、XRT=N、z/βX/βOX/NH 全空，正文明言本暴无 XRT 观测且被移出其 28 暴统计样本；表号按 arXiv:1412.6530v2 题注为 Table 2，VoR 编号未核——文献级卡 audit/leads/papers/littlejohns2015.md 头部残留旧版误记记号 Table 1——该卡 2026-12-13 勘误段已按 arXiv 题注定为 Table 2/Table 3，与本 PR 一致），与 GCN 15752 窗口起点互证、无任何测光数值，登记 0 行（mention-only，未过 §3.11 源级增量门槛，不建源级卡）。检索留证（2026-12-28）：仓内 gcn/archive 全文检索（subject/body/eventId 含 140118）命中 6 篇：15748（Swift 检测通告）/15750（BAT refined）/15751（Fermi GBM）/15752（RATIR，唯一含光学测光，5 行 3σ 上限已入库）/15753+15755（Skynet，勘误确认非本暴）；external/rssgrbag 0 行、grbsn_webtool 无本源事件、uvot_grb/swift_xrt_live/konus_wind/fermi_lat/batse/saxgrbmgrb/agile_mcal 无本源条目、heasarc_grbcat 5831 行检索无本源条目、swiftgrbba/swift_bat/fermi_gbm/mpe_greiner 快照已用于上列身份/T0/定位/t90 互证（swiftgrbba 无 lc 行，本暴 XRT_detection=No）。SciX（api.scixplorer.org，Bearer 凭据）：\"GRB 140118A\" 命中 5 篇全为 GCN newsletter（2014GCN.15748....1K / 15750....1L / 15751....1X / 15752....1B / 15753....1T）；\"GRB140118A\" 0 篇；\"140118A\" 5 篇（同集合）；\"140118064\" 0 篇；full:\"GRB 140118A\" 6 篇=上述 5 篇 GCN＋Littlejohns+2015（2015MNRAS.449.2919L，逐篇核查见上）。TNS 不适用（GRB 事件、无 AT/SN/CV 命名）。结论：无新增可用测光，0 行新增。原 extra_data（bot）：bot_created=true、src=gcn_llm_extract、t0_basis=meta_trigger、t0_note=t0 为 meta trigger-time（真实触发时刻）——t0 说明与实际锚（BAT 触发时刻）不符，系失真残留已改写，原值留此备查。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
-    "bot_created": true,
-    "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Littlejohns+2015",
+      "url": "https://doi.org/10.1093/mnras/stv479",
+      "title": "A detailed study of the optical attenuation of gamma-ray bursts in the Swift era",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
