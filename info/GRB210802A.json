@@ -1,12 +1,16 @@
 {
   "transient_id": "GRB210802A",
   "alias": [
-    "GRB 210802839"
+    "GRB 210802A",
+    "GRB210802839",
+    "GRB 210802.839",
+    "GRB210802.84",
+    "bn210802839"
   ],
-  "ra": 230.86900329589844,
-  "dec": 29.868999481201172,
-  "T0": "2021-08-02T20:08:11.492000Z",
-  "T0_ref": null,
+  "ra": 230.72285,
+  "dec": 29.9018,
+  "T0": "2021-08-02T20:08:06.492000Z",
+  "T0_ref": "external/fermi_gbm（FERMIGBRST 官方目录快照，2026-12-28 读取）trigger_time=2021-08-02T20:08:06.492Z（trigger 649627691/bn210802839；tdat 行 trigger MJD=59428.838964022 同值）——毫秒值零填充至 6 位小数、未抬精度；GCN 30590（GBM 团队）原文 20:08:06.49 UT、GCN 30589（LAT 团队）同记 GBM trigger T0=20:08:06.49 UT、swiftgrbba 快照（BA 行 GRB 210802A，trigger_obs=Fermi: GCN 30589）20:08:06.490Z 三方一致；旧值 2021-08-02T20:08:11.492000Z（bot 导入残留，晚 5 s）留 comment 备查",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -15,16 +19,23 @@
     "grb"
   ],
   "pos_error": 3.5,
-  "pos_ref": "GCN 30591",
+  "pos_ref": "GCN 30591（Swift-XRT enhanced position：RA 15h22m53.48s +29°54′06.5″ = 230.72285/+29.90180，3.5″ radius 90% confidence；UKSSDC xrt_products/TILED_GRB00100/Source7 页 2026-12-28 实读同值，源名 SWIFT J152253.6+295405，已手工确认为余辉）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)",
+  "comment": "【导入记录留底】由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)。bot 原值留底：T0=2021-08-02T20:08:11.492000Z（出处不明、比触发晚 5.000000 s）；ra/dec=230.86900329589844/29.868999481201172（＝FERMILGRB 目录行 (230.869167, +29.868889) 三位小数舍入 (230.869, 29.869) 的 float32 截断，实测 float32(230.869)/float32(29.869) 恰为该值；量级与 LAT 定位一致，与 FERMILGRB 目录行全精度不同、三位舍入同值）；pos_ref=GCN 30591 系错挂（该通告坐标实为 XRT 增强位，非旧坐标出处）；alias「GRB 210802839」为日期+触发序列拼接形。建库注记存疑：本暴 2021-08-02 爆发，不在 Ajello+2019 前 10 年 186 GRB 内；HEASARC FERMILGRB 表按同流程补充新 GRB（仓内快照最晚 GRB220527387），本源出自该补充段，注记仅存档。【身份】GRB 210802A＝Fermi/GBM trigger 649627691 / bn210802839（GCN 30590：At 20:08:06.49 UT on 02 August 2021 GBM triggered and located；T90≈11 s (50-300 keV)、Epeak 372±12 keV）；Fermi-LAT 同步探测（GCN 30589：LAT 地面位 RA,Dec=230.9,29.8、0.35° 90%，记同一 GBM trigger T0=20:08:06.49 UT）；Swift 分片巡查 LAT 误差区，Source 7 经增强定位并因二次 4 ks 观测不达而确认衰减，判为 X 射线余辉（GCN 30591/30622；UKSSDC Source7 页 2026-12-28 实读同位）；MASTER-SAAO/Tavrida 对同一 trigger 巡查（GCN 30586，原文用名 GRB210802.84）；DDOTI/MITSuME/BOOTES-2 限深（GCN 30593/30596/30592）均针对同一 XRT 位/误差区——同源无疑。同日另事件 GRB 210803A（trigger 649684549/210803497，08-03 11:55:44.40 UT，GCN 30595；MASTER GCN 30594 属之）为另一触发，不并入、不列 alias。【T0】按触发仪器目录改 T0=2021-08-02T20:08:06.492000Z（依据见 T0_ref）。FERMILGRB（external/fermi_lat 快照行 GRB 210802A）trigger_time=2021-08-02T20:08:05.997Z 与 GBM 差 0.495 s（≥60 ms 按 §3.8 报告：系 LAT 目录 time 列与上级 GBM 目录的已知亚秒自差，只作交叉验证，取触发仪器 GBM 值）。无 >1 s 真实爆发偏移证据，T0_offset 留空。lc 无 X 射线行；既有 3 行按「保 mjd、平移 time」：time 各 +5.000000 s（bot 行 time 曾按旧 T0 归算），mjd 保留来源绝对时刻并统一 7 位小数，行数行序不变。【定位】无光学对应体发现（三站皆限深），按 2026-11-30 定位优先级采用 Swift-XRT enhanced 位（GCN 30591，旧值留底见首段），3.5″ radius 90% confidence → pos_error_confidence=90 按原文口径。并列备查：LAT 初报 (230.9, 29.8) 0.35° 90%（GCN 30589）；FERMILGRB (230.869167, +29.868889) error_radius 0.224°（external/fermi_lat）；GBM 地面位 (229.92, +30.30) 1°（FERMIGBRST；GCN 30593 转述 GBM Final Position 15:19:40.8 +30:18:00 同值）；mpe_greiner 快照行 GRB X-ray position 15h23m36s +29°51′、Error 21′（角分，=0.35°，恰为 GCN 30589 LAT 误差半径口径）（Greiner 目录行，粗）；swiftgrbba xrt_ra/dec=230.72283/+29.90181 3.5″（BA 行 2026-12-28 读，与 GCN 30591 一致）。【分类】t90=10.2402±0.80957 s（FERMIGBRST，50-300 keV；GCN 30590 原文 duration (T90) of about 11 s 同量级）→ 按目录 t90 判 lgrb；GCN 30589 LAT 探测（>100 MeV 光子通量 (1.0±0.3)E-5 ph/cm2/s 0-1000 s、最高能光子 1.4 GeV +3 s）→ 保留 Fermi-LAT。红移：9 篇通告均无测量或上限，留 null。【alias】新增：GRB 210802A（GCN 30587-30622 标题用名）；GRB210802839（FERMIGBRST name 形；GCN 30589/30590 原文 trigger 210802839）；GRB 210802.839（FERMIGBRST name_alt／FERMILGRB name_alt 小数形）；GRB210802.84（GCN 30586 MASTER 原文用名，两位小数形）；bn210802839（FERMIGBRST trigger_name）。删除 bot 伪形「GRB 210802839」（拼接形且无目录原文背书）。【测光检索留证】（2026-12-28）仓内 gcn/archive 46198 篇全文检索（检索式 210802A / 210802839 / 649627691 / 210802.84 / 210802.839）共命中 9 篇：30586（MASTER 误差盒巡查）、30587（Swift tiled 通告）、30589/30590（LAT/GBM 探测）、30591（XRT 增强位）、30592（BOOTES-2 限深）、30593（DDOTI 限深）、30596（MITSuME 限深）、30622（XRT 确认衰减）；其中含光学数值 4 篇（30586/30592/30593/30596）。external/rssgrbag（射电 140 行）、external/grbsn_webtool（63 事件）、external/liang2023、external/wang2022、external/guidorzi2025、external/minaev2020、external/uvot_grb（626 源）grep 210802 均零命中；external/swiftgrbba 有本源 BA 目录行（目录参数与 X 射线谱参数，非测光表）。SciX（api.scixplorer.org，2026-12-28）q=\"GRB 210802A\" 与 q=210802A 各命中 8 篇＝上述 8 篇 GCN 通告本身，无研究论文；TNS 不适用（无光学对应体、无 AT 编目）。本 PR 补 1 行：BOOTES-2/TELMA 20.3 mag（GCN 30592，时间锚明确）。【按 2026-12-20 裁定不入 lc 留证】① GCN 30593 DDOTI 整个 LAT 误差区（约 14°×10° 区域）10σ 限深 w=21.0——宽视场误差盒扫描限量，原库有行本次删除（撤回 1 行）；② GCN 30586 MASTER 表 7 行巡查限量（Tmid-T0 62/96/122/135/166/180/220 s，C/P\\ 滤光，15.8-18.2 mag；P\\ 为偏振片）——指向中心距 XRT 位 2.04°-3.55°，属误差盒扫描限量不入库；其表 Tmid-T0 与起曝时刻+半曝自洽（以 T0=20:08:06.49 验算 7/7 行成立，锚点语义无误）；③ GCN 30622 Swift-XRT 4 ks 3σ 上限 4.8E-3 cts/s（=1.28E-13 erg/cm2/s）为 X 射线数据，按 §3.3 暂不入库（原库无 X 射线行，行数 0 不变）。【Gext_corr】入库 4 行（GCN 30592/30593/30596）经全文关键词检索 Galactic/extinction/E(B-V)/N_H/reddening：GCN 30592/30593/30596 均零命中 → n（GCN 30586 仅 \"galactic latitude\" 坐标表述，其行不入库）。",
   "sub_tag": [
-    "Fermi-LAT"
+    "Fermi-LAT",
+    "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
