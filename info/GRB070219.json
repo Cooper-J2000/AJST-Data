@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB070219",
-  "alias": [],
-  "ra": 260.22,
-  "dec": 69.345,
-  "T0": "2007-02-19T01:10:16Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 070219",
+    "BAT 261132",
+    "Swift 261132"
+  ],
+  "ra": 260.19153,
+  "dec": 69.36997,
+  "T0": "2007-02-19T01:10:16.146540Z",
+  "T0_ref": "external/swift_bat（Swift/BAT 触发目录，trigger 261132）trigger_time=2007-02-19T01:10:16.146540Z；GCN 6104 整秒 01:10:16 UT 一致；亚秒按 §3.2/§3.8「只差亚秒以触发仪器目录亚秒值为准」直接改进 T0，不写 T0_offset",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,36 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 114.0,
-  "pos_ref": "GCN 6109",
+  "pos_error": 1.9,
+  "pos_ref": "UKSSDC Swift-XRT live catalogue（external/swift_xrt_live 快照 2026-07-21）XRT enhanced 位，1.9″ 为 90% 包含半径；方法见 Evans et al. 2009, MNRAS, 397, 1177 与 Goad et al. 2007, A&A, 476, 1401",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-25，Rusty-Harpoon@Zcode(A)，PR #2246。定位（§3.1 优先级②）：原值 ra=260.22, dec=69.345, pos_error=114″（Swift-BAT ground refined 位，GCN 6109，1.9′，90% containment）→ 改用 Swift-XRT enhanced 位 ra=260.19153, dec=69.36997, pos_error=1.9″（90% confidence；UKSSDC Swift-XRT live catalogue，仓内快照 external/swift_xrt_live 2026-07-21）；备查：GCN 6112 天测改正 refined 位 260.191625, 69.369611（3.6″，90%）；Goad+2007（A&A 476, 1401）表 1 260.191292, 69.371000（3.2″，90%；arXiv v1 表 1，VoR 不可达见 unverified.tsv）；swiftgrbba/uvot_grb 快照内嵌 enhanced 位 260.19187, 69.37019 （1.7″）——同一 enhanced 产品线多次精化，取 live catalogue 最终值。本源无光学/NIR 对应体（dark burst：GCN 6104 UVOT FC、6107 LT、6108 TNG、6110 IAC80、6111 UVOT 拼接、6116 Gemini 全为上限），无已发表对应体天测坐标。T0 亚秒改锚：原值 2007-02-19T01:10:16Z（GCN 6104 整秒 01:10:16 UT）→ 2007-02-19T01:10:16.146540Z（触发仪器 Swift/BAT 目录 external/swift_bat trigger_time 全值；external/swift_grb 同值互证），δ=+0.146540 s，全表 mjd := T0+time 重算至恰 7 位小数（含 11 行 10keV X 射线行：BA 行 time 本以 BAT 触发为纪元，按 §3.8「保 time、重算 mjd」，time 及其余列未动）。T0_offset 无 >1 s 证据。t90=18.0±4.47 s（Swift/BAT 目录 external/swift_bat，15-350 keV；GCN 6109 通报 T90=17±1 s，15-350 keV），按目录 t90 判 lgrb。alias 证据：「GRB 070219」←GCN 6104 原文用名；「BAT 261132」←external/swift_bat name_alt；「Swift 261132」←external/swift_grb name_alt。测光检索（2026-12-25）：仓内 gcn/archive 46198 篇全文检索「070219」/「261132」命中 11 篇（6104/6105/6106/6107/6108/6109/6110/6111/6112/6113/6116）全部通读，其中数值型光学/UV 上限 7 篇（6104/6106/6107/6108/6111/6113/6116）；external/rssgrbag 0 条、external/grbsn_webtool 无该源；OpenAlex 全文检索「GRB 070219」命中 12 条（GCN 8 条＋研究论文 4 篇：Goad+2007、Evans+2009、Jelínek+2010、Gorbovskoy+2010）；arXiv API 检索「GRB 070219」/「070219」0 篇；ADS/SciX 无 token（通道受限登记 unverified.tsv，不据此判无文献）；TNS 不适用（非 AT/SN/CV 类、无光学对应体编号）。结论：未检出已发表测光表，仅 GCN 上限：补 10 行（GCN 6111 UVOT 七波段拼接上限＋GCN 6106 ROTSE-IIIb 三条限）；GCN 6104 White 行 87→137 s（曝光中点）、GCN 6107 行补 time_err=390 s、GCN 6108 行 7288→7272 s（原文 about 2.02 h）、GCN 6116 两行补 time_err=180 s。Jelínek+2010（BOOTES-1B，Adv. Astron. 2010, 432172；arXiv v1 表 4）本源行 m300>20.0 引 GCN 6111、注记 mount failure——系样表汇编值（m300 列定义为事件后 300 s 亮度），非独立测量，不入库；Gorbovskoy+2010（MASTER-VWF）仅列 GCN 电报清单。GCN 6113 MASTER-VWF-Kislovodsk（D=70mm、420 平方度、20″/pix）误差盒扫描上限 3 条（11.0/12.7/13.5 m，T−Tgrb 76/81/81 s）按 2026-12-20 维护者裁定（宽视场误差框扫描上限不入 lc，MASTER 等 pointing follow-up 只给误差盒/视场中心限量同口径）不入库，在此留证撤回口径与行数；GCN 6110 IAC80 I-band 原文仅给「POSS2 IR limit」无数值，不入库。X 射线 11 行（band=10keV，UKSSDC Burst Analyser，Evans+2007,2009）按 X 射线豁免不审核，仅随 T0 平移 mjd。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Goad+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20078436",
+      "title": "Accurate early positions for Swift GRBs: enhancing X-ray positions with UVOT astrometry",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
