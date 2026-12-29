@@ -1,30 +1,52 @@
 {
   "transient_id": "GRB090427A",
   "alias": [
-    "GRB 090427977"
+    "GRB090427A",
+    "GRB090427977",
+    "GRB 090427"
   ],
-  "ra": 235.86000061035156,
-  "dec": -14.050000190734863,
-  "T0": "2009-04-27T23:26:34Z",
-  "T0_ref": null,
+  "ra": 235.86,
+  "dec": -14.05,
+  "T0": "2009-04-27T23:26:32.051Z",
+  "T0_ref": "GCN 9296（Konus-Wind 触发通告）：triggered Konus-Wind at T0=84392.051 s UT = 2009-04-27T23:26:32.051Z；触发仪器目录快照无该触发（external/fermi_gbm 快照实止 2026-07-18 无 bn090427977；external/konus_wind 为 Tsvetkova+2017/2021 带红移样本未收本暴；HEASARC FERMIGBRST TAP 实查 2009-04-27 仅 bn090427644/688），按①级通告原值；2FLGC Table 2 UT=23:26:32 互证",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "Trigger_Instrument": "Konus-Wind",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 396.0,
+  "pos_ref": "Ajello+2019 (2FLGC) Table 2；HEASARC FERMILGRB（LAT transient factory 定位）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)",
+  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)。审核记录（Rusty-Harpoon@Zcode(A)，2026-12-27；外部检索实测 2026-12-28）。【身份】Fermi-LAT 似然探测暴：2FLGC Table 2 行 090427A（LTF TS=40、θ=134.0°），Table 7 最高光子 14.1 GeV @422.9 s。Fermi/GBM 未触发——VoR §4.1 原文「out of the 169 likelihood-detected GRBs, 10 did not trigger the GBM instrument … six GRBs were reported by the IPN: GRB 090427A, GRB 110518A, GRB 120911B, GRB 140825A, the short GRB 160702A, and GRB 180526A」；HEASARC FERMIGBRST 官方目录 TAP 实查（2026-12-28）2009-04-27 全日触发仅 bn090427644（15:27:00.86 UT，GCN 9301）与 bn090427688（16:30:23.81 UT，GCN 9302），MJD 54948.0–54949.6 共 4 行、无 090427977（另 2 行为 04-28 的 bn090428441/bn090428552）；仓内 external/fermi_gbm 快照（4345 行，实止 2026-07-18）同查无；2FLGC FITS gbm 关联列全空（gbm_cat_name=0）。Trigger_Instrument 原值 Fermi/GBM 有误，按触发仪器实况改 Konus-Wind（GCN 9296 明书「triggered Konus-Wind at T0=84392.051 s UT」）；AGILE/MCAL 亦触发（Ursi+2022 MCAL 目录 trigger_time=2009-04-27T23:26:26Z，较 Konus 早 6.051 s，多峰暴内更早峰值的触发，备查）；IPN 三角定位 GCN 9277（3σ 盒中心 235.931/−13.498、面积 0.313 平方度）。同日 GRB 090427B/090427C（15:27/16:30 UT）为不同事件，未合并。【T0】原库 T0=2009-04-27T23:26:34Z（原 T0_ref 空）：系 bot 把 2FLGC trigger_met=262567594.000 按 2001-01-01 纪元直换、漏扣 2005-12-31 与 2008-12-31 两次闰秒所得（naive 直换恰得 23:26:34.000，与原库值全同；Issue #67 家族，同源先例 GRB100213C/GRB110518A）。VoR Table 2 Trigger Time(UT)=2009 Apr 27 23:26:32（整秒、已扣闰秒；FITS GRBDATE=2009-04-27 23:26:32 同），W3Browse time=23:26:32.004 与 FITS 差 4 ms，属目录换算差，不采为锚（GRB110518A 先例）；触发仪器官方 GCN 9296 给亚秒 T0=84392.051 s UT。按 §3.2/§3.8 取 T0=2009-04-27T23:26:32.051Z（Konus-Wind ms 精度①级通告值；触发仪器目录快照无该触发：external/konus_wind 为 Tsvetkova+2017/2021 带红移样本 317 源，本暴无红移未收入，故按①级通告原值）；旧值差 1.949 s 系 MET→UTC 口径差而非真实爆发偏移，直接改进 T0、不写 T0_offset。互差实算：|GCN 9296 − 2FLGC W3Browse time| = 0.047 s（<60 ms）。【定位】ra/dec 原值 235.86000061035156/−14.050000190734863 为 FERMILGRB RA/DEC float32 噪声（FITS 值 235.86/−14.05），清为 235.86/−14.05（未换源，2FLGC Table 2/W3Browse sexagesimal 15 43 26.4 −14 03 00 同值）；pos_error 原 null → 396.0 arcsec（=0.11°×3600，LTF 误差半径）；pos_error_confidence=90（VoR §4.1 原文「the (90% containment, statistical only) uncertainty in LAT detections is 0.36 with a range from 0.04 to 2.0」，本暴 0.11° 在范围内）；pos_ref → 2FLGC（Ajello+2019）Table 2。备查：IPN 3σ 盒实算本位在盒内（Dec=−14.05 处盒 RA 跨 235.746→235.904）；IPN 盒中心（235.931/−13.498）与本位角距 0.5563°；AGILE MCAL 目录位（235.93/−13.5）角距 0.5542°。【分类/t90】2FLGC GBMT90=15.0 s（50–300 keV；Table 3 行 090427A (L)、T_GBM,90=15.00）→ sub_tag 补 lgrb（按目录 t90 判 lgrb）；IPN 光变「duration of ~15 sec」（GCN 9277）互证；保留导入的 Fermi-LAT（LAT 有探测）。pz=1.48±0.20（Pelangeon & Atteia GCN 9307，谱参数 pseudo-redshift）非实测红移，不入 redshift 字段。Konus 参数备查（GCN 9296）：fluence=(1.03±0.05)×10⁻⁴ erg/cm²、16-ms 峰流量（T0+9.200 s）=(1.10±0.13)×10⁻⁴ erg/cm²/s（均 20 keV–8 MeV）、Ep=751(−67,+78) keV。【测光检索留证（2026-12-28）】仓内 gcn/archive 46,198 篇全文检索：'090427A' 0 篇、'090427977' 0 篇、'262567594' 0 篇、'GRB 090427' 7 篇（9277/9296/9301/9302/9307/9317/9319，全读；其中 9301/9302 系同日 B/C 子触发通告）、bare '090427' 9 篇（另 2 篇 = GCN 27607/27609 中 trigger 609042783 伪命中）——仅 GCN 9319 含光学限量：GROND/MPG-ESO 2.2m 三指向扫 IPN 盒中心区（g'r'i'z' FOV 5.4′ 覆盖 ~8%、JHK 10′ 覆盖 ~27%），历元 1 起 2009-04-29 06:20 UT（自述 30.9 h after the burst，按新 T0 实算 30.891 h 自洽；bot 旧锚 111,206 s 系按旧 T0 恰得 06:20:00）、历元 2 起 04-30 05:18 UT（53.858 h），两历元图像相减无变源，限量（AB）g'>23.9/r'>23.8/i'>23.5/z'>23.2/J>22.2/H>21.7/K>20.6——宽视场误差盒扫描上限、无对应体、非源位测量，按 2026-12-20 维护者裁定（提示词 §3.3 rule 7b）不入 lc：撤回 bot 导入的 7 行 GROND 限量（原 lc 共 7 行，撤回 7 行、保留 0 行），本源零测光，lc/GRB090427A.csv 删除。external/rssgrbag（射电余辉 140 行）与 grbsn_webtool 无本源记录；external/heasarc_grbcat 无 090427 条目。外部检索：GCN 站抽验 9277/9296/9319 均 HTTP 200（标题与仓内一致）；SciX API（Bearer）：'GRB 090427A' 0 篇、'090427A' 0 篇、'090427977' 0 篇、'bn090427977' 0 篇、'GRB 090427' 4 篇（全为上述 Circulars）→ 无已发表研究论文测光表；TNS name='GRB 090427A' → No results found。补行数：0（无可用测光）。【alias】3 项证据：GRB090427A ← HEASARC FERMILGRB gcn_name 列原文用名（2FLGC Table 2 行名 090427A；Ursi+2022 MCAL 目录名 GRB 090427A）；GRB090427977 ← 同表 name 列原文用名（FERMILGRB 目录主键原形、无空格；bot 原存带空格形「GRB 090427977」无出处，改目录原形；该形非 GCN 通告用名）；GRB 090427 ← GCN 9277/9296/9307/9319 原文用名（subject 均题 GRB 090427，指本暴）。2FLGC parse 派生形「GRB 090427.977」系 parse.py 由 name 列拼装、非目录值，不入 alias（GRB100213C 先例）。",
   "sub_tag": [
-    "Fermi-LAT"
+    "Fermi-LAT",
+    "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
+  },
+  "articles": [
+    {
+      "name": "Ajello+2019",
+      "url": "https://doi.org/10.3847/1538-4357/ab1d4e",
+      "title": "A Decade of Gamma-Ray Bursts Observed by Fermi-LAT: The Second GRB Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Ursi+2022",
+      "url": "https://doi.org/10.3847/1538-4357/ac3df7",
+      "title": "The Second AGILE MCAL Gamma-Ray Burst Catalog: 13 yr of Observations",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
