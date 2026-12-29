@@ -1,31 +1,58 @@
 {
   "transient_id": "GRB241104A",
-  "alias": [],
-  "ra": 32.5558,
-  "dec": 31.5852,
-  "T0": "2024-11-04T18:30:15Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 241104A",
+    "EP241104a",
+    "bn241104771",
+    "sb24110402"
+  ],
+  "ra": 32.552,
+  "dec": 31.554,
+  "T0": "2024-11-04T18:30:15.425Z",
+  "T0_ref": "FERMIGBRST trigger_time=2024-11-04T18:30:15.425Z（external/fermi_gbm 快照；原始 tdat MJD 60618.771011862）；GBM trigger 752437820.424838/241104771（GCN 38075）；GCN 38094「At 18:30:15.42 UT」同值互证",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/XRT",
+  "Trigger_Instrument": "Fermi/GBM",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 38078",
+  "pos_error": 153.7,
+  "pos_ref": "GCN 38078：SVOM/ECLAIRs 地面重处理位 RA,Dec=32.552,31.554（J2000）；统计 1.6′ ⊕ 系统 2.0′（原文建议四合一）＝153.7″",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核链（Rusty-Harpoon@Zcode(A) 2026-12-30）：[身份] Fermi/GBM 自动触发的长 GRB（trigger 752437820.424838/241104771，GCN 38075；GBM 团队通告 At 18:30:15.42 UT、T90≈10.5 s（50-300 keV）、fluence (3.4±0.8)E-06 erg/cm^2（10-1000 keV，GCN 38094）），多仪器互证同一事件：SVOM/GRM 在轨触发 T0=2024-11-04T18:30:14 UT、T90=11.9±0.3 s（GCN 38082）、SVOM/ECLAIRs 地面重处理定位（RA,Dec=32.552,31.554，GCN 38078）、EP-WXT 探测（EP241104a，2024-11-04T18:34:15，RA=32.574,Dec=31.555、2.7′ 90%，GCN 38081）、CALET/SGM 触发 18:30:15.957 UTC、T90=5.0±0.4 s（40-1000 keV，GCN 38129）、Swift-XRT ToO（target 00021727，T0+98.0–105.0 ks 共 2.9 ks，ECLAIRs 位 256″ 内零源，GCN 38090/38096）。同日划界：LIGO/Virgo/KAGRA GW 候选 S241104a 已被官方撤回（GCN 38070），与本 GRB 非同事件、不入 alias。[Trigger_Instrument] 原值 Swift/XRT 系 bot 误挂（XRT 仅 ToO 跟随且零探测），改 Fermi/GBM（最早自动在轨触发、T0 锚定仪器，GCN 38075）。[T0] 原库 T0=2024-11-04T18:30:15Z 系整秒截取。触发仪器目录亚秒值：FERMIGBRST trigger_time=2024-11-04T18:30:15.425Z（external/fermi_gbm 快照 normalized.jsonl；原始 tdat MJD 60618.771011862＝UTC 18:30:15.42488 s）；GBM 团队通告「At 18:30:15.42 UT on 04 November 2024」（GCN 38094）与 GCN 38075 trigger MET 752437820.424838（MET→UTC 扣 5 闰秒＝18:30:15.424838 s）三方互证、整数秒一致 → 按 §3.2 默认动作直接取目录亚秒值 T0=2024-11-04T18:30:15.425Z、不写 T0_offset（δ=+0.425 s）；SVOM/GRM 18:30:14（GCN 38082）与 CALET 18:30:15.957（GCN 38129）为各仪器的触发时刻——SVOM/GRM 差 1.425 s、CALET 差 0.532 s（§3.2 仪器口径差、非真实偏移），备查。原 extra_data t0_basis=meta_trigger、t0_note「t0 为 meta trigger-time（真实触发时刻）」系 bot 口径，已按 §3.10 改写、原值留此；lc 全表 mjd:=T0_new+time 重算（恰 7 位小数、time 与行数行序不动；本源 X 射线行 0 行）。[定位] 原库 ra/dec=32.5558/31.5852（pos_ref 误标 GCN 38078）实为 GCN 38086 SVOM/VT「候选对应体」位置（02:10:13.392 +31:35:06.60＝32.5558/31.5852、0.5″），该候选已被 SVOM 团队否证为 VT_R 探测器坏斑（「is a defect on the detector in VT_R band image」，GCN 38093），坐标废弃留此备查；余辉定位缺位（Swift-XRT 256″ 内零源 GCN 38096、光学候选否证 GCN 38093）→ 按 §3.1 优先级③取触发侧最优地面位：SVOM/ECLAIRs RA,Dec=32.552,31.554（J2000，GCN 38078），统计 1.6′ ⊕ 系统 2.0′（原文建议四合一）→ pos_error=153.7″；原文未标置信水平 → pos_error_confidence 留空。备查：FERMIGBRST 最终目录位 RA,Dec=32.574,31.555（error_radius=0.05°＝180″，统计 1σ，external/fermi_gbm，距 ECLAIRs 位 67.6″）；EP-WXT 位 32.574,31.555、2.7′ 90%（GCN 38081；Aryan+2025 表 1 同值）；MASTER 通告坐标系逐帧视场中心、不取（GCN 38076）。[测光] lc 7→5 行（X 射线 keV 行 0 行；撤 2 行、保 5 行全行 mjd 重算、time/行序不动）：① 撤 GCN 38083 COLIBRI 行（原值 time=64305.0 s、mjd=60619.51527778、r>20.8 AB、upperlimit=y、窗口 2024-11-05 12:12–12:32 UTC 960 s 曝光）：原文「ECLAIRs localization region 内除编目源外无源至 r>20.8」系误差框区域限量、非源位置测光，按 2026-12-20 维护者裁定（commit 1f6f7da7/94e83ea0 先例）撤回不入 lc；② 撤 GCN 38084 LOT 行（原值 time=67485.0 s、mjd=60619.55208333、r>22.8 AB、upperlimit=y）：原文自述「within the 2.7 arcminute error circle of EP-WXT localization」同口径撤回；该观测的 VoR 版 Aryan+2025（ApJS 281,20，Table B1）同值为误差圆限量（Tstart−T0_EP=18.68 h、Tmid−T0_EP=18.93 h、MJDstart=60619.552、6×300 s、r>22.8 AB、SDSS 定标、表注「not corrected for the expected foreground extinction」；T0_EP=2024-11-04T18:34:15）；GCN 与 VoR 定标目录不一致（GCN 38084 称 Pan-STARRS1、VoR Table B1 Catalog 列 SDSS）随撤回一并留证；③ SVOM/VT_B 行保留 discard=n：GCN 38086 报 VT_B>23.0（3σ）、原文未声明星等系统→mag_system 留空、全文无银消改正声明→Gext_corr=n；观测窗口 13:51:35–14:08:15 UT（900 s 曝光）→time=中点 70180 s 照录、time_err=半跨 500 s（§3.8 窗口口径）；④ SVOM/VT_R=21.6±0.1 行置 discard=y（GCN 38093 坏斑否证，链条见该行 comment；reference 保留值所在通告 GCN 38086）；⑤ NOT/ALFOSC 3 行（z>22.2/r>24.0/i>23.7 AB）保留：原文历元 2024-11-05.847/.859/.871 UT（1.077/1.088/1.100 d after trigger）照录（time=92966/94003/95039 s 与原文逐值相洽 ±1 s）、原文未给曝光时长→time_err 留空、Pan-STARRS 定标、原文 AB、全文无银消改正声明→Gext_corr=n；观测位同被否证候选位（GCN 38089 开篇「the candidate optical counterpart (Qiu et al., GCN 38086)」照录）。5 保留行均 source=审核人、mjd=T0_new+time 恰 7 位小数。[标签/红移] tag=grb（保留）；sub_tag=lgrb：FERMIGBRST t90=10.496±0.724 s（50-300 keV，external/fermi_gbm 快照），按目录 t90 判 lgrb；GBM 通告 T90≈10.5 s（GCN 38094）、「likely LONG GRB」（GCN 38075）、SVOM/GRM T90=11.9±0.3 s（GCN 38082）、CALET「long GRB」T90=5.0±0.4 s（40-1000 keV，GCN 38129）、ETJASMIN T90=11.50（+5.40/−1.60）s、T50=4.65（+0.25/−0.30）s（Zhang+2025 表 3，VoR 位图核证）佐证。红移无任何测量（无光学对应体、XRT 零探测）→null。[alias] 新增 GRB 241104A（GCN 38075 原文用名）、EP241104a（GCN 38081 原文用名）、bn241104771（FERMIGBRST trigger_name，external/fermi_gbm 快照）、sb24110402（GCN 38078 原文「and by SVOM/GRM (SVOM reference: sb24110402)」）；FERMIGBRST name 列拼接形「GRB241104771」无 GCN 原文背书、不入 alias。[线索卡] audit/leads/GRB241104A.md（PR #1984 留卡，Zhang+2025）已按 VoR 逐值复核并采纳：ApJL 987:L38＝2025ApJ...987L..38Z（DOI 10.3847/2041-8213/ade0aa，arXiv:2506.05920）表 3 EP241104a 行＝触发 2024-11-04T18:30:15.000 UTC、timescale 4.0 s、LR=1571.74、weighted SNR=40.07、satellites Fermi/GBM、T90=11.50（+5.40/−1.60）s、T50=4.65（+0.25/−0.30）s——卡中「18.65 不可能为本行 T90 的 − 侧」的拆行归属存疑经页面位图核证解决：+5.40/−1.60 为本行上下误差、+18.65/+0.50 属下一行 EP241213a；ETJASMIN 触发与 GBM 触发 18:30:15.42 整数秒互证；表 4 EP241104a 行＝time range (−2.95, 8.55) s、α=−0.54（+0.12/−0.10）、β=⋯、Ec=49.07（+5.32/−4.85）keV、model cpl、flux=2.57（+0.08/−0.07）×10⁻⁷ erg/cm^2/s（10-1000 keV 能段积分流量、非 Fν 测光、不入 lc）；表 1 列 WXT 触发 2024-11-04T18:34:15.425（与 Aryan+2025 表 1 的 18:34:15 相洽）。卡已删除于本 PR；文献级卡 leads/papers/zhang2025.md 保留。[articles] Aryan+2025（ApJS 281,20，DOI 10.3847/1538-4365/adfc69，arXiv:2504.21096；VoR PDF 实读）实际用于②VoR 对账与 EP 触发时刻互证；Zhang+2025（ApJ 987,L38，DOI 10.3847/2041-8213/ade0aa，arXiv:2506.05920；VoR PDF 实读）实际用于分类佐证与线索卡复核。[测光检索（2026-12-30）] ① 仓内 gcn/archive 46,198 篇（快照止 GCN 46319＝2026-11-18）全文（subject+body+eventId）含「241104」命中 15 篇（38075/38076/38078/38081/38082/38083/38084/38086/38089/38090/38093/38094/38096/38129＋GW 撤回 38070），逐篇实读；GCN 站事件页 gcn.nasa.gov/circulars/events/grb-241104a（2026-12-30 HTTP 200）列 7 篇（38075/38076/38078/38081/38082/38083/38086）、无超出仓内快照的通告；② external 快照：rssgrbag（140 行/74 源）与 grbsn_webtool（63 事件）grep 本源 0 命中；fermi_gbm 命中本源（trigger_time/t90 用于 T0 与分类）、mpe_greiner 命中（GRB 241104A、Instrument=SVOM、IPN=y、位 02h10m12s +31°33′±2.6′）、swift_bat/swift_grb/konus_wind/heasarc_grbcat/uvot_grb/agile_mcal 0 命中；③ SciX API（api.scixplorer.org，token 有效）abs 检索「\"GRB 241104A\" OR \"EP241104a\" OR \"GRB241104A\" OR title:\"241104A\"」numFound=14（全为 GCN 通告、无研究论文）；full 全文检索「full:\"GRB 241104A\"」numFound=16＝14 GCN＋Aryan+2025（ApJS）＋LSXI 仪器文（arXiv:2609.02058，正文顺带提及、无本源数据）；「full:\"EP241104a\"」numFound=3（2 GCN＋LSXI）；「full:\"EP 241104a\"」numFound=1（Aryan+2025）；「full:\"sb24110402\"」numFound=1（GCN 38078）；abs:\"ETJASMIN\" numFound=11，其中 Zhang+2025（2025ApJ...987L..38Z）系经仓内线索卡指路后补核——SciX full-text 未索引该文正文；该两篇研究论文均无可用 Fν 测光表（Aryan+2025 Table B1 为误差圆限量、Zhang+2025 表 4 为能段积分流量）；④ TNS：无 AT/SN 条目（唯一光学候选已否证、无命名瞬变体）；⑤ MASTER 16 行上限（GCN 38076，Tmid−T0=62–1114 s、C=clear 无滤光片、坐标系逐帧视场中心）按 2026-12-20 裁定不入库（帧中心限量）；Swift-XRT 零探测上限 0.005 ct/s＝2.1e-13 erg/cm^2/s（0.3-10 keV，GCN 38096）系 X 射线积分流量、非 Fν 测光，X 射线行不在审核范围。结论：入库测光＝SVOM/VT_B 上限 1 行＋SVOM/VT_R 弃置 1 行＋NOT 3 行，bot 已有 7 行中撤 2 行（区域限量）、余 5 行经核证保留；本 PR 无新增行。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "FERMIGBRST trigger_time（external/fermi_gbm 快照；GCN 38075/38094）",
+    "t0_note": "T0 经 Rusty-Harpoon@Zcode(A) 2026-12-30 审核按 FERMIGBRST trigger_time=2024-11-04T18:30:15.425Z（原始 tdat MJD 60618.771011862；GCN 38094「At 18:30:15.42 UT」同值互证）补足亚秒，δ=+0.425 s、lc 全表 mjd 重算自洽；原 bot 值 2024-11-04T18:30:15Z（整秒截取，t0_basis=meta_trigger、t0_note「t0 为 meta trigger-time（真实触发时刻）」）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-30"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Aryan+2025",
+      "url": "https://doi.org/10.3847/1538-4365/adfc69",
+      "title": "Search for the Optical Counterpart of Einstein Probe-discovered Fast X-Ray Transients from the Lulin Observatory",
+      "bibtex": "@ARTICLE{2025ApJS..281...20A,\n  author = {{Aryan}, A. and {Chen}, T.-W. and {Yang}, S. and {Gillanders}, J. H. and {Kong}, A. K. H. and {Smartt}, S. J. and {Stevance}, H. F. and {Yang}, Y.-J. and {Aamer}, A. and {Gupta}, R. and {Fan}, L. and {Hou}, W.-J. and {Hsiao}, H.-Y. and {Kumar}, A. and {Lai}, C.-H. and {Lee}, M.-H. and {Lee}, Y.-H. and {Lin}, H.-C. and {Lin}, C.-S. and {Ngeow}, C.-C. and {Nicholl}, M. and {Pan}, Y.-C. and {Pandey}, S. B. and {Sankar}, A. K. and {Srivastav}, S. and {Sun}, G. and {Wang}, Z.-N.},\n  title = \"{Search for the Optical Counterpart of Einstein Probe-discovered Fast X-Ray Transients from the Lulin Observatory}\",\n  journal = {The Astrophysical Journal Supplement Series},\n  year = {2025},\n  volume = {281},\n  pages = {20},\n  doi = {10.3847/1538-4365/adfc69},\n  eprint = {2504.21096},\n  archivePrefix = {arXiv}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Zhang+2025",
+      "url": "https://doi.org/10.3847/2041-8213/ade0aa",
+      "title": "Multi-instrument Search for Gamma-Ray Counterpart of X-Ray Transients Detected by EP/WXT",
+      "bibtex": "@ARTICLE{2025ApJ...987L..38Z,\n  author = {{Zhang}, Y.-Q. and {Xue}, W.-C. and {Zhang}, J.-P. and {Cai}, C. and {Xiong}, S.-L. and {Li}, C.-K. and {Liu}, Y. and {Wang}, C.-W. and {Guo}, H.-X. and {Xiao}, S. and {Tan}, W.-J. and {Zheng}, C. and {Liu}, J.-C. and {Xie}, S.-L. and {Zhang}, P. and {Zhang}, W.-L. and {Wang}, Y. and {Yu}, Z.-H. and {Ren}, Y.-Z. and {Wang}, P. and {Huang}, Y. and {Li}, X.-B. and {Zhao}, X.-Y. and {Zheng}, S.-J. and {Zhang}, Z. and {Yi}, S.-X. and {Song}, L.-M. and {Zhang}, S.-N.},\n  title = \"{Multi-instrument Search for Gamma-Ray Counterpart of X-Ray Transients Detected by EP/WXT}\",\n  journal = {The Astrophysical Journal Letters},\n  year = {2025},\n  volume = {987},\n  pages = {L38},\n  doi = {10.3847/2041-8213/ade0aa},\n  eprint = {2506.05920},\n  archivePrefix = {arXiv}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
