@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB110928A",
-  "alias": [],
-  "ra": 257.745,
-  "dec": 36.547,
-  "T0": "2011-09-28T01:51:31Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 110928A",
+    "BAT 504215"
+  ],
+  "ra": 257.73255,
+  "dec": 36.53592,
+  "T0": "2011-09-28T01:51:31.789800Z",
+  "T0_ref": "external/swift_bat 目录 trigger_time=2011-09-28T01:51:31.789800Z（Swift/BAT trigger 504215；GCN 12394 通告 01:51:31 UT 整秒一致）；external/swift_grb 同值互证；RAPTOR GCN 12407 原文 01:51:33.0 UT−1.22 s=01:51:31.78 独立互证；亚秒按触发仪器目录值直接改进 T0（§3.2，维护者 d8da5ea6 口径），不写 T0_offset",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +15,23 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 2.2,
-  "pos_ref": "GCN 12402",
+  "pos_error": 2.1,
+  "pos_ref": "external/swift_xrt_live（UKSSDC Swift-XRT live catalogue，快照 2026-07-21）Err90=2.1″（radius, 90% containment）；同源 GCN 12402 enhanced 位 2.2″ 同址备查",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-28，Rusty-Harpoon@Zcode(A)，PR #2448。定位：原 ra=257.745, dec=36.547 为 Swift/BAT 地面位（GCN 12399，2.3′ 90%），而原 pos_error=2.2″ 系 XRT enhanced 口径（GCN 12402），坐标与误差原不匹配；本源无光学对应体发现（全部光学/NIR 观测均为上限），无①级文献坐标，故按 §3.1 优先级②改用 UKSSDC Swift-XRT live catalogue（external/swift_xrt_live 快照 2026-07-21）最终 enhanced 位 ra=257.73255, dec=36.53592、Err90=2.1″（pos_error_confidence=90）；备查：GCN 12402 enhanced 位 257.73295,+36.53571（2.2″, radius 90% confidence，1477 s PC 数据）；GCN 12398 初报 257.73360,36.53636（4.3″, 90%）；BAT onboard 257.755,+36.570（3′, GCN 12394）。T0：旧值 2011-09-28T01:51:31Z（整秒）→新值 2011-09-28T01:51:31.789800Z（external/swift_bat 目录 trigger_time，external/swift_grb 同值互证；GCN 12394 通告 01:51:31 UT 整秒一致；RAPTOR GCN 12407 原文 01:51:33.0 UT−1.22 s=01:51:31.78 独立互证），δ=+0.7898 s；亚秒按触发仪器目录值直接改进 T0（§3.2，维护者 d8da5ea6 口径），不写 T0_offset；同日 swift_bat 目录仅本源一例触发；GBM 同日另事件 bn110928180（04:19:51.410，坐标 153.4,+34.29）与本源无关，bot ETL 时标家族逐项排查通过；T0_offset 无 >1 s 证据。sub_tag=lgrb：GCN 12399 原文 T90(15-350 keV)=26.7±4.8 s；external/swift_bat 目录 t90=20.88±4.53 s（15-350 keV）；external/swift_grb 目录 t90=26.76 s（15-150 keV），按通告/目录 t90 判 lgrb。红移：无任何测量（无研究文献、GCN 均未测）→null。alias：GRB 110928A（GCN 12394 subject 原文用名）；BAT 504215（external/swift_bat name_alt 官方目录名）。host_galaxy：P60 GCN 12401 提及 XRT 误差圆北缘 SDSS 延展源 1-2 个，原文明言当前 X 射线定位过大无法成协，候选宿主按 §3.10 不建立。lc 逐行核对（35 行，其中 band=10keV 的 X 射线行 13 行按 §3.3/§3.8 与维护者不变量处理：BA 行 time 本以 BAT 触发为历元，走「保 time、重算 mjd」分支，只动 mjd 一列，time/flux/band/comment/source 恒未动、source 恒空、行数行序不变）：RAPTOR 5 行按 GCN 12407 表列曝光起点+半曝改 time 并补 time_err；UVOT 8 行按 GCN 12406 T_start/T_stop 窗口中点改 time 并补 time_err（半窗宽），补 mag_system=Vega（原文 using the UVOT photometric system（Poole+2008）=Vega）、telescope 归一 Swift；PAIRITEL 3 行 time=0.36 hr=1296 s、补 time_err=342 s（exp 0.19 hr/2）；P60 3 行 time=8368.2 s（原文只给起点 04:11 UT 分精度）、补 time_err=30 s；GORT 2 行/DAO 1 行按原文 mean time 改 time 并补 time_err=总曝/2；全表 mjd := 新 T0+time 重算（恰 7 位小数；旧 mjd 系 bot 按 T0_old+time 生成，整体平移 δ=+0.7898 s）。Gext_corr：22 行光学/IR 逐行复核——GCN 12406 明文未改正（E(B-V)=0.03）、GCN 12400 明文未改正，RAPTOR（GCN 12407）/P60（GCN 12401）/Skynet（GCN 12408/12409）逐篇全文检索均无银消改正声明→均 n，无 y 行；13 行 X 射线行既有 n 保持原样。未入库限量（2026-12-20 裁定口径，本源撤回 0 行、维持不入库）：ROTSE GCN 12395 两行 16.1/17.5 mag 为 BAT 3σ 误差圆区域限量（宽视场误差框扫描/指向中心限量）不入 lc；GCN 12396 PAIRITEL 初报无数值限量；GCN 12397 UVOT FC 初报 list of sources complete to about 18 mag 为典型深度限量不入库（FC 单曝真实限量以 GCN 12406 white_FC>20.2 为准已入库）。检索留证（2026-12-28）：仓内 gcn/archive 全文检索 110928 命中 15 个文件，其中本源 GCN 14 篇（12394-12409 连号缺 12403/12405，逐篇读文）＋1 篇误命中（3064.json，GRB 050219b，110928 系 createdOn 毫秒时间戳 1109284048000）；external/rssgrbag 0、external/grbsn_webtool 无该事件、external/uvot_grb 目录覆盖 2005-01-17 至 2010-12-25 不含本源；SciX（api.scixplorer.org）abs:(GRB 110928A) numFound=15＝14 篇 GCN Circular＋1 篇 GCN Report 347（Swift 汇总报告），研究论文 0 篇；abs:(504215) numFound=1（题录无关论文 2022IJERP..1915039H，复查阶段 legacy ADS 重跑留证存 downloads/scix_110928A_b.json）；TNS 不适用（Swift GRB 无 AT/SN 编号）。结论：无已发表研究文章、无光学对应体、无红移，articles[] 留空（GCN 0 条）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
