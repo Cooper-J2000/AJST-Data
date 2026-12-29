@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB150811A",
-  "alias": [],
-  "ra": 291.347,
-  "dec": -15.434,
-  "T0": "2015-08-11T04:06:09Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 150811A",
+    "BAT 651882"
+  ],
+  "ra": 291.33908,
+  "dec": -15.42521,
+  "T0": "2015-08-11T04:06:09.022920Z",
+  "T0_ref": "Swift/BAT trigger 651882（GCN 18119：04:06:09 UT 整秒）；亚秒按 §3.2 默认动作取触发仪器官方目录 external/swift_bat trigger_time=2015-08-11T04:06:09.022920Z 直接改进 T0（不写 T0_offset）；external/swiftgrbba 快照 04:06:09.000Z 整秒互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +15,52 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 2.5,
-  "pos_ref": "GCN 18124",
+  "pos_error": 2.2,
+  "pos_ref": "external/swift_xrt_live 快照（UKSSDC Swift-XRT GRB positions catalogue，GRB 150811A 行 Err90=2.2″ 90%；GCN 18124 增强位备查）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-25，Rusty-Harpoon@Zcode(A)，PR #2277。定位：原值 ra=291.347, dec=-15.434 系 GCN 18129 Swift-BAT 地面位（1.9′ 90%），pos_ref 误挂 GCN 18124（坐标与引用不一致）；现按 §3.1 优先级②取 Swift-XRT 增强位（external/swift_xrt_live 快照 GRB 150811A 行：RA=291.33908, Dec=-15.42521，Err90=2.2″，目录明示 90% 包含半径，快照晚于 GCN 18124 故按 §4 以晚出目录为准，pos_error_confidence=90 照录目录口径）；备查：GCN 18124 增强位 291.33914,-15.42545（2.5″ 90%）；NASA Swift grb_table XRT 位 291.3391667,-15.4251667（1.5″ 90%）；GCN 18129 BAT 地面位 291.347,-15.434（1.9′ 90%，旧值）；GCN 18119 BAT onboard 位 291.371,-15.438（3′ 90%）；GCN 18134 VLA 射电对应体位 291.3391333,-15.4252778（±0.01″，GCN 级来源非已发表文献，是否升级为 info 定位见 PR 待决①）；GCN 18120/18121/18122 光学位 19:25:21.40, -15:25:30.2～31.1（18120 RATIR ±0.5″、18121 KAIT 原文未标误差、18122 UVOT 0.6″ 90%）均同址。T0：2015-08-11T04:06:09Z（旧整秒值）为本源 Swift/BAT 触发时刻（trigger 651882，GCN 18119），非同日另一事件触发（同日 GRB 150811B 为 Fermi GBM 20:22:13.749 UT 独立事件，bot ETL 时标家族逐项排查通过）；亚秒按 §3.2 默认动作直接取触发仪器官方目录 external/swift_bat trigger_time=2015-08-11T04:06:09.022920Z 改进 T0（δ=+0.02292 s；external/swiftgrbba 快照 04:06:09.000Z 整秒互证），不写 T0_offset；全表 75 行 time 与其余列不动、mjd:=新 T0+time 重算为恰 7 位小数（43 行 10keV X 射线行同样只动 mjd、source 恒空，行数行序不变；行级整体平移 δ）。T0_offset 无 >1 s 证据。红移：无（GCN 18119-18141 通告链与 Swift 官方 grb_table 均无红移报告，Becerra+2023 样本表亦无，保持 null）。分类：sub_tag=lgrb 按目录 t90 判——t90=34.00±6.25 s（GCN 18129 Swift-BAT refined，15-350 keV）；external/swift_bat 目录 t90=31.52±7.32 s（15-350 keV），Becerra+2023 样本表同值。alias：GRB 150811A（<GCN 18119> 原文用名）；BAT 651882（external/swift_bat name_alt 官方目录名）。测光检索（2026-12-25）：仓内 gcn/archive 46198 篇全文检索命中 20 篇（本源相关 GCN 18119-18141 共 16 篇、同日 150811B 3 篇、1 篇 GECAM 通告系 URL 子串误命中），18119/18120/18121/18122/18123/18124/18125/18127/18128/18129/18131/18132/18134/18135/18140/18141 已逐篇核对；external/rssgrbag、external/grbsn_webtool 无记录；SciX（scixplorer.org API）检索 'GRB 150811A'/'150811A' 命中 16 条全为 GCN 通告、无同行评审论文，'GRB 150811'/'651882' 无相关命中；多目标样本文献 Becerra+2023（MNRAS 525, 3262，VoR DOI 10.1093/mnras/stad2513）含本源参数表（trigger/E(B-V)/t90）与图示 T+1000 s 星等（图值不入库），无本源测光表；Swift 官方 grb_table 无新增测光 → 补 1 行（GCN 18134 VLA 21.8GHz）。X 射线行 43 行（band=10keV，UKSSDC Burst Analyser）未审不改，仅随 T0 平移重算 mjd、source 恒空。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20077530",
+      "title": "An online repository of Swift/XRT light curves of gamma-ray bursts",
+      "bibtex": "@ARTICLE{2007A&A...469..379E,\n       author = {{Evans}, P.~A. and {Beardmore}, A.~P. and {Page}, K.~L. and {Tyler}, L.~G. and {Osborne}, J.~P. and {Goad}, M.~R. and {O'Brien}, P.~T. and {Vetere}, L. and {Racusin}, J. and {Morris}, D. and {Burrows}, D.~N. and {Capalbi}, M. and {Perri}, M. and {Gehrels}, N. and {Romano}, P.},\n        title = \"{An online repository of Swift/XRT light curves of {\\ensuremath{\\gamma}}-ray bursts}\",\n      journal = {\\aap},\n     keywords = {gamma rays: bursts, gamma rays: observations, methods: data analysis, catalogs, Astrophysics},\n         year = 2007,\n        month = jul,\n       volume = {469},\n       number = {1},\n        pages = {379-385},\n          doi = {10.1051/0004-6361:20077530},\narchivePrefix = {arXiv},\n       eprint = {0704.0128},\n primaryClass = {astro-ph},\n       adsurl = {https://scixplorer.org/abs/2007A&A...469..379E},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "bibtex": "@ARTICLE{2009MNRAS.397.1177E,\n       author = {{Evans}, P.~A. and {Beardmore}, A.~P. and {Page}, K.~L. and {Osborne}, J.~P. and {O'Brien}, P.~T. and {Willingale}, R. and {Starling}, R.~L.~C. and {Burrows}, D.~N. and {Godet}, O. and {Vetere}, L. and {Racusin}, J. and {Goad}, M.~R. and {Wiersema}, K. and {Angelini}, L. and {Capalbi}, M. and {Chincarini}, G. and {Gehrels}, N. and {Kennea}, J.~A. and {Margutti}, R. and {Morris}, D.~C. and {Mountford}, C.~J. and {Pagani}, C. and {Perri}, M. and {Romano}, P. and {Tanvir}, N.},\n        title = \"{Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs}\",\n      journal = {\\mnras},\n     keywords = {methods: data analysis, catalogues, gamma-rays: bursts, Astrophysics},\n         year = 2009,\n        month = aug,\n       volume = {397},\n       number = {3},\n        pages = {1177-1201},\n          doi = {10.1111/j.1365-2966.2009.14913.x},\narchivePrefix = {arXiv},\n       eprint = {0812.3662},\n primaryClass = {astro-ph},\n       adsurl = {https://scixplorer.org/abs/2009MNRAS.397.1177E},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Goad+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20078436",
+      "title": "Accurate early positions for Swift GRBs: enhancing X-ray positions with UVOT astrometry",
+      "bibtex": "@ARTICLE{2007A&A...476.1401G,\n       author = {{Goad}, M.~R. and {Tyler}, L.~G. and {Beardmore}, A.~P. and {Evans}, P.~A. and {Rosen}, S.~R. and {Osborne}, J.~P. and {Starling}, R.~L.~C. and {Marshall}, F.~E. and {Yershov}, V. and {Burrows}, D.~N. and {Gehrels}, N. and {Roming}, P.~W.~A. and {Moretti}, A. and {Capalbi}, M. and {Hill}, J.~E. and {Kennea}, J. and {Koch}, S. and {vanden Berk}, D.},\n        title = \"{Accurate early positions for Swift GRBs: enhancing X-ray positions with UVOT astrometry}\",\n      journal = {\\aap},\n     keywords = {gamma ray: bursts, astrometry, Astrophysics},\n         year = 2007,\n        month = dec,\n       volume = {476},\n       number = {3},\n        pages = {1401-1409},\n          doi = {10.1051/0004-6361:20078436},\narchivePrefix = {arXiv},\n       eprint = {0708.0986},\n primaryClass = {astro-ph},\n       adsurl = {https://scixplorer.org/abs/2007A&A...476.1401G},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Becerra+2023",
+      "url": "https://doi.org/10.1093/mnras/stad2513",
+      "title": "Understanding the nature of the optical emission in gamma-ray bursts: analysis from TAROT, COATLI, and RATIR observations",
+      "bibtex": "@ARTICLE{2023MNRAS.525.3262B,\n       author = {{Becerra}, R.~L. and {Klotz}, A. and {Atteia}, J.~L. and {Guetta}, D. and {Watson}, A.~M. and {De Colle}, F. and {Angulo-Valdez}, C. and {Butler}, N.~R. and {Dichiara}, S. and {Fraija}, N. and {Garcia-Cifuentes}, K. and {Kutyrev}, A.~S. and {Lee}, W.~H. and {Pereyra}, M. and {Troja}, E.},\n        title = \"{Understanding the nature of the optical emission in gamma-ray bursts: analysis from TAROT, COATLI, and RATIR observations}\",\n      journal = {\\mnras},\n     keywords = {(stars:) gamma-ray burst: individual: GRB 180706A, (stars:) gamma-ray burst: individual: GRB 180812A, (stars:) gamma-ray bursts: general, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2023,\n        month = nov,\n       volume = {525},\n       number = {3},\n        pages = {3262-3273},\n          doi = {10.1093/mnras/stad2513},\narchivePrefix = {arXiv},\n       eprint = {2308.07882},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2023MNRAS.525.3262B},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
