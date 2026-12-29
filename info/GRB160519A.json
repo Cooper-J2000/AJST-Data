@@ -1,28 +1,43 @@
 {
   "transient_id": "GRB160519A",
-  "alias": [],
+  "alias": [
+    "GRB 160519A",
+    "BAT 686818",
+    "GRB160519012",
+    "GRB 160519.012",
+    "bn160519012"
+  ],
   "ra": 71.122,
   "dec": 31.246,
-  "T0": "2016-05-19T00:00:00Z",
-  "T0_ref": null,
+  "T0": "2016-05-19T00:17:33.535660Z",
+  "T0_ref": "external/swift_bat 快照 summary_general.txt Trig_time_UTC=2016-05-19T00:17:33.535660（BAT 触发 686818；该表 MET 列 485309869.824 直译为 2016-05-19T00:17:49.82Z，与 UTC 列差 16.29 s，Swift 机器时缓漂，同款先例 GRB151031A，按 UTC 列为准）；GCN 19436 原文『At 00:17:33 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 160519A (trigger=686818)』整秒一致；Fermi/GBM 同时触发：GCN 19439 原文『At 2016-05-19 00:17:33.55 UT』＝external/fermi_gbm 快照 FERMIGBRST trigger_time=2016-05-19T00:17:33.550Z（trigger 485309857/160519012），与 BAT 目录亚秒值差 14.34 ms（<60 ms、整数秒一致），按 §3.2/§3.8 有 Swift 取 Swift，取触发仪器 Swift/BAT 目录亚秒值",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 132.0,
-  "pos_ref": "GCN 19441",
+  "pos_ref": "GCN 19441（Swift-BAT refined analysis，原文『The BAT ground-calculated position is RA, Dec = 71.122, 31.246 deg』『with an uncertainty of 2.2 arcmin, (radius, sys+stat, 90% containment)』＝132″）；external/swift_bat 快照同表 RA_ground=71.12178、DEC_ground=31.24514、Image_position_err=2.200609 arcmin 为同一 BAT 地面精化位的目录终值（2026-07-21 快照），更精小数备查未采用（与 GCN 值仅舍入差，保持 GCN 原值最小改动）；更高优先级定位不存在：Swift 因日照约束至 2016-07-22 未 slew（GCN 19436 原文『Swift did not slew due to Sun constraint』），目录 XRT_detection=No、external/swift_xrt_live 快照无该源条目、gcn/archive 全文检索无 XRT/UVOT 定位通告、SciX 文献检索无光学/NIR 对应体位",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "身份：GRB 160519A＝Swift/BAT trigger 686818（GCN 19436，00:17:33 UT，板上位 RA,Dec=71.113,+31.197、3′ 90% 含系统误差）＝Fermi/GBM trigger 485309857/160519012（GCN 19439，00:17:33.55 UT，GBM 地面定位与 Swift 一致）；AMI-LA 机器人跟踪以 Swift alert 触发（GCN 19533 原文『robotically triggered on the Swift alert for GRB 160519A』）；external/mpe_greiner 快照同源（obs_date 2016-05-19、Instrument Swift、3′ 级误差、IPN:y，IPN 通告不在 GCN 命中 4 篇内、无原始三角测量数据未采）。Trigger_Instrument 由 bot 的 Fermi/GBM 改判 Swift/BAT：BAT 板上触发 00:17:33.535660 早于 GBM 00:17:33.550 达 14.34 ms（同秒内），本源定位/跟踪/目录身份均系于 Swift（GCN 19436/19441、external/swift_bat name_alt=GRB 160519A），先例 GRB151122A 同款处置。T0：bot 原值 2016-05-19T00:00:00Z 为日期占位 meta trigger（原 extra_data.t0_basis=meta_trigger、t0_note=『t0 为 meta trigger-time（真实触发时刻）』，本次按 §3.10 改写并留档于此），非触发时刻 → 改 T0=2016-05-19T00:17:33.535660Z（依据见 T0_ref）；δ=T0_new−T0_old=+1053.535660 s。lc 全表 5 行（全部 AMI-LA 15GHz 3σ 上限，无 band 含 keV 的 X 射线行）按原文分数日＋新 T0 全量重锚：mjd 改为原文分数日照录（bot 原值由占位 T0 换算，其中 May 22.61/May 29.49 两行另有 −24/+24 s 算术偏差，一并修正）、time=(日序+分数)×86400−1053.53566 s、time_err=432 s=0.005 d 舍入半步，逐行算式与原值见 lc 行 comment。定位：ra/dec=71.122/+31.246、pos_error=132″ 保持 GCN 19441 BAT 地面精化位不变，仅补 pos_error_confidence=90（原文口径），详见 pos_ref。红移：无（GCN 4 篇与 external/swift_bat GRBlist_redshift_BAT.txt 均无值）。分类：tag=grb；sub_tag=lgrb 依据 t90=35.616±6.069 s（15-350 keV，external/swift_bat 目录快照；GCN 19441 原文『T90 (15-350 keV) is 35.57 +- 6.11 sec』）与 t90=98.56±1.14 s（50-300 keV，external/fermi_gbm 目录快照；GCN 19439 原文『a duration (T90) of about 97 s』），两目录均 >2 s、分类无冲突，按目录 t90 判 lgrb。alias 出处：『GRB 160519A』为 GCN 19436/19439/19441/19533 四篇通告标题原文用名；『BAT 686818』为 external/swift_bat name_alt（GCN 19436 原文 trigger=686818）；『GRB160519012』『GRB 160519.012』『bn160519012』为 FERMIGBRST 目录 name_alt（external/fermi_gbm，对应 GCN 19439 原文『trigger 485309857 / 160519012』）。检索留证（2026-12-29）：① 仓内 gcn/archive 全文（46,198 篇，编号 −4~46319）：grep『160519A』命中 4 篇（19436/19439/19441/19533）；grep『686818』命中 2 篇、『485309857』与『160519012』各命中 1 篇（19439）；『160519』命中 6 篇（另 24256 为 LIGO S190425z 跟踪表内星系名 SDSSJ160519.85+235455.0、3634 为 GRB050717 通告时间戳字段误配，均与本源无关）；4 篇全文逐字读取，3 篇身份/参数、1 篇 AMI 测光全部用讫。② GCN 站（gcn.nasa.gov/circulars/nnnn）：4 篇逐一打开均可达、subject 与仓内一致 → 无漏收通告。③ SciX API（api.scixplorer.org，2026-12-29）：q=「GRB 160519A OR GRB160519A」命中 4 篇＝同上 4 GCN；q=full:「160519A」命中 5 篇＝4 GCN＋Chang+2026（MNRAS 546, 2026MNRAS.546ag047C，arXiv:2601.04468，PDF 已下载并逐字检索：GRB 160519A 仅作其图 2 prompt 发射谱/光变示例，无余辉测光/定位/红移 → mention-only，不进 articles）；AMI-LA 项目检索「(AMI Large Array OR AMI-LA) AND gamma-ray burst AND 4pisky」命中 12 篇、「AMI GRB database」命中 12 篇，均为 GCN → 无注册刊载测光表。④ external 快照：swift_bat/fermi_gbm/mpe_greiner 各 1 行（身份与 T0 互证）；konus_wind/fermi_lat/batse/saxgrbmgrb/agile_mcal/heasarc_grbcat/swift_grb（覆盖止 2012）/swift_xrt_live/rssgrbag/grbsn_webtool 均 0 命中。⑤ TNS：本源为 Swift/GBM 命名 GRB、4 篇 GCN 均无光学对应体证认（无 AT 登记），按 §3.3 TNS 入口适用范围（AT/SN/CV 类）不适用。结论：无新增可入库测光；既有 5 行 AMI-LA 15GHz 3σ 上限重锚入库，补行数 0、改行 5。Gext_corr=n 依据：GCN 19533 全文无银消改正声明，射电波段物理上不适用。待决①：AMI-GRB 数据库（4pisky.org/ami-grb）或存逐次观测精确时刻，但该域名不在本审核网络白名单内未能核对——若维护者可取，可用精确观测时刻精化 5 行 time/time_err（现按 GCN 分数日面值＋0.01 d 舍入半步入库）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog_trigger_time",
+    "t0_note": "T0=external/swift_bat 目录 Trig_time_UTC=2016-05-19T00:17:33.535660（BAT 触发 686818，GCN 19436 整秒一致）；bot 原值 2016-05-19T00:00:00Z 为日期占位 meta trigger（原 t0_basis=meta_trigger、原 t0_note=『t0 为 meta trigger-time（真实触发时刻）』，改写留档见 info.comment）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
   },
   "articles": [],
   "host_galaxy": null
