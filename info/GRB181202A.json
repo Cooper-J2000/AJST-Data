@@ -1,29 +1,38 @@
 {
-  "transient_id": "GRB181202A",
-  "alias": [],
-  "ra": 280.7349,
-  "dec": 27.95973,
-  "T0": "2018-12-02T15:46:09Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
-  "redshift": null,
-  "tag": [],
-  "pos_error": 1.8,
-  "pos_ref": "GCN 23483",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
-  "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": {
-    "bot_created": true,
-    "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
-  },
-  "articles": [],
-  "host_galaxy": null
+ "transient_id": "GRB181202A",
+ "alias": [
+  "GRB 181202A",
+  "BAT 874334",
+  "GRB181202.28"
+ ],
+ "ra": 280.73491,
+ "dec": 27.95971,
+ "T0": "2018-12-02T06:36:24.513620Z",
+ "T0_ref": "Swift/BAT GRB Catalog（在线版，external/swift_bat，Lien et al. 2016 ApJ 829,7 基础上持续更新）trigger 874334 trigger_time=2018-12-02T06:36:24.513620Z；GCN 23482 ①级整秒 06:36:24 UT 一致，差 0.514 s 属亚秒直接照录目录值（§3.2/维护者裁定 2026-12-06 d8da5ea6）；旧值 2018-12-02T15:46:09Z 系 GCN 23490 MASTER-Kislovodsk 指向起点错锚留备查",
+ "T0_offset": null,
+ "T0_offset_ref": null,
+ "Trigger_Instrument": "Swift/BAT",
+ "redshift": null,
+ "tag": [
+  "grb"
+ ],
+ "pos_error": 0.47,
+ "pos_ref": "GCN 23498（Swift/UVOT 精化位 280.73491/+27.95971，0.47″ radius 90% confidence）；备查：旧值 ra=280.7349 dec=27.95973 pos_error=1.8″ 系 GCN 23482 UVOT FC 坐标与 GCN 23483 XRT enhanced 误差混装；GCN 23483 XRT enhanced 280.73491/+27.95964（1.8″, 90%）；swift_xrt_live 快照 2026-07-21 280.73501/27.95967（2.1″, 90%）；GCN 23482 UVOT FC 0.63″ 90%",
+ "redshift_type": null,
+ "redshift_ref": null,
+ "comment": "由 gcn_llm_extract 导入新建（bot，RATIR GCN23496 六行上限）\n【审核 2026-12-28 Rusty-Harpoon@Zcode(A)（claim PR #2423）】\nT0：旧 2018-12-02T15:46:09Z → 新 2018-12-02T06:36:24.513620Z（δ=−32984.486380 s）。旧值并非触发时刻，而是 GCN 23490 MASTER-Kislovodsk 的指向起点（原文「32902 sec after trigger time at 2018-12-02 15:46:09 UT」，其自用 trigger 纪元 15:46:09−32902 s=06:37:47≈XRT 起拍 06:37:49.8（GCN 23482），系 bot 错锚残留）；旧 extra_data t0_basis=meta_trigger、t0_note「t0 为 meta trigger-time（真实触发时刻）」失真已删（原值留此备查）。新值依据：触发仪器官方目录 external/swift_bat（The Swift/BAT GRB Catalog 在线版，Lien et al. 2016, ApJ 829, 7 基础上持续更新）trigger 874334 的 trigger_time=2018-12-02T06:36:24.513620Z；GCN 23482 ①级通告整秒 06:36:24 UT 与之整秒一致，差 0.514 s 属亚秒，按 §3.2/维护者裁定（2026-12-06 d8da5ea6）直接照录目录亚秒进 T0，不写 T0_offset。Trigger_Instrument 顺势精确为 Swift/BAT。同一性：GRB 181202A＝Swift/BAT trigger 874334，XRT/UVOT 同场源互证（GCN 23482/23483/23487/23498），同日无其他触发事件（gcn/archive 全库仅 7 篇通告且均属本源）。\n定位：旧 ra=280.7349, dec=27.95973, pos_error=1.8″（pos_ref GCN 23483）系 bot 混装——坐标取 GCN 23482 UVOT FC 位（280.73490/27.95973, 0.63″ 90%）而误差取 GCN 23483 XRT enhanced 的 1.8″，两处不同源 → 新 ra=280.73491, dec=27.95971, pos_error=0.47″、pos_error_confidence=90（GCN 23498 UVOT 精化位，原文「0.47 arc sec. (radius, 90% confidence)」，光学对应体位按 §3.1 惯例优于 XRT enhanced，先例 GRB180618A/GRB220403B）。备查：GCN 23483 XRT enhanced 280.73491/+27.95964（1.8″, 90%）；swift_xrt_live 快照 2026-07-21 行值 280.73501/27.95967（2.1″, 90%，live 目录较 23483 略更新）；GCN 23482 UVOT FC 280.73490/27.95973（0.63″, 90%）。各值相互差 ≤0.35″，无实质矛盾（均远小于各自 0.47–2.1″ 误差半径）。\nsub_tag=lgrb：t90=6.56±0.61 s（15–350 keV，Swift/BAT refined analysis GCN 23489）；external/swift_bat 目录 t90=6.56±0.6153373 s 同值互证；按目录 t90>2 s 判 lgrb（§3.9）。tag=grb。\nalias：「GRB 181202A」＝GCN 23482/23483/23487/23489/23490/23496/23498 七篇主题行原文用名（带空格形）；「BAT 874334」＝external/swift_bat name_alt（Swift/BAT 官方目录别名）；「GRB181202.28」＝GCN 23490 MASTER-Kislovodsk 原文用名「SWIFT GRB181202.28」（日期+日分数形，0.28 d≈06:43 UT 与触发 06:36:24 UT=0.2753 d 相符，按 §3.10 MASTER 用名豁免保留）。\n红移：无任何已发表测定（Swift/BAT GRBlist_redshift_BAT.txt 531 行无本源；SciX 全文检索无研究论文提及），redshift 保持 null。\n【测光与检索留证（2026-12-28）】lc 6→12 行：既有 RATIR 6 行（GCN23496，3σ 上限）时间锚修正——旧 time=37407 s 系 bot 锚 MASTER 指向时刻；GCN 23496 原文窗口 19.43–20.04 h post BAT trigger（≈2018/12 3.09–3.11，两处表述一致），取窗口中点 71046 s、半宽 1098 s，mag_system=AB、Gext_corr=n（原文「These magnitudes are in the AB system and are not corrected for Galactic extinction」），mjd:=T0+time 重算 7 位小数（旧 mjd=58455.09 仅 2 位）。新增 UVOT 6 行（GCN 23498 官方表）：v>18.7、b=19.57±0.18、u(fc)=17.67±0.07、uvw1>19.6、uvm2>22.2、uvw2>20.5，窗口 T_start–T_stop 取中点/半宽，mag_system=Vega 推定（UVOT photometric system，Breeveld et al. 2011），Gext_corr=n（原文 E(B-V)=0.14 未改正）；u(fc) 行同曝光的 GCN 23482 预报值 17.67±0.15 被精化值取代（§3.4，仅录一行）。本源 lc 无 X 射线行（band 含 keV 的 0 行），T0 改动不涉及 X 射线时间轴；Swift-XRT 测光（GCN 23487 等）不入库（X 射线暂不审核）。按 2026-12-20 维护者裁定（宽视场误差框扫描上限/指向中心极限/区域平均极限/典型深度上限不入 lc）撤回口径记录 2 条 MASTER 限量（均不入库）：GCN 23490 MASTER-Tunka 指向起点 2018-12-02 10:17:08 UT（+13216 s，原文另给）、best sum 1800 s、5σ 上限约 19.0 mag（Swift error-box ra=280.733 dec=27.9592 r=0.05° 内，误差框限量）；MASTER-Kislovodsk 指向起点 2018-12-02 15:46:09 UT（即旧 T0 来源）、上限 20.2 mag、无 OT（指向中心限量，未给曝光与滤片）。检索留证：仓内 gcn/archive 46,198 篇全文命中 7 篇（检索式「181202A」及「874334」，23482/23483/23487/23489/23490/23496/23498 全部读毕；GCN 43895 为 createdOn 时间戳假命中已排除）；external/rssgrbag（140 行/74 源）无本源；external/grbsn_webtool（63 事件）无本源；external/uvot_grb（626 源）、external/swift_grb 无本源条目；heasarc_grbcat/fermi_gbm/fermi_lat/konus_wind/agile_mcal/saxgrbmgrb/batse 均无本源。外部检索（2026-12-28）：SciX（api.scixplorer.org）三次查询——①abs/title:「GRB 181202A」/「GRB181202A」/「trigger 874334」命中 7；②全文「GRB 181202A」OR「GRB181202A」命中 7；③全文「181202A」命中 7——三次结果集相同，全部为 GCN Circular（2018GCN.23482…23498），研究论文 0 篇；TNS 不适用（GRB 事件非 AT/SN 类）。结论：可用测光＝GCN 23496 RATIR 上限 6 行（修正锚）＋GCN 23498 UVOT 6 行（新增），共补 6 新行、修 6 行。",
+ "sub_tag": [
+  "lgrb"
+ ],
+ "pos_error_unit": "arcsec",
+ "pos_error_confidence": "90",
+ "extra_data": {
+  "audit": {
+   "status": "reviewed",
+   "auditor": "Rusty-Harpoon@Zcode(A)",
+   "date": "2026-12-28"
+  }
+ },
+ "articles": [],
+ "host_galaxy": null
 }
