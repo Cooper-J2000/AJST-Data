@@ -1,12 +1,15 @@
 {
   "transient_id": "GRB120328B",
   "alias": [
-    "GRB 120328268"
+    "GRB 120328B",
+    "GRB120328268",
+    "GRB 120328.268",
+    "bn120328268"
   ],
-  "ra": 228.13999938964844,
-  "dec": 22.799999237060547,
-  "T0": "2012-03-28T06:26:22.953000Z",
-  "T0_ref": null,
+  "ra": 228.14,
+  "dec": 22.8,
+  "T0": "2012-03-28T06:26:20.953Z",
+  "T0_ref": "GCN 13163（Fermi GBM 触发 06:26:20.95 UT，trigger 354608782/120328268）＋FERMIGBRST（external/fermi_gbm）trigger_time=2012-03-28T06:26:20.953Z",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -14,17 +17,31 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 3600.0,
+  "pos_ref": "external/fermi_gbm（FERMIGBRST）ra/dec=228.14,+22.8，error_radius=1.0 deg（统计 1σ，README 注明）；GCN 13163 GBM on-ground location",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)",
+  "comment": "定位：触发仪器 Fermi/GBM 地面位（①级光学对应体缺——MASTER 盒内无 OT；②级 XRT 增强位缺——本源无 Swift 观测，BAT 视场外）。旧 ra/dec=228.13999938964844/22.799999237060547 为 float32 残渣，按 FERMIGBRST 快照精确值改 228.14/+22.8（数值本身不变）；pos_error=3600″=FERMIGBRST error_radius=1.0 deg，仓内 external/fermi_gbm/README.md 注明该列为统计 1σ → pos_error_confidence=1sigma；IPN 3σ 误差盒（GCN 13157：中心 229.038 +25.299，2.15 sq deg）与 GBM 位自洽，备查。T0：旧值 2012-03-28T06:26:22.953000Z 系 2FLGC trigger_met=354608782.953（Ajello+2019）按 2001-01-01 纪元直译、漏扣 2012-03 前累计的 2 个闰秒（2005-12-31、2008-12-31），恰 +2.000 s（Issue #67 家族，同 GRB200412B +5 s 机制）；改取触发仪器 GBM：GCN 13163 原文 06:26:20.95 UT 与 FERMIGBRST trigger_time=2012-03-28T06:26:20.953Z 一致，δ=−2.000 s，lc 全表保 mjd（绝对时刻）平移 time（行级见各 comment）；Konus-Wind 触发 06:26:26.645 UT（GCN 13158，晚于 GBM 触发，不取）。分类：t90=29.6965±1.05553 s（50–300 keV，FERMIGBRST），按目录 t90 判 lgrb；GCN 13163 T90≈30.5 s、GCN 13157/13158 称 long(-duration)/intense，一致；Fermi-LAT 高能探测 ~8σ（GCN 13165，非标准选择）→ sub_tag 增 lgrb、保留 Fermi-LAT。alias：旧「GRB 120328268」为导入管线拼接形（非任何目录精确形态），已替换为——GCN 13157 原文用名「GRB 120328B」；GCN 13163 原文用名「120328268」（原文 trigger 354608782 / 120328268）；FERMIGBRST name_alt=GRB120328268、GRB 120328.268、bn120328268（trigger_name 主键）；2FLGC name=GRB 120328B。同日 Swift GRB 120328A（BAT 518792，03:06:19 UT，dec −39°）为另一事件，无混淆。测光检索（2026-12-25）：仓内 gcn/archive 全文命中 6 篇（13157 IPN、13158 Konus、13162 MASTER、13163 GBM、13165 LAT、13193 Pi of the Sky；仅 13193 含光学测光表 5 行、已全部入库）；external/rssgrbag、external/grbsn_webtool 无该源记录；SciX（api.scixplorer.org，Bearer 实测 200）命中 6 篇均同上通告、研究论文 0 篇；GCN 站（gcn.gsfc.nasa.gov gcn3 原文）6 篇已下载核对，13193 原表 5 行与 archive 全文一致；TNS 不适用（无 TNS 命名）。MASTER-Tunka 误差盒扫描上限（13:26:23 UT 起 6 h 后，盒内无 OT、限 ~18 mag unfiltered）按 2026-12-20 维护者裁定（宽视场/误差盒限量不入 lc）不入库；盒外 4.1σ 候选（15h06m01.01s +28°41′59.8″，2012-03-28.59161 UT）在 IPN 盒外、非本源对应体，不入库。lc 行级：GCN 13193 原表 5 行 → 5 行（原 2 行为「曝光起点当观测时刻＋旧 T0」的错锚版，已重写为窗口中点＋新 T0；补入 bot 漏采 3 行）；各 Gext_corr=n（GCN 13193 全文无银消改正声明）。articles 登记实际使用的 Ajello+2019（2FLGC：建库来源＋旧 T0 机制证据）；GCN 通告出处见本 comment 与 lc.reference，不入 articles。",
   "sub_tag": [
+    "lgrb",
     "Fermi-LAT"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "1sigma",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
+  },
+  "articles": [
+    {
+      "name": "Ajello+2019",
+      "url": "https://doi.org/10.3847/1538-4357/ab1d4e",
+      "title": "A Decade of Gamma-Ray Bursts Observed by Fermi-LAT: The Second GRB Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
