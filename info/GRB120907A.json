@@ -1,27 +1,33 @@
 {
   "transient_id": "GRB120907A",
-  "alias": [],
-  "ra": 74.741667,
-  "dec": -9.3,
-  "T0": "2012-09-07T00:24:24.510000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 120907A",
+    "BAT 532871",
+    "GRB120907017",
+    "GRB 120907.017",
+    "bn120907017"
+  ],
+  "ra": 74.74997,
+  "dec": -9.31489,
+  "T0": "2012-09-07T00:24:23.082500Z",
+  "T0_ref": "swift_bat（Swift/BAT GRB Catalog）GRB 120907A trigger_time=2012-09-07T00:24:23.082500Z（触发 532871）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi/GBM",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 0.97,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.6,
-  "pos_ref": "GCN 13722",
-  "redshift_type": null,
+  "pos_error": 2.0,
+  "pos_ref": "swift_xrt_live（UKSSDC Swift-XRT GRB Catalogue，external/swift_xrt_live 快照 2026-07-21）",
+  "redshift_type": "spec",
   "redshift_ref": "GCN 13723",
-  "comment": null,
+  "comment": "定位：旧 ra,dec=74.741667,-9.3（±1.6\"，pos_ref 原挂 GCN 13722 但坐标与该通告不符，系 bot ETL 残留的 BAT on-board 近似值）→ 新 ra,dec=74.74997,-9.31489（±2.0\"，90% 置信，UKSSDC Swift-XRT GRB Catalogue 增强定位最终值，external/swift_xrt_live 快照 2026-07-21）；GCN 13722 早期增强值 74.74990,-9.31501±1.6\"（radius, 90% confidence）同源备查；2026-12-30 在线 https://www.swift.ac.uk/xrt_positions/ 复核一致（04:59:00.00, -09:18:53.6, 2.0\"）。\nT0：旧 2012-09-07T00:24:24.510000Z（Fermi/GBM 触发 368670267；GCN 13721 原文 00:24:24.51 UT，fermi_gbm 目录 00:24:24.511Z）→ 新 2012-09-07T00:24:23.082500Z。本源 Swift/BAT 与 Fermi/GBM 双触发，触发时刻矛盾（差 1.43 s＞1 s），按「多仪器触发矛盾取 Swift」取 BAT 纪元；亚秒值照录 swift_bat 目录 trigger_time（GCN 13716 整秒 00:24:23 UT 一致；Konus-Wind Tsvetkova+2021 VizieR J/ApJ/908/83 表 1（Joint KW/Swift-BAT sample）NumID=532871 记 00:24:23.082 同源互证）。全表 mjd 已按新 T0 重算：Burst Analyser 各行（10keV 与 UVOT 系列）time 本以 BAT 触发为纪元（XRT 起测 00:25:45.1 UT=T0+82.0 s、首数据仓 +93.7 s 与 GCN 13716/13724 一致），保 time、重算 mjd，delta=-1.4275 s；GCN 行时间锚同步归一 BAT 纪元。Trigger_Instrument 由 Fermi/GBM 改为 Swift/BAT（GBM 亦触发，备查）；无 T0_offset（两触发器口径差不构成真实爆发时刻偏移）。\nalias 证据：GCN 13716 原文用名「GRB 120907A」；「BAT 532871」=swift_bat 目录 name_alt（触发 532871）；「GRB120907017」「GRB 120907.017」「bn120907017」=fermi_gbm 目录 name_alt（trigger 368670267，GBM 目录别名）。\nsub_tag=lgrb 依据：t90=5.76±1.78 s（fermi_gbm 目录，50-300 keV）与 t90=6.08±0.78 s（swift_bat 目录现行值，15-350 keV，快照 2026-07-21）均>2 s，按目录 t90 判 lgrb；GCN 13720 早期 BAT 精分析 T90=16.9±8.9 s（15-350 keV）备查（heasarc swiftgrbba 快照取该旧值）。红移 z=0.970 为 OSIRIS/GTC 吸收线光谱红移（GCN 13723），redshift_type=spec。\n测光检索留证（2026-12-30）：① 仓内 gcn/archive 全文 grep「120907」命中 13 篇（13716/13717/13718/13719/13720/13721/13722/13723/13724/13725/13726/13743/13761），逐篇通读，测光出处=13716/13725（UVOT）、13717（ROTSE）、13718（MASTER）、13719（NOT）、13726（EVLA）、13743（SMA）、13761（ISON）；② external/rssgrbag（射电余辉 304 源（normalized.jsonl 304 行；74 为列数））、external/grbsn_webtool（63 事件）、external/uvot_grb（Roming+2017，覆盖 2005-2010）均无本源记录；③ SciX 检索 \"GRB 120907A\" 命中 14 条（api.scixplorer.org，2026-12-30）：13 GCN + Ershova+2020（ARep 64,126，MASTER 样本文），后者表 20 本源行给 m_OT=17.5（转引 GCN 13718 同值）、首帧限量 P 18.0（新值已入库）、ΔT notice/trigger=375/389 s（与 GCN 13718 一致），无其他新表；④ UKSSDC Burst Analyser 官方 qdp 产品逐点核对（https://www.swift.ac.uk/burst_analyser/00532871/ uvot/*.qdp，2026-12-30 下载）：库内 UVOT 113 行 time/通量换算星等/上限标志 1:1 吻合、无遗漏点。共补 3 行：GCN 13725 U=17.67±0.08、GCN 13717 单帧 5 s 限量 14.8、Ershova+2020 首帧限量 18.0。\nUVOT BA 系列星等系统改判（113 行，mag_system Vega→AB）：入库星等=23.9-2.5lg(F/uJy)（AB 零点）经 BA qdp 通量逐值复核吻合（≤0.006 mag，例 u@266.95 s F=116.76 uJy→18.73）；u/uvw1/uvw2 单曝光对单曝光与 GCN 13725 Vega 值经 Breeveld+2011 Vega→AB 零点差（u+1.02/uvw1+1.53/uvw2+1.69）闭合（Δ≤0.05 mag），b/m2 为 GCN 多曝光 coadd 对 BA 单帧、换算后 1σ 内一致——旧 Vega 系 Dainotti grbLC AB/Vega 误标（已知缺陷家族）。Gext_corr=n 维持：BA 通量为未改正观测值（若已改正应比 AB 换算值再暗 A_u≈0.45 mag，实测未暗），Dainotti+2024 自称全部改正但其值未入库（见 audit/unverified.tsv）；v 波段 21 行 BA 产品全为 3σ 上限（v_UL.qdp），库内 upperlimit=y 核对无误。行 reference 由「Dainotti2024;BurstAnalyser」改「UKSSDC Swift Burst Analyser (Evans+2007,2009)」（数值经 qdp 实证出自 BA 官方产品）。\n行级处置摘要：GCN 13716 FC U 行（17.63±0.15 est）被 GCN 13725 同曝光精测取代→discard=y；BA u@266.95 行与 GCN 13725 U 块同一次测量（AB 口径转引，17.67+1.02=18.69≈18.73）→discard=y 保留 GCN 原始行；ROTSE 3 行 Dainotti 转引（起点+半曝口径 422.5/445.0/657.0）与 GCN 13717 原始限量重复→discard=y，并按原表补单帧 5 s 限量行（14.8）；NOT Dainotti 行（12277 s=序列起点）与 GCN 13719 行同测量→discard=y，GCN 行改锚中点（03:49 UT 起 8×120 s→12756.92 s，正文 approximately 3.6 hours 为约数）；MASTER 17.5 行按 GCN 13718 原文「marginally see」将 upperlimit y 纠正为 n，mag_system 留空（原文无定标系统声明）；ISON 4 行 reference 改指 GCN13761（表列 mid(d) 与 OT 星等逐格同原文），mag_system 留空（USNO-B1.0 R2 定标非标准系统），原文表 mid 与 start+Exp/2 差 17.7/39.7/308.7/379.9 s→按表列 mid 保留并如实记录矛盾；EVLA/SMA 行补 time_err=±432 s（原文日分数 0.01 d 粒度半宽）；ROTSE/UVOT GCN 行按「窗口中点+半宽」改锚（§3.8）。所有修改行 source=Rusty-Harpoon@Zcode(A)，派生消光列清空待后端重算。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -79,15 +85,20 @@
         "v": 2.9238578680203045
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-30"
+    }
   },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2024arXiv240502263D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution},\n       journal = {arXiv e-prints},\n       year = {2024},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract},\n}",
+      "bibtex": "@ARTICLE{2024MNRAS.533.4023D,\n       author = {M. G. Dainotti and B. De Simone and R. F. Mohideen Malik and V. Pasumarti and D. Levine and N. Saha and B. Gendre and D. Kido and A. M. Watson and R. L. Becerra and S. Belkin and S. Desai and A. C. C. do E. S. Pedreira and U. Das and L. Li and S. R. Oates and S. B. Cenko and A. Pozanenko and A. Volnova and Y. -D. Hu and A. J. Castro-Tirado and N. B. Orange and T. J. Moriya and N. Fraija and Y. Niino and E. Rinaldi and N. R. Butler and J. d. J. G. Gonzalez and A. S. Kutyrev and W. H. Lee and X. Prochaska and E. Ramirez-Ruiz and M. Richer and M. H. Siegel and K. Misra and A. Rossi and C. Lopresti and U. Quadri and L. Strabla and N. Ruocco and S. Leonini and M. Conti and P. Rosi and L. M. T. Ramirez and S. Zola and I. Jindal and R. Kumar and L. Chan and M. Fuentes and G. Lambiase and K. K. Kalinowski and W. Jamal},\n       title = {An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution},\n       journal = {MNRAS},\n       year = {2024},\n       volume = {533},\n       pages = {4023},\n       doi = {10.1093/mnras/stae1484},\n       eprint = {2405.02263},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.4023D/abstract},\n}",
       "name": "Dainotti+2024",
-      "source": "bot",
-      "title": "An Optical Gamma-Ray Burst Catalogue with Measured Redshift PART I: Data Release of 535 Gamma-Ray Bursts and Colour Evolution",
-      "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "An optical gamma-ray burst catalogue with measured redshift - I. Data release of 535 gamma-ray bursts and colour evolution",
+      "url": "https://doi.org/10.1093/mnras/stae1484"
     },
     {
       "bibtex": "@ARTICLE{2021ApJ...908...83T,\n       author = {A. Tsvetkova and D. Frederiks and D. Svinkin and R. Aptekar and T. L. Cline and S. Golenetskii and K. Hurley and A. Lysenko and A. Ridnaia and M. Ulanov},\n       title = {The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT},\n       journal = {ApJ 908 83 (2021)},\n       year = {2021},\n       doi = {10.3847/1538-4357/abd569},\n       eprint = {2012.14849},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract},\n}",
@@ -102,6 +113,13 @@
       "source": "bot",
       "title": "Revisiting the Spectral-Energy Correlations of GRBs with {\\it Fermi} Data I: Model-wise Properties",
       "url": "https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2020ARep...64..126E,\n       author = {O. A. Ershova and V. M. Lipunov and E. S. Gorbovskoy and N. V. Tyurina and V. G. Kornilov and D. S. Zimnukhov and A. Gabovich and O. A. Gress and N. M. Budnev and V. V. Yurkov and V. V. Vladimirov and A. S. Kuznetsov and P. V. Balanutsa and R. Rebolo and M. Serra-Ricart and D. Buckley and R. Podesta and H. Levato and C. Lopez and F. Podesta and C. Francile and C. Mallamaci and S. A. Yazev and D. M. Vlasenko and A. Tlatov and V. Senik and V. Grinshpun and A. Chasovnikov and V. Topolev and A. Pozdnyakov and K. Zhirkov and D. Kuvshinov and F. Balakin},\n       title = {Early Optical Observations of Gamma-Ray Bursts Compared with Their Gamma- and X-Ray Characteristics Using a MASTER Global Network of Robotic Telescopes from Lomonosov Moscow State University},\n       journal = {Astronomical Reports},\n       year = {2020},\n       volume = {64},\n       pages = {126},\n       doi = {10.1134/S1063772920020018},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2020ARep...64..126E/abstract},\n}",
+      "name": "Ershova+2020",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Early Optical Observations of Gamma-Ray Bursts Compared with Their Gamma- and X-Ray Characteristics Using a MASTER Global Network of Robotic Telescopes from Lomonosov Moscow State University",
+      "url": "https://doi.org/10.1134/S1063772920020018"
     }
   ],
   "host_galaxy": null
