@@ -1,28 +1,42 @@
 {
   "transient_id": "GRB180828A",
-  "alias": [],
-  "ra": 268.7184,
-  "dec": -25.7991,
-  "T0": "2018-08-28T18:57:26Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "alias": [
+    "GRB 180828A",
+    "Swift J1754.9-2548",
+    "BAT 856977",
+    "GRB180828790"
+  ],
+  "ra": 268.71817,
+  "dec": -25.79815,
+  "T0": "2018-08-28T18:57:34.785720Z",
+  "T0_ref": "external/swift_bat（Swift/BAT 官方目录）trigger 856977 trigger_time=2018-08-28T18:57:34.785720Z；GCN 23182/23188 整秒 18:57:34 UT 一致；Swift/BAT 与 Fermi/GBM 双触发互相矛盾（GCN 23182/23183），按库内惯例取 Swift/BAT",
+  "T0_offset": -7.288,
+  "T0_offset_ref": "external/swift_bat summary_burst_durations.txt：T100_start=-7.288 s（trigger 856977，触发前已有辐射，按 §3.2 取负）；GCN 23188 原文 a few overlapping pulses that starts at ~ T-7 s 互证",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 1.7,
   "pos_ref": "GCN 23185",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核 2026-12-27，Rusty-Harpoon@Zcode(A)，PR #2362。定位：原 ra=268.7184, dec=-25.7991 为 GCN 23182 XRT 初位（5.8″ radius, 90% containment），而 pos_error=1.7″/pos_ref=GCN 23185 系 enhanced 位口径，坐标与误差原不配套；按 §3.1 优先级②统一取 GCN 23185 XRT enhanced 位 RA,Dec=268.71817,-25.79815（原文 1.7 arcsec, radius, 90% confidence → pos_error_confidence=90 从原文，旧值备查：268.7184,-25.7991）；备查：GCN 23184 enhanced 268.71784,-25.79805（2.0″ 90%）；GCN 23188 BAT 地面位 268.704,-25.791（1′ 90%）；RATIR 候选体 17:54:52.5,-25:47:56.3（±0.5″，GCN 23189）位于 enhanced 误差区外、区内无新源，不采纳为对应体位（无 §3.1① 已发表文献对应体位）。T0：原 2018-08-28T18:57:26Z（t0_basis=meta_trigger、t0_note「t0 为 meta trigger-time（真实触发时刻）」）实为 Fermi/GBM 触发整秒（GCN 23183 原文 At 18:57:26.58 UT，trigger 557175451 / 180828790；external/fermi_gbm trigger_time=2018-08-28T18:57:26.577Z），触发仪器错取家族（先例 GRB241229B）；本源 Swift/BAT 与 Fermi/GBM 双触发（GCN 23182/23183），触发时刻互相矛盾按库内惯例取 Swift/BAT：现 T0=external/swift_bat（Swift/BAT 官方目录）trigger 856977 trigger_time=2018-08-28T18:57:34.785720Z（GCN 23182/23188 整秒 18:57:34 UT 一致），δ=+8.785720 s，lc 全表按 GCN 窗口中点重算（详见行注）。T0_offset=-7.288 s：external/swift_bat summary_burst_durations.txt T100_start=-7.288 s（T90 区间前推至 0% 流量的爆发起点，触发前已有辐射，按 §3.2 取负）；GCN 23188 原文 a few overlapping pulses that starts at ~ T-7 s 互证；备查 Konus-Wind 触发 18:57:30.016 UT、其光变 starts at ~T0-6 s（GCN 23193）；GBM 触发较 BAT 早 8.209 s 同向佐证。sub_tag=lgrb：external/swift_bat 目录 t90=13.0±9.0 s（15-350 keV，按目录 t90 判 lgrb）；备查 GCN 23188 T90=14.0±8.0 s（15-350 keV）、external/fermi_gbm t90=8.256±0.091 s（50-300 keV）、AstroSat CZTI T90=8.9 s（GCN 23191）；GCN 23191 原文 long GRB、GCN 23193 原文 long-duration GRB。tag=grb：GCN 23184 likely a GRB, not a Galactic transient、GCN 23188 consistent with those of a GRB；Trigger_Instrument 原值 Swift 按 SCHEMA 惯例改 Swift/BAT。红移无测定：Galactic bulge（GCN 23182 原文 0.14 degrees below the plane 即 b≈-0.14°、距 Sgr A* 3.8°；fermi_gbm 目录 bii=-0.1539 备查），九篇 GCN 与目录均无 z。alias：GRB 180828A（GCN 23182 subject 原文用名）；Swift J1754.9-2548（GCN 23182 原文用名：如为银河系 X 射线暂现则命名 Swift J1754.9-2548，GCN 23184 判 likely a GRB）；BAT 856977（external/swift_bat name_alt 官方目录名）；GRB180828790（GCN 23183 原文用名 trigger 557175451 / 180828790，external/fermi_gbm name_alt 同值）。lc 逐行核对（10 行，无 X 射线 keV 行）：GCN 23182 White FC 1 行＋GCN 23190 UVOT 7 波段 3σ 上限表 7 行＋GCN 23189 RATIR J/H 2 行；原导入 8 行 UVOT time=131/132 s 为曝光起点/white 行 T_start 误植（非中点、无 time_err），RATIR 2 行绝对 MJD 对而 time 系旧 T0 历元；现全表统一按原文窗口中点/半跨重算（time_err=半跨），mjd=T0+time 恰 7 位小数；UVOT=Vega（GCN 23190 声明 UVOT photometric system，Breeveld et al. 2011；GCN 23182 FC 按惯例推定同系）、RATIR=AB（GCN 23189 声明）；10 行 Gext_corr=n（GCN 23182/23190/23189 均明文未做银消改正）；White FC（19.6，30 s）与 GCN 23190 white coadd（21.8，1057 s）为不同曝光集的两次独立发布，均保留 discard=n。银消口径备查：GCN 23190 E(B-V)=23.65（Schlegel et al. 1998）、GCN 23189 注 E[B-V]~16。测光检索（2026-12-28）：仓内 gcn/archive 全文检索 180828/856977/Swift J1754 → 命中 9 篇 GCN（23182/23183/23184/23185/23188/23189/23190/23191/23193；45764 为触发号数字巧合、无关）；external/rssgrbag（74 源 140 行）、external/grbsn_webtool（63 事件）、external/uvot_grb、external/konus_wind 快照均无本源记录；SciX（api.scixplorer.org）7 式检索：\"GRB 180828A\"→9、\"180828A\"→9、180828A 自由词→9、\"Swift J1754.9-2548\"→2、\"Swift J1754\"→2、\"GRB180828A\"→0、\"180828790\"→0，命中均为上述 9 篇 GCN、无已发表研究论文测光表；TNS 不适用（GRB 类）→ 无新增可补测光，本 PR 补 0 行、按原文重算 10 行。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog",
+    "t0_note": "T0=Swift/BAT 目录触发时刻（external/swift_bat trigger 856977 trigger_time=2018-08-28T18:57:34.785720Z）；原 bot 值 t0_basis=meta_trigger、t0_note「t0 为 meta trigger-time（真实触发时刻）」对应旧 T0=2018-08-28T18:57:26Z（实为 Fermi/GBM 触发整秒，GCN 23183），原值留 info comment 备查",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
   },
   "articles": [],
   "host_galaxy": null
