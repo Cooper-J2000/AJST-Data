@@ -1,28 +1,35 @@
 {
   "transient_id": "GRB260109C",
-  "alias": [],
+  "alias": [
+    "GRB 260109C"
+  ],
   "ra": 123.728,
   "dec": -35.258,
-  "T0": "2026-01-09T00:00:00Z",
-  "T0_ref": null,
+  "T0": "2026-01-09T12:47:15Z",
+  "T0_ref": "GCN 43359（Swift/BAT 触发时刻，原文仅整数秒精度）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [],
   "pos_error": 180.0,
   "pos_ref": "GCN 43359",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "[身份与官方否定] GRB260109C＝Swift/BAT 触发 1434591（GCN 43359：2026-01-09 12:47:15 UT BAT 触发，on-board 定位 RA,Dec=123.728,−35.258，误差 3′ 半径 90% 包含、含系统差；BAT 光变复杂结构、持续约 15 s，峰值约 4000 counts/s（15-350 keV）于触发后约 10 s；标题用词即 possible GRB 260109C）。GCN 43382（Swift Team 官方产品，2026-01-12，T. M. Parsotan/GSFC）：以 T−60~T+243 s 近期遥测再分析，原文「This trigger is due to noise, with no significant emission detected in the mask-weighted light curve or in the reconstructed image. No confirmed counterpart is found in the XRT or UVOT data within the BAT error circle, indicating that the trigger is not a real astrophysical event.」——触发被权威否定为噪声、非真实天体事件。UKSSDC ToO 页（www.swift.ac.uk/ToO_GRBs/001434591/，2026-01-14 更新，2026-12-30 实取）：XRT 两段观测（ObsID 001434591000 约 1.7 ks＋001434591001 约 5.1 ks，合计约 6.8 ks）共找到 12 个 X 射线源、无一是 GRB 余辉（均与 LSXPS/ROSAT/WGACAT/SIMBAD 星表源成协或为偶然源），无 enhanced 位。光学跟随全部非探测：KNC/iT30（Siding Spring）Rc 20.8（Vega，5σ，Tmid−TGRB=0.83 h，6×300 s，SkyMapper DR4 模板差分，GCN 43361）；LCO 1m Sinistro z 19.6（AB，5σ，Tmid−T0=40 min，2 段 3×200 s 叠加，GCN 43362）。按 §3.7（触发被官方撤回且无任何独立探测证据），本条目建议维护者删除（见 PR 待决①）；tag/sub_tag 保持空值——触发已官方否定为噪声，不再标 grb。‖[T0] 原 bot 值 2026-01-09T00:00:00Z（t0_basis=meta_trigger，t0_note「t0 为 meta trigger-time（真实触发时刻）」）为占位锚、非任何触发时刻——bot 行 time 实为当日 UT 秒数（UVOT 行 46181 s＝12:49:41 UT＝触发+146 s 的曝光起点；LCO 行 48420 s＝13:27:00 UT）。改为 GCN 43359 的 BAT 触发时刻 2026-01-09T12:47:15Z（δ=+46035 s）。互证：① GCN 43359「The XRT began observing the field at 12:48:41.8 UT, 86.8 seconds after the BAT trigger」反算 12:48:41.8−86.8 s＝12:47:15.0；② UVOT finding chart 曝光起始在触发后 146 s；③ UKSSDC ToO 页「T0:2026-01-09 12:47:15 UT」；④ GCN 43362 观测起点「2026-01-09 13:16:04 about 29 minutes after the Swift/BAT trigger time」（实差 28 min 49 s，与 about 29 min 相合）。原文仅整秒精度且无亚秒源可补（external/swift_bat 快照止于 GRB 250605A〔trigger_time 末值 2025-06-05T18:52:31.274380Z〕；online BAT 目录 summary_general.txt 2026-12-30 实取仍 1668 行、最新 GRB 250605A；external/swiftgrbba 覆盖至 2026-02-08〔HEASARC 2026-03-16 导出〕2036 行无 trigger 1434591），按 §3.2 不自行补亚秒。原 extra_data.t0_basis/t0_note 系 bot 失真口径，已按 §3.10 改写、原值留此备查。‖[定位] ra/dec=123.728/−35.258 保留＝BAT on-board 位（GCN 43359，与 UKSSDC 页 GRB 位一致）；pos_error=180″＝3′ 半径 90% 包含（含系统差），pos_error_confidence=90 从原文（原文「with an uncertainty of 3 arcmin (radius, 90% containment, including systematic uncertainty)」）；无更高优先级定位可升（XRT 6.8 ks 无对应体、无 enhanced 位；光学跟随均为误差圆非探测）。‖[别名] alias 新增「GRB 260109C」＝GCN 43359 subject/eventId 原文用名（裸名，证据串本条）；同日另有两例 Fermi GBM 独立事件——GRB 260109A（trigger 789623069.789512/bn260109156，03:44:24.789 UT，external/fermi_gbm trigger_time 同值）与 GRB 260109B（trigger 789640887.356258/bn260109362，08:41:22.356 UT，external/fermi_gbm trigger_time 同值）——与本源（12:47:15 UT）时刻差约 9.05 h/4.10 h，非同事件，不并档、不入 alias。‖[测光撤回（2026-12-20 维护者裁定）] lc 2 行→0 行、lc/GRB260109C.csv 删除：两行均为宽视场误差圆/典型深度限量而非源位置测光（本源自始至终无任何对应体定位）——行 1（Swift/UVOT U finding chart）：原文「The typical 3-sigma upper limit has been about 19.2 mag」为典型限深语句，且 2.7′×2.7′ 子图仅覆盖 BAT 误差圆 25%，按裁定不入 lc；bot 行 time=46181.0 s 系曝光起点（触发+146 s）、未做中点口径（正确中点应为触发+271 s）。行 2（LCO 1m Sinistro z）：叠加帧对 BAT 误差圆的 5σ 非探测限量（Tmid−T0=40 min），属误差盒/区域限量，按裁定不入 lc；bot 行 time=48420.0 s＝13:27:00 UT，系 bot 按整秒截断触发 12:47:00+40 min 所致，较原文口径（12:47:15+40 min＝13:27:15 UT）早 15 s。被撤行原值照录：行 1 time=46181.0 s、time_err 空、mjd=61049.53450231482、band=uvot-u、flux_density=19.2（magnitude）、upperlimit=y、Gext_corr=n、telescope=Swift/UVOT、reference=GCN43359；行 2 time=48420.0 s、mjd=61049.56041666667、band=z、flux_density=19.6（magnitude）、mag_system=AB、upperlimit=y、Gext_corr=n、telescope=LCO 1m Sinistro、reference=GCN43362。KNC iT30 Rc 20.8（GCN 43361）从未入库、同口径不入。‖[未入库备查] GCN 43362 原文笔误：正文引「the non detection of the Kilonova-Catcher group in the Rc band (Freeberg et al., GCN 43360)」——GCN 43360 实为 EP260105b / GRB 260105C: Fermi-GBM Sub-Threshold Detection，KNC 通告应为 GCN 43361（仓内 archive 两篇实读核对）。‖[测光检索（2026-12-30）] ① 仓内 gcn/archive 46,198 篇全文检索（subject+eventId+body）：「260109C」命中 3 篇（43359/43361/43362）、「1434591」命中 2 篇（43359/43382）、「GRB 260109」命中 5 篇（另 grep「260109」6 篇，第 6 篇 30933 系 IceCube 坐标串 61.260109 伪命中）（另 43356/43358 系同日 Fermi 他源 A/B）——本源相关 4 篇逐篇实读；② GCN 站事件检索（gcn.nasa.gov/circulars?query=，2026-12-30 实取）：「260109C」3 篇、「1434591」2 篇，与仓内一致、无更新通告；③ external 快照 17 个 normalized.jsonl（agile_mcal/batse/fermi_gbm/fermi_lat/guidorzi2025/heasarc_grbcat/konus_wind/liang2023/minaev2020/mpe_greiner/rssgrbag/saxgrbmgrb/swift_bat/swift_grb/swiftgrbba/uvot_grb/wang2022）及 swift_xrt_live 全表（1727 行）、rssgrbag/lightcurve.jsonl（140 行）grep「1434591」「260109」：fermi_gbm（4345 行，trigger_time 实测止于 2026-07-18T21:48:45.712Z）仅命中同日他源 A/B，本源触发与源名 0 命中（swiftgrbba 2036 行、swift_xrt_live 1727 行含 GRB 260101A/260102A/260104A 等同月上旬源而独缺本源，与官方否定一致）；④ SciX API（api.scixplorer.org，2026-12-30）：abs:「GRB 260109C」OR abs:「GRB260109C」OR abs:「1434591」命中 4 条全为上述 GCN 通告（2026GCN.43359....1P/2026GCN.43361....1F/2026GCN.43362....1T/2026GCN.43382....1P），无 refereed 研究论文；abs:「260109」另 2 条系 2021 年无关伪命中；⑤ TNS 不适用（无 AT/SN/CV 型命名，全部跟随为非探测、从未申报候选对应体）。结论：触发被官方撤回为噪声、无独立探测证据、无可用测光，补 0 行；audit/unverified.tsv 无新增行（全部通道实际取得）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "GCN 43359",
+    "t0_note": "T0 经 Rusty-Harpoon@Zcode(A) 2026-12-30 审核修正为 GCN 43359 的 Swift/BAT 触发时刻 2026-01-09T12:47:15Z（原文仅整数秒精度；GCN 43359 XRT 起测 12:48:41.8 UT＝T+86.8 s 反算同值互证，UKSSDC ToO 页同值）；原 bot 值 2026-01-09T00:00:00Z 为 meta_trigger 占位锚、非任何触发时刻（原 t0_note=「t0 为 meta trigger-time（真实触发时刻）」、t0_basis=meta_trigger 系 bot 失真口径，已按 §3.10 改写、原值见 info comment）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-30"
+    }
   },
   "articles": [],
   "host_galaxy": null
