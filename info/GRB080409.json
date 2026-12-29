@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB080409",
-  "alias": [],
-  "ra": 84.304,
-  "dec": 5.078,
-  "T0": "2008-04-09T01:22:57Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 080409",
+    "BAT 308812",
+    "Swift 308812"
+  ],
+  "ra": 84.330375,
+  "dec": 5.084917,
+  "T0": "2008-04-09T01:22:57.584260Z",
+  "T0_ref": "Swift/BAT 官方目录 trigger 308812 trigger_time=2008-04-09T01:22:57.584260Z（external/swift_bat 快照；HEASARC SWIFTGRB external/swift_grb 同值）；GCN 7573 通告整秒 01:22:57 UT 一致",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,23 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 2.0,
-  "pos_ref": "GCN 7575",
+  "pos_error": 1.6,
+  "pos_ref": "Swift-XRT enhanced 位终值：external/swift_grb（HEASARC SWIFTGRB trigger 308812，pos_flag=X，pos_ref=Goad+2008 A&A 492,873）；GCN 7575 早期值 2.0″/90% 相距 2.26″（haversine 实算 2.258″；仍在两 90% 圈联合半径 √(2.0²+1.6²)≈2.56″ 之内，故仍互证）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核（2026-12-25，Rusty-Harpoon@Zcode(A)）。① T0 亚秒照录（触发仪器目录值，维护者 2026-12-06 d8da5ea6 强制）：旧 T0=2008-04-09T01:22:57Z 为 GCN 7573 通告整秒值；现取触发仪器官方目录亚秒值 T0=2008-04-09T01:22:57.584260Z（external/swift_bat 快照 trigger 308812 trigger_time；HEASARC SWIFTGRB external/swift_grb 同值；GCN 7573 通告 01:22:57 UT 整秒一致），δ=+0.584260 s，不写 T0_offset（亚秒级差异直接改进 T0，§3.2 默认动作表）。lc 中 12 个 X 射线行（UKSSDC Burst Analyser，time 本以 BAT 触发为纪元）按 §3.3/§3.8 「保 time、重算 mjd」全表重算（mjd 恰 7 位小数），行数行序不变、source 恒空；光学/UV/射电行按各原文窗口中点重锚（明细见各行 comment）。② 定位（§3.1 优先级②）：旧 ra/dec=84.304/5.078 实为 GCN 7582 Swift-BAT 地面位（2.0′ 半径、90%，bot 误挂 GCN 7575 的 2.0″ 误差），留此备查。新 ra/dec=84.330375/5.084917（pos_err=1.6″）为 Swift-XRT enhanced 位终值（external/swift_grb 快照 pos_flag=X，pos_ref=Goad+2008 A&A 492,873 增强算法；GCN 7575 早期增强位 84.32975/+5.08484、2.0″/90% 与终值相距 2.26″（haversine 实算 2.258″；仍在两 90% 圈联合半径 √(2.0²+1.6²)≈2.56″ 之内，故仍互证），互相印证）。已发表文献无光学/NIR 对应体天体测量位（GCN 7579 UVOT 各滤镜均非探测；Moin+2016 VoR 明言 no optical counterpart detected），故取优先级②。pos_error_confidence=90 为增强位产品声明口径（GCN 7575 原文明示 radius, 90% confidence）。③ sub_tag=lgrb 依据：t90=22.656±7.534 s（15–350 keV，external/swift_bat 目录快照 trigger 308812）；t90=20.2±8.0 s（15–350 keV，GCN 7582 BAT refined）；t90=22.66 s（15–150 keV，external/swift_grb）；按目录 t90 判 lgrb（≫2 s），Moin+2016 正文亦称本源为 long GRB。④ alias 证据：GRB 080409 ← GCN 7573 原文用名（Swift 团队通告 subject 与正文均作 GRB 080409）；BAT 308812 ← external/swift_bat 快照 name_alt（官方目录触发号别名）；Swift 308812 ← external/swift_grb 快照 name_alt（HEASARC 官方目录）。⑤ Gext_corr：全部光学/UV 行=n。依据：GCN 7573「No correction has been made for the expected extinction corresponding to E(B-V) of 0.78 mag」、GCN 7579「The above magnitudes are not corrected for the large Galactic extinction ... E(B-V)=0.78 mag (Schlegel et al. 1998)」均明确未改正；GCN 7574（REM）全文无银消改正声明（3σ 限量照录）；射电行（Moin+2016）银消改正物理上不适用。本源无 Gext_corr=y 行。⑥ 测光检索留证（2026-12-25）：仓内 gcn/archive 46198 篇全文检索命中 8 篇（7573/7574/7575/7576/7578/7579/7582/24289），含本源光学数值的 3 篇（7573/7574/7579）已全部入库；7576 系 GRB 080408（SuperAGILE 事件的 XRT TOO，被本源触发截断）、24289 命中为 KAIT 星系编号 G0804096 假命中，均与本源无关；external/rssgrbag 0 命中、external/grbsn_webtool 无本源条目；SciX（GET+Bearer 主 token，api.scixplorer.org）「GRB 080409」命中 6 条 = 4 GCN（7573/7575/7578/7582）+ Moin+2016（RAA 16,164 VoR PDF 已通读：表 1 e-VLBI <0.45 mJy、表 2 ATCA <0.66 mJy，8.4 GHz、3σ、5 h、约 69 d，已入库）+ GCN Report 128（Holland+2008「Final Swift observations」，全文不可达，已登记 audit/unverified.tsv，UVOT 表以 GCN 7579 为准）；变体「GRB080409」另命中 GCN 7579（无空格形态）1 条；「GRB 080409 photometry」0 条、「GRB 080409 afterglow」仅 Moin+2016；引文闭包（引用 7573/7574/7575/7578/7579/7582/Report128 的文献）5 条，除 Moin+2016 外均为统计/X 射线样本（2019ApJ...883...97Z 浅衰减样本、2009A&A...498..671X 初始洛伦兹因子样本、2009ApJ...704.1405K Ep–Eiso 检验、2014OcEng..77...55H 引文噪音），无本源光学/射电测光表。结论：本源测光来源共 4 篇（GCN 7573/7574/7579 光学上限 + Moin+2016 射电上限）全部入库；本 PR 新增 11 行（GCN 7579 九行 UVOT 上限 + Moin+2016 两行射电上限）。⑦ 行级处置：GCN 7574 REM R/H 与 GCN 7573 UVOT FC 三行 time 由「曝光起点」改「中点/半宽」（原文只给起点与曝光时长，中点=起点+时长/2 为约定口径；REM ROSS/REMIR 双通道同时观测，R/H 假定同起点，若顺序观测 H 中点后移 30 s）；GCN 7573 FC 值 19.5 mag（「about」初报）被 GCN 7579 同一 FC 观测的 20.22 取代 → discard=y 留证；GCN 7579 表 b/u/uvw1 三行 T_stop−T_start=9/19/19 s 与 Exp=412/432/430 s 自相矛盾（原表疑笔误），按原表所印窗口取中点/半宽并在行 comment 留注（待决①）。⑧ 其他目录外物理量：XRT 谱 NH=(5+5/−4)e21 cm−2 超银河值 2.4e21 cm−2（GCN 7578，0.3–10 keV）；Grupe+2007 关系红移估计 z<4.3（GCN 7573，非测量，redshift 维持 null）；UVOT 观测方向消光 E(B−V)=0.78 mag（Schlegel+1998，GCN 7573/7579 引）。bot comment「由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)」保留原义：本源 lc 的 X 射线行即来自该导入。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2016RAA....16..164M,\n       author = {{Moin}, Aquib and {Edwards}, Philip G. and {Tingay}, Steven J. and {Phillips}, Chris J. and {Tzioumis}, Anastasios K. and {Amy}, Shaun W. and {An}, Tao and {Sekido}, Mamoru and {Wang}, Zhong-Xiang},\n        title = \"{e-VLBI observations of GRB 080409 afterglow with an Australasian radio telescope network}\",\n      journal = {Research in Astronomy and Astrophysics},\n         year = 2016,\n        month = nov,\n       volume = {16},\n       number = {11},\n          eid = {164},\n        pages = {164},\n          doi = {10.1088/1674-4527/16/11/164},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2016RAA....16..164M},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
