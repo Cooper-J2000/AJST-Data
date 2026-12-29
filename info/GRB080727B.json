@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB080727B",
-  "alias": [],
-  "ra": 276.871,
-  "dec": 1.173,
-  "T0": "2008-07-27T08:13:24Z",
-  "T0_ref": null,
+  "alias": [
+    "Swift 318101",
+    "BAT 318101"
+  ],
+  "ra": 276.858542,
+  "dec": 1.16325,
+  "T0": "2008-07-27T08:13:24.959660Z",
+  "T0_ref": "Swift/BAT 在线目录 trigger_time=2008-07-27T08:13:24.959660Z（swift_bat 快照 summary_general.txt，target 318101；HEASARC swift_grb 快照同值；GCN 8022 触发通告 08:13:24 UT 整秒一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +15,48 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.9,
-  "pos_ref": "GCN 8026",
-  "redshift_type": null,
-  "redshift_ref": "catalog:swift_grb",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 0.3,
+  "pos_ref": "GCN 8024",
+  "redshift_type": "phot",
+  "redshift_ref": "GCN 8045（Kruehler et al. 2008，Hyper-z 光度红移 5.5–6.5 下沿）；swift_grb 目录 redshift=5.5/redshift_type=PL",
+  "comment": "定位：旧值 ra=276.871, dec=1.173（BAT refined 地面位，GCN 8030；旧 pos_ref=GCN 8026 与坐标不符，系 bot 错挂 XRT 误差）→ 新值 ra=276.858542, dec=1.16325±0.3″（GCN 8024 KAIT 光学对应体天测位 18h27m26.05s +01d09′47.7″；HEASARC swift_grb 目录同用此位为 ra/dec/pos_err=0.3，pos_ref=2008GCN..8024....1L）；来源未标注置信水平（pos_error_confidence 留空）。XRT enhanced 位备查：276.85851,+1.16272（GCN 8026，1.9″ 90% 含半径）；swift_grb 快照 xrt 276.858833,+1.162556（1.6″，Goad+2008 A&A 492,873）。T0：旧值 2008-07-27T08:13:24Z（整秒）→ 新值 2008-07-27T08:13:24.959660Z（Swift/BAT 在线目录快照 trigger_time 全值，δ=+0.95966 s；HEASARC swift_grb 快照同值；GCN 8022 通告整秒一致；swift_bat 快照 T100_start=−0.236 s 亚秒，无 >1 s 偏移，不写 T0_offset）。红移 5.5 为 GROND Hyper-z 光度红移 best-fit 区间 5.5–6.5 的下沿（GCN 8045），swift_grb 目录 redshift_type=PL（photometric limit）；firm 上限 z<6.7，若 KAIT+REM 色 R−H=3.24 成立则 z>5.8 → redshift_type=phot。sub_tag=lgrb 按目录 t90=8.664±0.146 s（swift_bat 快照，15-350 keV）判 lgrb（GCN 8030：T90=8.6±0.2 s；Konus-Wind GCN 8042 称 long）。alias 证据：「Swift 318101」= swift_grb 目录 name_alt/target_id、「BAT 318101」= swift_bat 目录 name_alt。同日另事件 GRB 080727（=080727A，trigger 318094，GCN 8021）与 GRB 080727C（trigger 318170）与本源无关，不并入、不列 alias。GCN 8022 的 UVOT White「typical 3-sigma upper limit ~18.5 mag」为典型深度上限，按 2026-12-20 裁定撤回 1 行不入 lc；GCN 8033 源位置单帧上限 4 行已入库。测光检索（2026-12-28）：仓内 gcn/archive 全文 13 篇（8022/8023/8024/8026/8030/8031/8033/8037/8042/8045/8046/8049/8074，其中 8 篇含光学/NIR 测光或上限）；external/rssgrbag、grbsn_webtool 无记录；SciX abs:\"080727B\" 命中 13 篇（全为 GCN）、full:\"080727B\" 另命中 4 篇非 GCN（Strom+2012 RAA 12,260 表 1 仅转引 GCN 8037 的 H=11.8；Huja+2009 A&A 504,67 与 Guidorzi+2012 MNRAS 422,1785 仅用 BAT 参数；Tello+2013 EAS 61,65 仅 GCN 索引），引用 GCN 8045 的论文 0 篇 → 本源已发表测光仅存在于 GCN；本 PR 新增 KAIT 6 行（GCN 8024/8046）、REM H 探测 1 行（GCN 8037）、UVOT 源位置上限 4 行（GCN 8033），撤回 1 行，REM/UKIRT/GROND/VLT 块逐行核改（时间锚、Gext_corr、REM telescope/instrument 归一为 REM 60-cm/空），X 射线 17 行 time 照 BA 发布原值不动、仅重算 mjd（mjd:=T0+time，恰 7 位小数；BA time 本以 BAT 触发为纪元——GCN 8022 XRT 起观 101.2 s 与首点 ~107 s 自洽，swift.ac.uk Burst Analyser 现值逐位同基线——导入时 mjd 系按旧整秒 T0 推得的派生值）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
+  },
+  "articles": [
+    {
+      "name": "Sakamoto+2011",
+      "url": "https://doi.org/10.1088/0067-0049/195/1/2",
+      "title": "The Second Swift Burst Alert Telescope Gamma-Ray Burst Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Lien+2016",
+      "url": "https://doi.org/10.3847/0004-637X/829/1/7",
+      "title": "The Third Swift Burst Alert Telescope Gamma-Ray Burst Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Goad+2008",
+      "url": "https://doi.org/10.1051/0004-6361:20078436e",
+      "title": "Accurate early positions for Swift GRBs: enhancing X-ray positions with UVOT astrometry",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Donato+2012",
+      "url": "https://doi.org/10.1088/0067-0049/203/1/2",
+      "title": "The HEASARC Swift Gamma-Ray Burst Archive: The Pipeline and the Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
