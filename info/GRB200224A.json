@@ -1,28 +1,41 @@
 {
   "transient_id": "GRB200224A",
-  "alias": [],
-  "ra": 248.767125,
-  "dec": 41.611667,
-  "T0": "2020-02-24T03:26:19Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 200224A",
+    "BAT 958141",
+    "GRB200224.14"
+  ],
+  "ra": 248.76727,
+  "dec": 41.61174,
+  "T0": "2020-02-24T03:24:49.304000Z",
+  "T0_ref": "GCN 27173（Swift/BAT trigger 958141：At 03:24:49 UT；GCN 27177 T0=03:24:49 UT 互证）；亚秒取触发仪器官方目录 external/swift_bat trigger_time=2020-02-24T03:24:49.304000Z（MET 604207513.792），不写 T0_offset",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 1.7,
-  "pos_ref": "GCN 27179",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 0.43,
+  "pos_ref": "GCN 27182（Swift/UVOT preliminary 位，0.43 arcsec radius 90% confidence）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核 2026-12-28，Rusty-Harpoon@Zcode(A)，PR #2512。T0 改锚（§3.2，bot ETL 时标家族）：旧值 2020-02-24T03:26:19Z 系 MASTER GCN 27172 指向时刻（原文 90 sec after trigger time at 2020-02-24 03:26:19 UT），非触发时刻，extra_data.t0_basis=meta_trigger/t0_note「t0 为 meta trigger-time」系误标（原值备查于此）；新值 = Swift/BAT 触发（trigger 958141）2020-02-24T03:24:49.304000Z，亚秒照录触发仪器官方目录 external/swift_bat（trigger_time 全值，MET 604207513.792），GCN 27173 整秒 At 03:24:49 UT、GCN 27177 T0=03:24:49 UT 互证；GCN 27173 XRT 03:26:26.9 UT 起观测−97.7 s=03:24:49.2 再证；差值 δ=T0旧−T0新=89.696 s，全表 time 平移/按原文历元重算、绝对历元不变，行数行序不变（UVOT/RATIR/LCO/AZT 行另按 §3.8 改窗口中点口径，见行注）；本源无 X 射线（keV）行。\n定位（§3.1）：旧值 ra=248.767125, dec=41.611667（OSN 光学位，GCN 27176 ±1″）配 pos_error=1.7″（XRT enhanced 口径，GCN 27179 radius 90% confidence）——坐标与误差错拼；现采用 Swift/UVOT preliminary 位 ra=248.76727, dec=41.61174（GCN 27182，0.43″ radius 90% confidence，置信度照录）；数值区间实测：与 Tautenburg Gaia DR2 位 16:35:04.11 +41:36:42.4 ±0.5″（GCN 27177）差 0.41″（含 0.43″+0.5″ 误差内）；与 XRT enhanced 248.76655 +41.61133（1.7″ 90%，GCN 27179）差 2.44″（≈1.4σ 于 1.7″⊕0.43″ 合成 90% 半径 1.75″，与 GCN 27182 自述 'consistent with the enhanced XRT position' 相容），仍自洽。备查：XRT enhanced 248.76655, +41.61133（1.7″, 90%, GCN 27179）；XRT 初值 248.7668, 41.6123（2.9″, 90%, GCN 27173）；BAT ground 位 248.743, 41.666（3.5′, 90%, GCN 27194）；BAT onboard 248.794, +41.675（3′, 90%, GCN 27173）；OSN 16:35:04.11 +41:36:42 ±1″（GCN 27176）。\nsub_tag=lgrb：t90=45.0±9.2 s（15–350 keV，GCN 27194，external/swift_bat params.t90 同值），按目录 t90 判 lgrb。\n红移：无测定；GCN 27222 由 u/Rc/Ic 蓝色判「neither at high redshift nor particularly extinguished」，仅定性。\nalias：GRB 200224A（GCN 27173 Swift 原文用名）；BAT 958141（external/swift_bat name_alt 官方目录）；「GRB200224.14」← GCN 27172 原文用名（Swift GRB200224.14，trigger No 958141；GCN OPS 注 .dd 分数日格式与字母 A 等价）。\n检索留证（2026-12-28）：① 仓内 gcn/archive 全文检索 200224 命中 43 篇，其中本源相关 11 篇（27172/27173/27176/27177/27179/27182/27189/27191/27194/27222/27240，另 27181 为 200224B/C 名更正），其余为 LVC S200224ca 及 GRB 200224B/C 各自事件（27174/27175/27178/27183/27208/27215 逐篇排除）；② external/rssgrbag 0 命中、grbsn_webtool 无该事件、uvot_grb/swift_grb 快照无该触发；mpe_greiner 仅目录行（trigger_time 空、无测光）；fermi_gbm bn200224212/416 系 200224B/C（GCN 27181 更正），非本源；③ SciX（api.scixplorer.org）：q=(\"GRB 200224A\" OR \"GRB200224A\") 命中 13 条全部为 GCN 通告（本源 10 篇 + 名更正 1 篇 + 误挂 B/C 2 篇），abs:\"GRB 200224\" 命中 0 条 → 无同行评审研究论文，articles[] 0 条；④ 补 3 行：Tautenburg VB（GCN 27177）、Calar Alto Rc/Ic（GCN 27222）。\n测光限量口径：MASTER GCN 27172 两条限量（P- 13.8 / P| 13.0 @Tmid−T0=95 s，10 s 曝光）系指向跟随视场限量，按 2026-12-20 维护者裁定（宽视场/视场中心限量不入 lc）不录入、不登记 unverified.tsv。\nGext_corr 全表 n 依据：GCN 27182（UVOT 5 行）与 27189（RATIR 2 行）原文明确 not corrected for Galactic extinction；其余 5 通告（27176/27177/27191/27222/27240）全文检索 extinct/corrected/E(B-V)/reddening/Galactic 0 命中（确认无改正声明）→n。\n建库标记勘误：t0_basis/t0_note 原值见首段备查，现按 swift_bat 目录触发时刻改写。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_trigger_time",
+    "t0_note": "t0 为 Swift/BAT 触发时刻（trigger 958141，external/swift_bat 目录亚秒值）；旧伪值 03:26:19Z 系 MASTER 指向时刻，见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
   },
   "articles": [],
   "host_galaxy": null
