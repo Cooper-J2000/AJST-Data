@@ -1,10 +1,12 @@
 {
   "transient_id": "PTF09ge",
-  "alias": [],
+  "alias": [
+    "PTF-09ge"
+  ],
   "ra": 224.262917,
   "dec": 49.611333,
   "T0": "2009-05-07T00:00:00Z",
-  "T0_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）Discovery date（发现时刻）",
+  "T0_ref": "Arcavi+2014（2014ApJ...793...38A）表 1 Discovery Date『2009 May 7』（PTF/P48 发现日期，原文只给日期无 UT 时分，不自行补位；机读表首探测 JD 2454958.675=2009-05-07T04:12 UTC 同日自洽）；TDECat（Langis+2026, 2026A&A...707A.171L）Discovery date 同值采用。TDE 口径：以发现日期为 T0（仓库 TDE 系列惯例，先例 PTF09uj/ASASSN-14ae）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": null,
@@ -12,18 +14,23 @@
   "tag": [
     "tde"
   ],
-  "pos_error": null,
-  "pos_ref": "TDECat（Langis+2026）坐标（J2000）",
-  "redshift_type": "value",
-  "redshift_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）",
-  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；仅基础元数据，光变待补",
+  "pos_error": 0.1,
+  "pos_ref": "Arcavi+2014（2014ApJ...793...38A）表 1 瞬变位 α(J2000)=14:57:03.10、δ(J2000)=+49:36:40.8（P48 影像 SDSS 天测定标，表注『typical errors of 0.1″』→ pos_error=0.1″）；换算 224.2629167/49.6113333，与存位 224.262917/49.611333 角距实算 0.001″（六位小数舍入残差），与原 TDECat 位完全同点",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Arcavi+2014（2014ApJ...793...38A）表 1 redshift 0.064；§2.1『Distance moduli are calculated from spectroscopic redshifts, measured using narrow host features』→ 宿主窄线光谱红移，redshift_type=spec-host；SDSS DR18 宿主光谱 z=0.064609±0.000027 并列备查（见 host_galaxy）",
+  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；仅基础元数据，光变待补。\n\n【审核】2026-12-28（Rusty-Harpoon@Zcode(A)，PR #2497）补光变 164 行并修订元数据如下。\n\n【身份核验】PTF09ge = Arcavi+2014（2014ApJ...793...38A）表 1 事件『09ge』：PTF 档案搜索发现、He-rich TDE 候选、宿主中心重合（ND=1.0）。表 1 坐标与建源 TDECat 位完全同点（见【定位】）；z=0.064、发现日期 2009-05-07 一致；机读表首探测 JD 2454958.675=2009-05-07T04:12 UTC 同日自洽。TNS 无本源条目（wis-tns.org/object/PTF09ge → 404，2026-12-29 实测）。alias 新增 PTF-09ge：van Velzen+2016（2016ApJ...829...19V）与 Jiang+2021（2021ApJ...911...31J）VoR 原文用名『PTF-09ge』。\n\n【定位】维持原值 224.262917/49.611333（= Arcavi+2014 表 1 瞬变位换算值；§3.1 ①已发表文献光学对应体位优先，TDECat 建源值同点位故数值不变、仅改引出处）。pos_error=0.1″（表 1 注典型误差 0.1″）；来源未标注置信水平 → pos_error_confidence 留空。宿主 SDSS DR18 objid 1237661416605548705（GALAXY，z=0.064609±0.000027，r=17.18）目录位 224.263248/49.611380 距瞬变位实算 0.79″（≈0.97 kpc）——SDSS 管线 deV/exp 模型中心与 Arcavi P48 相对配准宿主心（P48 84±42 mas、SDSS 配准 82±81 mas，ND=1.0）口径差异，原文未给宿主中心数值坐标，两值并列备查；host_galaxy 已建立（SDSS 目录 + Arcavi 文献双重支持）。\n\n【红移】维持 0.064（Arcavi+2014 表 1 发表值）；§2.1 明言由宿主窄线光谱测得 → redshift_type 由 value 改 spec-host；SDSS DR18 宿主光谱 z=0.064609±0.000027 并列备查。\n\n【T0】维持 2009-05-07T00:00:00Z（Arcavi 表 1『2009 May 7』=TDECat Discovery date；原文只给日期，不自行补 UT 时分；TDE 家族口径发现日期为 T0，先例 PTF09uj/ASASSN-14ae）；无 T0_offset。\n\n【tag/sub_tag】tag=tde 维持（Arcavi+2014 判据：宿主中心重合 ND=1.0 + 宽 He 线 + 大振幅慢衰减 + E+A 型宿主；Langis+2026 TDECat 收录）。tags.json 无 TDE 子类词条，sub_tag 维持空。\n\n【测光入库】新增 164 行：① Arcavi+2014 VoR 表 2 机读表（IOP content.cld.iop.org revision1/apj499825t2_mrt.txt，2026-12-29 下载，sha256=5e2c1f01899c5fc301f08a2d6c5e6e99f368d9a6f2bb36e25e7ac831b4c79e2e，build_lc.py 内嵌断言）PTF09ge 全部 160 行（MRT 行序不动）：P48 g×12、P48 r（Mould R）×101、P60 g×17、P60 r×15、P60 i×15；3σ 上限 28 行（表 2 表注『Upper Limits Mark 3σ Non-detections』）→ upperlimit=y；AB 系统（§2.1）；银消改正已做（§2.1『We correct for Galactic extinction using the Schlafly & Finkbeiner (2011) maps, extracted via NED』）→ Gext_corr=y 全表留证；宿主扣除差分 PSF 测光（§2.1 image subtraction）。JD 为原文单历元（0.001 d 粒度，起点/中点未说明 → time_err 留空，先例 PTF09uj）；time=(JD−2454958.5)×86400，mjd=JD−2400000.5（7 位小数）。② Jiang+2021 VoR 表 2 PTF09ge 全部 2 历元 W1/W2 共 4 行：fW1=0.063±0.007/0.039±0.007、fW2=0.041±0.012/0.026±0.011 mJy（宿主基线扣除 IR echo；3σ 表述按波段如实限定：W1 波段 3σ 信号探测（SNR=9.0/5.6），W2 原文自述无 3σ 信号但表 2 给测量值（SNR=3.4/2.4）、upperlimit=n 照录，与原文 §3.1『PTF-09ge and PTF-09axc only shows a 3σ signal in W1 band but not in W2 band』矛盾已如实记录于行 comment）；历元=表 1 MJDpeak 54992+Days(rest)×(1+z)（z=0.064 同表）：200→MJD 55204.8（2010-01-08）、362→55377.168（2010-06-30），两历元相距 172.368 d≈WISE 半年视距（自洽）；time_err=±63079 s（MJDpeak 与 Days 双整数精度平方和开根）；Gext_corr=n（全文检索无银河消光改正声明）。\n\n【检索留证】（2026-12-28/29）仓内：gcn/archive 46,198 篇全文 grep『PTF09ge/PTF 09ge/09ge』0 命中（TDE 非 GRB，无 GCN 通告）；external/rssgrbag 74 源 0 命中；external/grbsn_webtool 63 事件 0 命中。外部 SciX：题录检索 q=PTF09ge 命中 9 篇、全文检索 full:PTF09ge 命中 86 篇（存档 scix_ptf09ge_search.json/scix_full_ptf09ge.json），逐篇判读——Arcavi+2014（VoR 表 2 机读表 160 行入库）、Jiang+2021（W1/W2 4 行入库）、van Velzen+2016（W1 相对测光仅图 2 无逐点绝对值，表 2 仅均值 16.96 Vega 与 rms → 不入库）、van Velzen+2019（GALEX FUV/NUV 22.1±0.4/21.1±0.3 为宿主总流量（表 1 注 pre-flare）不入 lc；HST ACS/SBC F125LP/F150LP 0.1″ 口径晚期点 23.09±0.04/23.12±0.07（GO-14255）原文未给逐目标观测日期且 filters.json 缺 F125LP/F150LP 键 → 不入库，PR 待决①）、Hung+2018（表 3 仅选择判据，无本源测光）、Charalampopoulos+2022（2022A&A...659A..34C）/Mockler+2019（2019ApJ...872..151M）/TDECat（Langis+2026 自述 PTF09ge 数据取自 Arcavi+2014 图 12/14，转引/再处理不另入库）、Jonker+2020（X 射线，范围外）、其余为宿主/理论/综述无本源测光 → 补 164 行。\n\n【X 射线】Arcavi+2014 表 5：ROSAT（1990-07~1991-02）<4.33e42 erg/s、Swift XRT（2014-03~04）<2.27e42 erg/s 非探测；Jonker+2020（2020ApJ...889..166J）Chandra（ObsID 19531，34.15 ks，MJD 58024.847=2017-09-28）探测到软 X 射线源（0.3–7 keV 43 counts，距其表 2 光学位 0.24″）——X 射线范围外不入 lc，仅记录。\n\n【宿主】Arcavi+2014 §3.1 ND=1.0（宿主中心重合）、§3.3 宿主光谱 E+A 型伴弱 Hα、宿主 SED 分析（M=1.05e10 M☉，表 4）；SDSS DR18 objid 1237661416605548705（host_galaxy 已建，见该对象）z=0.064609±0.000027；Jonker+2020 表 2 光学位 14:57:03.18/+49:36:40.97 即 SDSS 宿主目录位（并列口径，同【定位】注）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "discovery_filter": "R (PTF)",
     "discovery_mag": "19.22",
-    "ingest_source": "scix_tdecat_20261104"
+    "ingest_source": "scix_tdecat_20261104",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
   },
   "articles": [
     {
@@ -31,7 +38,39 @@
       "source": "bot",
       "title": "Repeating flares, X-ray outbursts and delayed infrared emission: A comprehensive compilation of optical tidal disruption events: TDECat",
       "url": "https://ui.adsabs.harvard.edu/abs/2026A&A...707A.171L"
+    },
+    {
+      "name": "Arcavi+2014",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A Continuum of H- to He-rich Tidal Disruption Candidates With a Preference for E+A Galaxies",
+      "url": "https://doi.org/10.1088/0004-637X/793/1/38"
+    },
+    {
+      "name": "van Velzen+2016",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Discovery of Transient Infrared Emission from Dust Heated by Stellar Tidal Disruption Flares",
+      "url": "https://doi.org/10.3847/0004-637X/829/1/19"
+    },
+    {
+      "name": "van Velzen+2019",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Late-time UV Observations of Tidal Disruption Flares Reveal Unobscured, Compact Accretion Disks",
+      "url": "https://doi.org/10.3847/1538-4357/ab1844"
+    },
+    {
+      "name": "Jiang+2021",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Infrared Echoes of Optical Tidal Disruption Events: ∼1% Dust-covering Factor or Less at Subparsec Scales",
+      "url": "https://doi.org/10.3847/1538-4357/abe772"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "ra": 224.263247601559,
+    "dec": 49.611380394769,
+    "redshift": 0.064609,
+    "redshift_err": 2.692944e-05,
+    "redshift_type": "spec",
+    "comment": "SDSS DR18 PhotoObj objid 1237661416605548705（class GALAXY，u/g/r/i/z=19.63/17.96/17.18/16.81/16.52，petroRad_r=4.07″；skyserver.sdss.org dr18 SkyServerWS SQL 2026-12-29 实测）；距瞬变位（Arcavi 表 1）角距实算 0.79″（≈0.97 kpc @ z=0.064, H0=70）——SDSS 管线 deV/exp 模型中心与 Arcavi P48 相对配准宿主心（84±42 mas，ND=1.0）口径差异，两值并列备查；Arcavi+2014 §3.3 宿主光谱 E+A 型伴弱 Hα；Jonker+2020 表 2 光学位（14:57:03.18/+49:36:40.97）即本目录位",
+    "source": "SDSS DR18（skyserver.sdss.org SQL，2026-12-29，objid 1237661416605548705）+ Arcavi+2014（2014ApJ...793...38A）§3.1/§3.3"
+  }
 }
