@@ -1,33 +1,49 @@
 {
   "transient_id": "GRB180715B",
-  "alias": [],
-  "ra": 235.069,
-  "dec": -0.925,
-  "T0": "2018-07-16T04:18:00Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 180715B",
+    "GRB180715741",
+    "bn180715741"
+  ],
+  "ra": 210.65,
+  "dec": 82.06,
+  "T0": "2018-07-15T17:47:19.090Z",
+  "T0_ref": "external/fermi_gbm（HEASARC FERMIGBRST 2026-07-19 快照）trigger_name=bn180715741 trigger_time=MJD 58314.741193177＝2018-07-15T17:47:19.090Z（§3.2 亚秒直接取触发仪器目录值）；GCN 23013（AstroSat CZTI）同引 GBM trigger 553369644＝17:47:19.090 UT 互证；Ahumada+2022（ApJ 932,40）表 1 JD 2458315.2412 互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
-  "redshift": 0.11,
+  "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 18432.0,
+  "pos_ref": "external/fermi_gbm（FERMIGBRST 2026-07-19 快照）bn180715741：ra=210.65、dec=82.06（J2000）、error_radius=5.12 deg＝18432.0″（统计 1σ）",
   "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
+  "redshift_ref": null,
+  "comment": "审核链（Rusty-Harpoon@Zcode(A) 2026-12-27，PR #2338）：[身份] 本源＝Fermi GBM 短暴 GRB 180715B＝trigger 553369644＝FERMIGBRST trigger_name=bn180715741（name 字段 GRB180715741）：GCN 22969（ZTF follow-up）与 GCN 23013（AstroSat CZTI）均以 trigger 553369644 指称 GRB 180715B 且 CZTI 实探该暴；Ahumada+2022（ApJ 932,40）表 1 同行绑定 GRB 180715B/553369644/JD 2458315.2412。同日划界：2018-07-15 GBM 触发 3 次——bn180715087（02:05:14.476 UT，无 GCN、库内无源）、bn180715755（18:07:05.061 UT）＝Swift/BAT trigger 848048＝GRB 180715A（库内已审源，PR #1785）、bn180715741（17:47:19.090 UT）＝本源。bot ETL 曾把 bn180715755（GRB 180715A）目录坐标误挂本源（旧位与新位角距实算 83.70 deg）。[T0] 旧值 2018-07-16T04:18:00Z＝GCN 22969 ZTF 观测序列起始（原文 beginning at 04:18 UT on 2018 July 16 (10:22 hours after the burst trigger time)），属 Issue #84 观测窗口起点当触发家族（extra_data 原 t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」与实际不符，Issue #68 家族，原值留档于此）；改取触发仪器目录亚秒值 2018-07-15T17:47:19.090Z（T0_MJD=58314.7411932，§3.2 亚秒直接改进 T0、不写 T0_offset），δ=T0_new−T0_old=−37840.91 s；互证：GCN 23013 同引 17:47:19.090 UT、Ahumada+2022 表 1 JD 2458315.2412、同日 GRB 180715A 审核记录（PR #1785）亦列 17:47:19.090=GRB180715741=GRB 180715B。时间口径矛盾如实记录：GCN 22969 自述观测起点 04:18 UT＝触发后 10.5114 h（实算），与其自述「10:22 hours」（10.37 h）及 Ahumada+2022 §4.3/表 3「10.3 hr」互差 8.5–12.7 min（四舍五入级），按 §3.8 取触发仪器锚，观测窗起点 04:18 UT 精度到分备查。原文笔误：GCN 23013 称 peak at 17:47:19.5 UT, ~4 s after the GBM trigger——17:47:19.5 距 17:47:19.090 实为 0.41 s，与「~4 s」自相矛盾，本库不采用该相对表述。[定位] 旧值 ra=235.069/dec=−0.925（pos_error 空）＝FERMIGBRST bn180715755（＝Swift GRB 180715A）目录坐标误挂，留档备查；本源无已发表光学/NIR/射电对应体（Ahumada+2022 §4.3：覆盖 254 deg²≈37% C.R.，14 个候选体全部否证为慢演变量/AGN（Milliquas）/SN Ia-91T（ZTF18abhbfqf）/CV（ZTF18aauhpyb），无一与 SGRB 成协，表 4 逐条有 rejection criteria），无 Swift/XRT 观测（external/swift_xrt_live 快照（README 实测 1727 数据行，覆盖 2004-12-18 至 2026-01）全文检索「180715」0 命中；相邻区间 GRB 180709A→180720B 整段缺席〔含已审 GRB 180715A〕，该目录只收有 XRT 定位的余辉，非漏检），按 §3.1 优先级③取触发仪器 FERMIGBRST 离线精化位 ra=210.65、dec=82.06（J2000），error_radius=5.12°＝18432.0″；置信水平：FERMIGBRST error_radius 为统计 1σ（external/fermi_gbm README 与 HEASARC fermigbrst 文档口径；先例 GRB210927A/GRB250502B 同取 1sigma）→ pos_error_confidence=1sigma。[分类] sub_tag=sgrb 维持：FERMIGBRST t90=1.664±1.421 s（50–300 keV）＜2 s，按目录 t90 判 sgrb；Ahumada+2022 表 1 T90=1.7±1.4 s、全文按 SGRB 类别处理；GCN 23013（CZTI 累积）T90=1.7 s，三路一致。[红移] 旧值 0.11 系 GCN 22969/Ahumada+2022 表 4 无关场候选体 SN Ia-91T ZTF18abhbfqf 的宿主红移（z=0.110，from host galaxy features），被 bot 误挂本暴——删除（redshift 置 null）；本暴无对应体与宿主证认，红移未知。[测光检索（2026-12-27）] ① 仓内 gcn/archive 46,198 篇全文检索（GRB180715B∪GRB 180715B∪553369644∪180715741∪bn180715741）命中 2 篇（22969/23013）逐篇实读，另同日族「GRB 180715A」16 篇（22947/22948/22949/22950/22951/22952/22953/22954/22955/22956/22967/22968/22978/23012/23059/23217，属库内源 GRB180715A 非本源）；external/rssgrbag（140 行/74 源）与 external/grbsn_webtool（63 事件）0 命中；GCN 站 gcn.nasa.gov/circulars/22969 与 /23013 页面实取（题名与正文关键句 GRB180715B、trigger 553369644、17:47:19.090 UT、04:18 UT 均与仓内存档一致）；② SciX（api.scixplorer.org，token）检索「GRB180715B」（1 命中）∪「180715B」（1 命中）∪full:「180715B」（2 命中）∪「553369644」（1 命中）＝2 篇 GCN＋研究论文 1 篇（Ahumada+2022 ApJ 932,40，DOI 10.3847/1538-4357/ac6c29，VoR PDF 已实取核对）；③ TNS 不适用（GRB 非 AT/SN/CV 类、无对应体候选报告）。[入库口径] 按维护者 2026-12-20 裁定（宽视场误差框扫描上限/指向中心极限/区域平均极限/典型深度上限不入 lc；追溯实锤 commit 1f6f7da7＋94e83ea0），lc 原 2 行（bot 自 GCN 22969 抄录 r>21.4/g>21.3 mag，两行同锚 time=70920 s、mjd=58316.0＝2018-07-17T00:00 UTC，与 T0_old 自洽）为定位区巡天典型深度上限（GCN 22969：The median 5-sigma upper limit for an isolated point source in our images；Ahumada+2022 表 3：median r-band 5σ limit r>21.4 mag），非源位置测光，整文件撤回（lc/GRB180715B.csv 删除，2→0 行）；原文其余限量均不入库备查——GCN 22969 分夜中位限（July 16：r>21.4/g>21.6；July 17：r>21.4/g>21.3，July 17 侧无显式时刻锚点）、Ahumada+2022 表 3 观测窗 Tb+10.3–35.5 hr、单帧 180 s(rgr)/240 s(rg)、14 个候选体测光；本源按「仅有宽场跟随」作零测光条目处理（T0/定位/alias 照常）。alias 证据：GRB 180715B ← GCN 22969/23013 原文用名（subject/eventId）；GRB180715741 ← external/fermi_gbm（FERMIGBRST）name 字段目录真名（＝GCN 23013 所引 trigger 553369644 的官方编号对应，trigger_name=bn180715741）；bn180715741 ← 同目录 trigger_name 字段（Fermi Trigger Designation）。",
   "sub_tag": [
     "sgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "1sigma",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "external/fermi_gbm bn180715741",
+    "t0_note": "T0 为 Fermi GBM 触发时刻 2018-07-15T17:47:19.090 UT（FERMIGBRST bn180715741 trigger_time=MJD 58314.741193177；GCN 23013 与 Ahumada+2022 表 1 互证）；bot 原值 2018-07-16T04:18:00Z 系 GCN 22969 ZTF 观测序列起点误作触发（δ=−37840.91 s；原 t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」留存于 comment）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Ahumada+2022",
+      "url": "https://doi.org/10.3847/1538-4357/ac6c29",
+      "title": "In Search of Short Gamma-Ray Burst Optical Counterparts with the Zwicky Transient Facility",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
