@@ -1,25 +1,26 @@
 {
   "transient_id": "GRB110721A",
   "alias": [
+    "GRB 110721A",
     "GRB 110721.200",
     "bn110721200"
   ],
-  "ra": 333.4,
-  "dec": -39.0,
-  "T0": "2011-07-21T04:48:00Z",
-  "T0_ref": null,
+  "ra": 333.53,
+  "dec": -38.58,
+  "T0": "2011-07-21T04:47:43.761Z",
+  "T0_ref": "external/fermi_gbm trigger_time=2011-07-21T04:47:43.761Z；GCN 12187 通告 04:47:43.75 UT（trigger 332916465 / 110721200）互证",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
-  "redshift": 0.382,
+  "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "catalog:mpe_greiner",
+  "pos_error": 432,
+  "pos_ref": "catalog:fermi_lat (2FLGC, Ajello+2019)",
   "redshift_type": null,
-  "redshift_ref": "catalog:liang2023",
-  "comment": "catalog-only: Liang+2023 Fermi-GBM spectral-energy sample (ApJS 266, 31)",
+  "redshift_ref": null,
+  "comment": "Fermi/GBM+LAT 亮长暴，无已确认余辉、无红移。T0：触发仪器 GBM 官方目录亚秒值 2011-07-21T04:47:43.761Z（external/fermi_gbm trigger_time；GCN 12187 通告 04:47:43.75 UT、trigger 332916465 / 110721200 互证）；旧值 04:48:00Z 系 Liang+2023 目录取整分钟（external/liang2023 trigger_time 同值），δ=T0新-T0旧=-16.239 s，全表 mjd 按 mjd=T0+time 重算（7 位小数）。备查：2FLGC trigger_time=2011-07-21T04:47:42.996Z（external/fermi_lat，与 GBM 目录差 0.765 s，目录换算口径差）；Konus-Wind 触发 04:47:46.887（GCN 12191，T0=17266.887 s UT）；AGILE/MCAL 04:47:43Z（external/agile_mcal）。定位：旧值 (333.4, -39.0) 为 GCN 12188 LAT 初步地面位（误差 0.75 deg/90%、0.51 deg/68%，仅统计误差；mpe_greiner 目录同值）；改用 2FLGC 官方目录精化位 (333.53, -38.58)、error_radius=0.12 deg=432 arcsec（external/fermi_lat，Ajello+2019 ApJ 878, 52 VoR 目录，HEASARC 2022-06 更新，晚于 GCN 通告故取目录值）；该目录未标注置信水平（snapshot README 按目录论文惯例推定 1σ 统计误差），故 pos_error_confidence 留空。IPN 三角定位（GCN 12195）：3σ 误差框 2250 平方角分，中心 (332.456, -38.628)，与 LAT 圈联合框约 1200 平方角分。对应体证伪链：GCN 12192 GROND 在 Swift/XRT 源（22h14m38.27s, -38:35:36.3, 6.8″）内报候选体 (333.6591, -38.5933)±0.3″ 及 g'r'i'z'JHK 测光；GCN 12193 Gemini/GMOS 谱 CaII H&K 给 z=0.382（或 Lyα z=3.512），源延展、更像 z=0.382 早型星系；GCN 12195 IPN：候选体在 IPN 误差框之外、不大相关；GCN 12212 Swift 晚期 XRT（~150 h）未探测（3σ<2.5e-3 cts/s，0.3-10 keV），光度与低光度 AGN 一致；GCN 12245 EVLA（Jul 26.29，4.5/7.9 GHz）：X 射线源疑似 AGN PKS 2211-388（距 XRT 定位 9″，4.5 GHz 0.75 Jy / 7.9 GHz 0.35 Jy），光学候选体与 PKS 2211-388 相距 ~10″、与两者皆无关；Greiner+2024 (A&A 691, A158, GROND 团队余辉编目) CDS tableb1 记本暴 GROND 观测 Det=n、T-To=92752 s、GCN 12192，tablea2（未发表余辉测光 123 数据行）无本源行；Selsing+2019 (A&A 623, A92) C.28：+28.7 h X-shooter 谱重分箱后仅见宽而暗弱 trace（下探 ~580 nm、与狭缝中心偏 2.5″）、无可用红移，acquisition 像上限 R>24。综上 GRB 本体无已确认余辉与红移：redshift 置 null（z=0.382 系被证伪候选体星系值，后续文献 Selsing+2019/Liang+2023 系沿用 GCN 12193）。注意：extra_data.params 中 ep_rest/t90_rest/lp_iso/eiso 等系 Liang+2023 按 z=0.382 计算，随红移撤销需维护者统一处置（params 只读，本 PR 不动）。sub_tag lgrb：按 GBM 目录 t90=21.8216±0.572448 s（50-300 keV，external/fermi_gbm）判 lgrb；GCN 12187 初步 T90=24.45 s（50-300 keV）备查。sub_tag Fermi-LAT：LAT 探测（GCN 12188）。alias 证据：「GRB 110721A」← GCN 12187/12188 主题行原文用名（external/fermi_lat、external/swift_grb、external/agile_mcal 目录 name 同形）；「GRB 110721.200」← GCN 12187 原文 trigger 名 110721200 加日期小数形，external/fermi_gbm 目录 name_alt 原文用名；「bn110721200」← external/fermi_gbm 目录 name_alt 原文用名（GCN 12187 原文 trigger 332916465 / 110721200 同串）。测光检索（2026-12-25）：仓内 gcn/archive 全文检索 110721A/332916465/110721200 共 9 篇（12187/12188/12191/12192/12193/12194/12195/12212/12245；含测光或上限者：12192 GROND 7 值、12194 UVOT 3 上限、12245 EVLA 场 AGN 流量）；external/rssgrbag 0 行；external/grbsn_webtool 无本事件；audit/leads 4 张卡涉及本源（greiner2024/selsing2019 已取 VoR/CDS 原文核实并入行，gan2026/fraija2026 mention-only 无数据）；SciX 检索（token 主通道，q=title/abs:\"GRB 110721A\"）命中 26 篇（含 9 篇 GCN，其余为 prompt 谱/偏振/理论文，无余辉测光专文；Fraija+2017 实读 arXiv PDF 仅有 LAT 光变建模与两候选红移转引，无余辉测光表）；TNS 不适用（无 AT/SN 编号的光学发现）。结论：GRB 余辉测光仅有被证伪候选体方向的记录——lc 12 行（GROND 7 + EVLA 1 修正 + UVOT 上限 3 + X-shooter acquisition 上限 1）全部 discard=y 留档，本 PR 补 4 行。",
   "sub_tag": [
     "lgrb",
     "Fermi-LAT"
@@ -87,7 +88,12 @@
         "v": 15.790159189580317
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
   },
   "articles": [
     {
@@ -180,6 +186,20 @@
       "source": "bot",
       "title": "Revisiting the Spectral-Energy Correlations of GRBs with {\\it Fermi} Data I: Model-wise Properties",
       "url": "https://ui.adsabs.harvard.edu/abs/2022arXiv221112187L/abstract"
+    },
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND gamma-ray burst sample. I. Overview and statistics",
+      "bibtex": "@ARTICLE{2024A&A...691A.158G,\n       author = {{Greiner}, J. and {Kr{\\\"u}hler}, T. and {Bolmer}, J. and {Klose}, S. and {Afonso}, P.~M.~J. and {Elliott}, J. and {Filgas}, R. and {Graham}, J.~F. and others},\n        title = \"{The GROND gamma-ray burst sample. I. Overview and statistics}\",\n      journal = {\\\\aap},\n         year = 2024,\n        month = dec,\n       volume = {691},\n          eid = {A158},\n        pages = {A158},\n          doi = {10.1051/0004-6361/202449659},\narchivePrefix = {arXiv},\n       eprint = {2410.14441},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024A%26A...691A.158G},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Selsing+2019",
+      "url": "https://doi.org/10.1051/0004-6361/201832835",
+      "title": "The X-shooter GRB afterglow legacy sample (XS-GRB)",
+      "bibtex": "@ARTICLE{2019A&A...623A..92S,\n       author = {{Selsing}, J. and {Malesani}, D. and {Goldoni}, P. and {Fynbo}, J.~P.~U. and {Kr{\\\"u}hler}, T. and {Antonelli}, L.~A. and others},\n        title = \"{The X-shooter GRB afterglow legacy sample (XS-GRB)}\",\n      journal = {\\\\aap},\n         year = 2019,\n        month = apr,\n       volume = {623},\n          eid = {A92},\n        pages = {A92},\n          doi = {10.1051/0004-6361/201832835},\narchivePrefix = {arXiv},\n       eprint = {1802.07727},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2019A%26A...623A..92S},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
