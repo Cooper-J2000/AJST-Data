@@ -1,10 +1,16 @@
 {
   "transient_id": "GRB240805A",
-  "alias": [],
-  "ra": 190.45,
-  "dec": -54.02,
-  "T0": "2024-08-05T02:02:20Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 240805A",
+    "GRB240805085",
+    "GRB 240805.085",
+    "bn240805085",
+    "BAT 1246907"
+  ],
+  "ra": 190.91475,
+  "dec": -53.59526,
+  "T0": "2024-08-05T02:02:20.309Z",
+  "T0_ref": "GCN 37031（Fermi GBM Team）原文 \"At 02:02:20 UT on 5 Aug 2024, the Fermi Gamma-ray Burst Monitor (GBM) triggered and located GRB 240805A (trigger 744516145.309414 / 240805085)\"；触发仪器目录 external/fermi_gbm（bn240805085）trigger_time=2024-08-05T02:02:20.309Z，整数秒与通告一致、小数与通告触发号小数 .309414 一致，按 2026-12-06 维护者裁定直接取目录亚秒值（先例 PR #1499 GRB210905A，commit d8da5ea6）；GCN 37042（Fermi-LAT）与 GCN 37075（GBM 团队）均记 02:02:20.31 UT 互证；Swift/BAT（trigger 1246907，02:02:22.641800Z，晚 2.3328 s）、INTEGRAL/IBAS（02:02:20 UT，GCN 37037）、SVOM/GRM（02:02:21.400 UT，GCN 37054）、Konus-Wind（02:02:22.029 UT，GCN 37077）为同一暴的独立触发，T0 取最早触发历元（先例 GRB160905A）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -12,21 +18,27 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 37042",
+  "pos_error": 2.1,
+  "pos_ref": "GCN 37045（Swift-XRT team）enhanced position 原文 \"RA, Dec = 190.91475, -53.59526 … with an uncertainty of 2.1 arcsec (radius, 90% confidence)\" → pos_error=2.1″、pos_error_confidence=90（原文声明 90%）；按 §3.1 定位优先级②（XRT enhanced），旧值 ra=190.45、dec=-54.02（GCN 37042 Fermi-LAT 地面位，误差半径 0.45°=1620″，90% containment 仅统计误差）留 comment 备查",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "由 GCN 通告 LLM 抽取导入（bot gcn_llm_extract）。审核 2026-12-28（Rusty-Harpoon@Zcode(A)）。① T0＝触发时刻：GCN 37031 原文 \"At 02:02:20 UT on 5 Aug 2024, the Fermi Gamma-ray Burst Monitor (GBM) triggered and located GRB 240805A (trigger 744516145.309414 / 240805085)\"；触发仪器目录 external/fermi_gbm（bn240805085）trigger_time=2024-08-05T02:02:20.309Z，整数秒与通告一致、小数与通告触发号小数 .309414 一致，按 2026-12-06 维护者裁定直接取目录亚秒值改进 T0（先例 PR #1499 GRB210905A，commit d8da5ea6）；GCN 37042（LAT）与 GCN 37075（GBM 团队）均记 02:02:20.31 UT 互证。原 T0=2024-08-05T02:02:20Z（整秒），δ=+0.309 s；全表 time 不动、mjd=T0+time 重算（恰 7 位小数）。多仪器触发：Swift/BAT trigger 1246907＝02:02:22.641800Z（external/swift_bat 快照 trigger_time；GCN 37032 记 02:02:22 UT），晚于 GBM 2.3328 s，为同一暴的独立触发，T0 取最早触发历元（先例 GRB160905A）；INTEGRAL/IBAS 触发 02:02:20 UT（GCN 37037）、SVOM/GRM T0=02:02:21.400 UT（GCN 37054）、Konus-Wind T0=02:02:22.029 UT（GCN 37077）互证；Swift XRT/UVOT 后随数据时间轴以 BAT 触发为纪元，UVOT 行入库时已加 T0_BAT−T0_GBM=+2.3328 s 换算至本库 T0（见各行 comment）。② 定位：按 §3.1 优先级②取 Swift-XRT enhanced 位——GCN 37045 \"RA, Dec = 190.91475, -53.59526 … with an uncertainty of 2.1 arcsec (radius, 90% confidence)\" → pos_error=2.1″、pos_error_confidence=90（原文声明 90%）。旧定位 ra=190.45、dec=-54.02（GCN 37042 Fermi-LAT 地面位，误差半径 0.45°=1620″，90% containment 仅统计误差）留此备查；其距 XRT 位实测 1820.5″=0.5057°，略超出该纯统计半径（LAT 离轴 59°、未含系统差，非矛盾）；INTEGRAL 精化位（GCN 37037，190.9054/−53.5962，1.5′ 90% c.l.）距 XRT 位 20.3″、BAT 地面精化位（GCN 37083）距 29.3″，均在各自 90% 半径内，身份互证一致。优先级①（已发表光学对应体天测位）不存在：全程无光学对应体报道（见⑥）。③ 分类：t90=10.7522±0.362053 s（external/fermi_gbm 目录，50-300 keV）＞2 s，按目录 t90 判 lgrb（2026-10-26 裁定口径）；GCN 37075 \"duration (T90) of about 10.8 s (50-300 keV)\"、GCN 37083 BAT T90=37.34±6.22 s（15-350 keV）、GCN 37077 Konus-Wind \"long-duration\" 相互一致。Fermi-LAT 探测（GCN 37042：触发后 0-100 s ＞100 MeV 光子流量 (3.6±1.3)E-5 ph/cm2/s、光子指数 −2.0±0.3、最高 1.6 GeV 事件）→ sub_tag 增列 Fermi-LAT。④ 别名出处：GRB 240805A＝GCN 37031/37032/37037 等多通告原文用名；GRB240805085＝GCN 37031 原文用名（\"/ 240805085\"），亦为 external/fermi_gbm 目录 name_alt；GRB 240805.085＝external/fermi_gbm 目录 name_alt 原文用名（GCN 37031 所记同一触发的 GBM 官方形态）；bn240805085＝external/fermi_gbm 目录 name_alt 原文用名（HEASARC bn 形态，GCN 37031 同记 240805085）；BAT 1246907＝GCN 37032 原文用名（\"trigger=1246907\"），亦为 external/swift_bat 目录 name_alt。⑤ 红移：无任何光谱/测光红移报道（无光学对应体、无宿主证认），维持 null。⑥ 测光检索（2026-12-28）：仓内 gcn/archive 全文子串 '240805A' 命中 14 篇（37031/37032/37037/37041/37042/37045/37047/37048/37054/37056/37075/37077/37083/37099）、'bn240805085' 1 篇（37031）；含测光/上限值的仅 GCN 37056（Swift/UVOT 7 条 3σ 上限，本 PR 全部入库）与 GCN 37099（ATCA 9 GHz 2 条上限，已在库、本 PR 补 time_err 并随 T0 重算 mjd）；external/rssgrbag（140 行）与 external/grbsn_webtool（61 个 GRB-SN 事件目录）无本源数据命中（『240805』子串仅命中 GRB111228A 数据文件内数值串 5.92408056e-10 等，非引用）；SciX 检索 abs/title:\"GRB 240805A\"=14 篇、full:\"GRB 240805A\"=14 篇（均 GCN）、full:\"bn240805085\"=3 篇、full:\"240805A\"=15 篇——非 GCN 命中仅 2026ApJS..286...45D（GRBAlpha/VZLUSAT-2 CubeSat 伽马射线暂变目录，DOI 10.3847/1538-4365/ae9c3b），其数据为 CubeSat 伽马射线计数、无光学/射电测光，不入库；MASTER（GCN 37047/37048）为误差盒扫描/视场中心上限（37048 表列 7 条视场中心 C 波段上限 16.1-18.5 mag，坐标为误差盒内指向中心而非源位置），按 2026-12-20 维护者裁定不入 lc（撤回口径：不计入行数）；mpe_greiner 目录本源条目无 OT 记录；本源无光学对应体故无 TNS/AT 条目可查。本 PR 新增 7 行（GCN 37056 UVOT）、修改 2 行（GCN 37099 ATCA）。",
   "sub_tag": [
-    "lgrb"
+    "lgrb",
+    "Fermi-LAT"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
   },
   "articles": [],
   "host_galaxy": null
