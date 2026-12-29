@@ -1,29 +1,59 @@
 {
   "transient_id": "GRB200411A",
-  "alias": [],
+  "alias": [
+    "GRB 200411A",
+    "BAT 965784",
+    "GRB200411187",
+    "GRB 200411.187",
+    "bn200411187"
+  ],
   "ra": 47.66418,
   "dec": -52.31764,
   "T0": "2020-04-11T04:29:02.456140Z",
-  "T0_ref": null,
+  "T0_ref": "external/swift_bat（Swift/BAT 目录，trigger 965784）trigger_time=2020-04-11T04:29:02.456140Z（2026-12-25 读取）；GCN 27536 通告整秒 04:29:02 UT 同值；多仪器触发：Fermi/GBM trigger 608272147/200411187 于 04:29:02.52 UT（GCN 27535/27543）、external/fermi_gbm trigger_time=2020-04-11T04:29:02.522Z，亚秒矛盾有 Swift 取 Swift（§3.2/§3.8），T0 不改仅补证",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/UVOT",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 1.5,
-  "pos_ref": "GCN 27538",
+  "pos_ref": "GCN 27538（Enhanced Swift-XRT position：RA,Dec=47.66418,-52.31764，1.5″ radius，90% confidence 原文明示；astrometrically corrected XRT-UVOT alignment/USNO-B1，Goad+2007/Evans+2009 方法）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "①身份：Swift/BAT trigger 965784（GCN 27536 原文 'trigger=965784'、At 04:29:02 UT triggered，single peak ~0.5 s）与 Fermi/GBM trigger 608272147/200411187（GCN 27535/27543，04:29:02.52 UT）同刻触发同一天体，GBM 定位与 Swift 位置一致（GCN 27543 原文）；MASTER-SAAO 述 '46701 sec after trigger time at 2020-04-11 17:27:24 UT' 反算触发≈04:29:03 UT（GCN 27542，整秒舍入互证）。同日（2020-04-11）external/swift_bat 与 external/fermi_gbm 目录均仅此一暴（fermi_gbm 次近为 04-12 的 200412290/200412381；swift_bat 次近为 04-16 GRB 200416A），无同日切分混淆；IPN 环形定位未见 GCN 通告（mpe_greiner 目录 IPN=y 备查）。②T0：原库 2020-04-11T04:29:02.456140Z 已=触发仪器 Swift/BAT 官方目录亚秒值（external/swift_bat trigger_time=2020-04-11T04:29:02.456140Z，trigger 965784），本审核不改、补 T0_ref；多仪器触发的 GBM 目录 trigger_time=2020-04-11T04:29:02.522Z（external/fermi_gbm，GCN 27543 为 04:29:02.52 UT）与 BAT 差 65.86 ms，亚秒矛盾有 Swift 取 Swift（§3.2/§3.8），差值≥60 ms 已在 PR 说明报告。③定位：ra/dec=47.66418,-52.31764 维持 GCN 27538 XRT enhanced 位（1.5″ radius，90% confidence 原文明示→pos_error_confidence=90；2026-11-30 裁定②级），无已发表光学/NIR 对应体（UVOT 9 波段 3σ 上限均非探测 GCN 27539、MASTER GCN 27542 与 ATCA GCN 27573 均未检出）；旧值备查链：BAT onboard 位 47.659,-52.314（3′ radius，90%，GCN 27536）→BAT ground 位 47.686,-52.320（1.6′，sys+stat 90%，GCN 27545）→promptly XRT 位 47.66239,-52.31805（3.5″，90%，GCN 27536）→enhanced 位（现值）。bot Trigger_Instrument=Swift/UVOT 系误挂（UVOT 非触发仪器；Swift 触发由 BAT 发出，GCN 27536）→改 Swift/BAT。④分类：tag=grb、sub_tag=sgrb——按触发仪器目录 t90=0.2199999±0.04472132 s（15-350 keV，external/swift_bat；GCN 27545 refined T90=0.22±0.04 s 同值）判 sgrb；GBM t90=1.44±0.505964 s（50-300 keV，external/fermi_gbm）亦 <2 s；GCN 27535 'likely SHORT'、GCN 27573 'short GRB'、GCN 27589 'short-duration'、Fong+2022 表 SGRB（T90=0.22 s，短暴分类概率 0.98）一致。⑤alias 出处：「GRB 200411A」= GCN 27535/27536 原文用名（external/swift_bat name 同值）；「BAT 965784」= external/swift_bat name_alt 官方目录出处（GCN 27536 原文 trigger=965784）；「GRB200411187」「GRB 200411.187」「bn200411187」= external/fermi_gbm（FERMIGBRST）name_alt 官方目录出处（GCN 27535 原文 'trigger 608272147.522124 / 200411187'）。⑥宿主：不定论→host_galaxy 与 redshift 均留空；候选：Fong+2022（ApJ 940,56）Bronze 级 r=22.564±0.042 星系，RA=03h10m39s.135 Dec=−52°18′59″.545（距 XRT 位 4.91″，X 射线位口径）、Pchance=0.11、phot-z=0.82(+0.18/−0.17)（原文明示该 phot-z 与文献不同，且可能源于 host association 有误），不采纳为 redshift；mpe_greiner 目录 z=0.7（phh）同属候选宿主量级，备查不采纳。⑦X 射线处置：本源 lc 无 band 为能量串的 X 射线行；XRT refined（GCN 27540）与 Chandra（GCN 27589：2020-04-15 00:16:54 UT 起 19.8 ks，0.3-10 keV 未吸收 3σ 流量上限 8.4×10^-15 erg/cm2/s；GCN 27589 估 θj≈4–7°（中位数暴性质）；RoucoEscorial+2023 Table 2 观测流量限 <1.3×10^-14、Table 3 t_j=0.846(+0.916/−0.413) d、Table 4 θ_j=1.6(+0.7/−0.5)°）均为 X 射线不入库（§7），两篇研究文章登记 articles。⑧测光检索留证（2026-12-25）：仓内 gcn/archive 全文命中 10 篇（27535/27536/27538/27539/27540/27542/27543/27545/27573/27589）：GCN 27539 UVOT 9 波段上限→9 行入库；GCN 27573 ATCA 5.5/9 GHz 源位 3σ 上限 2 行已在库（本次改窗口中点锚并重算 mjd）；GCN 27542 MASTER-SAAO 误差盒指向 4 行限量（Tmid-T0=46792/46794/47360/47363 s，C 滤片，18.9/18.9/17.8/17.8 mag）按 2026-12-20 维护者裁定不入 lc（误差盒/视场中心限量非源位测光）；GCN 27540/27589 为 X 射线不入库；其余 5 篇无测光；external/rssgrbag 0 行、external/grbsn_webtool 无该事件；SciX 检索（2026-12-25，api.scixplorer.org GET 200 带 Bearer）'GRB 200411A' 与 '200411A' 各命中 11 条=10 条 GCN （2020GCN.27535/27536/27538/27539/27540/27542/27543/27545/27573/27589）+1 条研究文章 2023ApJ...959...13R；'200411187' 命中 2 条均 GCN；无其他含可入库测光的文献；TNS 不适用（GRB 非 AT/SN/CV 类）。结论：新增 9 行（UVOT 上限），lc 2→11 行。⑨物理量备查：BAT fluence(15-150 keV)=8.6±1.1×10^-8 erg/cm2、1-s 峰光子流量 1.1±0.2 ph/cm2/s、谱滞后 1(+7/−4) ms（100-350→25-50 keV）与短暴一致（GCN 27545，90% CL）；GBM fluence(10-1000 keV)=4.7±0.6×10^-7 erg/cm2、Epeak=420±120 keV、64-ms 峰光子流量 11.9±1.5 ph/s/cm2（GCN 27543）；UVOT 方向银消 E(B-V)=0.02（GCN 27539）；宿主方向银消 b=−53.9°。",
+  "sub_tag": [
+    "sgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Fong+2022",
+      "url": "https://doi.org/10.3847/1538-4357/ac91d0",
+      "title": "Short GRB Host Galaxies. I. Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets",
+      "bibtex": "@ARTICLE{2022ApJ...940...56F,\n  author = {{Fong}, W. and {Nugent}, A.~E. and {Dong}, Y. and {Berger}, E. and {Paterson}, K. and {Chornock}, R. and {Levan}, A. and {Blanchard}, P. and {Alexander}, K.~D. and {Andrews}, J. and {Cobb}, B.~E. and {Cucchiara}, A. and {Fox}, D. and {Fryer}, C.~L. and {Gordon}, A.~C. and {Kilpatrick}, C.~D. and {Lunnan}, R. and {Margutti}, R. and {Miller}, A. and {Milne}, P. and {Nicholl}, M. and {Perley}, D. and {Rastinejad}, J. and {Rouco Escorial}, A. and {Schroeder}, G. and {Smith}, N. and {Tanvir}, N. and {Terreran}, G.},\n  title = \"{Short GRB Host Galaxies. I. Photometric and Spectroscopic Catalogs, Host Associations, and Galactocentric Offsets}\",\n  journal = {\\apj},\n  year = 2022,\n  volume = 940,\n  eid = {56},\n  pages = {56},\n  doi = {10.3847/1538-4357/ac91d0}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "RoucoEscorial+2023",
+      "url": "https://doi.org/10.3847/1538-4357/acf830",
+      "title": "The Jet Opening Angle and Event Rate Distributions of Short Gamma-Ray Bursts from Late-time X-Ray Afterglows",
+      "bibtex": "@ARTICLE{2023ApJ...959...13R,\n  author = {{Rouco Escorial}, A. and {Fong}, W. and {Berger}, E. and {Laskar}, T. and {Margutti}, R. and {Schroeder}, G. and {Rastinejad}, J.~C. and {Cornish}, D. and {Popp}, S. and {Lally}, M. and {Nugent}, A.~E. and {Paterson}, K. and {Metzger}, B.~D. and {Chornock}, R. and {Alexander}, K. and {Cendes}, Y. and {Eftekhari}, T.},\n  title = \"{The Jet Opening Angle and Event Rate Distributions of Short Gamma-Ray Bursts from Late-time X-Ray Afterglows}\",\n  journal = {\\apj},\n  year = 2023,\n  volume = 959,\n  eid = {13},\n  pages = {13},\n  doi = {10.3847/1538-4357/acf830}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
