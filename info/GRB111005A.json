@@ -1,25 +1,30 @@
 {
   "transient_id": "GRB111005A",
-  "alias": [],
-  "ra": 223.283333,
-  "dec": -19.733333,
-  "T0": "2011-10-05T08:05:14Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 111005A",
+    "BAT 504779"
+  ],
+  "ra": 223.2825326,
+  "dec": -19.7366654,
+  "T0": "2011-10-05T08:05:14.229140Z",
+  "T0_ref": "external/swift_bat trigger_time=2011-10-05T08:05:14.229140Z（trigger 504779，external/swift_grb同值；GCN 12413原文仅给08:05:14 UT整秒，按触发仪器目录亚秒照录）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 0.013,
+  "redshift": 0.0133,
   "tag": [
     "grb"
   ],
-  "pos_error": 126.0,
-  "pos_ref": "GCN 12415",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "pos_error": 0.0002,
+  "pos_ref": "Michalowski+2018（A&A 616 A169，VLBA射电余辉α=14:53:07.8078276 δ=-19:44:11.995387，1σ=0.2 mas）；Tanga+2018同值交叉引用（宿主中心距其1.3″）",
+  "redshift_type": "spec",
+  "redshift_ref": "Tanga+2018（MUSE谱，宿主ESO 580-49，z=0.01326/0.0133，DOI 10.1051/0004-6361/201731799）",
+  "comment": "审核2026-12-28（Rusty-Harpoon@Zcode(A)）。（1）定位：库内原ra/dec=223.283333,-19.733333为GCN 12413 BAT on-board位（RA,Dec 223.284,-19.730，3′含系统差90%），但原pos_error=126″、pos_ref=GCN 12415对应BAT地面位（RA,Dec=223.315,-19.722，2.1′=126″ 90%），原值错配，两旧值均留此备查。按§3.1①改用Michalowski+2018（A&A 616 A169）VLBA射电余辉天体测量位α=14:53:07.8078276 δ=-19:44:11.995387（J2000，1σ=0.2mas→pos_error=0.0002″，confidence=1sigma按原文）；Tanga+2018独立引用同值并给出宿主中心距其1.3″。Swift因太阳约束未slew（GCN 12413；Tanga+2018明记no UVOT or XRT observations were taken；external/swift_bat XRT_detection=No），故无XRT增强位。（2）T0：旧2011-10-05T08:05:14Z（GCN 12413整秒）→新2011-10-05T08:05:14.229140Z（external/swift_bat trigger_time，trigger #504779；external/swift_grb同值），δ=+0.22914s；lc全表mjd:=新T0+time重算恰7位、行数行序不变；本源lc无keV行（X射线行0条），X射线时间轴不适用。（3）sub_tag=lgrb：目录t90=23.212±5.061s（15-350keV，external/swift_bat）；GCN 12415 T90=26±7s；Tanga+2018重分析27±8s（15-50keV）→按目录t90判lgrb。（4）redshift：旧0.013（mpe_greiner快照）→0.0133 spec（宿主ESO 580-49 MUSE谱；Tanga+2018正文z=0.01326；GCN 12414 0.01326；Wang+2017 0.0133）。（5）alias：GRB 111005A←GCN 12413原文用名；BAT 504779←external/swift_bat name_alt。（6）Gext_corr检索依据：全文检索GCN 12413-12422/12435共11篇与Michalowski+2018、Tanga+2018，对入库行均无银河系消光改正声明（Tanga+2018 §3.2对MUSE数据立方改正Galactic E(B−V)=0.038，仅涉光谱非OT测光；Michalowski+2018全文无银消改正声明、Table 3 OT限值未声明改正）→全部行n；射电行银消改正物理上不适用→n。（7）测光检索（2026-12-28）：仓内gcn/archive全文检索「111005A|111005」命中11篇（GCN 12413-12422、12435），「504779|580-49」再检索命中8篇（12413/12414/12415/12416/12417/12419/12421/12422；12418用名ESO 580- G 049需另式命中）；external/rssgrbag（无记录）、external/grbsn_webtool（无该事件）、external/uvot_grb（无）；SciX检索「GRB 111005A」命中18条=5篇研究论文+11篇GCN+1篇Spitzer proposal+1篇会议摘要，无未收集文献；GCN检出：HAWK-I/GROND/X-shooter/ANIR上限（原表部分已在库，本次补齐中点时间锚或换VoR值）、GCN 12419 EVLA-S1无流量值不入库；补入Michalowski+2018 Table 1射电光变38行（Table 1非(f)39行全部入库：38行新增+1行原5.5GHz改锚入库；VLA/D 5.8GHz×4与2013 ATCA (fg)×4共8行宿主检出不入瞬变lc）+Table 3 Spitzer/IRAC 2行=新增40行。（8）Dainotti2024转引8行对账：全部溯源到GCN 12416/12417/12418与Michalowski+2018 Table 3；其ANIR J/Ks两行时间锚互换（J取Ks中点、Ks取J中点）、X-shooter行用相对时长15.6h整且mag_system=Vega无原文依据→转引行置discard=y，值以原始出处行为准。（9）HAWK-I K~16（GCN 12416）为与存档2MASS对比深度（Vega）非HAWK-I限深→discard=y；同观测VoR限深K>21.4 AB入库；GCN 12418 I~20.5被VoR I>19.5 AB取代→discard=y；ATCA 18GHz 0.5原行系bot误读GCN 12435衰减量为流量→discard=y。（10）Michalowski+2018与Tanga+2018的A&A VoR整站DataDome反爬（full_html两种URL实测403），按§3.3三方交叉（arXiv v2=A&A录用稿全文+SciX题录+出版社页403留痕），未通读VoR排版版；已登记audit/unverified.tsv。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "1sigma",
   "extra_data": {
     "params": {
       "alpha": {
@@ -45,7 +50,12 @@
         "v": 22.914116485686083
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
   },
   "articles": [
     {
@@ -98,5 +108,57 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240502263D/abstract"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "ra": 223.28275,
+    "dec": -19.7369722,
+    "redshift": 0.0133,
+    "redshift_err": null,
+    "redshift_type": "spec",
+    "photometry": [
+      {
+        "band": "g",
+        "mag": 15.113,
+        "mag_err": 0.002,
+        "mag_sys": "AB",
+        "source": "Michalowski+2018 Table 3（WHT/ACAM 2012-05-21）"
+      },
+      {
+        "band": "r",
+        "mag": 14.046,
+        "mag_err": 0.001,
+        "mag_sys": "AB",
+        "source": "Michalowski+2018 Table 3（WHT/ACAM 2012-05-21）"
+      },
+      {
+        "band": "i",
+        "mag": 13.857,
+        "mag_err": 0.002,
+        "mag_sys": "AB",
+        "source": "Michalowski+2018 Table 3（WHT/ACAM 2012-05-21）"
+      },
+      {
+        "band": "K",
+        "mag": 14.084,
+        "mag_err": 0.002,
+        "mag_sys": "AB",
+        "source": "Michalowski+2018 Table 3（VLT/HAWK-I 2011-10-06）"
+      },
+      {
+        "band": "IRAC1",
+        "mag": 14.005,
+        "mag_err": 0.002,
+        "mag_sys": "AB",
+        "source": "Michalowski+2018 Table 3（Spitzer/IRAC 2011-10-14）"
+      },
+      {
+        "band": "IRAC2",
+        "mag": 14.441,
+        "mag_err": 0.003,
+        "mag_sys": "AB",
+        "source": "Michalowski+2018 Table 3（Spitzer/IRAC 2011-10-14）"
+      }
+    ],
+    "comment": "宿主=ESO 580-49。中心位置取Tanga+2018 §3.2：HST/WFC3 F160W近红外光分布一阶矩（Gaia锚定，质心不确定度约0.15″/坐标），距GRB VLBA位1.3″。GCN 12414原文z=0.01326。宿主测光取Michalowski+2018 Table 3（列头Host (AB)；其中K经2MASS定标、Spitzer用官方零点，表内以AB记）。mJy流量形态的宿主SED（GALEX/UBRI/JHK/IRAC/IRAS/AKARI及宿主射电）见该文Table 2，未录入photometry（星等格式不符）。",
+    "source": "Tanga+2018（DOI 10.1051/0004-6361/201731799）；Michalowski+2018（DOI 10.1051/0004-6361/201629942）"
+  }
 }
