@@ -1,28 +1,41 @@
 {
   "transient_id": "GRB050906",
-  "alias": [],
+  "alias": [
+    "GRB 050906",
+    "BAT 153866",
+    "GRB 050906S"
+  ],
   "ra": 52.841,
   "dec": -14.652,
-  "T0": "2005-09-06T10:32:05Z",
-  "T0_ref": null,
+  "T0": "2005-09-06T10:32:04.793880Z",
+  "T0_ref": "Swift/BAT 触发 153866 官方目录 trigger_time=2005-09-06T10:32:04.793880Z（仓内 external/swift_bat、external/swift_grb 快照同值）；GCN 3926 整秒「At 10:32:05 UT, Swift-BAT triggered」一致，亚秒取触发仪器目录值（§3.2/§3.8）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 0.03,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": "GCN 3933",
+  "redshift": null,
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 156,
+  "pos_ref": "GCN 3935",
   "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
-  "sub_tag": [],
+  "redshift_ref": null,
+  "comment": "[身份] Swift/BAT 于 2005-09-06 触发的短暴（trigger 153866，GCN 3926 原文「At 10:32:05 UT, Swift-BAT triggered」；64 ms 判据触发）。命名与 alias（本次新增 3 项）：「GRB 050906」（GCN 3926 通告原文用名「GRB 050906: Swift/BAT Detection of a possible burst」；3927/3931/3933/3934/3935/3936/3940/3955/3956/4060 及 Levan+2008、Mandhai+2018 同用）；「BAT 153866」（external/swift_bat name_alt，官方目录出处；GCN 3926「trigger=153866」同源）；「GRB 050906S」（external/mpe_greiner name_alt，官方目录出处）。external/swift_grb name_alt「Swift 153866」系同一触发号的目录变体，不另列 alias（备查）。[T0] 原库 T0=2005-09-06T10:32:05Z（bot 整秒，extra_data.t0_basis=meta_trigger、原 t0_note「t0 为 meta trigger-time（真实触发时刻）」留此备查）。按维护者 2026-12-06 亚秒裁定改取触发仪器自家目录亚秒值：external/swift_bat（Swift BAT 官方目录快照）trigger_time=2005-09-06T10:32:04.793880Z（trigger 153866），external/swift_grb 同值互证；δ=T0_new−T0_old=−0.206120 s，旧整秒值留此备查。T0_offset 不写（亚秒差异按 §3.2 直接改进 T0；无 >1 s 真实爆发时刻偏移证据）。原 lc 全表已按 2026-12-20 宽场裁定撤回（见 [lc 处置]），无留存行需随 δ 平移。[定位] ra=52.841、dec=−14.652 系 GCN 3935 精化 BAT 地面位（RA 03h31m22s Dec −14°39′00″ J2000，「+− 2.6 arcmin, (90% containment)」；「This is 2.7 arcmin from the position reported in … GCN 3926」），Levan+2008 §2 同引该值；本次 ra/dec 未改。pos_error 由 null → 156 arcsec（=2.6 arcmin×60）；pos_error_confidence=90（原文明示 90% containment）；pos_ref 由「GCN 3933」→「GCN 3935」——原 pos_ref 系 bot 误挂：GCN 3933 为 VLA 射电通告，其 RA 03:31:11.75 Dec −14:37:18.1 是后经 GCN 4060 与 Levan+2008 判明为背景星系的场天体坐标（与 ra/dec 现值不符），现值应出自 GCN 3935。无已发表文献的光学/NIR 对应体天体测量位可升级（§3.1）：未发现任何余辉；XRT「possible counterpart」（GCN 3956：RA 03:31:15.6 Dec −14:36:37，18″ 半径 90%；Levan+2008 精化为 RA 03:31:15.28 Dec −14:36:13.1、15.7″ 半径）原文自述「we are not confident that the counts excess represents the detection of an astrophysical source」「its association with GRB 050906 and even its reality remain highly uncertain」，不可用作源位置，故维持触发仪器地面位。[红移] 原库 redshift=0.03、redshift_type=null、redshift_ref=gcn_llm:circulars_meta 系把误差盒内候选宿主星系 IC 328 的红移当作本源红移：IC 328 z=0.03（GCN 3927）/z=0.0308（GCN 3935 引 da Costa et al. 1998）/z=0.031、≈130 Mpc（Levan+2008）。该关联未确证：IC 328 位于精化 BAT 误差圆边缘（仅小部分落入圆内），Levan+2008「the location of IC 328 at the edge of the BAT error circle weakens but does not rule out the case for such an association」；误差圆内另有 z=0.43 星系团（Levan+2008：Gemini South/GMOS 2006-01-26 双星系光谱 Ca H&K、Hδ 吸收线红移 z=0.43），且「It is quite plausible that GRB 050906 originates in a galaxy associated with that cluster」；Mandhai+2018 表 1 亦仅列 IC 0328（d=132 Mpc）为候选（「possible associations」）。两候选均未确证 → redshift/redshift_type/redshift_ref 一律置 null，候选并列于此备查；host_galaxy 不建（§3.10 候选宿主不建立）。[分类] tag=grb（GCN 3926/3935 与 Levan+2008 均按真实短暴处置；Levan+2008 §6「the fourth S-GRB to be localized by Swift to a few arcmin error」）；sub_tag=sgrb：GCN 3935「This a short burst of duration T90 (15-350 keV) 128 +- 16 milliseconds」+ Levan+2008 分类「short-duration GRB」，目录 t90 并列备查：external/swift_grb t90=0.153 s（15–150 keV）、external/swiftgrbba t90=0.258 s（15–150 keV）、external/uvot_grb t90=0.30 s（15–350 keV）、Mandhai+2018 表 1 T90=0.26 s（按目录/文献分类判 sgrb，§3.9）。物理量备查：fluence(15–150 keV)=（5.9±3.2）×10^-8 erg/cm2（GCN 3935 原文如此；Levan+2008 VoR 与 BAT 目录快照均给 e-9 量级：7.0±3.2×10^-9（Levan+2008）、5.612(+2.415/−2.368)×10^-9（external/swift_bat）、6.07±2.24×10^-9（external/swift_grb）——GCN 3935 与 VoR/目录量级不一致，如实并列不判定）；Eiso（若属 IC 328/132 Mpc）≈1.5×10^46 erg（15–150 keV，Levan+2008）/1.9×10^46 erg（15–150 keV，Mandhai+2018）；on-board 位 RA 52.803 Dec −14.625（3′ 半径 90% containment，GCN 3926）；UVOT 事发时处 safe mode 未获 prompt 观测（GCN 3926）。X 射线旁证（§7 不入 lc）：XRT 触发后 79 s 开始观测（GCN 3926）；6.0 ks 内 BAT 误差圆无 X 射线源，90% 置信上限 ~8×10^-14 erg cm-2 s-1（GCN 3934）。[lc 处置（2026-12-20 宽场裁定撤回口径与行数）] 原库 5 行全部撤回、lc/GRB050906.csv 删除（5 → 0 行），本源为零测光条目（仅有宽场/误差盒跟随，无任何源位置的测光或探测；Levan+2008 摘要「no X-ray or optical/IR afterglow was discovered to deep limits」「No residual optical or IR emission has been observed」）：① RTT150 2 行（reference=GCN3955：I>20.5 @time=50965 s、R~22.9 @time=139105 s）系误差盒巡视上限——原文「We observed the error box…Comparing our two epochs we found no new or fading source brighter than R~22.9. The limiting magnitude in I is 20.5」（R 组 6×300 s 于 09-07 00:07–01:16 UT 与 09-08 00:46–01:35 UT 两历元、I 组同窗），无限定到源位置，按 2026-12-20 裁定不入 lc；② VLT FORS2 3 行（reference=GCN3940：V=26.2/R=24.5/I=23.0 @time=83035 s）系 GCN 3933 射电源位置上「faint red object」的场天体测光，非本源（瞬变体）测光：Levan+2008 VoR「our images reveal a very red point source (R − K = 5.6). However, it did not exhibit any variability in the optical or IR and it is likely to be a background galaxy」，且该射电源在精化 BAT 误差圆之外（GCN 4060「now lies outside of the refined BAT error circle…likely a background extragalactic source」）；行值与 GCN 3940 原文逐值一致（逐值对账与行数断言见 PR 说明），撤回。两批撤回行的原值由本 PR 交付脚本 build_lc.py 断言后删除，可回放。[测光检索（2026-12-30）] 仓内 gcn/archive（46198 篇）python 全文扫「050906」「153866」「IC 328」三式：命中 11 篇——3926（BAT 触发）、3927（IC 328）、3931（P60）、3933（VLA）、3934（XRT 上限）、3935（BAT 精化）、3936（MARGE）、3940（VLT）、3955（RTT150）、3956（XRT 可能对应体）、4060（VLA 汇总），全部逐篇实读、无其它命中；触发号 153866 与 050906 无第 12 篇。external/rssgrbag 有本源条目但 radio_ag_flag=N、lightcurve.jsonl 0 命中（无光变行）；external/grbsn_webtool 无该事件；external/uvot_grb/swiftgrbba 仅目录级参数（无测光）。文献：Levan+2008（MNRAS 384, 541–547，VoR PDF 经 ADS articles 库 articles.adsabs.harvard.edu 取得并通读）与 Mandhai+2018（Galaxies 6, 130，MDPI OA 已实读）除误差盒/场天体限量外无源位置测光。以下限量均非源位置测量，按 2026-12-20 裁定不入 lc（备查）：① P60（GCN 3931）「limits on the magnitude of any new point source within the Swift/BAT localization region」4 值：R>19.7（10:39:55 UT，+7m50s）、I>19.8（10:41:41，+9m36s）、R>20.4（11:04:32，+32m27s）、I>20.5（11:07:49，+35m44s），零点取自 USNO-B1.0 R/I 星等（正文写 i-band/i-filter、表列作 I）；② MARGE/AEOS（GCN 3936）：10:47–10:59 UT 低分辨光栅像（视场约覆盖 BAT 误差盒 1/2），10 s 帧自 10:55 UT 起，对 DSS 限深 19；③ UKIRT/WFCAM+VLT/FORS1+FORS2+ISAAC（Levan+2008 表 1，误差区域逐帧限量/差像限量，date 为观测起点）：K 20.2/19.5@09-06.502（0.06 d，2160 s）、R 26.6/25.9@09-07.333（0.89 d，1800 s）、V 27.3/26.6@09-07.345（0.91 d，1800 s）、I 25.2/24.5@09-07.3670（0.93 d，1920 s）、K 20.4/19.5@09-07.510（1.07 d，3240 s）、R 26.4/25.9@09-12.333（5.89 d，1800 s）、V 27.1/26.6@09-12.344（5.90 d，1800 s）、I 25.0/26.6@09-12.357（5.92 d，1920 s，差像值照录原文）、R 26.2/25.2@09-25.272（18.83 d，1800 s）、V 26.5/25.7@09-25.280（18.84 d，1800 s）、I 24.9/24.2@09-25.293（18.85 d，1800 s）、K 22.1/19.5@09-29.294（22.86 d，320 s）、J 23.1/–@09-29.340（22.90 d，280 s）、H 22.2/–@09-29.346（22.91 d，208 s）；④ IC 328/IC 327 星系核变源限制：「Any source within 5 arcsec of the centre of either galaxy would have to be R < 20」（Levan+2008，指向中心极限）；⑤ VLA 8.46 GHz（GCN 3933）：两历元（09-06.52/09-06.58，各约 20 min）于 IC 328 北约 1′ 处检出单一射电源（RA 03:31:11.75 Dec −14:37:18.1，astrometry ±0.5″，两历元间无显著变化；原文未给流量值）→ GCN 4060 判为背景星系；⑥ VLA 8.46 GHz 汇总（GCN 4060）四历元（09-10.35 对准 XRT 可能对应体位、09-11.50 对准 3933 射电源、09-11.52 与 10-03.41 对准精化 BAT 误差圆）：「We find no radio sources within the XRT error circle with a limiting 2 sigma flux density of 61 uJy」「Within the refined BAT error circle…no significantly variable radio sources. The typical rms noise of each observation is 40-50 uJy」（区域/典型深度限量）。IC 328/IC 327 星系测光（Levan+2008 表 2，已按 SFD98 前景消光改正）系候选宿主星系数据，不入瞬变体 lc（备查）。→ 结论：本源无源位置测光与探测，本 PR 补 0 行（零测光条目，原 5 行全撤回 5 → 0），其余命中项按上文备查。",
+  "sub_tag": [
+    "sgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog_trigger",
+    "t0_note": "T0=Swift/BAT 目录亚秒触发时刻 2005-09-06T10:32:04.793880Z（trigger 153866）；旧值 2005-09-06T10:32:05Z（bot 整秒、t0_basis=meta_trigger）见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-30"
+    }
   },
   "articles": [
     {
