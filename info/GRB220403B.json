@@ -1,29 +1,50 @@
 {
   "transient_id": "GRB220403B",
-  "alias": [],
-  "ra": 191.47207,
-  "dec": 89.18518,
+  "alias": [
+    "GRB 220403B",
+    "BAT 1101053",
+    "GRB220403863"
+  ],
+  "ra": 191.47274,
+  "dec": 89.18515,
   "T0": "2022-04-03T20:42:42.653340Z",
-  "T0_ref": null,
+  "T0_ref": "Swift/BAT 官方目录 trigger_time=2022-04-03T20:42:42.653340Z（external/swift_bat 快照，trigger 1101053；GCN 31820/31834 通告只给 20:42:42 UT 整秒，亚秒按规则照录目录值）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 3.5,
-  "pos_ref": "GCN 31827",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 0.52,
+  "pos_ref": "GCN 31876",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "身份核验：Swift GRB 220403B（BAT trigger 1101053，GCN 31820；BAT refined GCN 31834；XRT refined GCN 31827；UVOT GCN 31876；Fermi/GBM 同测 trigger 670711364=GRB220403863、GCN 31829，GBM t90=29.18 s 相容）。T0=2022-04-03T20:42:42.653340Z：与 bot 建库值逐位一致，本审核不改值、改挂依据——Swift/BAT 官方目录 trigger_time（仓内 external/swift_bat 快照 2026-12-28 读值；GCN 31820/31834 通告只给 20:42:42 UT 整秒，亚秒照录目录值）。Fermi/GBM 触发 2022-04-03T20:42:39.048Z（external/fermi_gbm）比 BAT 早 3.605 s，属触发仪器口径差、不写 T0_offset。定位沿革（§3.1 定位优先级）：bot 原值 191.47207/+89.18518 实为 GCN 31820 UVOT 找图位（0.67″、90%），但 pos_ref 误挂 GCN 31827、pos_error 3.5″ 误取 XRT refined 口径；现升 Swift/UVOT 官方精化位（GCN 31876）191.47274/+89.18515，pos_error=0.52″（radius, 90% confidence，原文声明），与旧值角距 0.11″；备查：XRT refined 191.4734/+89.1846（3.5″、90%，GCN 31827，与现值角距 1.98″）、UKSSDC XRT live 目录 191.4672355/+89.1850019（3.5″，external/swift_xrt_live 快照，角距 0.60″）、BAT 地面位 190.974/+89.180（1′，GCN 31834）。分类：lgrb，按 Swift/BAT 目录 t90=26.968±3.276 s（15–350 keV，external/swift_bat；GCN 31834 t90=27.0±3.4 s 相容），按目录 t90 判 lgrb。别名证据：GRB 220403B←GCN 31820 原文用名；BAT 1101053←external/swift_bat name_alt（GCN 31820 原文 trigger=1101053）；GRB220403863←external/fermi_gbm name_alt（GCN 31829 原文 trigger 670711364 / 220403863）。t0_basis 改写：原「meta_trigger」（bot 建库标记，原 t0_note「t0 为 meta trigger-time（真实触发时刻）」）→「swift_bat_catalog_trigger_time」。测光检索（2026-12-28）：仓内 gcn/archive 46,198 篇（覆盖至 GCN 46319）按「220403B／GRB 220403／GRB220403」全文检索命中 24 篇=GRB 220403B 专题 16 篇（31820/31821/31822/31823/31825/31826/31827/31829/31830/31834/31837/31841/31844/31869/31876/31883，其中 13 篇含本源测光数值、全部逐篇读毕；31822 题头写 220403A 实为 B 场观测，行注已记）+同日他事件（A/C）交叉引用 8 篇；触发号「1101053」「670711364」检索无新增；external/rssgrbag 0 行、external/grbsn_webtool 0 事件；SciX（api.scixplorer.org）「GRB 220403B」与「220403B」各命中 16 条=15 GCN+1 研究论文（Tosta e Melo+2024，A&A 682,A141，唯一研究文献）；TNS 不适用（Swift GRB、无 AT 命名）。本轮补入 35 行（UVOT 6、GRANDMA VoR 25、Nanshan/NEXT 2、Kitab 2），原 11 行逐行核对修订；KNC-T-CAT G（Green）行因 filters.json 无该滤光片键暂不入库（待决①）。宽视场/误差盒限量处置（2026-12-20 裁定）：GCN 31825 MASTER-OAGH 指向误差盒上限 2 条（Tmid−T0 20869 s、Clear、17.2/17.7）不入 lc，撤回口径与行数在 PR 说明留证。文献渠道：VoR（A&A 682,A141）aanda.org 整站 DataDome 403（full_html 与 doi.org 解析均 403，2026-12-28 实测）、CDS/VizieR 无 J/A+A/682/A141 库存（404），按 §3.3 三方交叉以 arXiv v1 TeX 附录 Table B.1（25 行）+B.2（1 行）为取值源、并经编译 PDF 逐值复核一致，未通读 VoR——登记 audit/unverified.tsv（status=substituted）。线索卡处置：audit/leads/GRB220403B.md（status=extracted，#1093 留卡）——否证三点：① 0.35 h 起 Filter 列整体错位一行（卡面 0.35=Clear/0.48=g，TeX 与 GCN 31883 均为 0.35=g′/0.48=r′，已按原文入库），② 1.28h 起 Magnitude 列亦错位一行：卡 1.42=『r >19.6』对 TeX『Clear 19.68±0.10』、卡 1.48=『19.68±0.10』对 TeX『r′ 20.11±0.12』、卡 1.81=『r >19.6』对 TeX『Clear 19.91±0.11』；TeX 1.68 的『> 19.8』在卡面丢失，③ 末 5 行 Telescope/数值归属错位（卡面「SNOVA B 22.22±0.12」「UBAI/AZT-22 G >21.0」应为镜像：TeX/PDF 实为 SNOVA Clear >21、UBAI/AZT-22 R 22.22±0.12、KNC-T-CAT B/G/R >21.0/>21.1/>20.9）；卡随本 PR 删除。X 射线行：本源 lc 无 keV 行（Swift/XRT Burst Analyser 数据存在、按契约暂不处理）；T0 未改值、无行级平移。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog_trigger_time",
+    "t0_note": "T0=Swift/BAT 目录 trigger_time（external/swift_bat，trigger 1101053）；GCN 通告只给整秒、亚秒照录目录值；bot 原 t0_basis=meta_trigger 已改写、原值留 info.comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Tosta e Melo+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202347938",
+      "title": "Ready for O4 II: GRANDMA observations of Swift GRBs over eight weeks in spring 2022",
+      "bibtex": "@ARTICLE{2024A&A...682A.141T,\n       author = {{Tosta e Melo}, I. and {Ducoin}, J.-G. and {Vidadi}, Z. and {Andrade}, C. and {Rupchandani}, V. and {Agayeva}, S. and others},\n        title = {Ready for O4 II: GRANDMA observations of Swift GRBs over eight weeks in spring 2022},\n      journal = {A\\&A},\n         year = 2024,\n       volume = 682,\n        pages = {A141},\n          doi = {10.1051/0004-6361/202347938},\n       eprint = {2310.17287},\narchivePrefix = {arXiv}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
