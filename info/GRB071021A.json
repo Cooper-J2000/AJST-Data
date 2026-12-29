@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB071021A",
-  "alias": [],
-  "ra": 340.6375,
-  "dec": 23.666667,
-  "T0": "2007-10-21T09:41:33Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 071021",
+    "BAT 294974"
+  ],
+  "ra": 340.642958333333,
+  "dec": 23.718472222222,
+  "T0": "2007-10-21T09:41:33.693520Z",
+  "T0_ref": "Swift/BAT catalog (external/swift_bat) trigger_time = 2007-10-21T09:41:33.693520Z, trigger 294974 (external/swift_grb same; konus_wind 09:41:33.694 consistent; GCN 6958 integer-second 09:41:33 UT)",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,16 +15,16 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 0.7,
-  "pos_ref": "GCN 6959",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "pos_error": 0.5,
+  "pos_ref": "Perley+2013 (ApJ 778 128) Table 2: TNG+NOT NIR afterglow position (Castro-Tirado et al., GCN 6968/6971)",
+  "redshift_type": "spec",
+  "redshift_ref": "Krühler+2012 (TOUGH Survey V, ApJ 758 46, doi:10.1088/0004-637X/758/1/46)",
+  "comment": "Audit 2026-12-27 (Rusty-Harpoon@Zcode(A)). T0: integer-second 2007-10-21T09:41:33Z moved to trigger-instrument catalog sub-second value 2007-10-21T09:41:33.693520Z (external/swift_bat, Swift/BAT trigger 294974; external/swift_grb same value; external/konus_wind 09:41:33.694 consistent; GCN 6958 integer-second 09:41:33 UT compatible); whole-table mjd recomputed as mjd:=T0+time, delta = +0.693520 s, 7 decimals, all time values kept as published (they are relative to the announced integer-second trigger). Position: old ra/dec 340.6375/23.666667 with pos_ref GCN 6959 came from the mpe_greiner catalog 3-arcmin coarse field position, and the GCN 6959 Faulkes candidate itself was withdrawn by GCN 6964 ('has been found to be spurious due to technical problems'); replaced by the published optical/NIR counterpart position 22:42:34.310 +23:43:06.50 J2000, uncertainty 0.5 arcsec whose Table 2 footnote reads '90% confidence radius of the error circle' -> pos_error_confidence=90 (Perley+2013, ApJ 778 128, Table 2, source TNG+NOT = Castro-Tirado GCN 6968/6971); ≈0.0014 arcsec from Swift-XRT enhanced 340.642958 +23.718472 (external/swift_grb) and 0.836 arcsec from the VLA radio position (GCN 6982). Redshift z=2.452±0.0004, spec (Krühler+2012 X-shooter emission line; Swift catalog z_ref=2012ApJ...758...46K); refined host emission-line value 2.4515 (Krühler+2015) kept in host_galaxy. sub_tag=lgrb basis: t90=228.72±74.01 s (Swift/BAT catalog, 15-350 keV); GCN 6966 refined T90=225±10 s is also long. alias evidence: 'GRB 071021' = GCN 6958 original wording 'GRB 071021 (trigger=294974)'; 'BAT 294974' = external/swift_bat name_alt (GCN 6966 'trigger #294974'). lc dispositions: 12 rows discard=y (1 retracted FTS detection GCN 6959/GCN 6964; 11 Dainotti2024 transcriptions of GCN 7007/6975/6962/6983/6980 originals, incl. 3 MAGNUM rows whose times misread UTC midtime hours as hours-after-trigger); time_err = exposure/2 filled where GCN 6975/6962/6983 state exposures; PAIRITEL and AEOS rows re-anchored to coadd window midpoints; Subaru K and CFHT Ks upperlimit flags corrected y->n (originals report detections, GCN 6976/6993); engine-derived extinction cache cleared on those two rows; 141 X-ray rows untouched except the uniform mjd shift (source stays empty). Gext_corr=n evidence: GCN 7007 explicitly states images were NOT corrected for Galactic extinction; all other GCNs used (6959/6961/6962/6975/6976/6980/6982/6983/6993) contain no Galactic-extinction correction statement (full texts read); radio/X-ray rows not applicable. Photometry search (2026-12-27): in-repo gcn/archive full-text '071021' hits 22 circulars (21 numbered in the GCN 6958-7007 range + GCN 7337 whose subject was renumbered to 080229 and only mentions 071021 in an ops note; 10 of them carry photometry/limit values, all ingested or dispositioned here; GCN 6968/6971/6972/6985 report detections without magnitudes; GCN 6973/6974 report R>23.1 / i>23 with no time anchor, not ingested per contract), external/rssgrbag 0, external/grbsn_webtool 0; SciX phrase query q='GRB 071021' returns 22 hits = 17 numbered GCN circulars (6962/6975/6983/6993/7007 missing from this index; all covered by the archive search above) + 3 Swift GCN Reports + 1 misdated duplicate PASP-record entry + Krühler+2012; no dedicated published photometry table; 0 rows added, 174 rows kept, row order unchanged.",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -79,7 +82,12 @@
         "v": 66.25724217844727
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
   },
   "articles": [
     {
@@ -95,6 +103,24 @@
       "source": "bot",
       "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
       "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+    },
+    {
+      "name": "Krühler+2012",
+      "url": "https://doi.org/10.1088/0004-637X/758/1/46",
+      "title": "The Optically Unbiased GRB Host (TOUGH) Survey. V. VLT/X-shooter Emission-line Redshifts for Swift GRBs at z ~ 2",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Perley+2013",
+      "url": "https://doi.org/10.1088/0004-637X/778/2/128",
+      "title": "A Population of Massive, Luminous Galaxies Hosting Heavily Dust-obscured Gamma-Ray Bursts: Implications for the Use of GRBs as Tracers of Cosmic Star Formation",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Krühler+2015",
+      "url": "https://doi.org/10.1051/0004-6361/201425561",
+      "title": "GRB hosts through cosmic time. VLT/X-Shooter emission-line spectroscopy of 96 γ-ray-burst-selected galaxies at 0.1 < z ≲ 3.4",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": {
