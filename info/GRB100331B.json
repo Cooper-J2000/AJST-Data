@@ -1,26 +1,45 @@
 {
   "transient_id": "GRB100331B",
-  "alias": [],
-  "ra": 302.987,
-  "dec": -11.067,
+  "alias": [
+    "GRB 100331B",
+    "GRB100331B",
+    "Swift 20132"
+  ],
+  "ra": 303.02151,
+  "dec": -11.10838,
   "T0": "2010-03-31T21:08:38Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 10560（SuperAGILE trigger at 21:08:38 UT on 31 March 2010）；external/swift_grb / uvot_grb 目录 trigger_time=2010-03-31T21:08:38Z 同值互证；无亚秒目录值（agile_mcal 无本触发），按 §3.2 维持通告整秒",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/BAT",
+  "Trigger_Instrument": "SuperAGILE",
   "redshift": null,
   "tag": [
     "grb"
   ],
   "pos_error": 2.0,
-  "pos_ref": "GCN 10562",
+  "pos_ref": "external/swift_xrt_live (UKSSDC XRT live catalogue, Evans+2009; GCN 10562)",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "身份：SuperAGILE 于 2010-03-31 21:08:38 UT 触发的长暴（GCN 10560：20-60 keV，duration~30 s，multi-peak，定位 6′ 半径），Swift 未触发、XRT/UVOT 于 2010-04-01 14:38 UT 起 ToO 后随（GCN 10562，Swift target 20132）；同日另一事件 GRB 100331A＝INTEGRAL trigger 5994（00:30:30 UT，GCN 10555/10559），两者数据不得混。Trigger_Instrument 旧值 Swift/BAT 为 bot 导入误标（BAT 从未触发本暴，后随设备不得当触发仪器，先例 GRB080229B/GRB080408A），改 SuperAGILE（GCN 10560）。T0=2010-03-31T21:08:38Z 不改（GCN 10560 通告原值；§3.2 亚秒检索：external/swift_grb trigger_time 同值整秒、external/uvot_grb TRIGTIME=291762518.0（Swift MET 整秒）、external/agile_mcal 无本触发——GCN 10560 原文明示 MCAL 未探测，触发仪器 SuperAGILE 无亚秒目录快照 → 无亚秒目录值，维持通告整秒）；T0 未改 → lc 的 9 行 10keV X 射线行（BA 导入）整行未动，全表 20 行断言 |mjd−(T0+time)|≤1 s 通过。定位改判（§3.1 优先级②）：旧值 ra=302.987, dec=-11.067 为 SuperAGILE 地面位（GCN 10560，6′ 半径），与旧 pos_error=2.0″/pos_ref=GCN 10562 的 XRT enhanced 口径不一致（坐标与误差原错配）；新值 ra=303.02151, dec=-11.10838（UKSSDC XRT enhanced 位，external/swift_xrt_live 快照 2026-07-21，Err90=2.0″，目录声明全部误差 90% 置信→pos_error_confidence=90；在线增强位页 swift.ac.uk/xrt_positions/00020132/ 2026-12-28 实取同值 RA(J2000)=20h12m05.16s/Dec=-11°06′30.2″/2″）；备查：GCN 10562 早期 enhanced 位 (303.02160, -11.10810)（2.0″ radius，90%，与快照位差 1.06″）、external/swift_grb (303.021417, -11.108111)、external/uvot_grb (303.02158, -11.10806)，均在 2.0″ 内互相一致；SuperAGILE 原位距新位 192.5″≈3.2′（GCN 10562 原文「3.2 arcmins」）。文献检索（2026-12-28，SciX API api.scixplorer.org/v1）：检索式 \"GRB 100331B\"／abs:\"100331B\"／\"100331B\" 各命中 5 条＝GCN 10560/10562/10563/10566/10572 通告本身（bibcode 2010GCN.10560....1D/10562....1D/10563....1S/10566....1D/10572....1U），无任何研究论文提到本暴；title:\"SuperAGILE\" AND title:catalog 0 条 → 无已发表光学/NIR 对应体坐标，XRT enhanced 位为可用的最高优先级定位。分类：t90=30.0 s（external/uvot_grb 目录 t90 v=30.0、T90_REF=GCN10560；GCN 10560 原文「duration of about 30 s」，并注明 spinning mode 下可能为下限）→按目录 t90 判 lgrb。红移：全源无任何红移测量（GCN/文献/目录均无），null。alias 证据：「GRB 100331B」GCN 10560 subject/正文原文用名（10562/10563/10566/10572 同）；「GRB100331B」external/uvot_grb OBJECT 名（无空格形）；「Swift 20132」external/swift_grb（HEASARC Swift GRB 目录）name_alt（Swift ToO target 20132）。银消：E(B-V)=0.12（Schlegel+1998；GCN 10563/10572 均引）。测光检索留证（2026-12-28）：①仓内 gcn/archive 46,198 篇全文 grep「GRB 100331B」命中 5 篇（10560 触发通告无测光、10562 XRT 位置通告、10563 UVOT white>21.21、10566 BOOTES-3 R~18.5、10572 GROND 10 上限），grep「GRB100331B」（无空格形）0 篇；10555/10557/10558/10559 为同日 INTEGRAL 事件 GRB 100331A（非本源）；②external/rssgrbag 140 行/74 源无本源、external/grbsn_webtool 63 事件无本源、external/heasarc_grbcat/swift_bat/konus_wind/fermi_gbm/agile_mcal 均无本源触发或测光（mpe_greiner 仅目录级条目：Instrument=AGILE、OT=n）；③GCN 站事件页 gcn.nasa.gov/circulars/events/grb-100331b（2026-12-28 取）＝5 篇，与仓内一致；④SciX API 如上 5 篇全为通告；⑤TNS：本暴无光学对应体、无 TNS 命名，不适用。结论：本源全部可用测光＝GCN 10563/10566/10572 共 12 条限量（10563×1＋10566×1＋10572×10），其中 11 条 bot 已入库（GROND 10＋BOOTES 1）、UVOT white 1 条漏收。本 PR：新增 UVOT white 上限 1 行（GCN 10563）；改 11 行——GROND 首历元 3 行（time 起点 44542→中点 45022 s、补 time_err=480 s、mjd 重算 7 位、mag_system JHK=Vega）、GROND 第二历元 7 行（optical 4 行 time→129958 s/time_err=1476 s、NIR 3 行 time→129642 s/time_err=1160 s、mjd 重算 7 位、mag_system g′r′i′z′=AB/JHK=Vega）、BOOTES-3 1 行（band R→G 无滤光片口径、补 time_err=1080 s、mjd 补 7 位）；X 射线 9 行（10keV）未动。articles 登记 Evans+2009（XRT live catalogue 方法文，定位依据）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
