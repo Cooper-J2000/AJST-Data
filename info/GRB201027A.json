@@ -1,28 +1,41 @@
 {
   "transient_id": "GRB201027A",
-  "alias": [],
-  "ra": 155.97,
-  "dec": -5.5101,
-  "T0": "2020-10-27T18:43:12Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 201027A",
+    "GRB201027.05",
+    "BAT 1002158"
+  ],
+  "ra": 155.96975,
+  "dec": -5.51002,
+  "T0": "2020-10-27T01:07:44.172880Z",
+  "T0_ref": "external/swift_bat（Swift/BAT Catalog，2026-07-21 快照）summary_general.txt trigger_time=2020-10-27T01:07:44.172880（trigger #1002158）；GCN 28788 通告 01:07:44 UT 整秒一致",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 1.8,
   "pos_ref": "GCN 28792",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "定位：采用 GCN 28792 增强 XRT 位 RA/Dec=155.96975/-5.51002（原文 astrometrically corrected position，1.8 arcsec radius, 90% confidence）；原库 155.97/-5.5101（GCN 28788 增强位圆整值，bot 导入）距新值 0.94 角秒，旧值留此备查；pos_error_confidence 按原文 90% confidence 填 90；external/swift_xrt_live 快照另给 155.96955/-5.51004（2.3 arcsec），与采用值相距 0.72 角秒（互在双方误差内），列此备查。T0 改锚：原 2020-10-27T18:43:12Z 系 bot 误取 MITSuME 观测序列起点（GCN 28802 自述 18:43:12 UT 起观测，t0_basis 误标 meta_trigger，属 §3.2 观测窗口起点误锚）→ 现取触发仪器 Swift/BAT 目录 trigger_time=2020-10-27T01:07:44.172880Z（external/swift_bat summary_general.txt，trigger #1002158；GCN 28788 通告 01:07:44 UT 整秒一致；external/swiftgrbba 01:07:44.000Z 同整秒；GCN 28788 XRT 起观 01:09:07.5 UT=触发后 83.4 s，反算触发 01:07:44.1 亦合）；δ=T0_new−T0_old=-63327.827120 s，lc 既有 3 行 time/mjd 随新 T0 重算（新增 10 行按新 T0 直算；band 含 keV 行 0 行，无 X 射线行）。T90 判据：t90=11.736±2.607163 s（15-350 keV，external/swift_bat 目录快照 2026-07-21 抓取），按目录 t90>2 s 判 lgrb；GCN 28801 通告另给 T90=546.73±420.95 s（同通告 fluence 印作 0.0±0.0e-7 erg/cm2 疑管线故障），目录在线版晚于该通告、取目录值，通告值列此备查。Trigger_Instrument 原 Swift → Swift/BAT（GCN 28788 原文 BAT 触发）。alias 留证：GRB 201027A ← GCN 28788 原文用名；GRB201027.05 ← GCN 28787 MASTER 原文用名 the Swift GRB201027.05；BAT 1002158 ← external/swift_bat name_alt（Swift/BAT Catalog）。测光检索（2026-12-28）：仓内 gcn/archive 全文检索 201027（subject+body）命中 9 篇，剔 GCN 28795（Baksan Alert 201027.41，另一事件 21h50m48s/-28d54m，仅日期形同）后本源相关 8 篇（28787/28788/28792/28794/28798/28799/28801/28802），其中含光学限量 3 篇（28794 OSN、28799 UVOT、28802 MITSuME）已全部入库；SciX（api.scixplorer.org）q=201027A 命中 7 篇均 GCN 通告、无研究论文；gcn.gsfc.nasa.gov 官方文本库同 7 篇已逐篇下载核对（downloads/）；external/rssgrbag 无本源记录、external/grbsn_webtool 无 201027A 事件目录；TNS 不适用（Swift 触发 GRB，非 AT/SN/CV 类）。不入库限量（2026-12-20 维护者裁定口径）：GCN 28787 MASTER-SAAO 误差盒指向限量 15.6 mag（触发后 50 s 指向 BAT 误差圆、Tmid-T0=55 s、exp 10 s，帧中心非本源位置）不入 lc；GCN 28788 UVOT typical 3-sigma upper limit ~19.6 mag 为典型深度限量不入 lc（GCN 28799 white_FC 专报 >20.2 为同一 FC 曝光的实值，已入库）。本 PR lc 3→13 行：改 3 行（GCN 28802，随 T0 重算 time/mjd 并补 time_err=1590 s）、新增 10 行（GCN 28799 九行 + GCN 28794 一行）。无红移/宿主测定（全波段无对应体探测）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog",
+    "t0_note": "T0 为触发仪器 Swift/BAT 目录 trigger_time（亚秒 2020-10-27T01:07:44.172880Z，trigger #1002158）；2026-12-28 审核改锚：bot 原 T0=2020-10-27T18:43:12Z（t0_basis=meta_trigger）实为 GCN 28802 MITSuME 观测序列起点误锚，原值与 δ 见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
   },
   "articles": [],
   "host_galaxy": null
