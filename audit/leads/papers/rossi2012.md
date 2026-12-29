@@ -47,7 +47,7 @@ RBessel+36 / Rspecial+76 / RBessel+36 滤片（表 A.4 注）。
 | GRB070517 | 表 1/2/3、A.4 | （本源 PR #1742 已审核） | extracted | 本源：余辉认证（§4.9）+ FORS1 R_AB>26.6、ISAAC K_AB>23.4 两行已入库 |
 | GRB080207 | 表 1/2/3/4、A.3/A.4 | 无 | mention-only | **过门槛**：本文最重结果——ERO host（(R−K)AB~4.7，Chandra 8 d 源认证，§4.10）+ VIMOS/ISAAC/GROND 逐表 |
 | GRB080218B | 表 1/2/3/4、A.3/A.4 | 无 | mention-only | **过门槛**：GROND 早期 r′>24.7@11520 s（表 A.3）+ host 候选 A/B |
-| GRB080602 | 表 1/2/3/4、A.3/A.4 | 无 | mention-only | **过门槛**：host 候选 A/B/C + GROND/FORS2/ISAAC 深限 |
+| GRB080602 | 表 1/2/3/4、A.3/A.4 | 无（本源 PR #2536 已审核） | extracted | 本源：object A（=Krühler+2015 确认宿主，与 X-shooter 光谱位相距 ~0.6″）六点宿主测光按表 3/4 VoR 值入 host_galaxy.photometry（Rc 22.95±0.02/Ks 22.55±0.05/g 22.96±0.10/r 22.93±0.08/i 22.86±0.13/z 22.60±0.14，AB observed mags），J/H/K 3σ 深限与 object B/C 邻源记入 host_galaxy.comment；表 1 XRT 位与 photoz=1.40+0.30−0.15 作定位/红移备查写入 info comment；表 2 第 12 行 UVOT v=20.3 上限（T+504 s mid-time，转引 Beardmore+2008e GCN Rep 145，源位有锚）已作瞬变 lc 行入库 1 行（PR #2536 R2 补收）；host 成像为爆发后 ~1–1.5 yr 宿主观测，除上述表 2 转引上限外无其他瞬变 lc 行可入库 |
 | GRB080727A | 表 1/2/3、A.4 | 无 | mention-only | **过门槛候选**：表 3 无候选（仅 ULR=26.3/ULK=23.0 深限），增量视其 lc 现状 |
 | GRB080915A | 表 1/2/3/4、A.4 | 无 | mention-only | 已 reviewed：同上（FORS1/HAWK-I 候选 A/B） |
 | GRB081012 | 表 1/2/3/4、A.3/A.4 | 无 | mention-only | **过门槛候选**：host 候选 A + GROND 深限（表 A.3 r′>23.4@69660 s） |
