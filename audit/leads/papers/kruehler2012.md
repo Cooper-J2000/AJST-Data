@@ -18,7 +18,7 @@ TOUGH V 对 19 个 TOUGH/暗暴宿主做 VLT/X-Shooter 近红外谱，Table 1 �
 |---|---|---|---|---|
 | GRB050819 | Table 1、§3.3.1 | 无（本 PR #2074 即审该源） | reviewed（本 PR） | 已消化：z=2.5043±0.0007（发射线 [O III]λ5007@17545 Å，[O II]/Hβ 边缘支持）采信入 redshift/redshift_ref/redshift_type=spec |
 | GRB050915A | Table 1 | 无（待各源认领） | free | 宿主发射线红移 2.5273±0.0003（[O II],Hβ,([O III])）＋宿主 R（Vega）：正式文献引用（bibcode 级），接手时比对各自 redshift_ref/host_galaxy 判读 |
-| GRB051001 | Table 1 | 无（待各源认领） | free | 同上（2.4296±0.0003，Hβ,[O III],(Hα)） |
+| GRB051001 | Table 1 | 无（本 PR #2309 即审该源） | reviewed（本 PR） | 已消化：z=2.4296±0.0003（Hβ,[O III],(Hα)）采信为 info.redshift/redshift_ref（redshift_type=spec，IOP VoR HTML 2026-12-25 实取与 arXiv v2 TeX 双核一致）；VoR 正文明示本源 XRT 位 1.7″ 90% confidence（定位依据） |
 | GRB060306 | Table 1 | 无（待各源认领） | free | 单线未定解（无红移采纳），宿主 R（Vega）判读 |
 | GRB060719A | Table 1 | 无（待各源认领） | reviewed | 1.5320±0.0004（([O II]),Hα）；该源已 reviewed，接手/回访时比对 |
 | GRB060805A | Table 1 | 无（待各源认领） | free | 单线未定解，宿主 R 判读 |
@@ -49,7 +49,7 @@ VoR 已取（IOP PDF，downloads/kruhler2012_VoR.pdf），与 arXiv v2 逐值一
 | GRB050406A | Table 1 | 无（待认领） | 无发射线红移（···），仅宿主亮度/β_OX，mention-only |
 | GRB050819 | Table 1 | 无（待认领） | z=2.5043±0.0007（[O II],Hβ,[O III]），可能构成新红移引用，接手时判读 |
 | GRB050915A | Table 1 | 无（待认领） | z=2.5273±0.0003（[O II],Hβ,([O III])），可能构成新红移引用，接手时判读 |
-| GRB051001 | Table 1 | 无（待认领） | z=2.4296±0.0003（Hβ,[O III],(Hα)），可能构成新红移引用，接手时判读 |
+| GRB051001 | Table 1 | 无（本 PR #2309 已审） | z=2.4296±0.0003 已采为本源 info.redshift/redshift_ref（正式值，含 ±0.0003 误差；Host R=24.4±0.05 备查） |
 | GRB060306 | Table 1 | 无（待认领） | 无发射线红移（···），mention-only |
 | GRB060604A | Table 1 | 无（待认领） | z=2.1357±0.0002（Hβ,[O III],Hα），可能构成新红移引用，接手时判读 |
 | GRB060719A | Table 1 | 无（待认领） | z=1.5320±0.0004（([O II]),Hα），可能构成新红移引用，接手时判读 |
@@ -87,7 +87,7 @@ VoR 状态：ApJ 758 46（IOP）VoR 侧本环境不可达；arXiv:1205.4036v2 PD
 | 源 | 表号/位置 | 源级卡（本文） | status | 增量判读 |
 | GRB050915A | 红移表（z=2.5273±0.0003，[O II]+Hβ）；暗暴对比表（βOX<0.4） | 无（本文即审核对象，见 PR #2149） | extracted | 本文为该源红移的正式文献出处（spec-host），#2149 已采纳 |
 | GRB050819 | 红移表（z=2.5043±0.0007，本文新测） | 无 | mention-only | 红移与 swift_bat 目录一致（目录 z_ref 即本文） |
-| GRB051001 | 红移表（z=2.4296±0.0003，本文新测） | 无 | mention-only | 同上 |
+| GRB051001 | 红移表（z=2.4296±0.0003，本文新测） | 无（本 PR #2309 即审该源） | reviewed（本 PR） | 已采纳为 info.redshift 正式出处（spec）；VoR HTML 2026-12-25 实取（此前「VoR 侧本环境不可达」已解除，VoR 与 arXiv v2 一致） |
 | GRB060306 | TOUGH 样本表（样本行，红移取自文献） | 无 | mention-only | 样本行，无数值增量 |
 | GRB060805A | TOUGH 样本表（样本行） | 无 | mention-only | 样本行 |
 | GRB060923A | TOUGH 样本表（样本行） | 无 | mention-only | 样本行 |
