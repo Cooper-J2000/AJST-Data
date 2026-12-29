@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB111020A",
-  "alias": [],
-  "ra": 287.029,
-  "dec": -38.031,
-  "T0": "2011-10-20T06:33:49Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 111020A",
+    "BAT 505926"
+  ],
+  "ra": 287.05204167,
+  "dec": -38.01191667,
+  "T0": "2011-10-20T06:33:49.058300Z",
+  "T0_ref": "external/swift_bat（Swift/BAT 官方目录快照）trigger_time=2011-10-20T06:33:49.058300Z（trigger 505926，name_alt BAT 505926）；external/swift_grb 同值；GCN 12460 通告整秒 06:33:49 UT、Fong+2012 §2.1 06:33:49.0 UT 一致",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +15,23 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.6,
-  "pos_ref": "GCN 12463",
+  "pos_error": 0.2,
+  "pos_ref": "Fong+2012（2012ApJ...756..189F，DOI 10.1088/0004-637X/756/2/189）§2.2.2 Chandra X 射线余辉位置 α=19h08m12.49s δ=−38°00′42.9″（J2000），总 1σ 不确定度 0.20″（含 2MASS-GMOS 与 GMOS-Chandra 天测 tie）；Tunnicliffe+2014 §2.4.1 引同值",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "T0 亚秒化：原整秒 2011-10-20T06:33:49Z（bot ETL 导入），按触发仪器目录直接改取 external/swift_bat trigger_time=2011-10-20T06:33:49.058300Z（trigger 505926；external/swift_grb 同值；GCN 12460 与 Fong+2012 §2.1 的 06:33:49 UT 整秒一致），δ=+0.0583 s；全表 time 不动、mjd:=新T0+time 逐行重算（恰 7 位小数），14 行 X 射线（band=10keV，UKSSDC Burst Analyser）只动 mjd、source 保持空、不改不删不新增（§3.8『BA 本以 BAT 触发为纪元』分支，PR 说明另有逐行断言）。定位改用：原 ra/dec=287.029/-38.031 实为 GCN 12464 的 BAT 地面计算位（2.1′，90%），却被挂 pos_ref=GCN 12463（XRT enhanced 位 287.05219/-38.01216，1.6″，90%）——bot 导入错配，旧值备查；本源无光学/NIR 余辉探测（Gemini i≥24.4、LDSS3 r≥24.1、VLT J>23.6/R>24.03 均 3σ 上限），按已发表文献中余辉（X 射线）位置改用 Fong+2012 §2.2.2 Chandra 位 287.05204167/-38.01191667（0.20″，原文声明 1σ；Tunnicliffe+2014 §2.4.1 引同值），与 XRT 位差 0.94″；pos_error_confidence 按原文 1σ 填、不沿用 XRT 90% 口径。分类 sgrb：Fong+2012 与 Tunnicliffe+2014 均按短暴处理（研究文章分类）；swift_bat 目录 t90=0.384±0.093 s（15-350 keV）、GCN 12464 T90=0.40±0.09 s，按研究文章分类判 sgrb；GCN 12477 谱滞后 124(+36/-38) ms 提出『短/长各半』可能，并列备查。alias：「GRB 111020A」=GCN 12460 等通告原文用名；「BAT 505926」=external/swift_bat name_alt（官方目录名）。候选宿主仅备查、不建 host_galaxy：G3（Fong+2012 i=24.3±0.2、距 Chandra 位 0.80″、P(<δR)=0.01；Tunnicliffe+2014 Pchance=0.007，低银纬恒星污染未排除）；Tunnicliffe+2014 Figure 6 对一亮星系 FORS2 光谱 Hα 6688 Å→z=0.019 为候选宿主红移、非本源红移，redshift 留空。GCN 12467 的 S1(i≈23.7)/G1(i≈23.3) 两『探测』行经 Fong+2012 §2.2.2 复核为场源（S1/S2 证认为恒星 i=17.7/22.7、G1/G2 为距 Chandra 位 2.8″/6.5″ 星系），非余辉测光，置 discard=y；GCN 12467 i~25 上限行被 Fong+2012 VoR Table 3 i≥24.4 取代置 discard=y；GCN 12469 EVLA 行被 Fong+2012 §2.4 VoR（保守 3σ 上限 39 μJy）取代置 discard=y；GCN 12470 行的 i~25 限值原文自述『at 17.7 hours』（首历元），非 1.7 d 新限值，置 discard=y。测光检索（2026-12-29）：仓内 gcn/archive 全文检索『111020』命中 15 篇（12460-12470、12477、12492、12739、25936；含光学/射电数值的 6 篇 12462/12465/12466/12467/12469/12470 已逐行核对入库或弃用）；external/rssgrbag lightcurve.jsonl 140 行 0 命中；external/grbsn_webtool SourceData 0 命中；external/uvot_grb normalized.jsonl 0 命中；external/swiftgrbba/swift_bat/swift_grb 仅目录级参数（swiftgrbba uvot_mag 字段与 GCN 12466 上限一致）；SciX（api.scixplorer.org，2026-12-29）q=111020A 命中 16 条＝2 篇研究论文（Fong+2012 ApJ 756,189，DOI 10.1088/0004-637X/756/2/189；Tunnicliffe+2014 MNRAS 437,1495，DOI 10.1093/mnras/stt1975）+14 篇本源 GCN，无其他文献；TNS 不适用（GRB 非 AT/SN 类）。Fong+2012 VoR PDF 已通读（IOP 直接下载成功）；Tunnicliffe+2014 VoR 不可得（OUP Cloudflare 反爬×3、CDS VizieR/ftp 当日 Page unavailable、TAP 超时），取 arXiv v1（1402.0766）并登记 audit/unverified.tsv。新增 5 行：Fong+2012 Table 3 GMOS i≥24.4 与 LDSS3 r≥24.1（2011-10-21.01）、Fong+2012 §2.4 EVLA 5.8 GHz 3σ 上限 39 μJy（2011-10-20.95）、Tunnicliffe+2014 Table 3 HAWK-I J>23.6 与 FORS2 R>24.03（均 3σ 上限）。",
+  "sub_tag": [
+    "sgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "1sigma",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2012ApJ...756..189F,\n       author = {{Fong}, W. and {Berger}, E. and {Margutti}, R. and {Zauderer}, B.~A. and {Troja}, E. and {Czekala}, I. and {Chornock}, R. and {Gehrels}, N. and {Sakamoto}, T. and {Fox}, D.~B. and {Podsiadlowski}, P.},\n        title = \"{A Jet Break in the X-Ray Light Curve of Short GRB 111020A: Implications for Energetics and Rates}\",\n      journal = {\\apj},\n     keywords = {gamma-ray burst: general, gamma-ray burst: individual: 111020A, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2012,\n        month = sep,\n       volume = {756},\n       number = {2},\n          eid = {189},\n        pages = {189},\n          doi = {10.1088/0004-637X/756/2/189},\narchivePrefix = {arXiv},\n       eprint = {1204.5475},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2012ApJ...756..189F},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
