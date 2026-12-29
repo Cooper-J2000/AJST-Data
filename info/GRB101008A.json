@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB101008A",
-  "alias": [],
-  "ra": 328.882,
-  "dec": 37.06,
-  "T0": "2010-10-08T16:43:15Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 101008A",
+    "Swift 435903",
+    "GRB101008697",
+    "bn101008697"
+  ],
+  "ra": 328.87505,
+  "dec": 37.06713,
+  "T0": "2010-10-08T16:43:15.219700Z",
+  "T0_ref": "Swift 触发仪器目录（UKSSDC swift_grb/swift_bat 快照）trigger_time=2010-10-08T16:43:15.219700Z；GCN 11318 整秒 16:43:15 UT 一致",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +21,34 @@
   "pos_ref": "GCN 11321",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "原 bot 注：由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。定位：原库 ra=328.882,dec=37.06 实为 GCN 11327 BAT 地面位，而 pos_ref/pos_error=2.0″ 错挂 GCN 11321（bot ETL 错配）；现改 XRT enhanced 位 RA,Dec=328.87505,+37.06713（2.0″，radius 90%，GCN 11321）；旧值 328.882,37.06 备查；XRT 首报位 328.87463,+37.06580（3.9″ 90%，GCN 11319）备查；文献光学位无（GROND 余辉 S2 坐标未发表，Greiner+2024 无本源测光/位置表）。T0：GCN 11318 整秒 16:43:15 UT，旧值 2010-10-08T16:43:15Z → 2010-10-08T16:43:15.219700Z（触发仪器目录 swift_grb/swift_bat trigger_time 亚秒照录），δ=+0.2197 s，全表 mjd:=T0+time 平移（time 不动，time 已是亚秒触发历元口径：GCN 11319 '17:35:56.9 UT, 3161.7 s after the BAT trigger' 与亚秒历元吻合）；X 射线 10keV 行 7 行仅动 mjd。Fermi/GBM 同触发的触发时刻 16:43:15.609 UT（GCN 11330、fermi_gbm 目录），与 Swift 差 0.389 s（≥60 ms 报告），按规则矛盾时取 Swift。t90=103.5±34.0 s（15-350 keV，swift_bat 目录）；t90=104.27 s（15-150 keV，swift_grb 目录）；t90=8.96±1.85 s（50-300 keV，FERMIGBRST，仅硬峰段、能段口径不同）；Greiner+2024（GROND sample I）Tab.5 分类 L → 按 lgrb。z<3.5（GROND g′ 检出约束，GCN 11326，非实测值不入 redshift 字段）。OT 候选 S1/S2/S3（GCN 11324）：S2 衰减 ~0.7 mag 确认为余辉（GCN 11326）；S1/S3 恒定非余辉（GCN 11326、GCN 11353@T0+4.13d），lc 中相应行置 discard=y。alias 证据（原文用名）：GRB 101008A←GCN 11318 等通告原文用名（GRB 101008A）；Swift 435903←external/swift_grb 目录 name_alt 官方目录名（trigger 435903）；GRB101008697←GCN 11330 原文用名 'trigger 308248997 / 101008697'（FERMIGBRST trigger_name）；bn101008697←external/fermi_gbm 快照 name_alt 官方 bn 名。测光检索（2026-12-28）：仓内 gcn/archive 全文检索 101008 命中 16 篇（本源 14 篇 11318-11322/11324-11330/11352/11353 全读；11359/11361 正文笔误 101008A、实为 GRB 101020A 观测（引用 GCN 11357/11359 均 101020A 通告），未并入、未列 alias）；external/rssgrbag 无记录、grbsn_webtool 无事件、mpe_greiner/uvot_grb/swiftgrbba/swift_bat/swift_grb/fermi_gbm 快照仅身份与参数无测光表；SciX 全文检索 full:\"101008A\" 命中 18 篇（12 GCN + 6 研究文献题录），其中仅 Greiner+2024 实取全文核对（表 5 仅观测日志行 101008A: L, Δt=27872 s, det=y, GCN 11326，无测光值；本源不在其表 2 未发表测光表内）；Gorbovskoy+2013（MASTER-II）VoR 不可达（Springer 503、arXiv 已撤稿）未取值；GCN 站与通告核对：UVOT 8 限、MASTER Tunka 源位探测 1 行、SAO RAS S2/S3 2 行、CAHA 上限、GROND 日志、11328/11329 与 11352/11353 勘误链均已入库或留证。【测光撤回留证】MASTER Kourovka 2 条指向视场限量（>14.5@T0+58 s、>16.0@T0+141 s，unfiltered 图像极限）不入 lc：属 BAT 误差框响应指向的帧视场极限而非源位置测光，按 2026-12-20 维护者裁定（宽视场误差框扫描/指向视场/区域限量不入 lc，commits 1f6f7da7+94e83ea0；同款先例 PR #2420 GCN 16381、PR #2409 GCN 4460）撤回不入库；Tunka 行系源位置探测声明（'marginally possible OT (S2)'）故保留。新增 11 行（UVOT 8 + MASTER 1 + SAO RAS S2/S3 2），改 5 行，X 射线 7 行未动。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
+  },
+  "articles": [
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND gamma-ray burst sample: I. Overview and statistics",
+      "bibtex": null,
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Poole+2008",
+      "url": "https://doi.org/10.1111/j.1365-2966.2007.12563.x",
+      "title": "Photometric calibration of the Swift ultraviolet/optical telescope",
+      "bibtex": null,
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
