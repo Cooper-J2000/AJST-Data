@@ -1,31 +1,60 @@
 {
   "transient_id": "GRB240821A",
-  "alias": [],
-  "ra": 354.23,
-  "dec": -10.18,
-  "T0": "2024-08-21T18:35:50Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 240821A",
+    "sb24082109",
+    "GRB240821775",
+    "GRB 240821.775",
+    "bn240821775",
+    "GRB 240821AS"
+  ],
+  "ra": 354.270417,
+  "dec": -10.1895,
+  "T0": "2024-08-21T18:35:50.150Z",
+  "T0_ref": "GCN 37220（SVOM/ECLAIRs 触发 T0=2024-08-21T18:35:50.150 UT，触发仪器通告原文亚秒值）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "SVOM/VT",
+  "Trigger_Instrument": "SVOM/ECLAIRs",
   "redshift": 0.238,
   "tag": [
     "grb"
   ],
   "pos_error": null,
-  "pos_ref": "GCN 37220",
-  "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
-  "sub_tag": [],
+  "pos_ref": "GCN 37319（Gemini/GMOS-N 图像相减光学余辉 23:37:04.90,-10:11:22.2 J2000）",
+  "redshift_type": "spec-host",
+  "redshift_ref": "GCN 37731（VLT/X-shooter 宿主光谱 z=0.238）；GCN 37931（Keck/LRIS 独立复核一致）",
+  "comment": "审核 2026-12-25（Rusty-Harpoon@Zcode(A)，PR #2302）。身份：SVOM/ECLAIRs 触发短暴（sb24082109，CRT+IMT 在载定位），Fermi/GBM（trigger 745958167/240821775）、SVOM/GRM、EIRSAT-1/GMOD（GCN 37232，18:36:03.2）同测；Trigger_Instrument 原记 SVOM/VT 有误（VT 为 44 cm 光学随动望远镜，非触发仪器）→改 SVOM/ECLAIRs（GCN 37220）。T0：原 2024-08-21T18:35:50Z（整秒、T0_ref 空）→取触发仪器①级通告原文亚秒值 2024-08-21T18:35:50.150Z（GCN 37220；SVOM 无官方目录快照，external/ 无 svom 目录）；GBM 目录 trigger_time=2024-08-21T18:36:02.602Z（external/fermi_gbm，bn240821775）与 GRM 18:36:02.700（GCN 37226）为另两仪器的各自触发时刻，不作标准 T0；T0_offset 不适用。lc 全表 mjd 按 mjd=T0+time 重算恰 7 位小数（原库 mjd 与整秒 T0 自洽，本次平移 δ=+0.150 s 并归一位数），本源无 X 射线行。定位：原 354.23,-10.18（GCN 37220 ECLAIRs 在载位，统计 3′+建议再加系统 10′）→升 GCN 37319 Gemini/GMOS-N 图像相减光学余辉位 23:37:04.90,-10:11:22.2（=354.270417,-10.1895；原文未给误差半径与置信水平→pos_error/pos_error_confidence 留空），旧值备查。红移：z=0.238 spec-host（GCN 37731 VLT/X-shooter 宿主 [O II]3729+Hα+[N II]6584 共同 z=0.238；GCN 37931 Keck/LRIS 独立复核一致；redshift_ref 原为 gcn_llm:circulars_meta→改 GCN 37731）。分类：sub_tag=sgrb+EE——FERMIGBRST 目录 t90=1.728±0.516 s（50-300 keV，external/fermi_gbm）按目录 t90 判 sgrb；GCN 37220『bright spike 后约 100 s 较弱辐射，短暴伴随扩展辐射』与 Daigne+2026（arXiv:2607.01090，初判 SGRB+EE）→EE。检索留证（2026-12-25）：仓内 gcn/archive 46,198 篇全文命中本源 27 篇（逐篇已读）；external/rssgrbag 0、grbsn_webtool 0；SciX（scixplorer.org，token 通道，主 token 一次成功、备 token 未动用）q=GRB 240821A 命中 28 篇（26 GCN+2 篇 COSPAR 2026 会议摘要）、q=SVOM ECLAIRs commissioning 命中 89 篇（SVOM 仪器/首年论文无本源测光表）、q=GRB 240821A extended emission 命中 4 篇、q=GRB240821775 命中 1、q=sb24082109 命中 3；TNS 无 240821A 条目；无本源专用已发表研究论文（Daigne+2026 为任务概述，无逐点测光表）→新增 GCN 37262 UVOT 2 行 + GCN 37323 PRIME 1 行，其余 17 行原位修订（17→20 行）。宽场限量按 2026-12-20 裁定不入库：GCN 37225 GRANDMA/LesMakes-T60 r>18.4（ECLAIRs 7′ 误差盒扫描）、GCN 37251 Colibri r>20（13′x13′ 指向中心视场）、GCN 37241 MASTER-Tavrida 28 行 C 限量（GBM 误差盒逐指向，中心距余辉位远）——仅留证于此，不入 lc。GCN 37319 Gemini/GMOS-N z 波段两历元（0.73 d/6.58 d）图像相减确认余辉但未给 OT 星等（z~22 AB 为宿主档案值）→无可入库数值，留注。GCN 37262 XRT source 1/2/4 的 UVOT 测值不入库（source 1/2 距 ECLAIRs 501/513″、source 4 距 207″；source 2/4 分别与 DSS/USNO-B1.0 档案源重合，余辉已确认为 source 3/EP-FXT#1 位）。alias 证据：GCN 37220 原文用名 GRB 240821A、sb24082109；GCN 37219 trigger 240821775（Fermi 触发 745958167/240821775，原文用名为 GRB 240821A）；fermi_gbm 目录 name_alt GRB240821775、GRB 240821.775、bn240821775；mpe_greiner 目录 name_alt GRB 240821AS。extra_data 原值备查：t0_basis=meta_trigger、t0_note=『t0 为 meta trigger-time（真实触发时刻）』（bot 原文，本次改写）。",
+  "sub_tag": [
+    "sgrb",
+    "EE"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "eclairs_trigger_gcn37220",
+    "t0_note": "T0=SVOM/ECLAIRs 触发时刻（GCN 37220 ①级通告原文亚秒值；SVOM 无官方目录快照）；GBM 目录 18:36:02.602 与 GRM 18:36:02.700 为另两仪器触发时刻，不作标准 T0",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
   },
-  "articles": [],
-  "host_galaxy": null
+  "articles": [
+    {
+      "name": "Daigne+2026",
+      "url": "https://arxiv.org/abs/2607.01090",
+      "title": "First Gamma-Ray Burst Observations with SVOM",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
+  "host_galaxy": {
+    "ra": 354.270417,
+    "dec": -10.1895,
+    "redshift": 0.238,
+    "redshift_type": "spec",
+    "comment": "GCN 37319：OT 旁 ~0.5″ 处 Legacy Survey 档案星系（未分辨，z_phot=0.488±0.074 与 spec 值不符）；GCN 37731 VLT/X-shooter 与 GCN 37931 Keck/LRIS 以宿主发射线定 z=0.238；坐标取 GCN 37319 OT/星系并合位置（星系核与 OT 相差 ~0.5″，核位单独坐标未发表）",
+    "source": "GCN 37319 + GCN 37731 + GCN 37931"
+  }
 }
