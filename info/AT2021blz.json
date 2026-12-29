@@ -1,31 +1,37 @@
 {
   "transient_id": "AT2021blz",
   "alias": [
-    "ATLAS21djg"
+    "ATLAS21djg",
+    "AT 2021blz"
   ],
   "ra": 68.130217,
   "dec": -32.430658,
-  "T0": "2021-01-31T06:47:31Z",
-  "T0_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）Discovery date（发现时刻）",
+  "T0": "2021-01-31T06:47:31.200Z",
+  "T0_ref": "TNS AT 报告 98076（ATLAS 发现通告，2021TNSTR.312....1T）Discovery date 2021-01-31 06:47:31.200 UT；TDECat 目录（Langis+2026 GitHub TDE_catalogue_all.csv）同值；ATel 14697 引 JD=2459245.783 互证",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": null,
+  "Trigger_Instrument": "ATLAS",
   "redshift": 0.045,
+  "redshift_type": "spec",
+  "redshift_ref": "ePESSTO+ 分类报告 2021TNSCR.338....1M（Magee+2021：TDE, z=0.045，NTT/EFOSC2 光谱 2021-02-04）；TDECat（Langis+2026, 2026A&A...707A.171L）z=0.045 一致",
   "tag": [
     "tde"
   ],
   "pos_error": null,
-  "pos_ref": "TDECat（Langis+2026）坐标（J2000）",
-  "redshift_type": "value",
-  "redshift_ref": "TDECat（Langis+2026, 2026A&A...707A.171L）",
-  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；仅基础元数据，光变待补",
+  "pos_ref": "TNS AT 报告 98076（ATLAS，2021TNSTR.312....1T）：RA 04:32:31.252, DEC -32:25:50.37（J2000）；TDECat（VizieR J/A+A/707/A171）同值；来源未标注定位误差与置信水平，pos_error/pos_error_confidence 留空",
+  "comment": "2026-11-04 由 TDECat（Langis+2026, SciX 检索确认 TDE 样本）建源；仅基础元数据，光变待补。2026-12-29 审核（Rusty-Harpoon@Zcode(A)）：身份核验 AT2021blz＝ATLAS21djg（TNS AT 报告 98076 内名 ATLAS21djg；TDECat/VizieR J/A+A/707/A171 AltName 同；坐标 TNS 04:32:31.252 -32:25:50.37 与 TDECat sexagesimal 全同，ra/dec 数值未改）。T0 亚秒精化：2021-01-31T06:47:31Z → 2021-01-31T06:47:31.200Z（δ=+0.2 s，旧整秒值备查；发现巡天 ATLAS 目录值 .200：TNS AT 报告 98076 与 TDECat 目录 CSV 同值，ATel 14697 JD=2459245.783 互证）。红移类型 value→spec（ePESSTO+ 2021TNSCR.338....1M 光谱分类 TDE z=0.045；分类报告全文在 TNS JS 页未取到，分类事实经 TNS 对象页分类报告行＋ATel 14407/14697 三方互证，来源未注明 z 取自宿主线还是瞬变谱线，故未冒进 spec-host）；Trigger_Instrument null→ATLAS（发现巡天，循 AT2018cow 先例记发现巡天名）；pos_ref 改指 TNS AT 报告 98076 原始 ATLAS 位（数值未改）；pos_error/pos_error_confidence 保持 null（TNS/TDECat/ATel 均未给定位误差与置信水平）；新增 alias「AT 2021blz」（ATel 14407 标题原文用名 AT 2021blz；ATel 14697 标题作 AT2021blz）。测光检索（2026-12-29）：仓内 gcn/archive 46,198 篇 grep「AT2021blz/ATLAS21djg」＝0 命中；external/rssgrbag＝0、external/grbsn_webtool＝0；SciX（api.scixplorer.org/v1/search/query，Bearer）三式 q=«AT2021blz»/«AT 2021blz»/«2021blz»分别命中 4/5/5 条记录、q=ATLAS21djg 命中 2 条，去重后 5 个独立 bibcode（2021TNSTR.312....1T、2021TNSCR.338....1M、2021TNSAN..51....1T、2021ATel14407....1L、2021ATel14697....1P）；TNS 对象页实取（AT 报告 1 篇、分类报告 1 篇、EFOSC2 光谱 1 条、photometry 2 行）；TDECat GitHub 仓库 dlangis/TDECat 实取 3 文件：OIR 汇编 6,480 行（ATLAS 3,463／ASAS-SN 1,856／NEOWISE 784／CRTS 255／ALLWISE 122，MJD 53594.78–60704.20）、UVOT 31 历元 172 格、X-ray 31 行。结论：非零测光源——本 PR 入库 6649 行，构成如下（§3.3/§3.4，循 audit/leads/papers/langis2026.md 文献级卡与已合并同族先例 #1301/#1310/#1329/#2032/#2205）：①TDECat OIR 编译（target_AT2021blz_photometry.csv，blob 9d6d5d72）入库 6469 行：CRTS(CL→G, Vega) 255、ALLWISE(W1/W2→wise-w1/w2, Vega) 122、NEOWISE(W1/W2, Vega) 784、ASASSN(V→V, Vega) 371、ASASSN(g→g, AB) 1483、ATLAS(o→atlas-orange, AB) 2767、ATLAS(c→atlas-cyan, AB) 687；全部总流量含宿主口径、未银消改正→Gext_corr=n；剔除 2 行 ASASSN(g) mag=99.99 非探测占位哨兵（MJD 58545.116、59517.230）；剔除 9 行 ATLAS(r)/(g)/(H) 波段无法唯一判读行（待决①，原值见 PR 正文）；156 行 Error=-1.0 缺测哨兵→入库、误差留空、行注记明；51 组 ALLWISE 同历元同带双值（MJD 55238–55429）→§3.4「无法判定都保留」并存互注；mjd 按来源精度 2–12 位小数照录、time=(mjd−T0)×86400。②TDECat UVOT（AT2021blz_uvot_lightcurve.csv，blob caae140d）31 历元 172 格：Vega，已银消光改正（§3.3 原文 All magnitudes were corrected for Galactic extinction using reddening estimates from Schlafly & Finkbeiner 2011 and the extinction model from Fitzpatrick & Massa 2007，未扣宿主）→Gext_corr=y、派生列全空；2 格 magerr=0（60409.7152 m2/w1）按 uvotsource SNR<3 输出 3σ 上限口径置 upperlimit=y（循 #1310/#2205 同型处置）；密集爆发段止于 59344.06，59419.01 单历元后继，59419.01→59804.27 最长间隙，此前=2021 爆发段、此后=晚期段。③TNS phot 2 行（AT 报告 98076 附带测光，ABMag 差分口径）：189165 [Last non detection] 18.52（2021-01-29 08:06:43 UT）、189166 发现帧 18.317±0.138（锚 T0）；曝光 30 s→time_err=15.0 s；与同历元 TDECat ATLAS(o) 总流量行（59245.283086=16.939±0.031，含宿）判非重复、两行并存互注（§3.4）。④ATel 14697 ATCA 3σ 上限 6 行（5.5/9 GHz×3 历元，uJy，指向源位置；原文只给观测窗口→time=窗口中点、time_err=半宽，§3.8）。未入库：X 射线不入库（§3.3 暂不处理）——TDECat X-ray 文件 31 行（blob 8229f38d）＋ATel 14407 SRG/eROSITA eRASS3（2021-02-10~12，~194 s）0.2-2.3 keV ~5.7E-14 erg/s/cm2（2.0-12.E-14，90% CL，5 光子 BB kT=80 eV）探测＋2020-02/2020-08 两期合并 3σ<4.4E-14 erg/s/cm2；ASAS-SN(g) mag=99.99 占位 2 行与 ATLAS(r)/(g)/(H) 9 行见待决①。TDECat 编译与 TNS phot 均无 ZTF/ALeRCE/PS1/Gaia 行，故未启用 ALeRCE 通道。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "discovery_filter": "orange-ATLAS",
     "discovery_mag": "18.317",
-    "ingest_source": "scix_tdecat_20261104"
+    "ingest_source": "scix_tdecat_20261104",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-29"
+    }
   },
   "articles": [
     {
