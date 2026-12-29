@@ -1,29 +1,55 @@
 {
   "transient_id": "GRB200324A",
-  "alias": [],
-  "ra": 222.67198,
-  "dec": 35.941,
+  "alias": [
+    "GRB 200324A",
+    "GRB200324.69",
+    "BAT 963260"
+  ],
+  "ra": 222.67385,
+  "dec": 35.94167,
   "T0": "2020-03-24T16:39:07.954400Z",
-  "T0_ref": null,
+  "T0_ref": "external/swift_bat trigger_time=2020-03-24T16:39:07.954400Z（BAT trigger #963260；GCN 27428 通告整秒值 16:39:07 UT 的触发仪器目录亚秒值）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 1.7,
-  "pos_ref": "GCN 27430",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 1.9,
+  "pos_ref": "UKSSDC Swift-XRT Catalogue（external/swift_xrt_live 快照 2026-07-21）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "定位：原值 222.67198,35.94100（GCN 27428 初始 XRT 位，3.5″ 90%）备查；GCN 27430 增强位 222.67373,+35.94173（1.7″ 90%）；本库采用晚于通告的官方目录最终值 222.67385,+35.94167（Err90=1.9″，UKSSDC Swift-XRT Catalogue，external/swift_xrt_live 快照 2026-07-21，按§4 目录晚于 Circular 以目录为准），与 27430 增强位差 0.41″（RA 0.35″/Dec 0.22″，远小于目录 Err90=1.9″），与 Jayaraman+2024 表 1 所用定位（xrt_live_cat）一致。T0：触发仪器目录亚秒值照录（swift_bat trigger_time，trigger #963260），T0 未改动。T90：BAT 数据 T+100.39–119.39 s 缺口致 T90 无法估计（GCN 27443；Jayaraman+2024 表 1 T90 列 L=仅下限），无来源分类与目录 t90→sub_tag 留空待决。宿主候选：GCN 27431 注 SDSS-DR8 J145041.56+355635.6 位于 XRT 圆心北约 5″（原文 possibly the GRB host galaxy），未确证→不建 host_galaxy。【alias 证据】<GCN 27428> 原文用名 GRB 200324A；<GCN 27427> MASTER 原文用名 GRB200324.69；BAT 963260 ← external/swift_bat name_alt。【2026-12-20 裁定撤回】GCN 27428 UVOT FC 「typical 3-sigma upper limit ≈19.6 mag」（典型深度上限）原占 lc 1 行，本次删除；GCN 27427 MASTER-Amur 误差盒指向上限 10 行（P/ 无滤光片，15.8–16.3 mag，T0+64–657 s）按同裁定不入库——两者均非源位置测量；源位置测量值由 GCN 27439 UVOT 官方 UL 表补入。【测光检索留证（2026-12-25）】仓内 gcn/archive 全文检索「GRB 200324A／200324A／963260」命中 13 篇（GCN 27427–27445），13 篇命中中 10 篇含光学测光限量（9 篇源位置/窗口测量＋27427 误差盒限量），27430/27435/27443 为 XRT/BAT 参数通告无光学测光，全部逐篇研判；external/rssgrbag、grbsn_webtool、uvot_grb、heasarc_grbcat 无此源（swift_bat/swiftgrbba/swift_xrt_live/mpe_greiner 仅目录级参数，用于身份与 T0 互证）；SciX（api.scixplorer.org/v1/search/query，Bearer，2026-12-25）q:\"GRB 200324A\" 命中 12（全 GCN，downloads/scix_search_grb200324A.json 存证）；研究论文 4 篇经各自通道发现：Jayaraman+2024（ApJ 972,162，IOP VoR 实取，TESS prompt 上限 T=18.87 已入库）、Jayaraman+2025（ApJ 991,2，IOP VoR 实取，同一上限与银消改正口径，已入库）、Boersma+2024（RASTI 3,472，arXiv v1 筛查仅 BAT 伽马光变图、无本源测光，不取数）、Grossan+2020（SPIE 11447-9IG，VoR 不可达已登记 audit/unverified.tsv missing）；TNS 不适用（GRB，无独立光学发现无 TNS 条目）；Swift BA X 射线数据按审核范围外不处理。新增 11 行（UVOT×8、LCO×2、TESS×1）、撤回 1 行，lc 8→18 行；X 射线行 0 行",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Jayaraman+2024",
+      "url": "https://doi.org/10.3847/1538-4357/ad5e7b",
+      "title": "Gamma-Ray Bursts Observed by the Transiting Exoplanet Survey Satellite: Prompt Optical Counterparts",
+      "bibtex": "@article{Jayaraman2024ApJ...972..162J,\n  author = {{Jayaraman, Rahul and Fausnaugh, Michael and Ricker, George R. and Vanderspek, Roland and Mo, Geoffrey}},\n  title = {Gamma-Ray Bursts Observed by the Transiting Exoplanet Survey Satellite: Prompt Optical Counterparts},\n  journal = {The Astrophysical Journal},\n  year = {2024},\n  volume = {972},\n  pages = {162},\n  doi = {10.3847/1538-4357/ad5e7b}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Jayaraman+2025",
+      "url": "https://doi.org/10.3847/1538-4357/adea71",
+      "title": "Broadband Spectral Modeling of Prompt Emission from Gamma-Ray Bursts Observed by the Transiting Exoplanet Survey Satellite",
+      "bibtex": "@article{Jayaraman2025ApJ...991....2J,\n  author = {{Jayaraman, Rahul and Fausnaugh, Michael and Ricker, George R. and Vanderspek, Roland}},\n  title = {Broadband Spectral Modeling of Prompt Emission from Gamma-Ray Bursts Observed by the Transiting Exoplanet Survey Satellite},\n  journal = {The Astrophysical Journal},\n  year = {2025},\n  volume = {991},\n  pages = {2},\n  doi = {10.3847/1538-4357/adea71}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
