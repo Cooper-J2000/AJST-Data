@@ -1,33 +1,51 @@
 {
   "transient_id": "GRB100316C",
-  "alias": [],
-  "ra": 32.286582946777344,
-  "dec": -67.990966796875,
-  "T0": "2010-03-16T08:57:59Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 100316C",
+    "BAT 416115"
+  ],
+  "ra": 32.2866,
+  "dec": -67.99098,
+  "T0": "2010-03-16T08:57:59.501360Z",
+  "T0_ref": "Swift/BAT 官方目录 trigger_time：external/swift_bat（BAT 416115）与 external/swift_grb（Swift 416115）一致给出 2010-03-16T08:57:59.501360Z；GCN 10491 整秒值 08:57:59 UT 相符",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 3.5,
+  "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.7999999523162842,
-  "pos_ref": "SGA (UVOTGRB)",
+  "pos_error": 1.8,
+  "pos_ref": "GCN 10506 enhanced Swift-XRT position (Evans et al.)",
   "redshift_type": null,
-  "redshift_ref": "catalog:swift_grb",
-  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)",
-  "sub_tag": [],
+  "redshift_ref": null,
+  "comment": "定位：旧值 ra=32.286582946777344、dec=-67.990966796875（Roming+2017 noc-db 目录机读表 datafile3.fits，POS_REF=SGA，float32 截断形）→ 新值 ra=32.28660、dec=-67.99098（GCN 10506 enhanced Swift-XRT position 精确原值，uncertainty of 1.8 arcsec (radius, 90% confidence) → pos_error_confidence=90）；本源无已发表光学/NIR 对应体坐标（UVOT 全程非探测），GROND 候选体（GCN 10516：02h09m09.11s −67°59′26.8″，uncertainty of 0.5″ in each coordinate，距 XRT 增强位约 2.0″）经 Greiner+2024（A&A 691, A158）§GRB 100316C 第二历元（2010-08-06 同星等不变）证伪为余辉，不采纳为定位。T0：旧值 2010-03-16T08:57:59Z（整秒）→ 新值 2010-03-16T08:57:59.501360Z（Swift/BAT 目录 trigger_time，δ=+0.501360 s；external/swift_bat「BAT 416115」与 external/swift_grb「Swift 416115」一致；GCN 10491 整秒值 08:57:59 UT 相符）。红移：旧值 3.5（redshift_ref=catalog:swift_grb，目录 type=PL）→ 置 null：swift_grb 目录值源自 GCN 10516 GROND 色彩判据「If this is indeed the afterglow of GRB 100316C, the colors indicate a redshift less than 3.5」，属光度上限估计；其前提（该候选体为余辉）已被 Greiner+2024 第二历元否定，z 估计随之失效，故按证据置 null 备查。sub_tag=lgrb：GCN 10509 t90(15-350 keV)=9.3±1.7 s；swift_bat 目录 t90=9.268±1.870 s；Greiner+2024 allgrbs 表分类 L——按目录 t90 判长。alias：GRB 100316C ← GCN 10491 原文用名（subject 与正文）；BAT 416115 ← external/swift_bat name_alt（Swift/BAT 官方目录）。测光检索（2026-12-28）：① 仓内 gcn/archive 全文检索（正则 GRB[\\s_-]?100316|416115，subject/eventId/body）命中 43 篇（4 个 100316 事件合计），其中 GRB 100316C 专属 7 篇（10491/10497/10506/10507/10509/10510/10516）全文逐篇核对；② external/rssgrbag/lightcurve.jsonl 检索 100316|416115 计 0 行；③ external/grbsn_webtool 仅 GRB100316D-SN2010bh（另一事件）；④ SciX（api.scixplorer.org）abs:\\\"100316C\\\" 命中 7 条（6 条 GCN Circular + 2010GCNR..277....1S 报告题录，无研究论文），abs:\\\"100316\\\" 且排除 GCN 刊名 0 条；⑤ Roming+2017 noc-db VoR 机读表（IOP suppdata）：归一化共加库 datafile2.fits 中 GRB100316C 恰 2 行 WHITE（已在库并留证），Image/Event 3db/5db 各 91 行（逐曝光表多为 ≤2.5σ 噪声涨落与 MAG=99 占位，同历元 V 点 3db 19.44±1.09 与 5db 21.94±4.22 差 2.5 mag；目录 FRST_SIGMA=0、PEAK_SIGMA=1.93 → 论文口径为非探测；按非显著强制测光不入库，官方团队口径以 GCN 10510 上限为准）；⑥ Greiner+2024 GROND 样本：GRB100316C 候选体测光4 行（GCN 10516）经第二历元证伪置 discard=y，样本表 Det.=n 无新增行。本 PR 补行：GCN 10510 UVOT 官方 3σ 上限 8 行（white/u summed、u/v/b/uvw1/uvm2/uvw2；white(FC) 行同曝光已被 Roming+2017 coadd 论文行取代，不另入）；改行 8 行（非 X 射线实质修改：BOOTES-3 中点、UVOT FC 中点+弃用、noc-db 两行补 time_err/留证、GROND 4 行中点+弃用）；X 射线 10keV 7 行仅随 T0 平移 mjd（source 恒空）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
+  },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2011arXiv11035298B,\n       author = {F. Bufano and S. Benetti and J. Sollerman and E. Pian and G. Cupani},\n       title = {Studying the SN-GRB connection with X-shooter: The GRB 100316D / SN 2010bh case},\n       journal = {Published on Astronomische Nachrichten Vol. 3/2011, page 262-265},\n       year = {2011},\n       doi = {10.1002/asna.201111531},\n       eprint = {1103.5298},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2011arXiv11035298B/abstract},\n}",
-      "name": "Bufano+2011",
-      "source": "bot",
-      "title": "Studying the SN-GRB connection with X-shooter: The GRB 100316D / SN 2010bh case",
-      "url": "https://ui.adsabs.harvard.edu/abs/2011arXiv11035298B/abstract"
+      "name": "Roming+2017",
+      "url": "https://iopscience.iop.org/article/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {Roming, Peter W. A. and Koch, T. Scott and Oates, Samantha R. and Porterfield, Blair L. and Bayless, Amanda J. and Breeveld, Alice A. and Gronwall, Caryl and Kuin, N. P. M. and Page, Mat J. and de Pasquale, Massimiliano and Siegel, Michael H. and Swenson, Craig A. and Tobler, Jennifer M.},\n       title = {A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution},\n       journal = {The Astrophysical Journal Supplement Series},\n       year = 2017,\n       volume = 228,\n       pages = 13,\n       doi = {10.3847/1538-4365/228/2/13},\n       eprint = {1701.03713},\n       archivePrefix = {arXiv}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND gamma-ray burst sample: I. Overview and statistics",
+      "bibtex": "@ARTICLE{2024A&A...691A158G,\n       author = {Greiner, J. and Kr{{\\\"u}}hler, T. and Bolmer, J. and Klose, S. and Afonso, P. M. J. and Elliott, J. and Filgas, R. and Graham, J. F. and Kann, D. A. and Knust, F. and K{{\\\"u}}pc{{\\\"u}} Yolda{{\\c{s}}}, A. and Nardini, M. and Nicuesa Guelbenzu, A. M. and Olivares Estay, F. and Rossi, A. and Schady, P. and Schweyer, T. and Sudilovsky, V. and Varela, K. and Wiseman, P.},\n       title = {The GROND gamma-ray burst sample: I. Overview and statistics},\n       journal = {Astronomy \\& Astrophysics},\n       year = 2024,\n       volume = 691,\n       pages = {A158},\n       doi = {10.1051/0004-6361/202449659},\n       eprint = {2410.14441},\n       archivePrefix = {arXiv}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
