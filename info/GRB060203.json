@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB060203",
-  "alias": [],
-  "ra": 103.51604461669922,
-  "dec": 71.8106689453125,
-  "T0": "2006-02-03T23:55:35Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 060203",
+    "BAT 180151",
+    "Swift 180151"
+  ],
+  "ra": 103.5160417,
+  "dec": 71.8106667,
+  "T0": "2006-02-03T23:55:35.005260Z",
+  "T0_ref": "GCN 4641（Swift-BAT trigger 180151：At 23:55:35 UT）；GCN 4649/4656 同值互证；亚秒按 §3.2「只差亚秒以触发仪器给出的亚秒值为准」直接改进 T0：external/swift_bat 目录 trigger_time=2006-02-03T23:55:35.005260Z（external/swift_grb 目录同值互证；不写 T0_offset）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -13,14 +17,35 @@
     "grb"
   ],
   "pos_error": 0.5,
-  "pos_ref": "GCN4645 (UVOTGRB)",
+  "pos_ref": "GCN 4645（Asiago 182cm OT 天体测量位，error <0.5″）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-25，Rusty-Harpoon@Zcode(A)，PR #2251。定位：原值 ra=103.51604461669922, dec=71.8106689453125 为 noc-db float32 残渣（external/uvot_grb RA/DEC 为 float32，float64 展开照抄入库），即 GCN 4645 OT 位 06:54:03.85 +71:48:38.4（error <0.5″）的降精度版；现按 GCN 4645 原文精确换算写入 ra=103.5160417, dec=71.8106667（pos_error=0.5″ 保持；原文仅称 error<0.5″、未标注置信水平→pos_error_confidence 留空）；备查：XRT refined 06:54:04.35 +71:48:38.4（4″ radius 90%，GCN 4651）、XRT enhanced 103.51619,71.81073（1.5″，external/swift_xrt_live）、BAT ground 103.468,71.841（2.8′ 90%，GCN 4649）。身份链：BAT image trigger 180151（GCN 4641，星跟踪器未锁定段）→XRT 源（GCN 4644）→OT R~20.4（GCN 4645）→P60 复测变暗确认为余辉（GCN 4646）；GCN 4649 早段触发疑虑已被 OT 变暗解除；GCN 4642 的 PROMPT 观测属 GRB 060202，不混淆（bot ETL 时标家族排查通过）。红移：无（Roming+2017 grb-cat Z=-1 缺失；Melandri+2008 §4.1 因无光谱红移将 060203 排除出光度子样）。sub_tag=lgrb：external/swift_bat 目录 t90=69.524±11.63856 s（15-350 keV，按目录 t90 判 lgrb）；备查 GCN 4656 T90=60±10 s、GCN 4649 T90=83±5 s（partial data）、uvot_grb 目录 t90=68.2 s（T90_REF=SGA），均长暴口径。alias：GRB 060203（GCN 4645 subject 原文用名）；BAT 180151（external/swift_bat name_alt 官方目录名）；Swift 180151（external/swift_grb name_alt 官方目录名）。UVOT 星等系统：Roming+2017 noc-db MAG=「Magnitude of the source, from RATE」（官方 FITS TTYPE 注释）且论文称 UVOT system→Vega（UVOT photometric system，Poole+2008/Breeveld+2011 惯例）；GCN 4650/4714 未声明系统，按同一惯例推定 Vega 并在此留证；PAIRITEL 按 2MASS 惯例→Vega；其余 USNO/巡天相对定标各行原文未声明系统→mag_system 留空。银消口径备查：GCN 4714 原文 These magnitudes are uncorrected for Galactic extinction，E(B-V)=0.158；uvot_grb grb-cat E_MW=0.133；光学/IR 各通告（4643/4645/4646/4647/4648/4650/4652/4680）相应行 Gext_corr 维持 n（相关 GCN 全文无银消改正声明，逐通告核过）；noc-db MAG 由计数率直接定标、论文银消改正只作用于目录流量列→n。lc 逐行核对（原 52 行=13 光学/IR+39 行 10keV X 射线）：X 射线行不改不删不新增、不参与去重、source 恒空（#1186/#1463/#1478/#1415 不变量），仅随 T0 亚秒修正重算 mjd；光学行逐块核对——GCN 4650 V 上限行原文给起点+197 s 曝光→中点 3089.5 s/半曝光 98.5 s；GCN 4648 PAIRITEL 三行原文给起点 01:41:09 UT+918 s mosaic→中点 6793 s/半窗 459 s；GCN 4647 SARA 行原文给起点 02:02:07 UT+5×300 s→中点 8342 s/半窗 750 s；GCN 4646 P60 行 mean epoch 03:38 UT 原样保留并补 time_err=375 s（5×150 s 半跨）；GCN 4652 五行 UT(mean) 为原文共加均值时刻原样保留（每帧共加跨度未给→time_err 留空）；noc-db uvot-u 两行 TIME=加权时刻、time_err=半窗口，原样保留（SCALE_FACT=1.0 且 NORM_TO=U 非归一化伪星等；SIGMA=2.1 边际探测照录）。检索留证（2026-12-25）：仓内 gcn/archive 全库检索（46,198 篇）GRB060203/trigger 180151 命中 14 篇（4641/4643-4652/4656/4680/4714）逐篇读文；external/rssgrbag 0 行、external/grbsn_webtool 无本源事件；OpenAlex 全文检索 GRB 060203 命中 10 条（7 条 GCN＋Melandri+2008＋MAGIC+2007 VHE 上限＋Evans+2009 XRT 样本，后三者均无可用光学数值表）；arXiv API 元数据检索 0 命中；SciX API 已凭 token 实测检索（2026-12-25，HTTP 200）：主查询 q=「GRB 060203」8 命中全为已读 GCN；变体查询 060203/180151/afterglow 无新增文献（q=060203 17 命中、q=180151 16 命中、q=「GRB 060203」afterglow 1 命中，GRB 相关仍仅上述已读 GCN；查询式与命中数补记于 audit/unverified.tsv）；TNS 不适用（GRB 非 TNS 对象）。新增 10 行：GCN 4645 OT R~20.4 一行（历元取 GCN 4643 mean time Feb 4.067 UT）；GCN 4680 WHT Z 两行（4.0/22.8 h，19.75/21.60±0.3，Z 键近似映射见行注待决）；GCN 4714 UVOT summed images 七滤片 3σ 上限（V/B/U/UVW1/UVM2/UVW2/White，窗口中点+半宽口径）。GCN 4643 Asiago 非探测无数值限不入库；GCN 4647 3′ 误差盒扫描上限按宽场口径不入库；Melandri+2008（LT/FTN 样本）提及初期上升但测光点仅见图 2/3、原文无数值表→不入库；MAGIC+2007 为 VHE 上限不属本库能段。删除 0 行。\n【T0 亚秒修正】T0 由整秒 2006-02-03T23:55:35Z 改为触发仪器目录亚秒值 2006-02-03T23:55:35.005260Z（external/swift_bat trigger_time，§3.2 只差亚秒直接改进 T0 的默认动作；external/swift_grb 同值；δ=+0.005260 s）。全表 time 与其余列不动、mjd:=新 T0+time 重算（恰 7 位小数），39 行 10keV X 射线行同样只动 mjd、source 保持空；X 射线行以 BAT 触发为纪元（UKSSDC BA 口径），行数行序不变（新增 10 行按时间序插入）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
+  },
+  "articles": [
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Melandri+2008",
+      "url": "https://doi.org/10.1086/591243",
+      "title": "The Early-Time Optical Properties of Gamma-Ray Burst Afterglows",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
