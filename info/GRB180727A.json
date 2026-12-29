@@ -1,34 +1,65 @@
 {
   "transient_id": "GRB180727A",
-  "alias": [],
-  "ra": 346.66536,
-  "dec": -63.05052,
-  "T0": "2018-07-27T14:15:28Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 180727A",
+    "BAT 850231",
+    "GRB180727594",
+    "bn180727594"
+  ],
+  "ra": 346.66632,
+  "dec": -63.05183,
+  "T0": "2018-07-27T14:15:28.684460Z",
+  "T0_ref": "Swift/BAT 官方目录（external/swift_bat 快照）GRB 180727A trigger_time=2018-07-27T14:15:28.684460Z；GCN 23043 原文 'At 14:15:28 UT, the Swift Burst Alert Telescope triggered and located GRB180727A (Trigger #850231)'；多触发仪器：Fermi/GBM 目录 trigger_time=2018-07-27T14:15:28.814Z（external/fermi_gbm；GCN 23044 原文 14:15:28.81 UT），有 Swift 取 Swift",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
   ],
   "pos_error": 1.7,
-  "pos_ref": "GCN 23045",
+  "pos_ref": "GCN 23045（Swift-XRT enhanced position，1.7 arcsec radius, 90% confidence）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核（Rusty-Harpoon@Zcode(A)，2026-12-28）。【身份】Swift/BAT 触发 850231（GCN 23043 原文 'At 14:15:28 UT, the Swift Burst Alert Telescope triggered and located GRB180727A (Trigger #850231)'）；Fermi/GBM 同触发（trigger 554393733 / bn180727594，GCN 23044）；mpe_greiner 快照 IPN=y、short_grb=true。【T0】旧值 2018-07-27T14:15:28Z（bot meta_trigger 整秒值；旧 extra_data.t0_basis='meta_trigger'、旧 t0_note='t0 为 meta trigger-time（真实触发时刻）'，原值留此备查）→ 改为 Swift/BAT 官方目录 trigger_time=2018-07-27T14:15:28.684460Z（external/swift_bat 快照；GCN 23043 整秒 14:15:28 UT 一致）；多触发仪器：Fermi/GBM 目录 trigger_time=2018-07-27T14:15:28.814Z（external/fermi_gbm；GCN 23044 原文 'At 14:15:28.81 UT'），两目录差 0.13 s，有 Swift 取 Swift；差 <1 s 按规则直接改进 T0、不写 T0_offset。lc 全表（原 9 行 Swift/UVOT＋本次新增 1 行 TESS，无 keV 行）已统一按新 T0 重算：GCN 23062 表列 T_start/T_stop 本以 BAT 触发为历元（该通告 '77 s after the BAT trigger'），time=窗口中点 (T_start+T_stop)/2、time_err=半宽 (T_stop−T_start)/2（旧值 T_start+0.81 s 为 bot 用 GBM 亚秒与整秒 T0 混合历元的错锚，已纠正），mjd=T0+time 恰 7 位小数，行数行序不变。【定位】旧 ra/dec=346.66536,−63.05052（GCN 23043 及时下行 XRT 位，3.7 arcsec radius 90% containment）→ 改 GCN 23045 enhanced XRT 位 346.66632,−63.05183（pos_error=1.7 arcsec，radius, 90% confidence，照录）；备查：external/swift_xrt_live 快照（2026-07-21）346.66609,−63.05186 Err90=2.5″、O'Connor+2022 §A2.11 23h06m39.86s,−63°03′06.7″（2.3″ 90% CL）；无光学/NIR 对应体检出（UVOT 各波段均仅上限；O'Connor+2022 'No optical counterpart was detected'），XRT 增强位为最高可用档（§3.1 优先级②）。【alias】'GRB 180727A'←GCN 23045 subject 原文用名；'BAT 850231'←external/swift_bat name_alt；'GRB180727594'←external/fermi_gbm name_alt（GCN 23044 原文 'trigger 554393733 / 180727594'）；'bn180727594'←external/fermi_gbm name_alt。【sub_tag】t90=1.056±0.229120 s（Swift/BAT 目录 15-350 keV，external/swift_bat 快照），按目录 t90 判 sgrb；并列：GCN 23047 T90=1.1±0.2 s（15-350 keV）、GCN 23044 ~1.1 s（50-300 keV）、external/fermi_gbm 目录 t90=0.896±0.286217 s（50-300 keV）、Fong+2022 分类 'SGRB'（VoR Table B1＝arXiv v1 Table B2，两版同值；Jespersen+2020 机器分类 'L' 与 GCN 23072 谱滞后 80±27 ms 'consistent with that of long GRBs' 均为物理备注，非重分类，备查）。【红移】无谱红移；宿主测光红移 1.95(+0.5/−0.58)（Fong+2022 表 2，phot-z 68% conf，方法见 Nugent+2022）记于 host_galaxy.redshift，info.redshift 留 null。【宿主并列】Fong+2022 判 Gold 宿主（Pcc=8.6×10⁻³；表 A1 g 26.62±0.21 / r 26.49±0.28 / i 26.05±0.35 / z 25.86±0.37，AB、未做银消改正）；O'Connor+2022 §A2.11 用 archival Gemini/GMOS-S griz 得 Source A g=26.1±0.3, r=25.9±0.3, i=25.5±0.3, z=25.5±0.3、Pcc~0.6、判 'observationally hostless'——两文宿主成协判定并列备查（取 Fong+2022：专类宿主目录、recency 更晚）；Troja+2026 亦列 180727A 于 z≳2 phot-z 候选并注明宿主成协不确定；Jeong+2024 因宽带测光不足未纳入 SED。【测光检索（2026-12-28）】仓内 gcn/archive 全文检索 '180727A' 命中 6 篇（23043/23044/23045/23047/23062/23072；另按 '850231'、'346.666'、'23h 06m' 检索无新增）；external/rssgrbag（Chandra&Frail 2012，304 源 74 列）0、external/grbsn_webtool（63 事件）0、external/uvot_grb（626 源，止于 2018-07 前）0；SciX（api.scixplorer.org）q='GRB 180727A' 命中 6（均 GCN）、q=full:'GRB 180727A' 命中 10（上述 6 GCN＋O'Connor+2022＋Troja+2026＋Jayaraman+2025＋Jeong+2024，另经 Jayaraman+2025 参考文献扩查 Jayaraman+2024）；TNS 不适用（Swift 命名，非 AT/SN/CV 类）。结论：UVOT 上限 9 行已入库（本次重算时间轴），新增 TESS prompt 上限 1 行（Jayaraman+2024 表 1 3σ 阈值 Tmag>18.74，Sector 1 1800-s FFI；Jayaraman+2025 表 1/表 6：银消改正后 νFν<0.315×10⁻¹² erg/cm²/s ≡ Fν<0.08 mJy@3.824×10¹⁴ Hz）；GCN 23043 的 FC 'typical 3-sigma upper limit about 19.2 mag' 与 'list of sources complete to about 18.0 mag' 为典型深度/区域极限，按 2026-12-20 裁定不入 lc；X 射线余辉数据（GCN 23045 光变衰减 alpha=2.4）超出审核范围，不入库。",
+  "sub_tag": [
+    "sgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog_trigger_time",
+    "t0_note": "T0 取 Swift/BAT 官方目录 trigger_time=2018-07-27T14:15:28.684460Z（GCN 23043 整秒一致；GBM 目录/GCN 23044 为 14:15:28.81 UT，亚秒矛盾取 Swift）；旧值 2018-07-27T14:15:28Z 备查",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Fong+2022",
+      "url": "https://doi.org/10.3847/1538-4357/ac91d0",
+      "title": "Short Gamma-Ray Burst Host Galaxies. I. The Legacy Catalog and the Diversity of Merging Neutron Star Systems",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Jayaraman+2024",
+      "url": "https://doi.org/10.3847/1538-4357/ad5e7b",
+      "title": "Gamma-Ray Bursts Observed by the Transiting Exoplanet Survey Satellite: Prompt Optical Counterparts and Afterglows of Swift-XRT Localized GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Jayaraman+2025",
+      "url": "https://doi.org/10.3847/1538-4357/adea71",
+      "title": "Broad-band Spectral Modeling of Prompt Emission from Gamma-Ray Bursts Observed by the Transiting Exoplanet Survey Satellite",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": {
-    "comment": "Fong+2022: Fong+2022 Table 2 Gold host association; Silver, Bronze, and Inconclusive associations were not imported. Host J2000 coordinates are from Table 2; Table A1 supplies the photometry. All magnitudes are AB and explicitly uncorrected for Galactic extinction in the burst direction. Table 2 asymmetric redshift uncertainty: -0.58/+0.5; AJST redshift_err is null because it cannot represent asymmetric errors. The table does not unambiguously identify the redshift method; redshift_type is null unless explicitly marked D. Host upper limits have no single uniformly stated confidence level; no 3-sigma label was invented.\nMerged-field decision: host coordinates taken from Fong+2022 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Fong+2022 according to the recency/method priority rule.",
+    "comment": "Fong+2022: Fong+2022 Table 2 Gold host association; Silver, Bronze, and Inconclusive associations were not imported. Host J2000 coordinates are from Table 2; Table A1 supplies the photometry. All magnitudes are AB and explicitly uncorrected for Galactic extinction in the burst direction. Table 2 asymmetric redshift uncertainty: -0.58/+0.5; AJST redshift_err is null because it cannot represent asymmetric errors. The table does not unambiguously identify the redshift method; redshift_type is null unless explicitly marked D. Host upper limits have no single uniformly stated confidence level; no 3-sigma label was invented.\nMerged-field decision: host coordinates taken from Fong+2022 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Fong+2022 according to the recency/method priority rule.\n审核复核（Rusty-Harpoon@Zcode(A)，2026-12-28）：Fong+2022 VoR（ApJ 940, 56, DOI 10.3847/1538-4357/ac91d0）表 2 行逐值核对——坐标 23h06m40.038s,−63°03′07.088″＝346.666825,−63.051968889；z=1.95(+0.5/−0.58)；Gold；Pcc=8.6×10⁻³；代表星等 r=26.486±0.277 与 Table A1 r=26.49±0.28 一致（舍入差）；VoR 表 2 注明 'Photometric redshift uncertainties correspond to 68% confidence'（方法见 Nugent+2022）——本行不对称误差即 phot-z，故补 redshift_type=phot。Table A1 四行 g/r/i/z 逐值核对自 arXiv v1（2206.01763）全表（VoR PDF 的 A1 仅样例段，全表为机读电子版，未单独取件，见 audit/unverified.tsv）；A1 表注 'Photometry is in AB magnitudes and is not corrected for extinction in the direction of the bursts' 与上文声明一致。并列备查：O'Connor+2022（MNRAS 515, 4890）§A2.11 archival Gemini/GMOS-S griz Source A g=26.1±0.3, r=25.9±0.3, i=25.5±0.3, z=25.5±0.3、Pcc~0.6、判 'observationally hostless'，与 Fong+2022 Gold 判定并存分歧，宿主成协留维护者裁决（本源测光不受影响）。",
     "dec": -63.05196888888889,
     "photometry": [
       {
@@ -70,6 +101,7 @@
     ],
     "ra": 346.666825,
     "redshift": 1.95,
+    "redshift_type": "phot",
     "source": "Fong+2022"
   }
 }
