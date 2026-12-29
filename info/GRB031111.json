@@ -1,23 +1,28 @@
 {
   "transient_id": "GRB031111",
   "alias": [
-    "GRB031111A"
+    "GRB031111A",
+    "H2924"
   ],
   "ra": 71.764,
   "dec": 18.086,
-  "T0": "2003-11-11T00:00:00Z",
-  "T0_ref": null,
+  "T0": "2003-11-11T16:45:13Z",
+  "T0_ref": "GCN 2443（IPN/HETE：当日 60313 s＝16:45:13 UT）；GRBCAT（external/heasarc_grbcat，grbcat_id 5738）IPN/WXM-HETE2 行 trigger MJD 52954.6980671296 同值",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "INTEGRAL",
+  "Trigger_Instrument": "HETE-2/FREGATE+WXM",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": null,
-  "pos_ref": null,
+  "pos_ref": "GCN 2443（WXM/IPN 交集误差盒 4 角点均值中心；盒状区域不填等效半径，详见 comment）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "身份与触发：HETE-2 于 2003-11-11T16:45:13 UT（当日 60313 s）触发的 GRB 031111（HETE trigger H2924，GCN 2443「Ulysses, INTEGRAL (SPI-ACS) and HETE (H2924: FREGATE and WXM) observed this burst at 60313 seconds」）；原库 Trigger_Instrument 误记为 INTEGRAL——SPI-ACS 为非成像探测器、仅参与 IPN 三角测量，GCN 2443-2456 亦无 INTEGRAL IBAS 触发通告（邻号 2444 系 HETE 谱分析流程公告、2445/2448/2449/2451/2454/2455 均为其他目标），GRBCAT（external/heasarc_grbcat 快照）HETE2 行 notes 记「Classical GRB, only imaged in WXM Y detector」，故更正为 HETE-2/FREGATE+WXM。T0 修订：旧值 2003-11-11T00:00:00Z 系 bot 名字日期占位（原 extra_data.t0_basis=name_date、原 t0_note「t0 为触发日 00:00 UT（名字日期）」）；现改锚触发时刻 2003-11-11T16:45:13Z——①级 GCN 2443 当日 60313 s＝16:45:13 UT，GRBCAT（grbcat_id 5738）IPN/WXM-HETE2 与 ULYSSES 行 trigger MJD 52954.6980671296 同值；备查：GRBCAT「HETE Trigger Summaries」行 MJD 52954.6980555556（＝16:45:12 UT，差 1 s；按 §3.8 分歧取最高优先级①级 GCN 原文 60313 s，差值 ≥60 ms 已在 PR 说明报告）；T0_offset 无 >1 s 证据。本源 lc 原无 X 射线行（0 行），T0 改动无行级时间轴处理需要；lc 3 行整体撤回后为零测光条目（无 mjd 重算行）。定位：ra/dec=71.764/18.086 保持不变——该值即 GCN 2443 WXM/IPN 交集误差盒 4 角点 (71.830,17.934)/(71.792,17.969)/(71.736,18.204)/(71.697,18.238) 的均值中心（71.76375,18.08625 取 3 位小数）；按顶点序 (71.830,17.934)→(71.792,17.969)→(71.697,18.238)→(71.736,18.204) 为旋转四边形，鞋带面积 24.35 sq arcmin，与 GCN 2443 原文「~24 sq. arcmin.」相符（通告原文 4 角点列举顺序 A,B,C,D 实为对角交叉序）；盒状区域无圆半径口径，pos_error 留空（GRBCAT 该行亦未给半径、coord_flag=0.5），pos_error_confidence 留空；按面积换算的等效圆半径 ≈167″ 仅备查不入字段（库内先例 GRB021219 为文献显式半径 120″；本源原文无半径声明）；备查中心值：多边形顶点公式质心 (71.7634,18.0874)、GRBCAT intersect 行自算中心 (71.800925,18.08625)、rssgrbag (Chandra & Frail 2012) (71.7625,18.1)、mpe_greiner 老 HETE X 射线位 (72.4333,17.4667，Err 120′)——各值同出 GCN 2443 角点/盒，无对应体发现故无更高优先级定位可升级。分类：sub_tag=lgrb 依据——目录 t90=10.0 s（external/rssgrbag 快照，Chandra & Frail 2012，按目录 t90 判 lgrb/sgrb）；HETE trigger summary 记「Classical GRB」（GRBCAT notes 字段）；Ulysses duration ≈10 s（GCN 2443）；三者一致。红移：无对应体、无任何红移报告，保持 null。同日另一事件 GRB031111B＝H2925（HETE trigger 2003-11-11T19:51:27 UT，GRBCAT grbcat_id 5739；GCN 2453 Kyoto 0.25m 对其 30′ 误差圆观测 R>17.2），与本源（H2924）无关，勿混。GCN 2524（ESA-OGS 1m）正文「Hete burst H2925」系原文笔误——该通告标题为 GRB031111、明引 Hurley et al. GCN 2443（＝H2924），观测对象为「full final HETE-IPN error box」9 子场（即本源交集盒，非 031111B 的 30′ 圆），实指本源。测光检索留证（2026-12-25，Rusty-Harpoon@Zcode(A)）：仓内 gcn/archive 46198 篇全文检索『031111』命中 7 篇（GCN 2443/2446/2447/2450/2453/2456/2524，其中 2453 属 031111B），含测光数值的 4 篇全部为误差框扫描/覆盖上限——GCN 2456 BART WF 相机 I≤13（「within the combined HETE/IPN error box」，触发后 3h20-4h14 多帧）、GCN 2447 RBO 0.6m I 波 28×300s 观测 R~18.5（「cover an estimated 98% of the error box」）、GCN 2450 VLA 4.9GHz rms 77 μJy、5σ=0.385 mJy（「imaged the entire IPN error box... no sources greater than 5 sigma inside the error region」，2003-11-14.52 UT）、GCN 2524 OGS 1m R 波 3 夜（POSS-II 极限、无新源、变幅 <0.3 mag）；GCN 2446 IAC80 4×600s 无数值上限。external/rssgrbag 有目录条目（t90=10 s、opt_ag_flag=N、radio_ag_flag=N、radio_telescope=VLA 跟踪无探测）但 lightcurve.jsonl 无该源行；external/grbsn_webtool SourceData 无该事件；SciX API（api.scixplorer.org，Bearer 实测 HTTP 200，2026-12-25）：『GRB 031111』numFound=4（3 篇 GCN 通告 newsletter＋1 篇无关论文 Wigger+2008 GRB 021206）、『GRB031111A』numFound=1（GCN 2456）、『H 2924 HETE』『HETE 2924』『GRB 031111A』均 numFound=0——无本源专门研究论文；TNS 不适用（GRB 类，无 AT/SN/CV 记录）。按 2026-12-20 维护者裁定（宽视场误差框扫描上限不入 lc，1f6f7da7+94e83ea0 追溯实锤），原 lc 3 行全部撤回：GCN 2456 I≤13、GCN 2447 R~18.5、GCN 2450 4.9GHz 0.385 mJy——本源仅有宽场跟随、无对应体发现 → 零测光条目（T0/定位/alias 照常审核，补 0 行）。alias：H2924（GCN 2443 原文「GRB031111 (=H2924)」、GCN 2450「HETE Trigger 2924」）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
@@ -26,8 +31,13 @@
       "GRB031111A"
     ],
     "src": "gcn_llm_extract",
-    "t0_basis": "name_date",
-    "t0_note": "t0 为触发日 00:00 UT（名字日期）"
+    "t0_basis": "gcn_and_catalog_verified",
+    "t0_note": "2026-12-25 审核改锚：bot 原值 2003-11-11T00:00:00Z 为名字日期占位（原 t0_basis=name_date、原 t0_note「t0 为触发日 00:00 UT（名字日期）」），现改锚 HETE 触发时刻 2003-11-11T16:45:13Z（GCN 2443 当日 60313 s；GRBCAT IPN/WXM-HETE2 行 MJD 52954.6980671296 同值），详见 comment 与 T0_ref",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
   },
   "articles": [],
   "host_galaxy": null
