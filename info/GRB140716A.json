@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB140716A",
-  "alias": [],
-  "ra": 108.133,
-  "dec": -60.15,
-  "T0": "2014-07-16T10:27:57.300000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 140716A",
+    "BAT 604792",
+    "BAT 604793",
+    "GRB140716436"
+  ],
+  "ra": 108.171667,
+  "dec": -60.176472,
+  "T0": "2014-07-16T10:27:57.328000Z",
+  "T0_ref": "external/swift_bat（Swift/BAT GRB Catalog，Lien+2016 在线版）trigger_time=2014-07-16T10:27:57.328Z（trigger 604792，604793 条目同值）；GCN 16596 通告值 10:27:57.3 一致",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +17,36 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 16596",
+  "pos_error": 0.5,
+  "pos_ref": "GCN 16601（GROND 光学对应体 J2000 07:12:41.20 -60:10:35.3）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。审核（Rusty-Harpoon@Zcode(A)，2026-12-27）：(1) T0：旧值 2014-07-16T10:27:57.300000Z（GCN 16596 通告值，0.1 s 精度）改为触发仪器官方目录亚秒值 2014-07-16T10:27:57.328000Z（external/swift_bat，Swift/BAT GRB Catalog 在线版 Lien+2016 基底，trigger 604792/604793 两合并条目同值），δ=+0.028 s；T0 改动的行级处理：X 射线行（band=10keV，BA 本以 BAT 触发为纪元）只动 mjd（mjd:=T0+time 重算至 7 位小数）、time 及其余列（含 source）恒不动；光学/IR 14 行另行按原表语义改写 time 并按新 T0 重算 mjd（详见各行 comment）；备查：Fermi/GBM 目录 2014-07-16T10:27:57.664Z （trigger 427199280/GRB140716436）、Konus-Wind GCN 16605 T0=10:27:56.966，互差均 <1 s，亚秒差不写 T0_offset。(2) 定位：旧值 ra=108.133, dec=-60.150（Swift/BAT 地面合成位，GCN 16596/16598，90% r=1.5′、3% coded）改为 GROND 光学对应体天体测量位 J2000 07:12:41.20 -60:10:35.3（GCN 16601，±0.5″/坐标，原文未标注置信水平故 pos_error_confidence 留空；本源无专用研究论文，无更优已发表对应体位），按 2026-11-30 定位优先级采信对应体位；对应体身份由 GCN 16614 二次观测确证（23.9 h→3.97 d，r′ 21.0→22.0 明确变暗）；备查：Swift-XRT 增强位 （UKSSDC www.swift.ac.uk/xrt_positions/00020390，UVOT 场天测改正）108.17125, -60.175417、90% r=3.5″，GROND 位与该位角距实算 3.87″，与旧 BAT 位角距实算 1.96′（GCN 16600 自述 XRT 位距 BAT 位 1.95′，互证一致）。(3) sub_tag=lgrb：external/swift_bat 目录 t90=124.8±1.6 s（15-350 keV）按目录 t90 判长暴；备查 GCN 16598 T90=104±2 s（15-150 keV）、GCN 16599 GBM T90≈106 s（50-300 keV）、GCN 16605 Konus 称 long duration（总时长约 170 s）；BAT fluence (5.9±1.2)e-6 erg/cm²（15-150 keV，GCN 16598）、GBM fluence (1.03±0.04)e-5 erg/cm²（10-1000 keV，GCN 16599）。(4) 别名证据串：「GRB 140716A」← GCN 16596 原文用名（兼 external/swift_bat name）；「BAT 604792」「BAT 604793」← external/swift_bat name_alt（地面触发双条目 GRB140716A-1/-2）；「GRB140716436」← external/fermi_gbm name_alt（GCN 16599 原文 trigger 427199280/140716436）。(5) 测光检索留证（2026-12-28）：仓内 gcn/archive 全文检索 5 式（140716A/GRB 140716/604792/604793/427199280/140716436）命中 9 篇（16596/16598/16599/16600/16601/16604/16605/16614/16616，含光学/IR 数值者 3 篇：16601/16604/16614）；external/rssgrbag 0、external/grbsn_webtool 0、external/uvot_grb 0（swift_bat/fermi_gbm/swiftgrbba/mpe_greiner 仅有参数级目录行）；SciX（api.scixplorer.org）检索 5 式共 13 条命中：9 篇 GCN + 4 条无关（IEEE 会议/鱼病期刊），除 GCN 外无任何 refereed 论文按名提及本源；Greiner+2024（A&A 691, A158）GROND 样本观测日志收录本源（0717-10:16:14 起观测、Det=y、引 GCN 16601）但未提供新测光表（经 arXiv 2410.14441v1 TeX 全文检索核查，该源仅 1 行日志；A&A VoR 页 DataDome 反爬、CDS VizieR TAP 超时，已登记 audit/unverified.tsv）；TNS 不适用（GRB 类，无 SN 成协证据，3.97 d r′=22.0 持续变暗）；结论：光学/IR 测光全部来自 3 篇 GCN，本次改写 14 行，新增 0 行。(6) 红移：无测定（无光谱、无宿主证认），redshift 留空。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
+  },
+  "articles": [
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND gamma-ray burst sample. I. Overview and statistics",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Breeveld+2011",
+      "url": "https://doi.org/10.1063/1.3621807",
+      "title": "An Updated Ultraviolet Calibration for the Swift/UVOT",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
