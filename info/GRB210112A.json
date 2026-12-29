@@ -1,13 +1,16 @@
 {
   "transient_id": "GRB210112A",
-  "alias": [],
-  "ra": 219.00606,
-  "dec": 33.05428,
-  "T0": "2021-01-12T01:37:03Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "alias": [
+    "GRB 210112A",
+    "BAT 1016881"
+  ],
+  "ra": 219.00603,
+  "dec": 33.05415,
+  "T0": "2021-01-12T01:37:03.797420Z",
+  "T0_ref": "external/swift_bat trigger_time=2021-01-12T01:37:03.797420Z（Swift/BAT trigger #1016881；GCN 29289 原文整秒 01:37:03 UT，δ=+0.79742 s）",
+  "T0_offset": -10.44,
+  "T0_offset_ref": "external/swift_bat summary_T100（T100 窗口 −10.44~218.472 s、T100_best_model=PL）；GCN 29297 原文「a multi-peaked structure that starts at ~T-10 s」——辐射早于自动触发，取负值",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
@@ -16,16 +19,70 @@
   "pos_ref": "GCN 29290",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "定位：ra/dec 原为 GCN 29289 UVOT 快报位（219.00606, 33.05428，0.66″ 90%）但 pos_ref 标 GCN 29290、坐标与误差未同步（bot 不一致，旧值留此备查）；按定位优先级（2026-11-30 裁定）查无已发表文献对应体天测位（Hennessy+2023 未给新光学位），改取 ② XRT enhanced 位 GCN 29290（219.00603, +33.05415，1.7″ radius 90% containment）→ pos_error_confidence=90；GCN 29456 另给 OT Gaia DR2 天测位 14:36:01.492 +33:03:14.945（每坐标误差 0.2″，与 UVOT 位一致）——通告级、未达 VoR，暂不采用、留此备查。T0：由整秒 2021-01-12T01:37:03Z（GCN 29289）改取触发仪器目录亚秒 external/swift_bat trigger_time=2021-01-12T01:37:03.797420Z（Swift/BAT trigger #1016881），δ=+0.79742 s，全表 mjd 已按新 T0 重算（time 不动）。其他仪器自带触发备查：AGILE T0=01:37:58 UT（GCN 29293）、Konus-Wind T0=5886.553 s UT=01:38:06.553（GCN 29315）、Insight-HXMT T0=01:38:13.400（GCN 29326），均晚于 BAT 触发。t90=107.60±13.02 s（15-350 keV，Swift/BAT refined analysis GCN 29297；external/swift_bat t90=107.6±13.02 s）——按目录 t90 判 lgrb；Konus-Wind GCN 29315 亦称 long-duration。红移：无实测值；z~2 为多色余辉 SED 粗估（GCN 29296；Hennessy+2023 采 z=2 冻结假设，CIGALE 自由拟合倾向 z~1.3 但不可靠），不写入 redshift 字段。E(B−V)=0.014（GCN 29289/29303，Schlegel+1998）；NH,Gal=9.5e19 cm^-2 （GCN 29295）。alias 证据：GRB 210112A ← GCN 29289 原文 located GRB 210112A (trigger=1016881)；BAT 1016881 ← external/swift_bat 快照 name_alt（BAT 目录名）。测光检索（2026-12-27）：仓内 gcn/archive 全文命中 18 篇（29289/29290/29292/29293/29295/29296/29297/29300/29301/29302/29303/29315/29319/29326/29333/29341/29456/30949；其中 29341 实为 GRB 210120A 通告误引本源名），本源相关 17 篇，含光学测光/上限 10 篇（29289/29292/29296/29300/29301/29302/29303/29319/29333/29456）；external/rssgrbag 0 行、grbsn_webtool/SourceData 无该源、heasarc_grbcat（5831 条，止于 2005-03-09）、uvot_grb（626 条，止于 2010-12-25）、swift_grb（872 条，止于 2012-12-29）快照均不含该源（截止日实测）；SciX 检索 210112A 命中 20 条（研究论文 1 篇 Hennessy+2023 + GCN 19 条），其 Table C1 光学 12 行与 GCN 链逐条对账、LOFAR 射电上限 3 行入库，共新增 12 行、修改 11 行；Hennessy+2023 VoR（OUP）整站反爬 403，按 arXiv v2（2308.16121v2，2026-10-19）全文核对并登记 audit/unverified.tsv。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-27"
+    }
   },
-  "articles": [],
-  "host_galaxy": null
+  "articles": [
+    {
+      "name": "Hennessy+2023",
+      "url": "https://doi.org/10.1093/mnras/stad2670",
+      "title": "A LOFAR prompt search for radio emission accompanying X-ray flares in GRB 210112A",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
+  "host_galaxy": {
+    "photometry": [
+      {
+        "band": "r",
+        "mag": 23.96,
+        "mag_err": 0.15,
+        "mag_sys": "AB",
+        "source": "GCN 29456（Rossi & Kann，LBT/LBC，+24.3 d）"
+      },
+      {
+        "band": "z",
+        "mag": 23.38,
+        "mag_err": 0.15,
+        "mag_sys": "AB",
+        "source": "GCN 29456（Rossi & Kann，LBT/LBC，+24.3 d）"
+      },
+      {
+        "band": "r",
+        "mag": 23.89,
+        "mag_err": 0.117,
+        "mag_sys": "AB",
+        "source": "Hennessy+2023 Table C1（DOT/ADFOSC，表列 +771.0 d；正文 2023-02-21）"
+      },
+      {
+        "band": "i",
+        "mag": 23.67,
+        "mag_err": 0.231,
+        "mag_sys": "AB",
+        "source": "Hennessy+2023 Table C1（DOT/ADFOSC，表列 +771.0 d；正文 2023-02-21）"
+      },
+      {
+        "band": "z",
+        "mag": 23.35,
+        "mag_err": 0.231,
+        "mag_sys": "AB",
+        "source": "Hennessy+2023 Table C1（DOT/ADFOSC，表列 +778.0 d；正文 2023-03-27，两处不一致）"
+      }
+    ],
+    "comment": "宿主星系与 OT 位置成协：GCN 29456 于 OT 位置 r′z′ 双带探测宿主并确认早期光变平坦化源于宿主成分；Hennessy+2023 以 DOT 深场证实并做 CIGALE SED（假设 z=2：log(M*/M⊙)~10.9、SFR~40 M⊙/yr、E(B−V)~0.1，作者声明不严约束）。宿主红移无实测：z=2 系余辉 SED 粗估，CIGALE 自由拟合倾向 z~1.3 但不可靠 → redshift 不建。OT 位置北北东 ~2″ 另有更暗延展源（r′=24.5±0.2，GCN 29456），原文 It is unclear if this likely galaxy is related to the host galaxy → 不计入宿主。",
+    "source": "Hennessy+2023（DOI 10.1093/mnras/stad2670）Table C1 与 §2.3/§5；GCN 29456"
+  }
 }
