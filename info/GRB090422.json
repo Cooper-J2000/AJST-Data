@@ -1,10 +1,16 @@
 {
   "transient_id": "GRB090422",
-  "alias": [],
-  "ra": 294.746,
-  "dec": 40.398,
-  "T0": "2009-04-22T03:35:16Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 090422",
+    "BAT 349931",
+    "Swift 349931",
+    "GRB090422150",
+    "bn090422150"
+  ],
+  "ra": 294.74967,
+  "dec": 40.38445,
+  "T0": "2009-04-22T03:35:16.764880Z",
+  "T0_ref": "GCN 9185（Swift/BAT trigger 349931：2009-04-22 03:35:16 UT，只给整秒）；亚秒按触发仪器目录直接改进 T0：external/swift_bat 目录（TRT 349931）trigger_time=2009-04-22T03:35:16.764880Z（MET 262064121.444；external/swift_grb 同值互证）；Fermi GBM 目录 2009-04-22T03:35:17.067Z（GCN 9228 同值，较 BAT 晚 1.07 s，多仪器触发有 Swift 取 Swift，不采用）；不写 T0_offset",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +18,23 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 0.7,
-  "pos_ref": "GCN 9197",
+  "pos_error": 1.5,
+  "pos_ref": "GCN 9194（enhanced Swift-XRT）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-25，Rusty-Harpoon@Zcode(A)，PR #2295。原 comment「由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)」保留为导入来源记录。定位：原值 ra=294.746, dec=40.398 为 Swift/BAT refined 地面位（GCN 9195，2.0′ 90% containment，external/swiftgrbba 快照同值）；bot pos_error=0.7″实为 GCN 9197 LT 候选体位置误差且 pos_ref 误挂（9197 无 BAT 位），坐标与误差口径原不一致；无同行评审文献光学对应体坐标（检索见文末），按 §3.1 优先级②升级为 XRT enhanced 位 RA,Dec=294.74967,+40.38445（1.5″，radius 90% confidence，GCN 9194）；备查：BAT onboard 294.756,+40.384（3′，GCN 9185）、prompt XRT 294.74931,+40.38530（3.9″，GCN 9185）、LT 候选体 294.749625,+40.384306（0.7″，GCN 9197，r'=21.7±0.3，原文 cannot assess fading，非确证余辉故不取其位）。T0=2009-04-22T03:35:16Z 为本源 Swift/BAT 触发时刻（trigger 349931，GCN 9185，通告只给整秒），非同日另一事件触发（bot ETL 时标家族逐项排查通过：Swift 当日该触发唯一，T0 与 GCN/目录一致）；亚秒按触发仪器目录直接改进 T0：external/swift_bat 目录 trigger_time=2009-04-22T03:35:16.764880Z（MET 262064121.444；external/swift_grb 同值互证）；lc 全表 40 行 time 与其余列不动、mjd:=新 T0+time 整体重算（δ=+0.764880 s，恰 7 位小数；39 行 10keV X 射线行按 §7 只动 mjd、source 恒空），行数行序不变；T0_offset 无 >1 s 证据（swift_bat T100_start=−0.392 s）。sub_tag=lgrb：external/swift_bat 目录 t90=8.476±0.38 s（15-350 keV，按目录 t90 判 lgrb）；GCN 9195 通告 T90=8.5±0.4 s（15-350 keV）一致；备查 Fermi GBM 目录 t90=9.216±0.36 s（50-300 keV，GCN 9228 约 10 s 同量级）。红移：无任何来源给出 z（8 篇 GCN 与 swift_bat/swift_grb/fermi_gbm/heasarc_grbcat 目录均无），保持 null。alias：GRB 090422（GCN 9185 subject 原文用名）；BAT 349931（external/swift_bat name_alt 官方目录名）；Swift 349931（external/swift_grb name_alt 官方目录名）；GRB090422150（external/fermi_gbm name_alt 官方目录名；GCN 9228 原文用名 trigger 262064119 / 090422150）；bn090422150（external/fermi_gbm name_alt 官方目录名）。lc 逐行核对（40 行）：39 行 10keV X 射线行（UKSSDC Burst Analyser）按 §7 不审不改不删不参与去重，仅随 T0 重算 mjd；原 r=19.0 行（GCN9187，time=144 s 为 03:37:40 UT 曝光起点、原文未给单帧曝光时长）置 discard=y——GCN 9187 原文明示该 r'~19 目标已在 DSS 存档图像中存在、10 min-1 h 无显著衰减，GCN 9197 进一步证实其位于 enhanced XRT 误差圆之外（非余辉，bot 误录为探测）；本 PR 新增 10 行、删除 0 行：GCN 9197 LT r'=21.7±0.3 候选体 1 行（11-43 min coadd 窗口中点 time=1620 s、半宽 960 s；原文未声明系统 mag_system 留空；Gext_corr=n，全文无银消改正声明）、GCN 9203 UVOT 3σ 上限 9 行（white FC/u FC 与 v/b/u/uvw1/uvm2/uvw2/white coadd，窗口中点+半窗宽口径；Gext_corr=n 依据原文「上限未做银消改正，对应 E(B-V)=0.198」声明；UVOT photometric system（Poole+2008）=Vega 按原文声明）；GCN 9203 各限量为源位置处（enhanced XRT 位与 LT 候选位）测量，非宽视场/典型深度限量，属可入库口径（2026-12-20 裁定的四类不入库限量不含此情形）。银消备查：Schlegel+1998 E(B-V)=0.198（GCN 9203）/0.20（GCN 9185）。检索留证（2026-12-25）：仓内 gcn/archive 全文命中 8 篇（9185/9187/9194/9195/9197/9203/9208/9228）逐篇读文，含可用测光/上限 2 篇（9197/9203；9187 判非余辉）；external/rssgrbag 0 行、external/grbsn_webtool 无本源事件、external/uvot_grb 与 external/swiftgrbba 仅目录参数无光变表（swiftgrbba 的 UVOT 限量与 GCN 9203 一致互证）；SciX（api.scixplorer.org，token 通道，2026-12-25）命中 10 篇（8 篇 GCN + 2 篇自动 GCN Report 2009GCNR..213/.214，无同行评审论文），full-text 检索亦 10 篇同集→无研究论文测光可补；TNS 不适用（GRB，无 AT/SN 名）。articles=[]：实际使用来源全部为 GCN 通告（不入 articles），无研究论文登记。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-25"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
