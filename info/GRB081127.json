@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB081127",
-  "alias": [],
-  "ra": 332.0643615722656,
-  "dec": 6.8506388664245605,
-  "T0": "2008-11-27T07:05:08Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 081127",
+    "BAT 335715"
+  ],
+  "ra": 332.06429,
+  "dec": 6.850556,
+  "T0": "2008-11-27T07:05:08.903800Z",
+  "T0_ref": "Swift/BAT 官方目录 trigger_time=2008-11-27T07:05:08.903800Z（external/swift_bat，trigger 335715；external/swift_grb 同值互证；GCN 8560 给整秒 07:05:08）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +15,36 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.600000023841858,
-  "pos_ref": "SGA (UVOTGRB)",
+  "pos_error": 0.3,
+  "pos_ref": "Greiner et al. 2024, A&A, 691, A158 (§4.1.1 GROND 光学对应体, ±0.3″)",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)",
-  "sub_tag": [],
+  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)。审核（2026-12-28，Rusty-Harpoon@Zcode(A)，PR #2413）。[身份] Swift/BAT trigger 335715（GCN 8560 原文 trigger=335715）；前夜另一事件 GRB 081126（2008-11-26 21:34 UT，与本源相隔约 9.5 h 跨日）（Swift trigger 335647，21:34:10 UT；Fermi/GBM GRB081126899）为不同源，gcn/archive 全文检索命中集（8560/8563/8565/8566/8567/8570）全部属本源，未并入、不列 alias；external/fermi_gbm/konus_wind/agile_mcal/batse 目录快照均无本源记录。[T0] 旧 T0=2008-11-27T07:05:08Z（bot 整秒导入）→ 新 T0=2008-11-27T07:05:08.903800Z（Swift/BAT 官方目录 trigger_time 全值，external/swift_bat trigger 335715；external/swift_grb 同值互证；GCN 8560 给整秒 07:05:08），δ=+0.903800 s，亚秒差异直接改进 T0、不写 T0_offset（§3.2）。行级时间轴：全表 64 行 time 与其余列不动、mjd:=T0+time 重算（7 位小数）；X 射线 10keV 51 行（Burst Analyser，本以 BAT 触发为纪元）只动 mjd、source 恒空；noc-db 4 行历元实证为 BAT 触发 07:05:08.90 UTC（MAST image-event 表本源 108 行 TRIGTIME=249462308.9/TRIG_UT=2008-11-27-07:05:08.90，noc-db 单曝窗与 TSINCE_BUR 差≤0.03 s、距整数触发差 0.87 s）；GCN 8567 八行另按原文窗口端点改中点锚；GCN 8560 一行弃用。[定位] 旧值 ra=332.0643615722656, dec=6.8506388664245605（float32 残渣，即 external/uvot_grb 目录行 POS_REF=SGA/POS_ERR=1.6″，同 external/swift_grb 最佳位 332.064375/6.850639，Swift GRB Archive 精化 XRT 位）留作备查；按 §3.1 优先级①改采 Greiner et al. 2024 (A&A 691, A158) §4.1.1 GROND 光学对应体天体测量位 RA(J2000)=22h08m15.43s, Dec(J2000)=+06d51m02s（±0.3″）= 332.06429/6.850556（该文 Notes=1/Dis=D 新识别余辉；位于原文自述 1.8″ XRT 误差圆内，与旧 SGA 位相距 0.43″）。备查（X 射线位，与采用位角距实算）：GCN 8565 XRT enhanced 332.0642/+6.8505、1.7″ radius 90% confidence（0.38″）；UKSSDC xrt_live（external/swift_xrt_live 快照 2026-07-21）332.06424/6.85068、Err90=1.8″（0.48″）。pos_error_confidence 留空：Greiner+2024 只给 ±0.3″ 天体测量误差、未标注置信水平。[红移] 无测量：Greiner+2024 §4.1.1 未给 z（GROND g'r'i'z' 检出、JHK 上限，未做红移估计）；uvot_grb 目录 Z 缺失=-1.0；GCN 各通告无红移，redshift 置 null。[sub_tag] lgrb：external/swift_bat 目录 t90=17.3±3.54517 s（15-350 keV，按目录 t90 判 lgrb）；备查：GCN 8563 T90=37±10 s（15-350 keV）、uvot_grb/SGA t90=37.0 s、external/swift_grb t90=17.31 s（15-150 keV）——各来源值均 >>2 s，长暴分类无冲突。[alias] 「GRB 081127」← GCN 8560 原文用名（located GRB 081127）；「BAT 335715」← external/swift_bat 目录 name_alt（GCN 8563 同用 trigger #335715）。[银消] GCN 8560/8567 明示未做银消改正（E(B-V)=0.09，Schlegel+1998）；Roming+2017 noc-db MAG 为 UVOT 系统观测星等、未银消改正（VoR 表 5：消光改正仅用于谱斜率 β）；Greiner+2024 表注 All magnitudes are in the AB system, and are not corrected for the galactic foreground extinction → 全部非 X 射线行 Gext_corr=n 均有原文依据。[lc 处置] 64 行→75 行（X 射线 51 行只平移 mjd 未动其余列）。① GCN 8567 八行：原 time=T_start 系起点误作中点，按原文窗口端点（T_start/T_stop，BAT 触发历元）改中点/半窗宽，mag_system 补 Vega（原文 All photometry is on the UVOT photometry system described in Poole et al. 2008）。② GCN 8560 白 FC 19.6 行：typical 3-sigma 典型深度口径（模板估值，非源位置实测限），同曝光（FC T+130 s 起 150 s、exp 147 s）被 GCN 8567 实测 white 130–380 exp147 >21.3 取代，按 2026-12-20 维护者裁定（典型深度上限不入 lc）discard=y 留证。③ noc-db 4 行与 MAST HLSP noc-db.fits（MD5 484c9d35b83165eccd8240c32592e065）逐值核对一致，FILTER=WHITE=NORM_TO、SCALE_FACT=1.0 非归一化伪星等，保留 discard=n。④ 新增 Greiner+2024 GROND 11 行：首夜 7 行（表 2=CDS 官方机读表 J/A+A/691/A158/tablea2 recno 23：g'23.26±0.11 r'22.98±0.15 i'22.76±0.17 z'22.03±0.14、J>20.5 H>20.0 K>19.1，AB 未银消改正；Mid-Time 列=T0+18.25 h=65700 s=2008-11-28T01:20:08.9 UT，Expo 55/52 min→time_err=1650/1560 s；观测起点表 5 日志 1128-00:25:57 UT、Δt=62449 s、Det=y、无 GCN 号）+ 2016-08-26 晚期 4 上限（§4.1.1 文字：g'>25.9 r'>25.7 i'>24.8 z'>24.3，日期锚=当日 00:00 UT、time_err=±0.5 d，同 GRB130211A 2016-01-10 行口径；较首夜衰减≥2.5 mag 系余辉性质判据）。[测光检索留证（2026-12-28）] 仓内 gcn/archive 全文检索（源名 '081127' 命中 6 篇：8560/8563/8565/8566/8567/8570；trigger 号 '335715' 命中 2 篇：8560/8563，为前者子集）逐篇读文：含光学测光/上限 2 篇（8560 白 FC、8567 八波段上限表），8563/8565/8566 为 BAT/X 射线通告（X 射线按契约不入库）、8570 系 GRB 081126 观测延续无数据；external/rssgrbag 0 行、external/grbsn_webtool 无本源；SciX API 检索（abs/title 'GRB 081127'/'GRB081127'）命中 6 条=5 GCN+GCN Report 180（无研究报告）；full-text 补检命中 Greiner+2024 （A&A 691, A158）1 篇 → 据此补 GROND 11 行。结论：无其他遗漏的有锚点测光；A&A VoR 正文因 DataDome 未通读，数值取 CDS 官方机读表 tablea2 + arXiv v1 PDF 双路逐值核对，已登记 audit/unverified.tsv（substituted）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-28"
+    }
+  },
+  "articles": [
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Greiner+2024",
+      "url": "https://doi.org/10.1051/0004-6361/202449659",
+      "title": "The GROND gamma-ray burst sample. I. Overview and statistics",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
