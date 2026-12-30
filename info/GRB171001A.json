@@ -1,28 +1,40 @@
 {
   "transient_id": "GRB171001A",
-  "alias": [],
-  "ra": 22.0774,
-  "dec": -11.894,
-  "T0": "2017-10-01T18:37:21Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 171001A",
+    "BAT 775553"
+  ],
+  "ra": 22.07754,
+  "dec": -11.89417,
+  "T0": "2017-10-01T18:25:40.226640Z",
+  "T0_ref": "GCN21946（Swift/BAT trigger 775553：2017-10-01T18:25:40 UT 触发；XRT 18:28:53.9 UT 起测＝触发后 193.7 s 反推 18:25:40.2 互证）；GCN21957/21958 同锚；亚秒取 external/swift_bat 目录 trigger_time=2017-10-01T18:25:40.226640Z，按 §3.2 只差亚秒直接改进 T0（不写 T0_offset）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 1.8,
-  "pos_ref": "GCN 21952",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 2.1,
+  "pos_ref": "external/swift_xrt_live（UKSSDC Swift-XRT live catalogue，2026-07-21 快照）enhanced position 22.07754, -11.89417, 2.1″（90%）；初值 GCN21952（22.07740, -11.89417, 1.8″, 90%）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核 2026-12-30，Rusty-Harpoon@Zcode(A)，PR #2548。T0：旧值 2017-10-01T18:37:21Z（bot 导入）实为 GCN21957 Nanshan 观测起点——原文 started at 18:37:21 UT, i.e., 701 sec after the BAT trigger，即旧 T0＝触发+700.773 s（δ=+700.773360 s），非触发时刻；触发＝Swift/BAT trigger 775553：GCN21946 给 18:25:40 UT，GCN21946 XRT 起测 18:28:53.9 UT＝触发后 193.7 s（反推 18:25:40.2）互证，GCN21957/21958 同锚；亚秒取触发仪器目录 external/swift_bat trigger_time=2017-10-01T18:25:40.226640Z，按 §3.2 只差亚秒直接改进 T0（不写 T0_offset）。旧 extra_data.t0_basis=meta_trigger、t0_note「t0 为 meta trigger-time（真实触发时刻）」失真，原值照录于此，t0_basis 改 swift_bat_catalog、t0_note 改写。定位：旧值 ra=22.0774, dec=-11.894, pos_error=1.8″（GCN21952 enhanced position，90% confidence）备查；新值取 UKSSDC Swift-XRT live catalogue 终值（external/swift_xrt_live 快照 2026-07-21，enhanced position）：22.07754, -11.89417, 2.1″（90%），pos_error_confidence=90；swiftgrbba 快照 xrt_ra=22.07742, xrt_dec=-11.89414, 1.5″ 与 GCN21952 初值 22.07740 均备查；GCN21957 Nanshan 光学余辉位 01:28:18.67, -11:53:39.0（~0.5″，USNO-B1 定标）备查：GCN 级、非已发表文献，与 XRT 终位差约 0.9″（RA 差 0.00025°，Dec 一致），不满足 §3.1 优先级①升档条件。红移：GCN 与目录（swiftgrbba redshift 列空）均无记录，维持 null。分类：t90=22.8±2.0 s（GCN21958 Swift-BAT refined analysis，15-350 keV）；目录 external/swift_bat t90=20.916±1.351 s（15-350 keV）互证；按通告/目录 t90 判 lgrb。alias：「GRB 171001A」← GCN21946 等 9 篇通告 subject 原文用名（含空格形）；「BAT 775553」← external/swift_bat name_alt（Swift 触发号，GCN21946/21958 原文 trigger=775553）。lc 逐行核对（20→21 行，无 band 含 keV 的 X 射线行）：GCN21957 Nanshan 6 行——表列 Tmid(s)+T0 原文即相对触发的中点，旧库 time=原文值−701 s（bot 以观测起点为 T0），随 T0 平移并补 time_err=Exptime/2，mjd 全表按新 T0 重算 7 位小数；GCN21955 UVOT 4→5 行——旧库 time=窗口中点−701 错锚且缺 time_err，按表列 T_start/T_stop 窗口中点重算，补收 bot 漏收的 u 上限行（>20.3）1 行；GCN21954 IRSF 3 行——表列 MID-UT 19:31（分钟精度）照录，正文起点 19:16:51 UT+1270/2=19:27:26 与表列差约 3.5 min、表列 T0+~48 min 与正文起点亦不合，矛盾逐行照录、取表列 MID-UT 为锚；GCN21953 Ondrejov 1 行——旧库 time=9579 系观测起点 21:17 锚在旧 T0 且以起点代中点，改窗口中点 21:32:00 UT；GCN21959 RATIR 6 行——旧库 time=34047 系窗口起点（2.17 d）锚在旧 T0，改窗口中点 13.66 h；Gext_corr 全表 n 逐行留证：GCN21955/21957/21959 原文明确未改正（not corrected for Galactic extinction），GCN21954/21953 全文检索确认无改正声明；mag_system：GCN21955 UVOT photometric system 按 Breeveld et al. 2011 惯例 Vega、GCN21954 原文声明 Vega、GCN21959 原文声明 AB、GCN21957/21953（USNO-B1/R2 定标）未声明留空。测光检索留证（2026-12-30）：仓内 gcn/archive 按「171001」subject/eventId 检索命中 9 篇（GCN 21946、21952、21953、21954、21955、21956、21957、21958、21959，全部通读），external/rssgrbag/lightcurve.jsonl 检索 0 命中，external/grbsn_webtool/SourceData 无本源事件；SciX（api.scixplorer.org）检索式「GRB 171001A」与 full:「171001A」各命中 8 条（全部 2017GCN.21946-21959 newsletter，其中 21953 未入索引，无研究论文、无更优对应体坐标/红移/测光表）；TNS 不适用（Swift 触发 GRB，无 TNS 命名）。结论：可用测光已全部入库；本 PR 补 UVOT u 上限 1 行，其余 20 行为时间锚与元数据修正，行数 20→21。X 射线时间轴：本源 lc 无 keV 行，T0 改动后全表 mjd=T0+time 重算（恰 7 位小数），行数行序按 time 重排，check_t0_timebase 以工作区逐行断言补证。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog",
+    "t0_note": "T0=Swift/BAT trigger 775553 触发时刻（目录亚秒值）；旧值系 Nanshan 观测起点错锚，详见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-30"
+    }
   },
   "articles": [],
   "host_galaxy": null
