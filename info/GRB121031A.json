@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB121031A",
-  "alias": [],
-  "ra": 170.772,
-  "dec": -3.513,
-  "T0": "2012-10-31T22:50:30Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 121031A",
+    "BAT 537195",
+    "Swift 537195"
+  ],
+  "ra": 170.76992,
+  "dec": -3.51723,
+  "T0": "2012-10-31T22:50:30.689560Z",
+  "T0_ref": "Swift/BAT 触发仪器官方目录 batgrbcat（trigger 537195，trigger_time=2012-10-31T22:50:30.689560Z，external/swift_bat 快照 summary_general.txt Trig_time_UTC 原值；external/swift_grb 快照同源整秒 22:50:30；GCN 13934 快报值 22:50:30 UT 整秒一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,23 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.4,
-  "pos_ref": "GCN 13944",
+  "pos_error": 1.9,
+  "pos_ref": "swift_xrt_live（Swift-XRT GRB Catalogue 在线版，Evans+2009 MNRAS 397, 1177；external/swift_xrt_live 快照 2026-07-21，全表误差 90% 置信水平）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "【导入记录留底】由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)；原 bot T0=2012-10-31T22:50:30Z（整秒，276 个 X 射线行 mjd 即按此换算，实测逐行残差 0 s），仅精度不足、非锚定错误；原 ra/dec=170.772/-3.513 实为 swiftgrbba 快照存档的 BAT 精化地面位（external/swiftgrbba ra/dec 同值、error_radius=1.0′），bot 却配 GCN 13944 的 1.4″ 误差与引用（混挂，实算该坐标与 GCN 13944 XRT enhanced 位相距 15.93″）。【身份】GRB121031A = Swift/BAT trigger 537195（GCN 13934 原文 At 22:50:30 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 121031A (trigger=537195)）；external/swift_bat 快照 2012-10-31 当日仅此 1 次 BAT 触发、info/ 无孪生条目、audit/denied.tsv 无记录。Fermi/GBM 同日触发同一爆发（GCN 13951：trigger 373416438 / 121031949，22:47:15.27 UT，在第一峰触发，比 BAT 触发早 195.42256 s（实算）；external/fermi_gbm 快照 name_alt=GRB121031949/bn121031949，t90=242.436 s(50-300 keV)、fluence 1.45397e-5 erg/cm2(10-1000 keV) 备查）；触发仪器取 Swift/BAT（源 id 即 Swift 命名，两触发系同一爆发的前后两峰、非矛盾，有 Swift 取 Swift）。【T0】2012-10-31T22:50:30.689560Z = 触发仪器官方目录 batgrbcat trigger_time（external/swift_bat summary_general.txt Trig_time_UTC 原值，MET 373416640.512）；原 bot 整秒值为其舍入（GCN 13934 快报、external/swift_grb/swiftgrbba 同整秒），亚秒差异直接改进 T0、不写 T0_offset（§3.2 查表行；d8da5ea6 先例）；δ=+0.68956 s（mjd 平移 +7.981019e-6 d）。T0_offset：无 >1 s 真偏移证据（GCN 13949 的 T-190 s 早峰系追加数据集发现的前峰、BAT 本就触发于第二峰，T0 即触发时刻不改锚）→ null。改 T0 后全表 276 个 X 射线行（band=10keV，BA 单色 Fν）mjd 已按 mjd=T0_new+time 重算：BA time 本以 BAT 触发为纪元（GCN 13946「from 68 s to 22.6 ks after the BAT trigger」与 BA 首行 time=68.606 s 相合），故保 time、只动 mjd（恰 7 位小数），time/band/flux/其余列逐字节不动、source 恒空，行数行序不变。【定位】旧值 ra=170.772/dec=-3.513/pos_error=1.4″/pos_ref=GCN 13944 备查（混挂，见首段）。→ 新值 ra=170.76992/dec=-3.51723、pos_error=1.9″、pos_error_confidence=90（external/swift_xrt_live 快照 2026-07-21；docs.html 明示该目录全表误差均为 90% 置信水平；Evans+2009 增强定位管线持续重跑的终值）。备查并列：GCN 13944 XRT enhanced 170.77019/-3.51704（1.4″，radius 90% confidence，2012-11-01，与 xrt_live 终值角距 1.19″（实算），同一对应体早版精化）；BAT 精化地面位 170.772/-3.513（1.0′，sys+stat 90%，GCN 13936；与 xrt_live 角距 16.96″）；batgrbcat 地面位 170.7761/-3.517216（Image_position_err 0.97′，external/swift_bat）；BAT 星上位 170.771/-3.511（3′，90% 含系统差，GCN 13934）。无更高优先级来源：UVOT 未探测光学余辉、地面设备无探测报告（GCN Report 400.1 §1：No ground based facilities reported the detection of the optical afterglow, possibly due to a very small sun angle (46.3°)），SciX 无同行评审论文，XRT enhanced 位即最优。【分类】sub_tag=lgrb：t90=226.2±19.38332 s（Swift/BAT 目录 batgrbcat，15-350 keV，external/swift_bat），按目录 t90 判 lgrb；并列：GCN 13949 全暴 T90=226±19 s（15-350 keV，含 T-190 s 早峰）、swift_grb t90=226.2 s（15-150 keV）、swiftgrbba t90=226.0 s（15-150 keV）、fermi_gbm 242.436 s（50-300 keV）——均远大于 2 s，分类无冲突。t50=195.8±1.582671 s（batgrbcat，15-350 keV）。【红移/宿主】无红移测定（external/swift_bat GRBlist_redshift_BAT.txt 无该源；8 篇 GCN 均未报 z；redshift=null）。GCN 13934/Report 400.1 注 XRT 位 1.4′ 外有星系 2MASX J11225935-0331287（z=0.1126，NED 名义半径 0.3′）：仅坐标邻近、文献未作宿主证认 → 按 §3.10 候选宿主不建立 host_galaxy，仅记此备查。【alias 证据】「GRB 121031A」← GCN 13934 题名/正文原文用名（Swift 官方通告）；「BAT 537195」← external/swift_bat 快照 name_alt（batgrbcat）；「Swift 537195」← external/swift_grb 快照 name_alt。GBM 目录名 GRB121031949 / bn121031949 备查（external/fermi_gbm 快照 name_alt；GCN 13951 原文 trigger 373416438 / 121031949），按 GRB050412 先例只记于此、不入 alias。【测光检索留证（2026-12-30）】① 仓内 gcn/archive 46,198 篇全文检索：模式「121031」命中 9 文件＝本源 8 篇（13934 触发通告 / 13935 prompt enhanced XRT 位 / 13936 BAT refined / 13944 enhanced XRT 位 / 13946 XRT refined / 13947 UVOT 限量 / 13949 BAT 早峰 / 13951 GBM）+ 27135（LIGO/Virgo S200219ac 的 ANTARES 通告，命中串在 createdOn=1582121031000 毫秒时间戳内、与本源无关）；模式「537195」命中 5 文件（13934/13935/13936/13946/13949，均在上述 8 篇内）；「121031949」「373416438」各命中 1 文件（13951）。② external/rssgrbag（74 源射电光变 140 行）、external/grbsn_webtool（63 事件）、external/uvot_grb（626 源目录级参数）均无该源记录；external/swift_bat/swift_grb/swiftgrbba/swift_xrt_live/mpe_greiner/fermi_gbm 用于身份/T0/定位互证（mpe_greiner 有条目无测光，swiftgrbba uvot_mag 六值与 GCN 13947 一致）。③ SciX（api.scixplorer.org，Bearer 实测）：q=121031A 命中 9 条＝8 篇 GCN Circular（2012GCN.13934....1D 等）+ 2012GCNR..400....1D「Swift Observations of GRB 121031A」（GCN Report 400.1，D'Elia+2012，NOT REFEREED，非研究论文）；检索式 (abs:(\"GRB 121031A\" OR \"GRB121031A\") OR title:(同)) 命中 9 条同集合；q=\"GRB121031A\" 命中 0 条。同行评审研究论文命中 0 篇，articles 留空。GCN Report 400.1 已自官方站 gcn.gsfc.nasa.gov/reports/report_400_1.pdf 实取（HTTP 200，473,559 B），其 §4/表 1 八行 UVOT 限量与 GCN 13947 表逐值一致。④ TNS 不适用（GRB 非 AT/SN/CV 类）。结论：非 X 射线可用测光＝GCN 13947 UVOT 3σ 上限 8 行（本次补入，窗口中点口径见各行 comment）；另有明确时间锚点的探测/上限无遗漏。【本次改动】lc 276→284 行：补 GCN 13947 UVOT 上限 8 行（source=Rusty-Harpoon@Zcode(A)）；276 个 X 射线行仅 mjd 按 T0 重算（见【T0】段），不参与去重。本源 X 射线行时间轴处理＝保 time、mjd:=T0_new+time（BA 历元＝BAT 触发）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-30"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
