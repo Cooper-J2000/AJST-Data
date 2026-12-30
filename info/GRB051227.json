@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB051227",
-  "alias": [],
-  "ra": 125.231,
-  "dec": 31.949,
-  "T0": "2005-12-27T18:07:16Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 051227",
+    "BAT 174738",
+    "GRB 051227S"
+  ],
+  "ra": 125.242083333,
+  "dec": 31.925527778,
+  "T0": "2005-12-27T18:07:16.047360Z",
+  "T0_ref": "GCN 4397（Swift/BAT trigger 174738：'At 18:07:16 UT, Swift-BAT triggered'）；亚秒按 §3.2『只差亚秒直接改进 T0』取触发仪器目录值：external/swift_bat trigger_time=2005-12-27T18:07:16.047360Z（Trig_time_met=157399635.968；swift_grb 快照同值、uvot_grb TRIGTIME 157399636.0 互证；不写 T0_offset）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,24 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 108.0,
-  "pos_ref": "GCN 4400",
-  "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 0.3,
+  "pos_ref": "D'Avanzo+2009 (A&A 498, 711) §3.1 光学余辉天体测量位 RA(J2000)=08:20:58.10 Dec(J2000)=+31:55:31.9（0.3″；VoR 不可达逐值取 arXiv v2，见 unverified.tsv）",
+  "redshift_type": "est",
+  "redshift_ref": "catalog:mpe_greiner（0.8，flag h=宿主星系红移）；性质为估计值：D'Avanzo+2009 §3.1 保守推定 z≳0.8（非实测，详见 comment）",
+  "comment": "审核 2026-12-30，Rusty-Harpoon@Zcode(A)，PR #2531。【定位】原 ra/dec=125.231/31.949、pos_error=108″ 为 Swift/BAT 地面精化位（GCN 4400 原文 'RA,Dec 125.230,+31.953 … uncertainty of 1.8 arcmin (radius, 90%, stat+sys)'，swiftgrbba 快照同值）；按 §3.1 优先级①升级为已发表文献光学余辉天体测量位：D'Avanzo+2009 (A&A 498, 711) §3.1 RA(J2000)=08h20m58.10s Dec(J2000)=+31°55′31.9″（0.3″，ISIS 图像减法残差+Dec 29 后图像天体测量；VoR 不可达、逐值取 arXiv v2，见 unverified.tsv）；来源未标注置信水平→pos_error_confidence 留空。备查：Berger+2007 (ApJ 664, 1000) §2.2 位 08:20:58.11/+31:55:32.0（0.08″/坐标，SDSS 相对，VoR PDF 已核）；GCN 4408 Magellan 08:20:58.109/+31:55:31.89（210 mas 统计/~250 mas 绝对）；GCN 4404 VLT 08:20:58.14/+31:55:31.7（0.5″）；GCN 4410 Gemini 08:20:58.107/+31:55:32.01；GCN 4402 XRT refined 08:20:57.92/+31:55:30.43（3.5″，90%）；swift_xrt_live 快照 125.2420969/31.9255608（3.7″，该目录误差均 90%）；BAT onboard（GCN 4397）125.270/+31.929（3′ 90%）。余辉-宿主偏移 0.05″±0.02″（Berger+2007）。【T0】原 2005-12-27T18:07:16Z（bot 整秒）→ 2005-12-27T18:07:16.047360Z：GCN 4397 原文 'At 18:07:16 UT, Swift-BAT triggered and located GRB 051227 (trigger=174738)'；亚秒按 §3.2『只差亚秒以触发仪器亚秒值为准』直接改进 T0（external/swift_bat 目录 trigger_time=2005-12-27T18:07:16.047360Z、Trig_time_met=157399635.968；swift_grb 快照同值互证；uvot_grb TRIGTIME MET 157399636.0 一致；不写 T0_offset；与同日他源触发时刻均差 >1e4 s，bot ETL 时标家族逐项排查通过）。lc 全表 54 行 time 语义不变、mjd:=T0+time 恰 7 位小数整体平移 δ=+0.047360 s（X 射线 25 行只动 mjd、source 恒空；GCN 行按绝对 UT 锚重算 time 的见各行 comment）。【红移】维持 0.8 但改 redshift_type=est（非实测）：D'Avanzo+2009 §3.1 由宿星光度保守推定 'we infer z ≳ 0.8'、宿主颜色与 z~0.8 不规则星系一致；mpe_greiner 快照记 0.8（flag h=宿主星系红移，无逐条文献出处）；G1 星系 z=0.714（GCN 4409 Keck CaII H&K 吸收+[OII]/Hβ 发射）经 Berger+2007 §2.2 与 D'Avanzo+2009 §3.1 判与本暴无关（4.6″、偶然重合概率 ~20%），swift_grb 快照 z=0.714 不采纳；Berger+2007 Table 1 光谱红移列=无。【sub_tag】sgrb+EE：external/swift_bat 目录 GRBlist_short_GRB_with_EE.txt 明列 GRB051227（trigger 174738，目录自身分类）；Berger+2007 Table 1 脚注 c 'likely in the short-duration category…light-curve similarity to GRB 050724 with extended soft emission, and a negligible lag'（VoR PDF 已核）；D'Avanzo+2009 §3.1 'very likely belongs to the short-duration class'；mpe_greiner 名 'GRB 051227S'（尾缀 S=该目录短暴标记）。t90 备查：GCN 4400 T90=8.0±0.2 s（初始硬峰；该分析仅 T-60~T+120 s 遥测）；external/swift_bat 目录 t90=115.4±14.944 s（15-350 keV，T90 区间 0.128–115.528 s，含延展辐射）——t90 长正是 EE 所致，按目录 short-EE 分类判 sgrb+EE，不以 t90>2 s 现判 lgrb；GCN 4397 初判 'definitely a long burst' 已被 GCN 4401（谱滞后 2±10 ms+光变形似 050724）与发表文献推翻。【alias】GRB 051227（GCN 4397 subject 原文用名）；BAT 174738（external/swift_bat name_alt 官方目录名）；GRB 051227S（external/mpe_greiner name_alt，尾缀 S 为该目录短暴标记）。【银消与星等系统】Schlegel+1998（GCN 4399 原文）A_U=0.213/A_g=0.157/A_r=0.114/A_i=0.086/A_z=0.061；UVOT 视觉消光约 0.14 mag（GCN 4411 原文）。本源各测光原文均未做银消改正或无声明→lc 全表 Gext_corr=n（逐行依据见各行 comment 与 PR 说明；D'Avanzo+2009 表注明示 not corrected、GCN 4411 明示未改正、其余 GCN/文献块全文检索无改正声明）。mag_system：D'Avanzo+2009 表注声明 Vega；Berger+2007 r_AB 声明 AB；MDM 按 SDSS 场定标推定 AB（GCN 4399 'very close to AB zeropoints'）；UVOT 按 Breeveld+2011 惯例推定 Vega；P60 为 GSC 比对未声明→留空；Miyazaki/SARA USNO A2.0、Mitsume SDSS+Smith+2002 转换均未声明→留空。【lc 逐行核对】原 35 行（X 射线 25 行 + GCN 10 行）：X 射线行数值/时间轴口径未动（仅 mjd 随 T0 平移）；GCN 行逐行对原通告核对：GCN 4398 窗口起点→中点、补 time_err；GCN 4418 中点确认、补 time_err；GCN 4421 窗口起点→中点；GCN 4410 S1 行被同观测 VoR（Berger+2007 r_AB=25.00±0.12）取代→discard=y 留证（GCN 初值 24.8±0.15 备查于行注）；GCN 4410 S2 行非本源（XRT 圈外 0.7″ 独立暗源）→discard=y；GCN 4419 行被 VoR（r_AB=25.78±0.15）取代→discard=y；GCN 4415 两行 formal 值（−21±28/18±25 µJy）改存 3σ=0.084/0.075 mJy 权威限值、原值入行注（带符号原值不作上限，§3.3）。新增 19 行：GCN 4405（MDM r>23）、GCN 4406（P60 Kron R>22.5）、GCN 4411（UVOT 7 波段 5σ UL + U 波段 4σ 检出 19.8±0.3）、D'Avanzo+2009 Table 1（7 行 VLT，余辉+宿主）、Berger+2007 §2.2（Gemini 两夜 r_AB）。弃用行不删。【测光检索留证】（2026-12-30）：仓内 gcn/archive 全文检索 '051227' 命中 24 篇（GCN 4397-4421 共 22 篇 + 4879 GRB 060313 通告仅比值提及 + 5191 WIDGET，全部通读；无本源测光的：4399 SDSS 震前定标资源、4403 Swift-HETE 谱分析、4407/4412/4413/4414 仅相对变暗量、4404 仅位置、4408 仅位置+星等无测光值、5191 WIDGET 宽视场逐帧 1σ V~10.9 典型深度限量按 2026-12-20 裁定不入 lc）；GCN 站与仓内 archive 同源（46,198 篇全库快照）；external/rssgrbag 主表（normalized.jsonl 304 行）含本源 1 行（C&F2012 编译：11h R 0.5 µJy＝已入库 D'Avanzo 0.479 d R=24.55±0.11 二手汇编值、X 射线 11h 9e-14 erg/s/cm²＝UKSSDC 已入库口径、z=0.714＝G1 已判无关），按主来源优先不另补行；射电峰值表 table4.dat/lightcurve.jsonl（各 140 行）0 命中；grbsn_webtool SourceData 无本源；SciX API 检索 (\"GRB 051227\" OR \"GRB051227\") 命中 26 条 = GCN 23 + 研究文 3（D'Avanzo+2009 A&A 498,711；D'Avanzo+2009 AIP Conf.Proc. 1111,524 会议版无新表；Berger+2007 ApJ 664,1000）；Berger+2007 VoR PDF 已取自 IOP 逐值核对；D'Avanzo+2009 VoR 不可达（aanda.org DataDome 403 三通道、VizieR J/A+A/498/711 不存在、HAL in2p3-00358226 Anubis 拦截）→arXiv v2 (0901.4038v2, 2026-12-30 实查 v2=2009-03-05) 逐值替代、已登记 unverified.tsv；TNS 不适用（GRB 非 AT/SN）。结论：本源测光补 19 行、改 10 行、弃用 3 行（2 行另有 VoR 取代行），X 射线 25 行不动。",
+  "sub_tag": [
+    "sgrb",
+    "EE"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-30"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2009A&A...498..711D,\n       author = {{D'Avanzo}, P. and {Malesani}, D. and {Covino}, S. and {Piranomonte}, S. and {Grazian}, A. and {Fugazza}, D. and {Margutti}, R. and {D'Elia}, V. and {Antonelli}, L.~A. and {Campana}, S. and {Chincarini}, G. and {Della Valle}, M. and {Fiore}, F. and {Goldoni}, P. and {Mao}, J. and {Perna}, R. and {Salvaterra}, R. and {Stella}, L. and {Stratta}, G. and {Tagliaferri}, G.},\n        title = \"{The optical afterglows and host galaxies of three short/hard gamma-ray bursts}\",\n      journal = {\\aap},\n     keywords = {gamma rays: bursts, Astrophysics - Cosmology and Extragalactic Astrophysics},\n         year = 2009,\n        month = may,\n       volume = {498},\n       number = {3},\n        pages = {711-721},\n          doi = {10.1051/0004-6361/200811294},\narchivePrefix = {arXiv},\n       eprint = {0901.4038},\n primaryClass = {astro-ph.CO},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2009A&A...498..711D},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
@@ -28,6 +41,13 @@
       "source": "bot",
       "title": "The optical afterglows and host galaxies of three short/hard gamma-ray bursts",
       "url": "https://ui.adsabs.harvard.edu/abs/2009A&A...498..711D"
+    },
+    {
+      "bibtex": "@ARTICLE{2007ApJ...664.1000B,\n       author = {{Berger}, E. and {Fox}, D.~B. and {Price}, P.~A. and {Nakar}, E. and {Gal-Yam}, A. and {Holz}, D.~E. and {Schmidt}, B.~P. and {Cucchiara}, A. and {Cenko}, S.~B. and {Kulkarni}, S.~R. and {Soderberg}, A.~M. and {Frail}, D.~A. and {Penprase}, B.~E. and {Rau}, A. and {Ofek}, E. and {Bell Burnell}, S.~J. and {Cameron}, P.~B. and {Cowie}, L.~L. and {Dopita}, M.~A. and {Hook}, I. and {Peterson}, B.~A. and {Podsiadlowski}, P. and {Roth}, K.~C. and {Rutledge}, R.~E. and {Sheppard}, S.~S. and {Songaila}, A.},\n        title = \"{A New Population of High-Redshift Short-Duration Gamma-Ray Bursts}\",\n      journal = {\\apj},\n         year = 2007,\n        month = aug,\n       volume = 664,\n         pages = {1000},\n           doi = {10.1086/518762},\narchivePrefix = {arXiv},\n       eprint = {astro-ph/0611128},\n primaryClass = {astro-ph},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Berger+2007",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A New Population of High-Redshift Short-Duration Gamma-Ray Bursts",
+      "url": "https://doi.org/10.1086/518762"
     }
   ],
   "host_galaxy": null
