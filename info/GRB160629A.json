@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB160629A",
-  "alias": [],
-  "ra": 4.820833,
-  "dec": 76.983333,
-  "T0": "2016-06-29T22:19:45.314000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 160629A",
+    "GRB160629930",
+    "GRB 160629.930"
+  ],
+  "ra": 4.86537,
+  "dec": 76.96703,
+  "T0": "2016-06-29T22:19:30Z",
+  "T0_ref": "GCN 19621（INTEGRAL IBAS 触发 22:19:30 UT；external/swiftgrbba trigger_time=2016-06-29T22:19:30.000Z 同证）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "INTEGRAL/IBIS",
@@ -14,14 +18,14 @@
   ],
   "pos_error": 3.4,
   "pos_ref": "GCN 19641",
-  "redshift_type": null,
-  "redshift_ref": null,
-  "comment": null,
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 19632（BTA+GTC 光谱，z=3.332）",
+  "comment": "GRB 160629A（INTEGRAL/IBIS 触发，z=3.332）。定位：ra/dec 改为 Swift-XRT enhanced 位 4.86537 +76.96703（GCN 19641，r=3.4″，90% c.l.，故 pos_error_confidence=90；external/swiftgrbba 快照 xrt_ra=4.86454 xrt_dec=76.96717 r=2.7″ 同位备查，与其差 0.8″；与 TAROT GCN 19622 OT 位 00:19:27.42 +76:58:00.7 差 1.1″、与 MASTER GCN 19638 OT 位 00:19:27.21 +76:58:01.0 差 1.6″）；旧值 ra=4.820833 dec=76.983333 备查——bot 自 external/mpe_greiner 目录『GRB X-ray position 00h19m17s +76°59′』转录，与 XRT enhanced 位差 68.9″，弃用。T0：2016-06-29T22:19:45.314000Z→2016-06-29T22:19:30Z（触发仪器 INTEGRAL IBAS 触发时刻，GCN 19621 原文『detected by IBAS in the IBIS/ISGRI data at 22:19:30 UT of 2016 June 29』；external/swiftgrbba trigger_time=2016-06-29T22:19:30.000Z、trigger_obs=INTEGRAL 同证）；旧值 22:19:45.314Z 为 Konus-Wind 自身触发（GCN 19635、external/konus_wind trigger_time），属 bot ETL『触发仪器错取』家族（先例 GRB190106A T0 取 Konus 触发），δ=T0_new−T0_old=−15.314 s，全表 mjd 已按新 T0 重算；X 射线 10keV 2 行保 time、重算 mjd（UKSSDC Burst Analyser 纪元=Swift 表触发 22:19:30.000 即新 T0：GCN 19641『between T0+77.1 ks and T0+89.3 ks』与 swiftgrbba xrt_first_obs=77100 s 互证）。Fermi GBM 自身触发 22:19:38.282Z（GCN 19628/external/fermi_gbm，trigger 488931582）、Li+2023 分析历元 22:19:12Z（external/liang2023）均非触发仪器时刻，备查。lgrb：按目录 t90=64.769±0.923 s（external/fermi_gbm FERMIGBRST 目录，50-300 keV）判 lgrb；GCN 19621 subject 原文亦为『a long GBB』，Minaev+2020 分类 Type II。红移 z=3.332：BTA+GTC 光谱（GCN 19632，Lyman-alpha 阙失（trough）+SiII/SiII*/CII/SiIV/CIV/FeII/AlII 等共同吸收系统）→redshift_type=spec；Tsvetkova+2017（ApJ 850,161 Paper I，Konus 触发模式带红移样本）Konus 目录 n_z=s 同值。alias 证据：GRB 160629A 系 GCN 19621 等全部 14 篇通告原文用名（external/konus_wind name 同）；GRB160629930 与 GRB 160629.930 系 external/fermi_gbm name_alt 官方目录名（FERMIGBRST），GCN 19628 原文用名 trigger 488931582 / 160629930。lc 行级处置详见 PR：MASTER 2 行与 TAROT 3 行 upperlimit 导入错误（原文近似探测）改 n、UVOT u>21.4 行 upperlimit=y 导入正确但补窗口 77035–89233 s 与 time_err、AZT-33IK bot 行误用 UT start 当中点已按原表 t−T0(mid) 改正并与 Dainotti2024 转录行去重、无溯源 uvot-u 残行（mjd=57569.0 日分数直译特征）置 discard=y；Gext_corr 全行=n（各 GCN 原文均无银消改正声明；UVOT 行原文明示未改正 E(B−V)=0.40）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "alpha": {
@@ -82,7 +86,12 @@
         "v": 0.193
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-31"
+    }
   },
   "articles": [
     {
@@ -100,11 +109,11 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2019arXiv191209810M/abstract"
     },
     {
-      "bibtex": "@ARTICLE{2021ApJ...908...83T,\n       author = {A. Tsvetkova and D. Frederiks and D. Svinkin and R. Aptekar and T. L. Cline and S. Golenetskii and K. Hurley and A. Lysenko and A. Ridnaia and M. Ulanov},\n       title = {The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT},\n       journal = {ApJ 908 83 (2021)},\n       year = {2021},\n       doi = {10.3847/1538-4357/abd569},\n       eprint = {2012.14849},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract},\n}",
-      "name": "Tsvetkova+2021",
-      "source": "bot",
-      "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
-      "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+      "bibtex": "@ARTICLE{2017ApJ...850..161T,\n       author = {A. Tsvetkova and D. Frederiks and S. Golenetskii and A. Lysenko and P. Oleynik and V. Pal'shin and D. Svinkin and M. Ulanov and T. Cline and K. Hurley and R. Aptekar},\n       title = {The Konus-Wind Catalog of Gamma-Ray Bursts with Known Redshifts. I. Bursts Detected in the Triggered Mode},\n       journal = {ApJ 850 161 (2017)},\n       year = {2017},\n       doi = {10.3847/1538-4357/aa96af},\n       eprint = {1710.08746},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2017ApJ...850..161T/abstract},\n}",
+      "name": "Tsvetkova+2017",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The Konus-Wind Catalog of Gamma-Ray Bursts with Known Redshifts. I. Bursts Detected in the Triggered Mode",
+      "url": "https://ui.adsabs.harvard.edu/abs/2017ApJ...850..161T/abstract"
     },
     {
       "bibtex": "@ARTICLE{2024A&A...690A.261G,\n       author = {C. Guidorzi and R. Maccary and A. Tsvetkova and S. Kobayashi and L. Amati and L. Bazzanini and M. Bulla and A. E. Camisasca and L. Ferro and D. Frederiks and F. Frontera and A. Lysenko and M. Maistrello and A. Ridnaia and D. Svinkin and M. Ulanov},\n       title = {New results on the gamma-ray burst variability-luminosity relation},\n       journal = {A&A, 690, A261 (2024)},\n       year = {2024},\n       doi = {10.1051/0004-6361/202451401},\n       eprint = {2409.01644},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract},\n}",
