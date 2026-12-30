@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB111204A",
-  "alias": [],
-  "ra": 336.651,
-  "dec": -31.414,
-  "T0": "2011-12-04T13:37:28Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 111204A",
+    "BAT 509018"
+  ],
+  "ra": 336.628375,
+  "dec": -31.374806,
+  "T0": "2011-12-04T13:37:28.359180Z",
+  "T0_ref": "external/swift_bat 目录 trigger_time=2011-12-04T13:37:28.359180Z（Swift/BAT trigger #509018；GCN 12612 通告 At 13:37:28 UT 整秒一致，external/swift_grb 同值互证）；亚秒按触发仪器目录值直接改进 T0（维护者强制口径，d8da5ea6 同款），不写 T0_offset",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +15,30 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 2.1,
-  "pos_ref": "GCN 12614",
+  "pos_error": 1.9,
+  "pos_ref": "Swift-XRT enhanced 位（更新版）：external/swift_grb 官方目录 ra/dec=336.628375,-31.374806（22:26:30.81, -31:22:29.3），GCN 12622 引 Enhanced XRT Position page 更新版 1.9″ 同值；初版 GCN 12614 为 336.62848,-31.37479（2.1″, radius 90% confidence）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 2026-12-30，Rusty-Harpoon@Zcode(A)，PR #2532。定位：原值 ra=336.651, dec=-31.414 实为 Swift/BAT ground 位（GCN 12620，2.2′ 90%），而 pos_error=2.1″ 系 XRT enhanced 口径（GCN 12614），坐标与误差原不一致（bot 混挂）；现按 §3.1 优先级②升级为 XRT enhanced 更新版 336.628375,-31.374806（1.9″，90%，出处 swift_grb 官方目录 + GCN 12622 引 Enhanced XRT Position page）；备查：GCN 12614 初版 336.62848,-31.37479（2.1″ 90%）；BAT ground 336.651,-31.414（2.2′ 90%，GCN 12620）；BAT onboard 336.641,-31.395（3′ 90%，GCN 12612）；SciX 全库检索无已发表光学/NIR 对应体位，XRT enhanced 即最高优先级口径。T0：原整秒 2011-12-04T13:37:28Z（GCN 12612）改触发仪器目录亚秒 2011-12-04T13:37:28.359180Z，δ=+0.359180 s；行级＝全表 time 不动、mjd := 新 T0+time 七位小数重算（3 行 10keV X 射线行同样只动 mjd、source 恒空）；bot ETL 时标家族逐项排查通过（T0 即本源 BAT trigger #509018 目录时刻，非同日另一事件）。sub_tag=lgrb：external/swift_bat 目录 t90=48.0±22.63 s（15-350 keV，按目录 t90 判 lgrb）；GCN 12620 refined 同值 T90=48.0±22.6 s（含系统误差）。alias：GRB 111204A（GCN 12612 subject 原文用名）；BAT 509018（external/swift_bat name_alt 官方目录名，GCN 12612 原文 trigger=509018）。红移：无任何测量或文献值（GCN 12621 XRT 谱超显著性 <1.6σ、吸收柱与银值一致；文献检索无红移报道）→ 留 null。lc 逐行核对（22 行，其中 3 行 10keV X 射线行按 §7 不审核，仅随 T0 平移 mjd）：GCN 12618 UVOT 8 行原 time 为窗口起点，按 §3.8 改窗口中点并补 time_err=半窗宽，UVOT photometric system=Vega（原文引 Breeveld+2011）；GCN 12612 FC 典型值行 ~19.6 置 discard=y（2026-12-20 裁定典型深度不入库，且被 12618 white_FC >20.4 同测精化取代，GRB161001A 同款先例）；GCN 12624 TNG 3 行按窗口中点口径（起点 Dec 04.792 UT=触发后 19380.8 s、J/H/Ks 净积分 15/10/20 min→中点+1350 s）；GCN 12622 GROND 7 行按原文中点 centered 0.5253 d after trigger（bot 原记观测起点 39632 s）、time_err=半窗 5753.92 s，AB 系统原文声明，g'r'i'z' 按 SDSS 键、JHK 按 UKIRT 键近似记录；UVOT/TNG 星等系统推定 Vega（Breeveld+2011 / 2MASS 定标）。MASTER（GCN 12616）两条误差盒限量不入 lc（2026-12-20 裁定四类之误差盒扫描口径，原文 within SWIFT error-box）：white+polarizator 180 s 曝光 5σ 上限约 15.0 mag（触发后 2828 s 起，2011-12-04 14:24:36.065 UT）；coadd 2011-12-04 15:00:58 UT 起、3240 s 有效积分，限 19.2 mag；此处留证撤回口径与行数（2 条）。银消口径备查：GCN 12612 原文 No correction has been made（E(B-V)=0.01）→FC 行 n；GCN 12618 原文未做银消改正（E(B-V)=0.01 Schlegel+1998）→UVOT 行 n；GCN 12622 原文 No corrections for the expected Galactic foreground extinction（E(B-V)=0.012）→GROND 行 n；GCN 12624 全文无银消改正声明→TNG 行 n（全文检索确认）。测光检索（2026-12-30）：仓内 gcn/archive 全文命中 8 篇（12612/12614/12616/12618/12620/12621/12622/12624，逐篇取值/留证）；external/rssgrbag 0 行、external/grbsn_webtool 0 事件；SciX abs:111204A 命中 8 篇（均为上述 GCN）、full:111204A 命中 9 篇（另 1 篇 Kohn+2015 MNRAS 448,1494 Herschel 宿主 FIR 样本：其表 3 在 GRB 位 100-500 μm 流量与零一致、无逐源观测时刻，属宿主约束非瞬源测光，未取值入库；VoR 未取得，见 audit/unverified.tsv）→ 无新增测光可补。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-30"
+    }
+  },
+  "articles": [
+    {
+      "name": "Kohn+2015",
+      "url": "https://doi.org/10.1093/mnras/stv088",
+      "title": "Far-infrared observations of an unbiased sample of gamma-ray burst host galaxies",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
