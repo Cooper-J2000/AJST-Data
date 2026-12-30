@@ -24,7 +24,7 @@ DES-SN 4 年（Y3A2）快演化暂现源（RET）主文：72 个事件（37 个 
 |---|---|---|---|---|
 | DES16X3cxn | 表 4/5/6/7 | 无（本源已审，数值入 info comment，PR #921） | extracted | T0 已按 t_peak MJD 57694 入 info |
 | DES13X1hav | 表 4/5/6/7 | 有（leads/DES13X1hav.md） | extracted | t_peak MJD 56551 等，T0 待定锚 |
-| DES13X3gms | 表 4/5/6/7 | 有（leads/DES13X3gms.md） | extracted | t_peak MJD 56567 |
+| DES13X3gms | 表 4/5/6/7 | 无（本源已审，数值入 info comment，PR #2534；其增补 Ho+2020 VLASS 行已入 lc） | extracted | T0 已按 DES-SN5YR MJD_TRIGGER 入 info；t_peak MJD 56567 并列备查 |
 | DES14S2pli | 表 4/5/6/7 | 无（本源已审，数值入 info comment，PR #1030） | extracted | t_peak MJD 56987 |
 | DES15C3mgq | 表 4/5/6/7 | 有（leads/DES15C3mgq.md） | extracted | t_peak MJD 57331 |
 | DES15E2nqh | 表 4/5/6/7 | 有（leads/DES15E2nqh.md） | extracted | t_peak MJD 57366 |
