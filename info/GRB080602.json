@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB080602",
-  "alias": [],
-  "ra": 19.17575,
-  "dec": -9.23206,
-  "T0": "2008-06-02T01:31:26.229000Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 080602A",
+    "GRB 080602",
+    "BAT 312958"
+  ],
+  "ra": 19.175708,
+  "dec": -9.232194,
+  "T0": "2008-06-02T01:30:28.077080Z",
+  "T0_ref": "GCN 7781（Swift/BAT trigger=312958，原文 At 01:30:28 UT）；亚秒取触发仪器官方目录 external/swift_bat trigger_time=2008-06-02T01:30:28.077080Z（external/swift_grb 同值）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -13,15 +17,15 @@
     "grb"
   ],
   "pos_error": 1.7,
-  "pos_ref": "GCN 7785",
-  "redshift_type": null,
-  "redshift_ref": "catalog:minaev2020",
-  "comment": "catalog-only: Minaev & Pozanenko 2020 (MNRAS 492, 1919) Type I/II sample",
+  "pos_ref": "external/swift_grb（HEASARC SWIFTGRB, Donato+2012, ApJS 203, 2）xrt_ra/xrt_dec, pos_flag=X, 1.7 arcsec（90% 包含半径）",
+  "redshift_type": "spec",
+  "redshift_ref": "Krühler+2015, A&A 581, A125, doi:10.1051/0004-6361/201425561 （VLT/X-shooter 宿主光谱 [O II]+[O III]+Hα, z=1.8204, VoR 新红移表）",
+  "comment": "T0改锚(§3.2/§3.8，「触发仪器错取」家族，先例GRB190106A)：旧值2008-06-02T01:31:26.229Z系Konus-Wind触发时刻（GCN 7784原文\"triggered Konus-Wind at T0=5486.229 s UT (01:31:26.229)\"），非触发仪器Swift/BAT的触发；新值取BAT触发：GCN 7781原文\"At 01:30:28 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 080602 (trigger=312958)\"（整秒），亚秒以触发仪器官方目录external/swift_bat为准（trigger_time=2008-06-02T01:30:28.077080Z，name_alt BAT 312958；external/swift_grb HEASARC SWIFTGRB同值；GCN 7781原文XRT起观测01:32:19.7 UT（触发后111.6 s）反算触发=01:30:28.1亦一致）；旧T0较BAT触发晚58.151920 s——Konus由BAT触发后第4峰（最强脉冲）触发（GCN 7786原文\"the 4th starts at ~T+55 sec and ends at ~T+65 sec\"），系目录锚错取而非真实偏移，不写T0_offset。行级时间轴(§3.8)：71行10keV（XRT Burst Analyser）的time本即BAT触发历元（首行bin起点117.9 s与GCN 7785原文WT \"starting 118 s after the trigger\"吻合），按§3.8路径①保time、重算mjd:=T0_new+time（恰7位小数），其余列与行序不动、source恒空；NOT行（GCN 7783）保原文绝对时刻June 2.203 UT重算time=12111.12292 s、mjd=54619.2030000，time_err=43.2 s（原文时刻粒度0.001 d），旧值time=12052.771/mjd=54619.2029976852系bot以Konus T0锚定并把17539.2 s舍为17539.0 s的产物，留此备查。定位(§3.1，2026-11-30裁定)：无光学对应体（NOT R=22.3非探测、UVOT FC无候选、Rossi+2012深成像仅宿主候选），按优先级②取XRT enhanced最终发表值ra=19.175708,dec=-9.232194（HEASARC SWIFTGRB external/swift_grb xrt_ra/xrt_dec、pos_flag=X、1.7 arcsec 90%包含半径；external/uvot_grb SGA位与external/swiftgrbba xrt_ra同值互证）；旧值ra=19.17575,dec=-9.23206（=GCN 7785六十进制形式01:16:42.18,−09:13:55.4的5位十进制转写，external/konus_wind与external/minaev2020同值传播）留此备查；GCN 7785早期enhanced位19.17574,−9.23207亦备查；Rossi+2012表1 XRT位01:16:42.17,−09:13:55.9（1.7″；Rossi表1注：XRT位取自swift.ac.uk XRT positions 通道/Evans+2011）备查——与库内采纳的SWIFTGRB终值19.175708,−9.232194（即01:16:42.17,−09:13:55.9）同位互证，勿与其表3/4 object A宿主位01:16:42.15,−09:13:55.0或GCN 7785位01:16:42.18,−09:13:55.4混淆。红移：z=1.8204为spec（Krühler+2015 A&A 581 A125 VLT/X-shooter宿主光谱[O II]+[O III]+Hα，VoR新红移表；观测日志两晚2013-08-18与2013-08-19，均4×900/4×900/12×300 s），redshift_ref原catalog:minaev2020（汇编转引）改指该文；Rossi+2012 Hyperz photoz=1.40+0.30−0.15（最可能解）为候选宿主判据，被spec覆盖备查。sub_tag=lgrb依据：按目录t90判——Swift/BAT t90=74.288±7.143 s（15-350 keV，external/swift_bat；GCN 7786原文\"T90 (15-350 keV) is 74 +- 7 sec\"一致），Konus-Wind T90=64.996±2.458 s（external/konus_wind，Tsvetkova+2021），minaev2020 grb_type=II（Type II=长类）一致。alias证据串：「GRB 080602A」←external/swift_grb目录name（与GRB 080602B trigger 20073、09:50:17 UT、ra 4.421/dec 48.57另一事件区分，未合并）；「GRB 080602」←GCN 7781原文用名；「BAT 312958」←external/swift_bat name_alt。测光检索（2026-12-30）：仓内gcn/archive全文检索'080602'/'312958'命中6篇（GCN 7781-7786全部读毕），光学数值仅GCN 7783 NOT R=22.3上限1行（已入库重锚）；GCN 7781 UVOT White FC（T+123 s起~100 s）无候选，机载源表典型深度~18 mag——按2026-12-20维护者裁定（宽视场/典型深度限量不入lc）不入库；external/rssgrbag 0行、external/grbsn_webtool/SourceData无0806目录；SciX abs+title检索\"GRB 080602\"/\"GRB080602\"命中7条（6条GCN+GCN Report 145.1 SPI-ACS，无研究论文摘要命中）；Rossi+2012（A&A 545 A77 VoR）与Krühler+2015（A&A 581 A125 VoR）全文读取：前者除宿主成像（FORS2 RC 2009-06-05/ISAAC Ks 2009-07-06/GROND griz+JHKs 2009-11-24，host候选A/B/C）外，表2第12行给出UVOT v=20.3瞬变上限（T+504 s mid-time，转引Beardmore+2008e GCN Rep 145，源位有锚——本轮补收入库），后者仅宿主光谱；2条有锚上限（GCN 7783 NOT R>22.3＋Rossi+2012表2 UVOT v>20.3）均入库；TNS不适用（Swift GRB，非AT/SN链）。本PR lc新增1行（Rossi+2012表2第12行UVOT v，72→73行，置于NOT行后）；宿主测光6点入host_galaxy.photometry（Rossi+2012表3/4，object A=确认宿主，AB系observed mags未做银消改正）。GCN 7783 NOT行：原文\"Mean time was June 2.203 UT, 3.4 hr after the trigger\"（与BAT触发+3.36 h自洽），mag_system原文未声明留空；全文无银消改正声明→Gext_corr=n（E(B−V)=0.03，GCN 7781/Rossi+2012）。来源背景：catalog-only bot 条目，Minaev & Pozanenko 2020（MNRAS 492, 1919）Type I/II 样本（原comment留证）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "eiso": {
@@ -60,7 +64,12 @@
         "v": 23.0
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-30"
+    }
   },
   "articles": [
     {
@@ -76,14 +85,79 @@
       "source": "bot",
       "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
       "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2012ApJS..203....2D,\n       author = {{Donato, D.} and {Angelini, L.} and {Padgett, C. A.} and {Reichard, T.} and {Gehrels, N.} and {Marshall, F. E.} and {Sakamoto, T.}},\n       title = {The HEASARC Swift Gamma-Ray Burst Archive: The Pipeline and the Catalog},\n       journal = {ApJS},\n       year = 2012,\n       volume = 203,\n       page = {2},\n       doi = {10.1088/0067-0049/203/1/2},\n       eprint = {},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2012ApJS..203....2D/abstract},\n}",
+      "name": "Donato+2012",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The HEASARC Swift Gamma-Ray Burst Archive: The Pipeline and the Catalog",
+      "url": "https://ui.adsabs.harvard.edu/abs/2012ApJS..203....2D/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2015A&A...581A.125K,\n       author = {{Krühler, T.} and {Malesani, D.} and {Fynbo, J. P. U.} and {Hartoog, O. E.} and {Hjorth, J.} and {Jakobsson, P.} and {Perley, D. A.} and {Rossi, A.} and {Schady, P.} and {Schulze, S.} and {Tanvir, N. R.} and {Vergani, S. D.} and {Wiersema, K.} and {Afonso, P. M. J.} and {Bolmer, J.} and {Cano, Z.} and {Covino, S.} and {D'Elia, V.} and {de Ugarte Postigo, A.} and {Filgas, R.} and {Friis, M.} and {Graham, J. F.} and {Greiner, J.} and {Goldoni, P.} and {Gomboc, A.} and {Hammer, F.} and {Japelj, J.} and {Kann, D. A.} and {Kaper, L.} and {Klose, S.} and {Levan, A. J.} and {Leloudas, G.} and {Milvang-Jensen, B.} and {Nicuesa Guelbenzu, A.} and {Palazzi, E.} and {Pian, E.} and {Piranomonte, S.} and {Sánchez-Ramírez, R.} and {Savaglio, S.} and {Selsing, J.} and {Tagliaferri, G.} and {Vreeswijk, P. M.} and {Watson, D. J.} and {Xu, D.}},\n       title = {GRB hosts through cosmic time. VLT/X-Shooter emission-line spectroscopy of 96 γ-ray-burst-selected galaxies at 0.1 < z < 3.6},\n       journal = {A&A},\n       year = 2015,\n       volume = 581,\n       page = {A125},\n       doi = {10.1051/0004-6361/201425561},\n       eprint = {1505.06743},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2015A%26A...581A.125K/abstract},\n}",
+      "name": "Krühler+2015",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "GRB hosts through cosmic time. VLT/X-Shooter emission-line spectroscopy of 96 γ-ray-burst-selected galaxies at 0.1 < z < 3.6",
+      "url": "https://ui.adsabs.harvard.edu/abs/2015A%26A...581A.125K/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2012A&A...545A..77R,\n       author = {{Rossi, A.} and {Klose, S.} and {Ferrero, P.} and {Greiner, J.} and {Arnold, L. A.} and {Gonsalves, E.} and {Hartmann, D. H.} and {Updike, A. C.} and {Kann, D. A.} and {Krühler, T.} and {Palazzi, E.} and {Savaglio, S.} and {Schulze, S.} and {Afonso, P. M. J.} and {Amati, L.} and {Castro-Tirado, A. J.} and {Clemens, C.} and {Filgas, R.} and {Gorosabel, J.} and {Hunt, L. K.} and {Küpcü Yoldaș, A.} and {Masetti, N.} and {Nardini, M.} and {Nicuesa Guelbenzu, A.} and {Olivares, F. E.} and {Pian, E.} and {Rau, A.} and {Schady, P.} and {Schmidl, S.} and {Yoldaș, A.} and {de Ugarte Postigo, A.}},\n       title = {A deep search for the host galaxies of gamma-ray bursts with no detected optical afterglow},\n       journal = {A&A},\n       year = 2012,\n       volume = 545,\n       page = {A77},\n       doi = {10.1051/0004-6361/201117201},\n       eprint = {1202.1434},\n       archivePrefix = {arXiv},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2012A%26A...545A..77R/abstract},\n}",
+      "name": "Rossi+2012",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "A deep search for the host galaxies of gamma-ray bursts with no detected optical afterglow",
+      "url": "https://ui.adsabs.harvard.edu/abs/2012A%26A...545A..77R/abstract"
     }
   ],
   "host_galaxy": {
-    "comment": "Krühler+2015: Host emission-line spectroscopy from the X-shooter sample; no per-source redshift uncertainty is stated in the CDS table. Coordinates are J2000 eq_FK5 positions from Simbad via the CDS/VizieR table, not new astrometry measured by this paper. The paper states that fluxes, spectra, and photometry are corrected for Galactic foreground reddening; incidental AB magnitudes therefore have gext_corr=true.\nKrühler+2015: Source access: CDS/VizieR J/A+A/581/A125 plus arXiv HTML for paper-only values and appendices; the A&A full-text route returned 403.\nMerged-field decision: host coordinates taken from Krühler+2015 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Krühler+2015 according to the recency/method priority rule.",
+    "comment": "Krühler+2015: Host emission-line spectroscopy from the X-shooter sample; no per-source redshift uncertainty is stated in the CDS table. Coordinates are J2000 eq_FK5 positions from Simbad via the CDS/VizieR table, not new astrometry measured by this paper. The paper states that fluxes, spectra, and photometry are corrected for Galactic foreground reddening; incidental AB magnitudes therefore have gext_corr=true.\nKrühler+2015: Source access: CDS/VizieR J/A+A/581/A125 plus arXiv HTML for paper-only values and appendices; the A&A full-text route returned 403.\nMerged-field decision: host coordinates taken from Krühler+2015 according to the direct-measurement priority rule.\nMerged-field decision: redshift, error, and type taken as one tuple from Krühler+2015 according to the recency/method priority rule.\nRossi+2012（A&A 545, A77）宿主候选与深成像：object A＝确认宿主（与 Krühler+2015 X-shooter 光谱位 01:16:42.18,−09:13:55.4 相距约 0.6″，1r0 内唯一 R_AB≈23 星系，光概率 p=0.01）；photometry 为其表 3/4 数值（observed AB mags，未做银消改正；文中银消改正仅用于颜色/SED 分析，Schlegel+1998, E(B−V)=0.03）：Rc=FORS2 RC 2009-06-05（R_AB=R_Vega+0.23）、Ks=ISAAC Ks 2009-07-06（K_AB=Ks,Vega+1.86）、g′/r′/i′/z′=GROND 2009-11-24（SDSS 定标，exp 4440 s）；表 4 另给 J_AB>21.4、H_AB>21.0、K_AB>20.6（3σ 上限，GROND 同历元）；相邻源：object B（01:16:42.12,−09:13:57.5, R_AB=24.00±0.06, K_AB>23.5, 位于 2r0）与 object C（01:16:42.14,−09:13:53.4, R_AB>26.9, K_AB=22.49±0.14, ERO, 2r0）——判为独立场星系，不入 photometry。",
     "dec": -9.23206,
     "ra": 19.17575,
     "redshift": 1.8204,
     "redshift_type": "spec",
-    "source": "Krühler+2015"
+    "source": "Krühler+2015",
+    "photometry": [
+      {
+        "band": "Rc",
+        "mag": 22.95,
+        "mag_err": 0.02,
+        "mag_sys": "AB",
+        "source": "Rossi+2012"
+      },
+      {
+        "band": "Ks",
+        "mag": 22.55,
+        "mag_err": 0.05,
+        "mag_sys": "AB",
+        "source": "Rossi+2012"
+      },
+      {
+        "band": "g",
+        "mag": 22.96,
+        "mag_err": 0.1,
+        "mag_sys": "AB",
+        "source": "Rossi+2012"
+      },
+      {
+        "band": "r",
+        "mag": 22.93,
+        "mag_err": 0.08,
+        "mag_sys": "AB",
+        "source": "Rossi+2012"
+      },
+      {
+        "band": "i",
+        "mag": 22.86,
+        "mag_err": 0.13,
+        "mag_sys": "AB",
+        "source": "Rossi+2012"
+      },
+      {
+        "band": "z",
+        "mag": 22.6,
+        "mag_err": 0.14,
+        "mag_sys": "AB",
+        "source": "Rossi+2012"
+      }
+    ]
   }
 }
