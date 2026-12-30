@@ -1,28 +1,42 @@
 {
   "transient_id": "GRB250728A",
-  "alias": [],
+  "alias": [
+    "GRB 250728A",
+    "GRB250728393",
+    "GRB 250728.393",
+    "bn250728393"
+  ],
   "ra": 260.9895,
   "dec": 16.2004,
-  "T0": "2025-07-28T09:25:45Z",
-  "T0_ref": null,
+  "T0": "2025-07-28T09:25:45.574Z",
+  "T0_ref": "Fermi GBM 触发仪器官方目录 FERMIGBRST（external/fermi_gbm 快照，获取 2026-07-21、数据止 2026-07-19）trigger 250728393 trigger_time=2025-07-28T09:25:45.574Z（§3.2 默认动作：触发仪器目录亚秒值直接改进 T0，不写 T0_offset）；GCN 41190 原文 At 09:25:45.57 UT on 28 July 2025 ... triggered、GCN 41185 亦引 T0: 2025-07-28T09:25:45.57 UTC 同值互证",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Fermi",
+  "Trigger_Instrument": "Fermi/GBM",
   "redshift": null,
-  "tag": [],
-  "pos_error": 180.0,
-  "pos_ref": "GCN 41185",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 6.7,
+  "pos_ref": "GCN 41194 Swift-XRT source 3（RA(J2000)=260.9895, Dec(J2000)=+16.2004, Error 6.7 arcsec radius, 90% conf.）；UKSSDC ToO 页 https://www.swift.ac.uk/ToO_GRBs/00021852（2026-12-30 实取：260.98949/+16.20044、6.7″、90%，与 GCN 同值）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核 2026-12-30，Rusty-Harpoon@Zcode(A)，PR #2554。身份：Fermi/GBM 触发 775387550/250728393（GCN 41190：At 09:25:45.57 UT on 28 July 2025 the Fermi GBM triggered and located GRB 250728A，T90≈0.6 s 短脉冲），Swift/BAT-GUANO 弧分定位 RA,Dec=260.945,16.2049（GCN 41185，3′ 半径；NITRATES 于 T0−0.512 s 起的 0.512 s bin 确证，sqrt(TS)=16.4），Swift-XRT ToO 00021852（GCN 41186/41194）在 GUANO 误差区（394″）内检出唯一未编目 X 射线源 source 3（低于 RASS 极限、无明确衰减，GCN 41194 未确认其为余辉；UKSSDC ToO 页 flag=Reasonable、距 BAT-GUANO 位 2.6′）——按仓内 GBM-GRB 同类先例以该候选位为本源定位。定位：ra/dec=260.9895/16.2004（GCN 41194 source 3）不动，UKSSDC 5 位小数 260.98949/16.20044 同值；pos_error 原 180.0″ 系 GCN 41185 BAT-GUANO 3′ 区域半径、与其上以 XRT source 3 坐标（GCN 41194）入库的 ra/dec 来源错配，改 6.7″（GCN 41194 原文 Error: 6.7 arcsec (radius, 90% conf.)，故 pos_error_confidence=90），pos_ref 同步改指 GCN 41194；备查：BAT-GUANO 260.945/16.2049（3′ 半径，GCN 41185；GCN 41194 口径 394″）、FERMIGBRST 地面位 246.05/21.76（error_radius=32.24）。红移：无任何来源值，null 维持。T0：原整秒值 2025-07-28T09:25:45Z（bot，t0_basis=meta_trigger）→ 2025-07-28T09:25:45.574Z（触发仪器目录 FERMIGBRST trigger_time 全值，δ=+0.574 s，§3.2 只差亚秒直接改进 T0，不写 T0_offset）；GCN 41190/41185 同值 09:25:45.57 UT 互证。对表：触发号 775387550 按 MET 纪元（2001-01-01Z）直译为 09:25:50.000，与触发时刻整秒部分恰差 +5.000 s（Issue #67 Fermi 闰秒家族口径），亚秒 .574 见目录 trigger_time；bot ETL 时标家族排查：T0 即 FERMIGBRST trigger 250728393 触发时刻、非同日另一事件混锚。sub_tag=sgrb：external/fermi_gbm 目录 t90=0.576±0.326337 s（50-300 keV，按目录 t90 判 sgrb）；GCN 41190 原文 short complex pulse / a duration (T90) of about 0.6 s、GCN 41185 标题 short burst 互证。alias：GRB 250728A（GCN 41185/41186/41190/41191/41194 subject/eventId 原文用名）；GRB250728393、GRB 250728.393（GCN 41190 原文用名 trigger 775387550/250728393；FERMIGBRST name_alt 官方目录名）；bn250728393（FERMIGBRST name_alt 官方目录名）。银消口径：COLIBRI/DDRAGO i 波段测光 AB 系统（PanSTARRS DR1 定标）、原文 is not corrected for Galactic extinction（GCN 41191）→ lc 行 Gext_corr=n；UKSSDC ToO 页 Galactic E(B-V)=0.08863836 备查。lc 逐行核对（原 2 行，无 band 含 keV 的 X 射线行）：第 1 行（GCN 41191：BAT uncertainty region 5σ 限量 i>24.20）为宽视场误差框扫描上限，按 2026-12-20 维护者裁定（1f6f7da7+94e83ea0）不入 lc，撤回 1 行、留证于本句与 PR 正文；第 2 行（XRT source 3 位 3σ 限量 i>24.75）保留并按 §3.8 重锚：原文只给观测窗口 2025-07-29 03:29–05:34 UTC（窗 125 min、总曝 96 min），中点/半宽为约定口径、真实曝光中点不可恢复，time=窗口中点 04:31:30−T0=68744.426 s、time_err=半宽 3750 s、mjd=60885.1885417（恰 7 位）；bot 原值 time=68715.0、mjd=60885.18819444444（整秒 T0 口径）中点少算 30 s（04:31:00，应为 04:31:30）且缺 time_err；GCN 括注 from 18.07 to 20.15 hours 系按整分触发 09:25 粗算（03:29/05:34 对 T0=09:25:45.574 实算为 +18.054/+20.137 h）。检索留证（2026-12-30）：仓内 gcn/archive 46,198 篇全文检索 '250728'（eventId/subject/body）命中 6 篇（41185/41186/41189/41190/41191/41194）逐篇读文，仅 41191 含本源光学数值；external/rssgrbag 0 命中、external/grbsn_webtool/SourceData 63 事件无本源；SciX API（api.scixplorer.org）检索式 \"GRB 250728A\"/\"250728A\"/\"775387550\"/\"250728393\" 命中 5/5/2/1 条且全为 GCN newsletter、研究论文 0 篇；TNS 不适用（GRB 无 AT/SN/CV 命名）；GCN 41189 MASTER-Kislovodsk 2 条 C 滤片误差盒限量（C>14.2/C>14.1，GBM 8.29° 误差盒内两指向，Tmid+39093 s/+39374 s）按 2026-12-20 裁定不入 lc；本 PR 行数 2→1（撤 1 行宽场限量、新增 0 行）。mpe_greiner 快照（GRBLOG）记 IPN=y 但 GCN archive 与 konus_wind/swift_bat/fermi_lat 快照均无对应 IPN 通告或条目，不影响任何字段值，仅备查。extra_data 原值备查：t0_basis=meta_trigger、t0_note「t0 为 meta trigger-time（真实触发时刻）」，按 §3.10 改写为实锚说明。",
+  "sub_tag": [
+    "sgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "FERMIGBRST trigger_time（触发仪器目录亚秒值）；bot 原值 meta_trigger 已按实锚改写，见 comment",
+    "t0_note": "t0 为 Fermi/GBM 触发时刻（trigger 775387550/250728393），非观测窗口起点",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-30"
+    }
   },
   "articles": [],
   "host_galaxy": null
