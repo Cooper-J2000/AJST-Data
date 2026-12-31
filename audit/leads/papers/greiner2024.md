@@ -36,6 +36,7 @@ arXiv:2410.14441v1 LaTeX e-print（2024-10-18，唯一 arXiv 版）实取逐表�
 | 全部 488 个 sources 成员 | allgrbs | 无 | mention-only | 不开卡：观测日志行（GROND-Start/Δt/Det./GCN 引用）无测光数值；**L/S 分类列为该文长短分类**（§3.9「来源表分类」，各源审核时可引用）；GROND-Start/Δt 起始锚可在同源 GCN 时间锚冲突时作旁证 |
 | GRB131218A | allgrbs | 无（随 PR #411 已审） | mention-only | 本源随 #411 已核对：L/S=L 用于 sub_tag=lgrb 判据、GROND-Start=1219-01:18:21 UT 与 GCN 15606 midtime 0.24 d 自洽 |
 | GRB131205A | allgrbs | 无（随 PR #2033 已审） | mention-only | 本源随 #2033 已核对（2026-12-19）：L/S=L 用于 sub_tag=lgrb 判据、GROND-Start=1206-05:07:26 UT（Δt=71328 s）作为 GCN 15585「05:07 UT」的精化锚入库（OB1 中点=起点+4500 s）；本暴无 Tab.1（unpub）行，测光仍以 GCN 15585/15595 为数值出处；arXiv v1 TeX 与 CDS VizieR tableb1 机读行（T-To=71328、L、y）交叉一致 |
+| GRB141004A | allgrbs（CDS tableb1 row 427） | 无（随 PR #2674 已审） | mention-only | 本源随 #2674 已核对（2027-01-01，CDS J/A+A/691/A158 经 vizier.idia.ac.za 镜像实取）：tablea2 123 行无 141004A（无未发表 GROND 测光）；tableb1 第 427 行：L/S=L、GROND-Start 2014-10-06、T-To=108661 s、Det=y、GCN1=16899（与 GCN 16899 窗口 05:31–09:09 UT 起点约 05:31:55 UT 自洽）；L/S=L 作 sub_tag=lgrb 旁证 |
 
 #### Tab. 1（unpub）逐暴测光表（123 行 = 库内 105 源 + 库外 18 源）
 
