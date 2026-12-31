@@ -1,7 +1,7 @@
 # 文献索引：Curtin+2023（CHIME/FRB 对 GRB 的 FRB 型射电辐射对应体的上限搜索）
 
 - paper_key: curtin2023
-- paper: Curtin et al. 2023, ApJ 954, 154（DOI 10.3847/1538-4357/ace52f；arXiv:2208.00803——本卡依据 ar5iv HTML（arXiv v2 排版）逐表提取，2026-10-25；VoR IOP 页未逐页核对）
+- paper: Curtin et al. 2023, ApJ 954, 154（DOI 10.3847/1538-4357/ace52f；arXiv:2208.00803——本卡依据 ar5iv HTML（arXiv v2 排版）逐表提取，2026-10-25；VoR IOP 页未逐页核对；PR #2676 于 2027-01-01 实读 IOP VoR PDF/HTML 核对表 2 的 GRB 190109A 行，与 arXiv:2208.00803 TeX frb_grb_limits.tex L300 同值）
 - date: 2026-10-25
 - helper: Rusty-Harpoon@zcode（独立核查 PR #171 时发现漏检，补检索义务）
 - sources: GRB180720B, GRB180721A, GRB180805B, GRB180812A, GRB180818B, GRB180823A, GRB180904A, GRB180905A, GRB180914A, GRB180914B, GRB181013A, GRB181023A, GRB181120A, GRB181123B, GRB181213A, GRB181228A, GRB190103B, GRB190109A, GRB190109B, GRB190114A, GRB190202A, GRB190203A, GRB190204A, GRB190211A, GRB190219A, GRB190326A, GRB190427A, GRB190530A, GRB190610A, GRB190613A, GRB190627A, GRB190630B, GRB190701A
@@ -13,7 +13,7 @@
 表定位（ar5iv 内部锚点与印刷表号**错位**，接手者务必按题注找表）：
 - **印刷 Table 1**（ar5iv 锚 `S5.T2.2`）：逐源重合辐射上限，40 暴（本表 33 个库内源）；含各时段终点列与多条色散延迟列。
 - **印刷 Table 2**（ar5iv 锚 `S5.T1.5`）：最约束限值汇总（题注 39 SGRBs/LGRBs；HTML 中该表被分页拆散，完整行数以原文为准），库内成员至少含 GRB180721A/180914A/181120A/181213A/190219A/190613A。
-- 逐源行存在性：本卡建卡时仅对 **GRB181120A** 做了逐行核验（两表均在）；其余 32 源的表归属来自全文名提取（40 名大表 + 分页碎片），**未逐行核验，接手者以原文为准**（fraija2026 卡图版误标判例）。
+- 逐源行存在性：本卡建卡时仅对 **GRB181120A** 做了逐行核验（两表均在）；PR #2676（2027-01-01）另对 **GRB190109A** 逐行核验（印刷表 1 七行无本源；印刷表 2 有 1 行：`GRB 190109A | L | −8.028 | <4 | <0.06 | <3`）；其余 31 源的表归属来自全文名提取（40 名大表 + 分页碎片），**未逐行核验，接手者以原文为准**（fraija2026 卡图版误标判例）。
 
 ## 涉及源一览
 
@@ -22,7 +22,8 @@
 | 源 | 表号 | 源级卡 | status | 增量判读 |
 |---|---|---|---|---|
 | GRB181120A | Table 1 + Table 2（逐行已核：T1 行 "−3.534 −3.534 < 10 < 0.15 < 6"；T2 行 "< 2000 < 50 < 2000"，单位 Jy、400–800 MHz） | 无（其审核 PR #171 已在 comment 抄录两行并交待决） | mention-only | 文献独有数值，过条件 1；入库口径待维护者裁 |
-| 其余 32 源 | 以印刷 Table 1 为主（未逐行核验） | 无 | mention-only | 同上：文献独有 ms 级射电上限；接手者自行开原文核对行与时段锚点 |
+| GRB190109A | Table 2（Most Constraining，逐行已核：L / −8.028 ks / <4 Jy / <0.06 / <3；印刷 Table 1 七行无本源） | 无（PR #2676 已审核入库） | extracted（2027-01-01 fsy@qoder：表 2 行逐值核对后入库 `lc/GRB190109A.csv` 1 行——time=−8028 s、time_err 留空、band=600MHz、<4 Jy、flux_density_unit=Jy、upperlimit=y、telescope=CHIME、instrument=CHIME/FRB；IOP VoR HTML/PDF 实读＋arXiv:2208.00803 TeX L300 同值；`articles` 登记本文） | 文献独有数值，过条件 1；按库内同表先例（GRB180914A 等 8 源口径）入库 |
+| 其余 31 源 | 以印刷 Table 1 为主（未逐行核验） | 无 | mention-only | 同上：文献独有 ms 级射电上限；接手者自行开原文核对行与时段锚点 |
 
 ## 增量门槛判读
 
