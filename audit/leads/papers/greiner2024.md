@@ -319,3 +319,7 @@ GRB070621, GRB080130, GRB080319B, GRB080405, GRB080414, GRB080723A, GRB080802, G
 - 本表 PDF 版式提取共 122 行（#2092 独立解析），较 §A e-print 口径 123 行少 1——差 1 行未定位
   （pdftotext 版式噪声），以 CDS tablea2 / LaTeX 为准；不影响 080523 行。
 | GRB131128A | allgrbs | 无（PR #2169 已审） | mention-only | 本源随 #2169 已核对：GROND-Start=1129-00:27:15 UT（Δt=33651 s）与 GCN 15547 起测 00:27 UT 自洽（定光 mean time 01:12 UT＝T0+36336 s）；L/S=L 与 Anderson+2018 Type=L 一致，但 Burns+2016 将其列入 GBM SGRB 样本（BAT T90=3.0±1.41 s『consistent with a short』）→ 分类冲突 sub_tag 留空待决（#2169 待决①）；本源不在 Tab.1 unpub 测光表内 |
+
+## 附记（2027-01-01，GRB121017A 审核，fsy@qoder，PR #2686）
+
+- **GRB121017A**：CDS J/A+A/691/A158 机读表经 vizier.idia.ac.za 与 vizier.china-vo.org 镜像实取（2026-12-31；本会话 vizier.cfa.harvard.edu asu-tsv 301 自重定向循环、vizier.cds.unistra.fr/vizier.u-strasbg.fr 404、tapvizier.cds.unistra.fr TLS 失败）：**tableb1 1 行**＝`121017A  L  2012-10-18  15985  n  …  13881`（T−T0=15985 s、Det=n、GCN1=13881；与 arXiv:2410.14441v1 LaTeX allgrbs L2703 `1017-23:49:53` 及 GCN 13881『October 17, 2012, at 23:50 UT』自洽；tableb1 日期列按 UT+1 记 2012-10-18，精确起点以 arXiv allgrbs 为准），**tablea2 无本暴行**（GCN 13881 的 7 个 GROND 上限即终值、无更新）。L/S=L 已用作 sub_tag=lgrb 判据之一；PR #2686 按 GCN 13881 逐值重核 7 行并修正 mean time 精度（0.18978 d=16396.992 s、0.19003 d=16418.592 s）、未做银消改正（E(B-V)=0.44）记 Gext_corr=n。

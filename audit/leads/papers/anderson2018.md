@@ -41,3 +41,7 @@ GRB131128A 已由 PR #2169 审核入库（5 历元 15.7GHz 非探测，3σ=3×RM
 - 是否要求为 129 个未审源逐个建源级卡：建议不（会复制整张目录表，且接手者按源名检索成本低于维护 129 张卡）；
 - Concat 行（无单一历元锚点）建议不入库，仅逐历元行入库；
 - 目录含 7 个库外源（GRB120403A, GRB120913A, GRB130419A, GRB140305A, GRB140606A, GRB140607A, GRB150101A，多为本目录的拼写变体或库内以别名收录）：是否开 new-source Issue 由维护者裁定，本卡暂不写入 out_of_repo 键（该键要求逐源已开 Issue）。
+
+## 附记（2027-01-01，GRB121017A 审核，fsy@qoder，PR #2686）
+
+- **GRB121017A**：Table 2（arXiv:1709.06232 e-print `tables_ami_cat_mnras.tex` L500–505，2027-01-01 实取；OUP VoR 403 Cloudflare 未通读，登记 audit/unverified.tsv）本暴 5 历元非探测（Radio flag N、定点 XRT 位；Peak flux（PySE forced Gaussian fit）−0.29±0.18 / −0.40±0.87 / 0.31±0.87 / 0.07±0.07 / −0.49±2.22 mJy/beam；Sig 1.7 / 1.8 / 2.0 / 1.7 / 2.2σ；RMS 0.28 / 0.19 / 0.15 / 0.28 / 0.11 mJy/beam）+ 1 条 Concat 行（0.14±0.30 mJy/beam、Sig 2.0σ、RMS 0.08，无时间锚未入库）。5 历元已按官方 `4σ_s = 4×RMS` 正上限口径入库（1.12 / 0.76 / 0.60 / 1.12 / 0.44 mJy/beam，band=15.7GHz，time=起始 MJD+半积分、time_err=半积分 1800 s，forced-fit 原值与 Sig 留行 comment；PR #2223/Issue #2227 新形态）；该暴 Type=L（表列）已用作 sub_tag=lgrb 判据之一。本卡「其余 126 源」仍为 mention-only，接手者照旧须实取 arXiv 源码/机读表逐值核对。
