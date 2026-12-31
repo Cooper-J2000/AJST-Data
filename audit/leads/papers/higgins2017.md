@@ -19,7 +19,7 @@ Higgins+2017 是 INTEGRAL IBAS WEAK（亚阈值）触发的 Swift ToO 专篇研�
 | 源 | 表号 | 源级卡 | status | 增量判读 |
 |---|---|---|---|---|
 | GRB091111 | 表 1/2/4、附录 IBAS 样本表 | —（本 PR（#911）已随源审核入库 UVOT 6 行） | extracted | UVOT v/b/u 探测（作者自注可能非真实）与 uvw1/uvm2/uvw2 3σ 上限、T90=100 s、20-200 keV 注量；库内 GCN/目录检索拿不到 UVOT 值 |
-| GRB121212A | 表 2/3/4、附录表 | audit/leads/GRB121212A.md | extracted | UVOT white 23.89±0.38 探测 + 6 滤光片 3σ 上限（多幅叠加口径，库内 GCN/目录无此值）；XRT 谱与衰减参数 |
+| GRB121212A | 表 2/3/4、附录表 | —（源已 reviewed，2027-01-01 fsy@qoder，PR #2646；源级卡已删） | extracted | UVOT white 23.89±0.38 边际探测 + 6 滤光片 3σ 上限（全 ToO 多幅叠加口径，已随 PR #2646 入库）；XRT 谱与衰减参数 |
 | GRB100909A | 表 2/4、附录表 | —（不开卡：源已 reviewed，2026-10-31 Rusty-Harpoon@zcode） | extracted | UVOT 6 滤光片 3σ 上限、T90=60 s、注量 21.5(+7.00/-4.70)e-7 erg/cm2（20-200 keV）；供复核参考 |
 | GRB150831A | 表 2/3/4、附录表 | —（不开卡：源已 reviewed，2026-11-04 wa1kmoon@zcode） | extracted | UVOT 6 滤光片 3σ 上限、XRT WT/PC 谱参数、T90≈2 s（按 t90 属短暴）、注量 ≈3e-7 erg/cm2（作者注明转引 GCN，Mereghetti+2015） |
 | GRB110112A | 正文 §Swift Analysis | —（不开卡） | mention-only | 仅正文一句：XRT 于 6.2(±0.6)e4 s 非探测（X 射线，超范围）；Fermi GBM 同时探测定性为 GRB；无数表 |
