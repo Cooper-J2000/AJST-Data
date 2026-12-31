@@ -3,11 +3,11 @@
   "alias": [],
   "ra": 178.25438,
   "dec": -19.92339,
-  "T0": "2025-05-08T06:02:28Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "WXT",
+  "T0": "2025-05-08T06:03:47Z",
+  "T0_ref": "GCN 40390（EP team）: The transient triggered EP-WXT (ID: 01709175339) at 2025-05-08T06:03:47 (UTC)——通告只给整秒无亚秒，external/ 无 EP 目录快照，按①级通告原值",
+  "T0_offset": -78.15,
+  "T0_offset_ref": "GCN 40399（EP refined analysis）: \"Refined analysis of the WXT data shows that the event started at T0=2025-05-08T06:02:28.850 (UTC)\"，i.e. 78.15 s before the GCN 40390 trigger（事件起点早于触发、负号=提前；bot 原值 2025-05-08T06:02:28Z 即该起点整秒截断，按 EP 源 T0 锚裁定改回触发时刻）",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
   "tag": [
     "fxt"
@@ -16,11 +16,17 @@
   "pos_ref": "GCN 40402",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "[定位（§3.1）] ra/dec=178.25438/-19.92339＝GCN 40402 SVOM/VT 光学候选位逐位换算核验一致（RA=11:53:01.05/178.25438 deg、DEC=-19:55:24.2/-19.92339 deg、Error=0.5 arcseconds、J2000；bot 原值未改）；亚角秒光学位属 §3.1 ①类（pos_error<1\"，2026-12-31 裁定）；GCN 40402 未声明置信水平→pos_error_confidence 留空。并列备查（角距逐对实算）：EP/WXT 178.266/-19.900（3'=180\" 90% C.L.，GCN 40390，距光学位 92.94\"）、EP/FXT 自主随动位 178.2540/-19.9225（20\" 90%，GCN 40390，距光学位 3.45\"）、EP/FXT 地面精化位 178.2555/-19.9244（10\" 90%，GCN 40399，距光学位 5.25\"）。[T0（§3.2/硬规则2/EP 专章 T0 锚裁定）] T0=2025-05-08T06:03:47Z＝GCN 40390 EP 团队触发通告原文（『The transient triggered EP-WXT (ID: 01709175339) at 2025-05-08T06:03:47 (UTC)』；通告只给整秒、无亚秒；external/ 无 EP 目录快照→按①级通告原值）。bot 原值 2025-05-08T06:02:28Z＝GCN 40399 精化通告『the event started at T0=2025-05-08T06:02:28.850 (UTC)』整秒截断——该句是事件起点（早于星上触发的另一物理量），非触发时刻更正；按 EP 源 T0 锚裁定（先例 EP260601a(-41)/EP260623a(-98)/EP260812a(-58)/EP251122a(-8)/EP250416a(-30)）标准 T0 保触发通告时刻、事件起点落 T0_offset=-78.15 s（负=提前，offset_ref 引精化句）。同名异源防排查：T0 旧值与本事件 GCN 40399 事件起点吻合（非他源触发时刻）；external/mpe_greiner 快照（覆盖 1996-07-20 至 2026-05-27，实查 2027-01-01）obs_date=2025-05-08 条目 0 条，无同日他事件撞点。[Trigger_Instrument] 裸 WXT→Einstein Probe/WXT（GCN 40390 原文『triggered by the Wide-field X-ray Telescope (WXT) on board the Einstein Probe (EP) mission』；库内 EP 源规范形先例）。[tag] fxt=Fast X-ray Transient（tags.json 主标签）：GCN 40403『the fast X-ray transient EP250508a』、GCN 40428 同称；无 γ 触发成协证据（SciX \"GRB 250508A\"→0）→不加 grb、sub_tag 空。[alias/EP-GRB 双写法四证检索（rule 20）] 仓内 gcn/archive 46,198 篇（至 GCN 46319=2026-11-18）正则 EP[\\s-]?250508→11 篇（全为本源通告）、GRB[\\s-]?250508→0、01709175339→2；GCN 官方站 query=EP250508a→11（=仓内集，归档截止后无新增）；SciX 元数据域 \"GRB 250508A\" OR \"GRB250508A\"→0；TNS web EP250508a/250508→No results found、位置 cone 2\"→no results；mpe_greiner 2025-05-08→0 条。无任何独立 GRB/AT 命名→不立 alias（同名异源三案 EP251221a≠GRB251221A 等反例均排查）；REM GCN 40395 称『GRB EP250508a』仅为 EP 名加前缀转用、非独立命名，不入 alias。[lc 处置] 10 bot 行全部重锚：T0 变更 +79 s（06:02:28→06:03:47），全表 mjd=T0+time 重算恰 7 位（bot 原值最高 12 位）；行级 time 按原文逐行改锚（COLIBRI 窗口中点、REM 原文 mid-time、LT 起点加半曝、Gemini 原文纪元、SVOM 保原 mid 值重算 mjd——详见各行 comment）。新增 2 行：GCN 40412 VT_B>24.0（bot 漏收上限行）、GCN 40401 KAIT 源位置单帧估计上限 ~17.0（bot 漏收；误差圆含 FXT 10\" 圆且 SVOM 候选位在内→源位置上限，GCN 6111/EP251212a GCN 43083 同型先例；~ 近似语义留行注）。GCN 40393 MASTER 8 行指向表：8 个指向中心距 SVOM 光学位 22.07-24.10 arcmin（0.37-0.40°）（逐对实算，无一覆盖源位）→误差盒/指向中心限量，按 2026-12-20 维护者裁定不入 lc （1f6f7da7+94e83ea0 追溯实锤）。GCN 40391 COLIBRI 限量为『at the WXT source position』单点限量→源位置上限保留（对比 EP251212a GCN 43077『within the WXT uncertainty region』区域限量撤回案——措辞差异即 7b 判据）。GCN 40403 EP-FXT 7.6 h 观测（起点 13:41:03 UT）0.5-10 keV 积分流量 4.53e-14 erg/s/cm²、GCN 40399 峰值 3.6e-9/平均 2.0e-13 erg/s/cm²：能段积分量、非 Fν 单色点，不自行换算→不入 lc（EP251212a CZTI/EP 流量同口径先例）。X 射线行（band=keV）：本源 0 行，未动（行数 10→12 全为光学/NIR）。判重：12 行互为不同仪器/历元的独立测量，无同测量转引，无 discard。[检索留证（rule 6/rule 20 全通道，检索日期 2027-01-01）] ① 仓内 gcn/archive 全文正则：EP[\\s-]?250508→11、GRB[\\s-]?250508→0、01709175339→2；② GCN 官方站 circulars?query=EP250508a→11（与仓内一致，无截止后新增）；③ SciX（api.scixplorer.org 主端点 WAF 拦→legacy api.adsabs.harvard.edu/v1）：元数据域 EP250508a→11、\"EP 250508a\"→0、\"250508a\"→0、\"01709175339\"→2、\"GRB 250508A\" OR \"GRB250508A\"→0；全文域 body:\"EP250508a\"→0、body:\"EP 250508a\"→0、body:\"250508a\"→0、body:\"EP250508\"→0、body:\"01709175339\"→0；阳性对照 body:\"EP250108a\"→55（域有效）；④ 引用链 citations(2025GCN.40390....1L / 2025GCN.40399....1Z / 2025GCN.40402....1X)→0/0/0；⑤ arXiv API all:\"EP250508a\"→0 entry；⑥ EP 样本论文实开 6 篇、grep 250508/01709175339 均 0 命中（ApJS 281,20 Lulin=arXiv 2504.21096、ApJL 995,L53=2510.13533、ApJL 993,L37=2509.07141、ApJL 997,L15=2510.10267、A&A 715,A402=2610.28734、ApJ 1009,101 VoR 页 grep 0）——EP250508a 不在任一样本；⑦ TNS web name=EP250508a/250508→No results found、cone(ra=178.25438,dec=-19.92339,r=2\")→no results；⑧ external/rssgrbag→0、grbsn_webtool/SourceData→0。结论：本源全部公开材料=11 篇 GCN 通告，无研究论文、无 TNS 条目→articles[] 留空、alias 不立；补行 2（KAIT、VT_B）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
