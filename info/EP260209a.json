@@ -3,26 +3,29 @@
   "alias": [],
   "ra": 159.6834,
   "dec": 28.3078,
-  "T0": "2026-02-09T02:45:57Z",
-  "T0_ref": null,
+  "T0": "2026-02-09T13:44:06Z",
+  "T0_ref": "GCN 43693（EP 触发通告事件历元句原文：The EP-WXT observation started at 2026-02-09T13:44:06 (UTC)；The light curve exhibits a flare in the first 50 seconds of the WXT observation——本通告无离散星上触发时刻句、自述因低检测显著性延迟通报，事件历元取 WXT 观测起点＝触发历元；GCN 43695 MASTER 反算逐秒互证、GCN 43700 COLIBRÍ 0.1 h 舍入内互证，详见 comment【T0】段；§3.8 锚定优先级①触发仪器官方 GCN）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "fxt"
+  ],
+  "pos_error": 10,
+  "pos_ref": "GCN 43693（EP-FXT refined 位句原文：an uncatalogued X-ray source was detected at R.A. = 159.6834 deg, DEC = 28.3078 deg (J2000) with an uncertainty of 10 arcsec in radius (90% C.L. statistical and systematic)）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "审核（2027-01-01，Rusty-Harpoon@Zcode(A)）。【T0】旧 bot 值 2026-02-09T02:45:57Z＝同日另一事件 Fermi GRB 260209A 的 GBM 触发时刻（GCN 43656 原文 At 02:45:57 UT on 9 Feb 2026, the Fermi GBM triggered and located GRB 260209A (trigger 792297962.23625 / 260209115)；external/fermi_gbm 快照 trigger_time=2026-02-09T02:45:57.236Z、位 75.8/32.97±9.25°；旧 t0_basis=meta_trigger、t0_note=t0 为 meta trigger-time（真实触发时刻）系误判，随本锚改写，旧值于此留档）——同名异源误配（bot ETL 时标家族·同名异源变体；反向同款先例 PR #2480 GRB260128B 错配同日 EP260128a 触发时刻；同名异源先例 EP251221a≠GRB251221A、EP260924a≠GRB260924A、EP261122b≠GRB261122B），该值非本源任何观测时刻，按 EP 触发通告改锚：新 T0=2026-02-09T13:44:06Z＝GCN 43693 事件历元（原文 The EP-WXT observation started at 2026-02-09T13:44:06 (UTC)＋The light curve exhibits a flare in the first 50 seconds of the WXT observation；本通告无离散星上触发时刻句、自述 The delayed report of the transient is due to its relatively low detection significance，事件历元取 WXT 观测起点＝触发历元）。三路互证：①GCN 43695 MASTER 原文 1 days 79337 sec after trigger time at 2026-02-11 11:46:23 UT 反算触发=2026-02-09T13:44:06（逐秒一致），表 Tmid−T0=165768 s 与 60 s 曝光中点 11:46:53 自洽（1 s 内）；②GCN 43700 COLIBRÍ 原文 47.0 to 47.4 hours after the trigger 反算触发=13:43–13:38（0.1 h 舍入内一致；窗末原文 47.4 h 与实算 47.30 h 差 6 min，照录备考）；③GCN 43693 FXT 自主观测起点 2026-02-10T07:02:41＝about 17 hours after the detection（实算 17.31 h，自洽）。星上真触发∈[13:44:06, 13:44:56]（flare 在观测首 50 s 内，通告只给区间无离散值）→ T0_offset 维持 null（§3.2/§3.8：无①级离散偏移证据，不写区间推断）；两值均无亚秒（external/ 无 EP 目录快照，rule 20 数据通道）。δ=T0_new−T0_old=+39489 s。【身份/alias】EP260209a 与任何 GRB 均不成协、alias 维持 []：GRB 260209A（Fermi GBM，触发 02:45:57.236Z，位 75.8/32.97±9.25° 1σ stat）四证否定——①角距 70.32°（EP-FXT 159.6834/28.3078 ↔ GBM 位，逐对实算）≫9.25°；②时差 39488.8 s≈11.0 h≫GBM T90 24.1 s（external/fermi_gbm 目录 50-300 keV）；③几何：GBM 定位圈不含 EP-FXT 位，同一事件不可能相距 70° 两处，13:44:06 观测窗口内 flare 与 02:45:57 事件时序不接续；④引用链：GCN 43656/43672 与本源 4 篇通告（43693/43695/43698/43700）全文零互引，SciX q=GRB 260209A→2 条均系其自身通告。GRB 260209B（Konus-Wind，T0=18:24:33.996 UT、总时长约 26 s，GCN 43703，通告无定位发布）——②时差 16778–16828 s（≈4.7 h）≫26 s 否定；①角距不可算（Konus 无位）；④引用链零互引、SciX q=GRB 260209B→1 条。同日无 GRB 260209C/D（SciX 0 命中）→ 均不入 alias。【定位】ra/dec=159.6834/28.3078 维持 GCN 43693 EP-FXT refined 位（bot 已取此值）；pos_error null→10″、pos_error_confidence null→90（原文 uncertainty of 10 arcsec in radius (90% C.L. statistical and systematic)，按本源实际置信口径填写、非沿用旧定位口径）；pos_ref 补引用。WXT 地面位 159.683/28.312±3′（180″，90% C.L.）备查，FXT 位−WXT 位角距 15″（3′ 圈内）。全部跟随通告均未探测到光学对应体（上限），无已发表对应体位→按 §3.1 第 2 类 X 射线定位。【tag】fxt——GCN 43693/43695/43698/43700 原文均称 fast X-ray transient；sub_tag 留空（无 t90 目录值、无 GRB 成协、无光谱分类数据）；仅用 tags.json 既有词表、未新造 EP 专键。【测光检索（2027-01-01，检索式与命中数可复算）】①仓内 gcn/archive 46,198 篇 grep『260209』→8 命中＝本事件 4 篇（43693/43695/43698/43700 逐篇实读）＋GRB 260209A 2 篇（43656/43672）＋GRB 260209B 1 篇（43703）＋GRB 090331 1 篇（9072，Fermi 触发号 260209222 子串巧合）；引用链 grep『43693』→6 命中＝本事件 3 篇自引（43695/43698/43700）＋3 篇旧号巧合（40025/40638/9444，非引用）；精确坐标 grep『159.6834』『28.3078』→仅 43693（宽式『159.68』另 2 处他事件 IPN 角点子串巧合 21130/21998，declination 无关）；external/rssgrbag lightcurve.jsonl grep 260209→0 行、external/grbsn_webtool 无该源、external/ 各目录无 EP 快照（rule 20 数据通道）。②GCN 官方站 gcn.nasa.gov/circulars?query=EP260209a→4 篇（与仓内全同，无更晚通告、无精化通告）。③SciX（api.scixplorer.org/v1/search/query，Bearer，2027-01-01）：元数据域 q=EP260209a→4（全 GCN）、q=EP 260209a→0、q=GRB 260209A→2、q=GRB 260209B→1、abs:260209→0、abs:260209a→2（GRB GCN）；全文域 body:EP260209a→0（阳性对照 body:EP250108a→55，域有效）；citations() 引用链 4 个 GCN bibcode（2026GCN.43693....1Z / .43695....1L / .43698....1C / .43700....1A）施引均 0。④arXiv API（export.arxiv.org）：all:EP260209a→0、all:GRB 260209A→0、all:GRB 260209B→0。⑤TNS：对象页 wis-tns.org/object/EP260209a→404（按名不存在，有效阴性）；SciX 无 TNSTR 提及（q=TNSTR+260209→0）；TNS 网页/API 检索通道受限（API 需 bot key，2027-01-01 实测 403；网页 GET 表单不执行查询——阳性对照 2020yqt 名称式与坐标式均虚值 No results found）→已登记 audit/unverified.tsv search-limited 行。⑥事件后 EP-FXT 样本论文 4 篇 arXiv PDF 全文（pdftotext，downloads/ 留档）grep 260209/159.68 均 0：arXiv:2602.06321（Liu+2026 档案光学对应体搜索）、arXiv:2510.13533（2025 产率函数）、arXiv:2509.07141（2025 红移分布）、arXiv:2606.28115（2026 统一模型）。结论：本源全部公开材料＝4 篇 GCN 通告，无研究文献、无机读表、无 TNS 条目；articles 登记 0 篇。【lc 处置】3 行全保留（3 行均 FXT 源位内上限——GCN 43698 within the EP/FXT uncertainty region、GCN 43700 at the FXT source position，非宽视场/误差盒限量，不触 2026-12-20 撤回口径；无去重：LCO 与 COLIBRÍ 为独立设备独立观测）。GCN 43695 MASTER-Tunka 2 行 C-band 指向限量（C 18.9/19.1，坐标 10h36m50.32s/+28d07m55.2s 与 10h37m06.41s/+28d01m58.3s 距 FXT 位 27.2′/27.1′＝误差盒 tile 非源位测量）按 2026-12-20 裁定不入 lc、不入 unverified.tsv，在此留证。行级＝bot 双错（时间锚到 Fermi GRB 260209A 触发＋把观测窗口起点当曝光中点，rule 11 家族③）：LCO 行 time 207419→168530 s、time_err 空→600 s（4×300 s 半总曝光，§3.8 coadd 口径，真实曝光中点不可恢复）、mjd 61082.51592592593→61082.5228704（中点＝12:22:56+600 s＝2026-02-11T12:32:56 UT，恰 7 位）；COLIBRÍ 两行 time 208623→169704 s、time_err 空→570 s（窗口 12:43–13:02 半窗宽，§3.8 窗口中点口径、总曝光 960 s）、mjd 61082.529861111114→61082.5364583（中点＝2026-02-11T12:52:30 UT，恰 7 位）；telescope/instrument 拆分填列（LCO 1m/SINISTRO→LCO 1m+SINISTRO、COLIBRI/DDRAGO→COLIBRI+DDRAGO）；GCN 43698 原文 ~1.44 days after the WXT trigger 与 GCN 43693 实算 1.944 d 不自洽（照录备考，取值不受影响）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
-    "bot_created": true,
-    "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
   "articles": [],
   "host_galaxy": null
