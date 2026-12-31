@@ -71,7 +71,7 @@
 
 ### 2.1 `articles[]` 元素
 
-`articles[]` 只放**研究文章**（期刊/会议/预印本）。**GCN Circular 不登记**（2026-10-26 维护者裁定）：通告出处写在 `comment` 的核对记录与 `lc` 行的 `reference` 列。`tools/validate.py` 对含 `gcn.gsfc.nasa.gov` / `gcn.nasa.gov` 链接的条目按警告级普查。
+`articles[]` 只放**研究文章**（期刊/会议/预印本）。**GCN Circular 不登记**（2026-10-26 维护者裁定）：通告出处写在 `comment` 的核对记录与 `lc` 行的 `reference` 列。检索留证用的、与源相关的**样本/统计型论文**（仅把源列入样本表、不提供入库数值）同样允许登记（2026-12-31 维护者裁定）。`tools/validate.py` 对含 `gcn.gsfc.nasa.gov` / `gcn.nasa.gov` 链接的条目按警告级普查。
 
 | 键 | 类型 | 必填 | 说明 |
 |---|---|---|---|
