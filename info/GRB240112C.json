@@ -1,30 +1,41 @@
 {
   "transient_id": "GRB240112C",
-  "alias": [],
+  "alias": [
+    "GRB 240112C",
+    "BAT 1208389",
+    "GRB240112734"
+  ],
   "ra": 270.6441,
   "dec": 24.48925,
-  "T0": "2024-01-12T17:37:21Z",
-  "T0_ref": null,
+  "T0": "2024-01-12T17:37:24.977140Z",
+  "T0_ref": "Swift/BAT 触发 1208389：GCN 35522 整秒值 17:37:24 UT（At 17:37:24 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 240112C）；亚秒取官方目录快照 external/swift_bat 的 trigger_time=2024-01-12T17:37:24.977140Z（§3.2 目录亚秒强制，多仪器触发矛盾时取 Swift）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "GRBAlpha",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
   "tag": [
     "grb"
   ],
-  "pos_error": 2.0,
-  "pos_ref": "GCN 35531",
+  "pos_error": 0.43,
+  "pos_ref": "GCN 35534",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "2026-12-31 审核 Rusty-Harpoon@Zcode(A)。定位：ra/dec=270.6441,+24.48925 即 Swift/UVOT preliminary position（GCN 35534 原文 270.64410,+24.48925，0.43″ 半径、90% 置信），坐标本身未动，本次修正归属——原库 pos_error=2.0″+pos_ref=GCN 35531 系误挂 Swift-XRT enhanced 位（GCN 35531：270.64402,+24.48893，2.0″ 90%，与 UVOT 位角距实算 1.18″），旧值备查；BAT 星载位 270.644,+24.487（3′，90%，GCN 35522）。T0：旧值 2024-01-12T17:37:21Z 为 bot meta_trigger，实为 Konus-Wind 触发 T0=63441.633 s UT=17:37:21.633（GCN 35539）的整秒截断，废；新值取触发仪器 Swift/BAT 官方目录亚秒值（external/swift_bat trigger 1208389 trigger_time=2024-01-12T17:37:24.977140Z；GCN 35522 整秒 17:37:24 UT），δ=T0_new−T0_old=+3.977140 s，lc 全表 mjd 已按新 T0 重算（本源无 X 射线行，行数行序不变）；多仪器触发时刻对表：Swift/BAT 17:37:24.977140（external/swift_bat）、Fermi/GBM 17:37:25.116（GCN 35533）、Konus-Wind 17:37:21.633（GCN 35539）、Glowbug 17:37:23.592（GCN 35546）、GRBAlpha 峰值 17:37:25（GCN 35536，非触发时刻）、VZLUSAT-2 峰值 17:37:27（GCN 35545），矛盾时按 §3.2 有 Swift 取 Swift。Trigger_Instrument 由 GRBAlpha 改为 Swift/BAT（GCN 35522 trigger=1208389，BAT 触发并定位本源；GRBAlpha/VZLUSAT-2/Glowbug/Konus-Wind/INTEGRAL SPI-ACS trigger 10466 为探测/联测仪器）。alias 证据串：「GRB 240112C」←GCN 35522 原文用名；「BAT 1208389」←external/swift_bat name_alt；「GRB240112734」←external/fermi_gbm name_alt（GCN 35533 原文 trigger 726773850/240112734）。sub_tag=lgrb：按目录 t90=4.924±0.335 s（15–350 keV，external/swift_bat）判 lgrb；GCN 35533 T90≈5.3 s（50–300 keV），GCN 35536/35539/35545 原文均称 long-duration。红移：10 篇相关 GCN 与 external/swift_bat、fermi_gbm、mpe_greiner 快照均无红移报道，保持 null。测光检索留证（2026-12-31）：仓内 gcn/archive 全文检索「240112」命中 10 篇（GCN 35522/35525/35530/35531/35533/35534/35536/35539/35545/35546，subject/eventId 全为 GRB 240112C），触发号「1208389」命中 2 篇（35522/35531）；external/rssgrbag 0 命中、external/grbsn_webtool SourceData 无该事件目录、external/uvot_grb 无该源；SciX （api.scixplorer.org，2026-12-31）「GRB 240112C」命中 10 篇且全部为 GCN Circular、触发号检索命中 1 篇（GCN 35522）——无已发表研究论文，articles 保持 0 条；TNS API 无凭据仅返回 HTML，但 10 篇 GCN 全文均未出现 TNS/AT 命名。据此自 GCN 35534 补入 UVOT 团队官方初步测光 5 行（white/b/u/w1 探测＋v 3σ 上限 18.6，lc 2 行→7 行）；GCN 35525 MASTER-Tunka 两条误差盒上限（Tmid−T0=9040 s C 波段 >12.4、Tmid−T0=9124 s C 波段 >15.4）按 2026-12-20 维护者裁定不入 lc。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_catalog",
+    "t0_note": "T0 取触发仪器 Swift/BAT 官方目录快照亚秒值（external/swift_bat，trigger 1208389，trigger_time=2024-01-12T17:37:24.977140Z）；bot 原标记 meta_trigger「t0 为 meta trigger-time（真实触发时刻）」对应旧整秒值 2024-01-12T17:37:21Z 已废（实为 Konus-Wind 17:37:21.633 UT 截断，旧值备查见 comment）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2026-12-31"
+    }
   },
   "articles": [],
   "host_galaxy": null
