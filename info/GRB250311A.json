@@ -1,28 +1,38 @@
 {
   "transient_id": "GRB250311A",
-  "alias": [],
-  "ra": 224.318,
-  "dec": -2.613,
+  "alias": [
+    "EP250311a",
+    "MAXI J1457-026"
+  ],
+  "ra": 224.691,
+  "dec": -2.85,
   "T0": "2025-03-11T01:55:22Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 39660（Tatano et al. 2025，MAXI/GSC nova alert 官方通告，触发仪器）：\"The MAXI/GSC nova alert system triggered a bright uncatalogued X-ray transient source at 01:55:22 UT on March 11, 2025\"（本库 T0 原值一致）。备查：EP/WXT 探测时刻 GCN 39664 原报 2025-03-11T01:56:19 UTC，经 GCN 39718 更正为 2025-03-11T01:55:13 UTC（早于 MAXI 触发 9 s，系另一仪器探测时刻非触发时刻，不改 T0）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "MAXI/GSC",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 168,
+  "pos_ref": "GCN 39664（Mao et al. 2025，EP-WXT 探测通告，X 射线精化位）：\"R.A. = 224.691 deg, DEC = -2.850 deg (J2000) with an uncertainty of 2.8 arcmin (radius, 90% C.L. statistical and systematic)\"（2.8′=168″；§3.1 优先级②；无亚角秒光学/射电对应体——GCN 39667 TRT 与 GCN 39683 Kinder 均未探测到光学对应体；GCN 39681 Swift-XRT 两源 9.8″/8.7″ 未衰减、不确认为余辉；GCN 39700 EP-FXT 两源 10″ 亦未确认为余辉）。原库值 224.318/-2.613 为 MAXI/GSC 触发定位（GCN 39660：90% 椭圆 0.33°×0.28° + 0.1° 系统误差）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "【身份链】GRB 250311A = MAXI J1457-026 = EP250311a。MAXI/GSC nova alert 于 2025-03-11T01:55:22 UT 触发（GCN 39660，标题 \"GRB 250311A/MAXI J1457-026: MAXI/GSC detection\"），位置 (224.318, -2.613)（14 57 16, -02 36 46 J2000；统计 90% 椭圆 0.33°×0.28°，另 0.1° 系统不确定度 90%）。EP/WXT 探测快 X 射线暂现 EP250311a（GCN 39664，标题 \"EP250311a/GRB 250311A: EP-WXT detection\"），探测时刻经 GCN 39718 更正为 2025-03-11T01:55:13 UTC，位置 (224.691, -2.850) ± 2.8′（90%），与原暴时空符合；GCN 39667（TRT）与 GCN 39683（Kinder）均按 EP/WXT 误差圆观测并并称 GRB 250311A/EP250311a。仓内 external/mpe_greiner 快照（2026-07-21 取）第 253 行登记 GRB 250311A：14h57m16s −02°37′、Error 21*18、Instrument MAXI（仅定位交叉印证，无测光）。alias 新增 EP250311a（GCN 39664 标题）与 MAXI J1457-026（GCN 39660 标题）。\n\n【T0】采用触发仪器 MAXI/GSC 官方 GCN 39660 的触发时刻 2025-03-11T01:55:22Z（原库 T0 不变，补 T0_ref）；§3.8 优先级①。EP/WXT 探测时刻 01:55:13 UTC（GCN 39718 更正后）仅作备查（早于 MAXI 触发 9 s）；无 T0_offset 依据。全表 time 均相对本 T0。\n\n【定位】§3.1 优先级①无亚角秒级光学/NIR/射电对应体（GCN 39667、GCN 39683 均未探测到未证认光学源）；优先级②取 EP-WXT X 射线精化位 GCN 39664：RA 224.691°、Dec −2.850°（J2000），误差半径 2.8′=168″，原文明确 90% C.L.（统计+系统）→ pos_error=168、pos_error_confidence=90、pos_ref=GCN 39664；原库 224.318/−2.613 为 MAXI/GSC 触发定位（已留存于 pos_ref）。未被采用的更小误差定位：Swift-XRT tiled（GCN 39665/39681）两暗源 9.8″/8.7″（90%）未衰减、低于 RASS 极限、原文称无法判定何者为余辉，且不覆盖 EP 定位；EP-FXT（GCN 39700）两暗源 10″（90%）、~5e-14 erg/cm2/s（0.5–10 keV）亦未确认为余辉。\n\n【测光】lc 3→4 行（全部为光学上限；4 行分别来自 3 篇 GCN、4 台不同望远镜，无重复、无版本冲突；X 射线行不存在）。原 3 行经原文证实 time 原为曝光起点（GCN 39667 \"Observations started at 12:00:05 UT\"；GCN 39683 表列 \"MJD (start)\"），按 §3.2/§3.3 改为叠图中点并补 time_err（半曝光）：TRT 36283→36583 s（+300 s，time_err=300）、SLT 48736.88→50086.88 s（+1350 s，time_err=1350）、LOT 54335.6→55235.6 s（+900 s，time_err=900），mjd 按 T0+time 保留 7 位小数。补录 1 行：GCN 39677 MASTER-SAAO 无滤光片（Filt. C=clear → band=G）60 s 上限 17.4 mag，中点 2025-03-11T21:03:38 UT = T0+68896 s、time_err=30 s（原文 Tmid−T0=68839 s 相对 GCN 39664 旧 EP 时刻 01:56:19 UT，不直接采用，按绝对时刻换算至本库 T0）。星等系统：GCN 39683 明示 AB；GCN 39667、GCN 39677 未声明 → mag_system 留空。Gext_corr：GCN 39683 明示未做银河前景消光改正（A_r=0.27 mag，Schlafly & Finkbeiner 2011）→ n；GCN 39667、GCN 39677 全文无改正声明 → n。物理量：X-ray flux=75±18 mCrab（4.0–10.0 keV，1σ 扫描平均，GCN 39660）；EP-WXT 0.5–4 keV 峰值流量约 1.6e-9 erg/s/cm2、事件持续约 150 s、未吸收平均流量 6.1 (-1.9/+3.1)e-10 erg/s/cm2（0.5–4 keV，90%，nH 固定 6.4e20 cm-2，光子指数 1.4±0.8，GCN 39664）；EP-FXT 两源各约 5e-14 erg/cm2/s（0.5–10 keV，GCN 39700）；Swift-XRT 两暗源计数率 (9.8 [+6.3,-4.5])e-3 与 0.0134 [+0.0074,-0.0055] ct/s（GCN 39681）。红移/宿主：各通告均无红移或宿主报告（redshift=null、host_galaxy=null）。分类：tag=grb（GCN 标题命名）；各通告无 T90/瞬时伽马射线探测报告，sub_tag 留空（分类待决，§3.9 不自算 T90）。无已发表研究文章，articles=[]。\n\n【检索留证】检索日期 2027-01-01。仓内：无 gcn/archive 目录（0 篇）；external/rssgrbag/lightcurve.jsonl（140 行）0 条；external/grbsn_webtool/SourceData（63 个子目录）0 条；external/mpe_greiner 1 条（仅定位，无测光）。外部 GCN Circulars 站（gcn.nasa.gov/circulars 检索）：query=\"GRB 250311A\" 8 篇、query=\"EP250311a\" 7 篇、query=\"MAXI J1457-026\" 3 篇，并集 9 篇（39660/39664/39665/39667/39677/39681/39683/39700/39718），其中含光学测光/上限者 3 篇 4 行（39667 TRT R~20、39683 SLT r>19.6 与 LOT r>21.2、39677 MASTER C>17.4），其余为触发/X 射线/更正通告。ADS API 无 token（HTTP 401，通道受限，audit/unverified.tsv 已登记 search-limited）→ 回退：Crossref（\"EP250311a\" 0 条；\"GRB 250311A\" 无精确命中）、arXiv API（\"GRB 250311A\" 与 \"EP250311a\" 均 0 条）、OpenAlex（HTTP 429 日预算耗尽，未取得结果，不据此断言无文献）；HEASARC Einstein Probe 文献表 refereed 0 条、non-refereed 仅见 GCN 39664/39700 转引；网络检索未见相关研究论文；arXiv:2504.21096（EP 快 X 射线暂现 Lulin 光学对应体搜索）全文不含 EP250311a；AMI-LA 射电余辉目录在线 CSV（Rhodes+2026，2027-01-01 实取 60063 B）0 行；TNS 搜索 HTTP 403 反爬不可达（已登记 search-limited）。结论：本源无已发表研究论文与机读表，可用测光仅 GCN 光学上限 4 行（已全部入库）；较原库补录 1 行（GCN 39677）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "fsy@qoder",
+      "date": "2027-01-01"
+    }
   },
   "articles": [],
   "host_galaxy": null
