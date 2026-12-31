@@ -1,29 +1,72 @@
 {
   "transient_id": "GRB180904A",
-  "alias": [],
-  "ra": 274.2495,
-  "dec": 46.6298,
+  "alias": [
+    "GRB 180904A",
+    "BAT 859282"
+  ],
+  "ra": 274.24975,
+  "dec": 46.62971,
   "T0": "2018-09-04T21:28:32.411820Z",
-  "T0_ref": null,
+  "T0_ref": "Swift/BAT 触发 859282 官方触发产品页（https://gcn.gsfc.nasa.gov/notices_s/859282/BA/，2027-01-01 取）：UTC 2018-09-04T21:28:32.411820 [includes UTCF correction]；GCN 23194 原文「At 21:28:32 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 180904A (trigger=859282)」；external/swift_bat 快照 trigger_time 同值、external/swiftgrbba 整秒值互证",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 1.8,
-  "pos_ref": "GCN 23196",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 2.0,
+  "pos_ref": "Swift-XRT enhanced position 终版（UKSSDC https://www.swift.ac.uk/xrt_positions/859282/，2027-01-01 取：RA 274.24975, Dec 46.62971, 90% Error radius 2″；初版 GCN 23196 为 274.24978/+46.62971/1.8″ 已被更新；external/swift_xrt_live 快照 274.24975/46.62971/2.0 同值）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核 fsy@qoder 2027-01-01。(1) 身份与 T0：Swift/BAT 触发 859282（GCN 23194 标题「GRB 180904A: Swift detection of a burst」，原文「At 21:28:32 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 180904A (trigger=859282)」）；T0=2018-09-04T21:28:32.411820Z 与 BAT 官方触发产品页（https://gcn.gsfc.nasa.gov/notices_s/859282/BA/，2027-01-01 取）「UTC: 2018-09-04T21:28:32.411820 [includes UTCF correction]」逐位一致，未改；external/swift_bat 快照 trigger_time 同值、external/swiftgrbba 2018-09-04T21:28:32.000Z（整秒）互证；T0_offset 留空（无 >1 s 真实爆发偏移）。Trigger_Instrument 由 Swift 细化为 Swift/BAT（GCN 23194 明示 BAT 触发；external/swift_bat Trigger_method=rate trigger）。(2) 定位：旧值 ra=274.2495/dec=46.6298/pos_error=1.8/pos_ref=GCN 23196 自相矛盾——274.2495、+46.6298、2.3″(90%) 系 GCN 23194 的 XRT 初报位置，而 GCN 23196 精化位置为 RA 274.24978、Dec +46.62971、1.8″(90%)，1.8″ 被错配到旧坐标。按 §3.1 坐标优先级：无「已确认的亚角秒级光学/NIR/射电对应体」——NOT 候选天体（GCN 23195，RA 18:16:59.74、Dec +46:37:47.1）位于 XRT 圆边缘、未给误差口径，GCN 23197 称其「may therefore be unrelated to the GRB」，且 Pan-STARRS 存档像已有该天体（宿主主导），仅作候选宿主记录；故采用第 2 级 X 射线增强定位终版：UKSSDC https://www.swift.ac.uk/xrt_positions/859282/（2027-01-01 取，HEASOFT 6.35.2，2 overlaps/776 s 曝光）RA=274.24975、Dec=46.62971、90% 误差半径 2″；external/swift_xrt_live 快照 274.24975/46.62971/2.0 同值互证。故 ra 274.2495→274.24975、dec 46.6298→46.62971、pos_error 1.8→2、pos_error_confidence 空→90（来源明示 90%）、pos_ref 改 UKSSDC 终版。备查：GCN 23196 初值 274.24978/+46.62971/1.8″(90%)、GCN 23194 初报 274.2495/+46.6298/2.3″(90%)、GCN 23203 BAT 地面位置 274.260/+46.640/2.4′(90%) 均未采用。(3) 别名：『GRB 180904A』← GCN 23194 标题原文用名；『BAT 859282』← external/swift_bat name_alt（官方 BAT 目录名；GCN 23194 原文 trigger=859282）。(4) 分类与红移：tag=grb、sub_tag=lgrb——Curtin+2023（ApJ 954, 154）表 2 Type=L（原文注明按 T90 分类）；BAT 触发页 T90=5.3959999±0.8895572 s（15–350 keV；50–300 keV 为 8.256 s）；GCN 23203 T90=5.40±0.89 s（15–350 keV）；external/swift_bat 快照 t90=4.632±1.032 s（15–350 keV）；均 >2 s。红移：12 篇 GCN 与 5 篇文献均无 z（Becerra+2023 表 3 z 列为空）→redshift/redshift_type/redshift_ref 保持 null。(5) 测光（§3.2/§3.3/§3.4）：原 20 行逐行回 GCN 原文复核。原表 time 均为「原文整秒时间 − T0 小数部分0.4118 s（把原文整秒当 21:28:32.0 计）」，现按 §3.2/§3.8 统一改为来源明示中点或窗口中点并重算 mjd=T0+time（7 位小数），T0 未改故全表自洽：UVOT GCN 23205 表 7 行（white_FC 206±75、white 360±229、u 414±125、b 555±10、w2 605±10、v 630±10、w1 680±10，time/time_err 取 T_start/T_stop 窗口中点与半窗宽；同表 u_FC 与 u 行 T_start/T_stop/Exp/Mag 完全同值系同一次曝光重复列出，仅保留 1 行；white_FC 与 white 行 T_start 同为 131 s 而 T_stop/Exp 不同（147 vs 167 s），原文未说明是否含 FC，均按表保留 discard=n 并列待决）；GCN 23194 的 UVOT white「typical 3-sigma upper limit 19.6 mag」属典型场深说明、非源位实测限值（实测 white_FC >21.1 见 GCN 23205），按 2026-12-20 惯例置 discard=y 留证并纠正 time=206 s±75 s；BOOTES-2/TELMA GCN 23209：原文 11 s 首帧无滤光片于 21:30:28 UT，19 mag 上限「at a mid time of 6 minutes post burst」→time=360 s、unfiltered→band=G、该限值对应曝光时长未给故 time_err 留空；NOT/AlFOSC GCN 23195：300 s SDSS r 起于 Sep 4.9057 UT（起点）→mid time=1090.068 s±150 s，r=22.56±0.08 AB；LT/IO:O GCN 23199：6×10 s、37 min 中点→time=2220 s±30 s，r′>21.2，band 记 filters.json r（原文 r′）；Zeiss-1000 GCN 23198：原文 mid 2018 Sep 4.926、12×300 s→time=2693.988 s±1800 s，R_lim=22.7（上限，星等系统未单列→留空）与边缘天体 R=21.9±0.2（Vega）两行均保留，band 按原文 Rc band 记 Rc；OSN 1.5-m GCN 23197：12×300 s Ic、1.23 h 中点→time=4428 s±1800 s，Ic(AB)>22.4；RATIR GCN 23204：整段窗 2018/09/5.13–5.32 UTC（r,i 2.91 h、Z,Y,J,H 1.33 h，各滤光片中点不可恢复）→6 行统一 time=28527.588 s（窗中点 MJD 58366.225）、time_err=8208 s（半窗宽），r=22.61±0.08、i=22.06±0.05、Z=22.13±0.16、Y=21.64±0.18、J=21.72±0.21、H>21.86，AB、未做银消改正。(6) 新增 2 行：① GCN 23206 / Volnova+2021（An Acad Bras Cienc 93, e20200883）表 II：AbAO AS-32 0.7m 70×60 s 上限 >21.5（VoR「Rmag(obs.) >21.5(A)」按 USNO-B1.0 R 星等、Delay 1.4 h、GCN 23206）；GCN 23206 表 t−T0(mid)=0.05731 d→time=4951.584 s、time_err=2100 s，band=R（原文滤光片写法 CR，VoR 归 Rmag），星等系统未声明留空，Gext_corr=n（两版本全文无改正声明）；GCN 的 UT start 21:52:23 与其自身 t−T0(mid)=0.05731 d 矛盾（按起点+半曝推 mid=0.04086 d=3530.6 s），VoR「Delay 1.4 h」（=1.375 h）与 0.05731 d 相符，采用 t−T0(mid)，矛盾列 PR 待决。② Curtin+2023（ApJ 954, 154）VoR PDF （IOP，2027-01-01 取，Table 2）GRB 180904A 行：Type=L、Time=20.994 ks（高能触发后、含估算色散延迟）、Flux <2 Jy（400–800 MHz，99% 置信、10 ms 爆宽、平坦谱；每 6 s 计算的最约束时刻）→time=20994 s、time_err 留空；原文「We assume an observing frequency of 600 MHz for CHIME/FRB」→band=600MHz；Fluence Ratio <0.8、η <30 不入列备查；不在表 1 之列；Gext_corr=n（射电行不适用）。(7) 去重：UVOT u_FC/u 同表同值仅留 1 行；white_FC/white 关系未明保留两行待决；RATIR 与 NOT 属不同历元/仪器独立测量（r 22.61 vs 22.56 接近系同一宿主天体）均保留；GCN 23194 典型上限行置弃点；无其他重复。测光检索留证（2027-01-01）：GCN 站 gcn.nasa.gov/circulars/<n>.json 扫描 23190–23360 命中 12 篇（23194/23195/23196/23197/23198/23199/23200/23203/23204/23205/23206/23209，全部打开通读）；仓内无 gcn/archive；external/rssgrbag 0 命中、external/grbsn_webtool 无本源文件、external/uvot_grb 无本源；external/swift_xrt_live、swift_bat、swiftgrbba、mpe_greiner 仅用于身份/位置/T0 互证（不作光变表）；ADS/SciX API 无 token（实测 401）→回退 OpenAlex（search/fulltext.search「GRB 180904A」14 命中=11 条 GCN 题录+3 篇文献；「180904A」17 命中另含 Volnova+2021、Shrestha+2022 与 1 条无关论文）、Crossref DOI 精确题录（4 篇）、arXiv API（「GRB 180904A」「180904A」0 命中，按 id 直取 4 篇源文件）；逐篇打开：Curtin+2023（IOP VoR PDF 实读→补 1 行）、Volnova+2021（SciELO VoR PDF 表 II→补 1 行）、Becerra+2023（arXiv:2308.07882v2 表 3 仅样本参数 E(B-V)=0.04、T90=4.63±1.03 s，无测光）、Shrestha+2022（arXiv:2208.01729 表 1 样本行 OT=NO、T−T0=224 s、GCN 23199，无数值上限，不入库）、Berti+2019（arXiv:1909.02802 ICRC2019 表列 T0 21:28:32、T90 5.39 s(15–150 keV)、Delay 96 s，无测光）；TNS 不适用（GRB、无 AT/SN 编号）。结论：lc 20→22 行（补 2 行：AbAO 21.5 上限、CHIME/FRB 600MHz <2 Jy 上限；弃点 1 行：GCN 23194 典型上限；其余 19 行时间/字段修正），无其他可入库测光；audit/unverified.tsv 已登记 ADS/SciX search-limited 及 Becerra+2023/Shrestha+2022 OUP VoR 替代。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "fsy@qoder",
+      "date": "2027-01-01"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Curtin+2023",
+      "url": "https://doi.org/10.3847/1538-4357/ace52f",
+      "title": "Limits on Fast Radio Burst–like Counterparts to Gamma-Ray Bursts Using CHIME/FRB",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Volnova+2021",
+      "url": "https://doi.org/10.1590/0001-3765202120200883",
+      "title": "IKI GRB-FuN: observations of GRBs with small-aperture telescopes",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Becerra+2023",
+      "url": "https://doi.org/10.1093/mnras/stad2513",
+      "title": "Understanding the nature of the optical emission in gamma-ray bursts: analysis from TAROT, COATLI, and RATIR observations",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Shrestha+2022",
+      "url": "https://doi.org/10.1093/mnras/stac2211",
+      "title": "Polarimetry and photometry of gamma-ray bursts afterglows with RINGO3",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Berti+2019",
+      "url": "https://arxiv.org/abs/1909.02802",
+      "title": "Searching for GRBs at VHE with MAGIC: the status before CTA",
+      "source": "fsy@qoder"
+    }
+  ],
   "host_galaxy": null
 }
