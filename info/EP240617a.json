@@ -1,38 +1,66 @@
 {
   "transient_id": "EP240617a",
-  "alias": [],
-  "ra": 285.030375,
-  "dec": -22.561,
-  "T0": "2024-06-18T19:59:00Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Einstein Probe",
+  "alias": [
+    "GRB 240617A"
+  ],
+  "ra": 285.025,
+  "dec": -22.5583056,
+  "T0": "2024-06-17T12:19:13Z",
+  "T0_ref": "GCN 36691 原句「The transient event started at 2024-06-17T12:19:13 (UTC)」＝EP-WXT 触发通告唯一时刻锚（§3.8 优先级①触发仪器官方 GCN；通告无亚秒、external/ 无 EP 目录快照，不自行补亚秒）；Wang+2025 VoR §3.2 称 12:19:13 为 the trigger time（§3.1 原句为 started at）、Wang+2026 VoR Table 1 Triggered time 同值；三路相对时长反算互证：GCN 36693 06-18 19:59 UT−~31.6 h→06-17 12:23（实算 31.663 h）、GCN 36707 06-19 05:10 UT−~41 h→06-17 12:10（实算 40.846 h）、GCN 36722 2024-06-20T17:57:41−约 77 h（实算 77.641 h）",
+  "T0_offset": -33,
+  "T0_offset_ref": "Wang+2025 (ApJ 993,51) VoR §3.2「We analyzed this light curve using the Bayesian blocks algorithm (J. D. Scargle et al. 2013) and found that the signal began approximately 33 s before the trigger time (2024 June 17 12:19:13), as reported in H. Zhou et al. (2024)」（smooth 相 T0−33 s→T0+217 s）；Wang+2026 (PASP) VoR Table A2（表题「All FXTs Correlated to GRBs Sorted Ascending by Detection Time」；arXiv 版编号 Table 9）「GRB triggered time 2024-06-17T12:18:40 | T_FXT−T_GRB 33 s | long (Fermi/GBM)」——事件起点 12:18:40 早于设备触发 33 s，真偏移而非对触发时刻的更正（先例 EP260601a -41/EP260623a -98/EP260812a -58/EP251122a -8，均精化通告；本源无精化 EP GCN、精化句出自同行评审文献，是否纳入 T0_offset 证据链列待决①）",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
   "tag": [
+    "fxt",
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 7.5,
+  "pos_ref": "GCN 36722 Swift/XRT tentative afterglow position R.A.=19:00:06.0, DEC=-22:33:29.9 (J2000), uncertainty 7.5 arcsec (radius, 90% C.L. statistical and systematic)，5.3σ Li-Ma 暂探测，ObsID 00016669001",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "【T0 改锚】bot T0=2024-06-18T19:59:00Z 实为 GCN 36693 BOOTES-6/DPRT 观测起点（原文「observed the fast X-ray transient location starting on June 18, 19:59 UT (~ 31.6 h after trigger)」），属 Issue #84 族·后续望远镜观测起点误作触发；按 EP 触发通告（GCN 36691）改锚 2024-06-17T12:19:13Z，δ=T0_new−T0_old=−113987 s（1 d 7 h 39 m 47 s）。详见 T0_ref 三路反算互证。【T0_offset=-33】事件起点（WXT 信号起点）12:18:40 早于设备触发 33 s：Wang+2025 VoR Bayesian block 「signal began approximately 33 s before the trigger time」＋Wang+2026 VoR Table A2（arXiv 版编号 Table 9）T_FXT−T_GRB=33 s；本源无精化 EP GCN（全库仅 5 篇通告 36691/36692/36693/36707/36722），精化句出自同行评审文献，列待决①。【定位沿革】bot ra/dec=285.030375/−22.561 实为 GCN 36707 T80S 指向中心（19:00:07.29/−22:33:39.60 换算＝285.030375/−22.561000），非 WXT 位；WXT 触发位=285.030/−22.561（3′ radius，90% C.L. statistical and systematic，GCN 36691）；本审采用 XRT 暂探测余辉位 285.025/−22.5583056（19:00:06.0/−22:33:29.9，7.5″ radius 90% C.L.，GCN 36722，ObsID 00016669001，XRT 观测始于 2024-06-20T17:57:41、1.69 ks PC）；与 WXT 中心角距实算 19.2″（GCN 自述 0.3 arcmin，差在 WXT 位 3 位小数舍入内），相容；§3.1 第①类（已发表光学对应体）缺位——GCN 36693/36707 与 Aryan+2025 均非探测，故取第②类 XRT enhanced 位。【alias GRB 240617A 四证】①角距：GCN 36692 原文「its location aligns with that of EP240617a」（亚阈值 GBM 暂现无发布数值误差框；GBM 官方目录亦无此触发——Wang+2025「did not trigger the GBM and is not included in the official GBM trigger catalog」）②时差：GBM 暂现落在 EP240617a occurrence time interval 内（GCN 36692），Wang+2025 GBM 8–900 keV 超额 SNR>3 与 WXT 流量变化同时、T90=120±4 s（T0+227→+347 s），Wang+2026 Table A2 时差实算 33 s ③几何：Wang+2025 能见度核实——事件时刻源未被地球遮挡、最近 NaI (nb) 15.1°、±20 min 无 SAA ④引用链：GCN 36692 互引 36691、GCN 36722 采信（「likely a gamma-ray burst based on Fermi/GBM data (Yang et al., GCN 36692)」）、Yin+2024 VoR 命名「in correlation with another untriggered XRR, GRB 240617A (J. Yang et al. 2024)」、Wang+2025/Wang+2026 采信。同名异源否证：Fermi GBM 目录 GRB240617599/GRB 240617.599（external/fermi_gbm 快照 trigger_time=2024-06-17T14:22:40.634Z、RA 333.55 Dec 0.88、t90=0.128 s）与本源角距实算 52.72°、时差 7407.6 s，四证全不符，不入 alias。【分类】tag=fxt+grb：WXT 快 X 射线暂现（GCN 36691「fast X-ray transient」）＋GRB 成协（四证④）；sub_tag=lgrb+XRR：Wang+2026 VoR Table A2 分类「long (Fermi/GBM)」；Wang+2025 T90=120±4 s、「its long-duration profile shares features commonly observed in Type II GRBs」；GCN 36692「its peak energy is below one hundred keV, which suggests its classification as an X-ray rich GRB」；Yin+2024「untriggered XRR」。无光谱/测光红移（redshift 留空）。【非测光 X 射线量（积分通量/计数率非 Fν 密度，不入 lc）】WXT：峰值（未改正）1.4±0.1e-8、平均 3.5±0.3e-9 erg/cm²/s（0.5–4 keV，GCN 36691；NH 固定银值 1.7e21 cm⁻²、光子指数 1.1±0.1）；事件持续 >300 s 因地球遮挡中断。XRT：0.3–10 keV 通量 1.9e-13 erg/cm²/s、平均计数率 5.1e-3 cps（GCN 36722，假设 NH=1.7e21、Γ=2）。GBM：Sγ=6.29(+0.60/−0.57)e-6 erg/cm²（1–10,000 keV，Wang+2025 T90 区间拟合）。【2026-12-20 裁定撤回（误差盒/帧级限量不入 lc，1f6f7da7+94e83ea0）】①GCN 36693 BOOTES-6/DPRT clear 合成帧上限 20.4 mag（原文「No new optical source is detected on the co-added images (clear-filter) within the EP/WXT error box down to 20.4 mag」，误差盒扫描上限；观测起点 06-18 19:59 UT、合成总曝光未给）——未曾入库，不新增。②GCN 36707 STEP/T80S z>20.6/i>20.9（原文「derive 3-sigma limiting magnitudes of z > 20.6 and i > 20.9 mag for any optical transient」，帧级「任意光学暂现」上限；360 s=3×120 s、指向中心 19:00:07.29/−22:33:39.60）——bot 原有 2 行按裁定撤回删行（原行 time=33060 s、mjd=60480.21527777778，锚定于误 T0；先例 PR #2590 同口径删行非 discard）。源位上限以 Aryan+2025 Table B1（arXiv 版编号 Table A1）3 行入库（「for the remaining 30, we have provided corresponding 3σ upper limits」，源位 counterpart-search 3σ 限；口径同先例 GCN 41567「no evidence of the source…down to a 5-sigma limit」源位上限入库）。【Gext_corr】Aryan+2025 3 行=n：Table B1 表注原文「The magnitudes in the table are not corrected for the expected foreground extinction.」；mag_system=AB 为表头声明「Magnitude (AB mag)」。【检索留证（2027-01-01）】仓内 gcn/archive 46,198 篇：grep -ril 240617 命中 5 篇（36691/36692/36693/36707/36722）全读；GCN 官方站 gcn.nasa.gov/circulars?query=EP240617a 清点 5 篇，与库一致、无 46319 后新通告。SciX（api.scixplorer.org）：元数据域 q=EP240617a 命中 6 条（5 GCN＋Wang+2025）；全文域 full:EP240617a 8 条（另出 Yin+2024 ApJL 975,27、Wang+2026 PASP 138）、full:『EP 240617a』1 条（Aryan+2025 ApJS 281,20）、full:EP240617 0 条；引用链 citations(bibcode:2024GCN.36691....1Z) 4 篇、citations(2024GCN.36692....1Y) 1 篇——Vasilyev+2025（arXiv 2409.19056）/Gao+2025（arXiv 2410.21687）/Xu+2025（arXiv 2505.06508）arXiv 全文逐篇检索 0 处提及本源（Gao+2025 VoR ApJ 986,106 PDF 实取：仅以 H. Zhou et al. 2024a 群引 GCN 36691 于 EP GRB 时标统计段，无本源数据，不登记 articles）。VoR 实取 PDF 逐字核对：Wang+2025（ApJ 993,51）、Yin+2024（ApJL 975,L27）、Aryan+2025（ApJS 281,20）、Wang+2026（PASP）。TNS（wis-tns.org name 检索）：No results。external/：无 EP 目录快照；fermi_gbm 含 GRB240617599（他源，见上否证）；rssgrbag lightcurve.jsonl、grbsn_webtool SourceData、mpe_greiner normalized.jsonl 对本源 0 命中。结论：lc 2→3 行（撤回 bot T80S 2 行＋新增 Aryan+2025 源位上限 3 行）。",
+  "sub_tag": [
+    "lgrb",
+    "XRR"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2025ApJ...993...51W,\n       author = {{Wang}, Yun and {Ren}, Jia and {Jiang}, Lu-Yao and {Zhou}, Hao and {Yin}, Yi-Han Iris and {Liang}, Yi-Fang and {Jin}, Zhi-Ping and {Fan}, Yi-Zhong and {Wei}, Da-Ming and {Chen}, Wei and {Sun}, Hui and {Hu}, Jing-Wei and {Li}, Dong-Yue and {Yang}, Jun and {Zhang}, Wen-Da and {Liu}, Yuan and {Yuan}, Wei-Min and {Wu}, Xue-Feng},\n        title = \"{RapidGBM: An Efficient Tool for Fermi-GBM Visibility Checking and Data Analysis with a Case Study of EP240617a}\",\n      journal = {\\apj},\n     keywords = {Gamma-ray bursts, 629, High Energy Astrophysical Phenomena},\n         year = 2025,\n        month = nov,\n       volume = {993},\n       number = {1},\n          eid = {51},\n        pages = {51},\n          doi = {10.3847/1538-4357/ae04e8},\narchivePrefix = {arXiv},\n       eprint = {2506.20532},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2025ApJ...993...51W},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Wang+2025",
-      "source": "bot",
+      "url": "https://ui.adsabs.harvard.edu/abs/2025ApJ...993...51W",
       "title": "RapidGBM: An Efficient Tool for Fermi-GBM Visibility Checking and Data Analysis with a Case Study of EP240617a",
-      "url": "https://ui.adsabs.harvard.edu/abs/2025ApJ...993...51W"
+      "source": "bot"
+    },
+    {
+      "name": "Aryan+2025",
+      "url": "https://doi.org/10.3847/1538-4365/adfc69",
+      "title": "Search for the Optical Counterpart of Einstein Probe-discovered Fast X-Ray Transients from the Lulin Observatory",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Yin+2024",
+      "url": "https://doi.org/10.3847/2041-8213/ad8652",
+      "title": "Triggering the Untriggered: The First Einstein Probe-detected Gamma-Ray Burst 240219A and Its Implications",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Wang+2026",
+      "url": "https://doi.org/10.1088/1538-3873/aeb071",
+      "title": "In Search of the Gravitational Wave of Fast X-Ray Transient in the Second Part of the LIGO-Virgo-KAGRA Fourth Observing Run",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
