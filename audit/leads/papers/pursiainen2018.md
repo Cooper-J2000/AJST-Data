@@ -53,3 +53,11 @@ DES-SN 4 年（Y3A2）快演化暂现源（RET）主文：72 个事件（37 个 
   arXiv v2 TeX 逐值核对一致，**VoR 表号与 arXiv v2 同号**（VizieR 表题确认）；表 7 未收进 VizieR，仍取 arXiv TeX。
   接手其余 9 源者可直接用该镜像复核表 3/4/5/6（表 7 除外）；OUP 正文本身仍 403（curl/WebFetch 两通道）。
 - 契约提醒：接手者仍须自行打开原文逐值核对（防转录错误传染），不得直接抄卡。
+
+
+## 2027-01-01 复核（DES17C3gen 审核，fsy@qoder，PR #2692）
+
+- 为确认 Ho+2023 表 3 该行 Ref.=[7] 是否给出 DES17C3gen 的红移，本次经 VizieR china-vo 镜像实取
+  `J/MNRAS/481/894/table4`（VoR 机读表全 72 行，2026-12-31），逐名核对 **0 命中 DES17C3gen**，且 72 源中无任何 DES17 源
+  （该文只覆盖 DES13–16 Season 1–4）——与上文「不在本文样本中」一致，无需改卡。
+- DES17C3gen 已在 DES-SN5YR 官方释出中按坐标匹配到 SNID=1923231（60 历元 SMP，已入库，详见 papers/wiseman2020.md 2027-01-01 节）。

@@ -54,3 +54,22 @@ DES 源（上表）都在其 106 样本中。**宿主研究文章：无瞬变体
   源（DES17S2fee/DES17C3gen 等）此前「T0 无出处」，现可按本释出补锚。逐历元测光为 DES g/r/i/z
   波段、FLUXCAL（ZP 27.5 fluxcal counts）口径，filters.json 尚无 des-g/des-r/des-i/des-z 键，
   入库待键落地（DES17S2fee PR #1117 待决事项已提申请）。
+
+
+## 2027-01-01 更新（DES17C3gen 审核，fsy@qoder，PR #2692）
+
+- **DES17C3gen 已审并入库（lc 0→60 行）**：表 1 行经 **VizieR china-vo 镜像**（`vizier.china-vo.org`，2026-12-31 实取；
+  CDS 主站 Page unavailable/404、CfA 镜像 301 自循环、OUP 正文 403 Cloudflare）逐值复核：RA 052.93346 / Dec −29.01119（宿主坐标）、
+  rmag 22.79±0.04（脚注 a：DES-SN deep coadd Kron 星等、未银消改正）、**z 列为空且 f_z=c = 脚注 c「Host targetted by OzDES but
+  no redshift measurement possible」**、Survey=OzDES、ExpTime 空；表 2（49 行）与表 A1 实查 0 命中；Wiseman+2020a
+  （`J/MNRAS/495/4040` tableb4，49 行有宿主谱红移 RET）亦 0 命中。→ **本卡「DES17C3gen 的 z=0.92 出自本文」的建源记述有误**：
+  本文无该源红移，z=0.92 唯一出处是 Ho+2023 表 3（见 papers/ho2023.md）；且 Ho+2023 表 3 该行 Ref.=[7] 指本篇但本篇 72 源样本无本源。
+- **DES-SN5YR 身份链**：官方释出 HEAD 19706 行中位置交叉唯一命中 **SNID=1923231**（RA 52.933647 / Dec −29.010965，距表 1 宿主坐标
+  1.00″；FAKE=0、SNTYPE=0=NO_TYPE、NOBS=60、REDSHIFT_HELIO=−999、MWEBV=0.008736、HOSTGAL_NMATCH=0）；PHOT FIELD=C3 与名段 C3 一致；
+  60 历元 SMP（g15/r16/i16/z13，PTROBS 1016524–1016583）呈快速上升-缓降蓝色暂现形态（g 峰 24.19、z 峰 24.55、g−z≈−0.36）。
+- **测光入库**：`filters.json` des-g/des-r/des-i/des-z 键 2026-12-30 落地（commit 8edd3e0b0）后，本源 DES-SN5YR DES-SMP 全部 60 行已入库
+  （`Fν=0.03631×FLUXCAL μJy`、AB ZP 27.5、`mjd` 直取发布、`time=mjd−T0`、`time_err` 留空〔发布未载曝光口径/曝长〕、`Gext_corr=n`、
+  `upperlimit=n` 含负通量原样保留）；**T0=2017-12-06T01:07:40.800Z 取 PEAKMJD/PHOT g 最大流量历元 MJD 58093.047**（MJD_TRIGGER=58108.184
+  晚于峰 15.14 d 未采用，同 DES16C2ggt 先例；DES17S2fee 族）。`host_galaxy` 以表 1（r 22.79±0.04 AB，无红移）建档，
+  HOSTGAL_NMATCH=0 作为反证写入 host comment/待决。接手 DES17X3cds/DES13X3gmd/DES14C3tnz 者可直接用 china-vo 镜像复核表 1 行，
+  并按同样流程在 DES-SN5YR 释出中按坐标匹配 SNID。
