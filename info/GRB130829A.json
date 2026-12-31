@@ -1,29 +1,66 @@
 {
   "transient_id": "GRB130829A",
-  "alias": [],
+  "alias": [
+    "GRB 130829A",
+    "BAT 568417"
+  ],
   "ra": 182.426,
   "dec": 46.52,
   "T0": "2013-08-29T05:43:33.032660Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 15131（Swift/BAT trigger 568417，'At 05:43:33 UT' 整秒）；亚秒 05:43:33.032660 取自 BAT 官方产品页 https://gcn.gsfc.nasa.gov/notices_s/568417/BA/（BAT Trigger Time 399447824 s [MET] → UTC 2013-08-29T05:43:33.032660 [includes UTCF correction]）与仓内 external/swift_bat 目录 trigger_time=2013-08-29T05:43:33.032660Z（一致，2026-12-31 实取）；GCN Report 478.1 同述 05:43:33 UT；T0 未改",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
+  "tag": [
+    "grb"
+  ],
   "pos_error": 78.0,
-  "pos_ref": "GCN 15131",
+  "pos_ref": "GCN 15131（Swift/BAT trigger 568417 ground-calculated position RA,Dec=182.426,46.520 deg，uncertainty 1.3 arcmin (radius, sys+stat, 90% containment)）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核（fsy@qoder，2026-12-31，PR #2572）。【身份】Swift/BAT 触发 568417：GCN 15131（Grupe+）原文「At 05:43:33 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 130829A (trigger=568417)」；因邻近星系 NGC 4144 曾被归为 transient、未即发通告。受太阳约束未能 slew（GCN 15131：「Swift could not slew to the burst location due to a Sun constraint ... Swift XRT or UVOT cannot observe this region until September 24th, 2013」）；GCN Report 478.1（2014-12-26，Grupe+，实取 https://gcn.gsfc.nasa.gov/reports/report_478_1.pdf）§3：「Due to the sun constraint XRT and UVOT did not observe the field of GRB 130829A」→ 无 XRT/UVOT 数据（库内亦无 X 射线行）。external/fermi_gbm 的 GRB130829672（2013-08-29T16:08:01.073Z）为同日另一事件，不并入、不作别名。【定位】采 GCN 15131 Swift/BAT ground-calculated position：RA,Dec=182.426,46.520 deg（12h09m42.1s +46d31'10.8\"），uncertainty 1.3 arcmin (radius, sys+stat, 90% containment)；pos_error=78.0 arcsec=1.3′；原文声明 90% containment → pos_error_confidence=\"90\"。备查：仓内 external/swift_bat 目录快照 RA_ground=182.426、DEC_ground=46.52183、Image_position_err=1.270632′（76.24″）；BAT 产品页 https://gcn.gsfc.nasa.gov/notices_s/568417/BA/（2026-12-31 实取）Ground Position RA=182.431428880595 Dec=46.5230128926365 ±1.286566′（estimated 90% radius based on SNR）、formal 1σ 0.5396′——按 §4 仓内目录快照优先于可能改版的在线值、GCN 15131 与快照在舍入内一致，维持 GCN/快照坐标与 GCN 的 1.3′（78″）误差；external/mpe_greiner 行 12h09m42s +46°31'（Error 3、Instrument Swift）据其页首注明该列为 gamma/X-ray 探测器位置（即 BAT 位），非独立 XRT 位。无光学/NIR/射电亚角秒对应体位；无 X 射线增强位（XRT 未观测）。【T0】GCN 15131 整秒 05:43:33 UT；亚秒取自 BAT 产品页 https://gcn.gsfc.nasa.gov/notices_s/568417/BA/「BAT Trigger Time: 399447824 [s; MET] ... UTC: 2013-08-29T05:43:33.032660 [includes UTCF correction]」，与仓内 external/swift_bat 目录 trigger_time=2013-08-29T05:43:33.032660Z 一致 → T0=2013-08-29T05:43:33.032660Z（§3.2 亚秒值），T0 未改，无 T0_offset。【分类】tag=grb；T90（15-350 keV）：GCN 15131 与 GCN Report 478.1 42.56±7.08 s（estimated error incl. systematics；掩模光变主峰 T+34→T+77 s）；BAT 产品页 47.5080±8.9697 s（measured 35.952–83.460 s rel TRIGTIME）；仓内 external/swift_bat 目录 51.884±8.180 s——各版本均 >2 s → sub_tag=lgrb（按 GCN 15131 t90，多版本并列备查；GCN 15131 另给 15-150 keV 注量 1.2±0.1×10^-6 erg/cm2、1 s 峰流量 0.6±0.1 ph/cm2/s，90%）。无红移报道（redshift 留 null）；NGC 4144 仅为附近星系（BAT 误差圆在其明亮可见区之外，GCN 15131），无宿主证明，host_galaxy 留 null 不建对象。【alias】GRB 130829A（GCN 15131 原文用名）；BAT 568417（external/swift_bat 目录 name_alt；GCN 15131 原文 trigger=568417）。【测光】库内原 2 行均系 BAT 误差圆覆盖/典型深度上限，按 2026-12-20 维护者裁定（宽视场误差框扫描/覆盖上限与典型深度上限不构成对源位约束，一律不入 lc；见 commit 1f6f7da7/94e83ea0 与 GRB031111/GRB090408 等先例）撤回：(1) GCN 15134（NOT/StanCam，Xu+）：4x300s R 帧 mean time 20:46 UT（15.05 hr after trigger），原文「Our images cover 96% of the BAT error circle」「Our image reaches a depth comparable to the SDSS, roughly R = 22.7」「no new source within the BAT error circle」；原导入行 time=54147.0 s、R=22.7、upperlimit=y、Gext_corr=n、mjd=56533.86527815578 撤回留此备查。(2) GCN 15136（AAO Abastumani AS-32 0.7m，Volnova+）：表列 T_start 2013-08-29 18:55:48 UT、t−t0 mid 0.56442 d、exp 9x120 s、UL 20.6；原文「Our images cover 100% of the BAT error circle」「A photometry of combined image against nearby SDSS stars (R magnitude, transformed by Lupton gri -> R transformation)」——为 BAT 误差圆 combined image 覆盖上限，非源位测光；原文表列 mid 0.56442 d（=48765.9 s）与 T_start+半曝推算 48075 s 不自洽，且未声明星等系统与银消改正；原导入行 time=48075.0 s、R=20.6、upperlimit=y、Gext_corr=n、mjd=56533.795000378006 撤回留此备查。两行亦见 Pozanenko+2017 Table 1 转引（130829A：2013-08-29 18:55:48、13.2 h、120×9、>20.6、GCN #15136）与 Volnova+2021 Table II 转引（130829A 13.2h >20.6(A) 15136），均纯转引。新增 1 行：Anderson+2018（MNRAS 473, 1512，Table 2；arXiv:1709.06232）AMI-LA 15.7 GHz 单历元非探测：2013-08-29 起测，Start MJD 56533.35（2 位小数 ±432 s）、积分 1.0 h、Days post-burst 0.11、Tel=BAT（对 BAT 最佳位置做 PySE forced Gaussian fit）、峰值 0.02±0.02 mJy/beam、Sig=1.5σ_s、RMS=0.11 mJy/beam（表注 i–k：无 * 即非探测；1σ 误差含 PySE 误差与 AMI 5% 定标误差；RMS 为图像中段 1/4 全局 RMS）。官方 4σ_s 上限=4×RMS=0.44 mJy/beam 入库（upperlimit=y；按 Issue #2227/PR #2223 新口径；论文正文/图注「the 4σ upper limits on the non-detections」「The red triangles show the 4σ RMS noise levels」；原始 forced-fit 0.02±0.02 备查）；time=起测 MJD+半积分−T0=11426.97 s、time_err=半积分 1800.0 s、mjd=T0+time=56533.3708333（§3.8 窗口约定）；band=15.7GHz（AMI-LA 中心频率）；Gext_corr=n（射电，原文无银消改正声明）。Concat 行（无单一历元锚点）不入库。版本：Oxford ORA 机构库 publishedVersion PDF 实取通读（页眉 MNRAS 473, 1512–1536 (2018), doi:10.1093/mnras/stx2407；Table 2 属 OUP 在线 Supporting Information 未附于该 PDF）；表值取自 VizieR J/MNRAS/473/1512/table2 机读表（vizier.idia.ac.za 镜像，2026-12-31 实取）与 arXiv:1709.06232 v1 TeX tables_ami_cat_mnras.tex 逐值互证一致；OUP 站点 403 Cloudflare（audit/unverified.tsv 登记 substituted）。【测光检索留证（2026-12-31）】仓内：本仓/worktree 无 gcn/archive 目录，改用 GCN 官网站内检索 https://gcn.nasa.gov/circulars?index&query=130829A 命中 3 篇（15131/15134/15136，逐篇读 circulars/<n>.json；旧镜像 gcn.gsfc.nasa.gov/gcn3/15131、15134、15136 同文对表）；GCN Report 478.1 经 gcn.gsfc.nasa.gov/reports.html 索引取到 report_478_1.pdf 全文（仅 BAT，XRT/UVOT 未观测）；external/rssgrbag 0 条（lightcurve 覆盖至 2012 年）；external/grbsn_webtool 无 GRB130829A；external/swift_bat、swiftgrbba、mpe_greiner 有目录行（身份/T0 互证，无测光），external/fermi_gbm 命中 130829672 为同日另一事件。外部：ADS/SciX API 无 token 实测 HTTP 401（audit/unverified.tsv search-limited 行）；改用 OpenAlex 检索 130829A 命中 6 条=3 篇 GCN+GCN Report 478.1（2014GCNR..478....1G，非研究文章）+Volnova+2021（SciELO 全文实读，Table II 行 130829A 13.2h >20.6(A) 15136，纯转引）+Zhang+2021（MNRAS 503, 3262；arXiv:2010.12749 Table 1 行 130829A T90=42.56、f_p,radio=20±20 μJy、RMS=110 μJy、AMI，转引自 Anderson+2018）；arXiv API 三式（all/abs/ti 130829A、GRB 130829A）0 命中；Crossref 两次 429 限流未取得结果；WebSearch 无新增测光文献；另按仓内文献级卡索引实际打开 Anderson+2018（VoR/ORA+VizieR/arXiv 表）、Pozanenko+2017（astronomer.ru PDF Table 1：转引 GCN 15136，无作者自算增量）、Volnova+2021、Zhang+2021。结论：无光学/NIR 探测或源位测光（BAT 误差圆覆盖/典型深度上限 2 行按 2026-12-20 裁定撤回）；有 AMI-LA 15.7 GHz 源位（BAT 位）4σ 上限 1 行已入库；本 PR lc 2→1 行（撤回 2 行、补 1 行）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "fsy@qoder",
+      "date": "2026-12-31"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Anderson+2018",
+      "url": "https://doi.org/10.1093/mnras/stx2407",
+      "title": "The Arcminute Microkelvin Imager catalogue of gamma-ray burst afterglows at 15.7 GHz",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Volnova+2021",
+      "url": "https://doi.org/10.1590/0001-3765202120200883",
+      "title": "IKI GRB-FuN: observations of GRBs with small-aperture telescopes",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Pozanenko+2017",
+      "url": "https://www.astronomer.ru/data/0241/Abastumani_Gamma-ray.pdf",
+      "title": "Observations of Gamma-Ray Bursts in Abastumani Observatory (Astronomy & Astrophysics (Caucasus) 1, 8)",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Zhang+2021",
+      "url": "https://doi.org/10.1093/mnras/stab465",
+      "title": "How are gamma-ray burst radio afterglows populated?",
+      "source": "fsy@qoder"
+    }
+  ],
   "host_galaxy": null
 }
