@@ -7,7 +7,7 @@
      都是 §3.7 源级处置（迁入/幽灵条目），一路绿到维护者手检才被拦下。
   2. 数据 PR 顺带改配置/工具文件无人拦：#550 顺手在仓库根 `filters.json` 加了 `infra-Kp` 键。
 
-判据（提示词 §3.6 / §7、AGENTS.md 第 5 条）：
+判据（提示词 §3.6 / §7、AGENTS.md §4）：
   * 本 PR 的 `info/<id>.json`、`lc/<id>.csv` 源集合必须 ≤ 1；
   * 改动路径只能是这些数据文件 + `audit/leads/*.md`（§3.11 卡）+ 文档白名单；
   * **维护者**（author_association ∈ OWNER/MEMBER/COLLABORATOR）的 PR 豁免范围检查
