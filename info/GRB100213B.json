@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB100213B",
-  "alias": [],
-  "ra": 124.32,
-  "dec": 43.464,
-  "T0": "2010-02-13T22:58:34Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 100213B",
+    "BAT 412220"
+  ],
+  "ra": 124.283083,
+  "dec": 43.448594,
+  "T0": "2010-02-13T22:58:34.216240Z",
+  "T0_ref": "Swift/BAT 官方 batgrbproduct 通告页 https://gcn.gsfc.nasa.gov/notices_s/412220/BA/ （2027-01-01 实取：BAT Trigger Time 287794719.744 [s; MET]；UTC 2010-02-13T22:58:34.216240 [includes UTCF correction]）；仓内 external/swift_bat 快照 trigger_time=2010-02-13T22:58:34.216240Z 同值；GCN 10412 整秒 22:58:34 UT 一致；原 T0=2010-02-13T22:58:34Z 系整秒截断，按触发仪器官方亚秒值直接改进（δ=+0.216240 s，不写 T0_offset）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +15,55 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 3.5,
-  "pos_ref": "GCN 10423",
-  "redshift_type": null,
-  "redshift_ref": "catalog:swift_bat",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "pos_error": 0.5,
+  "pos_ref": "GCN 10913 MDM 1.3m optical afterglow position（RA 08h17m07.94s, Dec +43d26'54.94\" = 124.283083,+43.448594，~0.5″；原文未标注置信水平）；备查 GCN 10423 Swift-XRT enhanced 124.28226,+43.44773（3.5″/90%）、UKSSDC Swift-XRT positions 终位 124.28269,+43.44833（3.4″/90%；https://www.swift.ac.uk/xrt_positions/00412220/ ，Last updated 2025-07-27，2027-01-01 实取；external/swift_xrt_live 快照同）、GCN 10413 NOT 天体 08:17:07.97,+43:26:54.6（无误差）",
+  "redshift_type": "spec-host",
+  "redshift_ref": "GCN 10422（Cucchiara et al., Gemini-N/GMOS 2×1200 s 光谱：[OII]3727、Hβ、[OIII]5007，z=0.604）；GCN 10913 确认光学余辉 + 宿主星系红移；仓内 external/swift_bat GRBlist_redshift_BAT.txt z=0.604（z_method=he，ref Cucchiara GCN 10422）",
+  "comment": "审核 fsy@qoder 2027-01-01（执行模型 qoder/deepseek-flash，PR #2694）。\n【身份】GRB 100213B = Swift/BAT 触发 412220（GCN 10412；官方 batgrbproduct 通告页 https://gcn.gsfc.nasa.gov/notices_s/412220/BA/ ；仓内 external/swift_bat 快照 name=GRB 100213B、name_alt=[\"BAT 412220\"]；external/swift_grb name_alt=[\"Swift 412220\"]）。同夜 22:27:48 UT 的 GRB 100213A（trigger 412217，GCN 10414）为另一事件，未混入。\n【T0】Swift/BAT 官方 batgrbproduct 通告页（2027-01-01 实取）：BAT Trigger Time 287794719.744 [s; MET]，UTC 2010-02-13T22:58:34.216240 [includes UTCF correction]；仓内 external/swift_bat 快照 trigger_time=2010-02-13T22:58:34.216240Z 同值；GCN 10412 整秒 22:58:34 UT 一致。原 T0=2010-02-13T22:58:34Z（整秒截断）→ 按触发仪器官方亚秒值直接改进为 22:58:34.216240Z，δ=+0.216240 s，不写 T0_offset。全表 mjd 已按新 T0 重算。\n【定位】原 ra=124.32, dec=43.464 实为 GCN 10417 BAT ground 位 124.320,43.464（1.4′/90% sys+stat），与 pos_error=3.5/pos_ref=\"GCN 10423\"（Swift-XRT enhanced 124.28226,+43.44773, 3.5″/90%）错配 → 按 §3.1 优先级①取 GCN 10913 MDM 1.3m 光学余辉天测位 RA 08h17m07.94s, Dec +43d26'54.94\" = 124.283083,+43.448594（positional uncertainty ~0.5″；原文未标注置信水平→pos_error_confidence 留空）。备查：GCN 10413 NOT 找到 R~21.5 天体 08:17:07.97,+43:26:54.6（无误差；GCN 10913 确认为余辉，与本定位差约 1″）；GCN 10423 Swift-XRT enhanced 124.28226,+43.44773（3.5″/90%）；GCN 10416 XRT 精化位 124.28384,+43.44683（4.9″/90%）；GCN 10412 XRT 即时位 124.2858,+43.4473（5.2″/90%）；UKSSDC Swift-XRT positions 页面（https://www.swift.ac.uk/xrt_positions/00412220/ ，Last updated 2025-07-27，2027-01-01 实取）终位 124.28269,+43.44833（3.4″/90%，2 overlaps/815 s，external/swift_xrt_live 快照同），与采用位相距约 1.4″（在 3.4″ 误差圆内）。\n【红移/宿主】GCN 10422（Cucchiara et al.，Gemini-N/GMOS 2×1200 s 光谱）在 R~21.5 天体光谱探测 [OII]3727、Hβ、[OIII]5007，共同红移 z=0.604（当时未定成协）；GCN 10913 由余辉变光 + 位置重合判定 establishes the optical afterglow and host galaxy redshift of GRB 100213B → redshift=0.604、redshift_type=spec-host（宿主星系发射线谱）、redshift_ref 见字段；仓内 external/swift_bat GRBlist_redshift_BAT.txt 同 z=0.604（z_method=he，ref Cucchiara GCN 10422）。host_galaxy：确定宿主星系=与余辉位置重合的发射线天体（宿主中心未分辨，坐标以 GCN 10913 余辉位近似；无宿主测光）。\n【分类】tag=grb；sub_tag=lgrb：GCN 10417 T90(15-350 keV)=48.0±16.0 s；batgrbproduct 通告页 T90=96±32 s；external/swift_bat t90=91.856±20.34476 s（15-350 keV）；external/swiftgrbba t90=48.0 s——各源 T90 数值有差异但均 >2 s，同判 lgrb（数值并列备查）。alias：GRB 100213B（GCN 10412 原文用名）、BAT 412220（external/swift_bat name_alt 官方目录名；GCN 10412 trigger=412220）。\n【lc 行级（10→43 行，active 42 + discard 1）】原 10 行全部按新 T0 对齐；新增 33 行（GCN 10413 NOT 1 行、GCN 10421 UVOT 7 行、GCN 10446 Konkoly 1 行、Roming+2017 HLSP image-event-3db 24 行）。时间语义：GCN 10426/10454/10446 原文起点改按 §3.8 取窗口/coadd 中点并补 time_err；GCN 10419 原值 14114 s 系起始时刻 → 改取原文表列 t_mid=4.44 h=15984 s、time_err=有效曝光 2387 s 之半；GCN 10913 两行 Mid-time(UT) 相对新 T0 换算；原 GCN 10412 white 行（finding chart 3σ ~20.5，寻像图概略深度、非源位测量）按 2026-12-20 宽场/典型深度上限裁定且被同曝光 UVOT 官方表 GCN 10421 取代 → discard=y 保留溯源。X 射线行（2 行 10keV，UKSSDC Swift Burst Analyser）按 §3.3 不审核，仅因 T0 亚秒化按 §3.8 口径①重算 mjd（time 为 BA 相对 BAT 触发的秒数，未动；其余列、行数、行序不变）。\n【GCN 10421 vs Roming+2017 HLSP】GCN 10421 UVOT 初步表 7 行（white/v/b/u/w1/m2/w2，3σ 上限）与 Roming+2017 HLSP image-event-3db 首轨 13 个曝光（T 157.7–5722.4 s）为同批观测的 3σ 合并值与 2σ 逐曝光再处理：white 158–4654(Exp273)=76.07+196.62 s、v 3430–5065(393)=196.61+196.63、m2 3634–5269(393)、w1 3840–5475(393)、u 4044–5679(393)、b 4250–5722(233)=196.63+36.86、w2 4660–4860(197)——窗口/曝光逐一吻合；按 GRB060306（PR #2689）先例择一采纳 GCN 10421 官方 3σ 表 7 行入库（time=窗口中点、time_err=半窗宽，§3.8），HLSP 首轨 13 行不重复入库。HLSP 其余 24 行（首帧 11.34 s V 曝光 + 第 2–8 轨 T+50973–346293 s 曝光，无 GCN 表覆盖）按 §3.3/GRB050318A 先例以 2σ 限值列 MAG_LIM 入库（upperlimit=y；次阈强制测光 MAG±MAG_ERR 与 NSIGMA 写入行 comment）。HLSP time 换算：表列 TRIGTIME=287794714.0 比官方 BAT 触发 MET 287794719.744 少 5.744 s（GCN 10421 全部 7 个滤光片 T_start/T_stop 与用 287794719.744 换算的 HLSP 窗口逐一吻合、直接用 TRIGTIME 则全部偏晚 5.744 s）→ time=TIME−287794719.744（=表列 TIME−TRIGTIME−5.744 s），time_err=EXPOSURE/2；mjd=T0+time 保留 7 位。HLSP noc-db 0 行（noc-db 仅 201 暴不含本源）；grb-cat 1 行（FRST/PEAK 取 5db 5″ 孔径 V 20.08±2.39、NSIGMA=0.41、TSTART 143.6 s，系次阈形式值，不单独入库；5db 同曝光 5″ 孔径 37 行与 3db 同批，按 3″ 主孔径口径不混用）。\n【星等/银消口径】已声明者照录：GCN 10419 原文声明 Vega 系统（2MASS）且未做银消改正；GCN 10421 原文声明 UVOT photometric system（Poole et al. 2008；UVOT 系统为 Vega 基准，Breeveld+2011 arXiv:1102.4717 已实取明示）且未做银消改正（E(B-V)=0.08）；HLSP 逐曝光行照录 UVOT 系统（Vega）且 Roming+2017 全文无银消改正声明（本表 MAG 为原始孔径测光，星表 R2_2E3 等列才是消光改正派生量）→ Gext_corr=n；未声明者留空并在行 comment 说明：GCN 10412、10413、10426、10446、10454、10913（10913 仅称 Landolt 1992 标准星，未明示 AB/Vega）→ mag_system 留空；GCN 10426/10454/10446/10413/10913 全文检索无银消改正声明 → Gext_corr=n。\n【检索留证（2027-01-01）】仓内：本 clone 无 gcn/archive 目录；external/rssgrbag/lightcurve.jsonl 0 命中；external/grbsn_webtool/SourceData 无 GRB100213B；external 快照（swift_bat/swift_grb/swiftgrbba/uvot_grb/mpe_greiner 各 1 条、swift_xrt_live 1 条）仅用于身份/T0/定位互证。GCN 站 https://gcn.nasa.gov/circulars?query=100213B（limit=50）命中 13 篇（10412/10413/10414=GRB100213A 排除/10416/10417/10419/10421/10422/10423/10426/10446/10454/10913），12 篇逐篇取 https://gcn.nasa.gov/circulars/<n>.json 实读；query=412220 命中 4 篇（子集）；query=GRB100213B 0 篇。文献：ADS API 实测 HTTP 401（D:/AIGen/AJDATA/ads.txt token 无效）、SciX API POST 405 WAF 人机验证、CDS/SIMBAD 返回 Page unavailable/超时（均登记 audit/unverified.tsv 通道级 search-limited，不据此断言无文献）；改用 OpenAlex 全文检索 100213B/GRB100213B（13+4 条，去除 GCN 与无关命中）+ arXiv API（all:\"GRB 100213B\"/all:100213B/abs:100213B 均 0 条）+ Crossref（query.title/bibliographic 0 条精确命中）+ Semantic Scholar（429 限流）。实际打开核对研究文献：Tello+2012（A&A 548, L7；arXiv:1210.3699v3 实读，A&A VoR PDF 403；Table 4 样本行 100213B 10412 10422，仅样本名）、Horvath+2023（MNRAS 527, 7191；arXiv:2312.10050 实读；正文列出 GRB100213B z=0.604/d=2244 Mpc 于 0.59–0.62 北天组，仅样本）、Amelino-Camelia+2026（JCAP 2026(02) 035；arXiv:2501.13840v2 实读；样本表 GRB100213B RA124.282 Dec43.448 MJD55240.957 z=0.604 [85,86]，仅样本）、Morgan2014 博士论文（eScholarship PDF 实读，Table 2.6 测试集仅列 100213B 行，无测光）、Redl2011 博士论文（UMD DRUM PDF 实读，样本表/GRB 参数表转引 GCN，无新测光）——均无本库可采纳测光/定位/红移新值。目录核查：Roming+2017 HLSP uvotgrb（MAST：grb-cat 1 行、image-event-3db 37 行、5db 37 行、noc-db 0 行；按上述入库 24 行）；Dainotti+2024 grbLC（GitHub SLAC-Gamma-Rays/grbLC color-evolution 分支 mag_files 无 100213B 文件）；Greiner+2024（arXiv:2410.14441v1 e-print 全文检索无 100213）；Anderson+2018（arXiv:1709.06232 表文件无 100213）；Rhodes+2026 AMI-LA 在线目录 CSV 无 100213；Curtin+2023（arXiv:2208.00803 无 100213）。TNS 不适用（GRB 无 AT 名）。结论：新增 33 行（含 24 行 HLSP 2σ 逐曝光上限、7 行 GCN 10421 UVOT 3σ 上限、1 行 NOT 近似探测、1 行 Konkoly R 上限），另 2 行 X 射线行仅随 T0 重算 mjd；articles[] 登记实际打开的研究文章 4 篇（Roming+2017、Tello+2012、Horvath+2023、Amelino-Camelia+2026；仅样本检索留证型，无入库数值）；学位论文 2 篇不入 articles（非期刊/会议/预印本）而记于本 comment。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
-  "host_galaxy": null
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "fsy@qoder",
+      "date": "2027-01-01"
+    }
+  },
+  "articles": [
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Tello+2012",
+      "url": "https://doi.org/10.1051/0004-6361/201220527",
+      "title": "Searching for Galactic sources in the Swift GRB catalog: Statistical analyses of the angular distributions of FREDs",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Horvath+2023",
+      "url": "https://doi.org/10.1093/mnras/stad3669",
+      "title": "Mapping the Universe with gamma-ray bursts",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Amelino-Camelia+2026",
+      "url": "https://doi.org/10.1088/1475-7516/2026/02/035",
+      "title": "Redshift leverage for the search of GRB neutrinos affected by quantum properties of spacetime",
+      "source": "fsy@qoder"
+    }
+  ],
+  "host_galaxy": {
+    "ra": 124.283083,
+    "dec": 43.448594,
+    "redshift": 0.604,
+    "redshift_type": "spec",
+    "source": "GCN 10422; GCN 10913",
+    "comment": "宿主=与光学余辉位置重合的发射线星系（GCN 10413 R~21.5 天体；GCN 10422 Gemini-N/GMOS 探测 [OII]3727、Hβ、[OIII]5007，z=0.604；GCN 10913 由余辉变光+位置重合判定 establishes the optical afterglow and host galaxy redshift）；宿主中心未分辨，坐标以 GCN 10913 余辉位近似（GCN 10413 天体中心 08:17:07.97,+43:26:54.6 与之差约 1″）；无宿主测光"
+  }
 }
