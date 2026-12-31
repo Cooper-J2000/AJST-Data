@@ -1,29 +1,54 @@
 {
   "transient_id": "GRB231024A",
-  "alias": [],
-  "ra": 13.7804,
-  "dec": -15.2554,
-  "T0": "2023-10-24T13:20:34Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 231024A",
+    "bn231024556"
+  ],
+  "ra": 15.37,
+  "dec": -14.05,
+  "T0": "2023-10-24T13:20:34.420000Z",
+  "T0_ref": "GCN 34876（Fermi GBM Final Localization：「At 13:20:34.42 UT on 24 October 2023, the Fermi Gamma-ray Burst Monitor (GBM) triggered and located GRB 231024A (trigger 719846439/231024556)」）；GCN 34885 同值 13:20:34.42 UT；external/fermi_gbm 快照 FERMIGBRST bn231024556 trigger_time=2023-10-24T13:20:34.421Z（差 1 ms 属舍入）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
-  "redshift": 0.0734,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "redshift": null,
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 45396.0,
+  "pos_ref": "FERMIGBRST bn231024556（external/fermi_gbm 快照）ra=15.37, dec=-14.05, error_radius=12.61 deg=45396″；与 GCN 34876（Fermi GBM Final Localization：RA=15.4, Dec=-14.1，statistical uncertainty 12.6 deg=45360″）一致",
   "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
-  "sub_tag": [],
+  "redshift_ref": null,
+  "comment": "审核 2026-12-31（fsy@qoder，claim PR #2566）。【身份】GRB 231024A＝Fermi/GBM 触发 719846439 / bn231024556：GCN 34876（Fermi GBM Final Localization）原文「At 13:20:34.42 UT on 24 October 2023, the Fermi Gamma-ray Burst Monitor (GBM) triggered and located GRB 231024A (trigger 719846439/231024556)」「RA = 15.4, Dec = -14.1 (J2000 degrees…), with a statistical uncertainty of 12.6 degrees」「The angle from the Fermi LAT boresight is 89.0 degrees」；GCN 34885（Fermi GBM Observation，同触发时刻 13:20:34.42 UT）；external/fermi_gbm 快照 FERMIGBRST 行 bn231024556（name GRB231024556、trigger_time=2023-10-24T13:20:34.421Z、ra=15.37、dec=-14.05、error_radius=12.61 deg、t90=0.048 s（t90_error=2.41648 s）、t50=0.048 s（0.045 s）、t90_start=-0.064 s）一致。Trigger_Instrument 维持 Fermi/GBM。【T0】原 T0=2023-10-24T13:20:34Z（整秒；extra_data 原 t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」系 bot 标注，按 §3.10 改写并留原值于此）。现 T0=2023-10-24T13:20:34.42Z：GCN 34876/34885 触发时刻原文 13:20:34.42 UT，FERMIGBRST trigger_time=2023-10-24T13:20:34.421Z（差 1 ms 属舍入）。δ=T0_new−T0_old=+0.42 s 属亚秒级差异，按 §3.2/§3.8 直接改进 T0，不写 T0_offset（保持 null）。全表 14 行既有行 time 逐行 −0.42 s（保 mjd 不动；mjd 为来源发布的绝对时刻/由原表 MJD 给出），mjd=T0+time 保持自洽（残差 <1e-6 s）；本 PR 新增 2 行按 T0_new 计算。本源 lc 无 band 含 keV 的 X 射线行。【定位与红移改判】原 ra/dec=13.7804, -15.2554（=00:55:07.30 -15:15:19.43）不是 GRB 定位，而是 GCN 34878 光学候选体 GOTO23baj/AT2023vuc（＝SN 2023vuc，TNS 坐标 00:55:07.306 -15:15:19.75）的坐标；GCN 34882（X-shooter 光谱：强 He II 4686（蓝肩疑为 N III/C III）＋Hα/Hβ 叠于蓝连续谱，z=0.056，谱形为具 flash-ionisation 特征的极年轻超新星，原文「Considering the large GRB uncertainty region (12.6 deg radius) and its short duration, GOTO23baj/AT2023vuc is likely unrelated to GRB 231024A」）与 GCN 34885（Fermi GBM 团队「we are currently unable to confirm or deny the association … However, considered the spectroscopic classification of the optical transient as an early supernova we expect it to be unrelated to the gamma-ray trigger. The alignment in time and space is likely coincidental」）判定该光学瞬变很可能是与 GRB 231024A 无关的年轻超新星；TNS（https://www.wis-tns.org/object/2023vuc，2026-12-31 实读）登记 SN 2023vuc：Type SN II、Redshift 0.056、Discovery Date 2023-10-24 22:15:30.816、Discovery Mag 18.36 / Filter L-GOTO、GOTO 发现。按 §3.1 定位优先级（无已证认光学对应体）取触发仪器 GBM 最终定位：ra=15.37, dec=-14.05、pos_error=45396″（error_radius 12.61 deg=45396″，external/fermi_gbm 快照 FERMIGBRST bn231024556），pos_ref 并列 GCN 34876（RA=15.4, Dec=-14.1，statistical uncertainty 12.6 deg=45360″）一致；来源只称 statistical uncertainty、未标注置信水平 → pos_error_confidence 留空（§3.9）。旧 GOTO23baj 坐标 13.7804/-15.2554 留此备查。原 redshift=0.0734（原 redshift_ref=gcn_llm:circulars_meta）实为 GCN 34878 转述 WISExSuperCOSMOS PhotoZ SVM 对该候选体所在星系的 photo-z（原文 z = 0.0734 +/- 0.0354），属该无关超新星而非 GRB 红移 → redshift、redshift_type、redshift_ref 一律置 null（GCN 34882 光谱 z=0.056 亦属该超新星）。host_galaxy 留 null：Trigg+2026 提出 NGC 253（d=3.7 Mpc、关联概率 94%）为可能宿主，属候选宿主且原文自注「While none of the four newly identified events can be unambiguously classified as MGFs」，按 §3.10 候选宿主不建立（是否建立列入 PR 待决事项）。【分类】GCN 34876 原文「likely SHORT GRB」、GCN 34885 T90≈0.05 s、FERMIGBRST t90=0.048 s（50–300 keV，external/fermi_gbm 快照）→ tag=grb、sub_tag=sgrb（按目录 t90 与触发方「likely SHORT GRB」分类判，非自算）。另：Trigg+2026（A&A 710, A139；DOI 10.1051/0004-6361/202558217；arXiv:2510.23367v1）把这批 GBM 短暴重分析列为「overlooked extragalactic magnetar giant flare candidates」之一：GRB 231024A 关联 NGC 253（d=3.7 Mpc、关联概率 94%）、fluence=3.4±0.4e-7 erg/cm2（1 keV–10 MeV）、Eiso=5.5±0.7e44 erg、Ep=500 keV、α=−0.8；Chand+2026（ApJ 1011, 148；DOI 10.3847/1538-4357/ae969d；IOP 开放获取 VoR HTML 已通读）Table 1 采纳其为 MGF 候选（NGC 253、3.7 Mpc、T90=0.094 s、Ep=500 keV、α=−0.8、Eγ,45=0.55），10^2/10^3/10^4 s 窗口 0.1–10 GeV 均无探测（Table 2：TS=0，能量通量 95% CL 上限 54.5/1.29/0.28 ×10^-9 erg/cm2/s，光子通量 <73.1/<1.74/<0.37 ×10^-6 ph/cm2/s；Table 4：LAT 10^3 s 窗口 E_LAT,iso<0.21e46 erg）。按 §3.7 重分类留待维护者裁决：tag 暂维持 ['grb']、未改 sgr（先例 GRB200415A、GRB231115A 同）；是否加 main tag 'sgr' 或增设 mgf 类目列入 PR 待决事项。【其他物理量备查（§3.9，不参与判定）】T90≈0.05 s（GCN 34885）；t90=0.048 s（50–300 keV，FERMIGBRST）；fluence=(2.9±0.4)E-07 erg/cm2（10–1000 keV，T0−0.064~T0+0.064 s，GCN 34885）＝8.16646e-08±1.47096e-08 erg/cm2（10–1000 keV，T90 区间，FERMIGBRST）；64-ms 峰值光子流量=8±1 ph/s/cm2（10–1000 keV，自 T0−0.06 s，GCN 34885）＝8.45989±1.29392（同口径，FERMIGBRST）；Epeak=516±202 keV（CPL，GCN 34885）＝564.54785 keV（CPL，obs，±147.90068，FERMIGBRST），Band 拟合 Epeak=519±203 keV、α=−0.75±0.26、β=−8.82±0.01（GCN 34885）。【lc 处置】lc 现有 14 行（GCN 34881 2 行 + GCN 34928 12 行）逐行核对：数值、误差、波段、星等系统（原文 (AB)/(Vega) 括号标注）、上限语义（FRAM-CTA-N V 18.51 U.L → upperlimit=y、限值 18.51 为正）均与原文一致；但这 14 行全部是 GOTO23baj/AT2023vuc=SN 2023vuc 的测光，非已证认 GRB 余辉测光（见 GCN 34882/34885），按先例 GRB250502B（偶然超新星测光 discard=y 留档不删）全部置 discard=y 并逐行注明（§7 不删除无法复核行）；本 PR 另补 2 行：GCN 34878/34881 GOTO L 18.37±0.07 AB（2023-10-24T22:15:30 UT，time_err=180 s）与 GCN 34910 AKO Ic 18.3±0.16（ObsTime mid 2023-10-29T18:24:01Z，time_err=2880 s），同为该超新星测光，同样 discard=y 留档。全表 16 行 discard=y、无有效 GRB 余辉测光点。GCN 34928 的 T-T0 列为相对 GOTO 探测中值 2023-10-24T23:23:27.50（非 Fermi T0），本库 time 一律按 mjd−T0 换算；GCN 34928 正文首时刻「2023-10-25 17:15:51」与表首行 MJD 60242.886（=21:15:50 UT）差 4 h、末时刻 03:00:12 与表末行 MJD 60249.125（=03:00:00 UT）一致，本表以 MJD 列为准。全表 Gext_corr=n：GCN 34881/34928 原文无银消改正声明（全文核对），GCN 34878/34910 原文明示「not corrected for Galactic extinction」，均为未改正权威值；派生列全部留空。【alias 证据串】「GRB 231024A」（GCN 34876/34878/34881/34882/34885/34910/34928 通告 subject 原文用名）；「bn231024556」（external/fermi_gbm 快照 FERMIGBRST trigger_name，GCN 34876 原文 trigger 719846439/231024556 原文用名对应）。FERMIGBRST name_alt 的 GRB231024556、GRB 231024.556 属 Issue #69「日期+触发序列」伪形，不入 alias（先例 GRB200415A/GRB141118A），仅在此记名。【测光检索（2026-12-31）】仓内 gcn/archive 本 worktree 无该目录（本地不存在），改以 GCN 站为准：https://gcn.nasa.gov/circulars?query=231024A 命中 7 篇（34876/34878/34881/34882/34885/34910/34928，逐篇打开核对；另以 2023vuc / GOTO23baj / SN2023vuc 检索仅命中同批通告、0 新增）；external/ 19 个目录快照逐目录检索「231024」仅 external/fermi_gbm 命中 FERMIGBRST bn231024556（grbsn_webtool 3 处命中系 GRB060729 xrtlc 数值串非本源事件；rssgrbag/uvot_grb/mpe_greiner/konus_wind 等无本源记录）。7 篇中带光学测光者 4 篇：34878/34881（GOTO L 1 行）、34881（LCOGT r'、ZTF g 2 行）、34928（GRANDMA 表 12 行）、34910（AKO Ic 1 行）；其余 3 篇（34876/34882/34885）仅定位/光谱/高能参数。TNS https://www.wis-tns.org/object/2023vuc 已打开（SN 2023vuc、SN II、z=0.056）。ADS/SciX API 无 token：api.adsabs.harvard.edu/v1/search/query 实测 HTTP 401「Missing \"Authorization\" in headers」，api.scixplorer.org/v1/search/query 同 401，scixplorer.org 网页 Human Verification（AWS WAF 405）→ 通道受限（audit/unverified.tsv 登记 search-limited，不据此称「无文献」）；按回退链：OpenAlex fulltext.search「GRB 231024A」命中 2 篇（Trigg+2026、Chand+2026，均已打开）；arXiv API（all:\"231024A\" 0 篇、all:\"2023vuc\" OR all:\"GOTO23baj\" 0 篇；两篇 2026 论文 arXiv 版 2510.23367v1、2608.06527v1 已下载通读）；Crossref（DOI 题录核对：10.1051/0004-6361/202558217=A&A 710, A139 (2026)；10.3847/1538-4357/ae969d=ApJ 1011, 148 (2026-10-30)）；Trigg+2026 VoR aanda.org 被 DataDome 拦（HTTP 403，772 B）、CDS/VizieR/SIMBAD 当日「Page unavailable」，VoR 未通读（audit/unverified.tsv substituted）；Chand+2026 VoR IOP 开放获取 HTML 已通读。结论：本源除无关超新星 SN 2023vuc 的光学测光外，无任何 GRB 余辉光学/射电测光与上限，亦无 X 射线后续（GCN 7 篇中无 Swift/XRT 通告）；补 2 行（GOTO L、AKO Ic，均 discard=y 留档）、修改 14 行（time −0.42 s、discard=y、补 time_err 与注、comment、source），总 16 行。",
+  "sub_tag": [
+    "sgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "trigger",
+    "t0_note": "T0=触发时刻：GCN 34876/34885 原文 13:20:34.42 UT；FERMIGBRST bn231024556 trigger_time=2023-10-24T13:20:34.421Z（差 1 ms 属舍入）。旧值 2023-10-24T13:20:34Z（整秒）与旧 t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」系 bot 标注，2026-12-31 审核改写，原值留 info comment 备查",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "fsy@qoder",
+      "date": "2026-12-31"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Trigg+2026",
+      "url": "https://doi.org/10.1051/0004-6361/202558217",
+      "title": "From rare events to a population: Discovering overlooked extragalactic magnetar giant flare candidates in archival Fermi Gamma-ray Burst Monitor data",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Chand+2026",
+      "url": "https://doi.org/10.3847/1538-4357/ae969d",
+      "title": "A Search for GeV Emission from Magnetar Giant Flare Candidates with Fermi-LAT",
+      "source": "fsy@qoder"
+    }
+  ],
   "host_galaxy": null
 }
