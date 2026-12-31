@@ -3,24 +3,38 @@
   "alias": [],
   "ra": 98.27384583,
   "dec": -22.44453333,
-  "T0": "2025-02-23T15:02:05Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "WXT",
+  "T0": "2025-02-23T15:04:35.749Z",
+  "T0_ref": "GCN 39429（EP 触发通告）原文 \"The transient triggered EP-WXT (ID: 01709131863) at 2025-02-23T15:04:35.749 (UTC)\"，亚秒照录；GCN 39476 亦自引 \"T0 at 2025-02-23T15:04:35.749\" 同值互证。旧值 2025-02-23T15:02:05Z（bot）为 GCN 39448 精化分析事件起点 15:02:05.66 的整秒截断，按 EP 源 T0 锚裁定移回触发时刻。",
+  "T0_offset": -150.089,
+  "T0_offset_ref": "GCN 39448 原文 \"The refined analysis of the WXT data shows that the event started at 2025-02-23T15:02:05.66 (UTC)\"——事件起点，即 GCN 39429 触发（15:04:35.749）前 150.089 s（15:04:35.749 − 15:02:05.66）；非更正触发时刻，标准 T0 保留触发通告值。",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": 2.756,
   "tag": [
     "fxt"
   ],
   "pos_error": 0.5,
-  "pos_ref": "GCN 39436",
-  "redshift_type": "value",
-  "redshift_ref": "GCN 39438",
-  "comment": null,
+  "pos_ref": "GCN 39436 NOT 光学对应体 RA(J2000)=06:33:05.723 DEC(J2000)=-22:26:40.32（=98.27384583, -22.44453333）；位于 EP/FXT 不确定区（GCN 39429，20″）与 Swift/XRT 位（GCN 39437，98.27464/-22.4449，3.8″ 90%）内",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 39438 NOT 光谱（4×900 s grism #4）：DLA ~4550 Å + Fe II/Al II/C II/O I/Si II 窄线定 z=2.756",
+  "comment": "审核 2027-01-01，Rusty-Harpoon@Zcode(A)，PR #2610。身份：EP-WXT 触发 ID 01709131863（GCN 39429 原文 \"The transient triggered EP-WXT (ID: 01709131863) at 2025-02-23T15:04:35.749 (UTC)\"），FXT 自动随访（GCN 39429）；NOT 光学对应体+Swift/XRT 同位+NOT 光谱 z=2.756（GCN 39436/39437/39438）确证余辉。同名异源排查（2027-01-01 四证实算）：同日 Fermi-GBM GRB 250223A（trigger 762021376.807148，16:36:11 UT，RA=340.6 Dec=-40.3，±31.6°，GCN 39430）、GRB 250223B（10:19:23.76 UT，RA=3.54 Dec=+43.49，GCN 39435）、GRB 250223C（16:18:20 UT，RA=262.6 Dec=+41.0，GCN 39459）与本源时差分别 +5495.251 s / -17111.989 s / +4424.251 s、对本源 FXT 位（GCN 39448）角距逐对实算 94.6° / 108.5° / 157.2°（远超 GBM 定位误差），时差+角距两证即否证同名成协，三者为同日他源，不建 alias（同名异源陷阱，参照 EP251221a/EP260924a/EP261122b 先例）；GCN 39537（Fermi-GBM team）原文 \"There was no Fermi-GBM onboard trigger around the EP starting time T0=2025-02-23T15:02:05.66 UTC\"、targeted search 无信号，10–1000 keV sky-averaged 流量上限 3.1e-08 erg/cm2/s（软谱模板 8.192 s）——本源无已接受成协 gamma-ray 触发。GW S250223dk 为致密并合事件，与本源无关（GCN 39443/39485 等）。T0：原值 2025-02-23T15:02:05Z（bot）为 GCN 39448 精化分析事件起点 15:02:05.66 的整秒截断，按 EP 源 T0 锚硬规则（先例 -41/-98/-58/-8/-133）改回触发通告时刻 2025-02-23T15:04:35.749Z（亚秒照录，28 保留行按原文中点重锚、11 弃行保 bot 绝对时刻平移 time、mjd 恰 7 位重算，X 射线 keV 行 0 行）；事件起点落 T0_offset=-150.089 s（offset_ref 引 GCN 39448 精化句）。定位：ra/dec=98.27384583/-22.44453333 不动（GCN 39436 NOT 光学对应体 RA(J2000)=06:33:05.723 DEC(J2000)=-22:26:40.32，属 §3.1 第①类 GCN 通告亚角秒级光学对应体位，在 EP/FXT 20″（GCN 39429）与 Swift/XRT 3.8″ 90%（GCN 39437，98.27464/-22.4449）区内）；GCN 39436 未声明定位误差与置信水平，pos_error=0.5″ 为 bot 导入假定值（无出处），保留备查、pos_error_confidence 留空。备查：WXT 位 98.258/-22.432（±3′ 90%，GCN 39429）、FXT 精化位 98.2748/-22.4443（±10″ 90%，GCN 39448）。红移：z=2.756 光谱（NOT 4×900 s grism #4，DLA ~4550 Å + Fe II/Al II/C II/O I/Si II 窄线，GCN 39438），redshift_type value→spec。Trigger_Instrument：裸 WXT→Einstein Probe/WXT（库内 212 EP 源规范形；GCN 39429 通告原文 Wide-field X-ray Telescope (WXT) 触发实证）。tag=fxt 保留：EP 快 X 射线暂源，无 gamma-ray 成协（GCN 39537 仅上限；Li et al. 2026 arXiv:2611.16421 将其列于 \"only soft X-ray emission without a reported gamma-ray counterpart\" EP FXT 之列）；sub_tag 留空：无目录 t90 或研究文章分类（WXT 'lasted for 140 s' 为精化通告持续时长、非目录 T90，不据此判 lgrb）。alias=[]：无成协 GRB/SN/AT 名（见上同名异源否证）；名称变体 EP250223A（GCN 39537 subject）、EP 250223a（GCN 39438 原文）仅为同 ID 大小写/空格变体，按库内 EP 源惯例不入 alias。lc 对账（42 行，全部逐行回 GCN 原文核对）：bot 39 行中 11 行为同测量重复入库（bot 首遍按曝光起点锚定、次遍按中点，Mephisto u/v/r、50cm i、OASDG、LCO r/g、COLIBRI、GMG、CrAO 及 1 行 GIT 解析异常行），置 discard=y；28 行按原文曝光中点重锚；补录 bot 漏收的 GCN 39449 TRT B/V/R 三行。MASTER-SAAO 18.4 mag C 极限（GCN 39434，指向误差盒中心 06:31:54.68/-22:37:59.1）按 2026-12-20 裁定（宽视场误差盒/指向中心限量不入 lc）不入库，在此留证。检索留证（2027-01-01，全通道）：①仓内 gcn/archive 全文扫描（46,198 篇，串 250223）42 篇命中=本源通告 21 篇（39429/39434/39436/39437/39438/39439/39440/39441/39445/39447/39448/39449/39450/39453/39455/39464/39472/39476/39496/39528/39537）+同日他源通告 21 篇；②SciX 元数据域（abs/title，EP250223a/EP 250223a/EP250223A）21 篇命中=同 21 篇 GCN；③SciX 全文域 23 篇=21 GCN+2 arXiv（2610.30722 Meduri & Desai 2026 样本表含本源行 z=2.756/98.258/-22.432/中微子 E2Φ 90% CL 上限 1.4e-9 GeV cm-2 s-1；2611.16421 Li et al. 2026 仅文字引用），追加变体 EP250223/EP-FXT 250223/WXT01709131863 另得 0/0/1；④SciX 引用链 citations：2025GCN.39429....1L 一条有效 0 结果响应已落盘；2025GCN.39436....1H/2025GCN.39438....1L/2025GCN.39448....1W/2025GCN.39537....1R 及 sanity citations(2017ApJ...848L..12A) 因 SciX WAF 墙未落盘成功响应〔400 语法错误响应不作留证〕，WAF 解除后补跑；⑤arXiv API all:\"EP250223a\"=0；⑥TNS（name=EP250223a/EP 250223a/250223）=0 条；⑦external/rssgrbag、grbsn_webtool 无本源（EP 源不在 GRB 快照范围）。研究文献测光表对账：Meduri & Desai 2026 仅中微子上限（非光学测光，不入 lc）；Li et al. 2026（EP250226a 专文，A&A 在排 aa62637-26corr）无本源数据；无其它已发表测光表，研究文献级补录 0 行。Li et al. 2026 引用 \"EP250223a (H. Sun et al., in preparation)\"——本源专文在审稿链上，发表后应回补。articles 登记 Meduri+2026（2026-12-31 样本论文契约；仅样本行+中微子上限，不提供入库数值）。extra_data 骨架检查：catalog_data/derived 出现 0 次。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
+  },
+  "articles": [
+    {
+      "name": "Meduri+2026",
+      "url": "https://arxiv.org/abs/2610.30722",
+      "title": "Search for high-energy neutrinos from Einstein Probe detected Fast X-ray Transients using 14 years of IceCube muon track data",
+      "bibtex": "@ARTICLE{2026arXiv261030722M,\n  author = {{Meduri}, S. D. and {Desai}, S.},\n  title = {Search for high-energy neutrinos from Einstein Probe detected Fast X-ray Transients using 14 years of IceCube muon track data},\n  journal = {arXiv e-prints},\n  eprint = {2610.30722},\n  year = 2026\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
