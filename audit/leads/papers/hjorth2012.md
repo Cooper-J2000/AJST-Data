@@ -23,7 +23,7 @@ TOUGH I（The Optically Unbiased GRB Host survey）覆盖整个 TOUGH 样本：T
 | GRB050915A | Table 2/3（R 24.56±0.16、Ks 20.69±0.24、z=2.5273 E） | 无 | free | 同上 |
 | GRB051001 | Table 2/3（R 24.36±0.13、Ks 21.13±0.35、z=2.4296 E） | `leads/GRB051001.md`（extracted） | free | 开卡：z 正式引用候选 + 宿主 R/Ks |
 | GRB051117B | Table 2/3（R 21.06±0.02、Ks 17.75±0.05、z=0.481 E） | 无 | reviewed | z 已落库；宿主测光接手时比对 |
-| GRB060306 | Table 2/3（R 24.09±0.08、Ks 19.95±0.17、z 空） | `leads/GRB060306.md`（extracted） | free | 开卡：宿主 R/Ks + z 列为空与库内 1.5597 的出处链待裁决 |
+| GRB060306 | Table 2/3（R 24.09±0.08、Ks 19.95±0.17、z 空；Table 2 XRT 位 02:44:22.88 −02:08:54.7、1.4″） | 无（PR #2689 2027-01-01 fsy@qoder 审毕，源级卡已删） | extracted（PR #2689：IOP VoR HTML+arXiv v2 TeX 逐值核对；host_galaxy 沿用宿主位 02:44:22.930 −02:08:54.55 与 R/Ks（Vega）；z 列空之出处链已裁决=Krühler+2015 z=1.5585/1.5597 确认 z=1.56） | 已消化 |
 | GRB060805A | Table 2/3（双候选 A R 23.48±0.03/Ks 20.69±0.15；B R 25.11±0.14/Ks 21.66±0.38，z 空） | `leads/GRB060805A.md`（extracted） | free | 开卡：双候选测光完整转录 |
 | GRB060923A | Table 2/3（R 26.07±0.24、Ks >21.25，z 空） | 无 | reviewed | 库内 z=2.6(phot)；宿主仅 R 探测，接手时比对 |
 | GRB060923C | Table 2/3（R 25.45±0.18、Ks 21.73±0.34，z 空） | 无 | reviewed | 宿主测光接手时比对 |
@@ -35,7 +35,7 @@ TOUGH I（The Optically Unbiased GRB Host survey）覆盖整个 TOUGH 样本：T
 
 ## 增量门槛判读
 
-- **开源级卡（3）**：GRB051001、GRB060306、GRB060805A——宿主 R/Ks 与 z 列状态为库内检索拿不到的数值/口径（门槛 1），且后两者与库内现红移存在待裁决冲突（门槛 2）；卡内含 TOUGH I Table 3 行原样值。
+- **开源级卡（3；GRB060306 已随 PR #2689 审毕删卡）**：GRB051001、GRB060306、GRB060805A——宿主 R/Ks 与 z 列状态为库内检索拿不到的数值/口径（门槛 1），且后两者与库内现红移存在待裁决冲突（门槛 2）；卡内含 TOUGH I Table 3 行原样值。
 - **不开卡（13）**：两个已消化源（GRB050714B、GRB050819）；GRB070808 本 PR 已审完毕；其余库内源的 z 与库内一致或宿主测光可由接手者按本卡表格逐值比对，不满足增量门槛。
 
 ## 待决
@@ -49,7 +49,7 @@ TOUGH I（The Optically Unbiased GRB Host survey）覆盖整个 TOUGH 样本：T
 | GRB050820A | Table 3 | 无（待各源认领） | reviewed | Table 3 巡天目录行（位置/R/Ks，Vega）；接手者比对各自 host_galaxy 是否已覆盖 |
 | GRB050915A | Table 3 | 无（待各源认领） | free | 同上 |
 | GRB051001 | Table 2/3 | 无（本 PR #2309 即审该源） | reviewed（本 PR） | 已消化：Table 3 宿主位 23:23:48.800/-31:31:23.45、R=24.36±0.13、Ks=21.13±0.35（Vega）经 IOP VoR HTML（2026-12-25 实取）逐格复核，与 host_galaxy 既有原值一致；Table 2 XRT 增强位 23:23:48.72/-31:31:23.4（1.7″）采信入 info 定位（pos_ref/pos_error_confidence=90） |
-| GRB060306 | Table 3 | 无（待各源认领） | free | 同上 |
+| GRB060306 | Table 3 | 无（PR #2689 2027-01-01 审毕） | extracted（PR #2689：Table 3 宿主位/R/Ks 逐值核；已消化，同前节） | 已消化 |
 | GRB060805A | Table 3 | 无（待各源认领） | free | 同上 |
 | GRB060923C | Table 3 | 无（待各源认领） | reviewed | 同上 |
 | GRB050819 | Table 1/2/3 | 无（本 PR #2074 即审该源，2026-12-19 扩充） | reviewed（本 PR） | 已消化：Table 3 宿主位 23:55:01.598/+24:51:38.16、R=24.10±0.09（Vega）逐值复核入 host_galaxy，Table 1 XRT 位 23:55:01.62/+24:51:39.0（1.5″）与 z=2.5043（E，ref 13）核入 info（pos_ref 采 swift_xrt_live 1.7″）；Table 2 行未见特殊口径 |

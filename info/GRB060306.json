@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB060306",
-  "alias": [],
-  "ra": 41.09512,
-  "dec": -2.14861,
-  "T0": "2006-03-06T00:49:10Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 060306",
+    "GRB060306",
+    "BAT 200638",
+    "Swift 200638"
+  ],
+  "ra": 41.09526,
+  "dec": -2.14857,
+  "T0": "2006-03-06T00:49:10.626240Z",
+  "T0_ref": "Swift/BAT 官方目录触发时刻：external/swift_bat summary_general.txt（Trig_ID 200638，Trig_time_UTC=2006-03-06T00:49:10.626240Z，Trig_time_met=163298951.680）与 external/swift_grb 快照（trigger_time 同值）一致；GCN 4848 通告整秒 00:49:10 UT；UKSSDC Burst Analyser/XRT 曲线 T0 注记「Swift MET=163298951.68 s, = 2006 Mar 06 at 00:49:10.626 UT」；Roming+2009 Table 3 TrigUT=2006-03-06-00:49:10.626 与 Konus-Wind 触发 00:49:10.626 互证。旧值 2006-03-06T00:49:10Z（整秒）改为 2006-03-06T00:49:10.626240Z（δ=+0.626240 s，按 §3.2 直接改进 T0，不写 T0_offset）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,16 +17,16 @@
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "GCN 4851",
-  "redshift_type": null,
-  "redshift_ref": "catalog:minaev2020",
-  "comment": "catalog-only: Minaev & Pozanenko 2020 (MNRAS 492, 1919) Type I/II sample",
+  "pos_error": 1.4,
+  "pos_ref": "UKSSDC Swift-XRT enhanced position（https://www.swift.ac.uk/xrt_positions/00200638/，2027-01-01 实取；HEASOFT 6.35.2，16 overlaps、有效曝光 32532 s，UVOT 场天体测量改正）：RA(J2000)=02h44m22.86s=41.09526，Dec(J2000)=-02°08′54.9″=-2.14857，90% 误差半径 1.4″；external/swift_xrt_live 快照同值（41.09526/-2.14857, 1.4″）；Swift 官方目录 swift_grb/uvot_grb 位置 41.095333/-2.148528（1.4″，POS_REF=SGA）与 Hjorth+2012 Table 2 XRT 位一致",
+  "redshift_type": "spec",
+  "redshift_ref": "Krühler+2015（A&A 581, A125，DOI 10.1051/0004-6361/201425561，arXiv:1505.06743）Table newz：GRB 060306 z=1.5585 / 1.5597（Hα 与 [O II] 双峰轮廓，脚注 a 说明给双值），同文 Balmer/禁线/宿主性质表采用 1.5597，§4.3 明确「The detection of multiple emission lines unambiguously confirms z = 1.56 as the correct redshift」；CDS J/A+A/581/A125/list 聚合值 z=1.5590。Minaev & Pozanenko 2020（MNRAS 492, 1919，arXiv:1912.09810）Table A1 060306 行的 z=1.5597 即转引 kru15（Krühler+2015，该表 refs but07,kru15）。备查：Perley+2013 Table 1 z=1.551（§5.5 正文 z=1.55、z_phot=1.52+0.30−0.36）；Tsvetkova+2021/Konus-Wind z=1.551；external/swift_bat 目录 z=1.559（z_method=he，z_ref 含 Krühler+2015 与 *Schulze+2015）",
+  "comment": "2027-01-01 审核（fsy@qoder；PR #2689，claim/data 同 PR）。\n\n[身份核验] Swift/BAT trigger 200638（GCN 4848/4851；external/swift_bat/swift_grb/swiftgrbba/uvot_grb/swift_xrt_live/konus_wind/minaev2020/guidorzi2025/mpe_greiner/wang2022 快照均指向同一天区/触发）；BAT 地面位 41.096,-2.155（±1.0′，GCN 4851）；XRT 初位 02:44:22.7 -02:08:54（5.4″，GCN 4848）、refined 02:44:23.0 -02:08:52.8（3.9″，GCN 4850）、增强位 02:44:22.86 -02:08:54.9（1.4″ 90%，UKSSDC 2025-07-27 更新，HEASOFT 6.35.2，16 overlaps/32532 s）；Hjorth+2012 Table 2 记 XRT 位 02:44:22.88 -02:08:54.7（1.4″）；Perley+2013 Table 1 记 XRT/对应体位 02:44:22.910 -02:08:54.00（ePos=1.3″，Tel=XRT）。无亚角秒级（<1″）光学/NIR/射电余辉天体测量（GCN 4854/4857/4861/5079 的源经 Perley+2013 §5.5 判为 foreground/非余辉；宿主体另见 host_galaxy），按 §3.1 优先级②采 UKSSDC 增强 XRT 位：ra=41.09526, dec=-2.14857, pos_error=1.4″（90%，UKSSDC 页面明示 90% Error radius；pos_error_confidence=90）。旧值 ra=41.09512/dec=-2.14861（pos_error 空、pos_ref 误标 GCN 4851——GCN 4851 实为 BAT 精化分析 ±1.0′）源自 external/konus_wind、minaev2020、guidorzi2025 等参数目录的转引值（与 Krühler+2015 CDS Simbad 位、Roming+2009 表3 位 41.0951/-2.1486 同量级），非优先来源，按 §3.1 更新；旧值、新值、出处、误差口径均记于此。\n[别名] GRB 060306 / GRB060306：GCN 4848/4849/4850/4851/4852/4854/4857/4861/5079 原文用名（标题写法含 GRB 060306 与 GRB060306）；BAT 200638：external/swift_bat name_alt 及 GCN 4848 trigger=200638；Swift 200638：external/swift_grb name_alt 及 UKSSDC trigger 200638。\n\n[T0] 旧 T0=2006-03-06T00:49:10Z（GCN 4848 整秒）→ 2006-03-06T00:49:10.626240Z（external/swift_bat summary_general 触发 200638 UTC .626240；external/swift_grb 同；UKSSDC XRT 曲线头注 T0=00:49:10.626 UT、MET 163298951.68；Roming+2009 表3 TrigUT 00:49:10.626；Konus-Wind 00:49:10.626）。δ=+0.626240 s，不写 T0_offset（无 >1 s 真实爆发偏移）。全表 269 行均满足 mjd=T0_new+time（7 位小数）：XRT 92 行与 GCN 相对触发时长行保 time、只重算 mjd（§3.8 路线①；XRT 时间轴 UKSSDC 已按 T0=00:49:10.626 定义，qdp 表头实证）；绝对 UT 的行按 UT 相对 T0_new 重算 time；Roming+2009 表3 行按 time=Time_MET−官方 BAT 触发 MET 163298951.680（表列 TrigT=163298950.6 系漏计闰秒/偏移的零点，与官方 MET 差 1.080 s；与 GCN 4852 White T-range 513–562 s ↔ 表3 Tstart 512.52/Tstop 562.32 s 互证）。\n\n[红移出处链裁决] 旧 redshift=1.5597、redshift_type=null、redshift_ref=catalog:minaev2020。沿 Minaev+2020 Table A1（060306* 行，z=1.5597，refs but07,kru15）追至 Kru15=Krühler+2015：Table newz 给 1.5585 / 1.5597（双峰 [O II]、Hα），同文其它表取 1.5597，§4.3 明确多条发射线确认 z=1.56；CDS list 给聚合 1.5590（host_galaxy 采用）。冲突源：Salvaterra+2012（ApJ 749, 68；arXiv:1112.1700）Table 1 脚注 (a) 报 GRB 060306 NIR 谱单条 [O II] 双线 z=3.5；Jakobsson+2012（TOUGH III，ApJ 752, 62；arXiv:1205.3490）§3.7+Table 1：600z 谱无发射线/连续谱，300V 连续谱 4300–6800 Å → 0.8≲z≲2.5，且「we do not detect any flux break corresponding to Lyα at z = 3.5」，摘要列 060306 为三项被推翻文献红移之一，暂提 z=2.35([O III]) 或 z=1.55(Hα)；Krühler+2012（TOUGH V，ApJ 758, 46；arXiv:1205.4036）§3.3.2+Table 1：X-shooter 数据太浅无法确认/否决该线，z≲2.5 更低解更合理（2.35 或 1.55），Table 1 红移列 \nodata；Perley+2013（ApJ 778, 128；arXiv:1301.5903）§5.5：重新分析指出 z=3.5 系双组分速度偏移造成的假双线、线太窄不可能是 [O II]，最可能 Hα z=1.55 或 [O III] z=2.35，z_phot=1.52(+0.30/−0.36)，并在 z=1.55 预期位置探到弱 [O II] 发射特征，判 z=1.55 reasonably secure，Table 1 记 z=1.551。裁决：1.5597 有 Krühler+2015 一手 VoR 证据，保留 redshift=1.5597（双组分 1.5585/1.5597，CDS 聚合 1.5590；host_galaxy 仍 1.5590），redshift_type 改 spec，redshift_ref 改一级出处 Krühler+2015 并保留 minaev2020 转引链；Salvaterra+2012 z=3.5 已由 TOUGH III/V+Perley+2013 否证，不采用。\n\n[分类] sub_tag=lgrb：GCN 4851 T90=61±2 s（15–350 keV）、external/swift_bat t90=60.94±3.36 s（15–350 keV）、external/uvot_grb/swiftgrbba t90=61.2 s；params.t90_rest=23.8 s（Minaev+2020）；无 XRR/EE 证据。tag=grb。\n\n[测光逐块复核] (1) UKSSDC BA 10keV 92 行：X 射线行不审核、不增删/不去重，仅随 T0 重算 mjd（值/行序/time 不变）。(2) GCN 4852 UVOT 7 滤光片 3σ 上限（V 20.1@79–34440 s/Exp 2918 s；B 20.7@460–29558/2708；U 20.1@405–28651/2701；UW1 20.6@351–36040/2173；UM2 20.9@297–12199/2800；UW2 21.0@569–7040/2040；White 19.3@513–562/50）：原库 4 行 time=82 s 错值（GCN 4852 表无 82 s）→ 按 §3.8 窗口/多轨共加取中点与半窗宽（V 17259.5±17180.5、B 15009±14549、U 14528±14123、UW1 18195.5±17844.5、UM2 6248±5951、UW2 3804.5±3235.5、White 537.5±24.5 s），补漏 UW1/UM2/UW2 3 行；E(B−V)=0.036 未改正→Gext_corr=n；GCN 未声明星等系统（保留空）。(3) GCN 4848 UVOT V 寻星图 200 s 自 +93 s 起，原 time=93（起点）→ 中点 193、time_err=100 s；原文明确未做 ~0.1 mag 消光改正→Gext_corr=n。(4) GCN 4849 PROMPT：i'>17.4 @7.5 min=450 s、r'>16.8 @9.3 min=558 s（3σ，USNO-B1.0/NOMAD 5 星 Smith+2002 定标），相对时长精度 0.1 min=6 s→time_err=3 s；原 upperlimit=y 与该文「No new source is found ... to i'>17.4 ... r'>16.8」相符保留；无银消改正声明→n；未声明系统留空。(5) GCN 4854 MAGNUM：Mar 6.235 UTC=05:38:24 UT（相对 T0_new 17353.37376 s；UT 精度 ±43.2 s→time_err=43.2）R~20.7 为 XRT 误差圈内 DSS 红片源，Perley+2013 §5.5 判 likely foreground galaxy→discard=y；R~22 近似限值（原文 \"No other sources ... to R ~ 22 mag\"，未声明 σ）保留为上限（flux_density=22.0，comment 注明近似）；原 time=17354 系旧整秒历元起点，已换算/更正。(6) GCN 4857（SOAR Ks：3σ 18.2、DSS 源 17.3±0.2）与 GCN 4861（APO NIC-FPS Ks：5σ 深度 20.4@1.0″、源 18.3±0.1@1.0″）被同一团队后续 GCN 5079（Lamb et al. 2006，\"Further Analysis of SOAR and APO NIR Observations\"）对同两幅图像的修订取代（§3.4 版本裁决）：GCN 5079 给 ARC 图像 Ks=19.5(3σ,1.6″)、源 Ks=17.78±0.13(1.6″)；SOAR 图像 Ks=18.4(3σ,1.6″)、源 Ks=17.53±0.20(1.6″)；PSF 匹配图像相减在爆发后 1.6 h 未探到余辉 Ks>18.4(3σ)（另 β_OX<-0.48(3σ)@SOAR 限、<-0.36(3σ)@ARC 限）。旧 4 行置 discard=y 留溯源、新增 GCN 5079 5 行（ARC/SOAR 两条图像极限、1 条 1.6 h 相减余辉上限为活跃；两条源测光 17.78±0.13、17.53±0.20 因 Perley+2013 §5.5 判 likely foreground/非余辉置 discard=y）；ARC 起点 20060306.10 UT=02:24:00 UT、3×300 s→中点 6139.37376 s、time_err=450 s（起点精度 0.01 d≈±432 s 记 comment）；SOAR 起点 2006-03-07 00:31:56 UT（GCN 4857 原文；未给曝光→time=起点 85365.37376 s、time_err 空）；1.6 h=5760 s、time_err=180 s（0.1 h 精度）。(7) Roming+2009（ApJ 690, 163；VizieR J/ApJ/690/163/table3 recno 28996–29151）新增 156 行：全部 SNR<3（max 2.7）→ 按论文「Upper limits were reported for sources <3」取 3σ magLim（sigma=3.0）为上限；原测量 mag±e_mag 有有限值 73 行写 comment 备查、mag 空 83 行注明；质量旗标 Set=T 1 行（recno 28996）、Asp=T 2 行、Qlt=T 3 行随行注明并保留；time=Time_MET−163298951.680、time_err=Telp/2；band 映射 V/B/U/UVW1/UVM2/UW2/WHITE→uvot-*；UVOT 星等系统按 Poole+2008/Roming+2009 惯例推定 Vega；表3未做银消改正→Gext_corr=n。同批 156 帧在 Roming+2017 HLSP image-event-3db（MAST 官方文件 MD5 582fa85394a5e98e39d86c13a387d286，Swift 官方镜像同值，逐帧 TSTART/TIME/MAG 与表3一一对应）为 2σ 阈值再处理（MAG_LIM_SIG=2；NSIGMA≥2 仅 5 行、MAG=99 哨兵 82 行），按 GRB060202 先例择一采纳 Roming+2009 3σ 正式表口径，不重复入库；Roming+2017 grb-cat 行 Z=-1（无红移）、POS_ERR=1.4/SGA、TRIGTIME=163298950.0（naive）、TRIG_UT=2006-065-00:49:10；noc-db 0 行；image-event-5db（MD5 5f66e8c7f851cdfe2af5a939f53824a3）同批 156 帧 5″ 孔径 2σ 再处理（NSIGMA≥2 6 行）亦不另录。(8) 文献其他检查：Perley+2013 §5.5 用 GCN 4861 同一 NIC-FPS 图像在最新 XRT 位得 K>18.2（2MASS 定标）——备查写于相关行 comment，不另立行（时间锚来自 GCN 4861）；Perley & Perley 2013（ApJ 778, 172；arXiv:1305.2941）Table 2/3/4：2012-06-23 VLA B 构型 5.23 GHz 48 min（RMS 5.9 μJy/beam）宿主观测，点源 F=13.8±6.1 μJy（conf 0.84；2σ 限 26.0 μJy）、积分 F=14.0±8.6 μJy（conf 0.79；2σ 限 31.2 μJy）、Radio SFR<790、点源 <560 M⊙/yr——仅日期无 UT、系宿主星系而非余辉→不入 lc，记此备查；Perley & Perley 2015（ApJ 801, 102；arXiv:1407.4456）Table 1/2：2012-11-30 VLA 3 GHz 3.9 μJy/beam，F=0.97±4.03 μJy（Fmax 8.56 μJy，sig 0.266），限制 SFR<260 M⊙/yr，原文未给权威流量上限→不入 lc，记此备查；Covino+2013（MNRAS 432, 1231；arXiv:1303.4743）§GRB 060306：无余辉探测，A_V 下限 MW>2.8/LMC>2.7/SMC>3.0、β_o=0.86，引 GCN 4852/4857/4861/5079，无新测光；Schulze+2015 Table 2 宿主 z=1.559、R=24.21±0.08、β_UV=−1.54、M1600=−19.86；Palmerio+2019 宿主 z=1.5597、log M*=10.4、SFR=12.4、8.91 等及宿主测光——均宿主属性非余辉测光，不入 lc；Krühler+2012 Table 1 宿主 R=24.1、A_V<0.5、无发射线/无红移。host_galaxy 复核：字段保留；Hjorth+2012 Table 3 宿主 02:44:22.930 −02:08:54.55、R=24.09±0.08、Ks=19.95±0.17（Vega）与 Perley+2013 Table 3 九行（u 25.76±0.20/B 25.38±0.10/g 25.18±0.18/R 24.49±0.20/I 23.41±0.09/z 23.74±0.17/K 20.12±0.10/3.6 18.36±0.07/4.5 17.87±0.07）及 Krühler+2015 CDS z=1.5590 逐值一致；Perley+2013 Table 1 宿主位 RAH/DEH=02:44:22.89 −02:08:54.74（Rad=1.2″、Prob=0.037）备查。\n\n[测光检索留证 2027-01-01] 仓内：gcn/archive 目录本 worktree 不存在；external/rssgrbag/lightcurve.jsonl 0 条；external/grbsn_webtool 63 个 SourceData 条目/文件中 0 命中；external 快照命中：swift_bat 35 文件（其中 summary_general/summary_burst_durations/GRBlist_redshift_BAT 及 1s/20ms/T100 谱表等，身份/T0/红移/T90 互证非光变）、konus_wind 4 文件（表1/2/4 z=1.551 与谱参数）、guidorzi2025 3 文件（variability 0.597±0.02）、minaev2020 2 文件（z=1.5597/T90_rest 23.8/分类 II）、mpe_greiner 2 文件（z=1.559）、wang2022 1 文件（z=3.5 系 Salvaterra 样本转引）、uvot_grb/swift_grb/swiftgrbba/swift_xrt_live 各 1 行（身份/位置/T0/UVOT 上限值互证）。GCN 站：gcn.nasa.gov 全量归档 archive.json.tar.gz（46,513 篇，2027-01-01 实取）全文命中 9 篇（4848、4849、4850、4851、4852、4854、4857、4861、5079），逐篇经 circulars/<n>.json 与归档原文读取；含测光 7 篇全核，4850/4851 供位置/T90。文献库通道：ADS API 无有效 token（HTTP 401，search-limited）；OpenAlex 检索 \"GRB 060306\" 91 条/\"GRB060306\" 15 条（相关文均检出）、Semantic Scholar 第 2 次查询 429；arXiv API 元数据检索 0 条有效（改用 OpenAlex/引文链锁定 1205.3162、1205.3490、1205.4036、1505.06743、1301.5903、1112.1700、0809.4193、1701.03713、1303.4743、1503.04246、1901.02457、1305.2941、1407.4456，PDF/e-print TeX 全读）；Crossref 13 篇 DOI 题录核对；CDS 主站/TAP 本机返回 Page unavailable/SSL 失败，改用 china-vo 镜像（J/ApJ/690/163/table3 060306=156 行；J/ApJ/778/128/grb 1 行+table3 9 行；J/A+A/581/A125/list 1 行；J/A+A/691/A158 tablea2/tableb1/allgrbs 0 行）；IOP VoR HTML 实取通读 Hjorth+2012、Jakobsson+2012、Perley+2013（其余 IOP/OUP/A&A 页 429/403/DataDome，以 arXiv+机读表替代并登记 audit/unverified.tsv）；MAST HLSP uvotgrb 4 文件（grb-cat MD5 b9957874d950a984e4a10ae9ef057e92，noc-db MD5 484c9d35b83165eccd8240c32592e065，3db MD5 582fa85394a5e98e39d86c13a387d286，5db MD5 5f66e8c7f851cdfe2af5a939f53824a3；noc-db 0 行、grb-cat Z=-1、3db 156 行同表3曝光）；Swift 官方 grb_table lookup 060306（Time 00:49:11/trigger 200638/XRT 1.4″/UVOT 上限 7 行与 GCN 4852 一致）；Dainotti+2024 grbLC GitHub（color-evolution 分支树 1192 项，无 060306 文件）；Rhodes+2026 AMI-LA 在线目录 CSV 60 KB 0 行；Anderson+2018（arXiv:1709.06232，137 暴 2012–2016）0 命中；Curtin+2023（arXiv:2208.00803）0 命中；Greiner+2024 CDS 三表 0 行；Salvaterra+2012/Perley & Perley 2013/2015 已核。结论：lc 105→269 行（新增 164 行：GCN4852 补 3 + GCN5079 5 + Roming+2009 表3 156；改写既有非 X 射线 13 行的时间/注释/弃点；X 射线 92 行仅重算 mjd；discard=y 7 行：GCN4854 前景源 1、GCN4861 被取代 2、GCN4857 被取代 2、GCN5079 前景源 2）；活跃非 X 射线行全部为上限行（该暴无余辉探测，符合暗暴性质）；零测光问题不存在。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "eiso": {
@@ -71,7 +76,12 @@
         "v": 0.597
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "fsy@qoder",
+      "date": "2027-01-01"
+    }
   },
   "articles": [
     {
@@ -94,6 +104,84 @@
       "source": "bot",
       "title": "New results on the gamma-ray burst variability-luminosity relation",
       "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
+    },
+    {
+      "name": "Hjorth+2012",
+      "url": "https://doi.org/10.1088/0004-637X/756/2/187",
+      "title": "The Optically Unbiased Gamma-Ray Burst Host (TOUGH) Survey. I. Survey Design and Catalogs",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Jakobsson+2012",
+      "url": "https://doi.org/10.1088/0004-637X/752/1/62",
+      "title": "The Optically Unbiased GRB Host (TOUGH) Survey. III. Redshift Distribution",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Krühler+2012",
+      "url": "https://doi.org/10.1088/0004-637X/758/1/46",
+      "title": "The Optically Unbiased GRB Host (TOUGH) Survey. V. VLT/X-Shooter Emission-line Redshifts for Swift GRBs at z~2",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Krühler+2015",
+      "url": "https://doi.org/10.1051/0004-6361/201425561",
+      "title": "GRB hosts through cosmic time",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Perley+2013",
+      "url": "https://doi.org/10.1088/0004-637X/778/2/128",
+      "title": "A Population of Massive, Luminous Galaxies Hosting Heavily Dust-obscured Gamma-Ray Bursts: Implications for the Use of GRBs as Tracers of Cosmic Star Formation",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Salvaterra+2012",
+      "url": "https://doi.org/10.1088/0004-637X/749/1/68",
+      "title": "A Complete Sample of Bright Swift Long Gamma-Ray Bursts. I. Sample Presentation, Luminosity Function and Evolution",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Roming+2009",
+      "url": "https://doi.org/10.1088/0004-637X/690/1/163",
+      "title": "The First Swift Ultraviolet/Optical Telescope GRB Afterglow Catalog",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Covino+2013",
+      "url": "https://doi.org/10.1093/mnras/stt540",
+      "title": "Dust extinctions for an unbiased sample of gamma-ray burst afterglows",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Schulze+2015",
+      "url": "https://doi.org/10.1088/0004-637X/808/1/73",
+      "title": "The Optically Unbiased GRB Host (TOUGH) Survey. VII. The Host Galaxy Luminosity Function: Probing the Relationship between GRBs and Star Formation to Redshift ~6",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Palmerio+2019",
+      "url": "https://doi.org/10.1051/0004-6361/201834179",
+      "title": "Are long gamma-ray bursts biased tracers of star formation? Clues from the host galaxies of the Swift/BAT6 complete sample of bright LGRBs",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Perley+2013b",
+      "url": "https://doi.org/10.1088/0004-637X/778/2/172",
+      "title": "Radio Constraints on Heavily Obscured Star Formation within Dark Gamma-Ray Burst Host Galaxies",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Perley+2015",
+      "url": "https://doi.org/10.1088/0004-637X/801/2/102",
+      "title": "Connecting GRBs and ULIRGs: A Sensitive, Unbiased Survey for Radio Emission from Gamma-Ray Burst Host Galaxies at 0 < z < 2.5",
+      "source": "fsy@qoder"
     }
   ],
   "host_galaxy": {
