@@ -19,11 +19,11 @@ VoR 可读：ApJ 1009:171（2026 October 1）Publisher's version PDF 经 LJMU �
 
 | 源 | 表号 | 源级卡 | 增量判读 |
 |---|---|---|---|
-| AT2023fhn | 表3（Sector 72 两上限）、表4（前驱光度限） | 本 PR 审核源 | 过门槛（本次已入库表3 两行：200 s cadence 17.57、2 h binned 19.56 T_AB） |
-| AT2022abfc | 表3（Sector 98 两上限）、附录 A | 无（已 reviewed，2026-12-25，lc 已含 Jayaraman+2026 行） | 已处理，不再开卡 |
-| AT2023hkw | 表3（Sector 75 两上限） | `audit/leads/AT2023hkw.md` | 过门槛（TESS 两上限＋新正式文献引用） |
-| AT2023vth | 表3（Sector 80 两上限） | `audit/leads/AT2023vth.md` | 过门槛（TESS 两上限＋新正式文献引用） |
-| AT2018lug | 表3（Sector 42–43、70–71 共 4 行上限） | `audit/leads/AT2018lug.md` | 过门槛（TESS 4 行上限＋新正式文献引用） |
+| AT2023fhn | 表3（Sector 72，1 行 2 个上限值）、表4（前驱光度限） | 本 PR 审核源 | 过门槛（本次已入库该行两个上限值，按 200 s cadence / 2 h binned 各立 1 行：17.57、19.56 T_AB） |
+| AT2022abfc | 表3（Sector 98，1 行 2 个上限值）、附录 A | 无（已 reviewed，2026-12-25，lc 已含 Jayaraman+2026 行） | 已处理，不再开卡 |
+| AT2023hkw | 表3（Sector 75，1 行 2 个上限值） | `audit/leads/AT2023hkw.md` | 过门槛（TESS 1 行 2 个上限值＋新正式文献引用） |
+| AT2023vth | 表3（Sector 80，1 行 2 个上限值） | `audit/leads/AT2023vth.md` | 过门槛（TESS 1 行 2 个上限值＋新正式文献引用） |
+| AT2018lug | 表3（Sector 42–43、70–71，共 2 行；每行 2 个上限值，共 4 个上限值） | `audit/leads/AT2018lug.md` | 过门槛（TESS 2 行 4 个上限值＋新正式文献引用） |
 | AT2020mrf、AT2020xnd、AT2022tsd、AT2024wpp、CSS161010、AT2018cow | 表1、表3（及表4 前驱光度限） | 无（均已 reviewed） | 仅 TESS/ZTF 上限与汇总；AT2020mrf 审核已含 Jayaraman+2026 行；其余已 reviewed 未再建卡 |
 | AT2024qfm、AT2024aehp | 表1、表3（AT2024qfm）、表4（AT2024aehp） | 库外 → new-source Issue（已开） | 过门槛但库外，不建卡 |
 

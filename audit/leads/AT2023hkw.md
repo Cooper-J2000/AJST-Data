@@ -2,7 +2,7 @@
 
 - source_id: AT2023hkw
 - status: extracted
-- paper: Sevilla+2026, ApJ 1007, 38（DOI 10.3847/1538-4357/ae83b2；arXiv:2601.18926）表4（印刷 6 行，AT2023hkw 块；表9 光学在该文线上机读表，未取）；Jayaraman+2026, ApJ 1009, 171（DOI 10.3847/1538-4357/ae9b05；arXiv:2606.17129）表3（Sector 75 两上限）
+- paper: Sevilla+2026, ApJ 1007, 38（DOI 10.3847/1538-4357/ae83b2；arXiv:2601.18926）表4（印刷 6 行，AT2023hkw 块；表9 光学在该文线上机读表，未取）；Jayaraman+2026, ApJ 1009, 171（DOI 10.3847/1538-4357/ae9b05；arXiv:2606.17129）表3（Sector 75，1 行，含 200 s cadence 与 2 h binned 两个上限值）
 - pr: #2571
 - helper: fsy@qoder
 - date: 2026-12-31
@@ -20,7 +20,7 @@
 
 ## 已核对 / 未核对
 
-- 已核对：Sevilla+2026 VoR 表4 印刷 AT2023hkw 块 6 行逐行对照；Jayaraman+2026 VoR 表3 AT2023hkw 行（2 行上限）对照。
+- 已核对：Sevilla+2026 VoR 表4 印刷 AT2023hkw 块 6 行逐行对照；Jayaraman+2026 VoR 表3 AT2023hkw 1 行（含 200 s cadence 与 2 h binned 两个上限值）对照。
 - 未核对：未去重（与库内 GCN/其他文献）、未换算到库内 T0、未判断星等/消光口径、未读取 Sevilla+2026 线上机读表（表9 光学与表4 其余源）、未查其他文献。
 
 ## 原始行（原样）

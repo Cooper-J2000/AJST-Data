@@ -2,7 +2,7 @@
 
 - source_id: AT2018lug
 - status: extracted
-- paper: Jayaraman+2026, ApJ 1009, 171（DOI 10.3847/1538-4357/ae9b05；arXiv:2606.17129）表3（Sector 42–43 与 70–71，共 4 行 TESS 上限）
+- paper: Jayaraman+2026, ApJ 1009, 171（DOI 10.3847/1538-4357/ae9b05；arXiv:2606.17129）表3（Sector 42–43 与 70–71，共 2 行；每行含 200 s cadence 与 2 h binned 两个上限值，共 4 个上限值）
 - pr: #2571
 - helper: fsy@qoder
 - date: 2026-12-31
@@ -19,7 +19,7 @@ VoR（ApJ 1009:171 Publisher's version PDF，LJMU 机构库副本 researchonline
 
 ## 已核对 / 未核对
 
-- 已核对：Jayaraman+2026 VoR 表3 AT2018lug 两行（4 个上限值）逐值对照。
+- 已核对：Jayaraman+2026 VoR 表3 AT2018lug 2 行（每行 2 个上限值：200 s cadence T_AB 与 2 h binned T_AB，共 4 个上限值）逐值对照。
 - 未核对：未去重、未换算到库内 T0、未查其他文献（Sevilla+2026 表1 仅作汇总提及 AT2018lug，无该源新测光表）。
 
 ## 原始行（原样）

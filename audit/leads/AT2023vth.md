@@ -2,7 +2,7 @@
 
 - source_id: AT2023vth
 - status: extracted
-- paper: Jayaraman+2026, ApJ 1009, 171（DOI 10.3847/1538-4357/ae9b05；arXiv:2606.17129）表3（Sector 80 两上限）；Sevilla+2026, ApJ 1007, 38（DOI 10.3847/1538-4357/ae83b2；arXiv:2601.18926）表1（汇总）及表4/表9（AT2023vth 行仅在线上机读表，未取）
+- paper: Jayaraman+2026, ApJ 1009, 171（DOI 10.3847/1538-4357/ae9b05；arXiv:2606.17129）表3（Sector 80，1 行，含 200 s cadence 与 2 h binned 两个上限值）；Sevilla+2026, ApJ 1007, 38（DOI 10.3847/1538-4357/ae83b2；arXiv:2601.18926）表1（汇总）及表4/表9（AT2023vth 行仅在线上机读表，未取）
 - pr: #2571
 - helper: fsy@qoder
 - date: 2026-12-31
@@ -20,7 +20,7 @@
 
 ## 已核对 / 未核对
 
-- 已核对：Jayaraman+2026 VoR 表3 AT2023vth 行（2 行上限）逐值对照；Sevilla+2026 VoR 表1 AT2023vth 汇总行（z、坐标、offset、t0）对照。
+- 已核对：Jayaraman+2026 VoR 表3 AT2023vth 1 行（含 200 s cadence 与 2 h binned 两个上限值）逐值对照；Sevilla+2026 VoR 表1 AT2023vth 汇总行（z、坐标、offset、t0）对照。
 - 未核对：未取 Sevilla+2026 线上机读表（表9 光学、表4 射电/毫米 AT2023vth 行未提取）；未去重、未换算到库内 T0、未查其他文献。
 
 ## 原始行（原样）
