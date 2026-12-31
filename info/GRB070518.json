@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB070518",
-  "alias": [],
-  "ra": 254.19891357421875,
-  "dec": 55.29483413696289,
-  "T0": "2007-05-18T14:26:21Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 070518",
+    "BAT 279592",
+    "Swift 279592"
+  ],
+  "ra": 254.198958,
+  "dec": 55.294834,
+  "T0": "2007-05-18T14:26:21.204860Z",
+  "T0_ref": "Swift/BAT 官方目录（external/swift_bat summary_general.txt：trigger 279592，Trig_time_met=201191183.168 s，Trig_time_UTC=2007-05-18T14:26:21.204860Z；external/swift_grb 同 UTC；GCN 6415 整秒 14:26:21 UT、GCN 6417 trigger #279592 一致；Roming+2009 表3 TrigUT=2007-05-18-14:26:21.204 互证）。旧库整秒值 2007-05-18T14:26:21Z 备查；δ=+0.204860 s，按 §3.2 直接改进 T0、不写 T0_offset。",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +16,24 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 0.5,
-  "pos_ref": "SGA (UVOTGRB)",
+  "pos_error": 0.3,
+  "pos_ref": "Roming+2009（ApJ 690,163）表3 / VizieR J/ApJ/690/163/table3 与 Swift 官方 UVOT 目录 UvotGrbCatalogTable.txt：POS_REF=GCN6415, e_pos=0.30″（来源未标注置信水平→pos_error_confidence 留空）；Roming+2017 grb-cat 254.19891/+55.294834（POS_ERR=0.50″，POS_REF=SGA）0.17″ 内一致；GCN 6415 与 GCN Report 57.1/57.2 UVOT 初位 254.1986/+55.2951（1″ 90%）；GCN 6421 XRT refined 254.19800/+55.29444（3.9″ 90%）；external/swiftgrbba uvot 254.19875/+55.29508（1.0″）、xrt 254.19862/+55.29492（1.6″）；external/swift_xrt_live XRT 254.19857/+55.29483（1.8″）",
   "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UVOTGRB noc-db 光变数据导入新建 (Roming et al. 2017, ApJS, 228, 13)",
-  "sub_tag": [],
+  "redshift_ref": "catalog:mpe_greiner（z=1.161?, z_flag=?）；catalog:swift_bat GRBlist_redshift_BAT（z=1.16(?), method=he, Preliminary Keck GRB Host Project）",
+  "comment": "审核 2027-01-01，fsy@qoder，claim/data PR #2682。身份：Swift/BAT trigger 279592（GCN 6415 原文 trigger=279592；GCN 6417 trigger #279592；external/swift_bat name_alt 'BAT 279592'、external/swift_grb name_alt 'Swift 279592'）；触发时刻、BAT/XRT/UVOT 对应体、坐标互证。T0：旧值 2007-05-18T14:26:21Z（整秒）→ 2007-05-18T14:26:21.204860Z（δ=+0.204860 s，不写 T0_offset；external/swift_bat summary_general.txt Trig_time_met=201191183.168 s、Trig_time_UTC=2007-05-18T14:26:21.204860Z，external/swift_grb 同 UTC，GCN 6415 整秒 14:26:21 UT，Roming+2009 表3 TrigUT=2007-05-18-14:26:21.204 互证；表3 列 TrigT=201191181.2 较官方触发 MET 低 2.0 s、表4 列 TrigT=201191183.2 差 0.032 s，均按官方 MET 换算）。全表时间轴（257→630 行）：X 射线 76 行（10keV，UKSSDC Swift Burst Analyser）不审核不新增不删除，仅 mjd:=T0_new+time（旧 mjd=T0_old+time，+0.20486 s）；其余 554 行统一 time=T−T0_new、mjd=T0_new+time（7 位小数）：①noc-db 167 行 TIME/TSTART/TSTOP 以图像库表列 TrigT=201191181.2 为零点（较官方 BAT 触发 MET=201191183.168 早 1.968 s；TSTART 与表3/表4 同窗及 GCN 6419 T_start 互证），换算 time:=TIME−1.968（time_err=(TSTOP−TSTART)/2 不变）；②Roming+2009 表3 列 Time/Tstart/Tstop 为真实 Swift MET，time:=Time−201191183.168、time_err:=Telp/2；③GCN 行按原文相对触发时刻或绝对 UT 换算；④Xin+2010 表1 T−T0 原文整数历元 14:26:21 UT，换算 time:=T−T0−0.20486 s。定位（§3.1 优先级①）：旧 ra/dec=254.19891357421875/55.29483413696289（uvot_grb 导入 float32 残值，对应 Roming+2017 grb-cat 254.19891/+55.294834、POS_ERR=0.50″、POS_REF=SGA；旧 pos_ref='SGA (UVOTGRB)'、pos_error=0.5 无置信口径）→ 改采 Roming+2009（ApJ 690, 163）表3 / Swift 官方 UVOT 目录 UvotGrbCatalogTable.txt 的 UVOT 对应体位 RA=254.198958、Dec=+55.294834（POS_REF=GCN6415，e_pos=0.30″）；pos_error=0.30″、pos_error_confidence 留空（来源只写 positional uncertainty，未标注置信水平）；与 Roming+2017 目录位 0.17″ 内一致；备查 GCN 6415 与 GCN Report 57.1/57.2 UVOT 初位 254.1986/+55.2951（1″ 90%）、GCN 6421 XRT refined 254.19800/+55.29444（3.9″ 90%）、external/swiftgrbba uvot 254.19875/+55.29508（1.0″）/xrt 254.19862/+55.29492（1.6″）、external/swift_xrt_live 254.19857/+55.29483（1.8″）。红移：原 redshift=1.161（redshift_ref=catalog:mpe_greiner）；external/mpe_greiner 原值 '1.161?'（z_flag=?）；external/swift_bat GRBlist_redshift_BAT.txt 记 1.16(?)、method=he、ref='Preliminary Keck GRB Host Project (www.astro.caltech.edu/grbhosts/)'；该页 2027-01-01 实读 imaging catalog 无 070518 条目，链接的 redshifts.html/notes.html 均 404；GCN 6419 仅由 UVOT 7 波段探测提 z<0.7 光度建议；Xin+2010（VoR/arXiv）明言文献无其他红移报告、分析取 z=0.7；Li+2013（arXiv:1307.5939 表1/2）汇编列 z=1.16 但无原始出处→ 保留 1.161、redshift_type=null（未核实），一级出处不可达列待决①。分类：sub_tag 原 []→['lgrb','XRR']：lgrb 按目录 t90=5.504±0.804 s（15-350 keV，external/swift_bat；GCN 6417 T90=5.5±0.2 s；GCN Report 57.1 称 long rate-trigger；external/swift_grb 4.35 s 15-150 keV；external/rssgrbag 5.5 s；Xin+2010 'short tail of the long group'）；XRR 按 Xin+2010 §1 引 Sakamoto+2008b 判据 S(25–50 keV)/S(50–100 keV)≈1.06（0.72–1.31 为 XRR）明言 'belongs to an X-ray rich burst (XRR)'。alias 原 []→['GRB 070518'（GCN 6415/6417 等原文用名）、'BAT 279592'（external/swift_bat name_alt；GCN 6415 trigger=279592）、'Swift 279592'（external/swift_grb name_alt）]。articles：保留 Xin+2010；新增 Roming+2009（ApJ 690,163；DOI 10.1088/0004-637X/690/1/163；表3 机读表）、Roming+2017（ApJS 228,13；DOI 10.3847/1538-4365/228/2/13；noc-db 来源）、Swenson+2013（ApJ 774,2；DOI 10.1088/0004-637X/774/1/2；flare 样本）、Li+2013（ApJ 774,132；arXiv:1307.5939；亮度分布样本表列本源 z=1.16）。lc 逐块核对：①X 射线 76 行：UKSSDC BA 10keV，冻结不动除 mjd；②noc-db 167 行（Roming+2017，MAST HLSP noc-db.fits MD5 484c9d35b83165eccd8240c32592e065；官方 swift uvot_grbcat2 NOC_db.fits 同 167 行逐值一致）：167/167 time/MAG/MAG_ERR/SCALE_FACT/NORM_TO 逐值核对一致；全部 NORM_TO=V；V 行 SCALE_FACT=1.0（26 行，MAG=17.89−2.5log10(RATE) 真 V 星等）保留；WHITE 55/U 31/UVW1 20/UVW2 16/UVM2 11/B 8 共 141 行 FILTER≠NORM_TO 且 SCALE_FACT≠1.0（WHITE 0.116297、U 0.510027、UVW1 1.319912、UVW2 2.71403、UVM2 2.177822、B 0.474204）为按 Morgan+2008 对 V 归一的标度伪星等、非该滤波片真星等→discard=y（行值按目录原样保留；既有派生消光列保留）；③GCN 行：GCN 6415 白 100 s 寻星图原 time=82（起点）→中点 132 s、time_err=50 s，被 GCN 6419 精化分析与 Roming+2009 表3 recno 61982 正式值取代→discard=y；GCN 6419 6 行原 time 取 T_start→按 T_start+Exposure/2 改中点并补 time_err（White 82/93→128.5、873/94→920、5517/191→5612.5、6951/191→7046.5；V 187/391→382.5、978/391→1173.5、5927/363→6108.5），同次观测已由 Roming+2009 表3 正式发表（recno 61982/61997/62017/62024/61983/61998/62035）→discard=y，原文 E(B−V)=0.017 未改正→n、未声明系统→留空；GCN 6416 time 1964.0→1963.8（原文 32.73 min）；GCN 6422 time→62078.795（2007 May 19 7.41 UT 按 07:41 UT，2σ 上限 64 μJy=0.064 mJy）；GCN 6426 35 h=126000 s（约值）；GCN 6443 两行 time→1068.395（2007 May 18.614 UTC）；GCN 6458 time→32618.795 + time_err=1800（60 min 共加半窗）；GCN 6483 time→20162.795 + time_err=1650（19:35–20:30 半窗）；均重算 mjd。新增 GCN 6418（OSN R~22.2，23:04 UT，time_err=1800）、GCN 6461（MARGE/AEOS ABC unfiltered 10 s×5 共加 20.0±0.1 @14:56:32 UT，按 USNO-A2.0 R 定标记 band=R）、GCN 6462（LBT LBC-blue 三历元 5×200 s：May 19.32 23.03±0.05、May 20.31 23.36±0.05、May 22.21 23.56±0.05，USNO-B1 R2 定标、表列 R2 mag，filters.json 无 R2 键暂记 band=R→待决③）；GCN Report 57.1/57.2（report_57_1.pdf、report_57_2.pdf 已读）表1 初步 UVOT 测光与 2σ 上限 ~30 行，系同批观测早期管道值、已被 Roming+2009 表3 正式发表值取代→不另入库（§3.4）；④新增 Roming+2009 表3 351 行（VizieR J/ApJ/690/163/table3 / CDS table3.dat 2027-01-01 实取，recno 61981–62331，镜像 vizier.china-vo.org；主站 vizier.cds.unistra.fr 返回 Page unavailable）：time=T+65.764–1672622.1 s，Ap=3.0″，Binn=1/2；SNR≥3 探测 41 行（WHITE 26/U 9/UVW1 3/B 2/V 1；mag 18.48–22.41，err 0.06–0.36，原样 flux_density=mag、err=e_mag）；SNR<3 按论文（低于 3σ 报上限）置 3σ 上限 310 行（flux_density=magLim 17.61–22.87、upperlimit=y、原测量 mag±e_mag 或哨兵 mag=99 留 comment）；质量旗标 10 行（Set=T 1、Asp=T 9，均 Qlt=T）保留并注明；星等系统 UVOT Vega（Poole+2008 零点，原文未逐字声明系统、按惯例推定）；Gext_corr=n；同 351 帧的 5.0″ 孔径官方库（UvotGrbCatalog1.0__5.0_db.txt）不同孔径不重录；表4 事件模式 107 行（white 15/V 92；17 行 mag 空、2 行 e_mag=99.99 哨兵、88 行有限 mag/e_mag；10 s 高时间分辨分箱，无 magLim/SNR 列、上限口径不明，且早期事件段已由表3 积分帧 WHITE 98 s recno 61982 与 V 393 s recno 61983 及 noc-db 覆盖）本次不逐行入库，列待决②；与 noc-db 为同批观测不同再处理（Roming+2017 §2 明言 SDC 重处理 070621 前图像＋NOC 最优共加），共存互注不判重；⑤新增 Xin+2010 表1 TNT 17 行（W→G 9 行 19.03–20.08、R 3 行 20.20–20.76、V 1 行 20.74、I 4 行 20.47–21.23；time_err=半曝光；Landolt 定标推定 Vega；表1 注未做 E(B−V)=0.017 银消改正→n；W 按 R 定标、白光记 G）；表1 另转引 GCN6443/6483/6418/6458/6462/6426 行（T−T0 d 值一致）不重复入库；⑥Swenson+2013（ApJ 774,2 VoR 实读）表2 本源 3 条 flare 派生时标（T_peak/T_start/T_stop s、Δt/t、Flux Ratio、Confidence）：273.72/243.70/317.92、0.27、1.63、0.8283；193.65/177.69/206.81、0.15、1.24、0.5656；117.81/107.80/137.83、0.25、0.24、0.4614——时间为 Second UVOT Catalog（noc-db）历元、仅派生参数无数值测光→不入 lc、在此记档。测光检索留证（2027-01-01）：仓内无 gcn/archive 目录；external/rssgrbag lightcurve.jsonl 0 命中（normalized 仅目录参数行）；external/grbsn_webtool 0 文件；external/mpe_greiner、swift_bat、swift_grb、swiftgrbba、uvot_grb 各 1 目录行（仅身份/T0/位置/红移互证）；GCN 站 gcn.nasa.gov/circulars?query=：'070518' 9 篇 + 'GRB070518' 8 篇 合并 13 篇（6415/6416/6417/6418/6419/6421/6422/6426/6443/6458/6461/6462/6483）逐篇读取，含测光数值者已核对/入库；GCN Reports 57.1/57.2 PDF 实读；arXiv API（'GRB 070518'/'070518'）1 篇 Xin+2010，另读取 Swenson+2013（arXiv:1303.0286）、Roming+2009（arXiv:0809.4193）、Roming+2017（arXiv:1701.03713）、Li+2013（arXiv:1307.5939）源码；Crossref 5 篇题录核对；OpenAlex 429 限流重试失败；ADS API 无有效 token（dummy Bearer 401→search-limited 登记 audit/unverified.tsv，不据此断言无文献）；Xin+2010 OUP VoR 403 Cloudflare（arXiv 替代，登记 substituted）；VizieR 主站/CDS 页面不可用，用 china-vo 镜像取 table3/table4/table3.dat；MAST HLSP uvotgrb noc-db.fits 与官方 NOC_db.fits 核对；官方 uvot_grbcat（Roming2009）3.0″/5.0″/event DB 与 UvotGrbCatalogTable.txt 核对；Rhodes+2026 AMI-LA 在线目录 CSV（downloads-data 端点）0 个 070518 行；Anderson+2018（2012–2016 Swift GRB）与 Curtin+2023（2018+ GRB）样本不含本源；Dainotti+2024 grbLC 官方仓库（default branch color-evolution）文件清单无 070518_mag.txt；Preliminary Keck GRB Host Project 页面无 070518；TNS 不适用（GRB 命名源）。结论：新增 373 行（Roming+2009 表3 351 + GCN 5 + Xin+2010 17），弃点 148 行（noc-db 非 V 141 + GCN6415/6419 7），全表 630 行；待决事项见 PR。",
+  "sub_tag": [
+    "lgrb",
+    "XRR"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "fsy@qoder",
+      "date": "2027-01-01"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2010MNRAS.401.2005X,\n       author = {{Xin}, L.~P. and {Zheng}, W.~K. and {Wang}, J. and {Deng}, J.~S. and {Urata}, Y. and {Qiu}, Y.~L. and {Huang}, K.~Y. and {Hu}, J.~Y. and {Wei}, J.~Y.},\n        title = \"{GRB 070518: a gamma-ray burst with optically dim luminosity}\",\n      journal = {\\mnras},\n     keywords = {gamma-rays: bursts, gamma-rays: observations, Astrophysics - High Energy Astrophysical Phenomena, Astrophysics - Cosmology and Nongalactic Astrophysics},\n         year = 2010,\n        month = jan,\n       volume = {401},\n       number = {3},\n        pages = {2005-2011},\n          doi = {10.1111/j.1365-2966.2009.15788.x},\narchivePrefix = {arXiv},\n       eprint = {0911.1014},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2010MNRAS.401.2005X},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
@@ -28,6 +41,30 @@
       "source": "bot",
       "title": "GRB 070518: a gamma-ray burst with optically dim luminosity",
       "url": "https://ui.adsabs.harvard.edu/abs/2010MNRAS.401.2005X"
+    },
+    {
+      "name": "Roming+2009",
+      "title": "The First Swift Ultraviolet/Optical Telescope GRB Afterglow Catalog",
+      "url": "https://doi.org/10.1088/0004-637X/690/1/163",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Roming+2017",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Swenson+2013",
+      "title": "Gamma-Ray Burst Flares: Ultraviolet/Optical Flaring. I.",
+      "url": "https://doi.org/10.1088/0004-637X/774/1/2",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Li+2013",
+      "title": "A Comprehensive Study of Gamma-Ray Burst Optical Emission. III. Brightness Distributions and Luminosity Functions of Optical Afterglows",
+      "url": "https://doi.org/10.1088/0004-637X/774/2/132",
+      "source": "fsy@qoder"
     }
   ],
   "host_galaxy": null

@@ -238,7 +238,7 @@
 | GRB070506A | table3 | 无 | — | 过门槛(3)：正式 UVOT 测光/上限 |
 | GRB070508 | table3 | 无 | — | 过门槛(3)：正式 UVOT 测光/上限 |
 | GRB070509 | table3 | 无 | — | 过门槛(3)：正式 UVOT 测光/上限 |
-| GRB070518 | table3 | 无 | — | 过门槛(3)：正式 UVOT 测光/上限 |
+| GRB070518 | table3（3.0″ 孔径 image-mode 机读库，VizieR J/ApJ/690/163/table3，351 行 recno 61981–62331） | 无 | extracted（2027-01-01 fsy@qoder，PR #2682：351/351 行逐值核对入库——SNR≥3 探测 41 行、SNR<3 置 3σ 上限 310 行（magLim），质量旗标 10 行注明；表列 TrigT=201191181.2 较官方 BAT MET=201191183.168 低 2.0 s，按官方 MET 换算 time/time_err；同 351 帧的 5.0″ 孔径官方库不重录；同文表4 事件模式 107 行未入库列 PR 待决） | 过门槛(3)：正式 UVOT 测光/上限（已核并入库；VoR PDF 本次实读，VoR 表3=Image Mode DB、表4=Event Mode DB） |
 | GRB070520A | table3 | 无 | — | 过门槛(3)：正式 UVOT 测光/上限 |
 | GRB070520B | table3 | 无 | — | 过门槛(3)：正式 UVOT 测光/上限 |
 | GRB070521A | table3 | 无 | — | 过门槛(3)：正式 UVOT 测光/上限 |

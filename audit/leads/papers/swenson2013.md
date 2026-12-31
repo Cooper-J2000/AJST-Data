@@ -15,7 +15,8 @@
 | 源 | 表号 | 源级卡 | status | 增量判读 |
 |---|---|---|---|---|
 | GRB101117B | flare 表（VoR HTML 表区） | 无（本卡即索引） | extracted（本源 2 行 flare：T_peak=164.51/T_start=154.50/T_stop=174.52 s、Δt/t=0.12、幅度 0.47、置信 0.512；T_peak=307.99/T_start=234.39/T_stop=328.00 s、Δt/t=0.30、幅度 0.62、置信 0.3753；已随 PR #2090 在 info comment 检索段记档、并登记进本源 articles[]，无数值入库。复查修正 2026-12-19：初稿第一行误记 T_peak=180.65/T_start=144.90/T_stop=215.47、幅度 1.78、置信 0.7994——那是同表 GRB 101017A 的行；第二行幅度初稿误写 1.62，VoR 表实为 0.62） | flare 时标系 UVOT 光变（GCN/noc-db 同源数据）的派生量，不改测光行；接手者如需 flare 参数按 VoR 表核——双栏排版表按源名整行取值、勿跨行对齐 |
-| 其余 30 源 | 同表 | 无 | mention-only | 纯派生时标参数、无新测光；接手者自行按需核对 |
+| GRB070518 | Table 2（flare 表，VoR HTML 实读） | 无（本卡即索引） | extracted（2027-01-01 fsy@qoder，PR #2682：3 行——T_peak/T_start/T_stop=273.72/243.70/317.92 s、Δt/t=0.27、Flux Ratio=1.63、Confidence=0.8283；193.65/177.69/206.81 s、0.15、1.24、0.5656；117.81/107.80/137.83 s、0.25、0.24、0.4614；时间为 Second UVOT Catalog（noc-db，零点 MET 201191181.2＝官方触发 MET−1.968 s）历元；仅派生 flare 时标、无数值测光→未入 lc，于本源 info comment 记档） | flare 时标系 UVOT 光变（noc-db）派生量，不改测光行 |
+| 其余 29 源 | 同表 | 无 | mention-only | 纯派生时标参数、无新测光；接手者自行按需核对 |
 
 ## 增量门槛判读
 
