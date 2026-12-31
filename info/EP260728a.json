@@ -1,28 +1,35 @@
 {
   "transient_id": "EP260728a",
   "alias": [],
-  "ra": null,
-  "dec": null,
-  "T0": "2026-07-28T16:50:26Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "SVOM/C-GFT",
+  "ra": 302.8576,
+  "dec": -31.7138,
+  "T0": "2026-07-28T16:46:27Z",
+  "T0_ref": "GCN 45248（G. J. Yang, J. W. Hu et al., EP Team）原文：『The transient triggered EP-WXT (ID: 01709276975) at 2026-07-28T16:46:27 (UTC)』——①级触发通告原值，整秒照录不补亚秒（EP 无 external/ 目录快照，EP 源 T0/触发时刻只能回 EP 团队通告原文与 SciX；fermi_gbm 快照实测止 2026-07-18T21:48:45Z、swift_bat 止 2025-06-05T18:52:31Z，均不覆盖本事件，无目录亚秒可取）。",
+  "T0_offset": -68,
+  "T0_offset_ref": "GCN 45248 精化句：『The refined analysis of the WXT data shows that the event started at T0=2026-07-28T16:45:19 (UTC) and lasted for about 70 s』——事件起点 i.e. 68 s before the GCN 45248 trigger（16:46:27），按 B89-90 EP T0 锚裁定（EP260601a −41 s／EP260623a −98 s／EP260812a −58 s／EP251122a −8 s 同式先例）落 T0_offset=-68 s（负号=早于触发），标准 T0 保持触发通告时刻、不改写光变时间轴。",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "fxt"
+  ],
+  "pos_error": 10,
+  "pos_ref": "GCN 45250（G. J. Yang et al., EP Team）原文：『The FXT telemetry data show that an uncatalogued source was detected within the WXT error circle at R.A. = 302.8576, DEC = -31.7138 (J2000) with an uncertainty of 10 arcsec (radius, 90% C.L. statistical and systematic)』——EP-FXT 精化位取代 WXT 地面位（§3.1 ②类），pos_error_confidence=90 照录通告声明口径。",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "【T0 改锚】旧 T0=2026-07-28T16:50:26Z（bot t0_basis=meta_trigger、Trigger_Instrument=SVOM/C-GFT）与 GCN 45250（EP-FXT 后随观测通告）『The observation started at 2026-07-28 16:50:26 UTC, about 4 minutes after the WXT trigger』逐秒吻合——bot 把后续望远镜观测起点误作触发（Issue #84 族），且 SVOM/C-GFT 标签无任何通告支撑（仓内 gcn/archive 与 GCN 站均无 SVOM/C-GFT 通告提及本源；COLIBRÍ 兼任 SVOM/FM-GFT 且与 SVOM 地基望远镜同址 San Pedro Mártir，疑为 bot 站址混写，不引为依据）。按 §3.2/rule 20 改锚 EP 触发通告 GCN 45248 原值 2026-07-28T16:46:27 (UTC)，δ=T0旧−T0新=+239 s。【T0_offset】GCN 45248 精化句事件起点 2026-07-28T16:45:19 (UTC)＝触发前 68 s（先例 -41/-98/-58/-8 同式），落 T0_offset=-68、offset_ref 引精化句，标准 T0 保触发时刻。【定位】旧 ra/dec/pos_error=null。新值=GCN 45250 EP-FXT 精化位 302.8576/-31.7138（radius 10″、90% C.L. statistical and systematic→pos_error_confidence=90 照录）；GCN 45248 备查：WXT 位 302.859/-31.693 ±2.4′（90% C.L.）、通告内 FXT 位 302.8558/-31.7161 ±20″；实算互证：FXT 精化位距 WXT 圆心 1.25′（<2.4′ 圆内）、两 FXT 位相距 9.9″（<20″+10″ 合并误差）。无光学对应体（GCN 45257 z>21.5 不探测）→无 §3.1 ①类亚角秒位，维持 X 射线精化位（②类）。【同名异源反证（不建 alias）】GRB 260728A＝Fermi/GBM 触发 2026-07-28T04:37:01.48 UT（trigger 806906226/bn260728192）、RA 262.86/Dec −48.57 ±3.53°（GCN 45237）：与本源 FXT 位角距 34.4°（≫ 两误差并）、时差 43766 s（12.16 h；本源 WXT 事件仅持续 ~70 s）；引用链互涉为零（GCN 45237 无后续跟进通告，45248/45250/45257 均不提 GBM 触发）——四证不通过、同名异源，不建 alias（2026-12-30 EP/GRB 同名异源家族核查口径）。【alias】新增 0 项：三篇通告 eventId 均为 EP260728a（与 transient_id 同名不入 alias）。【Trigger_Instrument 规范化】SVOM/C-GFT → Einstein Probe/WXT：GCN 45248 『The transient triggered EP-WXT (ID: 01709276975) at 2026-07-28T16:46:27 (UTC)』（通告只实证 WXT 触发）。【分类】GCN 45248 标题/正文『Einstein Probe detection of a fast X-ray transient』→tag=['fxt']；无 γ 射线成协（GRB 260728A 反证如上）、无光谱/多波段证认→sub_tag 留空；redshift 留空（无光学对应体、无宿主）。GCN 45248 WXT 谱备查：NH=3.1(+2.0/−1.8)e21 cm-2、Γ=1.63(+0.77/−0.72)、unabsorbed 0.5-4 keV 4.2(+1.6/−0.8)e-9 erg/s/cm2；GCN 45250 FXT 谱备查：银河 NH 固定 1.2e21 cm-2、Γ=2.23±0.18、unabsorbed 0.5-10 keV 1.22(−0.12/+0.14)e-12 erg/cm2/s——均为积分能量通量口径、无 Fν 单色带表示，不入 lc，仅此留证。【GCN 438807 线索核验（rule 20 reference 号不存在情形）】『GCN 438807』数字串不存在：gcn/archive 46,198 篇全文检索 0 命中、archive 无 438807.json（本批 GCN 为 5 位数序列、截至 46319）；43xxx 段 LT 通告实为 GCN 43807（Liverpool Telescope IO:O 观测 EP260221a、2026-02-22 00:47:58 UT 起）——异源（EP260221a≠EP260728a），本源不得引用；本源无任何 LT 通告（GCN 站事件页恰 3 篇：45248/45250/45257，与仓内一致）。本源唯一 lc reference（GCN45257）经逐行回原文核对真实存在，无需改号；438807 不出现于本源任何字段。【上游笔误】GCN 45257 内文引用『the FXT source position (Yang et al., GCN Circ. 42250)』之 42250 系作者笔误：GCN 42250 实为 GRB 251014A 通告（SAO RAS），本源 FXT 位出处应为 GCN 45250（第二位 5→2 之误）——§3.10 标上游笔误、照录原文不静默改写，lc 行 reference 保持 GCN45257。【测光与检索留证（2027-01-01，可复算）】① 仓内 gcn/archive 46,198 篇（截至 GCN 46319）全文检索『EP260728』恰 3 篇：GCN 45248（触发通告）/45250（FXT 后随）/45257（COLIBRÍ 上限），测光仅 45257→lc 1 行（FXT 源位置限量、窗口中点重锚后保留）；external/rssgrbag lightcurve.jsonl+normalized.jsonl『260728』0 命中；external/grbsn_webtool/SourceData（63 源）0 命中；external/swift_bat/swift_grb/fermi_gbm/fermi_lat/konus_wind/batse/heasarc_grbcat 逐目录『260728』0 命中（快照实测截止：fermi_gbm 2026-07-18T21:48:45Z/4345 行、swift_bat 2025-06-05T18:52:31Z/1668 行，均早于本事件；无 EP 目录快照）。② GCN 站 gcn.nasa.gov/circulars?query=EP260728a 恰 3 篇、与仓内一致、无更新通告。③ SciX（api.scixplorer.org/v1/search/query，Bearer token）：abs 域 abs:(\"EP260728a\" OR \"EP 260728a\" OR \"EP260728\") numFound=3（同 3 GCN，研究论文 0）；full 域 full:(同 OR 组) numFound=3；full:01709276975（WXT 触发号）numFound=1（GCN 45248）；full:GRB260728 numFound=0；citations(2026GCN.45248....1Y/2026GCN.45250....1Y/2026GCN.45257....1D) 各 numFound=0。④ arXiv API（export.arxiv.org/api/query）：all:\"EP260728a\"/all:\"260728a\"/all:\"EP 260728\" totalResults 均 0。⑤ TNS：www.wis-tns.org api/get/search 与 api/get/object 匿名请求 403（无 API key，search-limited 登记 audit/unverified.tsv，不以 TNS 缺档支撑任何字段）。结论：研究文献 0 篇、无其它已发表测光；lc 维持 1 行（重锚），articles 维持 []。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "GCN 45248",
+    "t0_note": "旧 T0=2026-07-28T16:50:26Z（meta trigger-time）实为 GCN 45250 EP-FXT 后随观测起点，bot 误锚（Issue #84 族）；2027-01-01 审核改锚 GCN 45248 WXT 触发 2026-07-28T16:46:27 (UTC)（δ=T0旧−T0新=+239 s）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
   "articles": [],
   "host_galaxy": null
