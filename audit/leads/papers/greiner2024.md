@@ -36,6 +36,7 @@ arXiv:2410.14441v1 LaTeX e-print（2024-10-18，唯一 arXiv 版）实取逐表�
 | 全部 488 个 sources 成员 | allgrbs | 无 | mention-only | 不开卡：观测日志行（GROND-Start/Δt/Det./GCN 引用）无测光数值；**L/S 分类列为该文长短分类**（§3.9「来源表分类」，各源审核时可引用）；GROND-Start/Δt 起始锚可在同源 GCN 时间锚冲突时作旁证 |
 | GRB131218A | allgrbs | 无（随 PR #411 已审） | mention-only | 本源随 #411 已核对：L/S=L 用于 sub_tag=lgrb 判据、GROND-Start=1219-01:18:21 UT 与 GCN 15606 midtime 0.24 d 自洽 |
 | GRB131205A | allgrbs | 无（随 PR #2033 已审） | mention-only | 本源随 #2033 已核对（2026-12-19）：L/S=L 用于 sub_tag=lgrb 判据、GROND-Start=1206-05:07:26 UT（Δt=71328 s）作为 GCN 15585「05:07 UT」的精化锚入库（OB1 中点=起点+4500 s）；本暴无 Tab.1（unpub）行，测光仍以 GCN 15585/15595 为数值出处；arXiv v1 TeX 与 CDS VizieR tableb1 机读行（T-To=71328、L、y）交叉一致 |
+| GRB150318A | allgrbs | 无（PR #2679 已审） | mention-only | 本源随 #2679 已核对（2027-01-01）：allgrbs 行 `150318A & L & 0318-08:27:54 & 4981 & n & 17602`（arXiv:2410.14441v1 e-print 实取；本会话 A&A VoR 403、CDS 404 不可达）——L/S=L 与 GCN 17604 T90=83.88±12.57 s、external/swift_bat t90=87.444 s 互证用于 sub_tag=lgrb；GROND-Start=0318-08:27:54 精化 GCN 17602「08:27UT」为秒级起点锚，用于 7 行 GROND 上限中点重锚；Det.=n；Tab.1/tablea2 无本源测光行，测光仍以 GCN 17603/17605/17602 为出处 |
 
 #### Tab. 1（unpub）逐暴测光表（123 行 = 库内 105 源 + 库外 18 源）
 
@@ -319,3 +320,8 @@ GRB070621, GRB080130, GRB080319B, GRB080405, GRB080414, GRB080723A, GRB080802, G
 - 本表 PDF 版式提取共 122 行（#2092 独立解析），较 §A e-print 口径 123 行少 1——差 1 行未定位
   （pdftotext 版式噪声），以 CDS tablea2 / LaTeX 为准；不影响 080523 行。
 | GRB131128A | allgrbs | 无（PR #2169 已审） | mention-only | 本源随 #2169 已核对：GROND-Start=1129-00:27:15 UT（Δt=33651 s）与 GCN 15547 起测 00:27 UT 自洽（定光 mean time 01:12 UT＝T0+36336 s）；L/S=L 与 Anderson+2018 Type=L 一致，但 Burns+2016 将其列入 GBM SGRB 样本（BAT T90=3.0±1.41 s『consistent with a short』）→ 分类冲突 sub_tag 留空待决（#2169 待决①）；本源不在 Tab.1 unpub 测光表内 |
+
+## 附记（2027-01-01，GRB150318A 审核，fsy@qoder，PR #2679）
+- 本源在本卡 allgrbs 表有 1 行：`150318A & L & 0318-08:27:54 & 4981 & n & 17602`（arXiv:2410.14441v1 e-print 解包实取，GROND_SerI_arXiv.tex LaTeX 行 2833；本会话 A&A VoR 403 DataDome、CDS 三通道 404/超时不可达，见 audit/unverified.tsv）。Tab.1（tablea2）与 §B 清单均无 GRB150318A 行（e-print 全文检索 0 命中）。
+- **用途**：L/S=L 作 sub_tag=lgrb 判据之一（GCN 17604 T90=83.88±12.57 s（15–350 keV）互证）；GROND-Start=0318-08:27:54 UT（Δt=4981 s 按整秒 T0=07:04:53 计；本库亚秒 T0=07:04:53.299140 则偏移 4980.70086 s）比 GCN 17602「at 08:27UT」更精，已按 VoR 优先（PR #965/#1151 先例）用作本源 7 行 GROND 上限的观测起点锚；Det.=n 表明该 GROND 观测无探测，7 行 g'r'i'z'JHK 上限仍以 GCN 17602 为数值出处。
+- 接手其它源者照旧：不得直接抄表，须自行打开原文/CDS 机读表逐值核对。
