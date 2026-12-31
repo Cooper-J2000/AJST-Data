@@ -319,3 +319,9 @@ GRB070621, GRB080130, GRB080319B, GRB080405, GRB080414, GRB080723A, GRB080802, G
 - 本表 PDF 版式提取共 122 行（#2092 独立解析），较 §A e-print 口径 123 行少 1——差 1 行未定位
   （pdftotext 版式噪声），以 CDS tablea2 / LaTeX 为准；不影响 080523 行。
 | GRB131128A | allgrbs | 无（PR #2169 已审） | mention-only | 本源随 #2169 已核对：GROND-Start=1129-00:27:15 UT（Δt=33651 s）与 GCN 15547 起测 00:27 UT 自洽（定光 mean time 01:12 UT＝T0+36336 s）；L/S=L 与 Anderson+2018 Type=L 一致，但 Burns+2016 将其列入 GBM SGRB 样本（BAT T90=3.0±1.41 s『consistent with a short』）→ 分类冲突 sub_tag 留空待决（#2169 待决①）；本源不在 Tab.1 unpub 测光表内 |
+
+## 附记（2027-01-01，GRB090117A 审核，fsy@qoder，PR #2688）
+
+- **GRB090117A（CDS 裸名 090117）**：vizier.china-vo.org 2027-01-01 实取 J/A+A/691/A158——**tablea2 无 090117 行**（GCN 8820 的 GROND g'r'i'z'JHK 上限即终值，未在 VoR 更新）；**tableb1 行** `090117  L  2009-01-18  37109  n  ...  8820  GRB 090117  164.00300  -58.24900`：L/S=L 已按 §3.9 用作 sub_tag=lgrb 判据之一；T-To=37109 s（=2009-01-18T01:40:23 UT）与 GCN 8820「Observations started at 01:40 UT」自洽（差 23 s 系原文分钟舍入）；Det=n、GCN 8820。
+- 本源 PR 中 GCN 8820 的 7 行上限 time 仍按 GCN 8820 自身锚（01:40 UT＝T0+37086 s）＋「first 8 minutes」窗口中点 37326 s、time_err=240 s（同版本取值原则），tableb1 Δt=37109 s 仅在行 comment 备查。
+- arXiv:2410.14441 PDF 版 allgrbs 经 pdftotext -layout 抽取存在列错位（090117/090118 行数值串行），逐值以 CDS tableb1 机读表为准。
