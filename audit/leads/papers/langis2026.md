@@ -145,7 +145,7 @@ Alternative name 直配 + Swift J1644+57→SwiftJ164449.3+573451、Swift J2058+0
 | AT2024ule | target_AT2024ule_photometry.csv（原文记名 AT 2024ule） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
 | AT2024vip | target_AT2024vip_photometry.csv（原文记名 AT 2024vip） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
 | AT2024wsd | target_AT2024wsd_photometry.csv（原文记名 AT 2024wsd） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
-| AT2024ymu | target_AT2024ymu_photometry.csv（原文记名 AT 2024ymu） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
+| AT2024ymu | target_AT2024ymu_photometry.csv（原文记名 AT 2024ymu） | 本 PR #2684（已审核入库） | 已审核（2027-01-01） | 已按 24 列契约入库 5186 行（TDECat 光学/红外 5150〔blob 923c8db9，5404 数据行、剔除 ATLAS(g/r/i/H) 未知标签 11 行、去同值双误差 243 行〕＋TNS phot 3 行含 1 行 [Last non detection]＋ALeRCE non_detections 上限 33）；无 UVOT/X-ray 机读文件；口径与未收行判读见 info comment |
 | AT2024yqo | target_AT2024yqo_photometry.csv（原文记名 AT 2024yqo） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
 | AT2024zau | target_AT2024zau_photometry.csv（原文记名 AT 2024zau） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
 | LSQ12dyw | target_LSQ12dyw_photometry.csv（原文记名 LSQ12dyw） | 无 | mention-only | 过门槛①：逐源光度 CSV（库内检索拿不到的编译光变表），接手者须自行下载核对 |
