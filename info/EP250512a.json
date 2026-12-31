@@ -5,11 +5,11 @@
   ],
   "ra": 215.20368,
   "dec": -10.10071,
-  "T0": "2025-05-12T11:20:03Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "WXT",
+  "T0": "2025-05-12T11:22:08Z",
+  "T0_ref": "GCN 40437 原文「The transient triggered EP-WXT (ID: 01709175718) at 2025-05-12T11:22:08 (UTC)」（EP 无目录快照、整秒原值）",
+  "T0_offset": -125,
+  "T0_offset_ref": "GCN 40448 精化句「the event started at T0 = 2025-05-12T11:20:03 (UTC)」，i.e. 125 s before the GCN 40437 trigger（事件起点早于星上触发，非触发时刻更正）",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": 1.773,
   "tag": [
     "fxt",
@@ -17,15 +17,21 @@
   ],
   "pos_error": 0.5,
   "pos_ref": "GCN 40443",
-  "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": null,
+  "redshift_type": "spec-host",
+  "redshift_ref": "GCN 44392",
+  "comment": "【T0】旧值 2025-05-12T11:20:03Z＝bot 取 GCN 40448 精化句「the event started at T0 = 2025-05-12T11:20:03 (UTC)」（事件起点，早于星上触发，非触发时刻更正）；新值＝GCN 40437 触发通告「The transient triggered EP-WXT (ID: 01709175718) at 2025-05-12T11:22:08 (UTC)」整秒原值（external/ 无 EP 目录快照、通告无亚秒，不自行补）；事件起点落 T0_offset=-125 s（i.e. 125 s before the GCN 40437 trigger，offset_ref 引 40448 原句）；lc 全表 9 行无 X 射线（keV）行，按 §3.8「保 mjd、平移 time」整体 δ=+125 s。其他触发时刻备查：SVOM/ECLAIRs Tb=11:20:08 UTC（GCN 40439）、SVOM/GRM T0=11:20:08 UTC（GCN 40465）、Konus-Wind 按 T0(EP)=40803 s UT＝11:20:03（GCN 40460）。【Trigger_Instrument】原「WXT」规范化为「Einstein Probe/WXT」：GCN 40437 原文 WXT 触发（FXT 为触发后约 4 min 的自主跟随、起 11:23:44 UTC，非触发仪器）。【alias 四证】GRB250512B：①角距（实算）＝SVOM/VT 光学对应体（GCN 40443）vs EP/FXT 精化位（GCN 40448）2.30″、vs ECLAIRs 位（GCN 40439 RA=215.22 Dec=-10.1086）64.44″（ECLAIRs 90% C.L. 半径 3.65′ 内）、vs SVOM/MXT 位 45.44″（GCN 40439 自述「50 arcseconds from the EP/FXT one」同量级）；②时差（实算）＝EP 触发 11:22:08 vs ECLAIRs Tb 11:20:08 差 120 s、EP 事件起点 11:20:03 vs Tb 差 −5 s（WXT T90≈360 s 覆盖；Konus 爆发段 T0(EP)+7.4~+113.3 s 同窗）；③几何＝EP 与 SVOM 均为低轨空间望远镜、光行时≪1 s，软/硬能段触发时序自洽，VT 对应体位于 EP/FXT 误差圆内同位衰减；④引用链＝GCN 40439「also detected by Einstein Probe (labelled as EP250512a, Zhao et al. GCN 40437)」，40443/40444/40447/40448/40452/40460/40465/44392 均双名互引。同名异源排除：GRB 250512A 为另一事件（Fermi GBM trigger 768744101 于 12:01:36 UT 触发、比 EP 触发晚 2368 s；GBM 定位 RA=318.9 Dec=76.7 与本源角距实算 370662″≈103°；GCN 40436/40454），alias 不含之。【定位】ra/dec＝SVOM/VT 光学对应体（GCN 40443「RA=215.20368 deg, DEC= -10.10071 deg ... Error=0.5 arcseconds」，VT 检出于 EP/FXT 误差圆内），亚角秒光学对应体位（§3.1 ①类）；bot 原值同此未改；原文未标注置信水平→pos_error_confidence 留空。【红移】z=1.773、redshift_type=spec-host：VLT/X-shooter 宿主光谱（GCN 44392，2026-04-20 起 4×1200 s）单条确凿发射线 [O III] 5007 @13889 Å（z≈1.773、另见 [O II] 双线伴线；大气不透明度致 z 不确定度约 0.001）；redshift_ref 由 catalog:mpe_greiner 改指 GCN 44392（同值、更原始出处）。宿主候选＝GCN 44392 CFHT/MegaCam gri 宽波段约 24.5 AB 天体（原文「likely the host galaxy」）→候选记于此、host_galaxy 不建对象。【分类】tag=fxt+grb 维持（bot 原值；库内 38 个 EP 源同款 WXT 触发 GRB 用法）；sub_tag=lgrb：Konus-Wind GCN 40460 原文「The long-duration GRB 250512B / EP250512a」；SVOM/GRM GCN 40465 T90=179(+19/−7) s（15-5000 keV）；备查：ECLAIRs T90=23.76(+0.48/−2.50) s（4-120 keV，GCN 40439）、EP-WXT T90≈360 s（0.5-4 keV，GCN 40448）。【lc 行级】7 行→9 行（新增 REM GCN 40452 两行源位 3sigma 上限 r>18.9 AB / H>16.2 Vega）；FTW/3KK 块（GCN 40447）逐行回原文核对：r/i 为 3sigma 上限而 bot 误作探测（upperlimit=n→y）、J 探测保留；10×180 s 曝光起点 21:43:13 UT 改中点锚（time_err=900 s）；bot 的 J 双行（起点锚 37390 与中点锚 38290）确证同一测量→弃起点锚行（discard=y）；telescope=FTW/instrument=3KK 规范拆分；Gext_corr：40443 两行与 40444 行＝n（原文「The photometry is in the AB system and is not corrected for Galactic extinction」），40447 四行＝n（原文「All magnitudes are provided in the AB system and are not corrected for Galactic extinction」；bot 曾对 i/r 行填 y 无据已纠），40452 两行＝n（全文无改正声明）。不入 lc 备查：MASTER GCN 40446 的 27 条 C 波段限量（各行坐标为误差盒内指向中心、非源位测量——按 2026-12-20 维护者裁定）；GCN 40448 能段积分流量（0.5-4 / 0.5-10 keV 的 erg/s/cm²，非单色 Fν）；GCN 44392 宿主 gri 约 24.5 AB（静态宿主亮度、非暂源时序点）。【检索留证 2027-01-01】①仓内 gcn/archive 全文检索（EP250512a/EP 250512a/250512A/250512B/sb25051203/01709175718）：源相关命中 11 篇（40437/40439/40443/40444/40446/40447/40448/40452/40460/40465/44392）全读；另 2 篇（40436/40454）因共享日期串命中、核对属同名异源 GRB 250512A。②GCN 站 gcn.nasa.gov/circulars?query=EP250512a＝11 篇与仓内一致（2026-12-31 实取）。③SciX 元数据域 abs:(「EP250512a」OR「EP 250512a」OR「GRB 250512B」OR「GRB250512B」）＝numFound 11、全为 GCN（NONARTICLE/NOT REFEREED）；全文域 full:(EP250512a/GRB 250512B)＝11 全为 GCN、full:(sb25051203/01709175718)＝4 全为 GCN；9 个 GCN bibcode 逐一 citations()＝0；主端点 /api/search/q 遭 AWS WAF captcha 拦截、按 v1 legacy 端点成功（原始响应存 downloads/）。④arXiv API all: 三写法＝0 条。⑤TNS：API 无凭据 403、官方 Web 搜索页返回「No results found」。结论：截至 2027-01-01 无研究论文/样本论文/文献级测光表命中（articles=[]，留证文件存 work/batch91/EP250512a/downloads/），本 PR 补录 2 行（GCN 40452）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
