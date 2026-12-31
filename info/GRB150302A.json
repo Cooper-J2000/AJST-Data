@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB150302A",
-  "alias": [],
-  "ra": 175.515,
-  "dec": 36.852,
-  "T0": "2015-03-02T05:42:36Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 150302A",
+    "BAT 633237"
+  ],
+  "ra": 175.530958333,
+  "dec": 36.810805556,
+  "T0": "2015-03-02T05:42:36.665740Z",
+  "T0_ref": "Swift/BAT 官方目录（仓内 external/swift_bat 快照，name_alt 'BAT 633237'，trigger 633237）trigger_time=2015-03-02T05:42:36.665740Z；官方 batgrbproduct 分析页 http://gcn.gsfc.nasa.gov/notices_s/633237/BA/ 原文 'UTC: 2015-03-02T05:42:36.665740 [includes UTCF correction]'（GCN 17539 指向该页）；GCN 17526/17539 通告整秒 '05:42:36 UT' 相容；旧值 2015-03-02T05:42:36Z（整秒）δ=+0.665740 s",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +15,48 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 3.3,
-  "pos_ref": "GCN 17534",
+  "pos_error": null,
+  "pos_ref": "GCN 17527（NOT 2.5 m/AlFOSC 光学对应体 RA=11h42m07.43s Dec=+36d48m38.9s J2000，SDSS 场星定标；GCN 20000 确认该候选体为光学余辉；来源未标注位置误差与置信水平）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核（fsy@qoder，2027-01-01，PR #2687）。【身份】Swift/BAT 触发 633237（GCN 17526 'At 05:42:36 UT, the Swift Burst Alert Telescope (BAT) triggered and located GRB 150302A (trigger=633237)'；external/swift_bat 快照 name_alt 'BAT 633237'、trigger_time=2015-03-02T05:42:36.665740Z；external/swiftgrbba 同触发号；external/agile_mcal、external/mpe_greiner 同源目录条目）。XRT 亮源（GCN 17526，175.5314/+36.8110，5.9″/90%）、XRT 增强位（GCN 17534）与 NOT 光学余辉候选（GCN 17527，11:42:07.43/+36:48:38.9）位置一致（互差约 1″ 内，见定位段），GCN 20000 以晚期无源＋早晚期亮度差 >1 mag 并凭与增强 XRT 位置一致确认该候选为光学余辉，身份确证为同一事件。【T0】原库整秒 2015-03-02T05:42:36Z → 改取 Swift/BAT 官方目录亚秒 trigger_time=2015-03-02T05:42:36.665740Z（external/swift_bat 快照 trigger 633237；官方 batgrbproduct 分析页 gcn.gsfc.nasa.gov/notices_s/633237/BA/ 'UTC: 2015-03-02T05:42:36.665740 [includes UTCF correction]'，GCN 17539 指向该页；GCN 17526/17539 通告整秒 05:42:36 UT 相容），δ=+0.665740 s；T0 仅保留来源精度（6 位小数）。T0_offset=null（BAT 光变始于约 T−1 s 至 T+20 s，GCN 17539，无显著早于触发的爆发偏移）。全表 mjd 随标准 T0 重算（7 位小数）：GCN/BA 的相对时均以实际触发为历元，time 保持；GCN 20000 平均历元（绝对 MJD 57562.94）按 §3.8 选项②保 mjd 平移 time（41446260.0→41446259.33426 s）；X 射线 5 行（10keV，UKSSDC Burst Analyser Evans+2007,2009，与 BA qdp 文件 xrt_flux_wt_DENSITY / xrt_flux_pc_DENSITY_incbad 逐值一致）按 §3.3 不审核、仅保 time 重算 mjd。【定位】原 ra/dec=175.515/+36.852 实为 GCN 17539 BAT 地面计算位（2.8′/90%），而原 pos_error=3.3″/pos_ref=GCN 17534 系 XRT 增强位（175.53116/+36.81107，3.3″/90%）的误差口径——bot ETL 错配（同库 GRB150110B 先例）。按 §3.1 优先级改用 GCN 17527 NOT/AlFOSC 光学对应体天测位 RA=11h42m07.43s Dec=+36d48m38.9s（=175.530958333/36.810805556，J2000，SDSS 场星定标；GCN 20000 确认为光学余辉）；来源未标注位置误差与置信水平→pos_error=null、pos_error_confidence=null（§3.9），pos_error_unit 保留默认 arcsec。交叉核对：GCN 17534 XRT 增强位 175.53116/+36.81107（3.3″/90%，距光学位约 1.1″）；UKSSDC XRT enhanced 终位 175.53099/+36.81101（3.4″/90%，页面 2025-07-26 更新，2027-01-01 实取，距光学位约 0.75″）；GCN 17526 XRT 初位 175.5314/+36.8110（5.9″/90%）；BAT 在轨位 175.508/+36.827（3′/90%，GCN 17526；=external/swift_bat ra/dec）。【分类】触发仪器 Swift/BAT 目录 t90=23.872±8.7296 s（15-350 keV，external/swift_bat）；GCN 17539 BAT refined T90=23.74±8.79 s（15-350 keV）、官方 batgrbproduct T90=23.744±8.791 s；HAWC 表（Alfaro+2017）与 Zhang+2021 表列 T90=23.74 s 一致 → t90>2 s，sub_tag=lgrb（§3.9）。redshift=null：12 篇 GCN 与检索到的研究论文均未给红移（HAWC 表 Redshift=n/a）。【别名】「GRB 150302A」← GCN 17526/17539 等原文用名；「BAT 633237」← external/swift_bat name_alt（GCN 17539 'trigger #633237'）。【测光复核】原 17 行逐块回核并补录 9 行（lc 17→26 行）：① GCN 17542 BOOTES-2/TELMA z>18.5 上限：原文只给序列起点 05:43:54 UT（触发后 78 s 按整秒 T0 计）与 79×3 s 曝光（237 s）→按 §3.8 窗口中点 time=195.83426 s、time_err=118.5 s（旧值 78.0 s 为起点）；② GCN 17527 NOT r=22.3 探测：只给起点 05:59 UT（分钟精度）未给时长→time=983.33426 s、time_err 留空（同库先例 GRB100205A/GRB100424A）；③ GCN 17529 KAIT R~17.8 上限：mid-time 18.9 min→time=1134.0 s、time_err=±3.0 s（0.1 min=6 s 精度）；④ 版本裁决（§3.4）：GCN 17528 UVOT 'typical 3-sigma ~19.6 mag' 系与 GCN 17538 white_FC 同一 150 s White 寻星曝光的自动典型深度估计，旧行置 discard=y 保留溯源；补 GCN 17538 全表 8 行（white_FC/white/b/u/w1/w2/v/m2，3σ 上限 >21.4/>22.1/>22.2/>21.9/>21.5/>21.4/>21.0/>22.4，time=窗口中点、time_err=半窗宽，mag_system=Vega）；GCN 17526 初报 2 s FC 无光度值且 GCN 17538 说明过短不可用，未入库；⑤ GCN 17537 MITSuME 6 行：time=T0+[day]×86400（24059.808/31320.0 s，MID-UT 对标准 T0 差 0.47/0.33 s 系取整）、time_err=T-EXP/2（2940.0/3120.0 s，旧值空）；⑥ GCN 17540 AZT-33IK R>21.6 上限：time=表列 t−T0(mid)=0.44045 d=38054.88 s（旧值 36763.0 s 系 UT 起点误当历元）、time_err=半总曝光 1290.0 s；⑦ GCN 20000 NOT r>23.5 上限：mean epoch 2016 Jun 23.94 UT（MJD 57562.94）、time=41446259.33426 s（保 mjd）、time_err=±432 s（0.01 d 精度）；⑧ 补 Anderson+2018 Table 2 的 AMI-LA 15.7 GHz 非探测 1 行（2015-03-12、Start MJD 57093.89、4.0 h）：time=927539.33426 s、time_err=7200.0 s，4σ_s=4×RMS=0.16 mJy/beam 正上限（原始 forced-fit −0.11±0.04 mJy/beam、Sig=2.8σ_s 备查行 comment），Concat 行未入库。各块行数/匹配/修改：X 射线 5 行（仅 mjd 重算）、光学/UV 旧行 12 行全改（discard 1 + 改 time/mjd 11）、新增 9 行；数值、波段、上限语义、星等系统、Gext_corr 全部回原文，派生列留空。【星等系统】GCN 17538 UVOT 8 行 mag_system=Vega（原文自注 UVOT photometric system, Breeveld+2011）；GCN 17527/20000 NOT r、GCN 17542 BOOTES z、GCN 17537 MITSuME g′ 以 SDSS 场星/星表定标、原文未显式写 AB → 按 SDSS 测光系统 AB 惯例推定（同库先例 GRB050713A/GRB020903A/GRB100424A）；MITSuME Rc/Ic、KAIT R~17.8（USNO B1.0）、AZT-33IK R（SDSS DR9 R(Lupton)）原文未声明星等系统 → 留空（§3.10）。【Gext_corr】GCN 17538 原文自注未做银消改正（E(B-V)=0.02, Schlegel+1998）→n；GCN 17526 同注；其余 GCN（17527/17529/17537/17540/17542/20000）全文无银消改正声明→n；Anderson+2018 全文无改正声明（射电不适用）→n。【文献与版本】Anderson+2018（MNRAS 473, 1512；DOI 10.1093/mnras/stx2407；arXiv:1709.06232）表 2 行已入库；OUP VoR 403 反爬、CDS/VizieR 本网整站不可达（2027-01-01 实测 asu-tsv/cdsarc 返回 CDS 'Page unavailable' 404、TAPVizieR 连接失败；对照 V/154 同 404），以 arXiv:1709.06232 e-print TeX 源 tables_ami_cat_mnras.tex（Table 1/2 全表与表注 i/j/k 逐值读取）＋Crossref 题录交叉（三方交叉，未通读 VoR；audit/unverified.tsv 登记）。样本/检索留证论文（均已实际打开，仅列源、无新数值，登记 articles[]）：Alfaro+2017（HAWC，ApJ 843, 88，arXiv:1705.01551：表列本源 3 个时段的 TeV 上限，单位为 cm^-2 s^-1 keV^-1 的光子微分通量，非本库 flux_density 口径，且 1 GeV 属能量串行不新增）；Shrestha+2022（RINGO3，MNRAS 516, 1584，arXiv:2208.01729：67 次触发表列 150302A，OT=NO、T−T0=169 s、无测光值）；Zhang+2021（MNRAS 503, 3262，arXiv:2010.12749：表 2 编译行 T90=23.74、f_p 空、RMS=40 µJy 源自 AMI，无新数值）。【检索留证 2027-01-01】GCN 站 https://gcn.nasa.gov/circulars?query=150302A 命中 12 篇（17526/17527/17528/17529/17534/17535/17537/17538/17539/17540/17542/20000）全部通读（query=GRB150302A 0 篇）；OpenAlex search 'GRB 150302A' 14 条（11 GCN + 3 研究论文，见上；变体 '150302A'/'GRB150302A' 0 条）；arXiv API 元数据检索 all/ti/abs '150302A' 0 条；Crossref 检索无直接相关新文献；ADS/SciX 无 API token 401（通道受限，登记 search-limited，不作「无文献」结论）；TNS 对象页 403、SIMBAD/CDS 不可达（不作「无条目」结论）；Rhodes+2026 AMI-LA 在线目录（downloads-data 端点下载 CSV 含表头 920 行、数据 919 行，年份仅 2014/2016–2025、无 2015 年条目）检索无 150302A → 无新增；Greiner+2024（arXiv:2410.14441 e-print 源全文无 150302；CDS J/A+A/691/A158 不可达，未入库任何数值）；Curtin+2023（arXiv:2208.00803 e-print 源无 150302，样本为 2018–2020 事件）；Dainotti+2024 grbLC（GitHub SLAC-Gamma-Rays/grbLC grblc/data/mag_files 列表无 150302A 文件）。仓内：gcn/archive 本仓不存在（未随仓分发）；external/rssgrbag 0、external/grbsn_webtool 0（63 个源目录）、external/uvot_grb 0、external/fermi_gbm 0；external/swift_bat / swiftgrbba / mpe_greiner / agile_mcal 命中仅目录参量。结论：补录 9 行（GCN 17538 UVOT 8 行 + Anderson+2018 AMI 1 行），旧 GCN 17528 行置 discard=y，lc 17→26 行。由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "fsy@qoder",
+      "date": "2027-01-01"
+    }
+  },
+  "articles": [
+    {
+      "name": "Anderson+2018",
+      "url": "https://doi.org/10.1093/mnras/stx2407",
+      "title": "The Arcminute Microkelvin Imager catalogue of gamma-ray burst afterglows at 15.7 GHz",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Alfaro+2017",
+      "url": "https://doi.org/10.3847/1538-4357/aa756f",
+      "title": "Search for Very-high-energy Emission from Gamma-Ray Bursts Using the First 18 Months of Data from the HAWC Gamma-Ray Observatory",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Shrestha+2022",
+      "url": "https://doi.org/10.1093/mnras/stac2211",
+      "title": "Polarimetry and photometry of gamma-ray bursts afterglows with RINGO3",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Zhang+2021",
+      "url": "https://doi.org/10.1093/mnras/stab465",
+      "title": "How are gamma-ray burst radio afterglows populated?",
+      "source": "fsy@qoder"
+    }
+  ],
   "host_galaxy": null
 }
