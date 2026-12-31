@@ -1,10 +1,14 @@
 {
   "transient_id": "GRB130603A",
-  "alias": [],
-  "ra": 86.859,
-  "dec": 82.91,
-  "T0": "2013-06-03T05:59:32Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 130603A",
+    "GRB130603A",
+    "BAT 557274"
+  ],
+  "ra": 86.8914,
+  "dec": 82.9087,
+  "T0": "2013-06-03T05:59:32.666180Z",
+  "T0_ref": "Swift/BAT trigger 557274（GCN 14731 通告 05:59:32 UT；GCN 14736 BAT refined；官方 Swift-BAT notice gcn.gsfc.nasa.gov/other/557274.swift GRB_TIME 21572.66 SOD=05:59:32.66 UT；Swift/BAT GRB 官方目录 external/swift_bat 快照 trigger_time=2013-06-03T05:59:32.666180Z, name_alt=BAT 557274）；GCN 14733 XRT 起测 06:51:16.2 UT=触发后 3103.6 s 与亚秒值自洽",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -16,11 +20,32 @@
   "pos_ref": "GCN 14732",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。2027-01-01 审核（fsy@qoder）：（1）身份与 T0：Swift/BAT 触发 trigger=557274（GCN 14731 报 05:59:32 UT；GCN 14736 BAT refined；官方 Swift-BAT notice gcn.gsfc.nasa.gov/other/557274.swift GRB_TIME 21572.66 SOD=05:59:32.66 UT；external/swift_bat 目录 trigger_time=2013-06-03T05:59:32.666180Z、name_alt=BAT 557274）→ T0 取 2013-06-03T05:59:32.666180Z（旧值 2013-06-03T05:59:32Z 为整秒），δ=+0.666180 s（<1 s 直接改 T0，不写 T0_offset）；T0_ref 已补。互证：GCN 14733「XRT began observing at 06:51:16.2 UT, 3103.6 seconds after the BAT trigger」与亚秒 T0 相符（整秒 T0 给 3104.2 s）。（2）定位：旧 ra/dec=86.859/+82.91 实为 GCN 14736 BAT 地面位（1.6′ radius 90%）、与 pos_ref=GCN 14732 的 0.8″ 错配；按 §3.1 优先级①取 GCN 14732 Swift-UVOT 光学/UV 对应体位置 RA,Dec=86.8914,+82.9087（0.8″ radius, 90% containment）→ ra=86.8914、dec=82.9087、pos_error=0.8、pos_error_confidence=90、pos_ref=GCN 14732。备查：GCN 14731 BAT 在轨位 86.954/+82.934（3′ 90%）；GCN 14732/14733 XRT 初位 86.8938/+82.9099（3.7″ 90%）；GCN 14737 enhanced XRT 86.89660/+82.90853（1.5″ 90%）；UKSSDC xrt_positions/00557274 终版 86.89575/+82.90849（2.1″ 90%，HEASOFT 6.35.2，2027-01-01 实开）；未检索到更晚的文献光学位（见检索段）。（3）alias：新增「GRB 130603A」（GCN 14731 原文用名）、「GRB130603A」（GCN 14750 原文用名 GRB130603A）、「BAT 557274」（Swift/BAT 目录 name_alt、GCN 14731 trigger=557274）。（4）tag/sub_tag：tag=[grb]；sub_tag 增 lgrb——GCN 14736 T90=76±19 s（15-350 keV）、external/swift_bat 目录 t90=69.128±23.42629 s（15-350 keV）、Anderson+2018 Table 2 Type=L（long）。（5）T0 改动后全表时间轴（§3.8）：57 行 10keV X 射线行来自 UKSSDC Swift Burst Analyser（00557274，2027-01-01 实取 xrt_flux_pc_DENSITY_incbad.qdp 逐行核对 Time/Flux Density 与库值一致），其时间轴为「Time since BAT trigger」（亚秒触发历元）→ time 不动、mjd=T0+time 统一重算（7 位小数，较旧 mjd +0.66618 s），其余列不动、source 恒空；非 X 射线行按来源绝对时刻保 mjd、time 平移 −0.66618 s（旧值为旧整秒 T0 口径）或按原文窗口/中点更新。（6）lc 复核与补录（63→85 行；非 X 射线 6→28 行）：① GCN 14750（Searchlight Obs. Network，SON/NM1 0.40m，New Mexico，Apogee Alta U42 CCD）：V 行 18.78±0.13 保留（MID-UT 06:44:21 UT→time=2688.33 s，旧 2689.0 s 系旧整秒 T0 口径；补 time_err=180 s=3×120/2）；补录 clear 行 18.79±0.07（MID-UT 06:59:55 UT→time=3622.33 s、time_err=420 s=7×120/2；原文明确 unfiltered/clear 且未给其他波段口径→band=G）；参考星 USNO B1.0 1729-0016610（R=16.49）差分零点，原文未声明 AB/Vega→mag_system 留空，无银消改正声明→Gext_corr=n。② GCN 14734（MITSuME 协作组，MITSuME 50cm Okayama（OAO））补录 6 行探测：两历元（MID-UT 11:29:09/11:59:26 UT、T0+[day] 0.22890/0.24993、T-EXP 1560/1500 s）g'/Rc/Ic=18.3±0.3/18.4±0.2/18.1±0.3 与 18.9±0.3/18.8±0.2/18.2±0.3；time=19776.33/21593.33 s（MID-UT−T0_new）、time_err=780/750 s（T-EXP/2）；MID-UT 与起点+半曝不完全相等，按原文 MID-UT 照录（同 MITSuME 先例）；SDSS 目录定标、未声明星等系统→mag_system 留空；Gext_corr=n；原文 g'→filters.json 键 g。③ GCN 14755（MITSuME 50cm Akeno）3 行 3σ 上限（g'/Rc/Ic >19.4/>19.4/>18.7，GSC2.3 定标）数值保留（band g/Rc/Ic、upperlimit=y、err 留空）；time 23442.0→23441.33 s（MID-UT 12:30:14 UT 绝对时刻不变，旧值为旧整秒 T0 口径）；补 time_err=4527 s（T-EXP 9054/2；T0+[hour]=4.175 为起测 10:10:04 UT 口径、MID-UT 按原文照录）；mag_system 留空；Gext_corr=n。④ GCN 14813（IKI/AAO，Abastumani AS-32 0.7m）2 行 R 探测：原 time=58774.0/138557.0 s 实为 T_start（22:19:06/次日 20:28:49 UT）相对旧整秒 T0 的起点秒数、非中点；按原文表列「t-t0, mid, d」=0.69976/1.62003 d 改 time=60459.264/139970.592 s（与 T_start+(mid−start)≈22:47:12/20:52:23 UT 自洽）、补 time_err=1350/1170 s（9×300/2、13×180/2）；数值 20.30±0.09/21.60±0.19 保留；无滤光片图像以 SDSS 恒星 R 星等（ugriz→BVRI，Lupton 2005 变换）定标→band=R 保留；未声明系统→mag_system 留空；Gext_corr=n。⑤ GCN 14738（Swift/UVOT）补录 7 行：white 19.61±0.15、b 19.71±0.15、u 19.19±0.13 探测；v >19.02、uvm2 >19.63 为 3σ 上限；uvw1 19.62±0.39、uvw2 20.25±0.37 标注 (2.8 sigma) 边缘探测（按库内先例 GRB070107 存探测并在行注记；原文称 uw2 possible detection 提示 z<~1.5、非红移测量→redshift 留空）；time/time_err=(T_start+T_stop)/2 与 (T_stop−T_start)/2（§3.8 窗口约定）；band 用 filters.json 官方 UVOT 键 uvot-*；原文只称 UVOT photometric system（Breeveld+2011）未明示 Vega/AB→mag_system 留空；原文明确 not corrected for Galactic extinction E(B-V)=0.06→Gext_corr=n。（7）Anderson+2018（MNRAS 473, 1512；DOI 10.1093/mnras/stx2407；arXiv:1709.06232）Table 2 AMI-LA 15.7 GHz 非探测 8 历元补录（band=15.7GHz、upperlimit=y、mJy）：Type=L、Radio flag=N、Telescope=UVOT（注 d：forced Gaussian fit 定点 UVOT 位）；历元 Start MJD/积分/日期：56446.32/1.0h/06-03、56447.47/1.0h/06-04、56448.55/1.0h/06-05、56450.43/1.0h/06-07、56453.40/1.0h/06-10、56460.45/3.0h/06-17、56467.44/1.0h/06-24、56473.35/1.0h/06-30，均 Sig<4σ_s（无 *）；按 Issue #2227/PR #2223 口径取官方 4σ_s=4×RMS 上限 0.52/0.68/0.40/0.40/0.36/0.20/0.40/0.32 mJy（正、flux_density_err 留空），PySE forced-fit 原值±1σ 与 Sig/RMS 逐行写入行 comment 备查；time=起始 MJD+半积分−T0（起始 2 位小数 ±432 s）、time_err=半积分 1800/5400 s（§3.8）、mjd=T0+time；表列 Days post-burst 与起始−T0 一致；Concat 行（0.10±0.03 mJy/beam，3.3σ_s，RMS 0.03，4σ_s=0.12）无单一历元锚点未入库、值留 comment；射电银消改正不适用→Gext_corr=n、mag_system 留空。版本：OUP VoR 文章页 403（Cloudflare）；ORA 机构库 VoR 排版 PDF（MNRAS 473, 1512–1536）表题/表注 a–k 实核（其印刷版 Table 2 仅示部分行、全表在线机读版 OUP 不可达）；Table 2 GRB130603A 9 行逐值取 arXiv:1709.06232v1 源码 tables_ami_cat_mnras.tex L717–725 并与 ORA VoR 表注互证；CDS-VizieR 当日整站 Page unavailable；已登记 audit/unverified.tsv（substituted）。（8）去重：X 射线行不参与去重；光学/UV 各行为不同仪器/滤光片/历元，无 24 列完全重复；无转引重复；GCN 14734 Okayama 探测与 GCN 14755 Akeno 上限为不同望远镜/历元独立测量（原文各自独立观测），均保留。（9）元数据：articles 新增 Anderson+2018（MNRAS 473, 1512，DOI 10.1093/mnras/stx2407）与 Volnova+2021（An. Acad. Bras. Cienc. 93，DOI 10.1590/0001-3765202120200883，样本表检索留证）；extra_data.audit={status:reviewed, auditor:fsy@qoder, date:2027-01-01}；无 catalog_data/derived；无文献支持的确定宿主→host_galaxy 留空。（10）测光检索（2027-01-01）：仓内 gcn/archive 目录不存在（0 篇）；external/rssgrbag/lightcurve.jsonl 140 行 0 命中；external/grbsn_webtool/SourceData 无本源目录；external/swift_bat 892 行、swiftgrbba、mpe_greiner、swift_xrt_live 有本源行（仅身份/T0/谱参数互证），uvot_grb、heasarc_grbcat、fermi_gbm、konus_wind 等无命中。外部：GCN 站 https://gcn.nasa.gov/circulars?query=130603A 命中 11 篇（14731/14732/14733/14734/14736/14737/14738/14740/14750/14755/14813），逐篇打开 gcn.nasa.gov/circulars/<n> 与 GSFC 镜像 gcn.gsfc.nasa.gov/gcn3/<n>.gcn3 全文核对（11/11 属本暴，含测光者为 14734/14738/14750/14755/14813）；UKSSDC burst_analyser/00557274（XRT qdp 两文件逐行核对 57 行；UVOT qdp 7 滤光片均 404 无数据）、xrt_positions/00557274、grb_region/557274 已开；Swift-BAT notice 557274.swift 已开；TNS 检索页（2026-12-31 实查）No results found；ADS API 401、SciX API 401、OpenAlex 429、Semantic Scholar 429（登记 audit/unverified.tsv search-limited，不据此断言无文献）；Crossref query.title=130603A 0 条；arXiv API all:\"130603A\"/all:130603A 0 条；Roming+2017 UVOTGRB 二级目录（MAST HLSP readme 实读）覆盖 2005-01-17 至 2010-12-25，不含 2013 年本源；Rhodes+2026 AMI-LA 在线目录（下载 CSV 919 数据行，2027-01-01 实取）无 GRB 130603A（仅 2014 年起）；Curtin+2023 CHIME/FRB（arXiv:2208.00803v1 TeX Table 1/2 逐名清点 7+39 暴）无本源；Dainotti+2024 grbLC（SLAC-Gamma-Rays/grbLC mag_files/130603A_mag.txt 404、源清单无本源）；Volnova+2021 Table II 行列「130603A / 44.0m / 18.8(A) / GCN 14806」核对为转引错位（GCN 14806 实属 GRB 130606A 的 AAO 行；该表 130606A 行反挂 GCN 14813=本源 AAO 行，两行疑互换），汇总表转引不取数。结论：补录 22 行（GCN 14734 Okayama 6、GCN 14738 UVOT 7、GCN 14750 clear 1、Anderson+2018 AMI 8），lc 共 85 行。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "fsy@qoder",
+      "date": "2027-01-01"
+    }
+  },
+  "articles": [
+    {
+      "name": "Anderson+2018",
+      "url": "https://doi.org/10.1093/mnras/stx2407",
+      "title": "The Arcminute Microkelvin Imager catalogue of gamma-ray burst afterglows at 15.7 GHz",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Volnova+2021",
+      "url": "https://doi.org/10.1590/0001-3765202120200883",
+      "title": "IKI GRB-FuN: observations of GRBs with small-aperture telescopes",
+      "source": "fsy@qoder"
+    }
+  ],
   "host_galaxy": null
 }
