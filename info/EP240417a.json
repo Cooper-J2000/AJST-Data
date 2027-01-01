@@ -3,27 +3,59 @@
   "alias": [],
   "ra": 177.442,
   "dec": -15.438,
-  "T0": "2024-04-17T18:46:10Z",
-  "T0_ref": null,
+  "T0": "2024-04-17T15:12:33Z",
+  "T0_ref": "GCN 36161（Hu et al., EP Team，EP-WXT 触发通告）原文照录：「We report on the detection of a fast X-ray transient EP240417a at 2024-04-17T15:12:33 (UTC) by the Wide-field X-ray Telescope (WXT) onboard the Einstein Probe (EP) mission during a calibration observation.」（整秒精度；external/ 无 EP 目录快照，无亚秒可补）；Choza+2026（2026MNRAS.551g1370C）表 1 与 Chopra+2026（arXiv:2607.16420）表 1 独立同值 15:12:33",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Einstein Probe",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "fxt"
+  ],
+  "pos_error": 180,
+  "pos_ref": "GCN 36161 原文照录：「The position of the source is R.A. = 177.442 deg, DEC = -15.438 deg (J2000) with an uncertainty of 3 arcmin (radius, 90% C.L. statistical and systematic)」；3′=180″",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "EP-WXT 快 X 射线暂现源（GCN 36161 标题「EP240417a: EP-WXT detection of a fast X-ray transient」，EP 调试期 calibration observation 中发现；Aryan+2025 ApJS 281,20 与 Choza+2026 MNRAS 551,stag1370 样本均列为 EP-FXT）→tag=fxt；无任何波段对应体探测（光学 Rc>20.7 GCN 36178、i~23 AB GCN 36211、射电 ATA 4 条 3σ 上限 Choza+2026 均非探测）、无红移、无 γ 射线对应体（Ravasio+2026 A&A 715,A402 表 4 列入无 γ 对应体清单）→sub_tag 留空。【T0 纠错】原 bot T0=2024-04-17T18:46:10Z 与 EP 无关——恰为同日另一事件 Fermi GRB 240417A 的 GBM 触发时刻（GCN 36151 trigger 735072375.64676/240417782；external/fermi_gbm 快照 trigger_time=2024-04-17T18:46:10.647Z），属 bot 错锚同日他源家族（δ=T0_old−T0_true=+12817 s），改锚 EP 触发通告 2024-04-17T15:12:33Z。【GRB 240417A alias 四证否证】①角距 108.56°（(177.442,−15.438) vs GBM (30.7,−49.7) 球面逐点计算）≫GBM 统计误差 12.8°；②时差 12817 s=3.56 h；③几何：GBM 源为 t90=1.024±0.607 s 短暴（fermi_gbm 快照），EP240417a 为 ≥1500 s 软 X 射线爆发（GCN 36161 原文「The flare lasted for at least 1500 seconds」），误差盒不相交、时标量级不符；④引用链：GCN 36161/36178/36211 无一互引 GRB 240417A，Aryan/Choza/Ravasio/Chopra 样本均单列 EP240417a——不设 alias，GRB 240417A 为独立事件。【定位】GCN 36161 WXT 位 3′(90% C.L.)→pos_error=180″、confidence=90；Choza+2026 表 1 同值 dec=−15.438，Chopra+2026 表 1 作 −15.437（转写差异，不采）。【lc 时间轴】原 2 行 time 锚观测起点且以错 T0 计（δ=+12817 s）：YAHPT 行改窗口中点（原文窗口 2024-04-18T16:35:20.400–16:55:30，中点 16:45:25.2，半窗宽 604.8 s；原文总曝光 1500 s 与窗宽 1209.6 s 矛盾，如实记录）；SOAR 行改起点+半总曝光（起点 2024-04-20T00:22:04.167，1100 s/2 帧，+550 s；原文「~2.4 days after the X-ray trigger」与新 T0 自洽 Δ=2.382 d）；mjd 全表按新 T0 恰 7 位重算。【检索留证 2027-01-01】仓内 gcn/archive 46,198 篇：grep「EP240417a」3 篇（36161/36178/36211，即全部相关通告）；grep「240417」另 4 篇均属 Fermi GRB 240417A（36151/36160/36173/39784 时间戳巧合）；GCN 站 gcn.nasa.gov/circulars 检索 3 篇同集；SciX 元数据域「EP240417a」3 篇（同上 3 GCN，citation_count 均 0）、「EP 240417a」0、「EP240417」0、「GRB 240417A」2 篇（36151/36160）；SciX 全文域 body:「EP240417a」1、body:「EP 240417a」1、body:「240417a」2＝Chopra+2026（arXiv:2607.16420，表 1 样本行 T0/T100/位置，无测光）＋Aryan+2025（ApJS 281,20 VoR 已核：附录 D 仅归功 GCN 36178 为首上限出处，Lulin 未观测本源，无新测光）；citations(2024GCN.36161....1H) 0；arXiv API all:「EP240417a」0；TNS 网页检索 name=EP240417a「No results found」（API 无 key 403）；EP-FXT 样本论文 6 篇逐一开文 grep「240417」：Choza+2026 附录表 A1 含 ATA 4 条射电 3σ 上限→补入 4 行，Ravasio+2026 仅样本统计表（无时间锚测光点，不入 lc），Guo+2025/Liang+2026/Chen+2026/Devaki+2026 命中 0。external 快照互证：fermi_gbm 含 GRB240417782（无关他源）、swift_bat/swift_grb/konus_wind 2024-04-17 无触发、grbsn_webtool/rssgrbag 无本源。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）——2027-01-01 审核修正：原 bot 值 2024-04-17T18:46:10Z 为同日 Fermi GRB 240417A 触发（错锚，δ=+12817 s），改为 EP-WXT 触发 2024-04-17T15:12:33Z（GCN 36161）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Aryan+2025",
+      "url": "https://iopscience.iop.org/article/10.3847/1538-4365/adfc69",
+      "title": "Search for the Optical Counterpart of Einstein Probe–discovered Fast X-Ray Transients from the Lulin Observatory",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Choza+2026",
+      "url": "https://arxiv.org/abs/2607.27439",
+      "title": "Radio Follow-Up of Einstein Probe Fast X-Ray Transients",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Chopra+2026",
+      "url": "https://arxiv.org/abs/2607.16420",
+      "title": "Detectability of Gravitational-wave counterparts of EP-FXTs observed during the O4b LIGO-Virgo-KAGRA Observing Run",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Ravasio+2026",
+      "url": "https://arxiv.org/abs/2610.28734",
+      "title": "The (missing) gamma-ray counterparts to Einstein Probe events: I. Search for keV-GeV counterparts of Einstein Probe fast X-ray transients",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
