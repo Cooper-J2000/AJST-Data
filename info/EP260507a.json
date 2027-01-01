@@ -6,24 +6,30 @@
   "ra": 206.89822,
   "dec": -22.23566,
   "T0": "2026-05-07T13:47:57Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "WXT",
+  "T0_ref": "GCN 44488: The transient triggered EP-WXT (ID: 01709261593) at 2026-05-07T13:47:57 (UTC)（整秒照录；external/ 无 EP 目录快照，不自行补亚秒，§3.2）",
+  "T0_offset": -13,
+  "T0_offset_ref": "GCN 44500: the event started at T0=2026-05-07T13:47:44.0 (UTC)，i.e. 13 s before the GCN 44488 trigger（事件起点为另一物理量，标准 T0 保触发锚；B89-90 裁定）",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
   "tag": [
     "fxt",
     "grb"
   ],
-  "pos_error": 0.5,
+  "pos_error": null,
   "pos_ref": "GCN 44489",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "定位（§3.1 第1类，2026-12-31 裁定 pos_error<1″ 光学位优先）：现坐标为 GCN 44489 LCO 1m/SINISTRO 光学对应体天体测量位（RA 13:47:35.57, Dec -22:14:08.40 J2000，原文括注十进制 206.89822/-22.23566，PanSTARRS 定标）。定位链备查：EP-WXT (206.895, -22.243, 3′=180″, 90% C.L., GCN 44488) → EP-FXT 星上 (206.8963, -22.2361, 20″, 90%, GCN 44488) → EP-FXT 地面精化 (206.899, -22.2364, ~10″, 90%, GCN 44500) → 光学位（本值）；Kinder SLT 独立定位（GCN 44490: 206.898196, -22.235661, 误差 1″）与本位角距实算 0.08″，互证成立。pos_error 旧值 0.5（arcsec，bot）在 GCN 44489 原文中无出处（通告未给对应体定位误差），移除置 null；pos_error_confidence 留空（来源未声明置信水平，不沿用 WXT 通告 90% 口径）。T0=EP-WXT 触发时刻（GCN 44488 整秒照录；external/ 无 EP 目录快照，亚秒不自行补，§3.2 ①级通告口径）；GCN 44500 精化分析「the event started at T0=2026-05-07T13:47:44.0 (UTC)」为事件起点、早于触发 13 s，是另一物理量而非触发时刻更正，按 B89-90 裁定标准 T0 保触发通告时刻、事件起点落 T0_offset=-13。alias GRB260507B 同一性四证（GCN 44499，Fermi-GBM Sub-Threshold Detection）：①空间：GBM Targeted Search 定位与 EP 一致，原文「spatial association probability of 93.5%」；②时差：信号最显著处原文「~T0-4 s on a 16 s timescale」（T0=2026-05-07T13:47:57 UTC 同文给出），且原文「There was no Fermi-GBM onboard trigger around the EP trigger time」；同日 GRB 260507A 为另一事件（GCN 44493：GBM 触发 2026-05-07 20:28:00 UT=T0+24003 s，位置 RA=287.5, Dec=-21.3 与 EP-WXT 位角距实算 73.84°，同名异源不并入 alias）；③几何：原文「Fermi-GBM had full spatial and temporal coverage of the transient EP260507a」；④引用链：GCN 44499 标题「GRB 260507B / EP260507a」且正文引 Fu et al., GCN 44488 并复述同一 T0。alias 沿用 bot 裸名形态 GRB260507B（GCN 44499 标题原文用名「GRB 260507B」，同义无空格规范形，证据串即本段）。tag：fxt（GCN 44500 原文 fast X-ray transient）+ grb（GCN 44499 软 Band 谱亚阈值伽马射线探测，Epeak=70 keV）；sub_tag 留空：GCN 44500 仅 T90>15 s（WXT 观测 15 s 后自主中断，下限非测定），GCN 44499 未给时长，无目录 t90，不足以判 lgrb/sgrb，列待决。lc 审核（2027-01-01，本账号）：43 行→46 行（新增 GCN 44496 NOT g/r/i 3 行；17 行 bot 重复/误值行置 discard=y），活跃 29 行。bot 行时间普遍按 GCN 44500 事件起点（13:47:44）锚定或与其混用（系统性 +13 s 族），已逐块按通告原文重算；GCN 44494/44501/44588 bot 双重导入行判重（其上限行 main 上 upperlimit 本已为 y，无误标）；44495 为探测行双重导入判重；GCN 44501 H 行 mag_system 按原文 Vega 纠正（audit 行误标 AB）；GCN 44588 Hs band 行由 H 改 filters.json 既有键 Hs；GCN 44490 自身 MJD 列与正文/t−t0 列矛盾（差约 5.4 min）已行注如实记录；活跃行 mjd 全表由 T0+time 重算并统一 7 位小数。检索留证（2027-01-01）：①仓内 gcn/archive（46,198 篇，覆盖至 GCN 46319）全文检索子串 260507a/260507b（大小写不敏感）命中 19 篇，其中本源通告 15 篇（GCN 44488-44501、44588、44605）逐篇实读；②SciX（api.scixplorer.org）：q=EP260507a 命中 16（15 本源 GCN+1 邻源 EP260527a GCN）、q=「GRB 260507B」命中 1（GCN 44499）、q=GRB260507B 命中 0、body:（全文域）命中 0、citations(2026GCN.44488....1F) 命中 0；③arXiv API：all:EP260507a 命中 0、all:「GRB 260507B」命中 0；④样本论文核查：Aryan+2025（ApJS 281, 20, doi:10.3847/1538-4365/adfc69，arXiv:2504.21096）首年样本 EP240414a-EP250315a，全文 260507 命中 0 → 不含本源，articles 不登记（GCN 44490 所引 ApJ 983, 86 经 SciX 核实为 SN 2024ggi 论文，与本源无关）；⑤GCN 站 /events/ep260507a 404（EP 类事件无事件页），/circulars/44488 与 /circulars/44588 实开、subject+正文与仓内 archive 逐字一致；⑥TNS www.wis-tns.org 匿名检索 HTTP 403（通道受限，见 audit/unverified.tsv；15 篇通告均未给 AT/SN 命名，不据此断言无 TNS 条目）；⑦external/rssgrbag 全文 0 命中、external/grbsn_webtool 无本源目录。结论：无研究论文级测光表需补录，本源测光仅见于上述 15 篇 GCN；本次补录 3 行（GCN 44496）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
