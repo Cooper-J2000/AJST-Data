@@ -4,23 +4,29 @@
   "ra": 131.9974583,
   "dec": 52.38186111,
   "T0": "2024-11-13T19:12:53Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "WXT",
+  "T0_ref": "GCN 38211（EP 团队通告）：trigger ID 01709120178，EP-WXT 星上触发 2024-11-13T19:12:53 (UTC)；Dai+2026a (arXiv:2603.26213) 同值；通告与专文均只给整秒、无亚秒",
+  "T0_offset": -214.0,
+  "T0_offset_ref": "GCN 38211 原文：The telemetry data show that the flare started at 2024-11-13T19:09:19 (UTC)——事件起点早于星上触发 214 s；GCN 38238 亦复述（the earlier starting time of the transient ... 2024-11-13T19:09:19 UTC）",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": 1.53,
   "tag": [
     "fxt"
   ],
-  "pos_error": 0.5,
-  "pos_ref": "GCN 38233",
-  "redshift_type": "value",
-  "redshift_ref": "GCN 38449",
-  "comment": null,
+  "pos_error": null,
+  "pos_ref": "GCN 38233（LBT/LBC r' 光学对应体 RA 08:47:59.39 Dec +52:22:54.7，Pan-STARRS 天测定标；§3.1①类）；Dai+2026a (arXiv:2603.26213) 同值复述",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 38449（Keck/LRIS [O II]3727 @9420 A，z=1.53，原文自述 tentative）；Dai+2026a 同值采用并以宿主 phot-z 1.58(+0.19/-0.16)（Bagpipes）互证",
+  "comment": "【审核 2027-01-01，Rusty-Harpoon@Zcode(A)，PR #2729】EP-WXT 触发的快速 X 射线暂源。专文 Dai+2026a (arXiv:2603.26213，Science 投稿中) 提出首个 dirty fireball 原型（GRB-like E_iso~1.4e51 erg、Ep 上限 <=2.4 keV、mildly relativistic jet Gamma~20 近轴视线（θv<θc；原文明确排除 off-axis：'an off-axis jet can be ruled out'）；0.5-4 keV T90=204+-24 s，T05=T0+3 s、T95=T0+207 s）；Fermi/GBM 星上触发与 targeted search 均非探测（GCN 38238）→不加 grb 标签，sub_tag 留空待决（dirty fireball 分类无受控词，词表不扩）。\n【T0】保持 bot 值 2024-11-13T19:12:53Z（触发时刻；通告/专文均无亚秒）。事件起点 19:09:19 UT 早于触发 214 s→T0_offset=-214 s（GCN 38211 原文句为证）。bot T0 未改，故 X 射线行时间轴问题不存在（本源本就 0 行 keV 行）；全表 mjd=T0+time 自洽（|差|<=1 s 程序断言）。\n【定位】ra/dec 保持 GCN 38233 LBT/LBC r' 光学对应体（08h47m59s.39 +52d22m54s.7，Pan-STARRS 天测；§3.1①类）；Dai+2026a 同值复述。GCN/专文均未声明定位误差与置信水平→删 bot 无出处值 pos_error=0.5arcsec（旧值备查）、pos_error_confidence 留空。备查：EP-FXT 自主跟进位 131.9964,52.3815（10″ 90% CL stat+sys，GCN 38211）；Dai+2026a 精化为 131.9968,52.3818（10″ 90%）；Swift/XRT enhanced 位 131.9998,52.3819（14.2arcsec 90%，GCN 38248）。\n【红移】z=1.53：Keck/LRIS 低 S/N 谱 [O II]3727 @9420 A（GCN 38449，原文自述 tentative）；redshift_type value→spec。Dai+2026a Bagpipes phot-z 1.58(+0.19/-0.16) 互证。2MASX J08480182+5222544（z=0.115 spec，投影距 ~20arcsec/~40 kpc，chance align ~3%）不成协（Keck 谱在暂源位无 z=0.115 谱线；GCN 38233/38449）→宿主为暂源位延展源（见 host_galaxy）。\n【alias 不新增】同日同名异源四证否定：GRB 241113A=Swift/BAT trigger 1267501 @2024-11-13T07:48:13 UT、BAT 位 RA16.576,Dec-22.667（GCN 38194）——与本源（19:12:53 UT、RA131.997,Dec52.382）时差 41080 s、角距 123.2 deg（haversine 实算）、仪器几何无关、GCN 链零互引；EP241113b/GRB 241113B（另一库内源，WXT 位 110.233,46.800、burst start 11:22:50 UT，GCN 38214）——角距 15.1 deg、时差 28203 s，且该源有 SVOM/ECLAIRs gamma-ray 触发而本源 GBM/ECLAIRs 均无探测。四证均不成立→不建 alias。TNS 通道受限（audit/unverified.tsv），无 AT 名可采；GCN 38233 主题的 'EP 241113a' 为同名空格变体，非独立别名。\n【lc 处置】原 4 行全保留并修正：WINTER J 行 time 由窗口起点改中点（起曝 2024-11-14T11:44:10.899 UT+1800 s）、bot mjd=T0+time(59477.0) 数值自洽（浮点尾差 3.2e-8 s）而 time 为截断起点（缺 .899 s），随中点化与 7 位规范化重算；LBT r 行 bot mjd 数值正确（=T0+time）但为 float 全精度非 7 位小数，规范化并补 time_err=660 s；eMERLIN 两行 time 由窗口起点改中点（§3.8）、mjd 规范化。新增 47 行=Dai+2026a：Table S3 SVOM/VT 10 行（VT-R 探测 5、VT-B 上限 3+探测 2；窗口中点口径，非探测为 3-sigma）、Table S4 Mephisto 14 行（源位置 3sigma/5sigma 限值并存，取 5sigma 落盘、3sigma 行注；MJD 为原文明示观测中点，mjd 保留源 5 位精度）、Table S5 TRT-SRO/GOT/PAT17 20 行（源位置 5-sigma 上限，原文 Mid Time 至 ms；原文 Clear→band=G）、正文 Keck/MOSFIRE 3 行（J/H/Ks 源位置上限，原文 ~6.83/6.85/6.87 d after trigger→time_err=432 s）。keV 行 0 行未涉及；最终 51 数据行。\n【不入库的命中（留证）】GCN 38225 MASTER-Tunka/Kislovodsk 误差盒多指向 C 波段上限（13.1-15.3，12 行 coadd 表）——按 2026-12-20 维护者裁定（rule 7b）不入 lc、不入 unverified.tsv；专文 Table S2 GBM 3sigma 能流量上限（8-900 keV 积分、Band/PL 模型假定）、Ravasio+2026 (A&A 715) GBM/LAT 积分上限、Meduri+2026 (arXiv:2610.30722) 中微子上限——积分灵敏度上限不入库（§7 口径）；Swift/XRT 弱探测近似流量 1E-13 erg/cm2/s（0.3-10 keV 积分、Gamma=2 固定，GCN 38248）不具单色 Fν 语义→不入 lc；EP-FXT 流量仅图（Fig.1/2）无表、Table S1 为观测日志（无流量列）；宿主光度入 host_galaxy.photometry。\n【Gext_corr 全行 n】WINTER/LBT/eMERLIN/VT/Mephisto/TRT/GOT/PAT17/MOSFIRE 原文均无银消改正声明（Dai+2026a 全文检索 extinction 仅命中 X 射线 Gal 吸收 NH 参数化句；GCN 38233 明示 not corrected for the foreground Galactic extinction）；射电 2 行物理上不适用。\n【检索留证 2027-01-01】(1)仓内 gcn/archive：grep 'EP241113a'→7 篇、'EP 241113a'→1 篇（38233）、trigger 01709120178→1 篇、坐标串（131.996/131.999/52.381/08 47 59）交叉→同 8 篇、引用链 GCN 38211/38221→无新增；8 篇全精读。(2)GCN 官方站：query=EP241113a→7 篇、query=241113a→19 篇中 EP 侧仅 38233 →合计 8 篇＝仓内一致，archive 覆盖（46319）后无后续通告。(3)SciX：元数据 q=\"EP241113a\"→10 篇（7 GCN+3 研究）、q=\"EP 241113a\"→1 篇；全文 body:(\"EP241113a\" OR \"EP 241113a\")→18 篇；arXiv API metadata all:\"EP241113a\"→2 篇。(4)样本论文逐一开文 grep（arXiv/MDPI/PDF 全文）：Aryan+2025 (ApJS 281,20, arXiv:2504.21096) EP241113a/EP 241113a=0 命中（仅 EP241113b 1 处，不同源）；Choza+2026 (MNRAS 551, arXiv:2607.27439)=0；Liang+2026 (ApJ 999, arXiv:2602.06321)=0；Becerra+2026 (A&A 705, arXiv:2510.13015)=0；命中且开文：Wu+2025 (Galaxies 13,62) 样本表 2 处、O'Connor+2025 (ApJL 993, arXiv:2509.07141) 样本行、Ravasio+2026 (A&A 715, arXiv:2610.28734) GBM/LAT 限值表、Guo+2025 (ApJL 995, arXiv:2510.13533) 样本行、Meduri+2026 (arXiv:2610.30722) 样本行、arXiv:2610.00508 转述 3 处、ApJL 1006 (arXiv:2607.14317) 比较句 6 处、ApJL 1013 (arXiv:2611.23380) 6 处——均无本源新测光。(5)TNS：网页 captcha 拦截、API 401 无 key→search-limited 登记。(6)结论：可入库测光=专文 S3/S4/S5+MOSFIRE（47 行）+GCN 既有 4 行，本 PR 补 47 行。\n【bot mjd 精度模式（系统性候选，本 PR 不跨源）】bot 全部 mjd 以 float 全精度落盘（如 60629.322916666664，15-16 位），违反 SCHEMA『换算值保留 7 位小数』；数值本身均正确（row1-4=T0+自身 time，row1 浮点尾差 3.2e-8 s），真实问题=time 为截断起点（缺 .899 s）＋float 非 7 位格式，重算因中点化与 7 位规范化。同日建源 EP241113b 疑同款，建议批次排查。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
+  },
   "articles": [
     {
       "bibtex": "@ARTICLE{2026ApJ..1005..214P,\n       author = {{Pang}, Sen-Lin and {Zhang}, Biao and {Dai}, Zi-Gao},\n        title = \"{Fast X-Ray Transients from Magnetar-driven Relativistic Electron─Positron Pair Winds}\",\n      journal = {\\apj},\n     keywords = {Gamma-ray bursts, Magnetars, Non-thermal radiation sources, 629, 992, 1119},\n         year = 2026,\n        month = jul,\n       volume = {1005},\n       number = {2},\n          eid = {214},\n        pages = {214},\n          doi = {10.3847/1538-4357/ae7a62},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2026ApJ..1005..214P},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
@@ -31,11 +37,112 @@
     },
     {
       "bibtex": "@ARTICLE{2026ApJ..1006L..62D,\n       author = {{Dai}, Cui-Yuan and {Wang}, Xiang-Yu and {Zhang}, Bing},\n        title = \"{EP241113a: Dissipative Photospheric Emission from a Dirty Fireball}\",\n      journal = {\\apjl},\n     keywords = {X-ray transient sources, Gamma-ray bursts, Relativistic jets, Radiative transfer, High energy astrophysics, Black holes, 1852, 629, 1390, 1335, 739, 162, High Energy Astrophysical Phenomena},\n         year = 2026,\n        month = aug,\n       volume = {1006},\n       number = {2},\n          eid = {L62},\n        pages = {L62},\n          doi = {10.3847/2041-8213/ae8ba8},\narchivePrefix = {arXiv},\n       eprint = {2608.03043},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2026ApJ..1006L..62D},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
-      "name": "Dai+2026",
+      "name": "Dai+2026b",
       "source": "bot",
       "title": "EP241113a: Dissipative Photospheric Emission from a Dirty Fireball",
       "url": "https://ui.adsabs.harvard.edu/abs/2026ApJ..1006L..62D"
+    },
+    {
+      "name": "Dai+2026a",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "An energetic dirty fireball detected in soft X-rays",
+      "url": "https://arxiv.org/abs/2603.26213"
+    },
+    {
+      "name": "O'Connor+2025",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The Redshift Distribution of Einstein Probe Transients Supports Their Relation to Gamma-Ray Bursts",
+      "url": "https://doi.org/10.3847/2041-8213/ae146b"
+    },
+    {
+      "name": "Ravasio+2026",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The (missing) gamma-ray counterparts to Einstein Probe events: I. Search for keV-GeV counterparts of Einstein Probe fast X-ray transients",
+      "url": "https://doi.org/10.1051/0004-6361/202662045"
+    },
+    {
+      "name": "Guo+2025",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "The Formation Rate and Luminosity Function of Fast X-Ray Transients from Einstein Probe",
+      "url": "https://doi.org/10.3847/2041-8213/ae2745"
+    },
+    {
+      "name": "Wu+2025",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Early Optical Follow-Up Observations of Einstein Probe X-Ray Transients During the First Year",
+      "url": "https://doi.org/10.3390/galaxies13030062"
+    },
+    {
+      "name": "Meduri+2026",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Search for high-energy neutrinos from Einstein Probe detected Fast X-ray Transients using 14 years of IceCube muon track data",
+      "url": "https://arxiv.org/abs/2610.30722"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "ra": 131.9974583,
+    "dec": 52.38186111,
+    "redshift": 1.53,
+    "redshift_type": "spec",
+    "photometry": [
+      {
+        "band": "J",
+        "mag": 22.8,
+        "mag_err": 0.13,
+        "mag_sys": "AB",
+        "source": "Dai+2026a"
+      },
+      {
+        "band": "H",
+        "mag": 23.11,
+        "mag_err": 0.3,
+        "mag_sys": "AB",
+        "source": "Dai+2026a"
+      },
+      {
+        "band": "Ks",
+        "mag": 22.06,
+        "mag_err": 0.27,
+        "mag_sys": "AB",
+        "source": "Dai+2026a"
+      },
+      {
+        "band": "u",
+        "mag": 24.86,
+        "mag_err": 0.21,
+        "mag_sys": "AB",
+        "source": "Dai+2026a"
+      },
+      {
+        "band": "g",
+        "mag": 24.91,
+        "mag_err": 0.28,
+        "mag_sys": "AB",
+        "source": "Dai+2026a"
+      },
+      {
+        "band": "r",
+        "mag": 24.97,
+        "mag_err": 0.3,
+        "mag_sys": "AB",
+        "source": "Dai+2026a"
+      },
+      {
+        "band": "i",
+        "mag": 24.51,
+        "mag_err": 0.2,
+        "mag_sys": "AB",
+        "source": "Dai+2026a"
+      },
+      {
+        "band": "z",
+        "mag": 24.19,
+        "mag_err": 0.29,
+        "mag_sys": "AB",
+        "source": "Dai+2026a"
+      }
+    ],
+    "comment": "宿主=暂源位置延展源：Keck/MOSFIRE J/Ks 图像延展天体（2024-11-20，JHKs 定标 2MASS）+ GTC/HiPERCAM ugriz（2025-01-07T01:21:20.6 UT，54.2 d，40x30 s，afterglow 已消失；定标 SDSS u/Pan-STARRS riz/Legacy g）+ Keck/LRIS 暂源位低 S/N trace（[O II] z=1.53 tentative，16.78 d mid-time）。Bagpipes SED phot-z 1.58(+0.19/-0.16)。原文未单列宿主坐标，按暂源位计；2MASX J08480182+5222544（z=0.115，~20arcsec）经 Keck 谱排除成协（GCN 38233/38449）",
+    "source": "Dai+2026a"
+  }
 }
