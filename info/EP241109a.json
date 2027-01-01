@@ -3,8 +3,8 @@
   "alias": [],
   "ra": 18.36205,
   "dec": 0.01881,
-  "T0": "2024-11-09T06:10:00Z",
-  "T0_ref": null,
+  "T0": "2024-11-09T06:01:55Z",
+  "T0_ref": "GCN 38140（EP team 通告原文）：triggered the on-board processing unit at 2024-11-09T06:01:55Z (UTC)（trigger ID 01709118383，通告只给整秒、无亚秒）；互证：Aryan+2025（ApJS 281, 20, DOI 10.3847/1538-4365/adfc69）Table 2 的 T0 (UTC) 列同值 2024-11-09T06:01:55；KAIT 自述 starting at 06:09 UT, 7 minutes after the trigger（GCN 38150）与 06:01:55 自洽（06:01:55+7 min=06:08:55≈06:09）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Einstein Probe/WXT",
@@ -13,10 +13,10 @@
     "stellar-flare"
   ],
   "pos_error": null,
-  "pos_ref": null,
+  "pos_ref": "GCN 38141：EP-FXT 误差圆内证认对应体 Gaia DR3 2534635509050352256，坐标取 GCN 内 VizieR 链接坐标 018.36205003099 +00.01880744277（ICRS），四舍五入记 18.36205/+0.01881；后续双证认见 comment",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "2027-01-01 审核（Rusty-Harpoon@Zcode(A)，PR #2632）。\n\n【T0 改锚】bot 原值 2024-11-09T06:10:00Z（t0_basis=meta_trigger）与 BOOTES-7 对该警报的响应起点 Nov. 9, 06:10 UT（GCN 38141 原文 responded to the alert on Nov. 9, 06:10 UT）吻合，属后续望远镜观测起点误锚家族（Issue #84 同机制），现改锚 EP 触发通告 GCN 38140 的 WXT 星上触发时刻 2024-11-09T06:01:55Z（δ=T0新−T0旧=−485 s）。external/ 无 EP 目录快照（硬规则 20：EP 源 T0 只能回通告原文），通告只给整秒、无亚秒可查，按通告精度照录整秒。本源无 EP 精化分析通告（GCN 站检索仅 38140/38141/38150 三篇，无 refined 通告），无 T0_offset。BOOTES-7 通告自述 i.e. 2-min after trigger 与其 06:10 UT 不自洽（06:01:55 后实为 8.1 min）、1-h after the event 为约数且未给精确事件起点时刻，按 §3.10 如实记录、不据此设 T0_offset；KAIT 7 minutes after the trigger（GCN 38150）与 06:01:55 自洽。lc 全表 2 行均按新 T0 计算（本 PR 新建，原 0 行、无 X 射线行）。\n\n【定位】ra/dec=已证认对应体 Gaia DR3 2534635509050352256 的天测坐标（GCN 38141 内 VizieR 链接坐标 018.36205003099 +00.01880744277 ICRS 取整；§3.1 第①优先级：亚角秒光学对应体位＞X 射线位＞触发地面位），与 bot 原值一致故坐标未改、补记 pos_ref；EP-FXT 定位 R.A.=18.3599 deg DEC=0.0184 deg、uncertainty of about 15 arcsecs (radius, 90% C.L. statistical and systematic)（GCN 38140 原文）备查。GCN/文献均未给该 Gaia 星位置误差数值，pos_error 与 pos_error_confidence 留空（Gaia DR3 天测精度亚毫角秒级，未实测单星误差数值不臆填）。同一性四证：①角距——Gaia 星位与 FXT 位角距 7.88 arcsec（Δα·cosδ=7.74″、Δδ=1.48″，逐对实算），位于 15 arcsec（90% C.L.）误差圆内；②时差——同一次 EP 触发自主跟随，无第二候选事件；③几何——对应体为银河系 dMe 星（d≈71.83 pc，Teff≈3200 K，GCN 38140），光行时间与本地闪几何相容；④引用链——GCN 38141/38150 均互引 GCN 38140，BOOTES-7/KAIT 独立指向同一 Gaia 星测得衰减/光谱。本源与同名 GRB 无涉：仓内 archive 与 GCN 站均不存在 GRB 241109A 事件（46,198 篇 subject/eventId 检索 241109A/a 仅命中本源 3 篇通告），无 GRB alias 可立。\n\n【分类 stellar-flare 维持】GCN 38141（BOOTES-7 0.6m，San Pedro de Atacama）：该星 clear 波段 40 min 内亮度下降 0.8 mag，confirming EP241109a as due to a stellar flare；GCN 38150（KAIT + Shane 3m/Kast）：B 波段降近 3 mag、Kast 3500-10000 A 光谱呈红连续+强 Balmer+Ca II H&K+TiO 发射线，consistent with a typical dMe star spectrum；Wang+2025（Galaxies 13, 62）与 Aryan+2025（ApJS 281, 20，§A.2.24）均按 stellar flare 收录。tag 用既有词表 stellar-flare；sub_tag 留空（词表无 dMe/flare-star 细分键，不新造 EP 专键）。\n\n【零测光检索留证（2027-01-01）】①仓内：gcn/archive 46,198 篇全文检索（python 遍历 subject+body+eventId，写法 EP241109a 与 EP 241109a）命中 3 篇（GCN 38140/38141/38150，均无表格化测光，仅文字描述 0.8 mag/40 min 下降与 B 降近 3 mag）；触发号 01709118383 检索仅命中 38140；external/rssgrbag/lightcurve.jsonl 与 external/grbsn_webtool/SourceData 均 0 命中；②GCN 站（gcn.nasa.gov）：站内检索 query=EP241109a 恰 3 篇（38140/38141/38150，与 archive 一致，archive 截止 GCN 46319 之后无新增通告），query=EP 241109a/GRB 241109A 的 100 条为宽匹配噪声、其标题无一含 241109；三篇官方页已实取核对（gcn.nasa.gov/circulars/38140、38141、38150）；③SciX（legacy 端点 api.scixplorer.org/v1，主端点 WAF 拦截）：元数据域 all:\"EP241109a\"、all:\"EP 241109a\"、all:EP241109 均 0 命中；title/abstract 字段命中 3 篇 GCN 通告；全文域 body:\"EP241109a\" 命中 1 篇、body:\"EP 241109a\" 命中 1 篇、full:\"EP241109a\" 命中 4 篇＝3 GCN+Wang+2025（Galaxies 13, 62）；全文域三式去重后共 3 GCN+2 研究论文〔含 Aryan+2025 ApJS 281, 20，R2 复核更正并列表述〕；arXiv API all:\"EP241109a\"/all:\"EP241109\" 0 命中；TNS（wis-tns.org 站内检索）EP241109a 无结果；引用链：SciX citations() 对 2024GCN.38140....1L/2024GCN.38141....1P/2024GCN.38150....1Z 均 0 引用，全文 body:\"GCN 38140\"/\"GCNC 38140\"/\"GCN38140\" 检索 0 命中；④结论：入库 2 行——Aryan+2025 Table B1（VoR 机读表，=正文 Table 8/附录 A1+A2 同一逻辑表）两次 SLT r 波段星等探测（13.99±0.03、13.94±0.13，AB/SDSS 定标）；Wang+2025 仅 GCN 摘录式事件总结表（位置/FXT 误差圆/0.8 mag 下降/dMe 光谱均与三篇 GCN 同值），无新测光不入行；Aryan+2025 同表另有 2 条 r>19.9、>19.1 场极限（脚注 c：Corresponding upper limit from the same field），按 2026-12-20 维护者裁定（宽视场/场典型深度限量不入 lc，commit 1f6f7da7+94e83ea0 口径）不入库、不入 unverified.tsv。\n\n【lc 行级口径】两行均取原文 Tmid−T0 列（7.38 h/8.10 h）为 time、Tmid−Tstart（0.32 h/0.15 h）为 time_err（§3.8 窗口中点/半窗宽；40cm SLT 7×150s、12×30s 叠加含塔内开销，原文 Tmid 与 MJDstart+半窗自洽）；自洽实算：T0+Tstart=60623.545498→与原文 MJDstart=60623.545 一致（7.06 h 行），T0+Tstart=60623.582581→与原文 MJDstart=60623.583 一致（7.95 h 行，原文列间舍入内互洽）；mjd=T0+time 换算恰 7 位小数（60623.5588310/60623.5888310）；AB 系统照录（原表列头 Magnitude (AB mag)，SDSS 定标）；表注 The magnitudes in the table are not corrected for the expected foreground extinction（VoR Table B1 Notes 原文）→Gext_corr=n 留证；派生消光列全空。\n\n【文献】Aryan+2025 数值以 IOP VoR（DOI 10.3847/1538-4365/adfc69，含机读表 apjsadfc69t5_ascii.txt）为准，与 arXiv:2504.21096 v2（2025-08-19）Table A2 逐值核对一致（行数 4 行、脚注 c/d/e 同文）；两篇研究文章登记 articles[]，GCN 通告 0 条不入。多目标文献：Aryan+2025 Table 1/2/3/B1 覆盖库内约 50 个 EP 源（本任务 PR 路径白名单不含 leads/，文献级卡请维护者或后续审核补建）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
@@ -24,8 +24,28 @@
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "2027-01-01 审核改锚：bot 原值 2024-11-09T06:10:00Z 实为 BOOTES-7 响应起点（GCN 38141: Nov. 9, 06:10 UT）误锚；现 T0=GCN 38140 WXT 星上触发 2024-11-09T06:01:55Z",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Aryan+2025",
+      "url": "https://doi.org/10.3847/1538-4365/adfc69",
+      "title": "Search for the Optical Counterpart of Einstein Probe-discovered Fast X-Ray Transients from the Lulin Observatory",
+      "bibtex": "@ARTICLE{2025ApJS..281...20A,\n       author = {{Aryan}, Amar and {Chen}, Ting-Wan and {Yang}, Sheng and {Gillanders}, James H. and {Kong}, Albert K. H. and {Smartt}, S. J. and {Stevance}, Heloise F. and {Yang}, Yi-Jung and {Aamer}, Aysha and {Gupta}, Rahul and {Fan}, Lele and {Hou}, Wei-Jie and {Hsiao}, Hsiang-Yao and {Kumar}, Amit and {Lai}, Cheng-Han and {Lee}, Meng-Han and {Lee}, Yu-Hsing and {Lin}, Hung-Chin and {Lin}, Chi-Sheng and {Ngeow}, Chow-Choong and {Nicholl}, Matt and {Pan}, Yen-Chen and {Pandey}, Shashi Bhushan and {Sankar}, Aiswarya K. and {Srivastav}, Shubham and {Sun}, Guanghui and {Wang}, Ze-Ning},\n        title = \"{Search for the Optical Counterpart of Einstein Probe Discovered Fast X-ray Transients from Lulin Observatory}\",\n      journal = {The Astrophysical Journal Supplement Series},\n         year = 2025,\n        volume = {281},\n         pages = {20},\n          doi = {10.3847/1538-4365/adfc69}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Wang+2025",
+      "url": "https://doi.org/10.3390/galaxies13030062",
+      "title": "Early Optical Follow-Up Observations of Einstein Probe X-Ray Transients During the First Year",
+      "bibtex": "@ARTICLE{2025Galax..13...62W,\n       author = {{Wu}, Siyu and {P{\\'e}rez-Garc{\\'i}a}, Ignacio and {Castro-Tirado}, Alberto J. and {Hu}, Youdong and {Gritsevich}, Maria and {Caballero-Garc{\\'i}a}, Mar{\\'i}a D. and {S{\\'a}nchez-Ram{\\'i}rez}, Rub{\\'e}n and {Guziy}, Sergiy and {Fern{\\'a}ndez-Garc{\\'i}a}, Emilio J. and {Garc{\\'i}a Segura}, Guillermo and {P{\\'e}rez-del-Pulgar}, Carlos and {Xiong}, Dingrong and {Zhang}, Bin-Bin},\n        title = \"{Early Optical Follow-Up Observations of Einstein Probe X-Ray Transients During the First Year}\",\n      journal = {Galaxies},\n         year = 2025,\n        volume = {13},\n         pages = {62},\n          doi = {10.3390/galaxies13030062}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
