@@ -1,30 +1,35 @@
 {
   "transient_id": "EP250228a",
   "alias": [],
-  "ra": 103.60631,
-  "dec": -41.5716,
-  "T0": "2025-02-28T05:53:00Z",
-  "T0_ref": null,
+  "ra": 103.60555,
+  "dec": -41.57187,
+  "T0": "2025-02-28T03:59:09Z",
+  "T0_ref": "GCN 39525（EP 团队触发通告）：The transient triggered EP-WXT (ID: 01709132122) at 2025-02-28T03:59:09 (UTC)（通告只给整秒、无亚秒；external/ 无 EP 目录快照，硬规则 20 只能回通告原文）；互证 GCN 39531 同值 2025-02-28T03:59:09 (UTC)；UKSSDC Swift-XRT EP follow-up 页 EP_FIELD00021 （obsID 00019581001）记 T0: 2025-02-28 03:59:09 UT 同值（2027-01-01 实取）；旁证自洽：Swift first observation 05:50:11 UT = T0+6662 s ≈ 1.9 hr after the trigger（GCN 39527 自述 ~340 s of data around 1.9 hr after the trigger）；MASTER-OAFA 通告 pointed 12029 sec after trigger at 07:19:38 UT（GCN 39526；07:19:38−03:59:09=12029 s 恰吻合）；Lulin SLT i 堆叠起点 10:54 UT = T0+24891 s ≈ 6.91 hr（GCN 39543 表 t−t0=6.91 hr 列）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Einstein Probe",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
   "tag": [
-    "fxt"
+    "stellar-flare"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 3.6,
+  "pos_ref": "UKSSDC Swift-XRT Einstein Probe follow-up 页 EP_FIELD00021（obsID 00019581001，2027-01-01 实取 https://www.swift.ac.uk/EP/EP_FIELD00021/）：enhanced position RA=103.60555 DEC=-41.57187、Err 3.6 arcsec（radius, 90% confidence，表注 The position was enhanced using astrometry derived from the Swift UVOT）；互证 GCN 39527 XRT 位 RA=103.60631 DEC=-41.57160、4.4 arcsec (radius, 90% confidence)，两位角距 2.27 arcsec（Δα·cosδ=2.05″、Δδ=0.97″，逐项实算）自洽",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "2027-01-01 审核（Rusty-Harpoon@Zcode(A)，PR #2752）。\n\n【T0 改锚】bot 原值 2025-02-28T05:53:00Z（t0_basis=meta_trigger、t0_note 称 meta trigger-time）与 Swift 对本事件的 TOO 观测起点吻合（GCN 39527 原文：at 05:53 UT, Swift obtained an Target of Opportunity observation of EP250228a），属后续望远镜观测起点误作触发（Issue #84 族机制）；UKSSDC EP_FIELD00021 页记 first observation 2025-02-28 05:50:11 UT、first slew 05:50:43 UT，05:53:00 不对应任何仪器事件。现改锚 EP 触发通告 GCN 39525 的 WXT 星上触发时刻 2025-02-28T03:59:09Z（δ=T0新−T0旧=−6831 s，comment 与 T0_ref 留证）。external/ 无 EP 目录快照，通告只给整秒、无亚秒可查，照录整秒。EP 精化通告 GCN 39531 无「事件起点 T0=…」句式，不设 T0_offset。旁证：MASTER-OAFA（GCN 39526）自述 pointed 12029 sec after trigger at 2025-02-28 07:19:38 UT，07:19:38−03:59:09=12029 s 恰吻合；若用 bot 旧 T0 仅差 5198 s，反证旧锚错误。\n\n【定位】ra/dec 由 bot 原值 RA=103.60631 DEC=-41.5716（GCN 39527 XRT 位，4.4 arcsec radius 90% confidence，留备查）改为 UKSSDC Swift-XRT enhanced position RA=103.60555 DEC=-41.57187、3.6 arcsec（radius, 90% confidence；obsID 00019581001，UVOT astrometry enhanced，2027-01-01 实取 https://www.swift.ac.uk/EP/EP_FIELD00021/；两位角距 2.27″=Δα·cosδ 2.05″+Δδ 0.97″，逐项实算）；在线值无仓内快照，取数日期 2027-01-01（UTC）已记 pos_ref。其余 X 射线位备查：EP-FXT 首通告位 103.6021/-41.5715 ±20″ 90%（GCN 39525，与 XRT 位角距 11.34″）、EP-FXT on-ground 精化位 103.6059/-41.5710 ±10″ 90%（GCN 39531，与 enhanced 位角距 3.27″）、EP-WXT 位 103.607/-41.581 ±3′ 90%（GCN 39525，角距 33.89″）。§3.1 第①优先级（亚角秒光学对应体天测位）未启用：EP 团队（GCN 39531）指认 likely 对应体 Gaia DR3 5563280076339409920 但通告未给该星坐标；本审核内 CDS VizieR/TAP（tapvizier.cds.unistra.fr 连接超时）、HEASARC XAMIN 亦未取得该星坐标，按「未打开不引用」不取 Gaia 坐标，留待后续审核补①类位。对应体指认为 likely（非光谱确证），按 §3.5 候选宿主只记 comment、不建 host_galaxy。\n\n【分类 stellar-flare】tag fxt→stellar-flare：GCN 39531（EP 团队）Given that the localisation of this source is well aligned with the position of Gaia DR3 5563280076339409920, EP250228a is likely a stellar flare associated with this star；旁证①FXT 谱 4T apec 多温成分 kT=6.6(+3.4/-1.3)、1.4(+0.69/-0.35)、0.63(+0.16/-0.23)、0.17(+0.04/-0.06) keV（90% C.L.，GCN 39531）为恒星耀发典型谱形；旁证②UKSSDC EP_FIELD00021 记该 XRT 源 Rank 2 (O, Outbursting known source)、The source is 3.9-σ above the RASS limit（已知 X 射线源爆发，与耀星一致）；旁证③GCN 39543 SLT 差分图无可信超额流量、we probably missed the flaring stage。GCN 39543 标题仍称本事件 fast X-ray transient（bot fxt 标签来源，重分类依据如上）。sub_tag 留空（tags.json 无恒星耀发细分键，不新造 EP 专键）。\n\n【同名异源核查】同日存在 Fermi GRB 250228A（GBM trigger 762420231/250228308；GCN 39547/39674/39680），四证否证与 EP250228a 同源：①时差——GBM 触发 2025-02-28T07:23:46.16 UT 与 EP 触发 03:59:09 UT 差 12277.16 s（3.41 hr）；②角距——EP 位 (103.60631,-41.5716) 与 GBM 位 (94.90,-46.81) 角距 8.141°（逐对实算）；③台址/仪器几何——GBM/Swift-BAT-GUANO 为独立高能触发链，与 EP WXT/FXT 无成协证据；④引用链——EP 四通告（39525/39527/39531/39543）与 GRB 250228A 三通告零互引。不设 GRB 250228A alias。\n\n【零测光检索留证（2027-01-01）】①仓内：gcn/archive 46,198 篇 python 全文检索（subject+body+eventId），写法 EP250228a 与 EP 250228 命中 5 篇（GCN 39525/39526/39527/39531/39543）；触发号 01709132122 命中 1 篇；Gaia DR3 5563280076339409920 命中 2 篇；同日窗口名扫描 GRB 250228A 命中 3 篇（均属同名异源 GRB 250228A）、GRB 250227/GRB 250301 均 0；Swift obsID 00019581001、EP_FIELD00021、Swift J0654 均 0；external/rssgrbag/lightcurve.jsonl 与 external/grbsn_webtool/SourceData 均 0 命中。②GCN 站（gcn.nasa.gov/circulars?query=EP250228a）恰 5 篇，与 archive 一致（archive 截止 GCN 46319 之后无新增通告）。③SciX（api.scixplorer.org/v1，Bearer token）：元数据域 q=\"EP250228a\" 命中 5 篇（全为上述 GCN 通告）、全文域 full:\"EP250228a\" 命中同 5 篇、body:\"EP250228a\" 0 篇；arXiv API all:\"EP250228a\" 与 all:\"EP 250228a\" 均 0；引用链 citations(2025GCN.39525....1L/2025GCN.39531....1L/2025GCN.39543....1A) 均 0；同团队 Lulin SLt 论文 Aryan+2025（ApJS 281,20，DOI 10.3847/1538-4365/adfc69）实际下载 VoR HTML 与全部 5 个机读表（t1-t5 ascii），grep 250228 全 0 命中（其 Table B1 止于 EP 241208a/MJD 60653.676，早于本源观测日 MJD 60734，不构成样本覆盖）；Wu+2025（Galaxies 13,62）SciX 全文域无 EP250228a 命中。④TNS：www.wis-tns.org API 与网页检索均 HTTP 403（无 API key），通道受限已在 audit/unverified.tsv 登记（search-limited），不据此断言无 TNS 条目。⑤结论：无研究文献级测光可补；可入库测光仅 GCN 39543 的 SLT 4 行 + UVOT U 1 行（行注见 lc）；MASTER-OAFA >19.2 mag（GCN 39526，指向中心 06h55m12.36s/-41d21m41.5s，距源位 15.36′，远在 WXT 3′/FXT 20″ 误差圆外）为指向视场中心限量，按 2026-12-20 维护者裁定（commit 1f6f7da7+94e83ea0 口径）不入 lc、不入 unverified.tsv。\n\n【lc 行级口径】本源无 X 射线（keV）行，T0 改锚后全表 4 行旧光学行按 §3.8 处理：bot 原行 time/mjd 全为旧 T0（05:53:00Z）历元且 mjd 本为 T0_old+time 换算值（非来源发布绝对时刻），故按新 T0 重算 time 与 mjd（保来源绝对锚、修 §3.2 中点语义），mjd=T0+time 恰 7 位小数。行 1/4（SLT 上限行）：i 堆叠起点 10:54:00 UT（GCN 39543 正文 started at 10:54 UT，MJD_start=60734.454 与之 3 位舍入自洽 60734.454167→.454），12×300 s 连续堆叠假设→中点 11:24:00 UT、time=26691 s、time_err=1800 s；r 堆叠起点 T0+8.08 hr=12:03:57 UT（GCN 表 t−t0=8.08 hr 列；MJD_start=60734.503 与 60734.502743 三位舍入自洽），24×300 s→中点 13:03:57 UT、time=32688 s、time_err=3600 s；mjd=60734.4750000/60734.5444097。行 2/3 为该 likely 对应体星（Gaia DR3 5563280076339409920）在相应堆叠帧中的星等（r=15.33±0.03、i=13.65±0.03，原文称与 SkyMapper 档案值一致、非耀发超额探测），锚同各自堆叠窗口；bot 原行 2/3 的 time=20160/mjd=60734.47847222222 为 bot 自造锚（11:29:00，无原文依据）弃用。原文 measured 3-sigma upper limits (in the AB system)、定标 SkyMapper（AB 系统）→4 行 mag_system=AB；原文末句 not corrected for the expected Galactic foreground extinction（A_i=0.20、A_r=0.27 mag，Schlafly & Finkbeiner 2011）→4 行 Gext_corr=n，派生消光列全空。新增 UVOT U 行（第 5 行）：GCN 39543 preliminary U=17.61±0.05(stat)±0.02(sys)（flux_density_err 照录 stat 0.05、sys 0.02 留行注）；锚按 UKSSDC EP_FIELD00021 该次访问清洗数据窗口 05:50:41-05:58:29 UT（353 s XRT GIT；UVOT 实际曝光未公布，§3.8 窗口中点/半窗宽）→time=6926 s、time_err=234 s、mjd=60734.2462384；UVOT 星等系统原文未声明→mag_system 留空（不按仪器惯例臆填）。telescope/instrument 规范化 Lulin(0.4m)/SLT（同库先例 PR #2632）。MASTER 行不入库理由见上段。\n\n【X 射线通量备查（不入 lc，均为能段积分流量而非单色 Fν，不可作 flux_density）】GCN 39527：XRT 0.3-10 keV 积分流量 (5.4±0.9)×10^-12 erg cm^-2 s^-1；UKSSDC EP_FIELD00021：mean 5.4±0.8、peak 7.0±1.5 ×10^-12 erg cm^-2 s^-1，mean rate 0.179±0.028 ct s^-1、peak 0.23±0.05 ct s^-1（353 s）；GCN 39531：EP-FXT 0.5-10 keV 积分流量 ~1.87(+0.09/-0.09)×10^-11 erg s^-1 cm^-2。Swift Burst Analyser 型 10keV 单色 Fν 行不适用：本事件非 Swift 触发 GRB、无 BAT 触发号，UKSSDC EP follow-up 产品不提供单色流量密度曲线。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "2027-01-01 审核改锚（PR #2752）：bot 原值 2025-02-28T05:53:00Z 实为 Swift TOO 观测起点（GCN 39527: at 05:53 UT, Swift obtained an Target of Opportunity observation）误锚（Issue #84 族）；现 T0=GCN 39525/39531 EP-WXT 星上触发 2025-02-28T03:59:09Z（UKSSDC EP_FIELD00021 同值；δ=−6831 s）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
   "articles": [],
   "host_galaxy": null
