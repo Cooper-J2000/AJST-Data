@@ -1,12 +1,15 @@
 {
   "transient_id": "GRB150523A",
   "alias": [
-    "GRB 150523396"
+    "GRB 150523A",
+    "GRB150523396",
+    "GRB 150523.396",
+    "bn150523396"
   ],
-  "ra": 115.33999633789062,
-  "dec": -45.43000030517578,
-  "T0": "2015-05-23T09:29:51.080000Z",
-  "T0_ref": null,
+  "ra": 115.28613,
+  "dec": -45.42011,
+  "T0": "2015-05-23T09:29:48.080000Z",
+  "T0_ref": "GCN 17863（Fermi GBM 团队：At 09:29:48.08 UT on 23 May 2015, the Fermi Gamma-Ray Burst Monitor triggered and located GRB 150523A (trigger 454066191 / 150523396)）＋GCN 17864（Fermi-LAT：At 09:29:48.08 UT on May 23, 2015 …）——§3.8 ①级触发仪器官方 GCN；旁证：external/fermi_gbm（FERMIGBRST 快照）trigger_time=2015-05-23T09:29:48.081Z、external/swiftgrbba trigger_time=2015-05-23T09:29:48.080Z、2FLGC FITS GRBDATE=2015-05-23 09:29:48（external/fermi_lat）。GCN 原文精度 0.01 s（.08），6 位小数为格式补零。旧值 2015-05-23T09:29:51.080000Z 系 bot 把 2FLGC trigger_met=454066191.08 s 按 2001-01-01T00:00:00 直接换算（＝2015-05-23T09:29:51.08）、未扣 3 个闰秒（2005-12-31、2008-12-31、2012-06-30；Issue #67 同类），偏晚 3.000 s。",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Fermi/GBM",
@@ -14,17 +17,61 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 3.7,
-  "pos_ref": "GCN 17866",
+  "pos_error": 0.78,
+  "pos_ref": "GCN 17872（Swift/UVOT 初步位置：RA 07:41:08.67=115.28613 deg、Dec -45:25:12.4=-45.42011 deg，0.78″ radius 90% confidence；与 GCN 17868 光学候选体 07:41:08.68/-45:25:12.3 ~1″、GCN 17866 Swift-XRT 115.2859/-45.4209 3.7″ 90%、UKSSDC XRT enhanced 115.28612/-45.42045 2.2″ 90% 一致）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)",
+  "comment": "审核 fsy@qoder 2027-01-01。\n\n【导入记录留底】原 comment「由 Fermi LAT 2FLGC 光变数据导入新建 (Ajello+2019)」。bot 原值：T0=2015-05-23T09:29:51.080000Z；ra/dec=115.33999633789062/-45.43000030517578（＝external/fermi_lat 2FLGC 行 (115.34, -45.43) 的 float32 截断，error_radius=0.08 deg）；pos_error=3.7、pos_ref「GCN 17866」与上述坐标不匹配（GCN 17866 的 XRT 位置为 115.2859/-45.4209，3.7″/90%，系错挂）；alias=「GRB 150523396」；sub_tag=「Fermi-LAT」；comment 仅导入注记。\n\n【身份】GRB 150523A ＝ Fermi/GBM 触发 454066191 / 150523396（GCN 17863：At 09:29:48.08 UT on 23 May 2015 … trigger 454066191 / 150523396）；Fermi-LAT 同步探测（GCN 17864：At 09:29:48.08 UT；RA,Dec=115.36,-45.40，0.10 deg 90% statistically；最高能光子 7 GeV，T0+118 s）；Konus-Wind 触发 T0=34189.641 s UT＝09:29:49.641（GCN 17870）；Suzaku WAM 触发 09:29:50 UT（GCN 17875）；Swift ToO（GCN 17873）XRT 探测到余辉（GCN 17866：RA,Dec=115.2859,-45.4209，3.7″ 90%，距 LAT 位 3.4′）、UVOT 探测（GCN 17872：115.28613,-45.42011，0.78″ 90%）；LCOGT 1-m Cerro Tololo 光学候选体（GCN 17868：07:41:08.68,-45:25:12.3，~1″）经 FTS 复测显著变暗确认余辉（GCN 17869）。外部快照互证：external/swiftgrbba（trigger_obs=Fermi: GCN 17863，uvot_mag U>20.5/White=21.83，xrt_ra/dec 115.28612/-45.42042，uvot_error_radius 0.78）、external/agile_mcal（MCAL 探测 09:30:20Z，0.4–100 MeV）、external/mpe_greiner（GRB X-ray position 07h41m26s -45°24′，Error 6′，粗）、external/fermi_gbm（FERMIGBRST bn150523396）与 external/swift_xrt_live 均指向同一事件，无同名混淆事件。\n\n【位置】按 §3.1 优先级 1（亚角秒级光学对应体天体测量）采用 GCN 17872（Swift/UVOT 初步位置）RA=115.28613、Dec=-45.42011，uncertainty 0.78″ radius 90% confidence → ra=115.28613、dec=-45.42011、pos_error=0.78、pos_error_confidence=90、pos_ref=GCN 17872。原 ra/dec（2FLGC LAT 位 115.34/-45.43，ERR 0.08 deg；GCN 17864 报 0.10 deg 90%）与 pos_error=3.7″/pos_ref=GCN 17866 错配，已纠正。旁证：GCN 17868 光学候选位 07:41:08.68/-45:25:12.3（~1″，与 UVOT 位角距 0.13″）；GCN 17866 XRT 初位 115.2859/-45.4209（3.7″/90%，距 UVOT 位 2.9″）；UKSSDC XRT enhanced 位置 115.28612/-45.42045，90% 误差 2.2″（距 UVOT 位 1.2″）（swift.ac.uk/xrt_positions/00020520 页 2027-01-01 实读；external/swift_xrt_live 快照同值）；swiftgrbba 快照 uvot_ra/dec=115.28612/-45.42011、0.78″ 同值。\n\n【T0】标准 T0=2015-05-23T09:29:48.080000Z：GCN 17863（Fermi GBM 团队）原文 At 09:29:48.08 UT on 23 May 2015 … triggered，GCN 17864（Fermi-LAT）同记 09:29:48.08 UT；旁证 external/fermi_gbm（FERMIGBRST）trigger_time=2015-05-23T09:29:48.081Z、external/swiftgrbba trigger_time=2015-05-23T09:29:48.080Z、2FLGC FITS GRBDATE=2015-05-23 09:29:48（external/fermi_lat）。GCN 原文精度 0.01 s（.08），6 位小数为格式补零。旧值 2015-05-23T09:29:51.080000Z 系 bot 把 2FLGC trigger_met=454066191.08 s 按 2001-01-01 T00:00:00 直接换算（2001-01-01+454066191.08 s=2015-05-23T09:29:51.08）、未扣 2001-01-01 之后插入的 3 个闰秒（2005-12-31、2008-12-31、2012-06-30；Issue #67 同类），偏晚 3.000 s；按 §3.2 直接改进 T0、不写 T0_offset（无 |偏移|>1 s 的真实爆发时刻证据）。2FLGC trigger_time=2015-05-23T09:29:47.996Z 与 GBM 差 0.084 s（≥60 ms，按 §3.8 报告：LAT 目录触发时刻口径，未采用、仅交叉验证）；Konus-Wind 09:29:49.641 UT（+1.561 s）、Suzaku WAM 09:29:50 UT（+1.92 s）为后随/同时仪器触发。Trigger_Instrument=Fermi/GBM 保持。\n\n【分类与元数据】Trigger_Instrument=Fermi/GBM；tag=grb；sub_tag 保留 Fermi-LAT（GCN 17864 探测；2FLGC 收录）并新增 lgrb：FERMIGBRST t90=82.4333±2.5728 s（50–300 keV，external/fermi_gbm；2FLGC gbm_cat_t90=82.433±2.573 同值）、GCN 17863 原文 T90≈74.2 s（50–300 keV）、GCN 17870 The long-duration GRB 150523A、GCN 17875 The long GRB 150523A。红移：9 篇 GCN 与所读文献均无测量或上限，redshift/redshift_type/redshift_ref 留空；host_galaxy=null。alias：新增 GRB 150523A（GCN 17863–17875 标题原文用名）、bn150523396（FERMIGBRST trigger_name，external/fermi_gbm 快照）、GRB 150523.396（external/fermi_lat 与 external/fermi_gbm name_alt 小数形）、GRB150523396（external/fermi_gbm name_alt / 2FLGC gbm_cat_name 目录形）；原 alias「GRB 150523396」按目录形规范为 GRB150523396，证据：GCN 17863 原文用名「trigger 454066191 / 150523396」（GCN 17864 同记 trigger 454066191 / 150523396）。\n\n【测光复核（lc 31 行＝光学/UV 6 行＋10keV X 射线 25 行）】\n(1) GCN 17872（Swift/UVOT）表：white T_start=33590 s/T_stop=39627 s/Exp=1150 s → 21.83±0.24；v 34212/40619/1433 → >20.5；u 32968/44748/2077 → >20.5。原文写明 T_start/T_stop 系「s after the LAT trigger」（LAT 触发 09:29:48.08 UT＝标准 T0，无需换算），只给窗口与总曝光 → 按 §3.8 time=窗口中点（white 36608.5、v 37415.5、u 38858 s），time_err=半窗宽（3018.5、3203.5、5890 s），真实曝光中点不可恢复。原导入 time=33525.92/34147.92/32903.92 s 既非 T_start 也非窗口中点，且按旧 T0=09:29:51.08 口径，已全部重算。upperlimit=y 两行（u、v）flux_density=20.5 为原文上限星等（正值）；white 为探测 21.83±0.24。3 行 mag_system=Vega：原文声明采用 UVOT photometric system（Breeveld et al. 2011, AIP Conf. Proc. 1358, 373）推定 Vega；原文明确未做银河系消光改正（E(B-V)=0.30，Schlegel et al. 1998）→Gext_corr=n。telescope/instrument 规范为 Swift/UVOT。\n(2) GCN 17868（Dichiara et al.）早期通告：LCOGT 1-m（Cerro Tololo）于 23:17 UT（~13.8 h after trigger）起以 SDSS r/i 观测，报候选体 R=20.2±0.1（USNOB-1 定标），只给观测起始、无曝光时长与中点。同一观测在同团队 GCN 17869 表中更新为 Mid time=13.87 hrs、Exp=10x120 s、r'=20.45±0.15（Δ=+0.25 mag，滤光片由 R 改记 r'）→ 按 §3.3(5)/§3.4 采用后版：GCN 17868 的 1 行保留溯源置 discard=y（时间取同一观测在 GCN 17869 的 13.87 h 中点 49932 s、time_err=600 s，band=R 照原文，mag_system 留空）；GCN 17869 的 13.87 h 行（discard=n，r=20.45±0.15，time=49932 s，time_err=600 s，telescope=LCOGT 1-m (Cerro Tololo)；原导入行台站名误写为 Faulkes Telescope South 且落在 instrument 列，已按列语义纠正）与 23.69 h 行（discard=n，FTS 2-m 自 05-24 08:53 UT ~23.4 h 起观测，r=21.20±0.22，time=85284 s，time_err=600 s，telescope=Faulkes Telescope South (2-m)）为有效版本。两 GCN 均写 calibrated against nearby USNOB-1 stars，未声明 AB/Vega → mag_system 留空（§3.10）；全文无银河系消光改正声明（检索依据见 PR）→Gext_corr=n。mjd 均由 T0+time 换算并保留 7 位小数（57165.8454407/57165.8194049/57165.8287451/57165.9736120/57166.3827787）。\n(3) X 射线 25 行（UKSSDC Swift Burst Analyser xrt_flux_pc_DENSITY_incbad.qdp 逐行核对其 time/flux_density/flux_density_err 一致；行数为 X 射线行不审核、不新增、不删改测光语义）：仅按 §3.8「保 mjd、平移 time」（SCHEMA §3.1 优先式）对齐新 T0：time 各 +3.000 s、mjd 不变，行数行序与其余列未动。注：UKSSDC Burst Analyser 自身 T0=MET 454066188=2015-05-23T09:29:45 UTC（BA 运行日志 t0=454066188；ToO 页 T0 09:29:45 UT），qdp 的 time 列原样入库且其绝对时刻取决于该 T0，故 bot 算出的 mjd（旧 T0+time）较 UKSSDC 自身绝对时刻晚 6.08 s；此系统性口径问题列入 PR 待决。\n\n【去重与版本裁决】同一观测的 GCN 17868（R 20.2±0.1）与 GCN 17869 13.87 h 行（r' 20.45±0.15）按 §3.4 版本裁决：旧版 discard=y、后版 discard=n（同一观测，非独立曝光）；其余无障碍重复；X 射线行不参与去重。\n\n【2FLGC 光变不入 lc 的依据】Ajello+2019 2FLGC FITS（external/fermi_lat/gll_2flgc_dr1.fits，行 GRBNAME=150523396、GCNNAME=150523A、GRBDATE=2015-05-23 09:29:48、GRBMET=454066191.08、RA/DEC=115.34/-45.43、ERR=0.08 deg、REDSHIFT=0.0=未知）含 25 个 LC_* 分箱矢量：LC_FLUX/LC_FLUX_ERR 单位 ph/cm^2/s、LC_ENE_FLUX/LC_ENE_FLUX_ERR 单位 erg/cm^2/s、LC_FLUENCE 单位 erg/cm^2，均为分箱积分光子/能量流量（非 Fν、非星等），按 SCHEMA flux_density 口径无对应表达，不入 lc（与 audit/leads/papers/ajello2019.md 判读一致）。\n\n【测光检索留证（2027-01-01）】仓内：本 worktree 无 gcn/archive 目录；external/rssgrbag（lightcurve.jsonl 140 行等）检索 150523 零命中；external/grbsn_webtool/SourceData（63 源）无本源；external/uvot_grb 零命中；external/*/normalized.jsonl 命中 4 条（fermi_lat、fermi_gbm（经 150523396）、swiftgrbba、agile_mcal），另 swift_xrt_live、mpe_greiner 表快照有本源行（均为目录/参数，不是新测光表）。外部：GCN 站 https://gcn.nasa.gov/circulars?query=150523A 命中 9 篇（17863/17864/17866/17868/17869/17870/17872/17873/17875）全部实读 circulars/<n>.json；同站按触发号 150523396、454066191 检索各命中 2 篇（17863/17864，无新增）。ADS API 无 token（api.adsabs.harvard.edu HTTP 401 Missing Authorization）→ 回退引擎：OpenAlex search=150523A 命中 17 条（9 条 GCN 记录＋8 条研究条目）、search=\"GRB 150523A\" 12 条；arXiv API 三种写法（\"GRB 150523A\"/\"150523A\"/\"GRB150523A\"）命中 0 篇（题录级）；Crossref query 未检得本源专篇；VizieR/SIMBAD（CDS）不可达（登记 audit/unverified.tsv search-limited）。实读 6 篇 arXiv PDF 并 grep 150523A：Ajello+2019（arXiv:1906.11403，2FLGC 目录）、Lan+2018（arXiv:1806.06690，两段发射样本）、Panaitescu+2017（arXiv:1605.09367，24 个 LAT 余辉，GRB 150523 仅高能流量/谱）、Prokhorov+2024（arXiv:2401.08946，样本表）、Maraventano+2025（arXiv:2503.17216，时滞样本）、Macera+2025（arXiv:2501.10507，瞬时谱样本，表列 GRB 150523A 0.00–34.87 s）——均无光学/UV/NIR/射电测光表、无红移，无可补录行；仓内文献级卡 audit/leads/papers/fraija2026.md 记本源仅见 Fig. A7 图版（mention-only，无测光）。结论：6 行光学测光经原文逐值核对（GCN 17872 3 行、GCN 17869 2 行、GCN 17868 1 行按版本裁决 discard=y），无其他具明确时间锚点的探测/上限；补录 0 行，lc 维持 31 行。未核实/通道受限：ADS 与 CDS/VizieR 通道受限登记 audit/unverified.tsv（status=search-limited），不据此断言无文献/无测光。",
   "sub_tag": [
-    "Fermi-LAT"
+    "Fermi-LAT",
+    "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "fsy@qoder",
+      "date": "2027-01-01"
+    }
+  },
+  "articles": [
+    {
+      "name": "Ajello+2019",
+      "url": "https://arxiv.org/abs/1906.11403",
+      "title": "A Decade of Gamma-Ray Bursts Observed by Fermi-LAT: The Second GRB Catalog",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Lan+2018",
+      "url": "https://arxiv.org/abs/1806.06690",
+      "title": "Characteristics of Two-episode Emission Patterns in Fermi Long Gamma-Ray Bursts",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Panaitescu+2017",
+      "url": "https://arxiv.org/abs/1605.09367",
+      "title": "Seven-year Collection of Well-monitored Fermi-LAT Gamma-Ray Burst Afterglows",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Prokhorov+2024",
+      "url": "https://arxiv.org/abs/2401.08946",
+      "title": "A blind search for intraday gamma-ray transients with Fermi-LAT: Detections of GRB and solar emissions",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Maraventano+2025",
+      "url": "https://arxiv.org/abs/2503.17216",
+      "title": "High energy time lags of gamma-ray bursts",
+      "source": "fsy@qoder"
+    },
+    {
+      "name": "Macera+2025",
+      "url": "https://arxiv.org/abs/2501.10507",
+      "title": "Gamma-ray burst prompt emission spectra at high energies",
+      "source": "fsy@qoder"
+    }
+  ],
   "host_galaxy": null
 }
