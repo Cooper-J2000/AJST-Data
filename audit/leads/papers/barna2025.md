@@ -14,7 +14,7 @@ ZTF 6 年（2018–2024）千新星冒充者（Kilonova Imposters）样本研究
 
 ## 涉及源一览
 
-> `status` 全部为 `mention-only`（未在此提取他源数值）；下表仅列与本仓库 `info/` 匹配的 34 个库内源。
+> 除已 `extracted` 者外，`status` 多为 `mention-only`（未在此提取他源数值）；下表仅列与本仓库 `info/` 匹配的 34 个库内源。
 
 | 源 | 仓库名（obj_id） | 表 1 / 仓库行数 | 源级卡 | status | 增量判读 |
 |---|---|---|---|---|---|
@@ -34,7 +34,8 @@ ZTF 6 年（2018–2024）千新星冒充者（Kilonova Imposters）样本研究
 | SN2020vyv | ZTF20acigusw | 表 1＋仓库 7 行 | 无 | mention-only | 库内待审零测光源，需与 Ho+2023 表 4 核对去重 |
 | SN2020xlt | ZTF20aclfmwn | 表 1＋仓库 21 行 | 无 | mention-only | 已审源但仅 3 行 TNS（Ho+2023 表 4 尚待补），仓库 21 行为潜在真增量 |
 | SN2018bcc / SN2018gjx / AT2019esf / AT2019kyw / SN2019qav / SN2020ikq / SN2020jmb | ZTF18aakuewf 等 | 6–118 行 | 无 | mention-only | 多已审并收录 Ho+2023 表 4 或专文光变；仓库 ZTF 警报点与强迫测光须仔细去重 |
-| GRB170817A / GRB201103B / ZTF20aajnksq / ZTF20abtxwfx / ZTF21aaeyldq / GRB210204A / ZTF21aahifke / ZTF22aaajecp / ZTF22aabjpxh / ZTF22acaruqr / ZTF23aabmzlp / ZTF23aaoohpy | AT2017gfo / ZTF* | 1–35 行 | 无 | mention-only | 多已有 GRB/余辉专文或 ZTFReST 光变，仓库可作新文献引用及漏点核查 |
+| GRB170817A / GRB201103B / ZTF20aajnksq / ZTF20abtxwfx / ZTF21aaeyldq / GRB210204A / ZTF21aahifke / ZTF22aaajecp / ZTF22aabjpxh / ZTF22acaruqr / ZTF23aaoohpy | AT2017gfo / ZTF* | 1–35 行 | 无 | mention-only | 多已有 GRB/余辉专文或 ZTFReST 光变，仓库可作新文献引用及漏点核查 |
+| ZTF23aabmzlp | ZTF23aabmzlp | 仓库 7 行（4 探测帧，3 对重复；未入表 1） | 无（本 PR #2683 审核） | extracted（2027-01-01 fsy@qoder：4 探测帧已逐值对官方仓库核对，重复行按 §3.4 取首现行，同帧 GCN 33229/TNS 两位小数舍入值按 §4 归并；仓库 type=afterglow） | 已随 PR #2683 采用为 ZTF 探测行主来源（§4 同行评审数据 > GCN），另补入 GCN 33229 g>19.7 前检测上限 |
 
 ## 增量门槛判读
 

@@ -1,29 +1,46 @@
 {
   "transient_id": "ZTF23aabmzlp",
-  "alias": [],
-  "ra": 172.5687149,
-  "dec": 65.8527808,
-  "T0": "2023-01-28T06:14:00Z",
-  "T0_ref": null,
+  "alias": [
+    "AT2023azs",
+    "AT 2023azs"
+  ],
+  "ra": 172.5686167,
+  "dec": 65.8527797,
+  "T0": "2023-01-28T06:14:06.002880Z",
+  "T0_ref": "GCN 33229 ZTF 首测（发现）帧 MJD 59972.25979170（=JD 2459972.7597917；TNS 对象页 2023azs phot 328027 同帧 JD 2459972.7597917，r=17.42±0.04 ABMag；2027-01-01 取 https://gcn.nasa.gov/circulars/33229）；本源无高能触发，T0 取发现时刻。TNS 页头 Discovery Date 2023-01-28 06:14:05.856（=MJD 59972.25979，为同历元 5 位小数舍入，差 0.147 s）未采用。",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "ZTF",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": "GCN 33229",
+  "tag": [
+    "orphan-afterglow"
+  ],
+  "pos_error": 0.02,
+  "pos_ref": "GCN 33253 VLA 射电对应体位置（RA 11:30:16.468, Dec +65:51:10.007, J2000, RMS statistical accuracy ±0.02″；https://gcn.nasa.gov/circulars/33253，2027-01-01 取）；旧值 GCN 33229/TNS 光学发现位 172.5687149/+65.8527808（相距约 0.15″）备查",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "2027-01-01 审核（fsy@qoder）。\n①身份与别名：ZTF23aabmzlp = AT2023azs（GCN 33229–33297 用名「ZTF23aabmzlp/AT2023azs」；TNS 对象页 2023azs 名「AT 2023azs」，Internal name=ZTF23aabmzlp，发现报告 2023TNSTR.228....1A；TNS 关联 AstroNote 2023-21＝2023TNSAN..21....1A，与 GCN 33229 同文同值）。alias 增补 [AT2023azs, AT 2023azs]，均有出处。TNS Type 截至 2027-01-01 仍为「---」（无分类报告、无光谱、无红移）。\n②触发与 T0：无高能触发——GCN 33229 明言末次非探测至首测窗口内『No gamma-ray triggers have been reported so far』；GCN 33297 的 Swift 是后随 XRT 观测不是触发设备，原 bot 值 Trigger_Instrument=Swift、t0_basis=meta_trigger 均误；改 Trigger_Instrument=ZTF（ZTF 发现/报出，按本库 ZTF 发现 orphan-afterglow 先例 ZTF23aamxeqf/ZTF21aayokph/ZTF20aajnksq 口径），t0_basis=first_detection。原 T0=2023-01-28T06:14:00Z（取自 GCN 33229『06:14 UT』整分）改为 ZTF 首测帧 MJD 59972.2597917＝2023-01-28T06:14:06.002880Z（GCN 33229 表列首个探测行（第二行）与 TNS phot 328027 的 JD 2459972.7597917 同值，7 位小数 MJD→ISO 精确换算；TNS 页头 Discovery Date 06:14:05.856＝MJD 59972.25979 系同历元 5 位小数舍入，差 0.147 s）。全表 21 行按「保持来源绝对时刻、重算 time」处理：time=(mjd−T0)×86400；band 含 keV 的 X 射线行 0 行。\n③定位：原光学发现位 172.5687149/+65.8527808（GCN 33229 11:30:16.49 +65:51:10.01，无定位误差）→ 按 §3.1 优先级改用 GCN 33253 VLA 射电对应体亚角秒天体测量位 RA 11:30:16.468、Dec +65:51:10.007（J2000）＝172.5686167/+65.8527797，与光学位相距约 0.15″、原文『consistent with the optical position』；pos_error=0.02（原文『RMS statistical accuracy ±0.02″』），原文仅给 RMS statistical accuracy、未声明 68/90/3σ 置信口径 → pos_error_confidence 留空（先例 ZTF23aaoohpy）。\n④测光复核（全表 21 行；原库 20 行→21 行）：\n(a) GCN 33229/TNS phot 共 5 行：原库漏录首测前 g>19.7 上限，已补（MJD 59972.2468866，GCN 33229 与 TNS phot 328026 同帧）；4 个探测帧按 §4/§3.4 采用同行评审 Barna+2025（2025PASP..137h4105B，DOI 10.1088/1538-3873/adf578，IOP VoR PDF 与官方仓库 imposter_observed_lightcurves.csv blob SHA 74065c1c… 实取，2027-01-01）ZTF23aabmzlp 行全精度值（r 17.423010036692002±0.040633354336023324 @59972.2597917；g 19.196523902846405±0.11255504935979842 @59972.3638194；g 19.600195160712296±0.15652550756931305 @59972.4346528；r 19.72364649252733±0.20034976303577423 @59972.5185417；type=afterglow），同帧 GCN 33229/TNS 两位小数舍入值（17.42±0.04/19.20±0.11/19.60±0.15/19.72±0.20）按 §3.4 不另立行；仓库 CSV 同一曝光另有 3 条重复行（差 <1e-4 mag，首现行入库，重复值记于各行 comment），ALeRCE 同帧 59972.4346528 magpsf=19.600195±0.15652551、corrected=false 互证。\n(b) GCN 33230 GIT 3 行：JD(mid) 2459973.224114/235212/248096→MJD 59972.724114/735212/748096，g′=20.48±0.07、r′=20.31±0.06、i′=19.79±0.20（表头 Magnitude (AB)），g′/r′/i′ 按 filters.json g/r/i 键记；原文 not corrected for Galactic extinction；曝光 300 s×3 叠合，time_err=450 s。\n(c) GCN 33237 DFOT 1 行：原表 Date_Start_UT 2023-01-28 18:42:44 系起点，原库误作 mjd；按 §3.8 取 120 s×10 叠合中点 18:52:44＝MJD 59972.7866204（time_err=600 s）；R=20.21±0.07；未做银消改正；USNO-B1.0 定标、系统未声明→mag_system 留空。\n(d) GCN 33239 Mondy/AbAO 2 行：AZT-33IK R=21.63±0.11（UL 栏 23.2 不另立行），原库误用 UT 起点 21:25:32，已改表列 MJD (mid)=59973.9136（与起点+1800 s 相符），time_err=1800 s；AS-32 R>20.3 上限，表列 MJD (mid)=59974.7112 与 UT 起点 17:04:08 重合、与 145×60 s 曝光矛盾（上游 mid 栏误填起点），按绝对 UTC 起点+4350 s 取中点 MJD 59974.7615509（time_err=4350 s），原表 MJD 值留注；两行 USNO-B1.0 定标、系统未声明→留空；全文无银消改正声明→n。\n(e) GCN 33241 LCOGT 1 行：原库用 09:46 UT 起点，按 §3.8 取窗口 09:46–10:02 UT 中点 09:54:00＝MJD 59973.4125000（time_err=480 s）；r=22.07±0.13（原文 marginally 2-sigma 探测，非上限）；未做银消改正；PanSTARRS 定标、系统未声明→留空。\n(f) GCN 33255 LOT 6 行：原库用起点 MJD 59972.86875/59973.8597222，按原文 MJD=59972.869/59973.860 起点加叠合半曝光——第 1 历元 g/r 3×300 s→+450 s（MJD 59972.8742083，time_err=450 s）、i 2×300 s→+300 s（MJD 59972.8724722，time_err=300 s）；第 2 历元 g/r/i 均 2×300 s→+300 s（MJD 59973.8634722，time_err=300 s）；第 1 历元 g>20.18/r>19.21/i>19.13 与第 2 历元 g>21.82 为 3σ 上限（upperlimit=y），第 2 历元 r=21.78±0.15、i=21.34±0.13 为探测；原文 all in the AB system、未做银消改正（E(B-V)=0.01）。\n(g) GCN 33253 VLA 2 行：原文 136±6 μJy（9 GHz）、76±7 μJy（11 GHz），按原文单位 uJy 入库（原库换算成 0.136/0.076 mJy 已改回，遵守『数值和单位按原文』）；原库 mjd 取 UT 窗口中点 59975.2125，改取原文明确给出的 mean observation time ≈59975.22（=2.96 d after first detection；与窗口中点差 648 s，按原文 mean 为准），time_err=1020 s（04:49–05:23 UT 半窗宽 17 min）。\n(h) GCN 33251 AMI-LA 1 行：原文 3σ 上限 128 μJy/beam，按 uJy 入库（原库 0.128 mJy 已改回），upperlimit=y；原库用起点 2023-02-02 00:29:41，按 4 h 总时长取中点 02:29:41＝MJD 59977.1039468（time_err=7200 s）。\n全部光学/射电行 Gext_corr=n（各行 comment 记录『原文明确未改正』或『全文无消光改正声明』依据）。\n⑤GCN 33297（Swift/XRT，后随）：仅 X 射线报告——0.3–10 keV 暂定探测，X 射线计数率=(2.5±1.1)×10^-3 ct/s（0.3–10 keV，18″ 孔径，GCN 33297）；X 射线流量=(8.6±3.8)×10^-14 erg/s/cm²（0.3–10 keV，Γ=2，Galactic NH=9.85e19 cm^-2，WebPIMMS，GCN 33297）。按 §3.3 X 射线行不入库、不新增、不审核。\n⑥分类/红移：tag=[orphan-afterglow]（无已接受成协高能触发；GCN 33229 称可能是 relativistic afterglow；GCN 33253 VLA 射电探测支持『afterglow of a relativistic explosion at cosmological distance』；GCN 33297 称 X 射线候选+射电进一步提示 cosmological afterglow；Barna+2025 数据仓库 type=afterglow；TNS 无分类）；无红移（TNS/GCN/Barna 均未给；redshift=null、redshift_type=null）。sub_tag=[]。host_galaxy=null。\n⑦检索留证（2027-01-01）：仓内无 gcn/archive 目录；external/rssgrbag/lightcurve.jsonl、external/grbsn_webtool/SourceData 检索 ZTF23aabmzlp/AT2023azs 均 0 命中。GCN 站（gcn.nasa.gov/circulars?query=ZTF23aabmzlp 与 query=AT2023azs）9 篇命中：33229/33230/33237/33239/33241/33251/33253/33255/33297（全部实读；33297 仅 X 射线）；另 query=230128 0 篇，无同名 GRB。TNS 对象页 2023azs 1 篇（2 条 phot：328026/328027；无分类报告/光谱），关联 AstroNote 2023-21 1 篇（DRAFT，与 GCN 33229 同文同值）。arXiv API 0 篇（ZTF23aabmzlp、AT2023azs、AT 2023azs 及组合均 0）；Crossref 0 篇（query=ZTF23aabmzlp、query.title=AT2023azs）；ADS API 401（无有效 token）、SciX API 401、OpenAlex 429（共享日配额用尽）、SIMBAD/VizieR 镜像连接超时/失败 → ADS/SciX/OpenAlex 检索记为 search-limited（audit/unverified.tsv），不得据此断言无文献。已实取 Barna+2025（IOP VoR PDF，DOI 10.1088/1538-3873/adf578；官方仓库 github.com/tylerbarna/IIb-or-not-IIIb imposter_observed_lightcurves.csv blob SHA 74065c1c0e3c942ca49c2957052475e4bb0470dd）含本源 7 行（4 探测帧，3 对重复）及 type=afterglow；Rhodes+2026 AMI-LA 在线目录（ami-grb-catalogue.onrender.com/downloads-data?detection=all&redshift=all&year=all&paper=all，919 行/210 GRB 源）无 AT2023azs/ZTF23aabmzlp 行；Dainotti+2024 grbLC 仓库无 230128 文件（本源非 GRB）；Curtin+2023/Anderson+2018 均为 GRB 目录、不含本源。结论：新增 1 行（ZTF g>19.7 前检测上限）、采用/替换 4 行 ZTF 探测为 Barna+2025 全精度值、修正块内时间锚 13 行（DFOT 1、LOT 6、LCOGT 1、AZT-33IK 1、AS-32 1、VLA 2、AMI-LA 1）、统一原文单位 3 行（VLA×2、AMI-LA）；共 21 行。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "first_detection",
+    "t0_note": "T0 为 ZTF 首测（发现）时刻 MJD 59972.2597917＝2023-01-28T06:14:06.002880Z（GCN 33229 表列首行 / TNS phot 328027；§4 GCN 优先于 TNS 页头 5 位小数舍入值 06:14:05.856）。原 bot 值 T0=2023-01-28T06:14:00Z、t0_basis=meta_trigger、t0_note=t0 为 meta trigger-time（真实触发时刻）及 Trigger_Instrument=Swift 均已失效（无高能触发，Swift 系 GCN 33297 后随 XRT），原值留证于 comment。",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "fsy@qoder",
+      "date": "2027-01-01"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Barna+2025",
+      "source": "fsy@qoder",
+      "title": "IIb or not IIb: A Catalog of ZTF Kilonova Imposters",
+      "url": "https://doi.org/10.1088/1538-3873/adf578"
+    }
+  ],
   "host_galaxy": null
 }
