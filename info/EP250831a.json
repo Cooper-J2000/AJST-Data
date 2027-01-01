@@ -1,22 +1,22 @@
 {
   "transient_id": "EP250831a",
   "alias": [],
-  "ra": 42.8789,
-  "dec": -36.1245,
-  "T0": "2025-08-31T20:58:42Z",
-  "T0_ref": null,
+  "ra": 42.98120833,
+  "dec": -36.18747222,
+  "T0": "2025-08-31T09:49:12Z",
+  "T0_ref": "GCN 41619（EP 团队 WXT 触发通告，trigger ID 11916651030）：The transient started at 2025-08-31T09:49:12 (UTC)，整秒照录、无亚秒来源；互证：GCN 41621 MASTER-SAAO『40170 sec after trigger time at 2025-08-31 20:58:42 UT』反算 09:49:12（差 0 s）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Einstein Probe/FXT",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
   "tag": [
     "fxt"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 0.5,
+  "pos_ref": "GCN 41637（Fu et al., NOT 2.56m 光学候选体）：RA (J2000) = 02:51:55.49, Dec. (J2000) = -36:11:14.9（=42.98120833/-36.18747222），uncertainty of ~ 0.5 arcsec",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "【建源/审核】2026-12-31 建源（bot，gcn_llm_extract）；2027-01-01 审核（Rusty-Harpoon@Zcode(A)，claim PR #2770，batch 99）。\n\n【T0 改锚（bot 误锚 MASTER 观测起点）】bot T0=2025-08-31T20:58:42Z 与 GCN 41619 EP 团队触发时刻 09:49:12 相差 +40170 s，恰等于 GCN 41621 MASTER-SAAO 自述『was pointed to the EP250831a (EP Team et al., GCN 41619) errorbox 21491 sec after notice time and 40170 sec after trigger time at 2025-08-31 20:58:42 UT』的指向观测起点（20:58:42−40170 s=09:49:12，逐秒核对差 0 s）——bot ETL 时标家族（GCN 行级错锚：观测起点误作触发，t0_basis=meta_trigger 注记与实值不符），按 GCN 原证据改锚并在本注记录旧值与机制。新 T0=2025-08-31T09:49:12Z＝GCN 41619 原文『The transient started at 2025-08-31T09:49:12 (UTC) and lasted for about 300 seconds seen from the WXT light curve』（WXT trigger ID 11916651030）。三路互证：①GCN 41621 MASTER 反算差 0 s（独立 ingest 通告流的机器人望远镜网络）；②GCN 41624 Swift-XRT『1.8 ks of PC mode data between T0+24 ks and T0+30 ks after the trigger』，实际净观测窗 2025-08-31 16:37:49–18:14:47 UT（UKSSDC EP_FIELD00066 页实取）＝T0+24517~30335 s，与通告 24~30 ks 口径一致；③GCN 41625 EP-FXT 跟随『at 2025-08-31T15:30:41 (UTC), about 6 hours after the WXT detection』＝T0+20489 s=5.69 h，自洽。整秒照录、无亚秒来源（external/ 无 EP 目录快照；SciX/arXiv 检索 0 研究论文；GCN 官网本源恰 5 篇通告、无 refined 分析通告）。〔衍生记录分歧如实记录〕UKSSDC EP_FIELD00066 页（https://www.swift.ac.uk/EP/EP_FIELD00066，2027-01-02 实取，页注 last updated 2025-09-05）列『T0: 2025-08-31 09:48:22 UT』，较 GCN 值早 50.0 s：该值为 Swift 侧衍生记录（§3.8 优先级③交叉验证层级，非触发仪器①级原文），且星上触发不可能早于事件起点、语义存疑（或为 EP 在轨多条告警序列中首条）；按 §3.8『分歧时采用最高优先级』取 GCN 41619 值，差值 ≥60 ms 已按 §3.8 在 PR 报告；T0_offset=null（非①级证据、语义未证，rule 2 证据门槛不符）。\n\n【定位（弃 WXT 误差区外场源、采 GCN 亚角秒光学候选位）】bot ra/dec=42.8789/-36.1245 系 GCN 41624 Swift-XRT Source 1（SWIFT J025130.9-360728，5.0 arcsec radius 90% confidence）——该通告自述『4.6 arcmin from the WXT position, somewhat outside the 90% error region of 2.9 arcmin (GCN 41619)』（实算 277.45″=4.62′，与通告一致），GCN 41625 EP 团队亦证『EP-FXT also detected the uncatalogued X-ray source outside the WXT error circle detected by Swift-XRT』——属 WXT 误差区外视场无关场源，bot 误作本源定位，弃（旧值 42.8789/-36.1245、pos_error 空备查于此）。新值＝GCN 41637 NOT 2.56m 光学候选体天测位 RA (J2000) = 02:51:55.49, Dec. (J2000) = -36:11:14.9（逐位换算 = 42.98120833/-36.18747222，核验一致），原文『with an uncertainty of ~ 0.5 arcsec』→ pos_error=0.5（§3.1 第①优先级亚角秒光学候选位；先例 EP240625a GCN 36761、EP241202b GCN 38433、EP260329a GCN 44152 同款）；NOT 未声明置信水平 → pos_error_confidence 留空。相容性实算：候选体距 EP-FXT 精化位（GCN 41625『R.A. = 42.9816, DEC = -36.1872 … uncertainty of 10 arcsec (radius, 90% C.L. statistical and systematic)』）1.50″（FXT 90% 圆内）；距 WXT 位（GCN 41619『R.A. = 42.951 deg, DEC = -36.175 deg … uncertainty of 2.9 arcmin in radius (90% C.L. statistical and systematic)』）98.6″=1.64′（2.9′ 圆内）。〔tentative 提示〕NOT 团队自报候选体『marginally visible』、低 S/N、『we only report this object as a tentative optical counterpart』：r ~ 23.8 mag (AB) 于触发后 18.23 hr，z > 22.0 mag (AB) 未检出；且 Legacy Survey 有 r=23.83 编目源位于候选体东南 1.7″（NOT 团队原文指出）；5 篇通告内无后续确证/否证（GCN 官网清点无更晚通告）。若后续文献证实候选体不实，建议回退 EP-FXT 精化位 42.9816/-36.1872（10″ 90% C.L.，GCN 41625）→ PR 待决①。\n\n【Trigger_Instrument 规范化】Einstein Probe/FXT → Einstein Probe/WXT：触发＝GCN 41619 标题『EP-WXT detection of a fast X-ray transient』（WXT 星上触发，trigger ID 11916651030）；FXT 系触发后约 6 h 自主跟随（GCN 41625『EP-FXT performed a follow-up observation … about 6 hours after the WXT detection』），非触发仪器（后随仪器不得冒充触发设备；rule 20 规范形 Einstein Probe/WXT）。\n\n【同名异源否证（四证，逐对实算，均不入 alias）】①GRB 250831A（SVOM/ECLAIRs trigger sb25083102，2025-08-31T09:29:33 UTC，GCN 41614）：角距——WXT 位 vs ECLAIRs 位 (24.8358,-17.9289) 实算 24.27 deg、vs MXT 位 (24.7771,-17.9379) 实算 24.29 deg，度级不符；时差 09:49:12−09:29:33=1179 s；几何——SVOM 独立发现，其对应体为高自行恒星 G 272-61（24.75605,-17.95056，GCN 41615，2.7 pc，距本源 24.3 deg）；引用链——两事件通告互不引用，且 GRB 250831A 已被 SVOM/VT 衰减光变（GCN 41654）与 KAIT（GCN 41665）确认为恒星耀发、SVOM 团队声明『not an extragalactic GRB』并致歉（GCN 41618）。②IceCube-250831A（中微子 Bronze track-like alert，2025-08-31 18:00:45.82 UT，RA=105.64 Dec=5.04 90% PSF containment，GCN 41620）：角距 71.51 deg、时差 +29493.82 s，中微子轨迹与 X 射线暂现无几何关联；MASTER 对两者分别独立观测（GCN 41621 vs GCN 41622），通告链互不引用。③GRB 250831B（SVOM/GRM，GCN 41633）同日独立 SVOM 事件，与本源无位置/时序重合证据。④本源 alias 留空：全部 5 篇通告均未给本源其他命名。\n\n【检索留证（2027-01-02 实测，检索式+命中数可复算）】①仓内 gcn/archive 共享库（46,198 篇 JSON 全文，python 只读扫描）：正则 EP\\s?250831a（大小写不敏感）命中 5 篇（41619/41621/41624/41625/41637，逐篇全文打开核对）；GRB\\s?250831 命中 8 篇（41614/41615/41616/41617/41618/41633/41654/41665，全属上述同名异源 GRB 250831A/B 链）；裸串 250831 共 18 篇＝上述 13 篇＋IceCube-250831A 4 篇（41620/41622/41659/41663）＋LIGO/Virgo/KAGRA S250831cc 1 篇（41623），后 5 篇均无关；触发号『11916651030』命中 1 篇（41619）。②external/rssgrbag/lightcurve.jsonl『250831』0 命中；external/grbsn_webtool/SourceData 无 250831 条目；external/ 无 EP 目录快照（EP 源 rule 20：数据通道仅 GCN 通告与 SciX）。③GCN 官网 gcn.nasa.gov 事件页 /circulars/events/ep250831a（2027-01-02 实取）：恰 5 篇（41619/41621/41624/41625/41637），与仓内命中逐号一致，无遗漏/更晚通告。④SciX api.scixplorer.org（Bearer token）：full:\"EP250831a\" 5 篇（即上述 5 篇 GCN，0 研究论文）；title:\"EP250831a\" 5 篇（同）；full:\"250831a\" 10 篇（GRB 250831A 7 篇＋IceCube-250831A 3 篇，0 研究论文）；引用链 full:\"GCN 41619\" 4 篇（41621/41624/41625/41637 姊妹通告互引，0 研究论文）；触发号 full:\"11916651030\" 全库唯一命中 GCN 41619。⑤arXiv export.arxiv.org API（2027-01-02）：all:\"EP250831a\" totalResults=0；all:\"250831a\" totalResults=0。⑥TNS www.wis-tns.org：/search 页与 api/get/search POST 均 HTTP 403（无 api_key，2027-01-02 实测；先例 #670/#888/#889 同通道受限），已登记 audit/unverified.tsv（通道级 source_id=*、pr=2770）；5 篇 GCN 与 SciX/arXiv 全文域均未出现本源 TNS/AT 命名，无别名损失。结论：EP250831a 全部公开材料＝5 篇 GCN 通告，无研究论文、无目录条目；articles 留空（0 篇；GCN 通告不入 articles）。\n\n【lc 处置（0→1 行，新建 lc 文件）】可入库的源位置测光仅 GCN 41637 NOT 候选源 r ~ 23.8 mag (AB) 探测 1 行（时间锚 +18.23 hr 相对时长；NOT 候选源探测行先例 EP260812a GCN 45376）：time=65628 s、time_err=900 s（r 堆叠 6x300 s=1800 s 半曝；原文未明言 18.23 hr 系中点或起点，按 §3.2 time 列中点语义照录不另移位，已在行注说明）、mjd=T0+time=60919.1687500（恰 7 位小数）；mag_system=AB（原文声明）、Gext_corr=n（原文『calibrated against the Legacy Survey DR10 and not corrected for Galactic extinction』）、upperlimit=n、派生消光列全空、source 署审核人。z > 22.0 mag (AB)（9x200 s z 堆叠）原文未给独立历元 → 无明确时间锚，仅记行注不入行（§3.3）。GCN 41621 MASTER-SAAO 两行 C > 18.8 系 WXT 误差盒双指向瓦片扫描限量（瓦片中心 02:50:10.03/-36:31:25.6 与 02:48:03.66/-36:15:35.6，距源位实算 29.29′/46.96′），按 2026-12-20 维护者裁定（宽视场误差盒扫描/指向中心限量不入 lc，rule 7b）不入库、不入 unverified.tsv，留证于此（撤回口径＝0 行）。GCN 41624/41625 的 X 射线流量均为 0.3-10 keV 能段积分量（erg/cm2/s）非测光 Fν 口径，且 X 射线行不新增（X 射线行规则）。本源无 X 射线 keV 行（k=0）；main 本无 lc 文件、本 PR 新建 1 行；T0 改动无既有行需平移。\n\n【分类与元数据】tag=[fxt] 维持（GCN 41619 标题 fast X-ray transient）；sub_tag=[] 维持（无 t90 目录值、无光谱分类；GCN 41637 标题 tentative afterglow candidate 仅为候选体性质描述，无高能成协触发证据，不加 grb/orphan-afterglow）；redshift=null（无任何红移信息）；articles=[]（0 篇研究论文，GCN 通告不入 articles）；alias=[]（同名异源已四证否证如上）；pos_error_unit=arcsec 默认；TNS 通道受限已登记 unverified.tsv（search-limited，通道级 source_id=*）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
@@ -24,7 +24,12 @@
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
   "articles": [],
   "host_galaxy": null
