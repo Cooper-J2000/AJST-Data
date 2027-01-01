@@ -1,29 +1,44 @@
 {
   "transient_id": "EP250905a",
   "alias": [],
-  "ra": 4.45004,
-  "dec": 37.47207,
-  "T0": "2025-09-05T13:56:23Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Einstein Probe",
-  "redshift": 0.28,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
+  "ra": 4.45,
+  "dec": 37.4721111,
+  "T0": "2025-09-05T11:11:49Z",
+  "T0_ref": "GCN 41725（Cheng et al., EP Team）原文：『The transient triggered EP-WXT (ID: 01709201261) at 2025-09-05T11:11:49 (UTC)』——①级触发通告原值，整秒照录不补亚秒（EP 无 external/ 目录快照，EP 源 T0/触发时刻只能回 EP 团队通告原文与 SciX；external 快照实测截止：fermi_gbm 2026-07-18T21:48:45Z/4345 行、swift_bat 2025-06-05T18:52:31Z/1668 行、swiftgrbba 2026-02-08、fermi_lat 2022-05-27、konus_wind 2018-11-10、heasarc_grbcat 2005-03-09、mpe_greiner 止 GRB 250905A（Swift 器械条目、无 trigger_time），均不覆盖本 EP 事件、无目录亚秒可取）。逐秒互证：GCN 41727（MASTER-Kislovodsk）『was pointed to the EP250905a errorbox …24012 sec after trigger time at 2025-09-05 17:52:01 UT』实算 17:52:01−24012 s=11:11:49 逐秒一致。Quirola-Vasquez+2026（A&A 714 A294）以事件起点 11:07:08 为其行级 Δt 参考历元（论文 T0 口径），本表行级 time 一律按论文 col3 起测 UT−触发时刻重算，不受该口径差影响。",
+  "T0_offset": -281,
+  "T0_offset_ref": "GCN 41737（Wang et al., EP Team）精化句：『The refined WXT data shows that the flare started at about 2025-09-05 11:07:08 UTC (T0)』——事件起点 i.e. 281 s before the GCN 41725 trigger（11:11:49），按 B89-90 EP T0 锚裁定（EP260601a −41 s／EP260623a −98 s／EP260812a −58 s／EP251122a −8 s 同式先例）落 T0_offset=-281 s（负号=早于触发），标准 T0 保持触发通告时刻、不改写光变时间轴；Quirola-Vasquez+2026 同取『the flare began at approximately T0=2025-09-05 11:07:08 UTC』（事件起点口径）。",
+  "Trigger_Instrument": "Einstein Probe/WXT",
+  "redshift": 2.714,
+  "tag": [
+    "fxt"
+  ],
+  "pos_error": 0.1,
+  "pos_ref": "Quirola-Vasquez+2026（A&A 714 A294，DOI 10.1051/0004-6361/202660911）§3.1：GTC/OSIRIS+ i 波段差分探测 EP250905a 光学对应体 RA=00h17m48.00s Dec=+37°28′19.6″（J2000，ra=4.45、dec=37.4721111 换算自原文），『with an astrometric uncertainty of ≈0.1″, estimated using SExtractor』——§3.1 ①类已发表亚角秒对应体位，优先于 X 射线精化位（GCN 41737 ±10″ 90% C.L.、论文 ±8.5″）与 WXT 地面位（GCN 41725 ±3′）。",
+  "redshift_type": "spec",
+  "redshift_ref": "Quirola-Vasquez+2026（A&A 714 A294）§3.2/§4.1：宿主候选 G2 光谱证认（GTC/OSIRIS+ R1000B 吸收线 Lyα/NV/SiIV/CIV/AlII/FeII + VLT/XSHOOTER [O III]λ5007）z_G2=2.714，机会成协概率 (3–6)×10⁻⁴ 低于 G1 （z_G1=0.374，Pch=6×10⁻³），论文采信 G2 为最可能宿主并全篇取 fiducial z=2.714；红移歧义防分类定论（comment【分类】）。",
+  "comment": "【T0 改锚】旧 T0=2025-09-05T13:56:23Z（bot t0_basis=meta_trigger）与 GCN 41732 『We obtained 40 x 180 s Sloan i-band frames, starting from 2025-09-05 13:56:23 UT』逐秒吻合——bot 把 JinShan/ALT100C 后随观测起点误作触发（Issue #84 族）。按 §3.2/rule 20 改锚 EP 触发通告 GCN 41725 原值 2025-09-05T11:11:49 (UTC)，δ=T0旧−T0新=+9874 s；全表 38 行按各自原历元统一换算、mjd=T0+time 恰 7 位小数（本源无 keV 行，行数行序按时间重排见 PR）。【T0_offset】GCN 41737 精化句事件起点 2025-09-05 11:07:08 UTC＝触发前 281 s（先例 -41/-98/-58/-8 同式），落 T0_offset=-281、offset_ref 引精化句，标准 T0 保触发时刻。【Trigger_Instrument 规范化】Einstein Probe → Einstein Probe/WXT：GCN 41725 『The transient triggered EP-WXT (ID: 01709201261)』（通告只实证 WXT 触发；FXT 为自动后随，非触发仪器）。【定位】旧 ra=4.45004/dec=37.47207（GCN 41732 光学候选位 00:17:48.01 +37:28:19.44，±0.6″，pos_error/pos_ref 空缺）——该候选被 Quirola-Vasquez+2026 重分析否定（『a reanalysis found that the reported candidate was spurious』）。新值=§3.1 ①类已发表光学对应体天体测量位：Quirola-Vasquez+2026 GTC/OSIRIS+ i 波段差分探测对应体 RA=00h17m48.00s Dec=+37°28′19.6″（ra=4.45、dec=37.4721111，换算自原文 Sexagesimal），astrometric uncertainty ≈0.1″（SExtractor 估计、置信水平未声明→pos_error_confidence 留空）＞EP-FXT 精化位（GCN 41737 4.4504/37.4697 ±10″ 90% C.L.、论文精化位 00:17:48.0 +37:28:17.4 ±8.5″ 90% C.L. 且较 GCN 41737 偏移 6.58″）＞WXT 地面位（GCN 41725 4.441/37.493 ±3′ 90% C.L.）。实算互证：对应体距论文 FXT 位 2.20″、距 GCN 41737 FXT 位 8.75″（haversine 实算 8.755″；<10″ 圆内结论不变）；GCN 41732 候选位与 GTC 对应体位相距 0.20″；GCN 41734 EP250905a_2 位与候选位相距 0.23″（同一目标）。【同名异源反证（不建 alias）】2025-09-05 同日多事件逐一排除：GRB 250905A＝Swift/BAT trigger 1347265 02:09:54 UT（GCN 41714）、BAT 位 RA 233.047/Dec +0.777 ±3′、XRT enhanced 233.00629/+0.79395 ±3.4″、external/swiftgrbba 目录 trigger_time=2025-09-05T02:09:54Z/232.943/+0.789——与本源角距 121.1°、时差 32515 s；GRB 250905B＝Fermi/GBM trigger 778752885/250905344 08:14:40.871 UT（GCN 41724）、GBM 位 123.82/−19.65 ±11.91°、external/fermi_gbm 目录 130.11/−21.39——角距 124.8°–130.7°、时差 10628 s；EP250905b＝另一 EP 快 X 射线暂现源（GCN 41735 起点 19:18:28 UT=本源后 29199 s、位 90.724/−54.167 ±2.4′，时差 8.1 h+角距 117.6°）；IceCube-250905A＝中微子径迹事件（GCN 41731/41744），非本源。四证（角距/时差/台址几何/引用链）全不通过——引用链零互涉（仓内 46,198 篇与 GCN 站检索：本源 7 篇通告均不引用 GRB 250905A/B 触发，GRB 通告亦不提 EP250905a）——同名异源，不建任何 alias（2026-12-30 EP/GRB 同名异源家族核查口径）。【alias】新增 0 项：全部通告 eventId=EP250905a（与 transient_id 同名不入 alias）；TNS 无条目（见检索留证⑤）。【红移】旧 redshift=0.28（GLADE 候选宿主 GLADE+ #2980788 目录红移，GCN 41732『the galaxy is the host with a redshfit of z ~ 0.28 from GLADE』，类型未声明）——随候选宿主证认更新：Quirola-Vasquez+2026 GTC/OSIRIS+（3×1200 s R1000R + R1000B）与 VLT/XSHOOTER 光谱：G1（00:17:47.97 +37:28:22.14，距对应体 2.57″±0.38″）吸收线系统 z_G1=0.374（spec）；G2（00:17:48.00 +37:28:19.87，距对应体 0.27″±0.38″）吸收线+XSHOOTER [O III]λ5007 发射线 z_G2=2.714（spec）；机会成协概率 Pch(G1)=6×10⁻³、Pch(G2)≈(3–6)×10⁻⁴，论文采信 G2 为最可能宿主并取 fiducial z=2.714（redshift=2.714、redshift_type=spec、ref=论文），红移歧义防分类定论见【分类】。宿主候选均不建 host_galaxy 对象（§3.5 候选写入 comment）。【分类】GCN 41742 标题/论文全篇『fast X-ray transient』→tag=['fxt']（现有词表）；Quirola-Vasquez+2026 多波段证据最自洽解释=off-axis structured jet afterglow（类 lgrb、fiducial z=2.714），但论文明言『the redshift ambiguity prevents a definitive classification』且 Fermi/GBM 无伴随触发（targeted search 上限 7.06×10⁻⁹ erg/cm²/s）——sub_tag 留空（建议默认处置，待宿主/分类确证，见 PR 待决①）。【上游笔误】GCN 41742 内文引用『(Liu et al., GCN 41574)』之 GCN 41574 实为 EP250828a 触发通告（仓内 41574.json 核验），本源触发通告应为 GCN 41725——§3.10 标上游笔误、照录原文不静默改写。【测光对账与行数（rule 11 文献表机读对账）】原 bot 9 行 → 新 38 行（全部保留重锚：4 行活跃 + 5 行 discard=y；新增 29 行：Quirola-Vasquez+2026 表 7 论文自测光 21 行〔含 GTC 对应体探测 i=23.23±0.18 与 E2/E3/E4 上限〕+GCN 41738 r′>22.5 补录 1 行〔bot 只录 g′>21.5 未录 r′>22.5，无原文依据的取舍〕+论文表 9 MeerKAT 3 GHz 上限 4 行+GCN 41734 候选表 EP250905a_3/_4/_5 补录 3 行〔J 波段候选测光，判弃留溯源〕）。判弃 8 行全留溯源：①JinShan i~22.9（GCN 41732，候选 spurious 判定）；②④FTW J=21.3±0.1/r=22.14±0.04（EP250905a_2 候选位测光，星系 bleed+模板静态源、论文未采）；③FTW J=22.1±0.1（EP250905a_1，距对应体 8.9″ 异体）；⑤LT forced r=22.6±0.4（候选位强制测光，GCN 自结『no significant variability』、论文未采）；⑥⑦⑧FTW J=21.40±0.06/21.9±0.1/21.9±0.1（EP250905a_3/_4/_5，GCN 41725 FXT 20″ 误差圆内 potential new sources、r 波段无 3σ 探测、论文未采用，先例 GRB140829A iPTF14eju/GRB140408A GROND 候选行同式入库留溯源）。判重：LT i>22.6/r′>22.5/g′>21.5 三行论文表 7 以 ref(1)/(2) 原样转引同值——保留 GCN 原始出处行（§3.4 最早/最权威原始出处）、论文转引关系写行注；FTW r~23.2/i~23.1 差分限量与论文无重合（论文未用 FTW 数据）——独立测量保留。论文表 7 全 24 行对账：21 行新增入库 + 3 行（ref1/ref2）与 GCN 行同测量转引＝原行，原文条目数=入库行+转引对应行，无漏收（col4『days since trigger』锚口径不一——16(+1) 行=中点、7 行=起点，全列以 flare 起点 11:07:08 而非触发时刻为历元——本表统一按 col3 起测 UT+半曝重算，PR 附逐行对账表）。rule 7b 撤回口径：GCN 41727 MASTER 两行 C=17.2 tile 限量（指向中心 00:16:34.13 +37:41:06.2/00:16:32.36 +37:38:50.7，实算距对应体位 19.4′/18.3′）按 2026-12-20 裁定不入 lc、不入 unverified.tsv；FTW 更深直测像深度 r~24.5/i~24.3/J~23.2（GCN 41734，图像深度声明非源位限量）同裁定不入；X 射线（论文表 8 WXT/FXT/Swift-XRT 积分通量口径）按 §3.3 X 射线行不新增处理。【Gext_corr 逐行 n 依据】论文表 7 foot『The photometry was not corrected for Galactic extinction』（21 行）；GCN 41734『not corrected for Galactic extinction』（FTW 8 行）；GCN 41738 同句（LT 3 行）；GCN 41732 无改正声明（全文检索确认，1 行）；MeerKAT 射电行物理上不适用（4 行）。全 38 行 mag_system：论文/FTW 行 AB（原文声明）；LT 三行 GCN 未声明、以论文表 7（VoR）AB 声明补据；JinShan 行未声明留空。【检索留证（2027-01-01，可复算）】① 仓内 gcn/archive 46,198 篇（截至 GCN 46319）全文正则『EP\\s*250905』恰 10 篇：本源 7 篇（41725/41727/41732/41734/41737/41738/41742）+EP250905b 3 篇（41735/41736/41740）；测光：41732/41734/41738/41742→lc 对应行已入库，41727 MASTER tile 限量按 rule 7b 不入；external/rssgrbag、grbsn_webtool 『250905』0 命中；external 17 目录逐目录『250905』扫描：fermi_gbm（GRB250905344，异源）、mpe_greiner/swiftgrbba（GRB 250905A Swift 条目，异源），其余 0 命中。② GCN 站 gcn.nasa.gov/circulars?query=EP250905a 恰 7 篇、与仓内一致、无更新通告。③ SciX（api.scixplorer.org/v1/search/query，Bearer token；主端点 api/search/metadata 被 AWS WAF 拦截 405、按预案改 legacy v1 端点）：abs:(\"EP250905a\" OR \"EP 250905a\" OR \"EP250905\") numFound=8（7 GCN+1 研究论文）；full:(同 OR 组) numFound=8；full:01709201261（WXT 触发号）numFound=1（GCN 41725）；full:GRB250905 numFound=1（GCN 41713 MASTER 转引 GRB250905.09，异源）；citations(2025GCN.41725....1C/2025GCN.41737....1W/2025GCN.41732....1H) 各 numFound=0（GCN 引文网络未建）；full:\"GCN 41725\" AND -title:\"EP250905a\" numFound=0——引用链除已知 8 条无额外命中。④ arXiv：API all:\"EP250905a\" totalResults=1=arXiv:2607.08090（即论文 preprint）；e-print TeX 源已下载解析（表 7/8/9 机读逐行对账）。⑤ TNS：www.wis-tns.org search?ra=4.45004&dec=37.47207&radius=20&units=arcsec 0 条、name=EP250905a 与 name_like=EP250905 0 条（web CSV 通道实测）。⑥ VoR：A&A 714 A294 DOI 10.1051/0004-6361/202660911——aanda.org full_html 与 doi.org 解析均 403（2027-01-01 双 UA 实测，EDP 整站反爬）；CDS/VizieR 通道本机不可达（对照查询已知存在的 J/A+A/441/975 同样 404，无法证实 J/A+A/714/A294 存在与否）——按 §3.3 用 arXiv v1 全文+TeX 机读表三方交叉（SciX 元数据+DOI 解析+arXiv 全文，未通读 VoR），audit/unverified.tsv substituted 登记。结论：研究文献 1 篇（Quirola-Vasquez+2026, A&A 714 A294）已全表对账入库；无其它已发表测光残留。【其他备查】EP-WXT 谱（GCN 41737/论文）：NH=7.0×10²⁰ cm⁻²（Galactic fixed）、Γ=1.7±0.4、unabsorbed 0.5-4 keV 5.7(−1.3/+1.6)×10⁻¹⁰（论文重分析 4.2±1.1×10⁻¹⁰）erg/cm²/s、peak 1.4×10⁻⁹ erg/cm²/s；FXT 谱：Γ=2.3±0.4、unabsorbed 0.5-10 keV 4.5(−1.0/+1.5)×10⁻¹³ erg/cm²/s——积分能量通量口径、无 Fν 单色带表示，不入 lc 仅此留证；论文 T90=195.4(+22.6/−12.4) s（CDF、观测中断→下限，0.5-4 keV）——EP 源无 external 目录快照可挂、仅此留证不写 sub_tag 依据；Swift-XRT 0.5-10 keV <7.9×10⁻¹³ erg/cm²/s（12:58:37 UT 起 1.2 ks，论文 §2.2）不入 lc（X 射线行不新增）；GRB 250905A/B 与 IceCube-250905A 同日事件已按四证反证排除（见上）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "GCN 41725",
+    "t0_note": "旧 T0=2025-09-05T13:56:23Z（meta trigger-time）实为 GCN 41732 JinShan/ALT100C 观测起点，bot 误锚（Issue #84 族）；2027-01-01 审核改锚 GCN 41725 WXT 触发 2025-09-05T11:11:49 (UTC)（δ=T0旧−T0新=+9874 s）；GCN 41737 精化事件起点 11:07:08=触发前 281 s→T0_offset=-281。",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Quirola-Vasquez+2026",
+      "url": "https://doi.org/10.1051/0004-6361/202660911",
+      "title": "Multiwavelength constraints on the transient EP250905a",
+      "bibtex": "@ARTICLE{2026A&A...714A.294Q,\n       author = {{Quirola-V{\\'a}squez}, J. and {Jonker}, P.~G. and {Levan}, A. and {Malesani}, D.~B. and {Bauer}, F.~E. and {Martin-Carrillo}, A. and {Corcoran}, G. and {Mata S{\\'a}nchez}, D. and {Eyles-Ferris}, R.~A.~J. and {Carotenuto}, F. and {Ravasio}, M. and {S{\\'a}nchez-Sierras}, J. and {Bright}, J. and {Chac{\\'o}n}, J.~A. and {Cotter}, L. and {Cowie}, F.~J. and {Sarin}, N. and {Torres}, M.~A.~P. and {van Dalen}, J.~N.~D. and {van Hoof}, A.~P.~C. and {D'Elia}, V. and {Jakobsson}, P. and {Habeeb}, N. and {Kobayashi}, S. and {Saccardi}, A. and {De Pasquale}, M. and {Xu}, D. and {Cheng}, Y.~H. and {Liang}, R.~D. and {Sun}, H. and {Wang}, Y. and {Yuan}, W. and {Zhang}, W.~D.},\n        title = \"{Multiwavelength constraints on the transient EP250905a}\",\n      journal = {A\\&A},\n         year = 2026,\n       volume = {714},\n        pages = {A294},\n          doi = {10.1051/0004-6361/202660911},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2026A\\&A...714A.294Q},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
