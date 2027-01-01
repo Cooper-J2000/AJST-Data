@@ -3,28 +3,33 @@
   "alias": [],
   "ra": 220.4575,
   "dec": 2.0989,
-  "T0": "2025-04-29T17:26:22Z",
-  "T0_ref": null,
+  "T0": "2025-04-28T06:05:31Z",
+  "T0_ref": "GCN 40277（EP 团队触发通告，GCN Notice ID 01799135422）原文：A preliminary analysis of the EP-WXT data shows that the transient began at around 2025-04-28T06:05:31(UTC)；MASTER GCN 40278 以观测起点 2025-04-29 17:38:59 UT、原文 1 days 41608 sec after trigger time 反算恰为 2025-04-28 06:05:31（逐秒吻合），另有 SVOM GCN 40283（叠加中点 1.487 d after the transient time，实算 1.48728 d）、SAO GCN 40282（t_mid − T0 = 1.6267 days，实算 1.626736 d）、GIT GCN 40284（about 1.51 days after the trigger，实算 1.5114 d）、Pan-STARRS GCN 40309（2.2 days after the EP-WXT detection，实算 2.2262 d）四路相对时长互证（逐项实算见 comment）；external/ 无 EP 目录快照、通告只给整秒，无亚秒可照录（2026-12-06 d8da5ea6 裁定的例外分支：目录快照无该触发）。",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "SVOM/VT",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
   "tag": [
     "fxt"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 10,
+  "pos_ref": "GCN 40285（EP-FXT 精化位）原文：at the coordinates (J2000): R.A., Dec. = 220.4575, 2.0989 deg, with an uncertainty of 10 arcsec (radius, 90% confidence level, including both statistical and systematic errors)",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "身份核验：EP250428b＝Einstein Probe/WXT 于 2025-04-28T06:05:31 UTC 探测的快 X 射线暂现源（GCN 40277，EP 团队触发通告，GCN Notice ID 01799135422；原文：We report on the detection of a fast X-ray transient by the Wide-field X-ray Telescope (WXT) on board the Einstein Probe (EP) mission, designated EP250428b）。①T0 修正：bot 原 T0=2025-04-29T17:26:22Z 并非触发时刻，实为 GCN 40283 SVOM/VT ToO 观测起点（原文：The observation started on 2025-04-29T17:26:22 UT），被 gcn_llm_extract 误锚为触发（Issue #84「后续望远镜观测起点误作触发」家族）；bot 原标记 t0_basis=meta_trigger、t0_note=『t0 为 meta trigger-time（真实触发时刻）』均与事实不符，旧值留本段备查。标准 T0 取 GCN 40277 整秒值 2025-04-28T06:05:31Z；δ=T0_old−T0_new=+127251 s（1 d 11 h 20 m 51 s，计算保留备查）；T0 MJD=60793.2538310。六路独立反算互证同一触发锚（逐项实算）：MASTER GCN 40278 观测起点 2025-04-29 17:38:59 UT 反算（17:38:59+30 s 中点−128038 s）恰为 2025-04-28 06:05:31 逐秒吻合、第二/三帧 Tmid−T0=128993/129172 s 实算差 ≤1 s；LAST GCN 40281 起点 18:25:34.194 UT 标 (T-T0 = 36.3h)→实算 36.334 h（四舍五入吻合）；SVOM GCN 40283 叠加中点 17:47:12 UT（起点 17:26:22+半曝光 1250 s）标 1.487 d→实算 1.48728 d；SAO GCN 40282 窗 20:47:38–21:28:24 UT 标 t_mid − T0 = 1.6267 days→实算窗口中点 21:08:01−06:05:31=1.626736 d；GIT GCN 40284 起点 18:21:59 UT 标 about 1.51 days after the trigger→实算 1.5114 d；Pan-STARRS GCN 40309 MJD 60795.48 标 2.2 days after the EP-WXT detection→实算 2.2262 d。FTW GCN 40290 括注 (1.86 days after the trigger) 与自身 UTC 起点 2025-04-30T01:13:27（实算 1.797 d，差 1.51 h）内部矛盾，取上游绝对时刻为准，随行撤回留档（见⑥）。②定位：本审采用 EP-FXT 精化位（§3.1 ②类 X 射线增强定位）：ra=220.4575, dec=2.0989 (J2000)，误差 10 arcsec radius（90% confidence level including both statistical and systematic errors，GCN 40285 原文）→pos_error=10、pos_error_confidence=90；与 bot 坐标逐字一致（bot 已取 40285 精化位但 pos_ref/pos_error/confidence 空缺，本审补全）。定位沿革：WXT 触发位 220.479/2.09（2.7 arcmin radius＝162 arcsec，90% C.L. statistical and systematic，GCN 40277）→FXT 初位 220.4586/2.1002（20 arcsec radius，90%，GCN 40277）→FXT 精化位 220.4575/2.0989（10 arcsec，90%，GCN 40285，同一对应体多次精化取最终值）；无光学/NIR 对应体天测位（全部光学跟随为非探测，§3.1 ①类缺位）。③Trigger_Instrument=Einstein Probe/WXT（规范形）：GCN 40277 为 WXT 探测通告（标题 EP250428b: Einstein Probe detection of a fast X-ray transient），FXT 为 2025-04-29 13:41:27/14:04:00 起的跟随观测（GCN 40277/40285）非触发仪器；bot 原形 SVOM/VT 为地面光学跟随望远镜（GCN 40283），按通告实证改写。④tag=fxt：GCN 40277 标题与正文 fast X-ray transient（tags.json fxt=Fast X-ray Transient）；sub_tag 留空（无伽马触发、无 T90、无谱/多波段分类证据）。⑤alias 与 EP/GRB 双写法检索（2027-01-02，检索式与命中数可复算）：仓内 gcn/archive 46,198 篇正则 (?i)EP250428b|EP 250428b|250428b|GRB250428|250428B 命中 9 篇（40277/40278/40281/40282/40283/40284/40285/40290/40309）全读；gcn.nasa.gov 官方站 query=EP250428b 9 篇（同一集合，覆盖超出仓内快照止点 46319，无新通告）、query=250428b 0 篇、query=「GRB 250428A」0 篇；SciX（api.scixplorer.org legacy /v1/search/query）元数据域 EP250428b=9（全 GCN 通告）、「EP 250428b」=0、250428b=0、GRB250428A=0、「GRB 250428A」=0、abs:EP250428b=9（全 GCN）；全文域 full:EP250428b=9（全 GCN）、body:EP250428b=0（域有效性阳性对照 body:EP250108a=55）；引用链 citations(bibcode:2025GCN.40277....1L)=0、citations(2025GCN.40285....1W)=0、citations(2025GCN.40309....1G)=0；arXiv API（export.arxiv.org）all:「EP 250428b」/all:EP250428b/all:「EP250428」/ti:「EP250428b」/all:01799135422 各 0 条。TNS 匿名通道不可用（POST api/get/search 与网页 /search?name=EP250428b 均 HTTP 403 Forbidden 实录，audit/unverified.tsv 已登记 search-limited 行），不据此断言无 TNS 名；无对应体结论由 SciX/arXiv 检索、仓内 GCN 全库与官方站 9 篇通告无一给出光学对应体探测或可用源位置测光（MASTER/LAST/SAO/SVOM/GIT/FTW/Pan-STARRS 七个光学跟随机组均为上限/非探测；另 GCN 40277/40285 两篇 EP 通告为 WXT/FXT X 射线探测与定位精化，其积分通量非单色 Fν 不入 lc）三路佐证。该事件无任何 GRB 编号与对应体证认，alias 维持 []（无四证评定对象）。⑥测光检索与撤回（2027-01-02）：可用测光 0 行入库——bot 11 行全部为误差区域/帧级叠加上限或场星错置（非源位置测光），按 2026-12-20 维护者裁定（commits 1f6f7da7/94e83ea0）整文件撤回（lc/EP250428b.csv 整文件删除，11→0 行，其中 0 行 X 射线 keV 行，无行级时间轴需平移；先例 EP260224a 同口径、PR #2590 删行非 discard）。分件处置（原文措辞照录）：GCN 40283 SVOM/VT VT_B=23.2/VT_R=23.0（No any new sources were detected in EP/FXT error box，误差盒叠加上限）→撤回 2 行；GCN 40284 GIT r′=20.5 AB（0.7 m/0.7° FoV 单帧 360 s 帧级上限，MJD(mid)=60794.7652662038）→撤回 1 行；GCN 40282 SAO Zeiss-1000 R_lim=23.2（Within the FXT error circle we did not detect any new sources，误差圆上限）→撤回 1 行；GCN 40290 FTW/3KK r>23.9/i>23.5（do not detect any new sources in the improved EP/FXT localization，差异成像区域上限）→撤回 2 行；GCN 40309 Pan-STARRS r>22.6/i>22.5（PS 参考帧减法堆栈区域上限）→撤回 2 行；GCN 40282 表列 #1/#2/#3（R=20.20±0.10/22.86±0.21/22.57±0.17）为 FXT 误差圆内 PanSTARRS 已编目场星、原文明言未探测到任何新源，bot 误作源测光入库 3 行系确证导入错误→删除。被撤 11 行原值逐字节留档 PR 正文。MASTER GCN 40278（C 滤片 17.1/17.5/17.6，误差盒指向帧中心）、LAST GCN 40281（clear 21.66 AB，FXT+WXT 误差区域）未入 bot 表，按同口径不新增。Gext_corr：被撤行原文 40282/40284/40290 均自述未做银消改正（not corrected for the MW/Galactic extinction）、40283/40309 无声明（随行撤回，不涉入库行）。【候选宿主（不建 host_galaxy 对象，SCHEMA §2.2）】GCN 40309：Legacy Surveys DR10 红源 i=22.07（r−i=0.76，morphologically classified as a galaxy, source type E）距 40285 误差圆中心 0.4″，另有 8.8″ 处 i=23.9 PSF 形态暗源（显著性不足以定恒星分类）；unWISE W1 220.4576984+2.0988141（3.4μm 128±7 nMgy Vega＝AB 19.9±0.1，4.6μm 无记录）；原文仅 We suggest the brigher, i=22.07, source may be the host galaxy of EP250428b，属候选宿主写入本段备查。【非测光 X 射线量（积分/未吸收通量非 Fν 密度，不入 lc）】WXT：峰值约 3e-10 erg/cm²/s、平均未吸收 0.5–4 keV 通量 3.3(+2.2/−1.3)e-11 erg/cm²/s（NH=3.77e20 cm⁻²、Γ=1.9+0.2/−0.2，GCN 40277）；FXT：未吸收 0.5–10 keV 通量 1.2±0.4e-13 erg/cm²/s（NH 固定银值、Γ=2.0，GCN 40285）。【检索留证（2027-01-02）】测光检索与撤回详见⑥段：9 篇通告无一给出光学对应体探测或可用源位置测光（MASTER/LAST/SAO/SVOM/GIT/FTW/Pan-STARRS 七个光学跟随机组均为上限/非探测；另 GCN 40277/40285 两篇 EP 通告为 WXT/FXT X 射线探测与定位精化，其积分通量非单色 Fν 不入 lc）；无已发表研究文章（SciX 元数据/摘要/全文/引用链与 arXiv API 多写法变体 0 命中），articles 登记研究文章 0 篇、本 PR 新增入库行 0 行、撤回 11 行。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "ep_wxt_trigger_gcn40277",
+    "t0_note": "T0 为 EP-WXT 触发时刻（GCN 40277 原文 the transient began at around 2025-04-28T06:05:31(UTC)，整秒，无亚秒可照录；MASTER GCN 40278 以 1 days 41608 sec after trigger time 反算同一时刻）；bot 原值 2025-04-29T17:26:22Z 系 GCN 40283 SVOM/VT ToO 观测起点误锚（Issue #84 族），见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
   "articles": [],
   "host_galaxy": null
