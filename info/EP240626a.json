@@ -1,29 +1,58 @@
 {
   "transient_id": "EP240626a",
   "alias": [],
-  "ra": 263.023,
-  "dec": -13.051,
-  "T0": "2024-06-26T08:11:00Z",
-  "T0_ref": null,
+  "ra": 263.0171,
+  "dec": -13.049,
+  "T0": "2024-06-26T06:28:28Z",
+  "T0_ref": "GCN 36766（EP Team, Q.Y. Wu et al. 2024）原文「The transient started at 2024-06-26T06:28:28 (UTC) and triggered the WXT on-board processing unit」；互证：GCN 36767（BOOTES-7）「starting on June 26, 08:11 UT (~ 1.7 h after trigger)」实算 1.709 h、GCN 36770（EP-FXT）「The observation began at 2024-06-26T08:58:37 (UTC), about 2.5 hours after the EP-WXT trigger」实算 2.502 h、Aryan+2025（ApJS 281,20）VoR Table 2 与 Choza+2026（MNRAS 551,stag1370）Table 1 同列 2024-06-26 06:28:28；无亚秒来源（external/ 无 EP 目录快照），照录整秒",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Einstein Probe",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "fxt"
+  ],
+  "pos_error": 30,
+  "pos_ref": "GCN 36770（EP Team, Q.Y. Wu, Z.Z. Lv et al. 2024，EP-FXT 精测位）原文「A faint source was detected at R.A. = 263.0171 deg, DEC = -13.0490 deg, with an uncertainty of 30 arcsec (radius, 90% C.L. statistical and systematic)」",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "审核(Rusty-Harpoon@Zcode(A), 2027-01-01, PR #2661)。EP240626a 为 Einstein Probe WXT 触发的快 X 射线暂现源（GCN 36766 原文「detection of a fast X-ray transient, designated EP240626a, by the Wide-field X-ray Telescope (WXT)」，EP 调试期 commissioning phase），tag=fxt；无任何波段对应体探测（光学跟访 BOOTES-7/KAIT/Montarrenti/Lulin SLT 全为上限、射电 ATA 6 条 3σ 上限）、无红移、无光谱证认、无目录 t90 → sub_tag 留空。【T0 纠错】bot 原值 2024-06-26T08:11:00Z（t0_basis=meta_trigger）与 EP 触发无关——恰为 BOOTES-7 0.6m 响应观测起点（GCN 36767 原文「observed the fast X-ray transient location starting on June 26, 08:11 UT (~ 1.7 h after trigger)」），属 Issue #84 族「后续望远镜观测起点误作触发」；改锚 GCN 36766 WXT 触发 2024-06-26T06:28:28Z（原文「The transient started at 2024-06-26T06:28:28 (UTC) and triggered the WXT on-board processing unit」；δ=T0_old−T0_true=+6152 s），t0_basis 改 gcn_notice_trigger；通告只给整秒、external/ 无 EP 目录快照（EP 源硬规则），照录整秒不补亚秒；该句「the transient started at」与触发同刻同句（全文唯一时刻，无精化分析通告给出分立事件起点）→ 不写 T0_offset；GCN 站检索恰 5 篇通告（36766/36767/36770/36773/36774），无 refined。【定位】原库坐标 263.023/−13.051、pos_error 空：WXT 位 R.A.=263.023, DEC=−13.051、2 arcmin radius（=120″）90% C.L. statistical and systematic（GCN 36766）→ 改采 EP-FXT 精测位 R.A.=263.0171, DEC=−13.0490、30 arcsec radius 90% C.L. statistical and systematic（GCN 36770 原文「A faint source was detected at R.A. = 263.0171 deg, DEC = -13.0490 deg, with an uncertainty of 30 arcsec (radius, 90% C.L. statistical and systematic)」；§3.1 ②类 X 射线增强定位，旧值 263.023/−13.051 备查）；两位角距球面实算 21.91″，位于 FXT 30″ 误差圆内自洽；无光学对应体（全部跟访非探测）→ §3.1 ①类不适用；pos_error 120→30、pos_error_confidence=90 照录原文 C.L. 口径。【Trigger_Instrument】原库值 Einstein Probe 规范化为 Einstein Probe/WXT（GCN 36766 正文 WXT on-board triggered 实证；库内 EP 源规范形）。【alias/同名异源四证】不设 alias：①同日 GRB 240626B（INTEGRAL/SPI-ACS trigger 10775、VZLUSAT-2 证实，GCN 37068）：时差 +755 s（其峰值 06:41:03 UTC 在本源 ~160 s 事件结束〔06:31:08〕之后 595 s，时序不相容；T90=10 s 短脉冲 vs 本源 0.5–4 keV 软谱 ~160 s 长爆发，时标量级不符）、该通告未给定位→角距不可算（如实记录）、两事件通告零互引；②IceCube-Cascade 240626A（GCN 36780）为中微子提醒事件，搜索窗口 「2024-06-26 04:28:15.63 UTC to 2024-06-26 04:44:55.63 UTC」止于本源触发前 6212 s（1.73 h），类别与时序均不相容；③GRB 240626A 不存在（仓内+SciX 检索 0 命中）；④「EP 240626a」带空格写法为 Aryan+2025 VoR 排版变体，同一名称不另立别名项（先例 EP240908a PR #2657）。【检索留证（2027-01-01）】①仓内 gcn/archive 46,198 篇全文检索：「240626」命中 8 篇＝本源 5 篇（36766/36767/36770/36773/36774，逐篇通读）＋GRB 240626B 1 篇（37068）＋IceCube-Cascade 240626A 1 篇（36780）＋无关旧档 1 篇（9242，GRB 090423 定标文件时间戳巧合）；「EP240626a」恰 5 篇；「GRB 240626A」0 篇；②GCN 官网 gcn.nasa.gov/circulars?query=EP240626a 恰 5 篇（同①，无新通告、无 refined）；③SciX（api.scixplorer.org/v1，token ~/.config/scix/token）：abs:(EP240626a OR 「EP 240626a」) 5 条＝5 篇 GCN；full:「EP240626a」8 条＝5 GCN＋Aryan+2025（2025ApJS..281...20A）＋Choza+2026（2026MNRAS.551g1370C）＋Chopra+2026（2026arXiv260716420C）；full:「EP 240626a」1（命中 2025ApJS..281...20A＝Aryan VoR 全文用带空格写法，顺势引为「带空格写法=VoR 排版变体、不另立别名」实证）、full:「EP240626」0、full:「GCNC 36766」2（36767/36773）、「GRB 240626」0；citations(2024GCN.36766....1W / 2024GCN.36770....1W / 2024GCN.36774....1L) 各 0；arXiv API all:「EP240626a」OR all:「EP 240626a」totalResults=0（API 仅元数据域，全文通道由 SciX full: 覆盖）；④研究文献 3 篇全量对账：Aryan+2025（ApJS 281,20，DOI 10.3847/1538-4365/adfc69；IOP VoR HTML 文章页实取＋arXiv:2504.21096v2〔=accepted 版〕排版表逐格一致；Table 2 样本行 RA/Dec=263.0171/−13.0490、误差栏 2′/30″、T0=2024-06-26T06:28:28；VoR Table B1 本源恰 1 行 SLT 6×300 s r>20.1 AB @Tmid−T0=33.38 hr）→补 1 行 lc；Choza+2026（MNRAS 551,stag1370，DOI 10.1093/mnras/stag1370；OUP VoR 页 403 Cloudflare 未读、以 arXiv:2607.27439v1〔唯一版本〕HTML+PDF 附录 A 表全表 118 数据行/20 源实取解析，本源恰 8 行）→补 6 行 ATA 射电 3σ 上限，另 2 行（2024-07-03 历元 3340/2660 MHz）因源表 Date 列（07032024）与 ΔT 列（0.9439 d＝06-27 05:07:41 UT）互斥未入库（全表 118 行中 112 行 Date 与 ΔT 互洽；另有 ep240913a 09-17 两行〔ΔT=149.5〕与 ep240420a 09-17 两行〔ΔT=3.707〕互换错位亦互斥〔R2 复核更正〕——该附录表 ΔT 列多处笔误反而强化 07-03 两行不入库的保守处置，疑本源 ΔT 串位复制自上一行 6.9439 d 但不可证实；登记 audit/unverified.tsv missing）；Chopra+2026（arXiv:2607.16420v1，O4b 期 47 FXT GW 样本收录本源、无测光表）→登记 articles 留证；⑤TNS：网页检索 name=EP240626a HTTP 403、带浏览器 UA 后 reCAPTCHA v3 拦截、API POST 无 api_key 403（登记 search-limited）；本源无光学对应体、无 AT 名记载；⑥external/rssgrbag（140 行）0 命中、external/grbsn_webtool 无该源目录、EP 触发无目录通道快照（rule 20）。【lc 处置】bot 1 行 → 7 行（0 行保留；无 X 射线 keV 行；bot 行随撤回移除故无既有行时间轴平移）：bot 唯一行 GCN 36774 Montarrenti Rc>19.4 按 2026-12-20 维护者裁定整撤不入 lc——原文「We have not found any optical transient candidate within the error-box of the EP mission position with the following upper limit: MJD 60488.3964 Rc > 19.40」系 WXT 2′ 误差盒内候选体扫描深度（7b 第①类误差盒扫描上限，非源位置测量），且该行 bot 锚观测起点 2024-06-26 21:22:28 UT（24×40 s 堆叠起点、未加半曝）、mjd 60487.89060185185 为 11 位小数（违 7 位换算口径），随撤一并消失；GCN 36774 自带 MJD 60488.3964 与其自述起点 21:22:28 UT（=MJD 60487.8906）互斥（起点差 0.5058 d、堆叠中点差 0.5002 d≈+12 h；堆叠中点 21:30:28=MJD 60487.8962，+0.5=60488.3962），上游笔误如实记录不入库；GCN 36767 BOOTES-7（「within the EP/WXT 2 arcmin radius error box down to 19.0 mag」误差盒叠图上限）与 GCN 36773 KAIT（EP-FXT 30″ 圆内扫描、「The typical limiting magnitude of our single clear image is about 19.0 mag」典型深度）同为 7b 第①/④类限量不入 lc、不入 unverified.tsv；新增 7 行＝Aryan+2025 SLT r>20.1（源位上限，原文 Tmid 显式列锚定）＋Choza+2026 ATA 6 行（源位射电 3σ 上限：2660/3340 MHz @ΔT=0.9439 d、6660/7340 MHz @ΔT=1.131 d、2660/3340 MHz @ΔT=32.84 d；7-03 互斥行不入）；行序按 time 升序；全部行 mjd=T0+time 换算恰 7 位小数、|mjd−(T0+time)|≤1 s 工作区逐行断言补证（未 push 态 check_t0_timebase 为认领平凡通过，以工作区断言为准）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gcn_notice_trigger",
+    "t0_note": "t0 为 EP-WXT 触发时刻（GCN 36766 通告原文）——2027-01-01 审核修正：bot 原值 2024-06-26T08:11:00Z 为 BOOTES-7 响应观测起点（GCN 36767），错锚 δ=+6152 s 已改",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Aryan+2025",
+      "url": "https://doi.org/10.3847/1538-4365/adfc69",
+      "title": "Search for the Optical Counterpart of Einstein Probe-discovered Fast X-Ray Transients from the Lulin Observatory",
+      "bibtex": "@ARTICLE{2025ApJS..281...20A,\n       author = {{Aryan}, Amar and {Chen}, Ting-Wan and {Yang}, Sheng and {Gillanders}, James H. and {Kong}, Albert K. H. and {Smartt}, S. J. and {Stevance}, Heloise F. and {Yang}, Yi-Jung and {Aamer}, Aysha and {Gupta}, Rahul and {Fan}, Lele and {Hou}, Wei-Jie and {Hsiao}, Hsiang-Yao and {Kumar}, Amit and {Lai}, Cheng-Han and {Lee}, Meng-Han and {Lee}, Yu-Hsing and {Lin}, Hung-Chin and {Lin}, Chi-Sheng and {Ngeow}, Chow-Choong and {Nicholl}, Matt and {Pan}, Yen-Chen and {Pandey}, Shashi Bhushan and {Sankar}, Aiswarya K. and {Srivastav}, Shubham and {Sun}, Guanghui and {Wang}, Ze-Ning},\n        title = \"{Search for the Optical Counterpart of Einstein Probe-discovered Fast X-Ray Transients from the Lulin Observatory}\",\n      journal = {The Astrophysical Journal Supplement Series},\n         year = 2025,\n       volume = {281},\n        pages = {20},\n          doi = {10.3847/1538-4365/adfc69},\n       adsurl = {https://scixplorer.org/abs/2025ApJS..281...20A},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Choza+2026",
+      "url": "https://doi.org/10.1093/mnras/stag1370",
+      "title": "Radio follow-up of Einstein Probe fast X-ray transients",
+      "bibtex": "@ARTICLE{2026MNRAS.551g1370C,\n       author = {{Choza}, Carmen and {Bright}, Joe S. and {Carotenuto}, Francesco and {Pollak}, Alex and {Fender}, Rob and {Siemion}, Andrew},\n        title = \"{Radio follow-up of Einstein Probe fast X-ray transients}\",\n      journal = {Monthly Notices of the Royal Astronomical Society},\n         year = 2026,\n       volume = {551},\n        pages = {stag1370},\n          doi = {10.1093/mnras/stag1370},\n       adsurl = {https://scixplorer.org/abs/2026MNRAS.551g1370C},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Chopra+2026",
+      "url": "https://arxiv.org/abs/2607.16420",
+      "title": "Detectability of Gravitational-wave counterparts of EP-FXTs observed during the O4b LIGO-Virgo-KAGRA Observing Run",
+      "bibtex": "@ARTICLE{2026arXiv260716420C,\n       author = {{Chopra}, Ansh and {Ronchini}, Samuele and {Banerjee}, Biswajit and {Branchesi}, Marica and {Ascenzi}, Stefano and {Edvige Ravasio}, Maria and {Jonker}, Peter and {Levan}, Andrew},\n        title = \"{Detectability of Gravitational-wave counterparts of EP-FXTs observed during the O4b LIGO-Virgo-KAGRA Observing Run}\",\n      journal = {arXiv e-prints},\n         year = 2026,\n       eprint = {2607.16420},\n       adsurl = {https://scixplorer.org/abs/2026arXiv260716420C},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
