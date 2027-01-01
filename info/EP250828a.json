@@ -3,11 +3,11 @@
   "alias": [],
   "ra": 327.89185,
   "dec": 20.54341,
-  "T0": "2025-08-28T07:27:16Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "WXT",
+  "T0": "2025-08-28T07:32:33Z",
+  "T0_ref": "GCN 41574: The transient triggered EP-WXT (ID: 01709200900) at 2025-08-28T07:32:33 (UTC)（整秒照录；external/ 无 EP 目录快照，不自行补亚秒，§3.2）",
+  "T0_offset": -317,
+  "T0_offset_ref": "GCN 41592: the event started at T0=2025-08-28T07:27:16 (UTC)，i.e. 317 s before the GCN 41574 trigger（事件起点为另一物理量，标准 T0 保触发锚；B89-90 裁定）",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
   "tag": [
     "fxt"
@@ -16,11 +16,17 @@
   "pos_ref": "GCN 41583",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "定位（§3.1 第1类，2026-12-31 裁定 pos_error<1″ 光学位优先）：现坐标为 GCN 41583 SVOM/VT 光学对应体位（RA 21:51:34.04, Dec 20:32:36.27 J2000，原文括注十进制 327.89185/20.54341，原文 an uncertainty of 0.5 arcsec），bot 值未动。定位链备查：EP-WXT（327.905, 20.567, 3′=180″, 90% C.L., GCN 41574）→ EP-FXT 星上（327.8966, 20.5435, 20″, 90%, GCN 41574）→ EP-FXT 地面精化（327.8932, 20.5429, ~10″, 90%, GCN 41592）→ SVOM/VT 光学位（本值 0.5″）；Seimei/TriCCS 独立探测位（GCN 41582: 327.8917, 20.5434）与本位角距实算 0.51″，互证成立。pos_error_confidence 留空：GCN 41583 未声明置信水平，不沿用 WXT/FXT 通告的 90% 口径。T0=EP-WXT 触发时刻（GCN 41574 整秒照录；external/ 无 EP 目录快照，亚秒不自行补，§3.2）；bot 原值 2025-08-28T07:27:16Z 实为 GCN 41592 精化分析的 WXT 事件起点（原文 the event started at T0=2025-08-28T07:27:16 (UTC) and lasted for around 1500s），是另一物理量而非触发时刻更正，按 B89-90 裁定改锚触发通告时刻 07:32:33（旧值备查，δ=+317 s，lc 全表 mjd 已按新 T0 重算为 7 位小数），事件起点落 T0_offset=-317（i.e. 317 s before the GCN 41574 trigger）。Trigger_Instrument WXT→Einstein Probe/WXT（GCN 41574 标题 Einstein Probe detection of an X-ray transient、正文 triggered EP-WXT (ID: 01709200900)，规范形按库内 212 EP 源主流形态）。alias 不新增：同日 Fermi GBM GRB 250828A（GCN 41575，trigger 778075207/bn250828500）为另一事件，同一性四证逐一证伪：①角距：GBM 位 RA=220.44, Dec=-69.39（stat 3.08°）与本位角距实算 115.30°；②时差：GBM 触发 2025-08-28 12:00:02.52 UT=T0+16049.52 s（4.46 h）；③几何：GBM 定位于南天 −69°，本源北天 +20°，非同一天区且通告间零互引；④引用链：GCN 41575 全文未提 EP250828a，SciX 双写法检索（full:\"GRB 250828A\" 仅 GBM 通告自身、full:\"GRB250828A\" 0）无任何关联文献。IceCube-Cascade 250828A（GCN 41647，警戒事件 2025-08-28 19:22:57.520 UT）同为同日异名他源，不并入。tag=fxt（GCN 41579/41590/41591/41592 原文 fast X-ray transient）；sub_tag 留空（无光谱/红移/伽马对应证据，无目录 t90）。lc 审核（2027-01-01，本账号）：15 行→16 行（新增 GCN 41586 KAIT clear 限值 1 行），其中 GCN 41583/41582/41591 三处 bot 双重导入各 2 行判重置 discard=y（保留行按通告起点+半曝光或窗口中点重算），bot 行时间普遍锚旧 T0（=GCN 41592 事件起点，系统性 +317 s 族），已逐行按通告原文重算；MIRAGE 行 Gext_corr bot 值 n 经核正确保留（通告无银消声明；main 原值即 n，非纠 y 为 n）、NOT 行删 bot 无出处 err=0.3 并按契约清派生列、MIRAGE/Seimei/SLT/LT/SVOM 望远镜-仪器合并名拆分；活跃行 mjd 全表由 T0+time 重算并统一 7 位小数。MASTER-Net（GCN 41588）20 条 Tmid−T0 限量〔表数据行 20，非 21〕按 2026-12-20 维护者裁定（宽视场误差盒扫描/指向中心限量不入 lc）不入库、不列 unverified：各 pointing 坐标散布于误差盒（首条 21h51m57.17s +20d28m10.2s 与本位角距实算 7.0′），非源位置测量；IceCube 中微子灵敏度限（GCN 41647）按 §7 积分灵敏度口径不入库。检索留证（2027-01-01，UTC）：①仓内 gcn/archive（46,198 篇，覆盖至 GCN 46319）python 全文检索子串 250828a 命中 13 篇＝本源通告 11 篇（41574/41579/41582/41583/41584/41586/41588/41590/41591/41592/41652，逐篇实读）+GCN 41575（GRB 250828A，他源）+GCN 41647（IceCube-Cascade，他源）；②GCN 官方站 /circulars?query=EP250828a 命中 11 篇与仓内一致；/events/ep250828a 404（EP 类无事件页）；③SciX（api.scixplorer.org/v1）：元数据域 q=EP250828a 命中 13（11 GCN+ATel 17368 同文+2026AAS...24711002I MIRAGE 仪器 1 页会议摘要，摘要仅提首光目标 3.4 h post-trigger、无新测光，1 页摘要不入 articles）；全文域 full:\"EP250828a\" 13、full:\"EP 250828a\" 0、full:\"GRB 250828A\" 1（仅 GBM 通告自身）、full:\"GRB250828A\" 0、full:\"01709200900\" 1（仅 GCN 41574）；引用链 citations(2025GCN.41574....1L)=0、citations(2025ATel17368....1D)=0、citations(2025GCN.41583....1Y)=0；④arXiv API：all:\"EP250828a\" 0、all:\"EP 250828a\" 0、all:\"GRB 250828A\" 0；⑤样本论文核查：Aryan+2025（Search for the Optical Counterpart of Einstein Probe-discovered Fast X-Ray Transients, ApJS 281, 20, doi:10.3847/1538-4365/adfc69, arXiv:2504.21096，PDF 已下载至 downloads/ 实读）全文 grep 250828 命中 0、样本 EP 名止于 EP250315a → 不含本源，articles 不登记；GCN 41579/41591 所引 (Chen & Yang et al., 2025, ApJ, 983, 86) 经 SciX 核实为 SN 2024ggi 论文（2025ApJ...983...86C），上游笔误，与本源无关；⑥出版社 VoR：无任何期刊研究论文命中本源（SciX 全部命中均为 GCN/ATel/会议摘要），无 VoR 取数需求；⑦TNS www.wis-tns.org 匿名检索 HTTP 403（通道受限，见 audit/unverified.tsv；11 篇通告全文均未给 AT/SN 命名，不据此断言无 TNS 条目）；⑧external/rssgrbag 0 命中、external/grbsn_webtool 无本源。结论：无研究论文级测光表需补录，本源测光仅见于上述 11 篇 GCN；本次新增 1 行（GCN 41586）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
