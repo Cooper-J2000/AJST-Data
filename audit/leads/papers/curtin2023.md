@@ -39,3 +39,6 @@
 - 逐源行存在性：本卡建卡时仅对 **GRB181120A** 做了逐行核验（两表均在）；PR #2676（2027-01-01）另对 **GRB190109A** 逐行核验（印刷表 1 七行无本源；印刷表 2 有 1 行：`GRB 190109A | L | −8.028 | <4 | <0.06 | <3`）；其余 31 源的表归属来自全文名提取（40 名大表 + 分页碎片），**未逐行核验，接手者以原文为准**（fraija2026 卡图版误标判例）。
 | GRB190109A | Table 2（Most Constraining，逐行已核：L / −8.028 ks / <4 Jy / <0.06 / <3；印刷 Table 1 七行无本源） | 无（PR #2676 已审核入库） | extracted（2027-01-01 fsy@qoder：表 2 行逐值核对后入库 `lc/GRB190109A.csv` 1 行——time=−8028 s、time_err 留空、band=600MHz、<4 Jy、flux_density_unit=Jy、upperlimit=y、telescope=CHIME、instrument=CHIME/FRB；IOP VoR HTML/PDF 实读＋arXiv:2208.00803 TeX L300 同值；`articles` 登记本文） | 文献独有数值，过条件 1；按库内同表先例（GRB180914A 等 8 源口径）入库 |
 1. **ms 级射电上限是否入 lc**（影响本卡 33+ 源）：10 ms 时长限值与 lc「曝光中点测光」语义不匹配；单位 Jy 不在受控集，换算违反「数值保持原样」。建议维护者给出统一口径（例如：仅 comment 留证不入库 / 新增受控单位 / 以 mJy 换算入库并注明）。
+- paper: Curtin et al. 2023, ApJ 954, 154（DOI 10.3847/1538-4357/ace52f；arXiv:2208.00803——本卡依据 ar5iv HTML（arXiv v2 排版）逐表提取，2026-10-25；VoR IOP 页未逐页核对）
+- 逐源行存在性：本卡建卡时仅对 **GRB181120A** 做了逐行核验（两表均在）；其余 32 源的表归属来自全文名提取（40 名大表 + 分页碎片），**未逐行核验，接手者以原文为准**（fraija2026 卡图版误标判例）。
+| GRB190211A | Table 2（VoR IOP HTML 2027-01-01 实读逐行：Type=L，Time=−18.828 ks，Flux <2 Jy，Fluence Ratio <0.3×10^8 Jy ms，η <10×10^-11 erg^-1 cm^2；不在 Table 1 的 7 暴之列） | 无（本 PR #2693 即审该源） | extracted（PR #2693 已入库 1 行：−18828 s/<2 Jy@600MHz） | 过条件 1；按同表库内先例（600MHz/Jy/upperlimit=y）入库 |
