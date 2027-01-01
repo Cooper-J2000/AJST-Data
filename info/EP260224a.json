@@ -3,26 +3,33 @@
   "alias": [],
   "ra": 175.2,
   "dec": -41.415,
-  "T0": "2026-02-25T23:23:55Z",
-  "T0_ref": null,
+  "T0": "2026-02-24T17:03:42Z",
+  "T0_ref": "GCN 43828（EP 团队触发通告）原文：The transient triggered EP-WXT at 2026-02-24T17:03:42 (UTC)；通告只给整秒、external/ 无 EP 目录快照，无亚秒可照录（2026-12-06 d8da5ea6 裁定的例外分支：目录快照无该触发）。",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "fxt"
+  ],
+  "pos_error": 180,
+  "pos_ref": "GCN 43828（EP/WXT 地面位，3 arcmin radius, 90% C.L.）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "身份核验：EP260224a＝Einstein Probe/WXT 于 2026-02-24T17:03:42 UTC 触发的软 X 射线暂现源（GCN 43828 原文：The transient triggered EP-WXT at 2026-02-24T17:03:42 (UTC)）。①T0 修正：bot 原 T0=2026-02-25T23:23:55Z 并非触发时刻，实为 GCN 43842 LCO/SINISTRO z 波段 6×300 s 叠加序列的观测起点（原文：starting at 2026-02-25 23:23:55 UT (30.3 hr after the trigger)；按 WXT 触发实算 30.337 h，与括注 30.3 hr 自洽，确证该 UTC 为观测起点）被 gcn_llm_extract 误锚为触发；bot 原标记 t0_basis=meta_trigger、t0_note=『t0 为 meta trigger-time（真实触发时刻）』均与事实不符（Issue #84「观测起点误锚」家族），旧值留本段备查。标准 T0 取 EP 团队触发通告整秒值 2026-02-24T17:03:42Z（external/ 无 EP 目录快照、通告只给整秒，无亚秒可照录）；δ=T0_old−T0_new=+109213 s（计算保留备查）；bot 原 lc 2 行按 2026-12-20 维护者裁定整文件撤回（2→0 行，撤回原因与被撤行值见⑥段与 PR 正文），无行级时间轴需平移。②定位：GCN 43828 WXT 地面位 R.A.=175.200 deg／DEC=−41.415 deg（J2000），误差 3 arcmin radius（90% C.L. statistical and systematic）→ pos_error=180 arcsec、pos_error_confidence=90；FXT 于 2026-02-25T06:21:59 UTC 跟随（约 13 h 后）但未产生 onboard alert、无 FXT 精化位通告；LCO 跟随仅得叠加上限、无对应体天测位，两者均不优于 WXT 位，故坐标维持 bot 原值（与 GCN 43828 逐字一致）不变。③Trigger_Instrument=Einstein Probe/WXT（规范形；通告实证 WXT 触发、FXT 无 onboard alert，维持 bot 原形）。④tag=fxt：GCN 43842 原文称 the fast X-ray transient EP260224a（tags.json fxt=Fast X-ray Transient）；sub_tag 留空（无伽马触发、无 T90、无谱/多波段分类证据）。⑤alias 与 EP/GRB 双写法检索（2027-01-01，检索式与命中数可复算）：仓内 gcn/archive 46,198 篇整文件正则 (?i)260224 命中 5 篇，其中 3 篇为 JSON createdOn 毫秒时间戳数字巧合（GCN 290/8491/10251），正文/主题/eventId 实际命中仅 43828/43842 两篇；(?i)EP[\\s\\-]?260224a 命中 2 篇（43828/43842）、(?i)GRB[\\s\\-]?260224A 命中 0 篇；SciX abs/title 组合检索 EP260224a／EP 260224a／GRB 260224A／GRB260224A 命中 2 条、均为 GCN 通告（2026GCN.43828....1Y、2026GCN.43842....1E），研究文章 0 条；all 字段「EP260224a OR 260224a」命中 0 条；检索深度与 GRB 源同标准（GCN 全库整文件全文正则＋SciX 题录/摘要 abs/title 组合与 all 字段双通道＋gcn.nasa.gov 官方站，命中数逐一复算，未因 EP 源型降格）；gcn.nasa.gov 站内检索（2027-01-01，覆盖超出仓内快照止点 46319）仍仅 43828/43842；TNS 匿名通道不可用（www.wis-tns.org API/检索 403/404 实录，audit/unverified.tsv 已登记 search-limited 行），不据此断言无 TNS 名；无对应体结论由 SciX 检索、仓内 GCN 全库 46,198 篇、GCN 43842 无候选报告（No new source is detected…）三路佐证。该事件无任何 GRB 编号与对应体证认，alias 维持 []（无四证评定对象）。⑥测光检索与撤回（2027-01-01）：可用测光 0 行入库——GCN 43842（LCO 1m/SINISTRO，CTIO+SAAO，KMTNet 模板减法）两条 3σ 叠加上限（z>21.6、r>23.6，AB，SkyMapper 临近星定标）系 WXT 误差区域叠加上限（原文：No new source is detected within or at the border of the EP/WXT uncertainty region；From the stacked images, we obtain the following 3-sigma upper limits: r > 23.6, z > 21.6）、非源位置测光，按 2026-12-20 维护者裁定（commits 1f6f7da7/94e83ea0）不入库；撤回口径与行数＝bot 2 行整撤（lc/EP260224a.csv 整文件删除，2→0 行，其中 0 行 X 射线 keV 行），被撤 2 行原值（一审终值：z 行 time=110113 s／time_err=900 s／mjd=61096.9853588，r 行 time=124578 s／time_err=900 s／mjd=61097.1527778，band z/r、AB、upperlimit=y、discard=n、telescope=LCO 1m、instrument=SINISTRO、reference=GCN43842，6×300 s 叠加中点口径）逐字节留档 PR 正文；r 序列起点括注 (32.4 hr after the trigger) 与自身 UTC 起点（2026-02-26 03:25:00 UT，按 WXT 触发实算 34.355 h）矛盾、z 行括注 30.3 hr 自洽，随行撤回一并留档备查；external/rssgrbag lightcurve.jsonl 0 命中、external/grbsn_webtool/SourceData 无本源目录、全部 external/*/normalized.jsonl 与 *.json grep 260224 0 命中；本 PR 新增 0 行、撤回 2 行。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "ep_wxt_trigger_gcn43828",
+    "t0_note": "T0 为 EP-WXT 真实触发时刻：GCN 43828 原文 2026-02-24T17:03:42 (UTC)（整秒，无亚秒可照录）；bot 原值 2026-02-25T23:23:55Z 系 GCN 43842 LCO z 波段观测起点误锚（按触发实算 30.337 h），见 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
   "articles": [],
   "host_galaxy": null
