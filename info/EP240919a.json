@@ -3,33 +3,54 @@
   "alias": [
     "GRB240919A"
   ],
-  "ra": 334.277,
-  "dec": -9.734,
-  "T0": "2024-09-19T14:03:01Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Einstein Probe/FXT",
+  "ra": 334.279,
+  "dec": -9.7361,
+  "T0": "2024-09-19T14:53:43Z",
+  "T0_ref": "GCN 37561（EP team 触发通告）原句：which was detected by EP-WXT at 2024-09-19T14:47:40 (UTC), and triggered the on-board processing unit at 2024-09-19T14:53:43 (trigger ID: 01709054141)——标准 T0 取星上触发 14:53:43；互证 GCN 37585（EP team）：EP-FXT autonomous follow-up starting at 14:57:50 UTC, 4 minutes after the onboard triggering（14:53:50±，与 14:53:43 秒级相容）；整秒、无亚秒来源（external/ 无 EP 目录快照；fermi_gbm/swift_bat/swift_grb/konus_wind/fermi_lat/heasarc_grbcat 快照 grep 无本触发；mpe_greiner 有 GRB 240919A 行但 trigger_time=null）",
+  "T0_offset": -363,
+  "T0_offset_ref": "GCN 37561 同通告原句：detected by EP-WXT at 2024-09-19T14:47:40 (UTC)——WXT 侦测时刻即 i.e. 363 s before the GCN 37561 onboard trigger 14:53:43；GCN 37563（EP 团队成员）/37574（SVOM/GRM）/37580（Fermi/GBM）与 Aryan+2025、Wang+2026 均以 14:47:40 为该事件相对计时零点（「T0 of EP240919a」），①级通告原文、>1 s 真偏移",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
   "tag": [
+    "fxt",
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 10,
+  "pos_ref": "GCN 37585（EP team）：uncatalogued X-ray source at R.A. = 334.2790 deg, DEC = -9.7361 deg (J2000) with an uncertainty of 10 arcsec in radius (90% C.L. statistical and systematic)；与 GCN 37561 首报 FXT 位 334.2797,-9.7362（±20″）角距 2.51″ 自洽；Aryan+2025（ApJS 281,20）A.2.20 同引此精化位",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "【审核 2027-01-01，Rusty-Harpoon@Zcode(A)，PR #2725】\n1. 定位改锚：原库 ra=334.277, dec=-9.734 = GCN 37567 中 NOT/ALFOSC z 波段 1.5σ 边缘候选体坐标（RA 22:17:06.49, Dec -09:44:03.1, ~1″；与原库值角距 0.72″）；该候选体被发现者本人否定（GCN 37567 原文：Given the low significance and lack of independent confirmation, we do not consider the NOT source as a convincing candidate；Gemini-North +18.0 hr z>23.7 未复现），Aryan+2025 A.2.20 亦确认 No plausible optical or NIR counterpart was discovered by any of the telescopes——不作定位。按 §3.1 第②级改用 EP-FXT 精化位 334.279,-9.7361（GCN 37585，10″ 半径、90% C.L. → pos_error_confidence=90，来源明示；不再沿用任何旧口径）。ATCA 9 GHz 射电对应体探测（GCN 37952）未给坐标，不构成更优定位。\n2. T0 改锚：原库 T0=2024-09-19T14:03:01Z（t0_basis=meta_trigger）实为 GCN 37566（GOTO）pre-detection 巡天叠帧时刻——原文 44.7 minutes pre-detection (at 2024-09-19 14:03:01 UT)，即 WXT 侦测前 44.7 min 的 burst 前模板帧，非触发时刻（bot ETL 错锚）。按 EP 专章改锚 GCN 37561 星上 OPU 触发 2024-09-19T14:53:43Z（trigger ID 01709054141；GCN 37585『FXT autonomous obs 14:57:50, 4 minutes after the onboard triggering』互证）；δ=T0_new−T0_old=+3042 s，lc 全表 time 平移、mjd 按 T0+time 重算恰 7 位小数（行级锚点另各有实算修正，见各行 comment）。社区 GCN 37563/37574/37580 及 Aryan+2025、Wang+2026 以 WXT 侦测 14:47:40 为事件零点→T0_offset=-363 s（T0_offset_ref 已填）。\n3. Trigger_Instrument：Einstein Probe/FXT → Einstein Probe/WXT。GCN 37561 触发句主语为 WXT（EP-WXT detected at 14:47:40 and triggered the on-board processing unit at 14:53:43，trigger ID 01709054141 隶属该 OPU 触发）；FXT 仅 OPU 驱动的 autonomous follow-up（起 14:57:50），其后 FXT OPU 亦触发。JinShan GCN 37565 称 14:53:43 为 the EP/FXT trigger，系该触发驱动的 FXT 自主观测之转喻。\n4. 别名 GRB240919A 四证同一性（EP240919a = GRB 240919A；裸名入 alias，证据串本条）：①角距逐对实算（haversine）——EP-FXT 精化位 334.2790,-9.7361 ↔ Fermi/GBM Targeted Search 位 331.9,-11.1 = 2.708°，在其 15.7°（含系统差）误差内；②时差——GBM Sub-Threshold 起点 Fermi MET 748450145（TT 计秒，扣 2001 年以来 5 闰秒）= 2024-09-19T14:49:00 UTC = WXT+80 s（GCN 37580 原句 'starting 80 seconds after the EP-WXT trigger time'；Wang+2026 成协表同作 14:49:00|−80），SVOM/GRM 单脉冲 T0(WXT)+82~102 s （GCN 37574），INTEGRAL/SPI-ACS ~20 s 脉冲与 WXT/GBM 时合（GCN 37572/37573），GBM 主段 T0+83~108 s、T90≈50 s（GCN 37563）；③台址/仪器几何——GBM 全天无遮挡、Targeted Search 定位与 EP-WXT 事件 spatially consistent（GCN 37580），SVOM/GRM 三 GRD 入射角 96/69/46°、最小角 GRD03 讯号最高（GCN 37574），光行时间差在轨尺度可忽略；④引用链——GCN 37574/37578/37579/37580/37583/37610/37952 双名并用（7 篇）；另 37563 提议 GRB 成协、37585 为 EP 后随通告（未用 GRB 名），GCN 37574 以 GRB 240919A 命名（SVOM/GRM），Aryan+2025 A.2.20『classified as a GRB event GRB 240919A』，Wang+2026（PASP 138,104103）成协表行 EP240919a|GRB 240919A|14:49:00|−80 s|long(Fermi/GBM)。alias 保持无空格形（GCN 37580 主题原文即作 GRB240919A；库内 EP 先例 GRB241025A/GRB251122A 同形）。\n5. tag/sub_tag：fxt＝GCN 37561 标题『EP-WXT detection of a fast X-ray transient』；grb+lgrb＝GCN 37580 原文 This provides further evidence that EP240919a / GRB240919A is a long GRB；GBM T90≈50 s（10-1000 keV，GCN 37563）；wu2025（Galaxies 13,62）Table 3 Notes『Associated with long GRB 240919A; radio counterpart candidate detected at 9 GHz』；Wang+2026 成协表 long(Fermi/GBM)。\n6. X 射线参数备查（均为通告级、非库内 lc 行）：WXT 0.5-4 keV 吸收流 7.0(+1.8/-1.5)e-10 erg/s/cm2、Γ=1.3±0.3（NH 固定银河值 5.4e20，GCN 37561）；FXT 0.5-10 keV 5.8(+2.2/-1.4)e-12、Γ=2.0±0.4、约 400 s 内降至 ~1e-12（GCN 37585）；INTEGRAL/SPI-ACS 峰值 ~33000 cts/s（本底 ~32600，>80 keV，GCN 37572）。\n7. 不入库限量留证（2026-12-20 rule 7b / §3.3）：MASTER-Amur 4 行误差盒指向限量（GCN 37570，C 滤光，Tmid-T0 相对其自报 trigger=14:47:40 实算恰合；两指向中心距 FXT 精化位 52.5-57.9′）＝指向中心限量不入 lc；KAIT clear（≈R）典型深度 ~19.5 单帧/~20.5 coadd（GCN 37578，起 03:03 UT Sep20，原文 typical limiting magnitude）＝典型深度上限不入 lc；GOTO pre-detection 巡天叠帧 >19.4（GCN 37566，4x45 s，14:03:01 UT＝burst 前、巡天 tile 深度非源位置测量）不入 lc（待决①）；ATCA 9 GHz ~73.5 uJy 射电探测（GCN 37952）通告未给观测窗口/时刻锚与坐标，无时间锚不入 lc，仅本条留证。\n8. 检索留证（2027-01-01）：仓内 gcn/archive find+xargs 全文 grep——EP240919a 命中 18 篇（37561/37563/37564/37565/37566/37567/37570/37572/37573/37574/37575/37578/37579/37580/37583/37585/37610/37952），240919A 命中 7 篇均为其子集；GCN 官方站 circulars 检索 EP240919a 返回同 18 篇（>37952 无本源通告），GRB 240919A 检索另命中 100 篇 46xxx 通告（46472–46641）系 SVOM/VT 等后续通告对 GCN 37610 的引用链（抽验 GCN 46641 渲染页 0 处 240919，非本源通告）。SciX（api.scixplorer.org/v1, Bearer token）：q=EP240919a 元数据 numFound=18（全 GCN）；full:\"EP240919a\" numFound=19（18 GCN + 2026PASP..138j4103W Wang+2026（Aryan+2025 命中于 full:\"EP 240919a\" 组））；full:\"EP 240919a\" numFound=3（2 GCN + Aryan+2025）；full:\"GRB 240919A\" numFound=8（6 GCN + Aryan+2025 + 2026PASP..138d4505Q）；body:\"EP240919a\" numFound=1（Wang+2026）；full:\"GRB240919A\" numFound=1（GCN 37580）；q=\"01709054141\" numFound=1（GCN 37561）。arXiv API all:\"EP240919a\" OR \"GRB 240919A\" totalResults=0（API 仅索 title/abstract，全文域由 SciX full: 覆盖）。TNS 匿名检索（名称+坐标两路 GET）仅回搜索表单页无结果渲染→audit/unverified.tsv search-limited。\n9. 文献对账：Aryan+2025（ApJS 281,20，DOI 10.3847/1538-4365/adfc69；IOP VoR 全文+表 B1 实读）本源仅表 B1 一行 SLT r>19.8（MJDstart=60572.669|11x300 s|Pan-STARRS1）＝GCN 37575 同一叠加（值/历元全同，无增量；其 Tmid−T0 列 1.60 hr 与正文 1.27 hr 矛盾系该表已知缺陷，行以 MJDstart 为准，已入库）；附录 A.2.20 节确认『No plausible optical or NIR counterpart was discovered』。wu2025（Galaxies 13,62）Table 3＝GCN 37561 数值转述（NH/Γ/F/Dur 同值）、Table A1 台址清单（含 CrAO ZTSH——仓内档案与 SciX 全文域均无 CrAO 本源通告/论文，无数值不入库）；meduri2026（arXiv:2610.30722）27 源样本不含本源（本地全文 grep 240919 = 0 命中）。Wang+2026（PASP 138,104103）GW 搜索：HL 两探测站 p=0.62 与背景一致＝非探测，无测光，样本级登记 articles[]。 Quintas-Torra+2026（PASP 138,044505）GRB 240919A 仅脚注压缩测试文件名，与本源研究无关，不登记。\n10. lc 行级处置摘要（11 bot 行全部重算 + 新增 1 行）：JinShan 两行历元=T_mid(min) 列换算（锚=通告自述 EP/FXT trigger 14:53:43）；SLT 行补半曝光（MJDstart+1650 s，起点语义原文自证）；REM 两行/AZT 行/SVOM 两行 bot 以观测起点当中点→分别改 9.1 h 历元中点/起点+半曝/窗口中点；NOT 两行 bot 整分截断锚致早 40 s→改 11.2/11.5 h 历元；Gemini 行保持通告起点 08:47 UT；新增 GOTO targeted 行（GCN 37566，mid=起点+180 s）；全表 mjd=T0+time 重算恰 7 位小数、Gext_corr=n 逐行有据（JinShan/SLT/GOTO 原文明示未改正，REM/NOT/Gemini/AZT/SVOM 全文无改正声明）、mag_system 按 GCN 原文补填（NOT r/z、Gemini z=AB；AZT/GOTO 未声明留空）。\n11. 无红移证据（无光谱/宿主），redshift 留空；无 host_galaxy。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gcn_notice_trigger",
+    "t0_note": "T0=GCN 37561 星上 OPU 触发 2024-09-19T14:53:43Z（trigger ID 01709054141）（2027-01-01 审核改锚；原 bot meta_trigger 值 14:03:01Z 系 GCN 37566 GOTO pre-detection 巡天叠帧时刻，见 comment）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Aryan+2025",
+      "url": "https://doi.org/10.3847/1538-4365/adfc69",
+      "title": "Search for the Optical Counterpart of Einstein Probe-discovered Fast X-Ray Transients from the Lulin Observatory",
+      "bibtex": "@ARTICLE{2025ApJS..281...20A,\n       author = {{Aryan}, Amar and {Chen}, Ting-Wan and {Yang}, Sheng and {Gillanders}, James H. and {Kong}, Albert K. H. and {Smartt}, S. J. and {Stevance}, Heloise F. and {Yang}, Yi-Jung and {Aamer}, Aysha and {Gupta}, Rahul and {Fan}, Lele and {Hou}, Wei-Jie and {Hsiao}, Hsiang-Yao and {Kumar}, Amit and {Lai}, Cheng-Han and {Lee}, Meng-Han and {Lee}, Yu-Hsing and {Lin}, Hung-Chin and {Lin}, Chi-Sheng and {Ngeow}, Chow-Choong and {Nicholl}, Matt and {Pan}, Yen-Chen and {Pandey}, Shashi Bhushan and {Sankar}, Aiswarya K. and {Srivastav}, Shubham and {Sun}, Guanghui and {Wang}, Ze-Ning},\n        title = \"{Search for the Optical Counterpart of Einstein Probe Discovered Fast X-ray Transients from Lulin Observatory}\",\n      journal = {The Astrophysical Journal Supplement Series},\n         year = 2025,\n        volume = {281},\n         pages = {20},\n          doi = {10.3847/1538-4365/adfc69}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Wang+2026",
+      "url": "https://doi.org/10.1088/1538-3873/aeb071",
+      "title": "In Search of the Gravitational Wave of Fast X-Ray Transient in the Second Part of the LIGO-Virgo-KAGRA Fourth Observing Run",
+      "bibtex": "@ARTICLE{2026PASP..138j4103W,\n       author = {{Wang}, Po-Ya and {Kong}, Albert K. H. and {Saha}, Surojit},\n        title = \"{In Search of the Gravitational Wave of Fast X-Ray Transient in the Second Part of the LIGO-Virgo-KAGRA Fourth Observing Run}\",\n      journal = {Publications of the Astronomical Society of the Pacific},\n         year = 2026,\n        volume = {138},\n        pages = {104103},\n          doi = {10.1088/1538-3873/aeb071}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
