@@ -3,26 +3,63 @@
   "alias": [
     "SN2025fhm"
   ],
-  "ra": 208.3945125,
-  "dec": -42.80459444444444,
-  "T0": "2025-03-04T01:29:49Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "WXT",
+  "ra": 208.394513255,
+  "dec": -42.804595121,
+  "T0": "2025-03-04T01:32:30Z",
+  "T0_ref": "GCN 39580（Chen et al.，EP 团队 WXT 触发通告）：「The transient triggered EP-WXT (ID: 01709132237) at 2025-03-04 01:32:30 (UTC)」；互证 Song+2026（arXiv:2609.08356）§2「triggered the on-board processing unit of the EP-WXT at ~T0+162 s」（其自分析 T0=01:29:48.0 事件起点 ⇒ 触发 01:32:30 一致）与 GCN 39600（以 01:29:49 为参照起点）。原 bot 值 2025-03-04T01:29:49Z 为 GCN 39591 精化事件起点（非触发时刻），按 §3.2 与 B89-90 EP T0 锚裁定改锚。",
+  "T0_offset": -161,
+  "T0_offset_ref": "GCN 39591（Zhang et al.，EP 团队精化分析）：「Refined analysis of the WXT data shows that the event started at T0=2025-03-04T01:29:49 (UTC) and lasted for about 1200 s」——事件起点早于 GCN 39580 触发 161 s（01:32:30−01:29:49），i.e. 161 s before the GCN 39580 trigger；Song+2026 独立重分析给事件起点 01:29:48.0（差 1 s，备查）。",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": 0.2,
   "tag": [
-    "fxt"
+    "fxt",
+    "sn"
   ],
-  "pos_error": 0.5,
-  "pos_ref": "https://www.wis-tns.org/object/2025fhm",
-  "redshift_type": "value",
-  "redshift_ref": "GCN 39585",
-  "comment": null,
-  "sub_tag": [],
+  "pos_error": null,
+  "pos_ref": "TNS 2025fhm（https://www.wis-tns.org/object/2025fhm，2027-01-01 实取）：现行坐标 13:53:34.683 −42:48:16.54（=208.394513255/−42.804595121；TNS 2026-04-29 注记按 AT 报告 301940 PS1_Bot1/Pan-STARRS 更新）；原 AT 249388（STARGATE 2025-03-23）位 13:53:34.680 −42:48:16.71＝GCN 39583 TRT 对应体位（与本位差 0.171″ 实算）；Song+2026 KMTNet 位 13:53:34.71 −42:48:16.26（与本位差 0.409″ 实算）",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 39585（Saccardi et al.，VLT/X-shooter）：VIS 臂 Hα 与 [O III] 5007 发射线共同红移 z=0.200（Mg II 2796/2804 吸收一致）；Cotter+2026 +346d MUSE 宿主谱 Hα/Hβ/[O III] 确证宿主红移",
+  "comment": "2027-01-01 审核（Rusty-Harpoon@Zcode(A)，PR #2653，batch94）。\n\n【T0 改锚】原 bot T0=2025-03-04T01:29:49Z 系 GCN 39591 精化分析的「event started」事件起点，非触发时刻——按《数据审核提示词》§3.2 与 B89-90 EP T0 锚裁定改锚 GCN 39580 WXT 触发时刻 2025-03-04T01:32:30Z（原文「The transient triggered EP-WXT (ID: 01709132237) at 2025-03-04 01:32:30 (UTC)」）；事件起点落 T0_offset=-161 s（offset_ref 引 GCN 39591 精化句）。互证：Song+2026 §2 自分析 T0=01:29:48.0（差 1 s 备查）并明示「triggered the on-board processing unit of the EP-WXT at ~T0+162 s」⇒ 触发=01:32:30 一致；GCN 39600 亦以 01:29:49 为参照起点。Trigger_Instrument 由裸「WXT」规范化为 Einstein Probe/WXT（通告实证 WXT 触发）。lc 全表 173 行 time 平移 −161 s、换算 mjd 重算恰 7 位小数（Pan-STARRS 60745.55、Cotter MeerKAT 整数 MJD、Song 表1 V/I 两位小数 MJD 三类直给值按来源精度保留），全表 |mjd−(T0+time)|≤0.005 s 实算断言通过；本源无 band 含 keV 行（0 行），check_t0_timebase 未触发 X 射线分支。\n\n【身份/alias】SN 2025fhm 四证同一性（逐项实算/实取）：①角距——TNS 现行位（208.394513255/−42.804595121）与 GCN 39583 TRT 对应体位差 0.171″、与 Song+2026 KMTNet 位（13:53:34.71/−42:48:16.26）差 0.409″、与 GCN 39584 Swift-XRT 位差 1.14″、与 EP-FXT 精化位（GCN 39591，208.3953/−42.8050）差 2.54″，均远小于 FXT 10″/WXT 3′误差圆；②时差——TNS AT 249388 发现时刻 2025-03-04T02:18:49Z=TRT 首测=触发+2779 s，SN 分类谱 +18.05 d（GCN 39851）；③台址/仪器几何——TRT(CTIO)/Swift/VLT/MUSE/ATCA/MeerKAT 均在 EP-FXT 误差圆内对同源跟踪，z=0.2 排除太阳系体混淆；④引用链——GCN 39851 标题「its associated supernova SN 2025fhm」、TNS AT 249388 remarks「Optical counterpart to EP250304a」、GCN 40143「has been associated with a type Ic broad line (Ic-BL) supernova (Izzo et al. GCN 39851)」、Cotter+2026/Song+2026 标题互证。同名异源排除：仓内 gcn/archive 46,198 篇全文检索与 SciX 检索「GRB 250304A/B」均 0 命中，GCN 39600 明示 Fermi-GBM 无星上触发，故不建 GRB alias、tag 不加 grb；GCN 39582/39691（LIGO/Virgo/KAGRA S250304cb）为同日无关 GW 候选，均未引用本源。\n\n【定位】ra/dec 由 bot 换算值 208.3945125/−42.80459444444444 改为 TNS 现行十进制显示值 208.394513255/−42.804595121（TNS 2026-04-29 注记按 AT 报告 301940 PS1_Bot1/Pan-STARRS 更新坐标；sexagesimal 13:53:34.683 −42:48:16.54；与旧 STARGATE AT 249388 位 13:53:34.680 −42:48:16.71＝GCN 39583 TRT 位差 0.171″、与 KMTNet 位差 0.409″，均实算）。pos_error：bot 0.5″ 无来源出处（TNS/AT 报告未给定位误差）→撤为 null（EP240315a 先例「pos_error 无出处置 null」）；pos_error_confidence 留空（来源未声明置信水平）。 Swift-XRT enhanced 位 208.39408/−42.8046（4.1″/90%，GCN 39584）与 EP-FXT 精化位 208.3953/−42.8050（10″/90%，GCN 39591）留档备查。\n\n【tag/sub_tag】tag [fxt]→[fxt,sn]：FXT 主类维持（EP-WXT 触发、Song+2026 重分析 T90~926 s 双脉冲、Swift-XRT 快衰减），成协 SN 2025fhm 实证（GCN 39851+两论文）；sub_tag []→[Ic-BL]：TNS 分类报告 20609（STARGATE，SN Ic-BL，z=0.2，SNID 拟合 SN1998bw@14d）、Cotter+2026 GMOS +31d 光谱 Fe II λ5169/Si II λ6355 宽线（SNID/SNID-SAGE 确证 Ic-BL，模板 SN2010bh@14.8d）、Song+2026 同证；无 GRB 触发故不加 grb/lgrb/sgrb。\n\n【红移】z=0.2 维持，redshift_type 由 value 改 spec：GCN 39585 VLT/X-shooter VIS 臂 Hα+[O III] 5007 发射线共同红移 z=0.200（Mg II 2796/2804 吸收一致）；Cotter+2026 +346d MUSE 宿主谱 Hα/Hβ/[O III] 宿主发射线确证宿主红移。\n\n【宿主】新建 host_galaxy：Cotter+2026 §4.4/§5 +346d（2026-02-13〔R2 复核更正：表A1 日期列 02-23 系上游笔误，346.29d 与正文 Feb 13、时刻 08:33:17 一致〕）MUSE 宿主谱（Hα/Hβ/[O III]，Hα/Hβ≈2.6→宿主 Av≈0）与宿主 r=25.37±0.16（MUSE 晚历元宿主测光，星等系统原文未声明故不填 mag_sys）；原文明示宿主无编目测光、未给单独天测位（「no catalogued brightness for the host galaxy in archival imaging」），故 ra/dec 不填。\n\n【测光重建与检索留证】（2027-01-01，检索式与命中数均可复算）①仓内 gcn/archive 46,198 篇全文 Python 正则扫描（EP\\s*[-\\s]?250304a、2025\\s*fhm、GRB\\s*250304），命中 EP250304a 16 篇（39580/81/83/84/85/87/89/91/94/600/615/669/701/709/851/40143，全部逐篇打开核对）+2025fhm 1 篇（GCN 39851）+GRB 250304 0 篇；archive 覆盖至 GCN 46319＞本源末篇 40143，GCN 站无需外补；②external/rssgrbag/lightcurve.jsonl 0 命中、external/grbsn_webtool/SourceData 无本源目录；③SciX：q=EP250304a 命中 18（15 GCN+2 研究论文+1 Chandra proposal），q=\"EP 250304A\" 命中 19（含 39594 空格变体），q=2025fhm 命中 5（2 论文+GCN 39851+TNS DR/CR），q=\"GRB 250304A\" 命中 0；④arXiv API 与 Crossref：两论文均无 journal_ref/VoR（preprint-only），按 §3.3 取 arXiv 版并在 PR/unverified 登记；⑤TNS 对象页 2025fhm 实取（2027-01-01）：SN Ic-BL、z=0.2、AT 249388/301940、photometry 2 条——X-shooter r 20.97±0.03（=GCN 39585 值）与 PS1 i-P1 21.05±0.2 @2025-03-25T11:13:38Z（与 Cotter+2026 表A5 PS 21.41d i=20.80±0.13 同夜同观测不同定标版本，取 Cotter 终版、TNS 值入行注备查）。\nlc 19 行→173 行（active 155、discard 18）：bot 8 行 active（REM J 上限补 mag_system=Vega 与 time_err=18s；LCO 双行合并为曝光中点锚 21:29:32.8+time_err=500s；SVOM/VT 4 行修毫秒级中点并拆 telescope/instrument；Pan-STARRS i mjd 直给保留；ATCA 5.5GHz 补窗口中点锚 time_err=8610s（13:01–17:48 半窗宽〔R2 复核更正〕）、单位回归 45 uJy）；bot 11 行 discard=y——TRT B/R 与 UVOT u×2、X-shooter r×2 被 Cotter+2026 表A5/A3 消光改正重归算版取代（GCN 值−A_B≈0.35/−A_R≈0.22〔R2 复核更正实差：20.5−20.15=0.35、20.8−20.58=0.22、20.97−20.75=0.22；E(B−V)=0.097、R_V=3.1〕/−A_r≈0.21 与 Cotter 值逐一自洽）、SVOM 副本 4 行（锚早 160.5s 无原文依据）与 LCO 副本 1 行（错锚 21:26:31）；新增 154 行：Cotter+2026 表A5 地基测光 112 行（118 印刷条目−6 同值印刷行 seen-set 去重〔#2327 先例〕；105 active+7 近重复印刷行 discard=y——同历元同波段值差≤0.02 mag 疑似排版重复，列待决①）、表A3 UVOT 22 行（uvot-u/b/v/uvw1/uvm2/uvw2 六键均在 filters.json）、表A2 MeerKAT 8 行（Mar 7 3GHz 97±8 uJy 为 GCN 39615 同观测终版重归算，取代初报 ~100 uJy；新增 1.3/3GHz 4 历元探测+3 上限）、Song+2026 12 行（ATCA Mar 5 探测 2 行+Mar 11 上限 2 行、表1 样例 V/I 2 行、KMTNet B 探测 1 行、KMTNet V/i 与 Gemini g/r/i 晚期深叠加源位上限 5 行）。\nGext_corr 逐行处置：Cotter 表A5/A3 全部 y（两表表foot明示「All values are corrected for Galactic Extinction」）；GCN 行 n（GCN 39583/39594 原文明示未做银消改正；39587/39589/39701/39709 全文检索无改正声明）；射电行 n（物理上不适用）；Song 表1 行 n（表注明示 without extinction）；Song KMTNet/Gemini 文字值 n（全文检索无改正声明）。\n不入库项及理由：MASTER-OAFA 指向中心 19.4 mag 上限（GCN 39581，指向位距源 10.0′ 实算）按 2026-12-20 裁定不入 lc；Swift-XRT（GCN 39584）/Chandra（GCN 39669）/EP-FXT （Song 表 x_ray）/Cotter 表A4 的 X 射线积分流量（0.3–10/0.5–4/0.4–5 keV 能段积分）按 X 射线行规则不新增；Fermi-GBM 10–1000 keV 积分上限（GCN 39600：3.9e-8 erg/cm2/s；Song §Gamma：50–300 keV 2.4e-9 erg/cm2/s）无 lc band 表达车道（非单色能量串），不入库；GCN 39585 的 4×600s 光谱与 GCN 39851/Cotter/Song 各光谱仅载于 spectra 类数据不入 lc；Pan-STARRS r 波段弱源 GCN 39709 明示无法分辨宿主/暂现体且未给值。\n未核实材料：Song+2026 表1 完整机读版（表注「This table is published in its entirety in the electronic edition」）在 arXiv PDF/源码包 paper_tab.tex/HTML v1 三路均只有 6 样例行，audit/unverified.tsv 登记（V/I 两行入库、B/U/R 三行版本裁决并入行注）。\n另记：GCN 39851 正文引用链把「Gupta et al., GCN 39593」列为对应体通告之一，经查 GCN 39593 为 EP250302A 的 DFOT 通告（另一源），系上游引用笔误，如实记录。",
+  "sub_tag": [
+    "Ic-BL"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
-  "host_galaxy": null
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
+  },
+  "articles": [
+    {
+      "name": "Cotter+2026",
+      "url": "https://arxiv.org/abs/2606.06213",
+      "title": "Probing a new subclass of llGRB-SN transients: Insights from EP250304a and its associated supernova",
+      "bibtex": "@article{Cotter2026EP250304a,\n  title = {Probing a new subclass of llGRB-SN transients: Insights from EP250304a and its associated supernova},\n  author = {Cotter, L. and Martin-Carrillo, A. and Eyles-Ferris, R. A. J. and Izzo, L. and Malesani, D. B. and Julakanti, Y. and Corcoran, G. and Saccardi, A. and others},\n  journal = {arXiv e-prints},\n  year = {2026},\n  eprint = {2606.06213},\n  url = {https://arxiv.org/abs/2606.06213}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Song+2026",
+      "url": "https://arxiv.org/abs/2609.08356",
+      "title": "SN 2025fhm: A central-engine powered Ic-BL supernova associated with X-ray transient EP250304a",
+      "bibtex": "@article{Song2026SN2025fhm,\n  title = {SN 2025fhm: A central-engine powered Ic-BL supernova associated with X-ray transient EP250304a},\n  author = {Song, Cui-Ying and Jiang, Nan and Wang, Xiaofeng and Yin, Yi-Han Iris and Wang, Lingzhi and Li, Wenxiong and Yan, Shengyu and Moon, Dae-Sik and others},\n  journal = {arXiv e-prints},\n  year = {2026},\n  eprint = {2609.08356},\n  url = {https://arxiv.org/abs/2609.08356}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
+  "host_galaxy": {
+    "redshift": 0.2,
+    "redshift_type": "spec",
+    "photometry": [
+      {
+        "band": "r",
+        "mag": 25.37,
+        "mag_err": 0.16,
+        "source": "Cotter+2026"
+      }
+    ],
+    "comment": "Cotter+2026 §4.4/§5：+346d（2026-02-13，ESO 111.259Q.001 PI Jonker；表A1 日期列笔误已核）MUSE 宿主谱 Hα/Hβ/[O III] 宿主发射线确证宿主（Hα/Hβ≈2.6→宿主 Av≈0）；r=25.37±0.16 为 MUSE 晚历元宿主测光（星等系统原文未声明，故不填 mag_sys）；原文明示宿主无编目测光且未给单独天测位（「no catalogued brightness for the host galaxy in archival imaging」），ra/dec 不填（与暂现体位一致）",
+    "source": "Cotter+2026"
+  }
 }
