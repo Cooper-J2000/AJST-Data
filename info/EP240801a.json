@@ -1,50 +1,122 @@
 {
   "transient_id": "EP240801a",
   "alias": [
-    "SN2024aihh"
+    "SN2024aihh",
+    "XRF 240801B"
   ],
   "ra": 345.16257916666666,
   "dec": 32.59366666666667,
   "T0": "2024-08-01T09:06:03Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "WXT",
-  "redshift": 1.673,
+  "T0_ref": "GCN 36997（EP 团队，WXT trigger ID 01709015181）：The transient event started at 2024-08-01T09:06:03 (UTC)；通告仅给整秒（external/ 无 EP 目录快照，无亚秒可照录）；Jiang+2025（ApJL 988 L34）确认 WXT 触发同为 09:06:03",
+  "T0_offset": 17.7,
+  "T0_offset_ref": "Jiang+2025（ApJL 988 L34，DOI 10.3847/2041-8213/addebf）：Bayesian block 法（p0=0.005）重处理 WXT 数据得爆发起点 09:06:20.7，原文 T0 is 17.7 s later than the start time reported in the GCN circular；纯元数据，lc 时间轴保持触发 T0",
+  "Trigger_Instrument": "Einstein Probe/WXT",
+  "redshift": 1.6734,
   "tag": [
-    "fxt"
+    "fxt",
+    "grb",
+    "sn"
   ],
   "pos_error": 0.5,
-  "pos_ref": "https://www.wis-tns.org/object/2024aihh",
-  "redshift_type": "value",
-  "redshift_ref": "GCN 37228; GCN 37013",
-  "comment": null,
-  "sub_tag": [],
+  "pos_ref": "https://gcn.nasa.gov/circulars/36998",
+  "redshift_type": "spec",
+  "redshift_ref": "Jiang+2025（z=1.6734±0.0002，GTC+Keck Mg II/Fe II 吸收线）；GCN 37013；GCN 37228",
+  "comment": "定位：bot 值 ra=345.16257917/dec=32.59366667 即 GCN 36998（TRT 0.7m）光学对应体天体测量位RA=23:00:39.019 Dec=+32:35:37.20（~0.5″，EP 定位精化链 WXT 2.4′→FXT 10″(90% C.L.)→TRT 0.5″），保持；旧 pos_ref=TNS 页（本次审核 TNS get/object API 403 无凭据未打开，无法核销），改指 GCN 36998 官方页；Aryan+2025(ApJS 281 20)T1 转录位 345.16263/32.59386 与 GCN 原文差 ≤0.7″，一致；Jiang+2025 §2.3 转录 TRT 位 (39.03s, 37.95″) 与 GCN 原文 (39.019s, 37.20″) 有 ~0.7″ 出入，以通告原文为准。来源未声明定位置信水平，pos_error_confidence 留空。T0：保持 bot 触发时刻 2024-08-01T09:06:03Z（GCN 36997 EP 团队通告：The transient event started at 2024-08-01T09:06:03 (UTC)，WXT trigger ID 01709015181，整秒照录、无亚秒可补——external/ 无 EP 目录快照，数据通道仅 GCN 通告与文献）；Jiang+2025（ApJL 988 L34，VoR 已核）以 Bayesian block（p0=0.005）重处理 WXT 数据得爆发起点 09:06:20.7 并自称 T0*，原文明确 T0* is 17.7 s later than the start time reported in the GCN circular，按 |offset|>1 s 记 T0_offset=+17.7 s（纯元数据）；lc 时间轴保持触发纪元，论文 Table A1 各行（ΔT 以 T0* 为纪元）入库时 +17.7 s 归算；本源 lc 无 keV 行（k=0），无 X 射线行时间轴问题，T0 数值未改、check_t0_timebase 不触发改锚。Trigger_Instrument：bot 裸名 WXT 规范为 Einstein Probe/WXT（GCN 36997 通告明示 WXT 触发、FXT 180 s 后自主跟随）。红移：bot 1.673（GCN 37013 GTC MgII/FeII 吸收线；GCN 37228 Keck/LRIS 确认）改按 VoR Jiang+2025 z=1.6734±0.0002，redshift_type value→spec（吸收线光谱红移）；vanHoof+2026 宿主发射线（Hα/Hβ/[OII]/[OIII]/HeI）同红移互证。分类：tag=fxt（EP 快 X 射线暂源）+grb（Jiang+2025 摘要定性 a low-energy, extremely soft gamma-ray burst (GRB)，Fermi/GBM 档案数据检出弱同时信号 +80.61 s、T90(8-900keV)=22.30±9.92 s；Aryan+2025 §A.12 its detection by Fermi-GBM, thus indicating EP240801a also had GRB link）+sn（SN 2024aihh 光变成协，vanHoof+2026 JWST/NIRSpec 光谱 broad Type Ic-BL 特征证认，z=1.67 最远光谱成协 GRB-SN 之一）；sub_tag=XRF（Jiang+2025 摘要 classify as an X-ray flash；Epeak=14.90 keV、S(25-50)/S(50-100)=1.67）+Ic-BL（vanHoof+2026）。alias：SN2024aihh＝TNS 名（vanHoof+2026 标题 supernova, SN 2024aihh in EP240801a；四证：①HST 差分像 SN 位于 OT 位置 0.2″ 内 ②时序 SN 于 +25 d 崛起而余辉衰减 ③宿主发射线同红移 ④标题/正文引用链断言同一性）；XRF 240801B＝Jiang+2025 标题 EP240801a/XRF 240801B（④引用链；②时差 GBM 信号 +80.61 s 属同一辐射 episode；③EP/WXT 与 Fermi/GBM 同期在轨观测几何；①GBM 亚阈信号无独立定位，同一性由②③④支撑）。同名异源否证（四证不合，勿混）：GRB 240801A＝Fermi GBM trigger 744175094.739542、03:18:09 UT、RA 25.4/Dec 25.1（GCN 36994），与本源时差 5.80 h、角距 ~35.8°，非同一事件；GRB 240801B＝AstroSat CZTI 04:39:49.5 UT（GCN 36996）已被 GCN 37006/37011 改判 likely a solar flare 撤回，与本源时差 4.44 h、定位近太阳（RA 124.4/Dec 13.2），非同一事件；同日 EP240801b 在 GCN 档案与官方站均无通告、库内无此源，与本案无关；Gottlieb+2025 曾将本源 GBM 信号误写作 GRB 240801A，属文献笔误（与 ①级通告对照已明）。检索留证（2027-01-01，全部通道当日实测）：①仓内 gcn/archive 全文检索（46,198 篇）：EP240801a 命中 21 篇（36997/36998/36999/37000/37002/37004/37007/37008/37010/37012/37013/37014/37015/37016/37017/37024/37040/37049/37146/37228/37468），与 gcn.nasa.gov 官方站 circulars?query=EP240801a 清点 21 篇逐号一致（无遗漏通告）；2024aihh 命中 0 篇；XRF 240801 命中 0 篇；GRB 240801 命中 7 篇（36994/36995/36996/37006/37011/37102/37424，均属上述已否证独立事件）；external/rssgrbag/lightcurve.jsonl 0 命中、external/grbsn_webtool 0 命中。②SciX/ADS：api.scixplorer.org 被 WAF 拦截（Human Verification 页），按预案改 legacy 端点 api.adsabs.harvard.edu/v1（Bearer token）：元数据 q=EP240801a 26 篇、q=\"EP 240801a\" 1 篇；全文 full:\"EP240801a\" 55 篇、full:\"EP 240801a\" 5 篇；q=2024aihh 3 篇、q=\"SN 2024aihh\" 3 篇（TNS日报×2+vanHoof）；q=\"XRF 240801B\" 2 篇；引用链 cites:2024GCN.36997....1Z 接口无返回（numFound=None，端点不支持该检索式）。③全部候选研究论文逐篇打开（arXiv PDF + IOP VoR 三篇）：Jiang+2025（ApJL 988 L34，DOI 10.3847/2041-8213/addebf，以 VoR 为准：arXiv:2503.04306 v1 Table A1 仅 82 行、无 Z-1000 两行，系版本差异非抽取问题）、vanHoof+2026（ApJL 996 L29，DOI 10.3847/2041-8213/ae28db，VoR+arXiv:2512.11572）、Pang+2026（ApJ 1005 214，DOI 10.3847/1538-4357/ae7a62，VoR；EP240801a 光变取自 Jiang+2025，无新测光）、Aryan+2025（ApJS 281 20，DOI 10.3847/1538-4365/adfc69，T3 三点 SLT）、Choza+2026（MNRAS 551 1370，DOI 10.1093/mnras/stag1370，ATA Appendix A 八上限+AMI-LA T3 两上限）、O'Connor+2025（ApJL 993 L37，样本表）、Li+2026（ApJL 997 L15，样本表）、Yi+2026（ApJL 1013 L3，理论/边界事件）、Devaki+2026（arXiv:2610.30722，IceCube 14 年 中微子搜索，EP240801a TS=4.77，无可用测光；中微子积分灵敏度按 §7 不入 lc）；提及性论文（Gottlieb+2025/Wang+2025/Liang+2026/Piro+2026/Obayashi+2027 等）仅列表或转引，无测光，按样本/转引口径不登记 articles（检索计数见上）；Gao+2025 全文 0 次提及本源（2027-01-01 打开核验留痕），不属提及性来源。研究文献测光对账：Jiang+2025 Table A1 共 84 行逐行解析对账（VoR 双栏表用脚本正则全表提取防漏行——arXiv 版漏收的 Z-1000 两行 0.6383/1.5038 已由 VoR 补齐），其中 6 行与 GCN 原值同值转引不另立行（SLT 0.1940=GCN 37002、LCO g 0.3204=GCN 37007、AS-32 0.4928=GCN 37016、GTC acq 0.7898=GCN 37013、GMRT×2=GCN 37468），2 行 SLT 换以观测者自家 Aryan+2025 T3 版本入库，其余 76 行补录/版本替换；vanHoof+2026 Table 1 的 0.9″ 孔径宿主整体幅两行不入 lc（归 host_galaxy.photometry），NIRSpec 无幅值行不入。lc 行数：bot 33 行 → 125 行（bot 行存续 32：31 行逐行锚点/版本复核 + LCO g 双重导入两行合并为一行；新增 93 行；一审曾补录的 GCN 37040 同栈 3σ UL×2 已按 2026-12-20 维护者裁定（1f6f7da7/94e83ea0 图像深度限量不入 lc）删除，GCN 37016 UL 23.7 为 bot 存量行保留并注记）；15 个 GCN 版本行因论文 VoR 重归算版本入库转 discard=y 保溯源；Jiang+2025 b 注宿主主导 7 行discard=y 防假平台；GCN 37016 (mid,days) 列与 UT 起点+半曝不自洽（0.50492=起点+半曝+1801s、0.50970=起点+半曝+1560s），按 GCN 37040 同列自洽（1.493699/2.456662=起点+半曝）与 Jiang+2025 0.4839d 互证判定该通告 mid 列为笔误，锚取起点+半曝并在行 comment 如实记录矛盾；GCN 37024 正文 22:08UT 与表窗口 20:59:32-21:59:00 矛盾，取表窗口中点；vanHoof+2026 Table 1 两行 UT 与 ΔT 矛盾（11:04:51/11:26:56 vs 25.58/62.60d），ΔT 与 PM 时刻在截断下自洽，按 PM 时刻取中点并记录；mjd 全表恰 7 位小数；Gext_corr 全表 n（相关 GCN/论文均明示未做银消改正或全文无改正声明）。lc 行级时间锚详细推导逐行见行 comment。宿主：Jiang+2025 §3.3 Legacy Surveys 暗源 RA=23h00m39.02s Dec=+32d35m37.45s（距 GCN 36998 OT 位 0.25″；论文自报 0.56″ 系对其误转录位 37.95″，对该位实算 0.52″，photo-z 0.99±0.35，P_chance=0.002）；vanHoof+2026 §3.3 HST 成像宿主清晰、发射线同红移，SN 距亮结 ~0.3″（2.6 kpc）、宿主质心距 0.63±0.06″（6 kpc），F606W=24.89±0.28、F140W=23.73±0.02（0.9″ 孔径）；host_galaxy 据此建立（坐标取 Jiang+2025 Legacy Surveys 位，红移 1.6734±0.0002）。",
+  "sub_tag": [
+    "XRF",
+    "Ic-BL"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
+  },
   "articles": [
     {
-      "bibtex": "@ARTICLE{2025ApJ...988L..34J,\n       author = {{Jiang}, Shuai-Qing and {Xu}, Dong and {van Hoof}, Agnes P.~C. and {Lei}, Wei-Hua and {Liu}, Yuan and {Zhou}, Hao and {Chen}, Yong and {Fu}, Shao-Yu and {Yang}, Jun and {Liu}, Xing and {Zhu}, Zi-Pei and {Filippenko}, Alexei V. and {Jonker}, Peter G. and {Pozanenko}, A.~S. and {Gao}, He and {Wu}, Xue-Feng and {Zhang}, Bing and {Lamb}, Gavin P. and {De Pasquale}, Massimiliano and {Kobayashi}, Shiho and {Bauer}, Franz Erik and {Sun}, Hui and {Pugliese}, Giovanna and {An}, Jie and {D'Elia}, Valerio and {Fynbo}, Johan P.~U. and {Zheng}, WeiKang and {Castro-Tirado}, Alberto J. and {Yin}, Yi-Han Iris and {Zou}, Yuan-Chuan and {Deller}, Adam T. and {Pankov}, N.~S. and {Volnova}, A.~A. and {Moskvitin}, A.~S. and {Spiridonova}, O.~I. and {Oparin}, D.~V. and {Rumyantsev}, V. and {Burkhonov}, O.~A. and {Egamberdiyev}, Sh. A. and {Kim}, V. and {Krugov}, M. and {Tatarnikov}, A.~M. and {Inasaridze}, R. and {Levan}, Andrew J. and {Malesani}, Daniele Bj{\\o}rn and {Ravasio}, Maria E. and {Quirola-V{\\'a}squez}, Jonathan and {van Dalen}, Joyce N.~D. and {S{\\'a}nchez-Sierras}, Javi and {Mata S{\\'a}nchez}, Daniel and {Littlefair}, Stuart P. and {Chac{\\'o}n}, Jennifer A. and {Torres}, Manuel A.~P. and {Chrimes}, Ashley A. and {Sarin}, Nikhil and {Martin-Carrillo}, Antonio and {Dhillon}, Vik and {Yang}, Yi and {Brink}, Thomas G. and {Davies}, Rebecca L. and {Yang}, Sheng and {Aryan}, Amar and {Chen}, Ting-Wan and {Kong}, Albert K.~H. and {Li}, Wen-Xiong and {Li}, Rui-Zhi and {Mao}, Jirong and {P{\\'e}rez-Garc{\\'\\i}a}, Ignacio and {Fern{\\'a}ndez-Garc{\\'\\i}a}, Emilio J. and {Andrews}, Moira and {Farah}, Joseph and {Fan}, Zhou and {Padilla Gonzalez}, Estefania and {Howell}, D. Andrew and {Hartmann}, Dieter and {Hu}, Jing-Wei and {Jakobsson}, P{\\'a}ll and {Li}, Cheng-Kui and {Ling}, Zhi-Xing and {McCully}, Curtis and {Newsome}, Megan and {Schneider}, Benjamin and {Tinyanont}, Kaew Samaporn and {Sun}, Ning-Chen and {Terreran}, Giacomo and {Tang}, Qing-Wen and {Wang}, Wen-Xin and {Xu}, Jing-Jing and {Yuan}, Wei-Min and {Zhang}, Bin-Bin and {Zhao}, Hai-Sheng and {Zhang}, Juan},\n        title = \"{EP240801a/XRF 240801B: An X-Ray Flash Detected by the Einstein Probe and the Implications of Its Multiband Afterglow}\",\n      journal = {\\apjl},\n     keywords = {Gamma-ray bursts, X-ray transient sources, 629, 1852, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2025,\n        month = jul,\n       volume = {988},\n       number = {1},\n          eid = {L34},\n        pages = {L34},\n          doi = {10.3847/2041-8213/addebf},\narchivePrefix = {arXiv},\n       eprint = {2503.04306},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2025ApJ...988L..34J},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Jiang+2025",
-      "source": "bot",
+      "url": "https://ui.adsabs.harvard.edu/abs/2025ApJ...988L..34J",
       "title": "EP240801a/XRF 240801B: An X-Ray Flash Detected by the Einstein Probe and the Implications of Its Multiband Afterglow",
-      "url": "https://ui.adsabs.harvard.edu/abs/2025ApJ...988L..34J"
+      "bibtex": "@ARTICLE{2025ApJ...988L..34J,\n       author = {{Jiang}, Shuai-Qing and {Xu}, Dong and {van Hoof}, Agnes P.~C. and {Lei}, Wei-Hua and {Liu}, Yuan and {Zhou}, Hao and {Chen}, Yong and {Fu}, Shao-Yu and {Yang}, Jun and {Liu}, Xing and {Zhu}, Zi-Pei and {Filippenko}, Alexei V. and {Jonker}, Peter G. and {Pozanenko}, A.~S. and {Gao}, He and {Wu}, Xue-Feng and {Zhang}, Bing and {Lamb}, Gavin P. and {De Pasquale}, Massimiliano and {Kobayashi}, Shiho and {Bauer}, Franz Erik and {Sun}, Hui and {Pugliese}, Giovanna and {An}, Jie and {D'Elia}, Valerio and {Fynbo}, Johan P.~U. and {Zheng}, WeiKang and {Castro-Tirado}, Alberto J. and {Yin}, Yi-Han Iris and {Zou}, Yuan-Chuan and {Deller}, Adam T. and {Pankov}, N.~S. and {Volnova}, A.~A. and {Moskvitin}, A.~S. and {Spiridonova}, O.~I. and {Oparin}, D.~V. and {Rumyantsev}, V. and {Burkhonov}, O.~A. and {Egamberdiyev}, Sh. A. and {Kim}, V. and {Krugov}, M. and {Tatarnikov}, A.~M. and {Inasaridze}, R. and {Levan}, Andrew J. and {Malesani}, Daniele Bj{\\o}rn and {Ravasio}, Maria E. and {Quirola-V{\\'a}squez}, Jonathan and {van Dalen}, Joyce N.~D. and {S{\\'a}nchez-Sierras}, Javi and {Mata S{\\'a}nchez}, Daniel and {Littlefair}, Stuart P. and {Chac{\\'o}n}, Jennifer A. and {Torres}, Manuel A.~P. and {Chrimes}, Ashley A. and {Sarin}, Nikhil and {Martin-Carrillo}, Antonio and {Dhillon}, Vik and {Yang}, Yi and {Brink}, Thomas G. and {Davies}, Rebecca L. and {Yang}, Sheng and {Aryan}, Amar and {Chen}, Ting-Wan and {Kong}, Albert K.~H. and {Li}, Wen-Xiong and {Li}, Rui-Zhi and {Mao}, Jirong and {P{\\'e}rez-Garc{\\'\\i}a}, Ignacio and {Fern{\\'a}ndez-Garc{\\'\\i}a}, Emilio J. and {Andrews}, Moira and {Farah}, Joseph and {Fan}, Zhou and {Padilla Gonzalez}, Estefania and {Howell}, D. Andrew and {Hartmann}, Dieter and {Hu}, Jing-Wei and {Jakobsson}, P{\\'a}ll and {Li}, Cheng-Kui and {Ling}, Zhi-Xing and {McCully}, Curtis and {Newsome}, Megan and {Schneider}, Benjamin and {Tinyanont}, Kaew Samaporn and {Sun}, Ning-Chen and {Terreran}, Giacomo and {Tang}, Qing-Wen and {Wang}, Wen-Xin and {Xu}, Jing-Jing and {Yuan}, Wei-Min and {Zhang}, Bin-Bin and {Zhao}, Hai-Sheng and {Zhang}, Juan},\n        title = \"{EP240801a/XRF 240801B: An X-Ray Flash Detected by the Einstein Probe and the Implications of Its Multiband Afterglow}\",\n      journal = {\\apjl},\n     keywords = {Gamma-ray bursts, X-ray transient sources, 629, 1852, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2025,\n        month = jul,\n       volume = {988},\n       number = {1},\n          eid = {L34},\n        pages = {L34},\n          doi = {10.3847/2041-8213/addebf},\narchivePrefix = {arXiv},\n       eprint = {2503.04306},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2025ApJ...988L..34J},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "bot"
     },
     {
-      "bibtex": "@ARTICLE{2026ApJ...996L..29V,\n       author = {{van Hoof}, Agnes P.~C. and {Levan}, Andrew J. and {Jonker}, Peter G. and {Fraser}, Morgan and {Izzo}, Luca and {Fruchter}, Andrew S. and {van Dalen}, Joyce N.~D. and {Tanvir}, Nial R. and {Hjorth}, Jens and {Martin-Carrillo}, Antonio and {Sarin}, Nikhil and {Cotter}, Laura C. and {Quirola Vasquez}, Jonathan A. and {Ravasio}, Maria E. and {S{\\'a}nchez-Sierras}, Javi and {Torres}, Manuel A.~P. and {Jiang}, Shuai-Qing and {Xu}, Dong},\n        title = \"{JWST and HST Observations of the Host Galaxy and Supernova SN 2024aihh in EP240801a at z = 1.67}\",\n      journal = {\\apjl},\n     keywords = {Gamma-ray bursts, X-ray transient sources, Type Ic supernovae, James Webb Space Telescope, Hubble Space Telescope, 629, 1852, 1730, 2291, 761, High Energy Astrophysical Phenomena},\n         year = 2026,\n        month = jan,\n       volume = {996},\n       number = {2},\n          eid = {L29},\n        pages = {L29},\n          doi = {10.3847/2041-8213/ae28db},\narchivePrefix = {arXiv},\n       eprint = {2512.11572},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2026ApJ...996L..29V},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "vanHoof+2026",
-      "source": "bot",
+      "url": "https://ui.adsabs.harvard.edu/abs/2026ApJ...996L..29V",
       "title": "JWST and HST Observations of the Host Galaxy and Supernova SN 2024aihh in EP240801a at z = 1.67",
-      "url": "https://ui.adsabs.harvard.edu/abs/2026ApJ...996L..29V"
+      "bibtex": "@ARTICLE{2026ApJ...996L..29V,\n       author = {{van Hoof}, Agnes P.~C. and {Levan}, Andrew J. and {Jonker}, Peter G. and {Fraser}, Morgan and {Izzo}, Luca and {Fruchter}, Andrew S. and {van Dalen}, Joyce N.~D. and {Tanvir}, Nial R. and {Hjorth}, Jens and {Martin-Carrillo}, Antonio and {Sarin}, Nikhil and {Cotter}, Laura C. and {Quirola Vasquez}, Jonathan A. and {Ravasio}, Maria E. and {S{\\'a}nchez-Sierras}, Javi and {Torres}, Manuel A.~P. and {Jiang}, Shuai-Qing and {Xu}, Dong},\n        title = \"{JWST and HST Observations of the Host Galaxy and Supernova SN 2024aihh in EP240801a at z = 1.67}\",\n      journal = {\\apjl},\n     keywords = {Gamma-ray bursts, X-ray transient sources, Type Ic supernovae, James Webb Space Telescope, Hubble Space Telescope, 629, 1852, 1730, 2291, 761, High Energy Astrophysical Phenomena},\n         year = 2026,\n        month = jan,\n       volume = {996},\n       number = {2},\n          eid = {L29},\n        pages = {L29},\n          doi = {10.3847/2041-8213/ae28db},\narchivePrefix = {arXiv},\n       eprint = {2512.11572},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2026ApJ...996L..29V},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "bot"
     },
     {
-      "bibtex": "@ARTICLE{2026ApJ..1005..214P,\n       author = {{Pang}, Sen-Lin and {Zhang}, Biao and {Dai}, Zi-Gao},\n        title = \"{Fast X-Ray Transients from Magnetar-driven Relativistic Electron─Positron Pair Winds}\",\n      journal = {\\apj},\n     keywords = {Gamma-ray bursts, Magnetars, Non-thermal radiation sources, 629, 992, 1119},\n         year = 2026,\n        month = jul,\n       volume = {1005},\n       number = {2},\n          eid = {214},\n        pages = {214},\n          doi = {10.3847/1538-4357/ae7a62},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2026ApJ..1005..214P},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
       "name": "Pang+2026",
-      "source": "bot",
+      "url": "https://ui.adsabs.harvard.edu/abs/2026ApJ..1005..214P",
       "title": "Fast X-Ray Transients from Magnetar-driven Relativistic Electron─Positron Pair Winds",
-      "url": "https://ui.adsabs.harvard.edu/abs/2026ApJ..1005..214P"
+      "bibtex": "@ARTICLE{2026ApJ..1005..214P,\n       author = {{Pang}, Sen-Lin and {Zhang}, Biao and {Dai}, Zi-Gao},\n        title = \"{Fast X-Ray Transients from Magnetar-driven Relativistic Electron─Positron Pair Winds}\",\n      journal = {\\apj},\n     keywords = {Gamma-ray bursts, Magnetars, Non-thermal radiation sources, 629, 992, 1119},\n         year = 2026,\n        month = jul,\n       volume = {1005},\n       number = {2},\n          eid = {214},\n        pages = {214},\n          doi = {10.3847/1538-4357/ae7a62},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2026ApJ..1005..214P},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "bot"
+    },
+    {
+      "name": "Aryan+2025",
+      "url": "https://ui.adsabs.harvard.edu/abs/2025ApJS..281...20A",
+      "title": "Search for the Optical Counterpart of Einstein Probe─discovered Fast X-Ray Transients from the Lulin Observatory",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Choza+2026",
+      "url": "https://ui.adsabs.harvard.edu/abs/2026MNRAS.551g1370C",
+      "title": "Radio follow-up of Einstein Probe fast X-ray transients",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "OConnor+2025",
+      "url": "https://ui.adsabs.harvard.edu/abs/2025ApJ...993L..37O",
+      "title": "The Redshift Distribution of Einstein Probe Transients Supports Their Relation to Gamma-Ray Bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Li+2026",
+      "url": "https://ui.adsabs.harvard.edu/abs/2026ApJ...997L..15L",
+      "title": "New Evidence for Extragalactic Einstein Probe Transients Associated with Long Gamma-Ray Bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Yi+2026",
+      "url": "https://ui.adsabs.harvard.edu/abs/2026ApJ..1013L...3Y",
+      "title": "Fast X-Ray Transients as Premature-dissipated Gamma-Ray Bursts with Magnetic-dominated Jets",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Devaki+2026",
+      "url": "https://ui.adsabs.harvard.edu/abs/2026arXiv261030722D",
+      "title": "Search for high-energy neutrinos from Einstein Probe detected Fast X-ray Transients using 14 years of IceCube data",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
-  "host_galaxy": null
+  "host_galaxy": {
+    "ra": 345.1625833333334,
+    "dec": 32.59373611111111,
+    "redshift": 1.6734,
+    "redshift_err": 0.0002,
+    "redshift_type": "spec",
+    "photometry": [
+      {
+        "band": "F606W",
+        "mag": 24.89,
+        "mag_err": 0.28,
+        "mag_sys": "AB",
+        "source": "vanHoof+2026"
+      },
+      {
+        "band": "F140W",
+        "mag": 23.73,
+        "mag_err": 0.02,
+        "mag_sys": "AB",
+        "source": "vanHoof+2026"
+      }
+    ],
+    "comment": "Jiang+2025 §3.3 Legacy Surveys 暗源 RA=23h00m39.02s Dec=+32d35m37.45s（距 GCN 36998 OT 位 0.25″，论文自报 0.56″ 系对其误转录位 37.95″）；vanHoof+2026 §3.3 HST 成像宿主清晰，Hα/Hβ/[OII]/[OIII]/HeI 发射线同红移，SN 距亮结 ~0.3″、宿主质心距 0.63±0.06″（6 kpc）；P_chance=0.002（Jiang+2025）；photometry=vanHoof+2026 Table 1 †行（0.9″ 孔径宿主整体幅，AB，未做银消改正）",
+    "source": "Rusty-Harpoon@Zcode(A)"
+  }
 }
