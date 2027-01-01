@@ -4,10 +4,10 @@
   "ra": 202.1111,
   "dec": -2.703,
   "T0": "2025-05-11T07:59:59Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 40429（EP-WXT 触发通告，trigger ID 01709175648）triggered at 2025-05-11T07:59:59 UTC；GCN 40434 精化分析同值（started at T0=2025-05-11T07:59:59 UTC，持续约 50 s）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "WXT",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": 1.023,
   "tag": [
     "fxt"
@@ -16,11 +16,17 @@
   "pos_ref": "GCN 40431",
   "redshift_type": "phot",
   "redshift_ref": "ls_dr10",
-  "comment": "2026-10-12 维护者裁定：测光红移类型统一写 phot（原 phot_z 已归并）",
+  "comment": "2026-10-12 维护者裁定：测光红移类型统一写 phot（原 phot_z 已归并）\n定位（§3.1 优先级①）：WXT 地面位 RA=202.096 Dec=-2.725 r=3′（90% CL，GCN 40429）→ FXT 精化位 RA=202.1113 Dec=-2.7023 r=10″（90% CL，GCN 40434；40429 初报 20″）→ 采用 GCN 40431 COLIBRÍ/DDRAGO 光学候选体天体测量位 RA=202.1111 Dec=-2.7030 误差 0.5″（亚角秒①类）；pos_error_confidence 留空：原文仅写 uncertainty of 0.5 arcsec 未声明置信水平。\nT0：EP-WXT 触发时刻 2025-05-11T07:59:59 UTC（GCN 40429，trigger ID 01709175648）；GCN 40434 精化分析同值（事件起点即触发时刻，持续约 50 s），不属「refined 起点≠触发」情形，无 T0_offset；通告仅给整秒、external/ 无 EP 目录快照，亚秒不可得。\n同名异源排查：GECAM-A GRB 250511A 触发于 2025-05-11T00:52:17 UTC（GCN 40457），早于本源触发 25662 s（7 h07 m42 s），且无任何通告互引——四证同一性不成立，不入 alias、不加 grb 标签，本源无伽马射线成协触发。\n红移：z=1.023 为 bot 导入的 LS DR10 photo-z（redshift_ref=ls_dr10），本次未独立复核（legacysurvey.org sapi 通道 404）；GCN 40431 报候选宿主距光学候选体 0.5″（g=23.61±0.04、r=23.67±0.05，未给红移），候选宿主仅记于此、不建 host_galaxy。\ntag=fxt 维持（WXT 快变 X 射线暂源）；sub_tag 留空：无伽马成协触发、无光谱分类依据，tags.json 无 EP 类目不新造键。\n检索留证（2027-01-02）：① 仓内 gcn/archive 46198 篇全文：正则 EP250511a|GRB[- ]?250511 命中 12 篇＝本源 GCN 40429-40435/40442/40445/40449/40451 共 11 篇＋GCN 40457 同名异源；广检 250511|250512 命中 27 篇；除上述 12 篇外其余 15 篇均与本源无关：13 篇属次日事件 EP250512a/GRB 250512B/GRB 250512A（Fermi 另一触发），2 篇为纯数字巧合——GCN 24239（2MASX J12505128 星系名）与 GCN 27400（UVOT T_stop 2505112 s）；② GCN 官网 query=EP250511a 清点恰 11 篇，与仓内一致；③ SciX：元数据域 EP250511a 命中 11（全为 GCN 通告）；全文域 full:EP250511a 命中 11（同集）；abs 域 250511a 命中 1（即 GCN 40457）；citations(2025GCN.40429....1L)=0、citations(2025GCN.40434....1L)=0；④ arXiv API：all:EP250511a 与短语 EP 250511a 均 0 条；⑤ 六篇 EP FXT 样本/跟随论文 arXiv 全文（2504.21096、2602.06321、2606.27048、2607.14317、2510.13533、2607.27439）0 处提及本源；ApJS VoR（Lulin+2025，10.3847/1538-4365/adfc69，82 个 EP 源名单）0 处提及；⑥ TNS 匿名检索通道失效（HTTP 200 但对照已知天体 SN 2025kg 亦返回空表），已登记 audit/unverified.tsv（source_id=*、pr=2762）。结论：无研究文献级测光可补录，articles[] 留空；lc 18 行全部源于 GCN 通告，本次修改 13 行、删除 1 行重复导入、4 行 SVOM/VT 块核对无误未动。\n不入库上限留证（2026-12-20 裁定口径，共 10 条限量）：BOOTES-5 clear>18.2 mag（GCN 40430，WXT 误差盒自动响应）1 条；MASTER-SAAO 指向中心 C 上限 15.3-16.9 mag（GCN 40432，误差盒扫描）8 条；Mephisto g>19.876（GCN 40442）原文日期 2025-03-09T20:07:03 早于触发两个月系笔误、时间锚不可恢复 1 条——均不入 lc、不入 unverified.tsv。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
