@@ -47,7 +47,7 @@ Seeing / Δt(h) / Magacq / Redshift / Notes；Notes 列 C.x 指附录 C 逐暴�
 | GRB090530A | Table A.1（Notes C.2） | 无（待各源认领） | reviewed | Magacq 22（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.2 宿主/余辉谱 → 接手时判读 |
 | GRB090809A | Table A.1（Notes C.3） | 无（待各源认领） | free | Magacq 21（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.3 宿主/余辉谱 → 接手时判读 |
 | GRB090926A | Table A.1（Notes C.4） | 有（leads/GRB090926A.md） | free | Magacq 17.9（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.4 宿主/余辉谱 → 接手时判读 |
-| GRB091018A | Table A.1（Notes C.5） | 无（待各源认领） | free | Magacq 19.1（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.5 宿主/余辉谱 → 接手时判读 |
+| GRB091018A | Table A.1（Notes C.5；VoR/HAL 镜像；arXiv v1 作 Table 1/Appendix B.5） | 无（待各源认领） | reviewed（随 PR #2681 审核） | 已随 PR #2681 核对：仅取 z=0.971 入 info redshift_ref（三版本一致）；Magacq 19.1 为 acquisition 近似值，同 acquisition 精确测光见 Wiersema+2012 Table 3 X-shooter R=18.91±0.02@0.131725 d，不重复补行；表内 Δt 三版本互异（VoR 22 h、arXiv v1 PDF 10.2 h、e-print TeX 3.5 h，曝光 7.2/7.2/7.2 vs 2.4/2.4/2.4 ks），接手者以打开版本为准 |
 | GRB091127A | Table A.1（Notes C.6） | 无（待各源认领） | free | Magacq 21.2（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.6 宿主/余辉谱 → 接手时判读 |
 | GRB100205A | Table A.1（Notes C.7） | 无（待各源认领） | free | Magacq >24（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.7 宿主/余辉谱 → 接手时判读 |
 | GRB100219A | Table A.1（Notes C.8） | 无（待各源认领） | free | Magacq 23（acquisition 像测点或上限，多数为 GCN 未载的新测光点）＋附录 C.8 宿主/余辉谱 → 接手时判读 |
