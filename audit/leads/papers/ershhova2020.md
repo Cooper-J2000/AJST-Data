@@ -44,7 +44,7 @@
 | GRB140206A | 表 20 | `audit/leads/GRB140206A.md`（#120） | mention-only | 转引型：仅表 20 汇总行 → 按新门槛不开卡，接手时删卡读本卡 |
 | GRB140304A | 表 20 | ~~`audit/leads/GRB140304A.md`~~（#120 卡已随审核 PR #2049 删除） | 已审核（2026-12-19） | 转引型：仅表 20 汇总行，VoR PDF 实核本行（ΔT_trigger=84 s、m_OT=16.5、OT 位 02:02:34.13 +33:28:26.6、首帧上限 P 13.00(10)）＝GCN 15914/15932 同源转引，无 GCN 之外的增量 → 按新门槛不开卡 |
 | GRB140311B | 表 11、表 20 | ~~`audit/leads/GRB140311B.md`~~（#126/#120 卡已随审核 PR #858 删除） | 已审核（2026-11-04） | 表 11 九行星等与 GCN 15960 全同（转引），新增 Err. m 已并入 lc；表 20 为 GCN 汇总转引且首帧上限与正文/GCN 矛盾，未采纳 |
-| GRB140508A | 表 12、表 20 | `audit/leads/GRB140508A.md`（#126） | mention-only | **过门槛候选**：有专篇测光表（表 12），接手者须核专篇表是否含 GCN 拿不到的量 |
+| GRB140508A | 表 12、表 20 | ~~`audit/leads/GRB140508A.md`~~（#126 卡已随审核 PR #2675 删除） | 已审核（2027-01-01 fsy@qoder） | VoR（Springer）付费墙+反爬未通读，仅获落地页摘要+179 条参考文献（无表），表 12/20 数值未核验、已登记 audit/unverified.tsv；表 20 线索行（Kislovodsk / ΔT=63 000 / m_OT=18.7(180) / GCN 16228 [92]）经参考文献 [92]=Moskvitin et al. GCN 16228 核对＝GCN 16228 MASTER II 表首行（C=0.8R+0.2B unfiltered，18.7±0.3，180 s，T-T_trig 17h28m≈63000 s）的转引 → 已按 GCN 16228 原表重建入库（PR #2675），无 GCN 之外的可核增量 |
 | GRB140512A | 表 14、表 20 | `audit/leads/GRB140512A.md`（#126（同源另见 #120，按 audit/leads/README.md「冲突处理」合并保留）） | mention-only | **过门槛候选**：有专篇测光表（表 14），接手者须核专篇表是否含 GCN 拿不到的量 |
 | GRB140629A | 表 20 | `audit/leads/GRB140629A.md`（#120） | mention-only | 转引型：仅表 20 汇总行 → 按新门槛不开卡，接手时删卡读本卡 |
 | GRB140801A | 表 20 | `audit/leads/GRB140801A.md`（#120） | mention-only | 转引型：仅表 20 汇总行 → 按新门槛不开卡，接手时删卡读本卡 |

@@ -42,3 +42,6 @@ GRB131128A 已由 PR #2169 审核入库（5 历元 15.7GHz 非探测，3σ=3×RM
 - 是否要求为 129 个未审源逐个建源级卡：建议不（会复制整张目录表，且接手者按源名检索成本低于维护 129 张卡）；
 - Concat 行（无单一历元锚点）建议不入库，仅逐历元行入库；
 - 目录含 7 个库外源（GRB120403A, GRB120913A, GRB130419A, GRB140305A, GRB140606A, GRB140607A, GRB150101A，多为本目录的拼写变体或库内以别名收录）：是否开 new-source Issue 由维护者裁定，本卡暂不写入 out_of_repo 键（该键要求逐源已开 Issue）。
+GRB131128A 已由 PR #2169 审核入库（5 历元 15.7GHz 非探测，3σ=3×RMS 上限口径，concat 行未入库，另见下表）；
+GRB140508A 已由 PR #2675 审核入库（4 历元 15.7GHz 非探测，4σ_s=4×RMS 上限口径（Issue #2227/PR #2223），concat 行未入库，另见下表）。
+| GRB140508A | Table 2 | 无（PR #2675 已审核） | extracted（2027-01-01 fsy@qoder：本暴 4 历元行逐值核对入库，time=起始 MJD+半积分 2.0 h、time_err=半积分 7200 s，concat 行未入库；4σ_s=4×RMS 正限值口径（Issue #2227/PR #2223；RMS 0.05/0.04/0.04/0.08 → 0.20/0.16/0.16/0.32 mJy），原始 forced-fit 峰值 0.08±0.04 / 0.05±0.03 / 0.07±0.03 / 0.11±0.06 mJy/beam 在行 comment；OUP VoR 403 反爬，arXiv v1 tables_ami_cat_mnras.tex + Crossref 题录交叉未通读 VoR） | AMI 4 历元非探测（Sig=2.0–3.1σ），Type=L、Radio flag=C（拼接图检出、单历元均未探测）（PR #2675） |
