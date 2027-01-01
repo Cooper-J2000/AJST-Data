@@ -133,7 +133,7 @@
 | GRB060218A | table3 | 无 | — | 过门槛(3)：正式 UVOT 测光/上限 |
 | GRB060219 | table3 | 无 | — | 过门槛(3)：正式 UVOT 测光/上限 |
 | GRB060223A | table3 | 无 | — | 过门槛(3)：正式 UVOT 测光/上限 |
-| GRB060306 | table3 | 无 | — | 过门槛(3)：正式 UVOT 测光/上限 |
+| GRB060306 | table3（VizieR J/ApJ/690/163/table3 recno 28996–29151，156 行） | 无（PR #2689 2027-01-01 fsy@qoder 审毕） | extracted（156/156 行逐值核对入库：全部 SNR<3（max 2.7）→ 3σ magLim 上限（原测量 mag±e_mag 73 行/空 83 行写 comment；质量旗标 Set=T 1/Asp=T 2/Qlt=T 3 注明）；time=Time_MET−官方 BAT MET 163298951.680、time_err=Telp/2（表列 TrigT=163298950.6 漏闰秒/偏移 1.080 s，与 GCN 4852 White T-range 513–562 互证）；同 156 帧 Roming+2017 image-event-3db/5db 为 2σ 再处理，按 GRB060202 先例择一采纳本表3 3σ 口径；IOP VoR 本会话 429，以 arXiv:0809.4193+VizieR 机读表替代（unverified substituted）） | 过门槛(3)：正式 UVOT 测光/上限（已核并入库 156 行） |
 | GRB060312 | table3 | 无 | — | 过门槛(3)：正式 UVOT 测光/上限 |
 | GRB060313 | table3 | 无 | — | 过门槛(3)：正式 UVOT 测光/上限 |
 | GRB060319A | table3 | 无 | — | 过门槛(3)：正式 UVOT 测光/上限 |

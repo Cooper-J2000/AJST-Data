@@ -18,7 +18,7 @@
 | GRB051008 | 表1+表3 | 无（待各源认领） | free | 同上 |
 | GRB051022A | 表1+表3 | 无（待各源认领） | free | 同上 |
 | GRB060202 | 表1+表3 | 无（待各源认领） | free | 同上 |
-| GRB060306 | 表1+表3 | 无（待各源认领） | free | 同上 |
+| GRB060306 | 表1+表3（VizieR J/ApJ/778/128 grb/table3；IOP VoR HTML §5.5 实读） | 无（PR #2689 2027-01-01 fsy@qoder 审毕） | extracted（PR #2689：§5.5 重新分析判 z=3.5 误、z=1.55 reasonably secure（z_phot=1.52+0.30−0.36）；Table 1 z=1.551、对应体/XRT 位 02:44:22.910 −02:08:54.00 ePos=1.3″、宿主位 RAH/DEH 02:44:22.89 −02:08:54.74（Rad 1.2″、Prob 0.037）；Table 3 九行宿主测光与 host_galaxy 逐值一致；§5.5 NIC-FPS 位 K>18.2 与前景源判定用于 GCN 4854/4857/4861/5079 行裁决；登记 articles[]） | 已消化（宿主测光既有已覆盖，无 lc 增量） |
 | GRB060319A | 表1+表3 | 无（待各源认领） | free | 同上 |
 | GRB060719A | 表1+表3 | 无（待各源认领） | free | 同上 |
 | GRB060814A | 表1+表3 | 无（待各源认领） | free | 同上 |
@@ -65,7 +65,7 @@ VoR 状态：ApJ 778 128（IOP）VoR 侧本环境不可达；VizieR Harvard 镜�
 | GRB050915A | `grb` 表（z=2.527；RAJ2000=05 26 44.804，DEJ2000=-28 00 59.27，ePos=0.18″；Rad=0.9″，Prob=0.010，Np=7）；`phot` 表（宿主 g/V/R/I/K/IRAC1/IRAC2 七行） | 无（本文即审核对象，见 PR #2149） | extracted | 余辉坐标 ePos=0.18″ 与 GCN 3990 PAIRITEL 天测位同值，#2149 已采纳为定位（pos_error_confidence=1sigma）；宿主测光与宿主专题由 host_galaxy 接手者判读 |
 | GRB051008 | `grb`/`phot` 表 | 无 | mention-only | 宿主定位/测光表；接手者按增量门槛判读 |
 | GRB060202 | `grb`/`phot` 表 | 无 | mention-only | 同上 |
-| GRB060306 | `grb`/`phot` 表 | 无 | mention-only | 同上 |
+| GRB060306 | `grb`/`phot` 表 | 无（PR #2689 已审） | mention-only（PR #2689：`grb`/`table3` 已核并消化，同前节） | 同前节 |
 | GRB060923A | `grb`/`phot` 表 | 无 | mention-only | 同上 |
 | GRB061222A | `grb`/`phot` 表 | 无 | mention-only | 同上 |
 | GRB080207 | `grb`/`phot` 表 | 无 | mention-only | 同上（该源宿主数据已有专文，接手者比对） |

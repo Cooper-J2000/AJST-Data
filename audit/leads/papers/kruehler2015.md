@@ -27,7 +27,7 @@
 | GRB051022A | 观测日志+Balmer 线通量表+禁线通量表+宿主物理性质表 | 无（待各源认领） | free | mention-only（宿主性质/线通量表转引，非余辉测光） |
 | GRB051117B | 观测日志+Balmer 线通量表+禁线通量表+宿主物理性质表 | 无（待各源认领） | free | mention-only（宿主性质/线通量表转引，非余辉测光） |
 | GRB060204B | 观测日志+Balmer 线通量表+禁线通量表+宿主物理性质表 | 无（待各源认领） | free | mention-only（宿主性质/线通量表转引，非余辉测光） |
-| GRB060306 | 观测日志+Balmer 线通量表+禁线通量表+宿主物理性质表+新红移表 | 无（待各源认领） | free | 该文发表新红移（tab:newz），可能构成新的正式文献引用，接手时判读 |
+| GRB060306 | 观测日志+Balmer 线通量表+禁线通量表+宿主物理性质表+新红移表（tab:newz） | 无（PR #2689 2027-01-01 fsy@qoder 审毕） | extracted（PR #2689：arXiv:1505.06743 TeX+PDF 全读——tab:newz 给 1.5585 / 1.5597（双峰 [O II]、Hα；脚注 a），同文各表采用 1.5597，§4.3 多条发射线确认 z=1.56；CDS J/A+A/581/A125/list 聚合 1.5590 已入 host_galaxy；z=1.5597 采信为 info.redshift/redshift_ref（redshift_type=spec），并登记 articles[]；宿主线通量/物理性质非余辉测光不入 lc） | 过门槛（3）：新正式文献引用 + 新红移；已消化 |
 | GRB060604A | 观测日志+Balmer 线通量表+禁线通量表+宿主物理性质表 | 无（待各源认领） | free | mention-only（宿主性质/线通量表转引，非余辉测光） |
 | GRB060707A | 观测日志+Balmer 线通量表+禁线通量表+宿主物理性质表 | 无（待各源认领） | free | mention-only（宿主性质/线通量表转引，非余辉测光） |
 | GRB060719A | 观测日志+Balmer 线通量表+禁线通量表+宿主物理性质表 | 无（待各源认领） | free | mention-only（宿主性质/线通量表转引，非余辉测光） |
