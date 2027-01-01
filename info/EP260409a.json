@@ -1,26 +1,40 @@
 {
   "transient_id": "EP260409a",
   "alias": [],
-  "ra": 172.908,
-  "dec": -9.345,
+  "ra": 172.90825,
+  "dec": -9.345361,
   "T0": "2026-04-09T00:18:21Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "WXT",
+  "T0_ref": "GCN 44240（EP 触发通告）：『The transient triggered EP-WXT (ID: 01709259735) at 2026-04-09T00:18:21 (UTC)』",
+  "T0_offset": -98,
+  "T0_offset_ref": "GCN 44251（EP 精化分析通告）：『The refined analysis of the WXT data shows that the event started at T0=2026-04-09T00:16:43 (UTC)』（00:18:21-00:16:43=98 s；同通告 FXT 起始 00:22:08 UTC=『T0+325 s』以该起点为纪元，内部自洽）",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
   "tag": [
     "fxt"
   ],
-  "pos_error": 0.5,
-  "pos_ref": "GCN 44264",
+  "pos_error": 0.3,
+  "pos_ref": "Sánchez-Sierras+2026（2026MNRAS.552g1743S）Sec. 3.2（0.3″ radius）；GCN 44264（前版，未给误差）；GCN 44251（EP-FXT 10″ X 射线位）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "[身份] EP-WXT trigger 01709259735 fast X-ray transient（GCN 44240 触发通告，S. Q. Jiang et al. on behalf of the EP team）。Trigger_Instrument 由 bot 的裸名 WXT 规范化为 Einstein Probe/WXT（rule 20；原文『The transient triggered EP-WXT (ID: 01709259735) at 2026-04-09T00:18:21 (UTC)』即 WXT 触发实证）。GRB 名不加（alias 维持空）：同日 GRB 260409A 为另一事件，四证否定——①角距：GBM 实时位 RA=298.8/Dec=61.6 与本源对应体角距 114.7 deg；②时差：GBM 触发 17:32:45 UT（GCN 44249，trigger 797448770.671026）与本触发 00:18:21 UT 相差 62064 s（17.24 h）；③几何：GBM 位统计误差 2.0 deg 不可能缩至 EP 位、Insight-HXMT（GCN 44267，T0=17:32:46.000）同属该伽马事件；④引用链：GCN 44249/44267 与本源 7 篇通告双向 0 互引，SciX『GRB 260409A OR GRB260409A』仅命中 44249/44267。TNS web name~260409 检索『No results found』（2027-01-01），无 AT 名。\n[防混] GCN 44264 正文引『(Jiang et al. 2026, GCN 44242)』系上游笔误：GCN 44242 为 GRB 260407A（CALET CGBM）通告，本源触发通告应为 GCN 44240（同作者 Jiang et al.，正文与标题均指 EP260409a）。\n[T0] T0=板载触发 2026-04-09T00:18:21Z（GCN 44240 原文整秒逐位核对，未改）。GCN 44251（EP 团队精化分析通告）载『The refined analysis of the WXT data shows that the event started at T0=2026-04-09T00:16:43 (UTC)』——真实事件起点早于板载触发 98 s → T0_offset=-98（rule 2/§3.2：>1 s 真偏移、①级 GCN 原文；同批 9 源 bot 皆取触发锚，本源维持）。44251 内部自洽佐证：其 FXT 观测起始 00:22:08 UTC 标注『(T0+325 s)』恰以 00:16:43 为纪元。VoR Sánchez-Sierras+2026 全部历元亦以 00:16:43 为纪元（其表注 (a) Time 列=mid-observation），lc 中该文各行 mid 均经 -98 s 归算到本表 T0。亚秒照录：external/ 无 EP 目录快照（rule 20），GCN 44240/44251 均整秒，无亚秒可照录。\n[定位] 采用 §3.1 ①类已发表对应体最终精化位：VoR Sánchez-Sierras+2026 Sec. 3.2『An uncatalogued source is detected in the first J-band F2 observation of EP260409a at the coordinates RAJ2000 = 11h 31m 37.98s, DecJ2000 = -9° 20′ 43.3″, with an uncertainty radius of 0.3″』→ ra=172.90825、dec=-9.345361、pos_error=0.3 arcsec（置信口径原文未声明 → pos_error_confidence 留空）。版本链：GCN 44240 FXT 位 172.9080/-9.3442（20 arcsec, 90% C.L.）→ GCN 44251 FXT 精化位 172.9096/-9.3457（10 arcsec, 90% C.L.）→ GCN 44264 候选对应体 11:31:37.985/-9:20:43.00（未给误差，bot 悬 0.5″无原文依据）→ VoR 精化位（与 GCN 44264 位差 0.31 arcsec，0.3″ 内一致，同一对应体）。bot 旧值 ra=172.908/dec=-9.345（3 位小数舍入）留本注备查。\n[分类] tag=fxt（GCN 44240 标题『detection of an X-ray transient』+GCN 44251『The fast X-ray transient EP260409a』+VoR dark FXT 专文，tags.json 既有主标签、未新造 EP 专键）。sub_tag 留空：无伽马成协、无 t90 目录值、无光谱分类。红移不入字段：VoR 情景推论『A plausible scenario for EP260409a is that it lies at a redshift z ≳ 4』（Ly-α 森林/Lyman break 抑制论证 + 高本征吸收替代解释，非实测；结论章『EP260409a is located at a high redshift (z ≳ 4)』）。宿主候选 B（对应体近旁延展源）：Pch=0.18、z_ph=0.61+0.06/-0.10（Prospector 拟合 HiPERCAM epoch #7 测光）——论文自评『the probability that this galaxy is the host is low』、投影距离 22 kpc（z=0.6 假设）→ 非确定宿主，不建 host_galaxy（§3.5），仅本注留证；M_J=-20.7 为基于 B 的推论值。其他 VoR 量备查：共同历元色 r′-J>2.41、β_OX<0.58、β_NIRX=0.82±0.12（J epoch #5）、EP-FXT Γ=1.6±0.2、X 射线衰减率 α=0.30±0.07、WXT Γ=0.4±0.7；EP-FXT 两历元 1 keV 通量（论文 Sec. 3.1/3.3 与在线补充材料）按 §3.3 X 射线行不新增规则不入 lc（本源无既有 keV 行）。\n[测光检索（2027-01-01）] 仓内 gcn/archive 共 46198 篇（覆盖至 GCN 46319=2026-11-18）：『EP260409a』7 篇（44240 触发/44241 MASTER/44243 COLIBRI/44244 SVOM-VT/44251 EP 精化/44264 Gemini-LCO/44296 MDM，逐篇通读）；变体『EP 260409a|EP260409A|GRB 260409|GRB260409』另 2 篇（44249/44267，属 GRB 260409A 非本源）。external/rssgrbag lightcurve.jsonl 0 行；external/grbsn_webtool 无该源（EP 类无快照通道）。GCN 官方站（gcn.nasa.gov，2027-01-01 实取）：query=EP260409a → 7 篇（=仓内 7 篇，无更晚新通告）；query=01709259735 → 1 篇（44240）。SciX（api.scixplorer.org legacy /v1/search/query 端点，Bearer token，2027-01-01）：元数据域 EP260409a=8（7 GCN+1 研究）、『260409a』=2（44249/44267）、01709259735=1、『EP-WXT 01709259735』=1、『EP 260409a』=0、EP260409=0；全文域 body:EP260409a=1（=该研究论文；域有效性阳性对照 body:EP250108a=55）；citations() 对 7 个 GCN bibcode 施引各 0。arXiv API（export.arxiv.org，2027-01-01）：定位新文献的 4 组补充式各 0 条（原串照录：all:\"EP 260409a\"=0、all:01709259735=0、all:\"EP260409\"=0、ti:\"EP260409a\"=0）；已知论文由元数据式 all:EP260409a 命中 1 条（=已入库论文 arXiv:2609.13385，摘要含该名）。研究文献：唯一命中 Sánchez-Sierras+2026（MNRAS 552, stag1743, doi:10.1093/mnras/stag1743, arXiv:2609.13385，关键词 X-rays: individual: EP260409a）——OUP VoR 页 403 反爬未取得（unverified.tsv 登记），以 arXiv:2609.13385 v1（accepted manuscript）全文PDF 精读替代（downloads/ 留档）：Table 1 epoch #4-7（表注 (a) Time 列=mid-observation）与 Sec. 3.2 J 对应体段与 lc 逐行对账：补录 6 行（Sinistro r/z、F2 J 上限、HiPERCAM g/r/i/z），J=22.00±0.10 AB 取 VoR 版取代 GCN Vega 版，MDM Hs 为 bot 漏收补录；另核 6 篇事件后 EP-FXT 研究论文 PDF 全文 『260409』均 0 命中（Aryan+2026 arXiv:2612.16274、Meduri+2026 arXiv:2610.30722、Ravasio+2026 arXiv:2610.28734、Choza+2026 arXiv:2607.27439、Chen+2026 arXiv:2607.14317、O'Connor+2025 arXiv:2509.07141；downloads/ 留档）。结论：全部材料=7 篇 GCN+1 篇研究论文，无漏收。\n[lc 处置] 原 10 行 → 13 行（12 活跃 discard=n + 1 幻影行 discard=y），无 keV 行、T0 未改 → X 射线行时间轴问题不适用。逐行：①COLIBRI r/z 保留（GCN 44243『at the FXT source position』源位置5σ 上限；补 time_err=半窗宽 1350 s、mjd 重算 7 位、telescope/instrument 拆分、署名）；②MDM J 保留修正（原文『starting at UTC 03:10:30』证实起点，bot 误当中点 10329→mid=10809 s、time_err=480 s）；③MDM Hs 补录（bot 漏收；mid=13117 s、time_err=960 s、Hs>~19.8 AB，filters.json 既有 Hs 键）；④SVOM/VT VT-B>23.7/VT_R>23.6 两行撤回（GCN 44244『No uncatalogued sources were detected within the error box of EP-WXT』误差盒口径、无源位置锚，2026-12-20 维护者裁定 rule 7b；先例 commit 1f6f7da7、同批 PR #2598 EP260405a 同款语句；bot 原值 time=10944.0 s、AB、原文声明未银消改正，留本注备查）；⑤LCO r/z 换 VoR epoch #4 值（Sinistro 6x300 s，r'>23.9@mid 9276 s、z'>22.3@mid 12596 s、time_err=900 s；GCN 44264 原版 r>23.5/~1.37 h、z>21.5/~3.26 h 被取代且其时数与 VoR UTC 锚不吻合，bot 原 time=5263/12067 s 恒 +331 s 无原文可复算——逐格对照见行注）；⑥F2 J 探测换 VoR epoch #5 值（J=22.00±0.10 AB@mid 23819 s、time_err=160 s；GCN 原版 21.06±0.10 Vega 同一测量、21.06+0.938=21.998 自洽）；⑦F2 J 上限换 VoR epoch #6 值（J>23.4@mid 180036 s、time_err=320 s；GCN 原版 J>22.65 Vega）；⑧HiPERCAM g/r/i/z 补录（论文 epoch #7，mid=257719 s、time_err=1800 s；u' 无定标星未给限值不入）；⑨bot 幻影行（J=21.99 AB、Gemini-S/GMOS、time=23757 s，不见于 GCN 44264）discard=y 留证；⑩GCN 44241 MASTER 4 条上限未入库（表列指向中心与对应体位角距实算 3.88-3.91 arcmin、与 WXT 心 4.28-4.30 arcmin，均未覆盖 WXT 3 arcmin 90% 半径，指向中心限量 rule 7b；bot 亦未收）。\n[银消] 全表 Gext_corr=n、无 y 行：COLIBRI 行=GCN 44243 原文声明『is not corrected for Galactic extinction』；LCO/F2 J 行=GCN 44264 原文声明『(not corrected for Galactic extinction)』（VoR 论文全文无声明）；MDM J/Hs 行=GCN 44296 全文无银消改正声明（全文检索确认）；HiPERCAM 行=VoR 论文全文无声明（全文检索确认，Pan-STARRS 目录定标）。检索依据留 PR 说明。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
+  },
+  "articles": [
+    {
+      "name": "Sánchez-Sierras+2026",
+      "url": "https://doi.org/10.1093/mnras/stag1743",
+      "title": "Gas absorption of soft X-rays strongly impacts the redshift distribution of dark fast X-ray transients",
+      "bibtex": "@ARTICLE{2026MNRAS.552g1743S,\n       author = {{S{\\'a}nchez-Sierras}, Javier and {Jonker}, Peter G. and {Quirola-V{\\'a}squez}, Jonathan and {van Hoof}, Agnes P.~C. and {Levan}, Andrew J. and {Ravasio}, Maria E. and {van Dalen}, Joyce N.~D. and {Bauer}, Franz E. and {Cao}, Jia-Ying and {Carotenuto}, Francesco and {Chac{\\'o}n}, Jennifer A. and {Chrimes}, Ashley A. and {Cotter}, Laura and {Corcoran}, Gregory and {Eyles-Ferris}, Rob A.~J. and {Huang}, Guoli and {Jiang}, Shuai-Qing and {Li}, Zexi and {Liang}, Yifang and {Liu}, He-Yang and {Malesani}, Daniele B. and {Martin-Carrillo}, Antonio and {Mata S{\\'a}nchez}, Daniel and {Sarin}, Nikhil and {Torres}, Manuel A.~P. and {Wu}, Qinyu and {Zhao}, Tong and {Zhang}, Wen-Da},\n        title = \"{Gas absorption of soft X-rays strongly impacts the redshift distribution of dark fast X-ray transients}\",\n      journal = {\\mnras},\n     keywords = {X-rays: bursts, X-rays: general, X-rays: individual: EP241103a, X-rays: individual: EP260409a, High Energy Astrophysical Phenomena},\n         year = 2026,\n        month = oct,\n       volume = {552},\n       number = {2},\n          eid = {stag1743},\n        pages = {stag1743},\n          doi = {10.1093/mnras/stag1743},\narchivePrefix = {arXiv},\n       eprint = {2609.13385},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2026MNRAS.552g1743S},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
