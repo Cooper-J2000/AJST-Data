@@ -1,28 +1,35 @@
 {
   "transient_id": "EP250806a",
   "alias": [],
-  "ra": 335.103182,
-  "dec": -26.877607,
-  "T0": "2025-08-06T09:17:30Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "SVOM/VT",
+  "ra": 335.1028,
+  "dec": -26.8738,
+  "T0": "2025-08-06T09:18:20Z",
+  "T0_ref": "GCN 41246（EP 团队触发通告）：原文 \"The transient triggered EP-WXT (ID: 01709198415) at 2025-08-06T09:18:20 (UTC).\"——WXT 星上触发时刻；UKSSDC EP 场页 https://www.swift.ac.uk/EP/EP_FIELD00057（2027-01-01 实取）列 \"T0: 2025-08-06 09:18:20 UT\" 同值互证。",
+  "T0_offset": -50,
+  "T0_offset_ref": "GCN 41256（EP 精化分析）：原文 \"the event started at T0=2025-08-06 09:17:30 (UTC)\"——事件起点比 GCN 41246 WXT 触发（2025-08-06T09:18:20Z）早 50 s（i.e. 50 s before the GCN 41246 trigger）；事件起点为另一物理量，按 EP 源 T0 锚裁定标准 T0 保触发通告时刻，起点落本字段（负=提前）。",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "fxt"
+  ],
+  "pos_error": 10,
+  "pos_ref": "GCN 41256（EP-FXT 精化位）：原文 \"an uncatalogued source at R.A. = 335.1028, DEC = -26.8738 (J2000) with an uncertainty of about 10 arcsec (radius, 90% C.L. statistical and systematic)\"；取代 GCN 41246 初报 FXT 位 335.1046/−26.8759±20″(90%) 与 WXT 位 335.100/−26.886±3′(90%)。",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "2027-01-01 审核（Rusty-Harpoon@Zcode(A)，PR #2656）：T0 锚改回 EP 触发通告值、定位改用 EP-FXT 精化位、Trigger_Instrument 规范化、tag 判定，lc 逐行按通告原文重裁定并补 GCN 41266 精化 3σ 上限 2 行（5→7 行，无 keV 行）。\n\n【身份核验】EP250806a＝Einstein Probe/WXT 触发的 X-ray transient（GCN 41246 原文 \"The transient triggered EP-WXT (ID: 01709198415) at 2025-08-06T09:18:20 (UTC)\"）。alias 留空：(a) 同日易混名 GRB 250806A（SVOM burst-id sb25080601）经四证否证为不同事件——①角距实算（haversine，单位球）：本源精化 FXT 位（GCN 41256：335.1028,−26.8738）与 GRB 250806A Swift/XRT 余辉位（GCN 41249：348.4298,+1.3550）相距 31.01°（31°01′），与 SVOM/MXT 位（GCN 41243：348.4214,+1.3820）相距 31.03°，与 ECLAIRs 初位（348.4237,+1.3791）相距 31.03°；②时差实算：GRB 250806A ECLAIRs 触发 2025-08-06T07:58:14 UTC（GCN 41243）比本源 WXT 触发（09:18:20）早 4806 s、比精化事件起点（09:17:30）早 4756 s；③几何：两位置相距约 31°（球面实算见①），不可能同一源；EP-FXT 随后以独立目标单独跟测 GRB 250806A（GCN 41260）；④引用链：本源 10 篇通告（GCN 41246/41248/41254/41255/41256/41258/41259/41263/41266/41273）与 GRB 250806A 16 篇通告（GCN 41243–41550，仓内与 SciX 各 16 篇命中）零互引。(b) TNS 通道未打通（API 需 api-key、本机无凭据，登记 audit/unverified.tsv search-limited），但 10 篇通告全文与 SciX/arXiv 检索均无 TNS/AT 名出现（grep \"AT20xx|AT 20xx|TNS\" 10 篇 0 命中），无可录别名；EP 触发号 01709198415（GCN 41259 主题行作 \"EP#01709198415/EP250806a\"；UKSSDC 场页同）为触发号非源名，记此备查不入 alias。\n\n【T0】bot 原 T0=2025-08-06T09:17:30Z（extra_data.t0_note 称 \"meta trigger-time\"）实为 GCN 41256 精化句 \"the event started at T0=2025-08-06 09:17:30 (UTC)\" 的事件起点——按 EP 源 T0 锚硬规则（B89-90 四例固化），事件起点≠触发时刻：标准 T0 改回触发通告原值 2025-08-06T09:18:20Z（GCN 41246 WXT trigger，秒级照录，通告无亚秒；external/ 无 EP 目录快照），事件起点落 T0_offset=−50 s（T0_offset_ref 引精化句）。互证：UKSSDC EP 场页 https://www.swift.ac.uk/EP/EP_FIELD00057（2027-01-01 实取）列 \"T0: 2025-08-06 09:18:20 UT\" 与 WXT 触发一致。本源无 keV 行；T0 改动后逐行按通告窗口/中点锚重表 time（保绝对锚），mjd=T0+time 全表恰 7 位小数重算（bot 原 mjd 为 10–12 位小数的换算值〔R2 复核更正计数：5 行实测 10/11/11/11/12〕，违 SCHEMA §3 七位口径）。\n\n【定位】ra/dec 由 335.103182/−26.877607 改为 335.1028/−26.8738（旧值留此备查）：旧值＝GCN 41254 SVOM/VT 候选体位（±0.5″），该候选经 GCN 41266 精化确认为 Legacy Survey 已编目源、非对应体，原定位随之失效；新值＝GCN 41256 EP-FXT 精化位（原文 \"an uncatalogued source at R.A. = 335.1028, DEC = -26.8738 (J2000) with an uncertainty of about 10 arcsec (radius, 90% C.L. statistical and systematic)\"），pos_error=10″、pos_error_confidence=90（原文 90% C.L.）。候选体位与精化 FXT 位角距实算 13.76″（超出 10″ 半径，与撤回结论一致）；与 GCN 41246 初报 FXT 位（335.1046,−26.8759）相距 7.65″（在其初报 20″ 内——即当初误联的几何原因）；与 WXT 位相距 31.90″。无已发表光学对应体（唯一候选已撤回），Swift-XRT 在 WXT 误差区内无探测（GCN 41259；UKSSDC 场页在列的 1 个 XRT 源距 WXT 位 11.5′、误差圆外，为无关弱源），按《数据审核提示词》§3.1 取触发仪器精化 X 射线位。\n\n【tag】tag=[fxt]：持续时间 \"lasted for about 50 s\"（GCN 41256）为快 X 射线暂源；无伽马对应（Fermi-GBM 无星上触发、targeted search 在 [T0−50,T0+500] s 无符合信号，GCN 41273；同日 SVOM 触发的 GRB 250806A 为另一事件，见身份节）、无光学对应体（GCN 41266）、软谱（WXT 光子指数 2.3、FXT 3.24，GCN 41256）——按 tags.json 现有词表记 fxt，不新造 EP 键；sub_tag 留空（无红移/光谱分类证据，不足以判 lgrb/sgrb，留待后续文献）。\n\n【测光逐行处置】（reference 全为 GCN 号，逐行回通告原文核对）① GCN41248 i>23.38（3σ、FXT 源位、AB、未银消改正）：保留 discard=n；锚点由窗口起点（bot 原 time=4219.0 s）改为窗口中点 10:49:06.5（§3.8 窗口限量口径），time=5446.5 s、time_err=半窗宽 1277.5 s。② GCN41255 i=22.47±0.11：测于 VT 候选体位，GCN 41255 原文即 suggest 非对应体、GCN 41266 确认已编目源 → discard=y 留证；窗口中点 11:07:30 → time=6550 s、time_err=2430 s；其转述 LS DR10 目录值 i=22.0±0.07 为已编目源目录测光不入库。③④ GCN41254 VT-B 23.3±0.2 / VT-R 22.6±0.2：宣称探测的候选体被 GCN 41266 精化撤回并被 3σ 限量取代 → discard=y 留证；锚点重导出（VT 17:09:08 起观测+49×50 s 曝光 → 中点 17:29:33，time=29473 s=8.19 h，与通告表列 \"DeltaT(Mid time) 8.19 hours\" 自洽；bot 原 time=29342.0 s、绝对 17:26:32 无法由通告锚点复现，差 181 s）。⑤⑥ 新增 GCN41266 VT_B>23.6 / VT_R>23.1（3σ、AB、8.19 h，discard=n）：原文 \"the 3 sigma limit is about VT_B~23.6 mag and VT_R~23.1 mag in AB mag at 8.19 hours after the EP/WXT trigger\"（~ 为原文近似措辞照录）；该限为指向 EP/FXT 误差盒（10″）的点观测源位限量、非宽视场误差盒扫描/帧心限量，不属 2026-12-20 裁定四类撤回口径。⑦ GCN41263 g>22.5：测于 VT 候选体位（已编目源），距精化 FXT 位 13.76″ 超出 10″(90%) 半径，不约束本源 → discard=y 留证；中点 01:09:11 → time=57051 s、time_err=360 s。⑧ GCN41258 MASTER-SAAO 两帧 60 s C-band 限量（17.4/17.5）为误差盒扫描帧心限量（帧心 334.118375,−27.004222 与 334.620750,−27.264250，距精化 FXT 位实算 53.2′(0.89°) 与 34.8′(0.58°)），按 2026-12-20 裁定不入 lc、不入 unverified.tsv（撤回口径与行数＝2 行）。⑨ GCN41273 Fermi-GBM：无星上触发、targeted search 无信号；积分流量上限 3.7e-08 erg/cm2/s（10-1000 keV）为搜索窗口积分限量、非单色 Fν 密度，不入 lc（同 §7 Fermi-LAT/IceCube 积分限量口径）。⑩ GCN41259 Swift-XRT（T0+11–13 ks、1.5 ks PC）：WXT 误差区无探测，通告无数值上限（UKSSDC 场页仅交互式上限计算器），无数值不入库。Gext_corr 逐行：GCN 41248/41254/41255/41263 原文明确未银消改正 → n；GCN 41266 全文无声明（检索 0 处）、与 GCN 41254 同一 SVOM/VT 管线 → n（依据见行注）。\n\n【检索留证（2027-01-01）】仓内 gcn/archive 46,198 篇全文：grep \"EP250806a\" 命中 10 篇（41246/41248/41254/41255/41256/41258/41259/41263/41266/41273，全部通读并与 gcn.nasa.gov 官网页抽样核验一致）；\"EP 250806a\"（带空格）0；\"GRB 250806A|GRB250806A\" 16 篇（全部属另一事件，四证否证见上）；触发号 \"01709198415\" 命中 2 篇（41246/41259）；external/rssgrbag/lightcurve.jsonl 检索 \"250806\" 0 命中；external/grbsn_webtool/SourceData 无 250806 相关目录；external/ 无 EP 目录快照。GCN 站（gcn.nasa.gov 搜索页，2027-01-01 实取）：'EP250806a' 9 篇——较 SciX/仓内少 GCN 41266 一篇，其主题行 \"EP250806a:SVOM/VT refined analysis\" 无空格形疑似被站内分词漏收（以 SciX 与仓内并集 10 篇为准）；SciX（api.scixplorer.org）：q=EP250806a→10 篇（numFoundExact=true；GCN 正文已入索引，以 GCN 41266 正文独有短语 \"No any candidates were found in VT images\" 命中验证）、q=EP250806*→10（无 EP250806b）、q=\"EP 250806a\"→0、q=abs:EP250806a→10、q=01709198415→2、q=250806a→16（全为 GRB 250806A 通告）、q=\"GRB 250806A\"→16、q=GRB250806A→0、q=citations(2025GCN.41246....1Y)→0、q=citations(2025GCN.41256....1L)→0（引用链无研究文献）、q=toplevel=refereed EP250806a→0；q=fulltext:\"EP250806a\" 语法不被 API 支持（Solr 400）——期刊全文域不可经 API 检索，以元数据+GCN 正文+引用链三路覆盖，登记 audit/unverified.tsv（search-limited）；arXiv（export.arxiv.org，all:\"EP250806a\"）0 命中。结论：截至 2027-01-01 无研究文献命中，articles[] 留空；本源测光全部来自 GCN 通告并逐行回原文核对。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
   "articles": [],
   "host_galaxy": null
