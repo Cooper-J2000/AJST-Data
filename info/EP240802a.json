@@ -5,31 +5,56 @@
   ],
   "ra": 287.807,
   "dec": -2.3125,
-  "T0": "2024-08-02T10:27:22Z",
-  "T0_ref": null,
+  "T0": "2024-08-02T10:32:52Z",
+  "T0_ref": "GCN 37033: \"The trigger time of EP240802a given in GCN 37019 is incorrect. The correct time is 2024-08-02T10:32:52 (UTC).\"（更正已回写 GCN 37019）；Aryan+2025 (ApJS 281, 20) Table 1 同取 2024-08-02T10:32:52",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Einstein Probe",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
   "tag": [
+    "fxt",
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 10,
+  "pos_ref": "GCN 37019 EP-FXT 精化位 R.A.=287.8070 deg, DEC=-2.3125 deg (J2000), uncertainty of 10 arcsec in radius",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "① T0（2027-01-01 审核，Rusty-Harpoon@Zcode(A)，PR #2638）：旧值 2024-08-02T10:27:22Z 为 GCN 37019 更正前触发时刻（bot ETL 存量；GCN 37021 引其原句 \"observed to start at 2024-08-02T10:27:22\" 可证）；GCN 37033 更正：\"The trigger time of EP240802a given in GCN 37019 is incorrect. The correct time is 2024-08-02T10:32:52 (UTC).\"（更正已回写 GCN 37019）；Aryan+2025 (ApJS 281, 20) Table 1 同取 10:32:52 → 改 T0（Δ=+330 s）。EP 通告仅给整秒，external/ 无 EP 目录快照，无亚秒可照录。② 定位：保留 GCN 37019 FXT 位（§3.1 第②级 X 射线增强位）RA=287.807/Dec=-2.3125，pos_error=10″、90% C.L.（statistical and systematic，通告原文）；WXT 位 RA=287.802/Dec=-2.354、1.9′（90% C.L.）弃用备查；mpe_greiner 快照互证（19h11m14s -02°19'=287.8083/-2.3167，标称 0.2′，与 FXT 位实算差 15.7″）。③ alias/同一性四证（GRB240802A ← GCN 37018 标题原文用名 \"GRB 240802A: AstroSat CZTI detection of a long burst\"）：几何——FXT 位在官方 improved IPN HEALPix v2 图（ioffe.ru GRB240802A_IPN_map_hpx_v2.fits.gz，nside=2048，2027-01-01 实取）99.73% 区域内（EP 像元 prob=0.00256，最近 1σ 像元 46.2″）；GCN 37026 初版盒内（距 Konus-SPI-ACS 环带中线 0.7°、Konus-CZTI 环带中线 0.4°，通告原文）；SVOM/GRM 联合定位 (287.5,-1.7)（He+2026 RAA Table 3）距 FXT 位实算 0.685°；GCN 37022 地面位 (282.6,+2.6)±21.4°(1σ) 距实算 7.157°（相容）；注意 GCN 37078 四角点简化四边形实算不含 EP 位（外侧 7.4′），与该通告正文句 \"The EP240802a localization is inside the improved box\" 及官方 HEALPix 图矛盾——按通告句子与官方图采信，四角点表判为简化近似（如实记录）。时差——EP 触发（更正后）10:32:52 → SVOM/GRM 触发 10:34:03.300（+71.3 s，GCN 37022）、CZTI 最强峰 10:34:04.5（+72.5 s，GCN 37018）、HXMT 10:34:05.100（+73.1 s，Zhang+2025 ApJL 987 L38 Table 3）、Konus-Wind 10:34:08.482（+76.482 s，GCN 37079）；Konus 发射起点 ~T0,KW-13 s 即 EP 触发后 +63.5 s；EP 瞬变持续 >500 s 完全覆盖。台址——Wind/Mars-Odyssey(HEND+GRS)/INTEGRAL/AstroSat/SVOM 五星 IPN 三角定位（太阳距 146°，GCN 37078）。引用链——GCN 37021/37022/37026/37078/37079/37094 标题与正文互指，Aryan+2025 §A.2.14（\"confirmed the positional coincidence\"）、Zhang+2025 Table 3 均以同一性采信。④ tag=fxt+grb（EP/WXT 触发的 FXT，IPN/时差/引用链确证 GRB 对应体；同 EP251021b 先例）；sub_tag=lgrb 依据：AstroSat CZTI \"long-duration GRB\"（T90=39(+3,-8) s，Veto 46(+1,-2) s，GCN 37018）、SVOM/GRM \"long GRB 240802A\"（时长 ~60 s，GCN 37022）、Konus-Wind \"long GRB 240802A\"（时长 ~47 s，GCN 37079）。⑤ 检索留证（2027-01-01）：(a) 仓内 gcn/archive grep -rl \"240802\" → 18 文件，13 篇相关（37018/37019/37020/37021/37022/37023/37026/37029/37033/37078/37079/37094/37178），5 篇为 USNO 星号巧合（7187/7206/7239/9268/22655）；(b) external/ 19 目录 grep 240802：17 个全 0 命中（rssgrbag/swiftgrbba/swift_xrt_live/konus_wind/fermi_gbm/swift_bat/swift_grb/heasarc_grbcat/uvot_grb 等），grbsn_webtool 4 文件命中均为浮点数字巧合（GRB101225A/SN2020bvc 误差列数字串、SourceData 无本源目录），mpe_greiner 2 文件 1 条记录（GRB 240802A 仅目录参数）〔R2 复核更正可复算口径〕；(c) SciX 元数据 \"EP240802a\" 10 篇、\"GRB 240802A\" OR \"240802A\" 9 篇（并集 12 篇 GCN；37020 标题无源名不命中）；(d) SciX 全文 body:\"EP240802a\" 1 篇（Zhang+2025）、body:\"GRB 240802A\" 2 篇（Aryan+2025、He+2026）；(e) arXiv API 元数据 4 变体（\"EP240802a\"/\"GRB 240802A\"/\"240802A\"/\"EP 240802a\"）totalResults=0（命中论文的 arXiv 副本 2504.21096/2506.05920 经 SciX DOI 确认）；(f) GCN 官方站实时 API 本机不可达（返回 app shell），以仓内档案（覆盖至 GCN 46319）+ SciX 交叉计数替代；TNS 匿名 API 403（该源无光学对应体命名，全部 GCN 与 3 篇研究论文均为非探测/上限，无 TNS 提名）。lc 补录：Aryan+2025 ApJS Table B1 6 历元（历元 1/5 取代 GCN 37021/37178 行、其余 4 历元全新）+ KAIT（GCN 37094）1 行 + Bassano（GCN 37023）2 行 = 新增 9 行，lc 4→13 行。⑥ 不入库留证：MASTER GCN 37020 系对 Fermi GBM 误差盒（trigger 744278264）的宽视场扫描，观测坐标(11h04m55.26s,+08d51m15.0s) 距 EP 位实算 121.55°，16.0 mag C 滤光上限——按 2026-12-20 维护者裁定（宽视场误差盒扫描上限不入 lc）不入库；Swift-XRT（GCN 37178）90% CL 计数率上限 0.00126 c/s → WebPIMMS 未消光能流 6.24e-14 erg/cm2/s（0.3-10 keV，Γ=2，NH=2.67e21）——能流量纲与 X 射线行语义（10 keV 单色 Fν）不符，不自行换算，不入 lc。⑦ 无红移、无宿主、无光学对应体发现（全部为上限）。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Aryan+2025",
+      "url": "https://doi.org/10.3847/1538-4365/adfc69",
+      "title": "Search for the Optical Counterpart of Einstein Probe–discovered Fast X-Ray Transients from the Lulin Observatory",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Zhang+2025",
+      "url": "https://doi.org/10.3847/2041-8213/ade0aa",
+      "title": "Multi-instrument Search for Gamma-Ray Counterpart of X-Ray Transients Detected by EP/WXT",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "He+2026",
+      "url": "https://doi.org/10.1088/1674-4527/ae75cc",
+      "title": "The Trigger and Localization System of SVOM-GRM",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
