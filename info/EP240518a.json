@@ -3,27 +3,42 @@
   "alias": [],
   "ra": 216.954,
   "dec": -49.584,
-  "T0": "2024-05-18T15:46:11Z",
-  "T0_ref": null,
+  "T0": "2024-05-18T13:01:50Z",
+  "T0_ref": "GCN 36512（EP team 通告原文）：\"The transient triggered the WXT on-board processing unit at 2024-05-18T13:01:50 (UTC)\"。external/ 无 EP 目录快照（EP 源数据通道契约，硬规则 20），无亚秒可查，按通告精度照录整秒。旧值 2024-05-18T15:46:11Z 为 GCN 36514 的 EP-FXT 后随观测起点（非触发时刻），改锚记录见 comment。",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Einstein Probe",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "fxt"
+  ],
+  "pos_error": 30,
+  "pos_ref": "GCN 36514：\"an X-ray source was clearly detected at R.A. = 216.954 deg, DEC = -49.584 deg, with an uncertainty of 30 arcsec (radius, 90% C.L. statistical and systematic)\"（EP-FXT 增强位）。",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "2027-01-01 审核（Rusty-Harpoon@Zcode(A)，PR #2712）。本源为 EP 任务试运行 calibration 观测期间 WXT 触发的软 X 射线暂源（GCN 36512），EP-FXT 定位与谱分析提出可能为耀星活动（GCN 36514）。\n\n【T0 改锚】bot 原值 2024-05-18T15:46:11Z（t0_basis=meta_trigger）与 GCN 36514 的 EP-FXT 后随观测起点（原文 \"The observation started at 2024-05-18T15:46:11, about 3 hours after the WXT detection\"）吻合，属后续望远镜观测起点误锚家族（Issue #84 同机制），现改锚触发通告 GCN 36512 的 WXT 星上触发时刻 2024-05-18T13:01:50Z（δ=T0新−T0旧=−9861 s）。external/ 无 EP 目录快照（硬规则 20：EP 源 T0 只能回通告原文），通告只给整秒、无亚秒可查，按通告精度照录整秒。本源无 EP 精化分析通告（GCN 站与仓内检索均恰 3 篇：36512/36514/36529，无 refined 通告、无 \"event started at T0=\" 句），无 T0_offset。交叉自洽：GCN 36529 自述观测 \"~4 hours after the trigger\"，16:46−13:01:50≈3.7 h 自洽；按旧 T0 仅 ≈1.0 h，不洽。\n\n【定位】ra/dec=216.954,−49.584 未动——EP-FXT 增强位（§3.1 ②优先级），本次补记 pos_error=30、pos_error_confidence=90（均为 GCN 36514 原文口径；bot 原库 pos_error=null 未记误差）。WXT 触发地面位 R.A.=216.955 deg DEC=−49.565 deg（3 arcmin radius, 90% C.L.，GCN 36512）备查，与 FXT 位角距逐对实算 68.44″（Δα·cosδ=2.33″、Δδ=68.40″），在 3′ 误差圆内。\n\n【候选对应体（未确认，不采位、不建 host_galaxy、不入 alias）】GCN 36514：FXT 源距已知 X 射线源 eRASS J142749.6-493505 7.9 arcsec（archived flux 6.0e-14 erg/s/cm²，0.2-2.3 keV）；可能 M 型矮星 Gaia DR3 5899529595616014848（距离约 35 pc）距 FXT 位约 7 arcsec；GCN 原文 \"may be a stellar flare\"（0.5-4.0 keV 光度 1.3e31 erg/s）。GCN 36529（GSP/LCO r 波段）：该 Gaia 星相对 DECam 档案像无显著变化。对应体关联仅 \"possible\" 级、引用链 0 篇后续文献确认，§3.1 ①类不成立，定位保持 FXT 增强位。\n\n【分类】tag=fxt：GCN 36512 \"new X-ray transient\"、GCN 36529 \"fast X-ray transient\"（库内 info/EP*.json 共 212 个、tag 含 fxt 的 149 个，2027-01-01 实测，fxt 为 EP 源主流规范形态）。耀星证认为 GCN 自述 \"possibly identified with a flare star\"（GCN 36514 主题句），证据（tbabs*apec kT=0.21(+0.10/−0.06) keV，90% C.L. + M 矮星 ~7″ 伴邻 + 光学无新源）均为 \"possible/may be\" 级、无后续光谱/多波段确认发表（SciX 引用链 0），不设 stellar-flare 标签（库内仅 EP241109a/EP260729a 两个已确认 dMe 耀发源用之）。sub_tag 留空（词表无 flare-star/dMe 细分键，不新造 EP 专键）。\n\n【alias 同日事件排除】IceCube-Cascade 240518A（GCN 36522）非本源：其中微子级联警报时刻窗 2024-05-18 06:41:47.880–06:58:27.880 UTC（GCN 36522 原文 \"a time range of 1000 seconds centered on the alert event time\"）与本源 WXT 触发 13:01:50 UTC 时差约 6.2 h，四证（角距/时差/台址几何/引用链）均不成立；仓内 46,198 篇与 GCN 站检索均不存在 \"GRB 240518A\" 事件，无 GRB/neutrino alias 可立。\n\n【零测光检索留证（2027-01-01，规则 6/20）】①仓内：gcn/archive 46,198 篇全文检索（python 遍历 subject+body+eventId），写法 \"EP240518a\"/\"EP 240518a\" 命中 3 篇（GCN 36512/36514/36529）；写法 \"240518a/240518A\" 另命中 GCN 36522（IceCube-Cascade，非本源）；正文引用 GCN 36512/36514/36529 的其他通告 0 篇（正则 GCN.?(36512|36514|36529) 全库扫描，命中者仅互引的本源 3 篇）；external/rssgrbag/lightcurve.jsonl 140 行 0 命中、external/grbsn_webtool/SourceData 无该源目录。②GCN 站（gcn.nasa.gov，2027-01-01）：query=EP240518a 恰 3 篇（与 archive 一致；事件页 gcn.nasa.gov/events/EP240518a 不存在，HTTP 404）；query=GRB 240518A 仅全文模糊命中（返回全库按时间序列表，结果标题无一含 240518）。③SciX（api.scixplorer.org/v1，token 认证）：abs:\"EP240518a\" 3 命中（3 GCN）；all:\"EP240518a\" OR all:\"EP 240518a\" 0 命中（对照实验：all 域不索引 GCN 全文）；full:\"EP240518a\" 4 命中＝3 GCN+2024SPIE13103E..27D（Durbak+2024 PRIME 相机 SPIE 会议文：出版社 Incapsula WAF 拦截 VoR 未打开、提及上下文未核实，audit/unverified.tsv 登记 missing）；full:\"EP 240518a\" 1 命中＝2025ApJS..281...20A（Aryan+2025）；full:\"EP240518a\" 与 full:\"EP 240518a\" 两写法并集合计去重 5 篇文献提及本源（3 GCN+Durbak+2024 SPIE+Aryan+2025）；full:\"240518a\" 2 命中（GCN 36522+Aryan+2025）；full:\"5899529595616014848\" 2 命中（均本源 GCN）；full:\"GCNC 36512\" 0 命中；citations(2024GCN.36512....1W/2024GCN.36514....1W/2024GCN.36529....1L) 均 0 命中；arXiv API all:\"EP240518a\"/\"240518a\" 均 0 命中；TNS（wis-tns.org）：站内 name=EP240518a 返回表单页、结果由 reCAPTCHA v3 AJAX 加载不可达，API api/get/search 无 key HTTP 401（unverified.tsv 登记 search-limited）。④文献取数：Aryan+2025（ApJS 281, 20，DOI 10.3847/1538-4365/adfc69；arXiv:2504.21096）IOP VoR 与 arXiv PDF 全文各恰 1 处命中 \"240518\"——附录 D 引用归属句（VoR：\"EP 240518a: W. X. Li et al. (2024h)\"；arXiv 版（2504.21096v2）：\"EP240518a: Li et al. (2024p)\"，均指 GCN 36529）；其 Fig. 4 收录的 EP240518a 最早上限即 GCN 36529 值；EP240518a 不在其 42 源 Lulin 观测样本（Table A1/A2，全文恰 1 处命中可证），无自有测光。结论：检索无新增可入库测光/上限行；lc 现有 1 行（GCN 36529 LCO r≈21.5 上限）为全文献唯一源位置时标限量。\n\n【lc 行级口径】行 1（GCN 36529）：原文只给观测起始时刻 16:46 UT、未给曝光序列与总曝光，真实曝光中点不可恢复（§3.8），time 锚观测起点 13450.0 s（=16:46:00−T0 13:01:50；bot 原 3589.0 s=16:46:00−旧 T0 15:46:11，绝对时刻不变），time_err 留空；mjd=T0+time=60448.6986111（恰 7 位小数；绝对时刻 16:46:00 UTC 与 bot 原值 60448.69861111111 同一瞬间，仅位数格式归一）。bot 将望远镜名 \"LCO 1m Siding Spring\" 挂在 instrument 列（telescope 空），本次移正 telescope 列、instrument 留空。mag_system 留空：GCN 36529 未声明星等系统（原文 \"limiting magnitude of ~21.5\"；LCO r 惯例 AB 但未推定）。Gext_corr=n：GCN 36529 全文已通读、无银河消光改正声明。upperlimit=y、flux_density=21.5（原文 \"~21.5\" 约数照录数值）、weights=1.0、discard=n 维持 bot 原值。本源 0 条 X 射线行（band 含 keV 者 0 行），T0 改动的时间轴处理＝「保 mjd、平移 time」（§3.8）。\n\n【多目标文献】Aryan+2025（ApJS 281, 20）覆盖库内大量 EP 源样本：本 PR 路径白名单不含 audit/leads/，文献级/源级卡留待维护者或后续审核按增量门槛补建（先例 PR #2632 同口径）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "2027-01-01 审核改锚（PR #2712）：bot 原值 2024-05-18T15:46:11Z 实为 GCN 36514 的 EP-FXT 后随观测起点（原文 The observation started at 2024-05-18T15:46:11, about 3 hours after the WXT detection）误锚；现 T0=GCN 36512 WXT 星上触发 2024-05-18T13:01:50Z（通告只给整秒；δ=−9861 s）。",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Aryan+2025",
+      "url": "https://doi.org/10.3847/1538-4365/adfc69",
+      "title": "Search for the Optical Counterpart of Einstein Probe-discovered Fast X-Ray Transients from the Lulin Observatory",
+      "bibtex": "@ARTICLE{2025ApJS..281...20A,\n       author = {{Aryan}, Amar and {Chen}, Ting-Wan and {Yang}, Sheng and {Gillanders}, James H. and {Kong}, Albert K. H. and {Smartt}, S. J. and {Stevance}, Heloise F. and {Yang}, Yi-Jung and {Aamer}, Aysha and {Gupta}, Rahul and {Fan}, Lele and {Hou}, Wei-Jie and {Hsiao}, Hsiang-Yao and {Kumar}, Amit and {Lai}, Cheng-Han and {Lee}, Meng-Han and {Lee}, Yu-Hsing and {Lin}, Hung-Chin and {Lin}, Chi-Sheng and {Ngeow}, Chow-Choong and {Nicholl}, Matt and {Pan}, Yen-Chen and {Pandey}, Shashi Bhushan and {Sankar}, Aiswarya K. and {Srivastav}, Shubham and {Sun}, Guanghui and {Wang}, Ze-Ning},\n        title = \"{Search for the Optical Counterpart of Einstein Probe-discovered Fast X-Ray Transients from the Lulin Observatory}\",\n      journal = {The Astrophysical Journal Supplement Series},\n         year = 2025,\n       volume = {281},\n        pages = {20},\n         doi = {10.3847/1538-4365/adfc69}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
