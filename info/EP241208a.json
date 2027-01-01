@@ -1,29 +1,63 @@
 {
   "transient_id": "EP241208a",
-  "alias": [],
+  "alias": [
+    "EP 241208A"
+  ],
   "ra": 127.8303,
   "dec": 49.0831,
-  "T0": "2024-12-09T02:48:15Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "T0": "2024-12-08T16:36:13Z",
+  "T0_ref": "GCN 38477（EP 团队 WXT 触发通告）：「The transient triggered the on-board processing unit at 2024-12-08 16:36:13 (UTC) ... (trigger ID: 01709128715)」；①级 GCN 原文整秒无亚秒，external/ 无 EP 目录快照可补亚秒；gcn.nasa.gov/circulars/38477 官方页 2027-01-01 实取同值；Aryan+2025 (ApJS 281, 20) VoR Table 2 T_0 列同值 2024-12-08T16:36:13",
+  "T0_offset": -22.984,
+  "T0_offset_ref": "GCN 38557（SVOM/ECLAIRs 离线搜索探测）：「detected and localized the long soft transient EP241208A ... at 2024-12-08T16:35:50.016 UTC (Tb)」，i.e. 22.984 s before the GCN 38477 WXT on-board trigger（事件起点早于星上触发，非触发时刻更正）；GCN 46151 复述同值并给 bump 自 Tb−3 s 至 Tb+6 s",
   "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "fxt",
+    "grb"
+  ],
+  "pos_error": 10,
+  "pos_ref": "GCN 38513（EP-FXT follow-up）：「an uncatalogued X-ray source is detected at R.A. = 127.8303 deg, DEC = 49.0831 deg (J2000) with an uncertainty of 10 arcsec in radius (90% C.L. statistical and systematic)」；Aryan+2025 VoR Table 2（机读表 apjsadfc69t2_ascii.txt）同位同行（127.8303, 49.0831，误差圈 4′/10″，表注 a：The error circle radius is at the 90% C.L. statistical and systematic）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "【T0 锚】bot 旧 T0=2024-12-09T02:48:15Z 恰为 NOT 观测起点（GCN 38560 原文「Observations started at 02:48:15.84 UT on 2024-12-09」=WXT 触发后 10.2006 h），系 Issue #84 族错锚（后续望远镜观测起点误作触发）；改锚 EP-WXT 星上触发时刻 2024-12-08T16:36:13（GCN 38477 ①级通告原文整秒，trigger ID 01709128715；external/ 无 EP 目录快照、无亚秒来源）。δ=T0_new−T0_old=−36722 s；本源无 X 射线（keV）行，lc 全表 4 行 time/mjd 已按新锚逐行重算。【T0_offset】SVOM/ECLAIRs 离线搜索探测 Tb=2024-12-08T16:35:50.016 UTC（GCN 38557）=WXT 星上触发前 22.984 s；GCN 46151 精化：bump 自 Tb−3 s 至 Tb+6 s、5–20 keV 幂律 α=−2.8±0.5、4–120 keV fluence (1+0.3/−0.2)e−7 erg/cm²、光子流量 (9±1)e−1 ph/cm²/s。【SVOM 同名同源四证（alias=EP 241208A，规则 15）】①角距——ECLAIRs 地面位 127.785,48.861 距 EP-FXT 位 806.7″=13.44′、距 WXT 位 13.30′（逐对实算），与 ECLAIRs 13′ 统计+2′ 系统同量级，GCN 38557 原文自证「which is consistent with EP one」；②时差——Tb 早 WXT 触发 22.984 s，落在 WXT ~50 s 持续窗口内；③几何——EP 与 SVOM 两台低轨空间设备同时探测同一软 X/伽马事件，谱皆软（WXT Γ=1.29+0.93/−0.88、NH 固定银河值；ECLAIRs α=−2.8±0.5）；④引用链——GCN 38557/46151 明引 GCN 38477、GCN 38560 兼引 38477/38557、Aryan+2025 附录 A.2.30「the SVOM-ECLAIRs telescope detected a coincident long and soft transient with EP241208a」。全库无「GRB 241208A」命名（gcn/archive 46198 篇与 SciX full: 全文域均 0 命中）。【定位】ra/dec 维持 bot 录入的 EP-FXT 增强位（GCN 38513），按 §3.1 第②类优先级补齐 pos_error=10″、pos_error_confidence=90（通告原文 90% C.L. stat+sys）；WXT 触发位 R.A.=127.812, DEC.=49.082、4′（90% C.L.，GCN 38477）留档备查。无光学对应体、无 §3.1 第①类天体测量位。GCN 38513 提及距 FXT 位约 9″ 处有 SDSS J083120.19+490500.1（z~0.5）——仅为候选宿主、无成协证据，按 §3.5 不建 host_galaxy。【分类】tag=fxt（GCN 38477 原文 fast X-ray transient）+grb（SVOM/ECLAIRs 4–120 keV 伽马探测，GCN 38557/46151 给流量与谱；Aryan+2025 §4.1 将本源计入 GRB 成协组），sub_tag=lgrb（GCN 38557 原文分类「long soft transient」，bump 长约 9 s、无 >20 keV 发射）；红移不采信候选宿主 z~0.5，留空待决。【测光】bot 3 行（NOT r/z、SLT r）逐行回通告原文重锚重算（时间锚、中点口径、time_err），新增 Aryan+2025 VoR Table B1 同历元 SLT r >21.0 行（机读表 apjsadfc69t5_ascii.txt）取代 GCN 38520 初报同历元 >20.9（差 0.1 mag，原行 discard=y 留溯源）；GCN 38514 MASTER-Tunka 34 行 C 波段上限（26 个帧中心指向，其中 8 个指向有同起点短曝＋深曝 Coadd 第二行）按 2026-12-20 维护者裁定不入 lc（帧中心距 EP-FXT 位 266.9″–424.6″≈4.45′–7.08′，34 行逐对实算，远超 FXT 10″ 误差圈，属误差盒扫描上限；其通告内 T0=2024-12-09T14:46:02 即 GCN 38513 FXT 观测起点、非触发时刻，34 行 Tmid 值经起点+半曝逐行复核自洽〔差 ≤1.5 s，系 Tmid−T0 整秒列舍入〕，留档不采）。【检索留证（2027-01-01）】仓内 gcn/archive（46198 篇）递归检索：「EP241208a」7 篇（38477/38513/38514/38520/38557/38560/46151 逐一全文精读）、「GRB 241208A|GRB241208A」0 篇、trigger ID「01709128715」仅 38477、引用链检索（GCN 38477/38513/38514/38520/38557/38560/46151 被引）仅上述互引、无遗漏通告；external/rssgrbag/lightcurve.jsonl 0 命中、external/grbsn_webtool/SourceData 0 命中；SciX（api.scixplorer.org）检索式命中：元数据域 EP241208a 6 篇（全 GCN）、full:\"EP241208a\" 7 篇（6 GCN+Chopra+2026）、body:\"EP241208a\" 1 篇（Chopra+2026）、full:\"EP 241208A\" 3 篇（GCN 38557/Aryan+2025/Godet+2026）、full:\"241208A\" 4 篇、full:\"GRB 241208A\" 0 篇、body:\"241208a\" 3 篇；arXiv API 元数据域 all:\"EP241208a\" 0 篇（arXiv 网页全文检索返回空壳页，全文域由 SciX 覆盖并逐篇开文补核）。样本论文逐一开文对账：Aryan+2025（ApJS 281, 20，VoR Table 2/Table B1 机读表 apjsadfc69t2/t5_ascii.txt 实取+附录 A.2.30 全文）唯一含本源测光（SLT r >21.0）；Chopra+2026（arXiv:2607.16420）两表列本源（触发时刻 16:36:13、位置、~50 s 时长、建模窗口，与 GCN 38477 一致），无新测光；Wu+2025（Galaxies 13, 62）Table A1 为望远镜清单（BOOTES-4/7、OSN、MASTER、NOT、Kinder｜高能 SVOM/ECLAIRs｜射电 –）、Table 3 分类表含本源参数行（WXT 位 127.812/49.082、Dur≈50 s、trigger ID 01709128715、Γ=1.29+0.93/−0.88、NH=4.20e20 fixed、Funabs=6.57e-10——均 GCN 38477 同值转述，Notes「The long soft transient also was detected by SVOM」）；两表均无新测光、无可入库数值；Meduri+2026（arXiv:2610.30722）IceCube 27-FXT 样本表不含本源；Choza+2026（arXiv:2607.27439）0 提及；Godet+2026（RAA 26 j4007）仅正文一处以本源离线探测为例。TNS：api/get/search 匿名 GET 403、网页检索页无会话不可用（audit/unverified.tsv search-limited 登记，不据此断言无 AT 条目）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gcn_trigger",
+    "t0_note": "bot 原表述「t0 为 meta trigger-time（真实触发时刻）」已被 2027-01-01 审核推翻：原 T0=2024-12-09T02:48:15Z 实为 NOT 观测起点（GCN 38560「Observations started at 02:48:15.84 UT on 2024-12-09」、恰与 bot 整秒值一致），非触发时刻；现 T0=2024-12-08T16:36:13Z（GCN 38477 EP-WXT on-board trigger 01709128715）；原 t0_basis=meta_trigger 已改写为 gcn_trigger",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Aryan+2025",
+      "url": "https://doi.org/10.3847/1538-4365/adfc69",
+      "title": "Search for the Optical Counterpart of Einstein Probe-discovered Fast X-Ray Transients from the Lulin Observatory",
+      "bibtex": "@article{Aryan2025ApJS28120,\n  title={Search for the Optical Counterpart of Einstein Probe-discovered Fast X-Ray Transients from the Lulin Observatory},\n  author={Amar Aryan and Ting-Wan Chen and Sheng Yang and James H. Gillanders and Albert K. H. Kong and S. J. Smartt and Heloise F. Stevance and Yi-Jung Yang and Aysha Aamer and Rahul Gupta and Lele Fan and Wei-Jie Hou and Hsiang-Yao Hsiao and Amit Kumar and Cheng-Han Lai and Meng-Han Lee and Yu-Hsing Lee and Hung-Chin Lin and Chi-Sheng Lin and Chow-Choong Ngeow and Matt Nicholl and Yen-Chen Pan and Shashi Bhushan Pandey and Aiswarya Sankar. K and Shubham Srivastav and Guanghui Sun and Ze-Ning Wang},\n  journal={The Astrophysical Journal Supplement Series},\n  volume={281},\n  eid={20},\n  year={2025},\n  doi={10.3847/1538-4365/adfc69},\n  eprint={2504.21096},\n  archivePrefix={arXiv},\n  primaryClass={astro-ph.HE}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Chopra+2026",
+      "url": "https://arxiv.org/abs/2607.16420",
+      "title": "Detectability of Gravitational-wave counterparts of EP-FXTs observed during the O4b LIGO-Virgo-KAGRA Observing Run",
+      "bibtex": "@misc{Chopra2026EPFXTGW,\n  title={Detectability of Gravitational-wave counterparts of EP-FXTs observed during the O4b LIGO-Virgo-KAGRA Observing Run},\n  author={Ansh Chopra and Samuele Ronchini and Biswajit Banerjee and Marica Branchesi and Stefano Ascenzi and Maria Edvige Ravasio and Peter Jonker and Andrew Levan},\n  year={2026},\n  eprint={2607.16420},\n  archivePrefix={arXiv},\n  primaryClass={astro-ph.HE},\n  doi={10.48550/arXiv.2607.16420}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Wu+2025",
+      "url": "https://doi.org/10.3390/galaxies13030062",
+      "title": "Early Optical Follow-Up Observations of Einstein Probe X-Ray Transients During the First Year",
+      "bibtex": "@article{Wu2025Galax1362,\n  title={Early Optical Follow-Up Observations of Einstein Probe X-Ray Transients During the First Year},\n  author={Siyu Wu and Ignacio P{\\'e}rez-Garc{\\'i}a and Alberto J. Castro-Tirado and Youdong Hu and Maria Gritsevich and Mar{\\'i}a D. Caballero-Garc{\\'i}a and Rub{\\'e}n S{\\'a}nchez-Ram{\\'i}rez and Sergiy Guziy and Emilio J. Fern{\\'a}ndez-Garc{\\'i}a and Guillermo Garc{\\'i}a Segura and Carlos P{\\'e}rez-del-Pulgar and Dingrong Xiong and Bin-Bin Zhang},\n  journal={Galaxies},\n  volume={13},\n  number={3},\n  pages={62},\n  year={2025},\n  doi={10.3390/galaxies13030062}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
