@@ -4,7 +4,7 @@
   "ra": 134.673,
   "dec": -75.673,
   "T0": "2026-06-02T09:06:44Z",
-  "T0_ref": "GCN 44792",
+  "T0_ref": "GCN 44792（EP 官方触发通告，2026-06-02，原文『The ground analysis of the WXT data shows that the event started at T0=2026-06-02T09:06:44 (UTC) and lasted for about 200 s』；『The source did not trigger the WXT on-board trigger unit. A GCN Notice was sent manually (trigger ID: 13616654964)』）；通告只给整秒，external/ 无 EP 目录快照（rule 20 数据通道），GCN 站与 ADS 全文域清点本源全部通告仅 2 篇（44792/44840）、无 refined 分析通告，SciX/arXiv 0 研究论文（2027-01-01 实检）→ 无亚秒可照录，整秒值照录不改",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Einstein Probe/WXT",
@@ -13,14 +13,20 @@
     "fxt"
   ],
   "pos_error": 138,
-  "pos_ref": "GCN 44792",
+  "pos_ref": "GCN 44792（WXT 地面位原文：『The WXT position of the source is R.A. = 134.673 deg, DEC = -75.673 deg (J2000) with an uncertainty of 2.3 arcmin in radius (90% C.L. statistical and systematic)』；2.3 arcmin = 138 arcsec）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "审核(Rusty-Harpoon@Zcode(A), 2027-01-01, PR #2648)。身份：Einstein Probe WXT 地面分析发现的 fast X-ray transient（GCN 44792 原文『We report on the detection of a fast X-ray transient by the Wide-field X-ray Telescope (WXT) on board the Einstein Probe (EP) mission, designated EP260602c. The source did not trigger the WXT on-board trigger unit. A GCN Notice was sent manually (trigger ID: 13616654964)』；事件持续约 200 s；WXT 平均谱：固定银河吸收 8e20 cm^-2、光子指数 2.14(-0.41,+0.46)、未吸收 0.5-4 keV 流量 1.9(-0.5,+0.6)e-10 erg/s/cm2——能段积分量、非 Fν 测光且无独立时间锚，不入 lc，留证本段）。[T0] 2026-06-02T09:06:44Z 不改；bot 值与 GCN 44792 通告 T0 逐位相符，本审核仅补 T0_ref（见 T0_ref 字段，整秒原因同）。T0_offset 不写：WXT 星上触发单元未触发（手动 Notice），不存在可与通告 T0 分立的设备自动触发时刻；EP-FXT 跟随观测起点 2026-06-03T18:37:43 UT = T0+120659 s = 33.5164 h 与通告自述『~33 hours after the WXT detection』合（GCN 44840，实算）——观测窗口起点不作 T0（§3.2）。[定位] ra/dec=134.673/-75.673 为 GCN 44792 WXT 地面位（2.3 arcmin=138 arcsec radius，『90% C.L. statistical and systematic』原文明示 → pos_error_confidence=90 系来源声明口径非沿用，§3.9）；EP-FXT 跟随（2026-06-03 18:37:43 UT 起、曝光约 4 ks，GCN 44840）给出 3 个候选源，EP 团队明文『Since none of them is significantly above the eRASS1 upper limit or shows fading trends, we cannot identify the counterpart of EP260602c at present』→ 无精化位、无已发表对应体位可升级（§3.1），WXT 位维持。三候选源（FXT 位误差半径 10 arcsec、90% C.L. statistical and systematic；0.5-10 keV 谱拟合光子指数与观测流量依次为 1.9(-1.2,+1.2)/9.1±2.9e-14、0.13(-0.68,+0.61)/5.1±2.0e-14、3.1(-1.3,+1.7)/3.51±1.6e-14 erg/s/cm2）：S1 R.A.=134.8551 DEC=-75.673（12 arcsec 内已知源 1eRASS J085924.9-754010，历史流量 1.8e-14 erg/s/cm2，0.3-2.3 keV）；S2 R.A.=134.5839 DEC=-75.7147（5 arcsec 内 1eRASS J085820.6-754257，历史流量 2.0e-14 erg/s/cm2，0.3-2.3 keV）；S3 R.A.=134.5079 DEC=-75.6493（10 arcsec 内无历史 X 射线源）——均未显著高于 eRASS1 上限、无变暗趋势，皆非已证对应体（候选对应体仅 comment 留证，§3.5 不建对象）。照实记录矛盾：三源对 WXT 位角距逐对实算 162.22/169.76/170.14 arcsec（2.70/2.83/2.84 arcmin），均在通告 2.3 arcmin（138 arcsec）半径之外，与 GCN 44840 自述『three sources within the error circle of WXT』不符（两通告矛盾留档；不影响处置——无论按何口径三源均非已证对应体）。[alias/同名异源四证] alias 留空。同日 Fermi GRB 260602A（GBM trigger 802117798.896848/260602771，GCN 44774 原文『At 18:29:53 UT on 2 Jun 2026』、RA=26.3 Dec=48.7 ±2.0 deg，likely LONG）与 GRB 260602B（GBM trigger 802132896/260602945，GCN 44779 原文『At 22:41:31.26 UT on 02 June 2026』、RA=187.55 Dec=-16.61 ±4.88 deg，likely SHORT；MASTER GCN 44783/44784、Avion cubesat GCN 45211 均属 260602B）与本源四证全部否定：①角距（对 WXT 位逐对实算）141.2037 deg / 65.1604 deg；②时差（逐对实算）+33789.0 s（9.386 h）/+48887.26 s（13.580 h）；③几何——本源为 0.5-4 keV 软 X 射线暂现且无任何伽马射线探测记载，两 GBM 触发各有独立互异的定位；④引用链——本源全部 2 篇通告与 GRB 260602A/B 全部 5 篇通告（44774/44779/44783/44784/45211）零互引（归档库 grep『GCN 44792|44840』施引 0 篇；ADS citations(2026GCN.44792....1C)=0、citations(2026GCN.44840....1C)=0）。→ 不设 GRB alias（EP251221a≠GRB251221A 同族判据，2026-12-30 维护者采信）。FXT 候选源近旁 eRASS 编号（1eRASS J085924.9-754010 / 1eRASS J085820.6-754257）为历史目录源非本源用名，不入 alias。[分类] tag=fxt 按 GCN 44792 标题『EP260602c: Einstein Probe detection of a fast X-ray transient』（tags.json 既有主标签，未新造 EP 专键，rule 20）；无伽马成协（见四证段）、无红移、无 t90、无光谱分类 → sub_tag 留空待研究文献（§3.9）。[测光检索（2027-01-01，rule 6 全通道，EP 源按 GRB 同标准未降格）] 仓内 gcn/archive 46,198 篇全文检索（归档覆盖至 GCN 46319=2026-11-18 17:23 UTC）：『EP260602c』忽略大小写含空格变体正则 EP[\\s_]?260602[\\s_]?c 命中 2 篇（44792/44840=本源全部通告，逐篇通读）；『13616654964』1 篇（44792）；『J085924.9』『J085820.6』各 1 篇（均 44840）；坐标变体 134.673/-75.673/134.8551/134.5839/134.5079/-75.7147/-75.6493 逐项检索仅命中本源 2 篇（其余 0858 串命中 31 篇为无关巧合子串，逐篇按主题排核：GRB131128A/GRB140423A 等历史源）；双写法『GRB ?260602』5 篇（44774/44779/44783/44784/45211，全属 GRB 260602A/B，见四证段）；引用链『GCN 44792|44840』归档 grep 0 施引。external/rssgrbag lightcurve.jsonl『EP260602c』0 命中；external/grbsn_webtool SourceData 无该源。GCN 官方站（2027-01-01 实取）：gcn.nasa.gov 搜索页 query=EP260602c 服务端渲染实取恰 2 篇（44792/44840），两篇通告页 /circulars/44792 与 /circulars/44840 正文与仓内归档逐句一致；经典归档页 gcn3_archive.html 止于 GCN 33637（早已停更，不作清点依据）；新站 REST API 无客户端凭据不可用。SciX/ADS（api.adsabs.harvard.edu 经典 API，Bearer SciX token；api.scixplorer.org 当日 AWS WAF 人机验证门控，token 有效性经 api.adsabs.harvard.edu 同 token HTTP 200 验证）：元数据域 q=\"EP260602c\"=2（numFoundExact=true，即 2026GCN.44792....1C 与 2026GCN.44840....1C，citation_count 各 0）；全文域 full:\"EP260602c\"=2、full:\"13616654964\"=1（44792）、full:\"EP 260602\"=0；引用链 citations(2026GCN.44792....1C)=0、citations(2026GCN.44840....1C)=0；\"1eRASS J085924.9-754010\"=1（44840）、\"1eRASS J085820.6-754257\"=1（44840）。arXiv API（export.arxiv.org）：all:\"EP260602c\"=0、all:\"260602c\"=0、all:\"EP 260602c\"=0、all:\"1eRASS J085924.9-754010\"=0。TNS（www.wis-tns.org web 检索，2027-01-01 实取）：name=EP260602c → 页面 no-results『No results found』。检索完备性旁证：同日同族 EP260602a（9 篇通告，含 NOT/GTC/LT/SVOM-VT/COLIBRí/Kinder 光学跟访）与 EP260602d（4 篇，含 Kinder/WINTER 光学上限）均有多台光学跟访，本源全部 2 篇皆 EP 团队 X 射线自报、零外部跟访——与上述零命中互洽。结论：截至 2027-01-01 无任何研究论文/机读表/TNS 条目命中本源，全部公开材料=2 篇 GCN 通告；articles 留空、无文献测光表需对账（检索式与命中数如上均可复算）。[lc 处置] 两篇通告均无任何带时间锚点的测光/上限可入库：GCN 44792 WXT 平均流量为 0.5-4 keV 能段积分量（erg/s/cm2、约 200 s 事件平均、无 Fν 波段口径，且 X 射线行不新增）；GCN 44840 三候选源 0.5-10 keV 流量同为能段积分量且属未证认候选体非本源测量。零测光按纯信息源处理：无 lc 文件（SCHEMA §1 纯信息源可无 CSV；main 本无 lc 文件、本 PR 不新建；不入 unverified.tsv——全部检索通道可达并完成）。本源无 keV 行、无 T0 变更、无 X 射线行时间轴问题；无光学通告故无 Gext_corr 声明需核查。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": "90",
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
