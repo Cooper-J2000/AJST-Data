@@ -1,30 +1,38 @@
 {
   "transient_id": "GRB060610",
   "alias": [
-    "SGR 1900+14"
+    "SGR 1900+14",
+    "B1900+14"
   ],
-  "ra": null,
-  "dec": null,
-  "T0": "2006-06-10T06:53:38Z",
-  "T0_ref": null,
+  "ra": 286.809708,
+  "dec": 9.32225,
+  "T0": "2006-06-10T06:53:00.830Z",
+  "T0_ref": "Swift-BAT 官方通告页 https://gcn.gsfc.nasa.gov/other/214277.swift（Swift-BAT GRB Position / Swift-FOM Will_Observe / Swift-S/C Will_Slew 三则通告同值 GRB_TIME=24780.83 SOD {06:53:00.83} UT（0.01 s 精度，T0 记 2006-06-10T06:53:00.830Z），取数 2027-01-01）；GCN 5250 'At 06:53:01 UT, the Swift Burst Alert Telescope (BAT) triggered ... (trigger=214277)'（整秒舍入）；Nakagawa+2008 VoR（ApJ 681, L89）表1 记 trigger 214277 触发时刻 2006 Jun 10, 06:53:01；Israel+2008 VoR（ApJ 685, 1114）表1 脚注 f 记 'Sixth BAT trigger: 2006 June 10, 06:53:00.80 UT'（0.03 s 舍入差）；GCN 5249 'The first 15 s unfiltered image started at 06:53:38 UT, 37.1s after the burst' 与之相容",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "sgr"
+  ],
+  "pos_error": 0.15,
+  "pos_ref": "射电对应体位置（①类亚角秒射电对应体天测）：Frail+1999（Nature 398, 127, DOI 10.1038/18163；VoR 订阅预览不可达，取 arXiv astro-ph/9812457 v1 通读并登记 audit/unverified.tsv）'The precise position of the transient source (epoch J2000) is right ascension = 19h 07min 14.33s, declination = +09 19 20.1, with an uncertainty of 0.15 in each coordinate'；Testa+2008 VoR（A&A 482, 607 §3.4, DOI 10.1051/0004-6361:20078692）复述为 'SGR 1900+14 radio position (RA 19h07m14s.33, Dec +09 19 20.1, with a 1σ uncertainty of 0.15'' in each coordinate; Frail et al. 1999)'",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "重分类：原以 GRB 060610 录入（KAIT 通告 GCN 5249 'observed GRB 060610 detected with Swift (Trigger 214277)' 用名）；实为磁星 SGR 1900+14 的短暴（Swift/BAT trigger 214277）：GCN 5250 标题 'BAT Trigger #214277 is SGR 1900+14'（'At 06:53:01 UT ... triggered and located a short soft burst ... coincident with SGR 1900+14'）；Swift-BAT 官方通告页 gcn.gsfc.nasa.gov/other/214277.swift COMMENTS 'This matches a source in the ground catalog: SGR1900+14, delta=0.018 [deg]. This is not a GRB.'；Nakagawa+2008 VoR 表1 列为 burst B（trigger 214277）。故 tag 由空改 ['sgr']（原分类 grb 不成立），sub_tag 留空（tags.json 受控词表 SGR 无对应副标签，sgrb/lgrb 为 GRB 长短分类不适用；先例 GRB100319A/GRB110807A）。\nT0：原库值 2006-06-10T06:53:38Z 系误取 GCN 5249 首帧曝光起点，非触发时刻；改采触发器官方通告页 gcn.gsfc.nasa.gov/other/214277.swift（BAT Position/FOM/Slew 三则通告 GRB_TIME=24780.83 SOD {06:53:00.83} UT，取数 2027-01-01）→ T0=2006-06-10T06:53:00.830Z（§3.8 ①级）。其余来源：GCN 5250 整秒 06:53:01 UT；Nakagawa+2008 VoR（ApJ 681, L89）表1 06:53:01；Israel+2008 VoR（ApJ 685, 1114）表1 脚注 f 'Sixth BAT trigger: 2006 June 10, 06:53:00.80 UT'（差 0.03 s）；GCN 5249 首帧 06:53:38 UT 为爆发后 37.1 s（反推约 06:53:00.9 UT）相容。T0_offset=null（无真实爆发时刻相对自动触发偏移 >1 s 的证据）。\n定位：坐标由 null 补为 ra/dec=286.809708/+9.32225（J2000 = 19h07m14.33s +09°19'20.1\"），采用①类亚角秒射电对应体天测位 Frail+1999（Nature 398, 127；arXiv astro-ph/9812457 v1 通读，VoR 订阅不可达已登记）'RA 19h 07min 14.33s, Dec +09 19 20.1, uncertainty 0.15 in each coordinate'；Testa+2008 VoR（A&A 482, 607 §3.4）明示该值为 '1σ uncertainty of 0.15″ in each coordinate; Frail et al. 1999'。pos_error=0.15、pos_error_confidence=1sigma，误差口径为每坐标 1σ（非联合误差半径；先例 GRB011121A 每坐标口径记法）。备查（不入字段）：Swift-BAT 通告页 on-board 位 286.791/+9.323（GRB_ERROR 3.00 arcmin radius, statistical only；GCN 5250 记 3 arcmin radius 90% containment 含系统误差），距射电位约 66.5″（≈1.1′，与通告页 delta=0.018° 一致，落于 3′ 误差半径内）；已发表 Chandra X 射线位 19h07m14.31s +09°19'19.74\"（Tendulkar+2012 VoR 表1，Positions are from Chandra X-ray observations；X 射线位非①类，不替换字段），与射电位一致。\n测光：唯一光学测光为 GCN 5249（Li 2006，KAIT 0.76m，Lick Observatory）表格 6 个极限星等（原文 'We set the following limiting magnitudes (calibrated to USNO B1.0 catalog)'，全部为未探测上限 upperlimit=y）：clear 17.7（start 06:53:38，15 s）、I 17.5（06:54:37，15 s）、clear 17.8（06:55:03，20 s）、V 16.6（06:55:34，45 s）、I 17.6（06:56:31，45 s）、clear 18.0（06:57:26，45 s）。原 lc 仅 3 行（I/V/I），且 time=59/116/173 s 为旧 T0=06:53:38Z 下的曝光起点偏移、无 time_err；本次按原文 'start UT' 与 Exposure 重算曝光中点（time=44.67/103.67/132.17/175.67/232.67/287.67 s）、补 time_err=半曝光（7.5/7.5/10.0/22.5/22.5/22.5 s），mjd=T0+time 保留 7 位小数，并补入 3 行 clear 上限：lc 3→6 行，全为光学行（无 X 射线行），全表 T0/time/mjd 自洽。波段：V、I 用原表名（filters.json 键）；clear（原文 'unfiltered'）明确无滤光片，按 §3.3 记 band=G 并在行 comment 说明。星等系统：原文仅称 calibrated to USNO B1.0 catalog，未声明 AB/Vega → mag_system 留空（§3.10）。Gext_corr=n：GCN 5249 全文无银河系消光改正声明（实读全文）。\nalias：'SGR 1900+14' 维持（GCN 5250、Nakagawa+2008 等原文用名）；新增 'B1900+14' ← Tendulkar+2012 VoR（ApJ 761, 76）§2.2 'The first bursts from SGR 1900+14 (originally known as B1900+14)'。\n文献检索留证（检索日期 2027-01-01；仓内 gcn/archive 本工作树无该目录未收录，无法检索）：仓内 external/rssgrbag/lightcurve.jsonl 0 条；external/grbsn_webtool/SourceData 无 GRB060610/214277/SGR1900 目录；external/*/normalized.jsonl 无本源行（唯一 '060610' 子串命中为 swift_bat 条目 GRB190203A 的 alpha 误差 0.06061，误配）。外部 GCN 站（gcn.nasa.gov/circulars 引号精确检索）：'GRB 060610' 命中 1 篇（GCN 5249）、'214277' 命中 2 篇（GCN 5249、5250）、'SGR 1900+14' 47 篇、'SGR1900+14' 37 篇（后两组除 5250 外均为 1998-2006 其他活动/巨耀发通告，无本暴其他光学测光）；GCN 旧通告镜像 gcn.gsfc.nasa.gov/other/214277.swift（三则 Swift-BAT 通告）已读。ADS API 返回 401（无 token，通道受限，已登记 audit/unverified.tsv status=search-limited）→ 回退引擎：Crossref 'GRB 060610' 无独立光学研究文章（仅 GCN 记录条目）；arXiv API all:\"GRB 060610\" 0 篇、all:\"GRB060610\" 0 篇；OpenAlex 'GRB 060610' 6 条（2027-01-01 实测返回：1 条 GCN 5249 记录 + RHESSI 2009、Suzaku-WAM 2008、SPI-ACS 2010、Evans 等 2015 MNRAS、2018 UCM 学位论文，均无光学测光表；返回构成可能随日期/索引变动），'trigger 214277' 命中触发通告与本暴论文；Semantic Scholar 429 限流、CDS/VizieR ASU 与 TAP 404/SSL 不可达（未据此断言无数据）。已通读文献：Nakagawa+2008 VoR（ApJ 681, L89，iopscience PDF）、Israel+2008 VoR（ApJ 685, 1114，iopscience PDF）、Testa+2008 VoR（A&A 482, 607，UvA-DARE publishedVersion PDF，A&A 直链 403）、Tendulkar+2012 VoR（ApJ 761, 76，iopscience PDF）、Frail+1999 arXiv（Nature VoR 订阅预览不可达），均无本暴其他光学测光或上限。结论：本暴可用测光仅 GCN 5249 六行上限，已全部入库；本次补录 3 行（clear 上限）、修订 3 行（time/time_err/mjd/comment/source），无可补的其他测光行。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "1sigma",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gcn_notice",
+    "t0_note": "T0 经 fsy@qoder 2027-01-01 审核修正为 Swift/BAT trigger 214277 触发时刻（Swift-BAT 官方通告页 gcn.gsfc.nasa.gov/other/214277.swift GRB_TIME=24780.83 SOD {06:53:00.83} UT；GCN 5250 整秒 06:53:01）；原 bot 值 2006-06-10T06:53:38Z（误取 GCN 5249 首帧曝光起点）留档于 comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "fsy@qoder",
+      "date": "2027-01-01"
+    }
   },
   "articles": [
     {
@@ -33,6 +41,34 @@
       "source": "bot",
       "title": "The Swift Discovery of X-Ray Afterglows Accompanying Short Bursts from SGR 1900+14",
       "url": "https://ui.adsabs.harvard.edu/abs/2008ApJ...681L..89N"
+    },
+    {
+      "bibtex": "@article{Frail_1999,\n title={An outburst of relativistic particles from the soft $\\gamma$-ray repeater SGR1900+14},\n author={Frail, D. A. and Kulkarni, S. R. and Bloom, J. S.},\n journal={Nature},\n volume={398},\n pages={127--129},\n year={1999},\n doi={10.1038/18163}\n}",
+      "name": "Frail+1999",
+      "source": "fsy@qoder",
+      "title": "An outburst of relativistic particles from the soft gamma-ray repeater SGR1900+14",
+      "url": "https://doi.org/10.1038/18163"
+    },
+    {
+      "bibtex": "@article{Testa_2008,\n title={Adaptive optics, near-infrared observations of magnetars},\n author={Testa, V. and Rea, N. and Mignani, R. P. and Israel, G. L. and Perna, R. and Chaty, S. and Stella, L. and Covino, S. and Turolla, R. and Zane, S. and Lo Curto, G. and Campana, S. and Marconi, G. and Mereghetti, S.},\n journal={Astronomy and Astrophysics},\n volume={482},\n number={2},\n pages={607--615},\n year={2008},\n doi={10.1051/0004-6361:20078692}\n}",
+      "name": "Testa+2008",
+      "source": "fsy@qoder",
+      "title": "Adaptive optics, near-infrared observations of magnetars",
+      "url": "https://doi.org/10.1051/0004-6361:20078692"
+    },
+    {
+      "bibtex": "@article{Israel_2008,\n title={A Swift Gaze into the 2006 March 29 Burst Forest of SGR 1900+14},\n author={Israel, G. L. and Romano, P. and Mangano, V. and Dall'Osso, S. and Chincarini, G. and Stella, L. and Campana, S. and Belloni, T. and Tagliaferri, G. and Blustin, A. J. and Sakamoto, T. and Hurley, K. and Zane, S. and Moretti, A. and Palmer, D. and Guidorzi, C. and Burrows, D. N. and Gehrels, N. and Krimm, H. A.},\n journal={The Astrophysical Journal},\n volume={685},\n number={2},\n pages={1114--1128},\n year={2008},\n doi={10.1086/590486}\n}",
+      "name": "Israel+2008",
+      "source": "fsy@qoder",
+      "title": "A Swift Gaze into the 2006 March 29 Burst Forest of SGR 1900+14",
+      "url": "https://doi.org/10.1086/590486"
+    },
+    {
+      "bibtex": "@article{Tendulkar_2012,\n title={Proper Motions and Origins of SGR 1806-20 and SGR 1900+14},\n author={Tendulkar, Shriharsh P. and Cameron, P. Brian and Kulkarni, Shrinivas R.},\n journal={The Astrophysical Journal},\n volume={761},\n number={1},\n pages={76},\n year={2012},\n doi={10.1088/0004-637X/761/1/76}\n}",
+      "name": "Tendulkar+2012",
+      "source": "fsy@qoder",
+      "title": "Proper Motions and Origins of SGR 1806-20 and SGR 1900+14",
+      "url": "https://doi.org/10.1088/0004-637X/761/1/76"
     }
   ],
   "host_galaxy": null
