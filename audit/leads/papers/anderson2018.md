@@ -19,7 +19,7 @@ Sig (σ_s) / RMS (mJy/beam)）。footnote g：Days 列括号值为响应时间�
 GRB130701A 已由 PR #715 审核入库（7 行 15.7GHz 上限，band=15.7GHz）；GRB130604A 已由 PR #1317 审核入库
 （6 历元 15.7GHz 非探测，concat 行未入库）；GRB140713A 已由 PR #1324 审核入库（在 Table 1，34 历元，另见下表）；
 GRB131128A 已由 PR #2169 审核入库（5 历元 15.7GHz 非探测，3σ=3×RMS 上限口径，concat 行未入库，另见下表）。
-其余 126 个源全部在 Table 2（非探测），表号统一 `tables_ami_cat_mnras.tex` Table 2（逐暴多行），
+其余 125 个源全部在 Table 2（非探测），表号统一 `tables_ami_cat_mnras.tex` Table 2（逐暴多行），
 判读同下——不逐源列表，接手者按源名在表中检索。
 
 | 源 | 表号 | 源级卡 | status | 增量判读 |
@@ -28,7 +28,8 @@ GRB131128A 已由 PR #2169 审核入库（5 历元 15.7GHz 非探测，3σ=3×RM
 | GRB130604A | Table 2 | 无（PR #1317 已审核） | extracted（2026-12-03 Rusty-Harpoon@Zcode(A)：本暴 6 历元行逐值核对入库，time=起始 MJD+半积分、time_err=半积分 1800 s，concat 行未入库；OUP VoR 403 反爬，arXiv 源+SciX 题录三方交叉未通读 VoR） | AMI 6 历元非探测（Sig=2.2–3.4σ），forced-fit 值原样入库（PR #1317） |
 | GRB140713A | Table 1（探测表，34 历元 + Concat 行） | 无（PR #1324 已审核） | extracted | AMI 34 历元已按 Higgins+2019 Table 1（µJy/3σ 上限形式，数据与本目录相同）入库（PR #1324）；另该文 §2.4 涉 140713A 文字判读见该 PR |
 | GRB131128A | Table 2 | 无（PR #2169 已审核） | extracted（2026-12-20 Rusty-Harpoon@Zcode(A)：本暴 5 历元行逐值核对入库，time=起始 MJD+半积分、time_err=半积分（E1 2.0 h→3600 s、E2-E5 4.0 h→7200 s），concat 行未入库；3σ=3×RMS 正限值口径〔2026-12-17 check_photometry_semantics 非正上限守卫后，与 #1317 时代 raw 值入库法不同，原始 forced-fit 值在行 comment〕；OUP VoR 403 反爬，arXiv v2 Table 2+Crossref 题录交叉未通读 VoR） | AMI 5 历元非探测（Sig=1.9–2.2σ），历元锚点 Start MJD（2 位小数）+ 积分时长（PR #2169） |
-| 其余 126 源 | Table 2 | 无 | mention-only（未提取） | 逐历元 15.7GHz forced-fit 值/上限，历元锚点 Start MJD（2 位小数）+ 积分时长；接手时按 §3.8 窗口约定换算 |
+| GRB130829A | Table 2 | 无（PR #2572 已审核） | extracted（2026-12-31 fsy@qoder：本暴 Table 2 1 历元行（2013-08-29 Start MJD 56533.35、1.0 h、Tel=BAT、forced-fit 0.02±0.02 mJy/beam、Sig=1.5σ_s、RMS=0.11）按官方 4σ_s=4×RMS=0.44 mJy/beam（Issue #2227/PR #2223 口径）入库，Concat 行未入库；GCN 15134/15136 两条 BAT 误差圆覆盖/典型深度上限按 2026-12-20 裁定撤回；OUP 403 反爬，ORA VoR PDF 通读＋VizieR J/MNRAS/473/1512/table2（IDIA 镜像 2026-12-31）＋arXiv v1 TeX 三方核对） | AMI 15.7 GHz 非探测（BAT 位 forced fit，Sig=1.5σ_s） |
+| 其余 125 源 | Table 2 | 无 | mention-only（未提取） | 逐历元 15.7GHz forced-fit 值/上限，历元锚点 Start MJD（2 位小数）+ 积分时长；接手时按 §3.8 窗口约定换算 |
 
 ## 增量门槛判读
 
