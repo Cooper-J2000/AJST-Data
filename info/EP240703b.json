@@ -3,27 +3,53 @@
   "alias": [],
   "ra": 279.539,
   "dec": -57.401,
-  "T0": "2024-07-04T06:01:00Z",
-  "T0_ref": null,
+  "T0": "2024-07-03T05:24:26Z",
+  "T0_ref": "GCN 36810（Peng et al.，EP-WXT 触发通告）原句 \"The transient started at 2024-07-03T05:24:26 (UTC)\"；Chopra+2026 (arXiv:2607.16420) Table 1 同取 05:24:26 UTC；GCN 36827/36833 相对时长（14.56 h / 1.1566 d）实算互证",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Einstein Probe",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "fxt"
+  ],
+  "pos_error": 180,
+  "pos_ref": "GCN 36810: R.A.=279.539 deg, DEC=-57.401 deg (J2000)，uncertainty of 3 arcmin in radius（90% C.L. statistical and systematic）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "① T0（2027-01-01 审核，Rusty-Harpoon@Zcode(A)，PR #2716）：旧值 2024-07-04T06:01:00Z 为 bot ETL 存量（t0_basis=meta_trigger；恰为 GCN 36836 LCO 观测起点 July 4 at 6:01 UT——后续望远镜观测起点误作触发，Issue #84 族）；GCN 36810（EP/WXT 触发通告）原句 The transient started at 2024-07-03T05:24:26 (UTC) → 改 T0=2024-07-03T05:24:26Z（Δ=+88594 s）。EP 通告仅给整秒、external/ 无 EP 目录快照、无亚秒可照录；通告未另给事件起点、无 refined 通告 → 不设 T0_offset。互证：GCN 36827 Swift ToO 起点 2024-07-03T19:58:00（原文 about 14.5 hours after the WXT detection、实算 14.56 h）；GCN 36833（原文 i.e. 1.16 day after the EP trigger、实算 1.1566 d）；Chopra+2026 (arXiv:2607.16420) Table 1 T0 同取 05:24:26 UTC、T100=600 s 与 GCN 36810 lasted for approximately 600 seconds 一致；Ravasio+2026 (A&A 715 A402) T100,X-ray=535.6 s 相容。② 定位：保留 GCN 36810 WXT 位 RA=279.539/Dec=-57.401（J2000）；pos_error=3′=180″（uncertainty of 3 arcmin in radius、90% C.L. statistical and systematic——通告原文置信口径）；无 FXT 精化位、无光学对应体发现（TRT/LCO/Swift 均非探测）→ 无更优定位可用（§3.1 第③级触发仪器地面位）。Chopra+2026 Table 1 列 RA=279.536 与通告差 0.003°（该表引用同 GCN 36810、疑转写偏差；按通告原文保留 279.539）。③ 分类/同一性：无已发表 GRB 命名对应体。Ravasio+2026 将其列入 23 个 GRB-associated 事件，但 Table A.1 脚注 (0) 明示 Tentative association with a sub-threshold event in Konus-Wind (priv. comm., see Wu et al. 2026, in prep.)，γ 属性未公布、正文称该成协 remains tentative → 同一性四证（角距/时差/台址几何/引用链）无法建立，不设 GRB alias；tag=fxt（EP/WXT 触发的 fast X-ray transient，GCN 36810 原文用名）；sub_tag 留空待决（待 Wu et al. 2026 正式发表后复审）。④ 文献对账（不入 lc 的量）：Ravasio+2026 Table A.1 本源行 T100,X-ray=535.6 s、Favg,X-ray=0.80(+0.09/−0.06)×10⁻⁹ erg/cm²/s 与 Fpeak,X-ray=0.66±0.48×10⁻⁸ erg/cm²/s（均 0.5-4 keV、WXT、能流量纲）——能流语义与 lc X 射线行（10 keV 单色 Fν）口径不合、不入 lc；Visible by GBM=×。GCN 36810 自报 peak absorbed flux ~3×10⁻⁹ erg/s/cm²（0.5-4 keV）、平均未消光 7.5(+1.3/−1.8)×10⁻¹⁰ erg/s/cm² 同口径记此。Chopra+2026 Table 1 本源行搜索窗 [T0−1000 s, T0+600 s]、LVK O4b 三探测器的在线匹配列表无本源 GW 候选（其 Table 2/3 无 EP240703b 行）；Gao+2025 (ApJ 986 106) 仅将 GCN 36810 列入时长统计样本（其 Figure 1 引文），无逐源数值。⑤ 检索留证（2027-01-01）：(a) 仓内 gcn/archive（46,198 篇）grep -rl \"240703\" → 20 文件，其中本源 4 篇（36810 触发通告/36827 Swift 上限/36833 TRT 上限/36836 LCO 上限；其余 16 篇为 EP240703a、EP240703c、S240703ad 及无关巧合）；grep -ril \"ep240703b\" → 4 篇同上；(b) external/ 全目录 grep \"240703\" → 0 命中（rssgrbag/lightcurve.jsonl 0；grbsn_webtool/SourceData 无本源目录）；(c) GCN 官方站 gcn.nasa.gov 检索 \"EP240703b\" → 4 篇（36810/36827/36833/36836，与仓内档案一致；query \"240703b\" 0 系分词口径）；(d) SciX 元数据域 \"EP240703b\" 4 篇（全部为 GCN）；全文域 body:\"EP240703b\" 2 篇（Ravasio+2026、Chopra+2026）；citations(2024GCN.36810....1P) 1 篇（Gao+2025）；变体 \"EP 240703b\" 0 篇；(e) arXiv API 引号变体 all:\"EP240703b\"/all:\"EP 240703b\"/all:\"240703b\" 各 totalResults=0（三篇命中论文的 arXiv 副本 2610.28734/2607.16420/2410.21687 经 SciX DOI 字段确认）；(f) TNS text=EP240703b → 页面为客户端渲染壳未实际检索（阳性对照 2025kg 同显 No results found），登记 audit/unverified.tsv。lc 补录 0 行：3 篇研究论文无可入库测光（④），既有 3 行（TRT×2、LCO×1）全部重锚/改精度。⑥ 不入库留证：Swift/XRT（GCN 36827、obsID 00016699001）2024-07-03T19:58:00 起 PC 模式 1738 s 曝光，WXT 位 3′ 内无显著源，0.3-10 keV 能流上限 1.06×10⁻¹³ erg/cm²/s（90% CL、Γ=1、NH=9.52×10²⁰ cm⁻²）——能流量纲与 X 射线行语义（10 keV 单色 Fν）不符、不自行换算、不入 lc。⑦ 无红移、无宿主、无光学对应体发现（TRT R~21.3/I~20.4、LCO r~21.0 均为上限）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Ravasio+2026",
+      "url": "https://doi.org/10.1051/0004-6361/202662045",
+      "title": "The (missing) gamma-ray counterparts to Einstein Probe events: I. Search for keV-GeV counterparts of Einstein Probe fast X-ray transients",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Chopra+2026",
+      "url": "https://arxiv.org/abs/2607.16420",
+      "title": "Detectability of Gravitational-wave counterparts of EP-FXTs observed during the O4b LIGO-Virgo-KAGRA Observing Run",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Gao+2025",
+      "url": "https://doi.org/10.3847/1538-4357/adceb1",
+      "title": "The Soft X-Ray Aspect of Gamma-Ray Bursts in the Einstein Probe Era",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
