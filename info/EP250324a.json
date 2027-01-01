@@ -3,18 +3,18 @@
   "alias": [],
   "ra": null,
   "dec": null,
-  "T0": "2025-03-24T10:27:00Z",
-  "T0_ref": null,
+  "T0": "2025-03-24T09:38:23Z",
+  "T0_ref": "GCN 39866（EP 团队）：the EP-WXT trigger 01709133021 (designated as EP250324a) at the time of 2025-03-24T09:38:23(UTC)（本事件唯一官方触发时刻陈述；整秒无亚秒可采，external/ 无 EP 目录快照）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "SVOM/C-GFT",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
   "tag": [],
   "pos_error": null,
   "pos_ref": null,
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "2027-01-01 审核（Rusty-Harpoon@Zcode(A)），基线=bot ETL（main 5d26c4f 快照=上游 main d250cec5）。【官方撤回·§3.7 报维护者删除】GCN 39866（EP 团队 Lian/Peng/Fan/Xu/Jin，2025-03-25T04:12:20Z）：「Based on the telemetry data analysis, the EP-WXT trigger 01709133021 (designated as EP250324a) at the time of 2025-03-24T09:38:23(UTC), is not a real source.」——星上触发系遥测伪触发、EP 团队官方认定非真实源；本事件仅 3 篇 Circular（39860/39862/39866，EP 团队未发探测 Circular，GCN 39862 致谢句「providing useful communications through GCN Notices」表明后续协调走 Notice 通道），后随两篇均只给误差圆限量、无任何对应体证据。按 §3.7 报维护者删除（建议 reason_code=retracted，evidence 引 GCN 39866 原文；同型先例 sb25072103、audit/denied.tsv GRB090705/GRB050331），删源三处（文件侧 git rm、库侧 DELETE、denied.tsv 登记）由维护者执行，审核员不自行删文件；条目数据保留待裁；tag/sub_tag 留空（伪触发无受控类目可指，同 sb25072103）。[T0] bot 原值 2025-03-24T10:27:00Z 与 Trigger_Instrument=SVOM/C-GFT（t0_basis=meta_trigger、t0_note「t0 为 meta trigger-time」）无任何存档通告支撑：gcn/archive 与官方站均无本事件 SVOM Circular（正则 sb250324\\d+ 0 命中），10:27:00 恰等于 COLIBRÍ 观测窗结束时刻（GCN 39860「observed from 2025-03-24 10:12 to 10:27 UTC」），系 bot 误取后续望远镜观测锚当触发（Issue #84 族，同型 EP260729a/sb25072103；SVOM 归属疑出自未入档的 SVOM VOEvent Notice，无从核验）。新值＝EP-WXT 触发时刻 2025-03-24T09:38:23Z（GCN 39866 ①级 EP 团队通告原值，本事件唯一官方触发时刻陈述；整秒、external/ 无 EP 目录快照、无可采亚秒→整秒照录）；δ=T0_new−T0_old=−2917 s。独立互证两路：GCN 39860 观测窗自称「0.6 to 0.8 hours after the trigger」（实算 10:12→+2017 s=0.56 h、10:27→+2917 s=0.81 h，舍入吻合）；GCN 39862「first LOT epoch of observations in the r band started at 11:29 UT on the 24th of March 2025 … ~1.84 hr post the EP-WXT trigger」（实算 11:29→+6637 s=1.844 h，吻合）。本源无 lc 文件、无 band 含 keV 的行，T0 改动不涉及行级时间轴（|mjd−(T0+time)| 断言集为空）。[Trigger_Instrument] SVOM/C-GFT（bot，无通告支撑）→ Einstein Probe/WXT（GCN 39866 原文「the EP-WXT trigger 01709133021」，库内 212 个 EP 源主流规范形）。[定位] ra/dec 保持 null：3 篇通告均无坐标（GCN 39860「Within the EP/WXT localization」、GCN 39862「within EP-WXT localization circle with a radius of ~3 arcminutes」均只述误差圆、无圆心；无 FXT 精化位、无光学对应体申报；源已撤回，无可采定位），pos_error/pos_ref 保持 null。[alias] 保持 []：GRB\\s?250324 仓内 0 命中、SciX 0、arXiv API 0——无任何 GRB 编号与本案成协，四证同一性检验无对象、不建 alias；SVOM sb250324xx 0 命中；触发号 01709133021 非源名（防「日期+触发序列」伪形，不入 alias）。[检索留证（2027-01-01）] ①仓内 gcn/archive（46,198 篇、止 GCN 46319）python 全文检索：EP\\s?250324[Aa]→2 文件（39860/39866；39860 原文大写 A）、EP\\s?250324→同 2、01709133021→3 文件（39860/39862/39866）、GRB\\s?250324→0、sb250324\\d+→0；引用链（GCN\\s?39860/39862/39866 全文检索）→仅 39862 引 39860（事件内自引）、外部引用 0；external/ 全目录 grep「250324」0 文件（rssgrbag 140 行 0 命中、grbsn_webtool 无该源）。②gcn.nasa.gov 官方页：/circulars/39860、/circulars/39862、/circulars/39866 三页实取，触发时刻/观测窗/限量等关键句与仓内档案逐位一致；事件页 /events/ep-250324a HTTP 500（实取）、/events/ep250324a 列 GCN 39860 一篇。③SciX（api.scixplorer.org，Bearer token）：元数据域 q=EP250324a→2 篇（2025GCN.39860....1D、2025GCN.39866....1L，doctype 均 newsletter）、q=EP 250324a→0、q=「01709133021」→3 篇（全 newsletter）、q=250324a→0；全文域 body:(EP250324a)=0、body:(01709133021)=0（阳性对照 body:(EP250108a)=55 命中，索引有效、阴性可信）；citations(2025GCN.39860....1D/39862....1L/39866....1L) 均 0——研究文章 0 篇，articles[] 留空。④arXiv API（export.arxiv.org）：all:「EP250324a」/all:「EP 250324a」/all:「01709133021」totalResults 均 0。⑤TNS：API 无凭据 HTTP 401（2027-01-01 实测，audit/unverified.tsv 通道级登记 *|2757）；本源为已撤回 X 射线触发、无光学对应体申报史，TNS 非必查通道。[测光检索与限量处置（2026-12-20 裁定不入 lc）] 仓内测光检索仅得两条限量、均为误差圆扫描类（无源位置可锚、触发已撤回），按 2026-12-20 维护者裁定（1f6f7da7+94e83ea0）不入 lc、不入 unverified.tsv、留证如下：GCN 39860 COLIBRÍ/DDRAGO i > 22.20（5σ，AB、自述 not corrected for Galactic extinction；观测窗 2025-03-24 10:12–10:27 UTC，「Within the EP/WXT localization, we do not detect any uncatalogued sources」）；GCN 39862 LOT/Kinder r > 22.77（3σ，AB、原文声明未改正 Galactic foreground extinction（A_r=0.05 mag，Schlafly & Finkbeiner 2011）；序列起点 11:29 UT、300×12 s、「within EP-WXT localization circle with a radius of ~3 arcminutes」）。原文矛盾照录：GCN 39862 表「MJD (start) 60758.4017」实算=09:38:26.9 UT≈触发时刻本身（T0 日分数 0.401655 四舍五入）而非 11:29 UT 起点（应为 60758.4785），且表 tmid−t0=2.65 h 与「起点+半曝」2.344 h 不自洽——GCN 行级错锚家族，如实记录矛盾；两限量不入库。lc 行数变化 0（原无文件→仍无文件）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
@@ -22,7 +22,12 @@
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
   "articles": [],
   "host_galaxy": null
