@@ -4,23 +4,44 @@
   "ra": 228.7294667,
   "dec": 14.80502667,
   "T0": "2024-04-20T12:04:28Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 36194（Zhang et al., EP Team）：\"The transient triggered the WXT on-board processing unit at 2024-04-20T12:04:28 (UTC)\"——① 级触发通告整秒值照录（external/ 无 EP 目录快照、无亚秒源值）；Chopra+2026 (arXiv:2607.16420) Table 1 T0=12:04:28 UTC 同值互证",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "WXT",
-  "redshift": 0.905,
+  "Trigger_Instrument": "Einstein Probe/WXT",
+  "redshift": 0.82,
   "tag": [
     "fxt"
   ],
-  "pos_error": 0.5,
-  "pos_ref": "GCN 36209",
+  "pos_error": 0.3,
+  "pos_ref": "GCN 36209：R.A.=15:14:55.072, Dec.=+14:48:18.096 (J2000)（Xinglong 0.8-m OT 精化位，同一 OT 最终值；GCN 36202 NOT 位 15:14:55.08/+14:48:17.8 距 0.318″）；误差半径 0.3″ 口径借 GCN 36202（同一 OT NOT 天测解 \"uncertainty of radius ~ 0.3″\"，同为 Pan-STARRS 定标；36209 未声明自身误差）",
   "redshift_type": "phot",
-  "redshift_ref": "ls_dr10",
-  "comment": "2026-10-12 维护者裁定：测光红移类型统一写 phot（原 phot_z 已归并）",
+  "redshift_ref": "GCN 36202：候选宿主 LS 源（OT 西南 ~1″，r~23.3, z~22.9）\"a photometric redshift of z_phot ~ 0.82\"；Chopra+2026 (arXiv:2607.16420) Table 1 同值引用",
+  "comment": "2027-01-01 审核（Rusty-Harpoon@Zcode(A)）。身份：EP/WXT 触发的快 X 射线暂现源（GCN 36194 原文 \"the detection of a fast X-ray transient, designated EP240420a, by the Wide-field X-ray Telescope (WXT) on board the Einstein Probe\"），tag=fxt 照通告分类；sub_tag 留空（无已接受成协高能触发、无光谱证认；GCN 36207 的 \"could be a GRB\" 仅为推测，无任何 GRB 通告成协）。Trigger_Instrument 由裸 \"WXT\" 规范化为 \"Einstein Probe/WXT\"（2026-11-30 裁定主流形；GCN 36194 原文 \"triggered the WXT on-board processing unit\"，旧值备查：WXT）。T0：不改，2024-04-20T12:04:28Z 即 GCN 36194 WXT 触发通告整秒值（原 T0_ref=null，本次补填）；通告只给整秒、external/ 无 EP 目录快照、无亚秒源值可录；无 \"the event started at T0=\" 型精化句（GCN 36203 仅给 FXT 观测起点 14:05:01，属观测窗口非事件起点），不设 T0_offset；Chopra+2026 (arXiv:2607.16420) Table 1 T0=12:04:28 UTC 同值互证。定位：ra/dec 不改＝GCN 36209 Xinglong 0.8-m OT 精化位（R.A.=15:14:55.072, Dec.=+14:48:18.096），为同一 OT 的最终精化值（GCN 36202 NOT 位 15:14:55.08/+14:48:17.8 与其相距 0.318″，逐点实算；两点均在 EP-FXT 10″ 圈内、距精化位 9.27″/9.54″；EP-FXT 精化位距 WXT 通告位 60.59″≈1.01′，与 GCN 36203 \"1 arcmin away\" 相合）；pos_error 0.5→0.3：GCN 36209 未声明任何定位误差（旧值 0.5 无出处），按 §3.1 借同一 OT、同为 Pan-STARRS 定标的 NOT 天测解误差半径 ~0.3″（GCN 36202 原文 \"with an uncertainty of radius ~ 0.3″\"）作误差口径，pos_ref 同步注明；pos_error_confidence 留空（两通告均未声明置信水平）。红移：0.905→0.82。GCN 36202：OT 西南 ~1″ 的 Legacy Survey 源（r~23.3, z~22.9）\"a photometric redshift of z_phot ~ 0.82. This LS source could be the host of the OT\"；Chopra+2026 Table 1 同值引用（0.82 [36202]）。bot 旧值 0.905（redshift_ref=ls_dr10，无对象标识）无法复现：LS DR10 viewer cat.json 通道无 photo-z 列、无 bricks 对象级检索依据，原值备查；实算核对候选宿主：LS DR10 objid 4324 (228.72977,+14.80518) r=23.29/z=22.95 mag（自存快照 downloads/ls_dr10_objects.html 实读〔R2 复核更正〕），距 NOT 位 1.26″/Xinglong 位 1.19″，与原文 r~23.3/z~22.9 相符（OT 东北，即原文 \"OT is ~ 1'' south-west to a known source\"）。红移属候选宿主测光值，非确证宿主 → host_galaxy=null 不建对象；redshift_type=phot 维持（2026-10-12 维护者裁定口径）。lc 10 行（X 射线 keV 行 0 行）逐行回 5 篇通告原文核对：修正 2 处时间锚（GCN36206 GWAC 行 bot 用观测起点 13:58:11 UT→按 100×100 s 堆栈取起点+半曝 5000 s 中点 11823 s；GCN36207 HMT 行 bot time=13232 s 无原文依据→按原文 median 4.32 hr=15552 s）、1 行 bot 将同一 V~21.0 测量按观测起点重复导入、置 discard=y 并 upperlimit 回翻 n（NOWT V 14137 s 行：GCN36207 NOWT 只报中点 4.58 hr 一个 V~21.0 marginal detection，无按观测起点计的独立上限，GCN36207 亦无上限声明 → upperlimit 按 bot 原值回翻 n）、删 2 处无据误差（NOWT ±0.2、NOT ±0.1）、XL80 clear 值还原原文 20.657（bot 舍入为 20.7）、补 time_err 6 行（半窗宽/半曝/引用粒度，逐行 comment 留据）、mjd 全表按 T0+time 重算统一 7 位小数、telescope XL80→Xinglong 0.8-m（GCN 无 XL80 名）、alfosc→ALFOSC；行序按 time 升序重排（time 改正后 bot 原序已非时序）；R2 复核补收 GCN36209 Xinglong 2.16-m 3x180s clear 5σ 上限行（同汇总表 3 行原收 2 漏 1：median 20:20:30 UT=8.2 hr → time=29762s、上限 >21.7、band=G、mag_system=AB 推定、time_err=半曝 270s、upperlimit=y、discard=n，逐项留据见行注）→ 1 行新增、0 行删除。mag_system：4 行 AB（GCN36202/36207/36209 原文声明 PanSTARRS/PanSTAR 场定标或表列 Apparent mag (AB)，Pan-STARRS 为 AB 系统；其中 NOWT/HMT/2.16-m 三行为推定、逐行注明依据）、4 行留空（GWAC R 用 USNO B1.0 照相星表、Schmidt g 无定标声明、TNT 无定标声明）。Gext_corr 10 行全 n：7 篇通告全文检索 extinction/corrected 0 命中（2027-01-01 实检）；3 行 bot 派生消光列（Gext_Alambda 等）已清。GCN 36203 EP-FXT 的 0.5-10 keV 积分流量 1.2e-12 erg/s/cm2 与衰减陈述非单色 Fν，不入 lc（§3.1 X 射线行口径）；lc 无 keV 行 → T0 未改，check_t0_timebase 无本源改动脉冲（未触发）。alias 留空：全部 7 篇通告均用 EP240420a（个别篇内作 EP 240420a，无独立新名）；无 GRB 名（仓内 archive 双写法扫描 2024-04-19/20/21 无 240420x GRB 存在；external/fermi_gbm 快照唯一 240420 命中 GRB240420190＝trigger 735280430，2024-04-20T04:33:45.572Z、RA256.09/Dec-27.02，与本品 12:04:28Z、228.7/14.8 时位均不相干）；无 TNS 名（wis-tns.org 检索 ra=228.7295 dec=14.80494 r=3.0′ CSV 0 行）。检索留证（2027-01-01）：仓内 gcn/archive（46,198 篇）正则 EP[-_ ]?240420 命中 7 篇（36194/36202/36203/36206/36207/36209/36210，逐篇全文打开核对）；GRB[-_ ]?2404(19|20|21)[A-Z]? 双写法扫描命中 39 篇均为无关 GRB（2027-01-01 官方快照 46,514 篇同正则复算〔R2 复核更正〕）；EP240420a×(Konus|Fermi GBM|IPN|CALET|HEBS|GRBAlpha|VZLUSAT) 联合检索 0 命中；external/rssgrbag/lightcurve.jsonl 0 命中；external/grbsn_webtool 无本源；external/ 无 EP 目录快照。GCN 官网 gcn.nasa.gov：query=EP240420a → \"7 results found\"（恰为上述 7 篇，覆盖完备无更晚通告）；query=\"EP 240420a\" → 3 results（36202/36207/36209）。SciX/ADS（api.scixplorer.org 主 token WAF 拦截→legacy api.adsabs.harvard.edu + token-back）：q=EP240420a numFound=7（全为 GCN 通告，numFoundExact=true）；q=\"EP 240420a\" numFound=3；q=full:EP240420a numFound=8（7 通告+2026arXiv260716420C）；q=full:\"EP 240420a\" numFound=4（3 通告+2025ApJS..281...20A）；citations(2024GCN.36194....1Z)=0、citations(2024GCN.36202....1A)=0（各检索式命中数未并算）。研究文献 2 篇全文已取（downloads/arxiv_2504.21096.pdf、arxiv_2607.16420.pdf，2027-01-01）：Aryan+2025 (ApJS 281, 20；DOI 10.3847/1538-4365/adfc69) 附录 D credit EP240420a: An et al. (2024d)＝GCN 36202，正文 EP240420a 属 Lulin 天气错失组（\"were visible from the Lulin Observatory, they were missed due to unfavorable weather conditions\"）、其表 1/2/A1/A2 均无本源行；Chopra+2026 (arXiv:2607.16420, A&A 投稿中) Table 1 样本行（T0=12:04:28 UTC、T100=100 s、z=0.82）与 Table A.1 GW 排除距离行，无本源测光表——两篇均按 2026-12-31 契约（ec60cb38）登记 articles[]，文献补录 0 行（lc 10 行＝9 行存量修订＋1 行 GCN36209 汇总表补收〔R2 复核补漏〕）。TNS 0 命中如上；LS DR10 viewer cat.json 实取见红移段。结论：无文献级测光可补录，lc 10 行＝9 行存量修订＋1 行 GCN36209 补收、1 行 discard。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
+  },
+  "articles": [
+    {
+      "name": "Aryan+2025",
+      "url": "https://doi.org/10.3847/1538-4365/adfc69",
+      "title": "Search for the Optical Counterpart of Einstein Probe─discovered Fast X-Ray Transients from the Lulin Observatory",
+      "bibtex": "@ARTICLE{2025ApJS..281...20A,\n       author = {{Aryan}, Amar and {Chen}, Ting-Wan and {Yang}, Sheng and {Gillanders}, James H. and {Kong}, Albert K. H. and {Smartt}, S. J. and {Stevance}, Heloise F. and {Yang}, Yi-Jung and {Aamer}, Aysha and {Gupta}, Rahul and {Fan}, Lele and {Hou}, Wei-Jie and {Hsiao}, Hsiang-Yao and {Kumar}, Amit and {Lai}, Cheng-Han and {Lee}, Meng-Han and {Lee}, Yu-Hsing and {Lin}, Hung-Chin and {Lin}, Chi-Sheng and {Ngeow}, Chow-Choong and {Nicholl}, Matt and {Pan}, Yen-Chen and {Pandey}, Shashi Bhushan and {Sankar}, Aiswarya K. and {Srivastav}, Shubham and {Sun}, Guanghui and {Wang}, Ze-Ning},\n        title = {{Search for the Optical Counterpart of Einstein Probe─discovered Fast X-Ray Transients from the Lulin Observatory}},\n      journal = {{The Astrophysical Journal Supplement Series}},\n         year = {2025},\n       volume = {281},\n        pages = {20},\n          doi = {10.3847/1538-4365/adfc69},\n archivePrefix = {arXiv},\n        eprint = {2504.21096}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Chopra+2026",
+      "url": "https://arxiv.org/abs/2607.16420",
+      "title": "Detectability of Gravitational-wave counterparts of EP-FXTs observed during the O4b LIGO-Virgo-KAGRA Observing Run",
+      "bibtex": "@ARTICLE{2026arXiv260716420C,\n       author = {{Chopra}, Ansh and {Ronchini}, Samuele and {Banerjee}, Biswajit and {Branchesi}, Marica and {Ascenzi}, Stefano and {Edvige Ravasio}, Maria and {Jonker}, Peter and {Levan}, Andrew},\n        title = {{Detectability of Gravitational-wave counterparts of EP-FXTs observed during the O4b LIGO-Virgo-KAGRA Observing Run}},\n      journal = {{arXiv e-prints}},\n         year = {2026},\n          doi = {10.48550/arXiv.2607.16420},\n archivePrefix = {arXiv},\n        eprint = {2607.16420}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
