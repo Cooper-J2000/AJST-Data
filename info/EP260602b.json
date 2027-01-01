@@ -4,17 +4,19 @@
   "ra": 273.4738,
   "dec": 7.5712,
   "T0": "2026-06-02T17:54:02Z",
-  "T0_ref": "GCN 44786",
-  "T0_offset": null,
-  "T0_offset_ref": null,
+  "T0_ref": "GCN 44786: The transient triggered EP-WXT (ID: 01709266414) at 2026-06-02T17:54:02 (UTC)",
+  "T0_offset": -50,
+  "T0_offset_ref": "GCN 44786 精化分析: The event started at T0=2026-06-02T17:53:12 (UTC)，i.e. 50 s before the GCN 44786 WXT trigger（事件起点，非更正触发时刻）",
   "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "fxt"
+  ],
+  "pos_error": 1.0,
+  "pos_ref": "GCN 44780: JinShan 光学对应体 R.A. (J2000) = 273.4738 deg, Dec. (J2000) = 7.5712 deg, uncertainty ~ 1.0 arcsec",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "EP/WXT on-board trigger ID 01709266414（GCN 44786）。T0=触发通告时刻，通告只给整秒、无亚秒（external/ 无 EP 目录快照，无可采亚秒值）；GCN 44786 精化分析另给 event started at T0=2026-06-02T17:53:12 (UTC)，系事件起点早于星上触发，非更正触发时刻 -> 标准触发锚保持 17:54:02，起点落 T0_offset=-50 s（先例 EP260601a -41/EP260623a -98/EP260812a -58）。定位沿革：WXT 初值 RA=273.487 DEC=7.595（3 arcmin, 90% C.L. stat+syst）-> WXT 精化 RA=273.483 DEC=7.579（2.6 arcmin）-> EP-FXT RA=273.4737 DEC=7.5702（10 arcsec, 90% C.L.，GCN 44802）-> 现值 = JinShan 100B/100C 光学对应体 RA=273.4738 DEC=7.5712（~1.0 arcsec，GCN 44780；与 FXT 位差约 3.6 arcsec 相容），来源未声明置信水平 -> pos_error_confidence 留空。同日互斥：EP260602a（GCN 44770 WXT 触发通告；FXT 检测见 GCN 44816）、EP260602c（GCN 44792，09:06:44 UTC，RA 134.673 DEC -75.673）、EP260602d（GCN 44796，21:13:25 UTC，RA 267.958 DEC 18.173）触发时刻/位置均不同。同名异源否证（GRB 名不入 alias）：Fermi GRB 260602A（GCN 44774，18:29:53 UTC，RA 26.3 DEC 48.7）与 GRB 260602B（GCN 44779，22:41:31.26 UT，RA 187.55 DEC -16.61，统计误差 4.88 deg）四证全不符——①角距 88.31 deg（WXT 初值对 260602B，远超 4.88 deg）；②时差 -2151 s / -17249 s；③几何不可行（EP 光学对应体触发后 ~1 h 已衰减至 r~19）；④引用链零互引（EP 家族 6 通告与 Fermi 名义 4 通告 44774/44779/44783/44784/45211 互不引用，SciX 元数据两族不相交）。分类：WXT 快 X 射线暂现（lasting about 60 s，GCN 44786）+ 衰减光学对应体（GCN 44780）-> tag=fxt；无 GRB 成协证据，不挂 grb；无光谱/红移。检索留证（2027-01-01）：仓内 gcn/archive（止 46319=2026-11-18）扫 EP260602/GRB 260602/01709266414 -> EP 家族 6 篇（44780/44786/44802/44809/44811/44829）；gcn.nasa.gov 官方页逐号扫描 46485-46639（现存 tip=46639）0 新增；SciX 元数据 EP260602b 恰 6 篇（全 GCN、含 46484 之后时代索引至 2026-12-31）、GRB 260602B 4 篇（全 GCN），两族不相交，研究文章 0；SciX 全文 body:(EP260602b)=0（对照 body:(EP250108a)=55 命中，索引有效，阴性可信）；citations(2026GCN.44786/44780/44802)=0；arXiv API（EP260602b/EP 260602b/01709266414/GRB 260602B/EP260602 五写法）0；TNS 名称与 60 arcsec 锥检均 No results found。结论：无研究文献测光表可对账，lc 全部来自 6 篇 GCN，新增 4 行（JinShan r、LT r/g、LCO r）。Gext_corr 依据：GCN 44780/44809/44811 原文明确未改正 -> n；GCN 44829 全文无消光改正声明 -> n。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
@@ -22,7 +24,12 @@
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "gcn_trigger_time",
-    "t0_note": "T0 取 GCN 通告所报触发时刻（见 T0_ref）"
+    "t0_note": "T0 取 GCN 通告所报触发时刻（见 T0_ref）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
   "articles": [],
   "host_galaxy": null
