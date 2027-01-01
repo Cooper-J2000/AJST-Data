@@ -3,27 +3,38 @@
   "alias": [],
   "ra": 289.264,
   "dec": -30.325,
-  "T0": "2024-07-04T11:41:37Z",
-  "T0_ref": null,
+  "T0": "2024-07-03T18:15:00Z",
+  "T0_ref": "GCN 36818（EP 团队触发通告）原文：\"We report on the detection of an X-ray transient EP240703c at 2024-07-03T18:15:00 (UTC) by the Wide-field X-ray Telescope (WXT) on board the Einstein Probe (EP) mission during a calibration observation\"；通告只给整秒、external/ 无 EP 目录快照（EP 源数据通道契约），无亚秒源值可录；互证：GCN 36823 原文 \"started at 14:51 UT ... 20.6 hrs after the EP trigger\"（实算 18:15:00+20.6 h=2024-07-04T14:51:00 UT=MJD 60495.61875，三位舍入即通告表列 MJD(start)=60495.619，三锚逐对相合）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Einstein Probe",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "fxt"
+  ],
+  "pos_error": 180,
+  "pos_ref": "GCN 36818 原文：\"The position of the source is R.A. = 289.264 deg, DEC = -30.325 deg (J2000) with an uncertainty of 3 arcmin (radius, 90% C.L. statistical and systematic)\"；bot 值与通告一致不改；无已发布 XRT enhanced 位（GCN 36823 快视分析只给谱参数与 UVOT 探测、未给坐标；UKSSDC xrt_products 高阶产品页不含 EP ToO 目标，00016700 实探 404，2027-01-01）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "2027-01-01 审核（Rusty-Harpoon@Zcode(A)，claim PR #2717）。身份：Einstein Probe WXT 在定标观测（calibration observation）中探测的快 X 射线暂现源（GCN 36818 原文 \"detection of an X-ray transient EP240703c ... by the Wide-field X-ray Telescope (WXT) ... during a calibration observation\"）；tag=fxt 照两通告用词（GCN 36823 标题作 \"the fast X-ray transient EP240703c\"）并与 Gao+2025（ApJ 986, 106）统计归类一致（\"29 fast X-ray transients detected by WXT, the origins of which remain unknown\"）；sub_tag 留空：无红移、无光谱证认、无目录 t90、无任何 GRB 成协通告。Trigger_Instrument 由裸 \"Einstein Probe\" 规范化为 \"Einstein Probe/WXT\"（2026-11-30 裁定主流形；GCN 36818 原文 WXT 触发；旧值备查：Einstein Probe）。【T0 改正】bot 原值 2024-07-04T11:41:37Z → 2024-07-03T18:15:00Z：旧值实为 GCN 36823 所载 Swift ToO 观测窗起点（原文 \"The new Swift observation was carried out from 2024-07-04T11:41:37 to 2024-07-04T12:00:53\"），bot ETL 把后续望远镜观测起点误作触发时刻（Issue #84 族同款），δ=+62797 s（旧−新）；新值为 GCN 36818 WXT 触发/探测通告整秒值（external/ 无 EP 目录快照、通告只给整秒，无亚秒可录）；全文无 \"the event started at T0=\" 型精化句，不设 T0_offset。互证三路：① GCN 36823 原文 \"started at 14:51 UT ... 20.6 hrs after the EP trigger\"——实算 18:15:00+20.6 h=2024-07-04T14:51:00 UT=MJD 60495.61875，三位舍入即通告表列 MJD(start)=60495.619；② HEASARC swiftmastr obsid 00016700001（target 16700 \"TOO (289.267, -30.324)\"，2027-01-01 实取）start MJD 60495.48537（=11:38:56 UT 漂移起点）在触发后约 17.4 h，与 GCN 36823 时序相合；③ 同日 Konus GRB 240703A＝EP240703a（GCN 36809，T0(EP)=00:38:40 UT）与本源 18:15:00 UT 时位不相干，无事件混用。【定位】ra/dec 不改（bot 值即 GCN 36818 值）；pos_error null→180″＝原文 3 arcmin(radius)×60，置信 90% 为通告明示（pos_error_confidence=90 系照录声明口径、非沿用旧口径）；无已发布 XRT enhanced 位（GCN 36823 未给坐标，UKSSDC 实探见 pos_ref）。【对应体线索/分类存疑】WXT 3′ 误差圈内唯一已知 X 射线源为高自行星 LP 924-17（GCN 36818 原文 \"Within the error circle of the WXT position, there is a previous X-ray observation of a high proper motion star LP 924-17 with a flux of 4.6 x 10^-13\"）＝2SXPS J191704.4-301920（HEASARC swift2sxps 2027-01-01 实取：RA 289.26846/Dec −30.32225 J2000、error_radius 4.0″、pow_flux_a 4.632E-13 erg cm^-2 s^-1 与通告 4.6e-13 相符；距 WXT 通告位 17.03″ 逐对实算，180″ 圈内）；EP 团队立场照录（GCN 36818）：\"we tend to consider that the source is not a stellar flare, although the possibility cannot be ruled out\"；XRT 快视谱 NH≈5.0×10^21 cm^-2、Γ≈4.2、0.3-10 keV 非吸收流量 ~2×10^-11 erg cm^-2 s^-1（GCN 36823；积分流量非单色 Fν，不入 lc）；UVOT V=17.76 探测与 SLT 恒星 PSF r=16.88±0.05（\"no significant brightness change during our SLT observations\"）均为恒星量级——暂源是否为 LP 924-17 耀发未证实亦未排除（后续独立文献亦未裁决，见检索段），分类存疑记此；alias 不收 LP 924-17/2SXPS 名（恒星名非本暂源事件名）。【检索留证（2027-01-01，各入口计数可复算）】① 仓内 gcn/archive（46,198 篇）：find|xargs grep -l \"EP240703c\" 命中 2 篇（36818/36823，逐篇全文打开核对）；\"LP 924-17|LP924-17\" 命中同 2 篇；正则 GRB[- ]?240703 命中 4 篇（36809/36815/36820/36824）全部涉 EP240703a↔GRB 240703A，无一涉 c。② external/rssgrbag/lightcurve.jsonl 0 命中；external/grbsn_webtool/SourceData 无 240703 目录；external/ 无 EP 目录快照（EP 源契约：T0/定位只回 GCN 通告原文与 SciX）。③ GCN 官网 gcn.nasa.gov：query=EP240703c → \"2 results found\"（36818/36823，与仓内一致、无更晚通告）；query=\"LP 924-17\" → 2 results。④ SciX api.scixplorer.org（主 token）：q=EP240703c numFound=2（全为 GCN 通告）；q=\"EP240703c\" 短语=2；search_type=full=2；q=\"240703c\" full=0；q=\"LP 924-17\"=2；citations(2024GCN.36818....1Z)=1（2025ApJ...986..106G）、citations(2024GCN.36823....1Y)=0。⑤ arXiv API export.arxiv.org：all:EP240703c=0 entry；all:\"LP 924-17\"=0；all:\"240703c\"=0。⑥ 研究文献 2 篇 e-print 全文实取（2027-01-01）：Gao+2025（ApJ 986, 106；VoR 书目经 doi.org→IOP citation 元数据核验 volume 986/firstpage 106/作者 9 人〔末位 Yuan Wei-Min〕）ms.tex 无 \"EP240703c\"/\"LP 924\" 字样，其正文仅把 GCN 36818（citep ZhangYJ24）列入 29 个未知起源 FXT 的时长统计引文组（时长信息取自通告原文、非独立测光，本源属其统计样本）→ 按 2026-12-31 契约（ec60cb38）登记 articles[]；Chen & Yang 2024（Kinder 协作论文，arXiv:2406.09270，两 GCN 均引为协作口径出处）tex 全文 240703/LP 924 均 0 命中、不含本源内容 → 不登记。⑦ TNS：www.wis-tns.org 网页与 API 匿名访问均 HTTP 403（2027-01-01 实测，无 key）→ audit/unverified.tsv 登记 search-limited。结论：无研究文献提供本源测光表；lc 2 行＝1 行存量修订（SLT r 上限行：时间口径改正、telescope/instrument 列位规范化，upperlimit 维持 bot 原标记 y）＋1 行新增（Swift/UVOT uvot-v 探测行），无删除、无 X 射线 keV 行。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
-    "bot_created": true,
-    "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Gao+2025",
+      "url": "https://doi.org/10.3847/1538-4357/adceb1",
+      "title": "The Soft X-Ray Aspect of Gamma-Ray Bursts in the Einstein Probe Era",
+      "bibtex": "@ARTICLE{2025ApJ...986..106G,\n       author = {{Gao}, Hao-Xuan and {Geng}, Jin-Jun and {Liang}, Yi-Fang and {Sun}, Hui and {Xu}, Fan and {Wu}, Xue-Feng and {Huang}, Yong-Feng and {Dai}, Zi-Gao and {Yuan}, Wei-Min},\n        title = {{The Soft X-Ray Aspect of Gamma-Ray Bursts in the Einstein Probe Era}},\n      journal = {{The Astrophysical Journal}},\n         year = {2025},\n       volume = {986},\n        pages = {106},\n          doi = {10.3847/1538-4357/adceb1},\n archivePrefix = {arXiv},\n        eprint = {2410.21687}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
