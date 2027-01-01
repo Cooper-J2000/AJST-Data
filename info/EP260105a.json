@@ -3,26 +3,33 @@
   "alias": [],
   "ra": 181.0148,
   "dec": 22.7092,
-  "T0": "2026-01-05T05:46:19Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Einstein Probe/FXT",
+  "T0": "2026-01-05T05:50:30Z",
+  "T0_ref": "GCN 43327（EP 触发通告）：The transient triggered EP-WXT (ID: 01709250995) at 2026-01-05T05:50:30 (UTC)；WXT 触发整秒值照录（EP 无 external/ 目录快照，无亚秒可得）",
+  "T0_offset": -251,
+  "T0_offset_ref": "GCN 43333（精化分析）：「the event started at T0=2026-01-05T05:46:19 (UTC) and lasted for 100 seconds」——事件起点，即 251 s before the GCN 43327 trigger（251=05:50:30−05:46:19 自算）；非触发时刻更正，标准 T0 保 GCN 43327 触发锚（B89-90 EP 锚定裁定）",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "fxt"
+  ],
+  "pos_error": 10,
+  "pos_ref": "GCN 43333",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "2027-01-01 审核 Rusty-Harpoon@Zcode(A)。【定位】ra/dec=181.0148,+22.7092 即 EP-FXT 地面精化位（GCN 43333 原文 R.A. = 181.0148, DEC = 22.7092，uncertainty of about 10 arcsec in radius、90% C.L. statistical and systematic），坐标未动，本次补 pos_error=10、pos_error_confidence=90、pos_ref=GCN 43333（原库三字段均空，置信口径为该通告原文声明非沿用旧值）。定位链：WXT 星载位 181.036,+22.723（3 arcmin=180″、90%，GCN 43327）→ FXT 自动跟随位 181.0158,+22.7089（20″、90%，GCN 43327）→ FXT 地面精化位 181.0148,+22.7092（10″、90%，GCN 43333，现行值）。无已发表光学对应体（MASTER GCN 43328/LCO GCN 43332/SVOM-VT GCN 43337/FTW GCN 43345/GTC GCN 43488 全部非探测），按 §3.1 取 X 射线精化位为现行定位、置信 90%。【T0】旧值 2026-01-05T05:46:19Z（bot meta_trigger）＝GCN 43333 精化分析的事件起点（原文「the event started at T0=2026-01-05T05:46:19 (UTC) and lasted for 100 seconds」），按 B89-90 EP 锚定裁定这不是触发时刻更正而是另一物理量（事件起点早于星上触发），标准 T0 必须保触发通告锚；新值取 GCN 43327 WXT 触发整秒值 05:50:30（trigger ID 01709250995；external/ 无 EP 目录快照，通告只给整秒、无亚秒可补）。δ=T0_new−T0_old=+251 s；事件起点早于触发 251 s → T0_offset=−251（T0_offset_ref 引 GCN 43333 原句）；lc 全表 5 行均按新 T0 重算 time/mjd（本源无 X 射线 keV 行，行数行序不变）；FXT 自动观测起点 05:52:07（GCN 43333）为跟随观测开始非触发，不取为锚。【Trigger_Instrument】Einstein Probe/FXT → Einstein Probe/WXT：GCN 43327 原文「The transient triggered EP-WXT (ID: 01709250995) at 2026-01-05T05:50:30 (UTC)」，WXT 为触发仪器；FXT 系自主跟随（原文 observed this source autonomously at 2026-01-05T05:52:07），非触发设备，旧值备查。【tag】[] → [fxt]：GCN 43327 标题「Einstein Probe detection of an X-ray transient」、GCN 43333 首句「The fast X-ray transient EP260105a」，EP 团队定为快 X 射线暂现源，且 FXT 初段光变显著衰减；其物理性质无独立证据（无光谱/红移/宿主），sub_tag 留空。【alias 否定（四证同一性，2027-01-01 实算）】当日 GRB 260105A（Fermi GBM trigger 789346036.667754，22:47:11 UT（GCN 43335 原文整秒；其 MET 789346036.667754 换算口径=22:47:16.68），RA=64.5 Dec=55.5，统计误差 3.3°，GCN 43335）：与 EP 触发差 +61001 s（+16.945 h）、与 FXT 位角距实算 85.1297°——时差、角距均否定；GRB 260105B（trigger 789348101.546602，23:21:36.55 UT〔GCN 43346〕，RA=259.7 Dec=1.7，统计误差 2.0°，GCN 43336/43346）：差 +63066.55 s（+17.518 h）、角距 78.9093°——否定；GRB 260105C 即 EP260105b（GCN 43360 标题「EP260105b / GRB 260105C : Fermi-GBM Sub-Threshold Detection」），为另一 EP 源 designation，非本源；引证链：7 篇 EP260105a 通告互引闭合、无一篇提及 GRB 260105A/B，GRB 侧通告（GCN 43335/43336/43338/43341/43342/43343/43346/43347/43360）亦无 EP260105a 字样（仓内 gcn/archive 全文正则 EP[\\s-]?260105a 命中仅 7 篇本源通告）。alias 保持 []。【测光检索留证（2027-01-01）】仓内 gcn/archive（46198 篇 JSON 全文，止 GCN 46319=2026-11-18）正则 EP[\\s-]?260105a 命中 7 篇（GCN 43327/43328/43332/43333/43337/43345/43488）；GRB[\\s-]?260105 命中 9 篇（GCN 43335/43336/43338/43341/43342/43343/43346/43347/43360，全为 GRB 260105A/B/C 各自事件）；引用链检索 \\b43327\\b|\\b43333\\b|01709250995 命中 8 篇，其中 GCN 36531 系其 MASTER 表 Tmid 数值 43327 巧合（2024-05-22 事件），剔除后仍为上述 7 篇；external/rssgrbag 0 命中、external/grbsn_webtool 0 命中。SciX（api.scixplorer.org，2027-01-01）：元数据 q=EP260105a 命中 7（全为 GCN Circular）、全文 full:EP260105a 命中 7（同 7 篇）、abs/title 变体「EP 260105a」命中 7（同）、full:01709250995 命中 1（GCN 43327）、full:(\"GRB 260105A\" OR \"GRB260105A\") 命中 3（GCN 43335/43342/43347，均 GRB 260105A 自身通告）；SciX GCN 索引时效实测：bibcode:2026GCN* 按日期降序最新 2026GCN.46478（晚于仓内存档截止 46319），即存档截止后至 2026-12 下旬无新增 EP260105a 通告。arXiv（export.arxiv.org，2027-01-01）：all:\"EP260105a\"、all:\"EP 260105a\"、all:\"GRB 260105A\"、all:\"GRB 260105B\"、all:\"01709250995\" 五式各自 totalResults=0。结论：无已发表研究论文、无样本论文收录（articles 保持 0 条），测光仅上述 5 通告非探测限量；TNS 匿名通道不可用（API 403/Web 表单 reCAPTCHA v3），已登记 audit/unverified.tsv（status=search-limited），7 篇 GCN 全文均无 TNS/AT 命名出现。【MASTER GCN 43328 不入库】18 行误差盒指向限量（C 波段 17.0–17.7 mag，Tmid−T0=333–1714 s，指向中心 12h04m39.81s +22d45m13.6s 距 FXT 位实算 8.8′）按 2026-12-20 维护者裁定不入 lc（宽视场误差盒扫描/指向中心限量非源位置测量）。【lc 行核】5 行逐行回通告核对：LCO/SVOM-VT/FTW/GTC 四块 bot 行 time 均锚在曝光/叠加起点，按 §3.8 改为窗口中点并补 time_err=半窗宽；SVOM-VT 行保留通告自洽的表中点（4.68 h，隐含历元 05:47:28 UT）并把与显式窗口（07:51:04 起 3000 s 连续叠加→中点 08:16:04 UT）的矛盾记入行 comment；各行 Gext_corr=n（LCO/FTW/GTC 原文明言未做银消改正，SVOM-VT 全文无改正声明）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gcn_43327_wxt_trigger",
+    "t0_note": "T0 取 GCN 43327 WXT 触发整秒值 2026-01-05T05:50:30Z（trigger ID 01709250995）；bot 原标记 meta_trigger「t0 为 meta trigger-time（真实触发时刻）」对应旧值 2026-01-05T05:46:19Z 实为 GCN 43333 精化分析的事件起点（event start），已废（旧值备查见 comment）；事件起点以 T0_offset=−251 s 记录",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
   "articles": [],
   "host_galaxy": null
