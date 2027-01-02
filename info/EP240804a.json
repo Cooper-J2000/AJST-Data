@@ -1,15 +1,15 @@
 {
   "transient_id": "EP240804a",
   "alias": [
-    "GRB240804B"
+    "GRB 240804B"
   ],
   "ra": 337.6618333,
   "dec": -39.12223889,
   "T0": "2024-08-04T21:36:53Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "WXT",
+  "T0_ref": "GCN 37034: EP-WXT trigger 2024-08-04T21:36:53 UTC (no sub-seconds given; no external EP catalog snapshot). 原文 \"The transient started at 2024-08-04T21:36:53(UTC) and triggered the WXT on-board processing unit (trigger ID: 01709017305)\"——起点与星上触发同刻绑定，T0 取触发时刻",
+  "T0_offset": -5,
+  "T0_offset_ref": "GCN 37071 原文 \"Corrected for the propagation time, the burst started ~5 s before the start time of the fast X-ray transient EP240804a (T0(EP)=21:36:53 UT; Wang et al., GCN 37034)\"——Konus-Wind 等待模式 T0(KW)~21:36:48 UT、BayBlocks 增亮区间 ~T0-5 s 至 ~T0+33 s（~5 s 为原文约数）",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": 3.662,
   "tag": [
     "fxt",
@@ -17,15 +17,36 @@
   ],
   "pos_error": 0.5,
   "pos_ref": "GCN 37035",
-  "redshift_type": "value",
+  "redshift_type": "spec",
   "redshift_ref": "GCN 37039",
-  "comment": null,
+  "comment": "【身份链】EP240804a＝EP/WXT 于 2024-08-04T21:36:53 UTC 触发的快 X 射线暂现体（GCN 37034 触发通告：The transient started at 2024-08-04T21:36:53(UTC) and triggered the WXT on-board processing unit (trigger ID: 01709017305)；WXT 光变持续 >100 s，0.5-4 keV Γ=0.7(+1.2/-0.4)、平均未吸收流量 6.1(+2.6/-1.6)e-10 erg/s/cm2）。EP-FXT 自主跟随 21:41:15 UTC 起，得 X 射线源位 RA=337.6638/DEC=-39.1243（10 arcsec radius, 90% C.L.）、0.5-10 keV Γ=1.6±0.1、平均未吸收流量 2.2±0.1e-11 erg/s/cm2（同通告）。\n\n【alias 四证（EP/GRB 双写法同一性）】GRB 240804B：①角距——NOT 光学位（本库采用位）↔EP/FXT 位 9.23″（实算，<10″ FXT 误差半径）；↔WXT 位 50.01″（<4′）。②时差——KW 触发 ~21:36:48 UT ↔ EP 触发 21:36:53 UT＝-5 s（实算）。③几何——Konus-Wind（远地轨道）等待模式 100-400 keV BayBlocks >4σ 增亮区间 ~T0-5 s 至 ~T0+33 s，传播时改后早于 EP 起点约 5 s；暴源位于南黄天半球、与 EP 定位一致（GCN 37071）。④引用链——GCN 37071 明言 a counterpart of EP240804a 并引 GCN 37034；GCN 37081 明言 identified with GRB 240804B (Frederiks et al., GCN 37071)；GCN 37073 更正 GCN 37071 之误名 GRB 240804A→GRB 240804B（本 alias 以更正后名为准；原文用名 \"GRB 240804B\"，证据即 GCN 37071/37073）。四证齐→GRB 240804B 入 alias。\n\n【同名异源排查】GRB 240804A＝Fermi/GBM trigger 744491167.353348/240804796（GCN 37028：At 19:06:02 UT on 4 Aug 2024，RA 266.5/Dec 59.8，3.7°；external/fermi_gbm 快照 trigger_time=2024-08-04T19:06:02.353Z、RA 266.51/Dec 59.76、t90=52.736 s）与本源四证全不符：①角距 114.79°（GBM 位↔NOT 光学位，逐对实算）②时差 -9051 s（实算）③几何（GBM 统计误差 3.7° 无法弥合 114.79° 分离）④引用链（GCN 37028/37030 与本源 9 篇通告无互引；Konus 取名 240804B 正为避开已占用的 240804A）→判异源、不入 alias。另 GCN 37036（EP-WXT trigger 00109017646 is not a real source）非本源；GCN 37061 原文把 LCOGT 误引作 GCNC 37036（上游笔误，LCOGT 实为 GCN 37038）。\n\n【T0】2024-08-04T21:36:53Z 保持（bot 取 GCN 37034 触发时刻正确；本次补 T0_ref）。通告只给整秒，仓内无 EP 目录快照、SciX/官方事件页亦无亚秒值→T0 不补亚秒（EP 源数据通道规则）。T0_offset=-5 s 见 T0_offset_ref；纯元数据，不改写光变时间轴。\n\n【定位】本库 ra/dec=337.6618333/-39.12223889＝GCN 37035 NOT/ALFOSC 光学对应体天测位（RA 22:30:38.84 Dec -39:07:20.06 J2000 的十进制换算值），~0.5 arcsec；§3.1 ①类（亚角秒光学对应体位）；原文未声明置信水平→pos_error_confidence 留空。本次未改坐标（bot 值即此位，换算逐位核一致）。备查：EP/FXT 位 337.6638/-39.1243（10″, 90% C.L.）↔光学位 9.23″（在 10″ 内）；EP/WXT 位 337.644/-39.121（4′, 90% C.L.）↔光学位 50.01″（两值均 GCN 37034）。external/mpe_greiner 快照 GRB 240804B 行（EP 位 22h30m35s -39°07′ Error 4′、z=3.662、IPN=y、OT=y）与本库一致。\n\n【红移】z=3.662（VLT/X-shooter，GCN 37039：谱 3000-21000 Å 4×600 s，Lyα 及 S II/Si II/Si II*/O I/O I*/C II/C II*/Al II/Fe II/Mg II/Al III/Si IV/C IV 吸收线→光谱红移，redshift_type 由 value 改 spec）。GCN 37071 与 Meduri+2026 Table I 沿用同值互证。\n\n【分类】tag=[fxt, grb]（EP-WXT 快 X 射线暂现体＋Konus-Wind 实测伽马暴成协）；sub_tag=[lgrb]：GCN 37071 原文 \"A long-duration GRB 240804B was detected by Konus-Wind\"（官方团队通告明言 long-duration；无目录 t90——KW 给的是 BayBlocks 区间 ~38 s，非 T90）。\n\n【检索留证（2027-01-01，全部可复算）】①仓内 gcn/archive（46198 篇）：grep -ril \"240804\" 命中 13 文件，其中 9 篇属本源（37034/37035/37038/37039/37044/37061/37071/37073/37081），其余 4 篇为 Fermi 同日两触发通告、均非本源：37025/37027 属 GBM trigger 744459130/240804425（37025 原文明言 is not a GRB、likely local particles），37028/37030 属 GRB 240804A＝744491167/240804796（19:06:02 UT）；引用链 grep -rl \"37034\"/\"37071\"/\"37081\" 高号段（>37081）命中 37034→39259/41323/42789/44205、37071→45165、37081→42725/45480（标题依次＝S250206dm MASTER-Net、IceCube-Cascade 250809A、GBM 251121143 否认、GRB 260330B SVOM/VT、GRB 260710A AstroSat、S251112cm J-GEM、EP260830a，均为别源，命中串均为参考列表/坐标数字的子串误命中）→仓内通告集完备。②external/rssgrbag/lightcurve.jsonl 检索 \"240804\" 0 命中；external/grbsn_webtool 无该源目录；external/ 无 EP 目录快照（EP 源 T0 只能回 GCN 通告原文＋SciX）。③GCN 官方站：事件页 gcn.nasa.gov/circulars/events/ep240804a 清点 7 篇（37034/37035/37038/37039/37044/37061/37081；37044 带 2024-08-06 编辑标记，系 GCN 工作人员格式整理，正文与仓内一致）＋GRB 240804B 2 篇（37071/37073）＝9 篇，与仓内集合一致、无遗漏；单篇页 37034/37035/37044/37081 正文与仓内存档逐项核对一致。④SciX（api.scixplorer.org）：元数据 q=EP240804a→numFound=10（9 GCN＋1 会议 2026cosp...46.1790D）；q=\"GRB 240804B\"→3（全为 GCN）；全文 body:\"EP240804a\"→2（2025Galax..13...62W、2026arXiv261030722D）；body:\"GRB 240804B\"→1（2025ApJ...978L..21S，EP240414a 论文之参考引用）；引用链 citations(2024GCN.37034....1W)→1（2025ApJ...986..106G），citations(37039/37071)→各 2（2025ApJ...978L..21S、2025ApJ...988L..13R，均为别源 EP 论文参考文献），citations(37035/37081)→0。⑤arXiv API：all:EP240804a→totalResults=0；\"GRB 240804B\"→0。⑥TNS 官方站（www.wis-tns.org/search?name=...）：EP240804a、GRB 240804B 均 No results（渲染页实取，HTML 存证 work 目录 downloads/tns/）。⑦文献全文核（VoR 已打开）：Wu+2025 Galaxies 13,62（DOI 10.3390/galaxies13030062）Table 3 EP240804a 行仅复述 GCN 37034 X 射线参数、Table A1 列跟随台址（LCOGT/BOOTES-6/NOT/GSP/VLT/X-shooter；Konus-Wind），无新测光点→articles 登记；Meduri+2026（arXiv 2610.30722）Table I 列本源 TS=0.00、ns90=5.3、E2Phi(90% CL)=2.9e-9 GeV cm-2 s-1 @100 TeV——中微子流量上限非测光、不入 lc→articles 登记；Gao+2025（ApJ 986,106，arXiv 2410.21687 v3＋IOP VoR 落地页双核）正文无 EP240804a/GCN 37034 内容（SciX 引用链为索引伪命中）→不登记。⑧结论：检索所得材料无新的有锚点测光点/上限→补录 0 行。\n\n【lc 对账（8→5 行）】删 3 行 bot 导入错误（均经仓内存档全文＋gcn.nasa.gov 官方页 2027-01-01 双核）：原 CSV 第 4 行 19.8±0.1@19588.3 s（不在 GCN 37035 原文）、第 6 行 20.3±0.3 AB@34134 s（同 GCN 37038 测量的重复行，误差与星等系统均非原文值）、第 9 行 21.78±0.08@102038.4 s（不在 GCN 37081 原文）。保留 5 行按 §3.2/§3.8 改时间锚并补 time_err（coadd/单曝中点＋半窗宽；GSP 行日期精度 0.1 d→4320 s），mjd=T0+time 全表恰 7 位小数；Gext_corr 全行 n（37035/37038 行原文明言 not corrected for Galactic extinction，其余三行全文无改正声明，依据写入 PR）；mag_system 仅 GCN 37081 行表头 AB，其余原文未声明→留空；bot 原第 1 行 instrument 列错置参考号已修正。无 keV 行（X 射线行 0 条），T0 未改故行级时间轴平移不适用；行数行序核见行注。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
+  },
+  "articles": [
+    {
+      "bibtex": "@ARTICLE{2025Galax..13...62W,\n       author = {{Wu}, Siyu and {P{\\'e}rez-Garc{\\'i}a}, Ignacio and {Castro-Tirado}, Alberto J. and {Hu}, Youdong and {Gritsevich}, Maria and {Caballero-Garc{\\'i}a}, Mar{\\'i}a D. and {S{\\'a}nchez-Ram{\\'i}rez}, Rub{\\'e}n and {Guziy}, Sergiy and {Fern{\\'a}ndez-Garc{\\'i}a}, Emilio J. and {Garc{\\'i}a Segura}, Guillermo and {P{\\'e}rez-del-Pulgar}, Carlos and {Xiong}, Dingrong and {Zhang}, Bin-Bin},\n       title = {Early Optical Follow-Up Observations of Einstein Probe X-Ray Transients During the First Year},\n       journal = {Galaxies},\n       year = {2025},\n       volume = {13},\n       pages = {62},\n       doi = {10.3390/galaxies13030062}\n}",
+      "name": "Wu+2025",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Early Optical Follow-Up Observations of Einstein Probe X-Ray Transients During the First Year",
+      "url": "https://doi.org/10.3390/galaxies13030062"
+    },
+    {
+      "bibtex": "@ARTICLE{2026arXiv261030722D,\n       author = {{Meduri}, Sri Devaki and {Desai}, Shantanu},\n       title = {Search for high-energy neutrinos from Einstein Probe detected Fast X-ray Transients using 14 years of IceCube muon track data},\n       journal = {arXiv e-prints},\n       year = {2026},\n       eprint = {2610.30722},\n       archivePrefix = {arXiv},\n       primaryClass = {astro-ph.HE},\n       doi = {10.48550/arXiv.2610.30722}\n}",
+      "name": "Meduri+2026",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Search for high-energy neutrinos from Einstein Probe detected Fast X-ray Transients using 14 years of IceCube muon track data",
+      "url": "https://arxiv.org/abs/2610.30722"
+    }
+  ],
   "host_galaxy": null
 }
