@@ -1,27 +1,27 @@
 {
   "transient_id": "GRB231215A",
-  "alias": [],
-  "ra": 9.75,
-  "dec": 57.65,
-  "T0": "2023-12-15T09:47:17Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Konus-Wind",
+  "alias": ["GRB 231215B", "BAT 1202522", "MASTER OT J003857.44+573850"],
+  "ra": 9.73967,
+  "dec": 57.64735,
+  "T0": "2023-12-15T09:47:25.273080Z",
+  "T0_ref": "external/swift_bat 目录 trigger 1202522 trigger_time=2023-12-15T09:47:25.273080Z；GCN 35343（09:47:25 UT）；GCN 35345 由 XRT 起始反算 09:47:25.3 互证",
+  "T0_offset": -10.0,
+  "T0_offset_ref": "GCN 35386（Swift-BAT refined analysis）：BAT 掩码权重光变 'The emission starts from T-10 s, peaks at T0 and ends at T+20 s'，爆发起点早于 BAT 自动触发 10 s",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": 2.305,
   "tag": [
     "grb"
   ],
-  "pos_error": null,
-  "pos_ref": "catalog:mpe_greiner",
-  "redshift_type": null,
-  "redshift_ref": "catalog:guidorzi2025; GCN 35377",
-  "comment": "catalog-only: Guidorzi+2024 variability-luminosity sample (A&A 690, A261)",
+  "pos_error": 0.45,
+  "pos_ref": "GCN 35366 (Swift/UVOT preliminary position)",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 35373; catalog:guidorzi2025",
+  "comment": "审核 2027-01-02，Rusty-Harpoon@Zcode(A)，PR #2819。定位：原值 ra=9.75, dec=57.65（catalog:mpe_greiner，即 Swift/BAT onboard 位圆整，GCN 35343：RA 9.750 +57.642，3′ 90% 包含）→ 改为 Swift/UVOT 余辉初步位（GCN 35366：RA 00:38:57.52=9.73967，Dec +57:38:50.5=57.64735，估计不确定度 0.45″ 半径 90% 置信）；备查值：XRT enhanced 位（GCN 35357：9.73958 +57.64793，2.2″ 90%；external/swift_xrt_live 快照 2026-07-21 给 9.7415888 +57.6466289，3.5″）、VLA preliminary 射电位（GCN 35507：00:38:57.53±0.05 s, +57:38:50.7±0.6″，与 UVOT 位角距 0.25″〔对度值 0.251″/六十进制 0.216″，R2 复核更正原写 0.10″〕）、BAT ground 位（GCN 35386：9.730 57.634，1.3′ 90%）、MITSuME 光学候选位（GCN 35351：9.7393 57.6472，未给误差）。T0：原值 2023-12-15T09:47:17Z=Fermi/GBM 触发整秒（external/fermi_gbm trigger_time=2023-12-15T09:47:17.811Z，trigger 724326442/231215408）→ 多仪器触发（Swift/BAT、Fermi/GBM、Konus-Wind、CALET/CGBM、AGILE、GRID、AstroSat CZTI）且互相不一致、有 Swift 取 Swift：改为触发仪器目录亚秒值 external/swift_bat trigger 1202522 trigger_time=2023-12-15T09:47:25.273080Z（GCN 35343 给 09:47:25 UT；GCN 35345 由 XRT 起始 10:32:51.0 UT−2725.7 s 反算 09:47:25.3 互证），δ=+8.273080 s。其余触发仪器值备查：Konus-Wind T0=35239.795 s UT=09:47:19.795（GCN 35377；external/konus_wind 快照无此触发）、CALET/CGBM 09:47:15.26 UTC（GCN 35368）、AGILE 09:47:17.8 UTC（GCN 35361）、GRID 09:47:18.5 UTC（GCN 35413）、AstroSat CZTI 最强峰 09:47:26.50 UTC（GCN 35352）、GRBAlpha 峰 09:47:27 UTC（GCN 35380）。T0_offset=−10 s：GCN 35386 BAT 掩码权重光变原文 'The emission starts from T-10 s, peaks at T0 and ends at T+20 s'（爆发起点早于自动触发 10 s）。Trigger_Instrument 原值 Konus-Wind 无目录快照背书（external/konus_wind 各表 grep 231215 无命中）→ Swift/BAT。alias 增 3 项（裸名入列表，证据串录于此）：'GRB 231215B' ← GCN 35344 原文用名（Fermi GBM 实时定位自动命名，trigger 724326442.811262 / 231215408）；同一性四证：①时差 GBM 09:47:17.811 vs BAT 09:47:25.273=7.462 s（GCN 35369 原文 'the GBM trigger differs from the BAT trigger by 8 s'）；②GBM on-ground 位 RA=11.1 Dec=61.2（±1° 统计）与 Swift 位一致（GCN 35369 原文 'The GBM on-ground location is consistent with the Swift position'）；③同一单一亮脉冲事件为多卫星共测（GCN 35368/35377/35380/35413）；④引用链 GCN 35369 将 trigger 724326442/231215408 标注为 GRB 231215A 并声明 35344 命名有误（'named incorrectly'）。'BAT 1202522' ← external/swift_bat name_alt（官方目录出处）。'MASTER OT J003857.44+573850' ← GCN 35347 原文用名：MASTER 以 'GRB 231215C' 报导的 OT 实为本源余辉（该通告自引本源通告 GCN 35343/35345，OT 位与 UVOT 位角距实算 0.80″〔R2 复核更正原写 ~0.1″〕；Mondy GCN 35349 明确建议 GCN 35347 即本源余辉；'GRB 231215C' 为误名，为避同名异源陷阱不入 alias，仅记于此）。红移 z=2.305：GCN 35373（OSIRIS+/GTC 吸收线谱 Lyα/SII/SiII/OI/CII/SiIV/CIV 等共同 z=2.305，另有 z=2.076 与 z=0.574 intervening 系）→ redshift_type=spec；GCN 35377、external/swift_bat（z_method=ba，z_ref=Thoene GCN 35373）、external/guidorzi2025 同值。sub_tag=lgrb 依据：external/swift_bat t90=22.096±3.473 s（15-350 keV）；GCN 35377 'The long, bright GRB 231215A'。catalog-only 注记保留：Guidorzi+2024 variability-luminosity 样本（A&A 690, A261）；extra_data.params 与 external/guidorzi2025 快照逐值一致（lp_iso=4.909e53 +5.485e52/−4.934e52、variability=0.094±0.027、z=2.305），只读未改。检索留证（2027-01-02，检索式与命中数可复算）：①仓内 gcn/archive（46198 篇）：grep -l 'GRB231215A' 4 篇、grep -l 'GRB 231215A' 28 篇、grep -l '231215' 33 篇＝本源相关 32 篇（28 篇全称 + 35344 'GRB 231215B' + 35346/35356 'GRB231215.41' + 35347 'GRB 231215C'）+ 1 篇无关（35365 LVC S231215i IceCube 中微子搜索，grep GRB231215A 计 0）；②GCN 官方站 Remix 端点 query='GRB 231215A' 实取 totalItems=28 篇，与仓内 28 篇全称命中一一对应，无仓外新通告；③external/rssgrbag/lightcurve.jsonl 140 行 grep 231215 无命中；④external/grbsn_webtool/SourceData 无 231215 目录；⑤external/uvot_grb 快照（Roming+2017 HLSP，626 源）不覆盖 2023 年触发；⑥SciX：元数据 'GRB 231215A' numFound=29、'GRB 231215B' numFound=2、全文 full:'GRB 231215A' numFound=32（29 篇 GCN 通告 + 3 篇研究论文），研究文献 3 篇：Rhodes+2026（AMI-LA 射电余辉目录 II，arXiv:2608.13697 v3〔2026-12-13，Accepted in ApJ；R2 复核升至 v3〕，正文 p.16 列 231215A 为仅单次观测的射电对应体并引 GCN 35397；其 Table 5 全表仍仅 13 行样例、v3 仍无 anc/MRT 附件→登记 unverified.tsv；已入库 AMI-LA 行以 GCN 35397 为准）、Dafčíková+2026（ApJS 286, 45，DOI 10.3847/1538-4365/ae9c3b，arXiv:2607.17971 v2；R2 复核确认已发表且无光学/射电测光）、Yang+2025（GRID 交叉定标，Experimental Astronomy 59,30，样品论文无本源测光；另 ADS full:'GRB231215A' -doctype:newsletter 命中 Veres & Racz 2026〔2026AN....34770113V，γ 射线数据处理，无测光〕）；⑦arXiv API all:'GRB 231215A' 0 命中；⑧TNS 需 api_key 未检索（本源为 Swift GRB 非 AT/SN/CV 类，该通道不适用）。lc 处置：原 19 行全部按新 T0 重锚，行数行序不变，X 射线 keV 行 0 行（Swift/XRT 与 swiftgrbba 数据按 §3.3 X 射线行不新增规则未入库）。组A 保 mjd 平移 time（源给绝对时刻）5 行：MITSuME 3（MID-UT 09:51:23）、GIT 2（JD(mid)）；组B 源给 BAT 触发相对量、time 重算为新 T0 口径、mjd:=T0+time 10 行：HMT（2.19 hr）、OHP 2（T−T0 midtime 0.3302/0.3795 d）、NOT（10.64 hr）、VLA 6（T_mid=4.8/12.7/32.7 d，表值 0.1 d 粒度→time_err=4320 s）；组C 锚语义修正 起点/窗口→中点 4 行：Mondy、Nastro Verde、AKO、AMI-LA。原 19 行中 3 行另纠正 bot 锚值与源不自洽：HMT（bot 7455 s 与源任一锚差 24/429 s）、OHP 2 行（bot 28543/32817 s 与源 midtime 差 ~14/~28 s），均按源声明重锚并留证。新增 10 行：Swift/UVOT 五探测（white/u/b/v/uvw1）+ 二 3σ 上限（uvw2/uvm2，GCN 35366）、BOOTES-4/MET 探测（GCN 35363）、Asiago 67/92 Schmidt 探测（GCN 35376）、GAD Observatory R 限（GCN 35370）。不入库留证：MASTER-Tunka GCN 35346 67 条〔R2 复核更正原写 55 条〕 + MASTER-Kislovodsk GCN 35356 2 条误差盒扫描上限按 2026-12-20 维护者裁定不入 lc；GCN 35347 'mOT=16.5 at one of first image' 无精确时间锚不入 lc；AGILE/CALET/Konus/GBM/GRID/GRBAlpha γ 射线探测无测光表数值不入 lc。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "params": {
       "lp_iso": {
@@ -38,7 +38,8 @@
         "v": 0.094
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {"status": "reviewed", "auditor": "Rusty-Harpoon@Zcode(A)", "date": "2027-01-02"}
   },
   "articles": [
     {
@@ -47,6 +48,13 @@
       "source": "bot",
       "title": "New results on the gamma-ray burst variability-luminosity relation",
       "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...690A.261G/abstract"
+    },
+    {
+      "name": "Rhodes+2026",
+      "url": "https://arxiv.org/abs/2608.13697",
+      "title": "The second Arcminute Microkelvin Imager - Large Array Gamma-ray burst radio afterglow catalog",
+      "bibtex": "@MISC{2026arXiv260813697R,\n       author = {L. Rhodes and D. Ibrahim and N. Sqalli and G. E. Anderson and R. Fender and\nA. J. van der Horst and J. S. Bright and A. K. Hughes and D. R. A. Williams-Baldwin and D. A. Green and\nD. Haggard and A. Horesh and K. P. Mooley and Y. Perrott and P. Scott and T. Staley and D. J. Titterington},\n       title = {The second Arcminute Microkelvin Imager - Large Array Gamma-ray burst radio afterglow catalog},\n       year = {2026},\n       eprint = {2608.13697},\n       archivePrefix = {arXiv},\n       primaryClass = {astro-ph.HE},\n       url = {https://arxiv.org/abs/2608.13697},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
