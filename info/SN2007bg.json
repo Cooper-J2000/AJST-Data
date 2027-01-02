@@ -1,31 +1,121 @@
 {
   "transient_id": "SN2007bg",
-  "alias": [],
+  "alias": [
+    "SN 2007bg"
+  ],
   "ra": 177.35908,
   "dec": 51.82272,
-  "T0": "2007-04-16T00:00:00Z",
-  "T0_ref": null,
+  "T0": "2007-04-16T03:36:00Z",
+  "T0_ref": "CBET 927 / IAUC 8834（ROTSE-IIIb 发现 2007 April 16.15 UT，Quimby, Rykoff & Yuan 2007）；Young+2010（A&A 512,A70，DOI 10.1051/0004-6361/200913004）§1 与表3脚注a（discovery, CBET 927）与表5（Discovery date: 2007 April 16 / Julian date 2454206.7）；Salas+2013（MNRAS 428,1207，DOI 10.1093/mnras/sts104）§1 与表2脚注a（Days since explosion assuming an explosion date of 2007 April 16.15 UT）；TNS Discovery Date 2007-04-16 00:00:00（日期级，https://www.wis-tns.org/object/2007bg，取数 2027-01-02）；原库 T0=2007-04-16T00:00:00Z（bot 日期级占位，t0_basis=meta_trigger）已改判，δ=+12960.0 s。",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": null,
-  "redshift": 0.034,
+  "redshift": 0.0346,
   "tag": [
     "sn"
   ],
   "pos_error": null,
-  "pos_ref": null,
-  "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta",
-  "comment": null,
-  "sub_tag": [],
+  "pos_ref": "TNS（CBAT/NED 精化位）11:49:26.179 +51:49:21.79 = 177.35908 +51.82272（https://www.wis-tns.org/object/2007bg，2018-01-23 Ofer Yaron 注记 Coordinates corrected according to the CBAT/NED values，取数 2027-01-02）；CBET 927 / IAUC 8834 / Young+2010 §1/表5 与 Salas+2013 §1 同记 11h49m26s.18 +51°49′21″.8（与 TNS 值角距 0.011″）；Chandra ObsID 7643 指向 177.35917 +51.82272（角距 0.200″）。",
+  "redshift_type": "spec-host",
+  "redshift_ref": "Young+2010（A&A 512,A70，DOI 10.1051/0004-6361/200913004）§2.2/表5：宿主星系窄发射线（Hα、Hβ、[O II] λ3727、[O III] λλ4959,5007）测得 z=0.0346（§2.1 笔误作 0.0347）；Salas+2013 §1、Modjaz+2014（AJ 147,99）表2（宿主线速度 cz_helio=10370 km/s）与正文（z=0.0346）、Modjaz+2016 表1 同记 z=0.0346；µ=35.84 mag（Young+2010 §2.2，H0=70）、d≈152 Mpc（Salas+2013 §1，H0=70/ΩM=0.3/ΩΛ=0.7）；早期值备查：CBET 927 z≈0.034、GCN 6618/9444 z=0.034、Japelj+2018 表1 z=0.034。",
+  "comment": "身份：SN 2007bg＝broad-lined Type Ic（Ic-BL）超新星，ROTSE-IIIb（德州 McDonald）无目标巡天发现（Quimby, Rykoff & Yuan 2007＝CBET 927；IAUC 8834）。alias「SN 2007bg」证据串：<GCN 6618> 原文用名「SN 2007bg」（eventId，GCN 9444 同）；TNS IAU name=sn2007bg；发现通告=CBET 927（Quimby, Rykoff & Yuan 2007）/IAUC 8834。\nT0：原库 T0=2007-04-16T00:00:00Z（bot 日期级占位，extra_data.t0_basis=meta_trigger）；SN 无高能触发，按库内已审纯 SN 源惯例（SN2002ap/SN2003L/SN2003jd 等）T0 取发现历元：CBET 927 与 Young+2010（A&A 512,A70，DOI 10.1051/0004-6361/200913004）§1 与 Salas+2013（MNRAS 428,1207，DOI 10.1093/mnras/sts104）§1/表2脚注a 均记 「2007 April 16.15 UT」→T0=2007-04-16T03:36:00Z（MJD 54206.1500000，0.01 d 精度）；TNS Discovery Date=2007-04-16 00:00:00（日期级，https://www.wis-tns.org/object/2007bg，取数 2027-01-02）相容。旁证：Young+2010 表3 脚注 a「Relative to the date of discovery (CBET 927)」首行（16/04/07）Epoch=0.0；Salas+2013 表2 全 34 历元以 Apr 16.15 UT 为零点。原 bot 值 t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」实为 ROTSE-IIIb 发现日期 0 UT 占位——已改判，δ=T0_new−T0_old=+12960.0 s（0.15 d）。SN 无 >1 s 级真触发偏移，T0_offset 留空。\nT0 改动的行级时间轴：全表 159 行无 band 含 keV 的 X 射线行（X 射线限值不入 lc，宽带 erg/cm²/s 限值留 info.comment）；T0 改动后逐行断言 |mjd−(T0+time)| ≤ 1 s 全绿（159/159 通过，详见 PR 校验节）。GCN 9444 三行按 §3.8 式②保 mjd、平移 time（time 旧−新 = −12960.0 s = −δ）。本地 check_t0_timebase.py --pr 2829 在未 push 时为认领态平凡通过，以工作区逐行断言补证。\n定位：ra/dec 不改——TNS（CBAT/NED 精化位，2018-01-23 Ofer Yaron 注记 Coordinates corrected according to the CBAT/NED values）11:49:26.179 +51:49:21.79 = 177.35908 +51.82272；CBET 927 / IAUC 8834 / Young+2010 §1/表5 与 Salas+2013 §1 同记 11h49m26s.18 +51°49′21″.8 = 177.359083 +51.822722（与 TNS 值角距 0.011″）；Chandra ObsID 7643 指向 177.35917 +51.82272（角距 0.200″）。旧 IAU SN 列表位 11 49 26.18 +51 49 28.8 与 TNS 差 7.008″（Dec 系笔误，TNS 2018-01-23 已改正；Bianco+2014 表1 沿用旧 IAU 位——行注记不入坐标）。pos_error/pos_error_confidence 留空——CBET 927/IAUC 8834/Young+2010/Salas+2013/TNS 均未给出该定位的误差与置信水平（§3.9 不自行声称）。\n红移：Young+2010 §2.2/表5 由宿主星系窄发射线（Hα、Hβ、[O II] λ3727、[O III] λλ4959,5007）测得 z=0.0346（§2.1 笔误作 0.0347）；Salas+2013 §1、Modjaz+2014（AJ 147,99，DOI 10.1088/0004-6256/147/5/99）表2（宿主线速度 cz_helio=10370 km/s）与正文（z=0.0346）、Modjaz+2016 （DOI 10.3847/0004-637X/832/2/108）表1 同记 z=0.0346→redshift_type=spec-host。早期值备查：CBET 927「z about 0.034」、GCN 6618/9444 z=0.034、ATel 1142 z=0.034、Japelj+2018 表1 z=0.034、Prieto+2008 z=0.03。\n分类：Young+2010 §1/§3.2/§3.3 broad-lined Type Ic（光球速度 >~14000 km/s，GELATO 最佳匹配 SN 1998bw）；Salas+2013 标题 broad-lined Type Ic；Modjaz+2014（CfA 光谱，§4/表1）确认 Ic-bl 并注明 IAU/TNS 目录分类 SN Ic 系历史宽线未细分（原文：While SN 2007D, 2007bg, and 2007ce were announced as SNe Ic-bl, as confirmed by our spectra and by Young et al. (2010) for SN 2007bg, they are simply listed as SNe Ic on the IAU SN website and in the various catalogs）；Bianco+2014 表1 Ic-BL；Bietenholz+2021 表2 IcBL→sub_tag=SN-spec+Ic-BL（tags.json 受控词；TNS 的 SN Ic 已由上述光谱/多波段文献覆盖）。\nGRB 关联史（不成立，tag 保 sn、Trigger_Instrument=null）：Young+2010 §4.2 用 GRBlog 检索 7 颗高能卫星（Mars Observer、Wind-Konus、RHESSI、INTEGRAL、Swift、MESSENGER、Suzaku）UT 2007 Mar 27–Apr 11 共 5 暴均与 SN 2007bg 位置不相容；Soderberg & Immler （ATel 1142，SciX 摘要）Swift XRT 2007 Apr 22.4 UT（ObsID 00030920001，9.6 ks）未探测；Salas+2013 §3.2 无余辉特征，射电三阶段演化归因 CSM 密度变化而非 GRB 喷流；Prieto, Stanek & Beacom 2007（GCN 6618）off-axis GRB 候选与 GCN 9444 一年后强射电（3.1/124.7/315 d 后 3.6e27/1.4e28/4.4e28 erg/s/Hz）——被 Salas+2013 §3.2/§3.4 完整多频率射电替代解释（密度跳变 + 第二吸收 turn-on），§3.2 明言提供 strong evidence against an expanding GRB jet；Bietenholz+2014b（PASA 31, e002）明言「No VLBI observations of it were undertaken due to its relatively large distance of 152 Mpc」；仓内 19 个 external/ 目录快照 0 命中。\n宿主星系：Young+2010 §4.4/表5——anonymous 极暗蓝矮星系，位于背景星系 SDSS J114925.74+514920.2（z_phot≈0.3–0.4，GCN 6618）北 1.6″ 东 4.0″；SDSS DR7 gri PSF 测光经 Smith+2002 转换 B=23.5±0.6→M_B=−12.4 mag（§6 记 −12.44±0.78）；Gemini North GMOS +767 d 光谱（Young+2010 表6/表8）：Hβ=6.19±0.69、[O III] λ4959=8.45±0.71、λ5007=17.81±1.82、Hα=16.01±1.62、[N II]=0.91±0.13 （×10⁻¹⁷ erg/s/cm²）→12+log(O/H)_PP04=8.18±0.17；Hα/Hβ=2.59±0.39（Case B 一致→宿主消光极低）；E(B−V)_Gal=0.021（Schlegel+1998）。Japelj+2018（A&A 617,A105，DOI 10.1051/0004-6361/201833209）表2：宿主中心 11:49:26.24 +51:49:22.71（SN−宿主偏移 1.077″，SDSS-r r>22.4→M_r>−13.6 上限）；Legacy Survey DR10 tractor objid 1629 位 177.359407 +51.822863（与 Japelj 差 0.435″，与 SN 差 0.891″；g=23.02/r=22.49/z=22.41）。Prieto+2008（ApJ 673,999，DOI 10.1086/524654）§1/§3：M_B≈−12、金属丰度 ≈1/20 太阳（金属丰度—光度关系，Lee+2006 延伸）。\nX 射线（不入 lc，§3.3）：Salas+2013 表3——4 组合并历元 0.5–8.0 keV 3σ 流量上限（erg/s/cm²）：2007-Apr-22（Swift XRT ObsID 00030920001，9.4 ks）<2.0×10⁻¹⁴；2007-Apr-30（Chandra ACIS-S ObsID 7643，34.0 ks）<2.6×10⁻¹⁵；2008-Mar-05+Mar-17+Apr-23（Swift ObsID 00030920002/3/4 合并，9.9 ks）<4.4×10⁻¹⁴；2009-Jun-09+Jun-15+Jun-17（Swift ObsID 00030920005/6/7 合并，8.6 ks）<3.1×10⁻¹⁴。HEASARC swiftmastr/swiftuvlog/chanmaster TAP（取数 2027-01-02）实证 7 Swift 观测 MJD 54212.42–54999.25、XRT 总曝光 28095.9 s（28095.926 s = PC 28052.146 s + WT 43.780 s）+ Chandra 7643 曝光 34040 s（time=MJD 54220.444）。ATel 1142（SciX 摘要）0.2–10 keV Fx<4.6×10⁻¹⁴（同一 ObsID 00030920001，Salas+2013 以 0.5–8.0 keV + 不同谱模型重处理为 <2.0×10⁻¹⁴→以论文为准）。Swift UVOT 127 次曝光（swiftuvlog，MJD 54212.4–54999.3，U/B/V/UVW1/UVM2/UVW2）归档日志可达但无任何已发表 UVOT 测光/上限——不入库，检索留证于此。\n检索留证（2027-01-02）：① 仓内 gcn/archive 46,198 篇全文正则（2007bg|07bg，大小写不敏感）原始命中 8 篇：2 篇属本源（GCN 6618、GCN 9444，均通读；其中仅 GCN 9444 含本源测光，GCN 6618 仅含 SDSS 背景星系与宿主证认）+ 6 篇 LIGO/Virgo S250207bg（GCN 39201/39206/39242/39243/39605/39607）排除；② GCN 官方站（gcn.nasa.gov/circulars?query=2007bg，Remix HTML）totalItems=2（circulars 6618, 9444，eventId=SN 2007bg）；③ SciX API（api.scixplorer.org，Bearer token）元数据域 q=\"SN 2007bg\" OR \"SN2007bg\" OR \"2007bg\" 命中 17 篇；全文域 full:(\"SN 2007bg\" OR \"SN2007bg\" OR \"2007bg\") 命中 85 篇（其中 property:refereed 62 篇），full:(\"SN 2007bg\" OR \"SN2007bg\") property:refereed 命中 49 篇（逐条清点）；引用链 citations(GCN 6618 / GCN 9444 / CBET 927 / CBET 948 / IAUC 8834 / ATel 1142 / ATel 2065 / ATel 2066 / ATel 2133) 联合查询命中 16 篇——实际取用 Young+2010、Salas+2013、Bianco+2014、Prieto+2008、Modjaz+2014、Japelj+2018、Bietenholz+2021、Matsuoka+2024、Kusafuka+2026 共 9 篇（VoR 或 arXiv 全文已打开）；④ arXiv API all:\"2007bg\" 命中 4 篇（Matsuoka+2024、Salas+2013、Young+2010、Prieto+2008）；⑤ TNS 对象页 1 条（Light Curves: No Data / Spectra: No Data）；⑥ 仓内 external/ 19 目录快照（含 grbsn_webtool 62 事件、rssgrbag 304 行、swift_bat/fermi_gbm 等）SN2007bg / 07bg 0 命中——无 GRB-SN webtool 条目；⑦ HEASARC Xamin TAP swiftmastr（7 行）+ swiftuvlog（127 行）+ chanmaster（1 行）全通读；⑧ IOPscience Bianco+2014 表6 MRT（apjs496616t6_mrt.txt）实取 12 行 SN 2007bg 标准系统测光（表1 脚注 3/4 误注「no published light curve」——MRT 实存 12 行数据，行注记证）；⑨ ATel 2133（Kamble+2009，GMRT 610 MHz < 225 μJy）——SciX 仅收录 258 字符完整摘要（未截断，不含 1280 MHz 结果及观测细节）且原站不在白名单→未能打开全文，audit/unverified.tsv 登记 status=missing。结论：新增 156 行（Young+2010 48 + Bianco+2014 12 + Salas+2013 96），原 3 行 GCN 保留置 discard=y，lc 3→159 行。\nVoR 可达性：Young+2010（A&A）VoR PDF 被 DataDome 反爬 403；mcp web-reader 取 A&A full_html VoR 全文（标题/作者/摘要/§1–§6 全文逐段一致），arXiv:0910.2248v2 PDF 全文表3 逐值对账（列对齐+行数=4 行 ROTSE + 12 UT 行 BVRI 展开=48 行已断言）。Salas+2013（OUP MNRAS）VoR PDF 被 Cloudflare 反爬 403；arXiv:1208.3455v4 PDF 全文 表2 96 行逐值对账（34 历元×1.43/4.86/8.46/15/22.5/43.3 GHz 逐格核验），并以 VoR 级引用论文（Bietenholz+2021 表2、Matsuoka+2024 图1/图8、Kusafuka+2026 图2、Sfaradi+2025 §2）交叉验证射电测光为 Salas+2013 唯一源头。audit/unverified.tsv 登记两条（Young+2010 / Salas+2013，status=substituted）。Bianco+2014 IOPscience VoR PDF 与表6 MRT 均 HTTP 200 直取。\n原 extra_data 值（§3.10 留档）：t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」；现 t0_basis 改为 first_detection（T0=发现历元即首次探测时刻），t0_note 改写。",
+  "sub_tag": [
+    "SN-spec",
+    "Ic-BL"
+  ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "first_detection",
+    "t0_note": "t0 为发现时刻（2007 Apr 16.15 UT，CBET 927 / Young+2010 §1 / Salas+2013 §1/表2脚注a）；SN 无触发时刻。原值 t0_basis=meta_trigger、t0_note=「t0 为 meta trigger-time（真实触发时刻）」、原 T0=2007-04-16T00:00:00Z（bot 日期级占位）——已改判，见 info.comment",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-02"
+    }
   },
-  "articles": [],
-  "host_galaxy": null
+  "articles": [
+    {
+      "name": "Salas+2013",
+      "url": "https://doi.org/10.1093/mnras/sts104",
+      "title": "SN 2007bg: the complex circumstellar medium around one of the most radio-luminous broad-lined Type Ic supernovae",
+      "bibtex": "@ARTICLE{2013MNRAS.428.1207S,\n       author = {{Salas}, P. and {Bauer}, F.~E. and {Stockdale}, C. and {Prieto}, J.~L.},\n        title = \"{SN 2007bg: the complex circumstellar medium around one of the most radio-luminous broad-lined Type Ic supernovae}\",\n      journal = {\\mnras},\n         year = 2013,\n       volume = {428},\n       pages = {1207-1217},\n          doi = {10.1093/mnras/sts104},\n       eprint = {1208.3455}}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Young+2010",
+      "url": "https://doi.org/10.1051/0004-6361/200913004",
+      "title": "Two type Ic supernovae in low-metallicity, dwarf galaxies: diversity of explosions",
+      "bibtex": "@ARTICLE{2010A&A...512A..70Y,\n       author = {{Young}, D.~R. and {Smartt}, S.~J. and {Valenti}, S. and {Pastorello}, A. and {Benetti}, S. and {Benn}, C.~R. and {Bersier}, D. and {Botticella}, M.~T. and {Corradi}, R.~L.~M. and {Harutyunyan}, A.~H. and {Hrudkova}, M. and {Hunter}, I. and {Mattila}, S. and {de Mooij}, E.~J.~W. and {Navasardyan}, H. and {Snellen}, I.~A.~G. and {Tanvir}, N.~R. and {Zampieri}, L.},\n        title = \"{Two type Ic supernovae in low-metallicity, dwarf galaxies: diversity of explosions}\",\n      journal = {\\aap},\n         year = 2010,\n        month = apr,\n       volume = {512},\n          eid = {A70},\n        pages = {A70},\n          doi = {10.1051/0004-6361/200913004},\narchivePrefix = {arXiv},\n       eprint = {0910.2248},\n primaryClass = {astro-ph.SR},\n       adsurl = {https://scixplorer.org/abs/2010A&A...512A..70Y},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Bianco+2014",
+      "url": "https://doi.org/10.1088/0067-0049/213/2/19",
+      "title": "Multi-color Optical and Near-infrared Light Curves of 64 Stripped-envelope Core-Collapse Supernovae",
+      "bibtex": "@ARTICLE{2014ApJS..213...19B,\n       author = {{Bianco}, F.~B. and {Modjaz}, M. and {Hicken}, M. and {Friedman}, A. and {Kirshner}, R.~P. and {Bloom}, J.~S. and {Challis}, P. and {Marion}, G.~H. and {Wood-Vasey}, W.~M. and {Rest}, A.},\n        title = \"{Multi-color Optical and Near-infrared Light Curves of 64 Stripped-envelope Core-Collapse Supernovae}\",\n      journal = {\\apjs},\n         year = 2014,\n       volume = {213},\n       pages = {19},\n          doi = {10.1088/0067-0049/213/2/19},\n       eprint = {1405.1428}}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Prieto+2008",
+      "url": "https://doi.org/10.1086/524654",
+      "title": "Characterizing Supernova Progenitors via the Metallicities of their Host Galaxies, from Poor Dwarfs to Rich Spirals",
+      "bibtex": "@ARTICLE{2008ApJ...673..999P,\n       author = {{Prieto}, Jos{\\'e} L. and {Stanek}, Krzysztof Z. and {Beacom}, John F.},\n        title = \"{Characterizing Supernova Progenitors via the Metallicities of their Host Galaxies, from Poor Dwarfs to Rich Spirals}\",\n      journal = {\\apj},\n         year = 2008,\n       volume = {673},\n       pages = {999-1008},\n          doi = {10.1086/524654},\n       eprint = {0707.0690}}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Modjaz+2014",
+      "url": "https://doi.org/10.1088/0004-6256/147/5/99",
+      "title": "Optical Spectra of 73 Stripped-envelope Core-collapse Supernovae",
+      "bibtex": "@ARTICLE{2014AJ....147...99M,\n       author = {{Modjaz}, M. and {Blondin}, S. and {Kirshner}, R.~P. and {Matheson}, T. and {Berlind}, P. and {Bianco}, F.~B. and {Calkins}, M.~L. and {Challis}, P. and {Garnavich}, P. and {Hicken}, M. and {Jha}, S. and {Liu}, Y.~Q. and {Marion}, G.~H.},\n        title = \"{Optical Spectra of 73 Stripped-envelope Core-collapse Supernovae}\",\n      journal = {\\aj},\n         year = 2014,\n       volume = {147},\n       pages = {99},\n          doi = {10.1088/0004-6256/147/5/99},\n       eprint = {1405.1910}}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Japelj+2018",
+      "url": "https://doi.org/10.1051/0004-6361/201833209",
+      "title": "Host galaxies of SNe Ic-BL with and without long gamma-ray bursts",
+      "bibtex": "@ARTICLE{2018A&A...617A.105J,\n       author = {{Japelj}, J. and {Vergani}, S.~D. and {Salvaterra}, R. and {Renzo}, M. and {Zapartas}, E. and {de Mink}, S.~E. and {Kaper}, L. and {Zibetti}, S.},\n        title = \"{Host galaxies of SNe Ic-BL with and without long gamma-ray bursts}\",\n      journal = {\\aap},\n         year = 2018,\n       volume = {617},\n          eid = {A105},\n          doi = {10.1051/0004-6361/201833209},\n       eprint = {1806.10613}}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Bietenholz+2021",
+      "url": "https://doi.org/10.3847/1538-4357/abccd9",
+      "title": "The Radio Luminosity-risetime Function of Core-collapse Supernovae",
+      "bibtex": "@ARTICLE{2021ApJ...908...75B,\n       author = {{Bietenholz}, M.~F. and {Bartel}, N. and {Argo}, M. and {Dua}, R. and {Ryder}, S. and {Soderberg}, A.},\n        title = \"{The Radio Luminosity-risetime Function of Core-collapse Supernovae}\",\n      journal = {\\apj},\n         year = 2021,\n       volume = {908},\n       pages = {75},\n          doi = {10.3847/1538-4357/abccd9},\n       eprint = {2011.11737}}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Matsuoka+2024",
+      "url": "https://doi.org/10.3847/1538-4357/ad096c",
+      "title": "A New Insight into Electron Acceleration Properties from Theoretical Modeling of Double-peaked Radio Light Curves in Core-collapse Supernovae",
+      "bibtex": "@ARTICLE{2024ApJ...960...70M,\n       author = {{Matsuoka}, Tomoki and {Kimura}, Shigeo S. and {Maeda}, Keiichi and {Tanaka}, Masaomi},\n        title = \"{A New Insight into Electron Acceleration Properties from Theoretical Modeling of Double-peaked Radio Light Curves in Core-collapse Supernovae}\",\n      journal = {\\apj},\n         year = 2024,\n       volume = {960},\n       pages = {70},\n          doi = {10.3847/1538-4357/ad096c},\n       eprint = {2309.01209}}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Kusafuka+2026",
+      "url": "https://doi.org/10.3847/1538-4357/ae353b",
+      "title": "Unifying the Circumstellar Environment in Broad-lined Type Ic Radio Supernovae toward Off-axis Gamma-Ray Burst Exploration",
+      "bibtex": "@ARTICLE{2026ApJ...998..188K,\n       author = {{Kusafuka}, Yo and {Matsuoka}, Tomoki and {Sawada}, Ryo},\n        title = \"{Unifying the Circumstellar Environment in Broad-lined Type Ic Radio Supernovae toward Off-axis Gamma-Ray Burst Exploration}\",\n      journal = {\\apj},\n         year = 2026,\n       volume = {998},\n       pages = {188},\n          doi = {10.3847/1538-4357/ae353b},\n       eprint = {2503.13291}}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
+  "host_galaxy": {
+    "ra": 177.359333,
+    "dec": 51.822975,
+    "redshift": 0.0346,
+    "redshift_type": "spec",
+    "photometry": [
+      {
+        "band": "B",
+        "mag": 23.5,
+        "mag_err": 0.6,
+        "mag_sys": "Vega",
+        "source": "Young+2010 §4.4（SDSS DR7 gri PSF 测光经 Smith+2002 转换；M_B=-12.4±0.6，§6 记 -12.44±0.78）"
+      }
+    ],
+    "comment": "anonymous 极暗蓝矮星系，位于背景星系 SDSS J114925.74+514920.2（z_phot≈0.3–0.4，GCN 6618；SDSS DR16 g=21.80±0.07/r=21.11±0.06）北 1.6″ 东 4.0″（Young+2010 §4.4/GCN 6618）。宿主中心位 11:49:26.24 +51:49:22.71（Japelj+2018 表2，与 SN 偏移 1.077″）；Legacy Survey DR10 tractor objid 1629 位 177.359407 +51.822863（与 Japelj 差 0.435″，与 SN 差 0.891″；g=23.02/r=22.49/z=22.41）。Gemini North GMOS +767 d 光谱（Young+2010 表6/表8）：Hβ=6.19±0.69、[O III] λ4959=8.45±0.71、λ5007=17.81±1.82、Hα=16.01±1.62、[N II]=0.91±0.13（×10⁻¹⁷ erg/s/cm²）→ 12+log(O/H)_PP04=8.18±0.17；Hα/Hβ=2.59±0.39（Case B 2.86 一致→宿主消光极低）。Japelj+2018 表2 宿主 SDSS-r r>22.4（M_r> −13.6 上限）与 Young+2010 B=23.5±0.6 检测值一致（较浅 SDSS-r 图像上未探测到）。Bietenholz+2021 表2 宿主名 Anon J114926+5149。Prieto+2008 §1/§3：M_B≈−12、金属丰度 ≈1/20 太阳（金属丰度—光度关系，Lee+2006 延伸）。",
+    "source": "Young+2010（DOI 10.1051/0004-6361/200913004）§4.4/表5/表8；Japelj+2018（DOI 10.1051/0004-6361/201833209）表2/§2.2；Prieto+2008（DOI 10.1086/524654）§1/§3；Legacy Survey DR10 tractor（https://www.legacysurvey.org/viewer/，取数 2027-01-02）"
+  }
 }
