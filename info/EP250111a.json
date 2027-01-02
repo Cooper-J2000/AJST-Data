@@ -4,10 +4,10 @@
   "ra": 97.180375,
   "dec": 56.89854444,
   "T0": "2025-01-11T01:20:44Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "WXT",
+  "T0_ref": "GCN 38905: on-board trigger at 2025-01-11T01:20:44 UTC (trigger ID 01709130131)",
+  "T0_offset": -20.0,
+  "T0_offset_ref": "GCN 38905: 'The transient event started at 2025-01-11T01:20:24 (UTC)' (20 s before the trigger)",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": 0.76,
   "tag": [
     "fxt"
@@ -16,11 +16,32 @@
   "pos_ref": "GCN 38906",
   "redshift_type": "phot",
   "redshift_ref": "ls_dr10",
-  "comment": "2026-10-12 维护者裁定：测光红移类型统一写 phot（原 phot_z 已归并）",
+  "comment": "定位=GCN 38906 NOT/ALFOSC 光学对应体（RA 06:28:43.29 Dec +56:53:54.76 J2000, ~0.5 arcsec, §3.1 ①类, 原库值未改, 逐字换算核验一致）；pos_error_confidence 留空：GCN 38906 未标注置信水平。T0=GCN 38905 星上触发 2025-01-11T01:20:44 UTC（trigger ID 01709130131），整秒照录（无亚秒目录；external/ 无 EP 目录快照）；MASTER GCN 38911 独立互证：『48770 sec after trigger time at 2025-01-11 14:53:34 UT』恰=T0+48770 s。T0_offset=-20 s：GCN 38905 原文『The transient event started at 2025-01-11T01:20:24 (UTC)』即事件起点早触发 20 s，按 B89-90 裁定事件起点≠触发时刻，落 T0_offset（先例 EP260601a(-41)/EP260623a(-98)/EP260812a(-58)/EP251122a(-8)）。Trigger_Instrument 原『WXT』规范化为『Einstein Probe/WXT』（GCN 38905：WXT 0.5-4 keV 触发、FXT 约 4 min 后自主跟随；Wu+2025 Table A1 同列 Einstein Probe WXT）。tag=fxt（Fast X-ray Transient 分类）保持：83 s WXT 暴、无伽马触发；Wu+2025/Chopra+2026 均按 EP-FXT 样本收录；无光谱/多波段分类新证。redshift=0.76（phot, redshift_ref=ls_dr10）系 bot 原值、本次未能独立核实：DR10 官方文档声明 DR10 仅南天 footprint（Dec≤32.375°，legacysurvey.org/dr10/description/ 2027-01-01 取），本源 Dec=+56.90° 不在 DR10 重处理区（疑为 DR9-north z_phot 误标 ls_dr10）；IRSA TAP 无 ls_dr10 表、LS viewer 目录瓦片该位置为空、tractor 砖文件在 portal.nersc.gov（任务书允许域名之外）——列待决①，值暂保留。检索留证（2027-01-01）：①仓内 gcn/archive 全文正则 EP250111a|EP 250111a|GRB 250111A|GRB250111A → 7 篇（38905/38906/38910/38911/38913/38916/38940），GRB 双写法 0 命中；external/rssgrbag 0、external/grbsn_webtool 无该源。②GCN 站官方全库 archive.json.tar.gz（46513 篇，2027-01-01 下载）正则 250111a → 同上 7 篇，站内清点与仓内一致（downloads/gcn_site_snapshot_2027-01-01.txt）。③SciX 元数据域 EP250111a → 7 hits（全部 GCN，无研究论文）；全文域 full:\"250111a\" → 1 篇研究论文（Chopra+2026 arXiv:2607.16420，已开 PDF 对账：Table 1 列事件起点 01:20:24/时长 83 s/FXT 位 97.181,56.898/GCN 38905，红移列该源为 '–'，无测光表，仅样本/GW 关联检索用途）；full:\"EP 250111a\" 0、full:\"GRB 250111A\" 0、full:\"GRB250111A\" 0、full:\"GCN 38905\" → 6（均上述 GCN）。④样本文献逐一开文 grep 对账：Aryan+2025（ApJS 281,20, arXiv:2504.21096 全文）0 命中；Choza+2026（MNRAS 551,g1370, arXiv:2607.27439 全文）0 命中；Wu+2025（Galaxies 13,62, MDPI VoR PDF）Table 3 与 Table A1 列入本源：X 射线参数（Dur.=83 s、Γ=1.01(+0.54/-0.52)、F=1.39(+0.53/-0.40)e-9；FXT Γ=2.42、F=3.43e-12）与坐标 97.1809,56.8983 均转引 GCN 38905，无新测光；Table A1 光学仪器清单含 BOOTES-5/GTC 无对应 GCN（疑 ATel），ATel 域名不在任务书允许清单，已登记 unverified.tsv。⑤TNS API 403（2027-01-01 实测），search-limited 已登记。补录行数 0（文献无新测光）；lc 由 bot 6 行重构为 4 行（起点锚重复行删除/合并、KAIT 值与星等系统按原文改、时间轴统一取曝光中点，详见行 comment 与 PR 正文）。MASTER（GCN 38911）27 条误差盒指向限量不入库：27 个指向中心距 OT 696.2-855.9 arcsec（11.6-14.3 arcmin，逐对实算），非源位置测量，按 2026-12-20 维护者裁定（1f6f7da7+94e83ea0）宽视场/指向中心限量不入 lc。Swift/XRT GCN 38910 增强位 5.8 arcsec(90%)（距 NOT 位 5.62 arcsec）低于 NOT 光学位优先级，不采用；其 0.3-10 keV 积分流量非 10keV 单色 Fν，不入 lc（X 射线行本源 0 行、不新增）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
+  },
+  "articles": [
+    {
+      "name": "Chopra+2026",
+      "url": "https://arxiv.org/abs/2607.16420",
+      "title": "Detectability of Gravitational-wave counterparts of EP-FXTs observed during the O4b LIGO-Virgo-KAGRA Observing Run",
+      "bibtex": "@article{Chopra2026EPFXTgw,\n  author = {Chopra, Ansh and Ronchini, Samuele and Banerjee, Biswajit and Branchesi, Marica and Ascenzi, Stefano and Ravasio, Maria Edvige and Jonker, Peter and Levan, Andrew},\n  title = {Detectability of Gravitational-wave counterparts of EP-FXTs observed during the O4b LIGO-Virgo-KAGRA Observing Run},\n  journal = {arXiv e-prints},\n  year = {2026},\n  eid = {arXiv:2607.16420},\n  doi = {10.48550/arXiv.2607.16420}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Wu+2025",
+      "url": "https://doi.org/10.3390/galaxies13030062",
+      "title": "Early Optical Follow-Up Observations of Einstein Probe X-Ray Transients During the First Year",
+      "bibtex": "@article{Wu2025Galaxies,\n  author = {Wu, Siyu and P{\\'e}rez-Garc{\\'i}a, Ignacio and Castro-Tirado, Alberto J. and Hu, Youdong and Gritsevich, Maria and Caballero-Garc{\\'i}a, Mar{\\'i}a D. and S{\\'a}nchez-Ram{\\'i}rez, Rub{\\'e}n and Guziy, Sergiy and Fern{\\'a}ndez-Garc{\\'i}a, Emilio J. and Garc{\\'i}a Segura, Guillermo and P{\\'e}rez-del-Pulgar, Carlos and Xiong, Dingrong and Zhang, Bin-Bin},\n  title = {Early Optical Follow-Up Observations of Einstein Probe X-Ray Transients During the First Year},\n  journal = {Galaxies},\n  year = {2025},\n  volume = {13},\n  pages = {62},\n  doi = {10.3390/galaxies13030062}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
