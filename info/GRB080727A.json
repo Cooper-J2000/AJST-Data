@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB080727A",
-  "alias": [],
-  "ra": 208.416,
-  "dec": -18.572,
-  "T0": "2008-07-27T05:57:39Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 080727A",
+    "GRB 080727",
+    "BAT 318094",
+    "Swift 318094"
+  ],
+  "ra": 208.39092,
+  "dec": -18.5445,
+  "T0": "2008-07-27T05:57:39.363900Z",
+  "T0_ref": "external/swift_bat trigger_time=2008-07-27T05:57:39.363900Z（Swift/BAT trigger=318094，MET=238831062.336 s 含 UTCF 改正；external/swift_grb 快照及 gcn.gsfc.nasa.gov/notices_s/318094/BA/、swift.gsfc.nasa.gov 官方 BAT 页同值互证；GCN 8021 通告整秒 05:57:39 UT 一致；按 §3.2 亚秒差直接改进 T0，不写 T0_offset）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +17,45 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 1.9,
-  "pos_ref": "GCN 8025",
+  "pos_error": 1.8,
+  "pos_ref": "UKSSDC Swift-XRT enhanced position（trigger 00318094；Evans+2009, MNRAS 397, 1177；仓内 external/swift_xrt_live 2026-07-21 快照行 1413 与 https://www.swift.ac.uk/xrt_positions/00318094/ 2027-01-02 实测同值：RA=208.39092° [13h53m33.82s], Dec=-18.54450° [-18°32′40.2″], 90% 误差半径 1.8″）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)。审核 2027-01-02，Rusty-Harpoon@Zcode(A)，PR #2821。【身份与同日事件区分】Swift/BAT 触发 #318094（GCN 8021 原文 At 05:57:39 UT ... located GRB 080727 (trigger=318094)；GCN 8025/8028/8029/8039/8048 及各 Swift 目录均记 GRB 080727A）。同日另发两起独立事件：GRB 080727B（Swift/BAT trigger=318101，08:13:24 UT，RA=276.86° Dec=+1.17°，距本源 70.04°；Konus-Wind/AGILE-MCAL 亦触发）与 GRB 080727C（Swift/BAT trigger=318170，23:07:35 UT，Fermi/GBM bn080727964 23:07:46.217 UT，RA=32.638° Dec=+64.130°，距本源 134.32°），三者时间与天区均完全分离。【别名出处】GRB 080727A ← GCN 8025/8028/8029/8039/8048 原文用名及 external/swift_bat、swift_grb、swiftgrbba、uvot_grb、swift_xrt_live、Rossi+2012；GRB 080727 ← GCN 8021 原文用名及 external/mpe_greiner 目录名；BAT 318094 ← external/swift_bat name_alt；Swift 318094 ← external/swift_grb name_alt。【T0 核对与亚秒化】旧值 2008-07-27T05:57:39Z（整秒，GCN 8021）→ 改取触发仪器官方目录亚秒值 2008-07-27T05:57:39.363900Z（external/swift_bat trigger_time，MET=238831062.336 s 含 UTCF 改正；external/swift_grb 快照及 gcn.gsfc.nasa.gov/notices_s/318094/BA/、swift.gsfc.nasa.gov/results/batgrbcat/GRB080727A/web/GRB080727A.html 均同值互证；δ=+0.363900 s，亚秒差直接改进 T0、不写 T0_offset）；GCN 8021 载 XRT 起观测 05:59:28.5 UT（原文 109.2 s after BAT trigger）反算触发 ≈05:57:39.3 UT 互证；BAT T100=[-0.140, +5.188] s（external/swift_bat；GCN 8029 T-0.1 至 T+5.1 s），|T100_start|≤1 s 故 T0_offset 留空；external/uvot_grb TRIGTIME=238831059.0（较 BAT3 MET 少 3.336 s，系 Issue #67 已知闰秒/UTCF 偏移，不采信）；bot ETL 同日错锚排查通过。行级处置：全表（含 5 行 XRT 10keV BA 行）保 time 不动、mjd:=新T0+time 恰 7 位小数（其中绝对 UTC 锚定的 GCN 8048/8039 行保绝对中点 mjd 并按新 T0 平移 time）；X 射线 5 行仅动 mjd、其余列与 source 恒空不变。【定位沿革】旧值 ra=208.416, dec=-18.572, pos_error=1.9″, pos_ref=GCN 8025 系坐标与误差错配（该坐标实为 GCN 8029 BAT 地面精化位 2.4′ 90%，却挂了 GCN 8025 的 1.9″ 误差，距 XRT 终版增强位偏 130.871″）。本源无光学/NIR/射电余辉探测（GCN 8021/8027/8039/8048、Swift GRB 表、MPE Greiner、Rossi+2012 均确认），无 §3.1 优先级①坐标可用；按 §3.1 优先级②与 §4 晚于 GCN 优先原则，采用 UKSSDC Swift-XRT 终版增强定位：RA=208.39092°（13h53m33.82s）、Dec=-18.54450°（-18°32′40.2″）、90% 误差半径 1.8″（3 次 UVOT 圆重叠加权、1545 s、HEASOFT 6.35.2、2025-07-27 更新；仓内 external/swift_xrt_live 2026-07-21 快照行 1413 与 swift.ac.uk/xrt_positions/00318094/ 2027-01-02 实测完全一致；pos_error_confidence=90）。历史位置与角距备查（均相对终版 XRT 位实算）：GCN 8025 XRT 增强初版 208.39050/-18.54479（1.9″ 90%，距 1.773″）；external/swift_grb、swiftgrbba、Swift GRB 表与 Rossi+2012 表 1 所载中期 XRT 增强位 208.390875/-18.544583（13h53m33.81s -18°32′40.5″，1.6″ 90%，距 0.336″）；GCN 8021 XRT 初始增强位 208.39099/-18.54505（2.7″ 90%，距 1.994″）；GCN 8029 BAT 地面位 208.416/-18.572（2.4′ 90%，距 130.871″）；external/swift_bat BAT3 地面位 208.4233/-18.57707（2.44′ 90%，距 161.119″）；GCN 8021 BAT 星上位 208.389/-18.549（3′ 90%，距 17.475″）；external/mpe_greiner 位 208.3875/-18.55（3′，距 22.985″）。【分类与物理量】sub_tag=lgrb 依据：external/swift_bat 目录 t90=4.912±0.916 s（15–350 keV；快照 2026-07-21，覆盖 GRB 041217–250605A）、external/swift_grb t90=4.91 s（15–150 keV；快照 2026-07-21，覆盖 2004–2012）、GCN 8029 T90=4.9±1.0 s（15–350 keV）、Rossi+2012 §1.3〔R2 复核更正原写 §2.1〕按观测系 Swift/BAT T90>2 s 将全部 17 暴归类为长暴（并注 Hascoët+2011 §2.1 提示无红移时无法完全排除短暴族群可能）。其他物理量备查：t50=2.724±1.242 s（15–350 keV，external/swift_bat）、t50=2.67 s（15–150 keV，external/swift_grb）；fluence=1.339(+0.028/-0.027)×10^-7 erg/cm^2（15–150 keV，90% CL PL，external/swift_bat；GCN 8029 1.3±0.3×10^-7 erg/cm^2；external/swift_grb 1.34±0.276×10^-7 erg/cm^2）；photon_index=1.223(+0.345/-0.340)（90% CL，15–150 keV，external/swift_bat；GCN 8029 1.25±0.34）；peak_flux_1s=0.3±0.2 ph/cm^2/s（15–150 keV，T+1.20 s 起，90% CL，GCN 8029）；E(B-V)=0.07 mag（GCN 8021/8027、Rossi+2012 表 1）；XRT_NH_Gal=6.75×10^20 cm^-2（GCN 8021/8028）/ 8.79×10^20 cm^-2（UKSSDC live）；XRT_NH_intr=2.12×10^15 (+7.92×10^20/-2.12×10^15) cm^-2（external/swift_xrt_live）；XRT_Gamma=1.43(+0.20/-0.19)（首轨 GCN 8028）/ 1.36(+0.25/-0.21)（全段 UKSSDC live）；XRT_alpha=2.01(+0.18/-0.17)（首轨 GCN 8028）/ 2.45(+0.23/-0.22)（0 拐折全段 UKSSDC live）；XRT_flux=5.56×10^-12 erg/cm^2/s（0.3–10 keV 观测流量，首轨 GCN 8028）/ 1.42(+0.24/-0.27)×10^-12 erg/cm^2/s（全段 UKSSDC live）；beta_OX<0.85、beta_X=1.47(+0.26/-0.17)、Delta_min=-0.05（Rossi+2012 表 2，按 V09 判据处暗暴与非暗暴边界区，非 J04/V09 确定暗暴）。【红移与宿主】无实测红移（redshift=null）。Rossi+2012（A&A 545, A77，§3.3/§4.3/表 3/表 5/表 A.2 注〔R2 复核更正节号〕）深搜 2r0 内未发现任何宿主星系候选体（3σ 深限 R_AB>26.3、K_AB>23.0），将其列为 Lyman-dropout 高红移候选但不能排除 z≲5 暗弱宿主；XRT 误差圈中心以西 10″ 处有一 R_AB=23.4（4.5″×2.0″）侧向星系，Rossi+2012 判定过远无物理成协，不建 host_galaxy。【测光处置与宽场限量裁定】lc 共 14→16 行：5 行 XRT 10keV 仅随 T0 亚秒重算 7 位 mjd（source 恒空）；GCN 8027 UVOT 7 行修正 bot 把 T_start 误作 time，改为窗口中点与半窗宽、mag_system=Vega（Poole+2008 UVOT 飞行系统）、Gext_corr=n；GCN 8048 UKIRT K 1 行修正起点 06:24:51 UT 为名义中点 06:30:51 UT ± 360 s（T0 亚秒平移至 time=1991.6361 s，mjd=54674.2714236，保 band=K、mag_system 留空、Gext_corr=n，并注 Rossi+2012 表 2 引 t=2268 s）；GCN 8039 VLT/FORS1 R~26（900 s）修正起点 27.979 UT 为中点（time=63576.2361 ± 450.0 s，mjd=54674.9842083），因被 Rossi+2012 表 3/A.4 完整 2930 s ESO 存档（081.A-0856）E5-Stetson 归算 R_AB>26.3 取代而置 discard=y；新增 Rossi+2012 表 3/A.4 源位 3σ 深限 2 行（VLT/FORS1 Rc R_AB>26.3，2008-07-27，Exp 2930 s；VLT/ISAAC Ks K_AB>23.0，2010-02-10，Exp 1920 s；均锚定当日 12:00 UT ± 0.5 d、AB、observed 未银消）。未入库限量：GCN 8021 UVOT white finding chart（T+114 s 起 100 s）原文仅给 typical 3-sigma upper limit ~18.5 mag（典型深度上限，且被 GCN 8027 T_start=113 s white 合成上限 >21.8 取代），按 2026-12-20 裁定不入 lc（撤回口径 0 行，原库未导）。【检索留证（2027-01-02）】仓内 gcn/archive（46,198 篇 JSON，覆盖 GCN 0–46319 至 2026-11-18）正则 080727|318094 命中 30 篇，排除同日 B/C 22 篇（B 13 篇 + C 9 篇；R2 复核更正原写 24 篇）与无关 S240422ed 1 篇后本源专文 7 篇（GCN 8021/8025/8027/8028/8029/8039/8048 均通读，其中 3 篇含光学/UV/IR 上限：8027/8039/8048）；external/rssgrbag（lightcurve 140 行/normalized 304 行）0 命中；external/grbsn_webtool/SourceData 0 命中；external/swift_bat、swift_grb、swift_xrt_live、swiftgrbba、uvot_grb、mpe_greiner 快照（2026-07-21/22 获取；mpe 页面更新 2026-05-29）各命中 1 条，agile_mcal/fermi_gbm 仅含同日 B/C。外部检索：gcn.nasa.gov Remix JSON（query=080727A 5 篇、query=GRB080727A 1 篇、query=318094 2 篇、query=080727 2 篇，原始并集 8 篇（排除同日 080727C 专文 GCN 8047 后本源专文恰 7 篇，与仓内一致；R2 复核补记））；UKSSDC 官网（xrt_positions/xrt_live_cat/xrt_curves/xrt_spectra/burst_analyser）、Swift BAT 官方页及 BA 通告页、HEASARC swiftuvlog（98 条：97 条 POINTING + 1 条 SETTLING；R2 复核补口径）均实取核对；MAST HLSP uvotgrb noc-db.fits（MD5 484c9d35b83165eccd8240c32592e065）实测 GRB080727A 0 行；SciX（api.scixplorer.org/v1 天文合集）检索：full:\"080727A\" collection:astronomy 9 篇、full:\"08072724\" OR full:\"080727.24\" OR full:\"080727A\" 9 篇、citations(GCN 8021..8048) 1 篇（Rossi+2012），去重后有效天文学论文 4 篇：Rossi+2012（A&A 545 A77，VoR aanda.org DataDome 403，以 arXiv:1202.1434v4 PDF+LaTeX 源全表替代核对并实读会议文 Rossi+2012 PoS(GRB 2012)143 VoR PDF 互证）、Hascoët+2011（A&A 534 A104，VoR 403，arXiv:1109.4514 PDF 通读）、Huja+2009（A&A 504 67，VoR 403，arXiv:0905.4821v1 PDF 通读），无其他测光论文；arXiv API all:\"080727A\" 0 命中；TNS format=tsv 实测（正对照 SN 2011fe 正常返回）按名称与 30″ 锥检索均 0 命中；CDS/VizieR 端点返回 HTTP 404 Page unavailable（通道级 search-limited）与 A&A 三篇 VoR 替代核对均已登记 audit/unverified.tsv。结论：补录 2 行（Rossi+2012 FORS1/ISAAC 深限），总 14→16 行。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-02"
+    }
+  },
+  "articles": [
+    {
+      "name": "Rossi+2012",
+      "url": "https://doi.org/10.1051/0004-6361/201117201",
+      "title": "A deep search for the host galaxies of gamma-ray bursts with no detected optical afterglow",
+      "bibtex": "@ARTICLE{2012A&A...545A..77R,\n       author = {{Rossi}, A. and {Klose}, S. and {Ferrero}, P. and {Greiner}, J. and {Arnold}, L.~A. and {Gonsalves}, E. and {Hartmann}, D.~H. and {Updike}, A.~C. and {Kann}, D.~A. and {Kr{\\\"u}hler}, T. and {Palazzi}, E. and {Savaglio}, S. and {Schulze}, S. and {Afonso}, P.~M.~J. and {Amati}, L. and {Castro-Tirado}, A.~J. and {Clemens}, C. and {Filgas}, R. and {Gorosabel}, J. and {Hunt}, L.~K. and {K{\\\"u}pc{\\\"u} Yolda{\\c{s}}}, A. and {Masetti}, N. and {Nardini}, M. and {Nicuesa Guelbenzu}, A. and {Olivares}, F.~E. and {Pian}, E. and {Rau}, A. and {Schady}, P. and {Schmidl}, S. and {Yolda{\\c{s}}}, A. and {de Ugarte Postigo}, A.},\n        title = \"{A deep search for the host galaxies of gamma-ray bursts with no detected optical afterglow}\",\n      journal = {\\aap},\n         year = 2012,\n        month = sep,\n       volume = {545},\n          eid = {A77},\n        pages = {A77},\n          doi = {10.1051/0004-6361/201117201},\narchivePrefix = {arXiv},\n       eprint = {1202.1434},\n primaryClass = {astro-ph.CO}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Hascoët+2011",
+      "url": "https://doi.org/10.1051/0004-6361/201117404",
+      "title": "Was the \"naked burst\" GRB 050421 really naked?",
+      "bibtex": "@ARTICLE{2011A&A...534A.104H,\n       author = {{Hasco{\\\"e}t}, R. and {Uhm}, Z.~L. and {Mochkovitch}, R. and {Daigne}, F.},\n        title = \"{Was the 'naked burst' GRB 050421 really naked?}\",\n      journal = {\\aap},\n         year = 2011,\n        month = oct,\n       volume = {534},\n          eid = {A104},\n        pages = {A104},\n          doi = {10.1051/0004-6361/201117404},\narchivePrefix = {arXiv},\n       eprint = {1109.4514},\n primaryClass = {astro-ph.HE}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Huja+2009",
+      "url": "https://doi.org/10.1051/0004-6361/200809802",
+      "title": "A comparison of the gamma-ray bursts detected by BATSE and Swift",
+      "bibtex": "@ARTICLE{2009A&A...504...67H,\n       author = {{Huja}, D. and {M{\\'e}sz{\\'a}ros}, A. and {{\\v{R}}{\\'i}pa}, J.},\n        title = \"{A comparison of the gamma-ray bursts detected by BATSE and Swift}\",\n      journal = {\\aap},\n         year = 2009,\n        month = jun,\n       volume = {504},\n        pages = {67-72},\n          doi = {10.1051/0004-6361/200809802},\narchivePrefix = {arXiv},\n       eprint = {0905.4821},\n primaryClass = {astro-ph.HE}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
