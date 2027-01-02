@@ -1,28 +1,35 @@
 {
   "transient_id": "EP260116a",
   "alias": [],
-  "ra": 113.80892,
-  "dec": 6.33731,
-  "T0": "2026-01-16T00:00:00Z",
-  "T0_ref": null,
+  "ra": 113.7617,
+  "dec": 6.3244,
+  "T0": "2026-01-16T00:08:51Z",
+  "T0_ref": "GCN 43424（EP 团队触发通告）：「The transient triggered EP-WXT (ID: 01709251336) at 2026-01-16T00:08:51 (UTC).」整秒照录（external/ 无 EP 目录快照、通告无亚秒，按 2026-12-06 d8da5ea6 裁定的例外分支「目录快照无该触发」保留通告整秒值）；GCN 43427（MASTER）「59243 sec after trigger time at 2026-01-16 16:36:14 UT」反算 16:36:14−59243 s＝00:08:51 逐秒互证",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "SVOM/C-GFT",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "fxt"
+  ],
+  "pos_error": 20,
+  "pos_ref": "GCN 43424（EP-FXT 精化位）：「an uncatalogued X-ray source was detected at R.A. = 113.7617 deg, DEC = 6.3244 deg (J2000) with an uncertainty of 20 arcsec in radius (90% C.L. statistical and systematic)」＝20 arcsec，置信 90",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "审核链（Rusty-Harpoon@Zcode(A) 2027-01-02）：[身份] EP-WXT 于 2026-01-16T00:08:51 UTC 触发（ID 01709251336）的 X 射线暂源 EP260116a（GCN 43424，原文 The transient triggered EP-WXT）；EP-FXT +24 min 自动跟随在 WXT 误差圆内探测到未编目 X 射线源（本源精化位）；LT 通告称 the fast X-ray transient EP260116a（GCN 43432）。[T0] bot 原 T0=2026-01-16T00:00:00Z 恰为当日午夜，系 gcn_llm_extract meta_trigger 失真锚（原 extra_data t0_basis=meta_trigger、t0_note「t0 为 meta trigger-time（真实触发时刻）」与事实不符，原值留此备查），非任何仪器触发时刻——2026-01-16 全天各触发目录快照 0 条触发（fermi_gbm normalized.jsonl 4,345 行实测覆盖至 2026-07-18T21:48、当日无记录；swift_bat 实止 2025-06-05 不覆盖当日；konus_wind/fermi_lat 触发表分别止于 2018-11-10/2022-05-27，亦不含；rule-11 时标家族机制排查通过）。标准 T0 改为 EP-WXT 触发时刻 2026-01-16T00:08:51Z（GCN 43424 原文整秒照录，不自行补亚秒）。逐秒互证：GCN 43427（MASTER）「was pointed to the EP260116a errorbox … 59243 sec after trigger time at 2026-01-16 16:36:14 UT」→ 16:36:14−59,243 s＝00:08:51 逐秒吻合；舍入相容：GCN 43430「The observations began on 2026-01-16 at 19:01:13 UT, i.e., ~18.87 hours after the EP trigger」反算 18.873 h；GCN 43432「starting at 2026-01-16 21:52:40 UT, approximately 21.7 hours post trigger」反算 21.730 h；GCN 43436「from 29.9 to 31.3 hours after the trigger」对 06:05:01/07:29:06 UTC 反算 29.936/31.338 h；GCN 43480「from 99.7 to 104.3 hours」对 2026-01-20 03:54/08:25 UTC 反算 99.753/104.380 h；GCN 43491「from 123.6 to 127.5 hours」对 2026-01-21 03:47/07:39 UTC 反算 123.636/127.586 h——全部括注在截断/舍入精度内逐位相容。δ=T0_new−T0_old=+531 s。本源无精化分析通告（gcn.nasa.gov 事件页 /circulars/events/ep260116a 2027-01-02 HTTP 200 实取恰 9 篇：43424/43425/43427/43430/43432/43436/43459/43480/43491，无 the event started at 类句），不属「精化通告拆 T0_offset」场景；GCN 43424 的 FXT 起始 2026-01-16 00:32:38 UTC 系自动跟随观测起点（原文 with a 24-minute delay, starting at），非事件起点，不写 T0_offset。[Trigger_Instrument] 原值 SVOM/C-GFT 不获 9 篇通告支持（全库正文/主题 grep SVOM、C-GFT 于本源 9 篇 0 命中），系 bot 误挂后续望远镜（Issue #84 族同款）；通告实证 WXT 触发，规范化为 Einstein Probe/WXT（库内 212 EP 源主流形态）；FXT 仅为 +24 min 自动跟随，不改记 FXT。[定位] bot ra/dec=113.80892/6.33731 系 GCN 43459 已撤回光学源坐标（RA 07:35:14.14/Dec +06:20:14.3 反算=113.808917/6.337306，逐位一致）被误作本源定位；该光学源被报告方自行撤回——GCN 43491 原文「while this source is within the WXT error regions, it is not within the FXT error region (Wang et al., GCN Circ. 43424). We do not consider it to be associated with EP 260116a.」。坐标改取 GCN 43424 FXT 精化位 113.7617/6.3244（§3.1 第 2 类 X 射线增强位：角秒级 FXT 位优先于 3′ WXT 地面位；本源无已发表光学对应体——唯一候选已被报告方撤回，不属第 1 类），pos_error=20、pos_error_confidence=90（原文明示 90% C.L. statistical and systematic）、pos_ref=GCN 43424；WXT 地面位 113.768/6.329（3 arcmin radius, 90% C.L.）留此备查。实算：撤回光学源距 FXT 位 175.2″=2.92′（ΔRA=168.9″、ΔDec=46.5″ 逐对实算），在 3′ WXT 圆内、远在 20″ FXT 区外，与 43491 撤回句自洽；FXT 位距 WXT 位 28.0″。[tag] tag=fxt（tags.json fxt=Fast X-ray Transient）：GCN 43432 原文称 the fast X-ray transient EP260116a；物理自洽——WXT 触发爆发在 FXT +24 min 跟随时已结束（GCN 43424 by which time the outburst had already ended）。sub_tag 留空（无伽马成协触发——fermi_gbm 快照 2026-01-16 全日 0 条；无 T90、无谱/多波段分类证据）。[测光撤回（2026-12-20 维护者裁定，1f6f7da7+94e83ea0）] bot 原 7 行全部撤回，lc/EP260116a.csv 整文件删除（7→0 行，其中 0 行 X 射线 keV 行），撤回行原值逐字节留档 PR 正文：行 2（DFOT R>23.0 3σ 上限，GCN 43430）原文 No uncatalogued source is detected in our stacked image within the EP/WXT error box——误差盒上限非源位置测光；行 3-4（LT/IO:O r>22.5/i>21.9 3σ 上限，GCN 43432）原文 We do not detect any new objects within the EP/WXT error region——误差区域上限同口径；行 5-6（COLIBRÍ/DDRAGO r>23.52/z>22.44 3σ 上限，GCN 43436）原文 we do not detect any new optical source at the EP/WXT error region——同口径；行 7-8（COLIBRÍ r=23.09±0.06/z=23.10±0.13 AB，GCN 43491）系上述已撤回光学源（43459 报告的 RA 07:35:14.14 源）的星等测量，该 GCN 同文宣布不与 EP 260116a 成协——bot 把他源测量并入本源，确证导入错误，行删除。bot 7 行 time 中 5 行锚在曝光/窗口起点（43430 起点 19:01:13；43432 起点 21:52:40；43491 窗口起点 2026-01-21 03:47）、43436 两行锚在观测窗口中点（time=110820 s→2026-01-17 06:47:00 UTC＝窗口 06:05:01–07:29:06 精确中点 06:47:03.5 取整到分；R2 复核修正 2027-01-02），mjd 均为 T0_old+time 派生值（非源给绝对时刻），随行撤回一并留档备查。未入库的同口径限量（按 2026-12-20 裁定留证、不入 unverified.tsv）：GCN 43425 Xinglong 2.16m clear 5σ N~20.8（原文 within the 3 arcmin EP/WXT error circle，3×300 s mid-time 2026-01-16T15:26:52）；GCN 43427 MASTER-Tunka 误差盒 18 行指向 C 波段 18.3–19.6 mag 上限（含 2 行 Coadd）。本源无任何对应体探测，零测光条目，T0/定位/alias 照常审核。[X 射线能段流量照录不入库] GCN 43424 WXT 0.5–4 keV 未吸收流量 7.16e-11 erg/s/cm2、FXT 0.5–10 keV 未吸收流量 9.52e-14 erg/s/cm2 均为能段积分能量流量，lc band 两条车道仅收单色 Fnu 串与频率串（EP260628a 同口径），不入 lc、不入 unverified.tsv。[别名/双写法检索（2027-01-02，检索式与命中数可复算）] 仓内 gcn/archive 46,198 篇（GCN 1–46319）：正则 (?i)EP[\\s\\-]?260116a 命中 9 篇（43424/43425/43427/43430/43432/43436/43459/43480/43491）；宽搜 260116|01709251336 亦恰 9 篇（0 篇数字巧合）；(?i)GRB[\\s\\-]?260116 0 篇；坐标串 113.7617/113.768/6.3244 各仅命中 43424。SciX（api.scixplorer.org/v1，Bearer token 200）：q=EP260116a numFound=8、q=\"EP 260116a\" 3、q=260116a 3、q=\"GRB 260116A\" 0、q=GRB260116A 0、q=full:\"EP260116a\" 8、q=abs:\"EP260116a\" 8、q=\"01709251336\" 1——并集恰为 9 篇 GCN 通告自身（2026GCN.43424....1W 等），研究文章 0 条；citations(9 篇 bibcode) 各 0 条（引用链检索）。arXiv API all:\"EP260116a\" totalResults=0。无 GRB 伙伴事件、无对应体证认名，四证同一性无从建立，alias 保持 []（GCN 43430 主题行 EP260116A 大写 A 系同一事件录入差异，不另立别名）。[测光检索留证（rule 6 四要素，2027-01-02）] ①入口与篇数：仓内 gcn/archive 46,198 篇整库（上述 9 篇逐篇实读）；gcn.nasa.gov 事件页恰 9 篇＝仓内 9 篇；external/rssgrbag/lightcurve.jsonl grep 260116 0 命中；external/grbsn_webtool/SourceData 无本源条目（唯一命中系 GRB180728A-SN2018fip 光谱流量数字巧合）；全部 external/*/normalized.jsonl grep 260116 0 命中（external/ 无 EP 目录快照）；SciX 8 组检索式并集 9 条（全为 GCN 通告）；arXiv 0 条。②结论：本源截至 2027-01-02 为 GCN-only 源，无研究文献、无可用测光（无可用对应体测光或上限，唯一光学候选已撤回）。③补录行数：0（bot 7 行全部撤回，见[测光撤回]段）。④TNS：匿名通道 403（name 与坐标检索均 HTTP 403 实录，audit/unverified.tsv 已登记通道级 search-limited 行，source_id=*），不据此断言无 TNS 名；无对应体结论由 SciX 0 研究文章、GCN 全库 9 篇无对应体报告（除已撤回者）、引用链 0 条三路佐证。[宿主] 无对应体、无宿主证认，host_galaxy=null。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "GCN 43424",
+    "t0_note": "T0 经 Rusty-Harpoon@Zcode(A) 2027-01-02 审核改为 EP-WXT 触发时刻 2026-01-16T00:08:51Z（GCN 43424 原文整秒照录；GCN 43427 MASTER 59243 s 反算逐秒互证、43430/43432/43436/43480/43491 五篇括注舍入相容）；原 bot 值 2026-01-16T00:00:00Z 系 gcn_llm_extract meta_trigger 失真锚（恰为当日午夜，非任何仪器触发时刻，δ=T0_new−T0_old=+531 s）（原 t0_note=「t0 为 meta trigger-time（真实触发时刻）」、t0_basis=meta_trigger 已按 §3.10 改写，原值见 info comment）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-02"
+    }
   },
   "articles": [],
   "host_galaxy": null
