@@ -3,8 +3,8 @@
   "alias": [],
   "ra": 85.575,
   "dec": 0.352,
-  "T0": "2025-01-02T22:39:43Z",
-  "T0_ref": null,
+  "T0": "2025-01-01T05:52:21Z",
+  "T0_ref": "GCN 38778 (Einstein Probe team): EP250101a was detected by EP-WXT at 2025-01-01T05:52:21 (UTC)",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Einstein Probe/WXT",
@@ -12,20 +12,44 @@
   "tag": [
     "fxt"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 192,
+  "pos_ref": "GCN 38778: WXT position RA=85.575, DEC=0.352 deg (J2000), uncertainty of about 3.2 arcmin (radius, 90% C.L. statistical and systematic)",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "【T0 改锚】旧值 2025-01-02T22:39:43Z＝Liverpool Telescope IO:O 6×200 s 观测序列起点（GCN 38801 原文 starting at 2025-01-02 22:39:43 UT），bot 误锚（后续望远镜观测起点当触发，Issue #84 族，EP 源高发）；审核改锚 EP 触发通告 2025-01-01T05:52:21Z（GCN 38778，EP 团队 Liang et al.：EP250101a was detected by EP-WXT at 2025-01-01T05:52:21 (UTC)）；δ=T0_new−T0_old=−146842 s；GCN 通告只给整秒、external/ 无 EP 仪器目录快照（B89-94 裁定 EP 源数据通道＝EP 团队 GCN 通告原文）→ 整秒照录不补亚秒；T0 MJD=60676.2446875。互证：Chopra+2026（arXiv:2607.16420）样本表 EP250101a 行同值 05:52:21（duration 2500 s、RA 85.575、Dec 0.352、GCN 38778）；GCN 38801 原文 approximately 1.7 days after the trigger 与实算观测起点距新 T0 146842 s=1.6996 d 自洽；GCN 38785 原文 median time 2025-01-03T01:08:55 i.e. 43 hr after the EP trigger 与实算 +155794 s=43.276 h 自洽。【定位】ra/dec=85.575/0.352 为 EP-WXT 地面位（GCN 38778 原文），不变；补 pos_error=192 arcsec（原文 uncertainty of about 3.2 arcmin (radius, 90% C.L. statistical and systematic)，3.2′×60=192″）、pos_error_confidence=90；无 EP/FXT 精化位通告、两次光学深场均为上限无对应体（GCN 38785/38801）→ WXT 位仍为最佳定位（§3.1 无①②类依据可采）。【同名异源否证·GRB 250101A 四证】①角距实算：EP-WXT 位距 GRB 250101A 光学对应体（GMG，02:28:16.5 +19:11:39.4，GCN 38753）184025.7″（51.12°）、距 Swift/BAT 位（37.061,+19.154，GCN 38752）184011.6″、距 Swift/XRT 位（37.06963,+19.19521）184023.7″，远超 WXT 192″ 误差圈；②时差实算：BAT 触发 2025-01-01T13:22:50（GCN 38752，trigger=1278305）−EP 触发=+27029 s（7.508 h）；③台址/仪器几何：两事件定位圈互不相交、无光行时间矛盾可言——非同一天区事件；④引用链：GRB 250101A 通告链（GCN 38747–39604 共 50 篇含 250101 字样）无一提及 EP250101a，EP 通告 3 篇亦不引 GRB 250101A。四证全缺→不建 GRB alias。另 LIGO/Virgo/KAGRA S250101k（GCN 38747，2025-01-01T01:12:05.047 UTC，BBH 88%）早于 EP 触发 4.67 h、定位圈无关，非本源 GW 成协候选。alias 维持空。【tag/sub_tag】tag=fxt 维持（GCN 38801 标题原文 the fast X-ray transient EP250101a）；sub_tag 留空：无光学对应体、无光谱、无宿主、无成协证认，本质（恒星耀发/并合/偏离轴 GRB 等）文献均未定论，不挂 GRB/SN 类标签。【X 射线量不入 lc】GCN 38778 给 0.5–4 keV 积分通量（Fpeak≈1.7e-10、平均吸收通量 1.5e-10 量级、导出非吸收 4.4(+2.3/−1.7)e-11 erg/s/cm²、Γ=1.5(+1.6/−1.1)、NH 固定银河值 3.3e21 cm⁻²、flare 持续约 2500 s）——能段积分通量非 §3.1 单色 Fν 车道且本源 lc 无 keV 行、X 射线行不新增；WXT 误差圈内无已知亮 X 射线源（GCN 38778 原文）。【lc 逐行】原 1 行（LT）＝bot 误锚行：time=0.0、mjd=旧 T0 原值60677.944247685184（12 位小数，bot 由旧 T0+time 自算）；改写为窗口中点锚（time=147442 s、time_err=600 s＝名义窗口 6×200 s=1200 s 半宽；4/6 帧因 autoguider 弃用、堆叠 2×200 s，真实曝光中点不可恢复，§3.8 coadd 口径）、mjd=T0+time 恰 7 位 60677.9511921；Gext_corr=n 维持（GCN 38801 原文 The photometry was not corrected for extinction）；band=i（SDSS i′，filters.json 既有键）；mag_system 留空（原文未声明；以 Pan-STARRS 二级标准定标→AB 系可推定，推定依据记此）。新增 1 行（Xinglong 0.8-m，GCN 38785）：11×400 s clear 堆叠 5σ 上限 clear~20.1（Pan-STARRS 定标），median 2025-01-03T01:08:55＝+155794 s、time_err=2200 s＝总窗口 4400 s 半宽（原文给中位时刻＝窗口中点）；clear＝无滤光片口径→band=G（§3.3，库内 EP lc 95 行同口径先例）；Gext_corr=n（全文无银消改正声明）。两行均为单指向堆叠、以本源误差圈内搜寻为口径的点源深度上限，有明确时间锚（绝对 UTC+相对触发时长），非 2026-12-20 裁定四类限量（宽视场多指向扫描/指向中心/区域平均/典型深度），入库。行数 1→2（X 射线 keV 行 0 行未动）。【检索留证 2027-01-01】①仓内 gcn/archive 46,198 篇（至 GCN 46319）逐文件全文扫描：「EP250101a」命中 3 篇（38778 触发通告/38785 Xinglong/38801 LT，逐篇通读）；宽式「250101a」命中 5 篇（另 38777 NUTTelA、38798 LT r′ 为 GRB 250101a 链路）；「250101」命中 50 篇（GRB 250101A/S250101k 链路，均非本源）；「85.575」命中 1 篇（38778）。②external/rssgrbag（lightcurve.jsonl 等全量）0 命中；external/grbsn_webtool/SourceData 0 命中。③GCN 官方站 gcn.nasa.gov 搜索页/API 为 SPA 路由、本机返回路由 HTML 无数据（curl 实录），以仓内 archive＋SciX 元数据双通道互证：SciX 元数据 q=EP250101a numFound=3（2025GCN.38778....1L/2025GCN.38785....1Y/2025GCN.38801....1B，与 archive 一一对应——本事件通告总数即 3 篇）。④SciX 全文域（api.scixplorer.org/v1，Bearer token 实测有效）：body:EP250101a 1 命中（2026arXiv260716420C）；body:\"EP 250101a\" 1 命中（2025ApJS..281...20A）；引用链 body:\"GCN 38778\"/\"GCNC 38778\" 0 命中（cites: 域 SciX 不存在，报 SyntaxError 实录）；abs:EP250101a 3 命中（同 GCN）。⑤arXiv API（export.arxiv.org）all:EP250101a totalResults=0（提及仅存在于全文）。⑥研究文献逐篇开文 grep 对账（pdftotext/LaTeX 源全文检索「250101」）：Aryan+2025（ApJS 281,20）＝arXiv LaTeX 源（2504.21096）1 处＋arXiv PDF 1 处＋IOP VoR PDF（37 页）1 处——均仅为 Appendix D 首测上限 credit（EP 250101a: A. Bochenek & D. A. Perley (2025)=GCN 38801），表 A1（arXiv）/B1（VoR）无本源数据行（VoR Table B1 对照行 EP 240919a 有行、证明表体已渲染，非右栏漏收）；Wu+2025（Galaxies 13,62，MDPI VoR PDF）2 处＝样本表坐标行（85.575/0.352 同值）＋附录 A1 望远镜日志行（Xinglong, Liverpool；X 射线/伽马列、射电列均 –），均 GCN 编译无新测光；Chopra+2026（arXiv 2607.16420）2 处＝样本表（T0 05:52:21/dur 2500 s/坐标同值/GCN 38778，佐证）＋GWTC-5 时序重叠分析表（EP250101a 100% background、无显著成协）；Choza+2026（arXiv 2607.27439 射电）、Meduri+2026（arXiv 2610.30722 中微子）、Ravasio+2026（arXiv 2610.28734 γ 对应体）、Liang+2026（arXiv 2602.06321 = ApJ 999,239 档案光学对应体检索）、van Hoof+2026（arXiv 2606.27048 宿主星系）、Gao+2025（arXiv:2410.21687，The Soft X-ray Aspect of Gamma-ray Bursts in the Einstein Probe Era，ApJ 正刊接收）grep「250101」0 命中；Zhang, Y.-Q.+2025（ApJL 987,L38＝arXiv:2506.05920，DOI 10.3847/2041-8213/ade0aa，EP/WXT 伽马对应体多样本检索）grep「250101」0 命中〔R2 2027-01-01 实检 arXiv v1 全文〕；Du+2025（ApJ 989,19）与 Wu, C.+2026（RAA SVOM/C-GFT）经 SciX body:\"250101a\" 全文域检出、均为 GRB 250101A 链路、0 提及本源。⑦TNS：www.wis-tns.org 搜索页可 GET（http=200）但结果需 POST+reCAPTCHA，API get/search 无凭据返回 401→通道受限，audit/unverified.tsv 登记 search-limited（本源无光学探测发表、预期无 TNS 条目，不据该表断言「无条目」）。结论：已发表测光＝2 条上限，全部入库（bot 1 行改写＋新增 1 行）；研究文献无新测光。【登记 articles】Aryan+2025（样本论文，credit 佐证 GCN 38801 为最早光学上限出处）、Wu+2025（样本论文，坐标/后随望远镜清单与库内一致）、Chopra+2026（样本论文，T0/坐标/duration 佐证）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Aryan+2025",
+      "url": "https://doi.org/10.3847/1538-4365/adfc69",
+      "title": "Search for the Optical Counterpart of Einstein Probe-discovered Fast X-Ray Transients from the Lulin Observatory",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Wu+2025",
+      "url": "https://doi.org/10.3390/galaxies13030062",
+      "title": "Early Optical Follow-Up Observations of Einstein Probe X-Ray Transients During the First Year",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Chopra+2026",
+      "url": "https://arxiv.org/abs/2607.16420",
+      "title": "Detectability of Gravitational-wave counterparts of EP-FXTs observed during the O4b LIGO-Virgo-KAGRA Observing Run",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
