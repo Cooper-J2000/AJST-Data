@@ -1,33 +1,58 @@
 {
   "transient_id": "GRB250322A",
-  "alias": [],
-  "ra": 106.76025,
-  "dec": 7.19285,
-  "T0": "2025-03-22T16:06:12Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 250322A",
+    "GRB250322A",
+    "BAT 1297832",
+    "GRB 250322AS"
+  ],
+  "ra": 106.76048,
+  "dec": 7.19313,
+  "T0": "2025-03-22T16:06:12.837500Z",
+  "T0_ref": "GCN 39835（Swift/BAT trigger=1297832 触发通告整秒 16:06:12 UT）；亚秒照录触发仪器官方目录 external/swift_bat（normalized.jsonl L14 / summary_general.txt L37，Trig_time_met=764352408.128 s，trigger_time=2025-03-22T16:06:12.837500Z，含 UTCF 改正；与 GSFC batgrbcat 终版页 https://swift.gsfc.nasa.gov/results/batgrbcat/GRB250322A/web/GRB250322A.html 一致）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift/XRT",
-  "redshift": 0.42,
+  "Trigger_Instrument": "Swift/BAT",
+  "redshift": 0.4215,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.9,
-  "pos_ref": "GCN 39835",
-  "redshift_type": null,
-  "redshift_ref": "gcn_llm:circulars_meta; GCN 39873",
-  "comment": null,
+  "pos_error": 2.5,
+  "pos_ref": "external/swift_xrt_live（swift_xrt_live_cat_full.txt L78，RA=106.76048 Dec=+7.19313 Err90=2.5″）；UKSSDC Swift-XRT enhanced position 终版页（https://www.swift.ac.uk/xrt_positions/01297832/，Last updated 2025-07-25 13:18:03 UT，07h07m02.52s +07d11'35.3\"，90% 半径 2.5″，1 overlap 467 s）；GCN 39841 同坐标（初报 2.6″，90%）；external/swiftgrbba（106.7605/+7.19314，2.5″）互证",
+  "redshift_type": "spec-host",
+  "redshift_ref": "GCN 39859（VLT-UT3/X-shooter 候选宿主星系发射线 Hα/Hβ/[NII]/[OII]/[SII] 共同红移 z=0.4215±0.0005，偶然重合概率 <2%）；GCN 39852（Gemini-N/GMOS-N 初步值 z=0.42 一致）；external/mpe_greiner（z=0.4215，z_flag=h）与 external/swiftgrbba（other_redshift=0.4215）互证",
+  "comment": "【身份与四证核验】Swift/BAT rate trigger 短暴（trigger #1297832；GCN 39835/39867），并获 AstroSat CZTI（GCN 39849，20–200 keV，峰值 16:06:12.85 UTC，相对 BAT 目录 T0 差 +0.0125 s，T90=0.18+0.04/-0.03 s）与 Konus-Wind（GCN 39873，触发 T0=57974.215 s UT=16:06:14.215，相对 BAT 差 +1.3775 s，光变始于 T0_KW-0.102 s 差 +1.2755 s，持续 ~0.18 s，直接引用 GCN 39835/39867/39849）独立探测。同日异源排除：① GRB 250322B（GCN 39848/39857/39872/39994/39999；external/mpe_greiner RA=319.6667° Dec=-24.9667°，IPN 20:07:15 UT 晚 +14462.16 s=4.02 h，距本源 XRT 终位 143.8980°）；② SVOM/sb25032302（GCN 39850，2025-03-23T04:08:21Z 晚 +43328.16 s=12.04 h，RA=194.8370° Dec=+28.0383°，距本源 84.9370°）；③ external/fermi_gbm（止 2026-07-18）于 2025-03-22 无触发（2025-03-21T21:47:36Z 后下一条为 2025-03-26T13:15:15Z），亦无 EP250322* 通告。别名证据：GRB 250322A ← GCN 39835 等 18 篇通告原文用名及 external/swift_bat、swiftgrbba、swift_xrt_live、mpe_greiner 目录名；GRB250322A ← GCN 39847 标题与正文原文用名及 external/swift_bat summary_general.txt 用名；BAT 1297832 ← external/swift_bat name_alt（GCN 39835 trigger=1297832、GCN 39867 trigger #1297832）；GRB 250322AS ← external/mpe_greiner name_alt（grbgen.html L3000 250322AS）。【触发与时间基准】原库 Trigger_Instrument=Swift/XRT 误挂后随仪器，改回触发仪器 Swift/BAT（GCN 39835/39867、external/swift_bat）。原 T0=2025-03-22T16:06:12Z（整秒，GCN 39835），按 2026-12-06 亚秒强制规则改锚触发仪器官方目录 external/swift_bat trigger_time=2025-03-22T16:06:12.837500Z（MET 764352408.128 s，δ=+0.837500 s；GSFC batgrbcat 终版页一致）；external/swiftgrbba 记整秒 16:06:12Z；AstroSat CZTI 峰值 16:06:12.85 UTC（+0.0125 s）；Konus-Wind 触发 16:06:14.215 UT（+1.3775 s，爆发始于 16:06:14.113 UT 差 +1.2755 s）。BAT T100_start=0.000 s（T100=0.672 s，1s_peak_start=-0.162 s，external/swift_bat summary_burst_durations.txt），无 |T0_offset|>1 s 提前偏移，故 T0_offset=null。lc 原 12 行中 0 行 X 射线 keV 行，全表已统一按新 T0 对齐。【定位演变】全波段未探测到光学/NIR/射电余辉，按 §3.1 ②类升级至 UKSSDC Swift-XRT 最终增强位 RA=106.76048° Dec=+7.19313°（07h07m02.52s +07d11'35.3\" J2000），Err90=2.5″（90% 置信度；GCN 39841 同坐标初报 2.6″；external/swift_xrt_live L78 与 UKSSDC 在线终版 2025-07-25 及 external/swiftgrbba 106.7605/+7.19314±2.5″ 互证）。旧值备查：原库坐标 RA=106.76025° Dec=+7.19285°、err=1.9″（90%，GCN 39835 prompt XRT enhanced），与终位角距 1.300″（0.0217′）。其余定位备查：BAT 星上位 106.734°/+7.199°（3′，90%，GCN 39835；external/mpe_greiner 106.733333°/+7.2° 差 4.316″）；BAT 地面精化位 106.775°/+7.197°（1.5′，90%，GCN 39867；external/swift_bat 106.7755°/+7.196604° 差 2.285″，距 XRT 终位 53.699″；BAT 星上与地面位相距 146.614″）。【高能瞬时辐射与分类】sub_tag=sgrb 依据：external/swift_bat（15–350 keV）T90=0.624±0.049 s（GCN 39867：0.62±0.05 s 含系统误差；T50=0.360±0.048 s；external/swiftgrbba 15–150 keV T90=0.62 s）、AstroSat CZTI（20–200 keV，GCN 39849）T90=0.18(+0.04,-0.03) s、Konus-Wind（GCN 39873）总持续 ~0.18 s 且位于短硬（Type I）GRB 的 Eiso–Ep,z 与 Liso–Ep,z 区域（明显偏离长暴 Amati 关系），external/mpe_greiner 标 short_grb=true。瞬时物理量：Swift/BAT（15–150 keV，GCN 39867）PL 指数=0.65±0.19、fluence=(1.5±0.2)×10^-7 erg/cm^2、1 s 峰值光子流量=(1.4±0.2) ph/cm^2/s（90% CL）；external/swift_bat（15–350 keV）fluence=(4.72+1.10/-0.92)×10^-7 erg/cm^2；AstroSat CZTI（20–200 keV，GCN 39849）10 ms 峰值计数率 1322(+851,-197) counts/s、总计数 113(+37,-25) counts；Konus-Wind（20 keV–10 MeV，GCN 39873，68% CL）fluence=1.02(-0.13,+0.14)×10^-6 erg/cm^2、16 ms 峰值流量=1.05(-0.24,+0.25)×10^-5 erg/cm^2/s、CPL α=0.22(-0.39,+0.52)、Ep=472(-64,+85) keV、E_iso=4.9(-0.6,+0.7)×10^50 erg、L_iso=7.1(-1.6,+1.7)×10^51 erg/s、Ep,i,z=670(-91,+121) keV（取 z=0.42）。Swift/XRT（GCN 39855 / UKSSDC）：PC 谱光子指数 Γ=2.09(+0.49,-0.26)（UKSSDC 终版 2.08+0.44/-0.26）、衰减指数 α=2.28(+0.18,-0.17)（external/swift_xrt_live 快照 α1=2.3+0.18/-0.17，在线终版页显示 2.31，0 breaks）、NH_tot=(2.7±2.3)×10^21 cm^-2（与银河系前景 NH_gal=2.7×10^21 cm^-2 一致；external/swift_xrt_live 表内原值 Ave_NH_PC=1.72×10^-3〔+0.43,-1.72×10^-3〕，按 README 单位 10^22 cm^-2 换算为 1.72+0.43/-1.72×10^19 cm^-2，与 UKSSDC xrt_live_cat/01297832/ 一致；Ave_Gamma_PC=2.1+0.44/-0.26、Flux_11=3.99×10^-17、Flux_24=6.58×10^-18 erg/cm^2/s；GCN 39855 推算 24 h 观测/非吸收流量 7.9×10^-18 / 1.2×10^-17 erg/cm^2/s）。【红移与候选宿主星系】无余辉探测，红移来自 XRT 误差圈内候选/可能宿主星系发射线：VLT-UT3/X-shooter 测得 z=0.4215±0.0005（Hα/Hβ/[NII]/[OII]/[SII]，偶然重合概率 P_cc<2%，GCN 39859），确认并精化 Gemini-N/GMOS-N 初步值 z=0.42（Hα/[NII]/[OIII]5007/Hβ/Hγ，GCN 39852）；因尚无正式文献确证为确定宿主，host_galaxy 置 null。候选宿主星系备查：坐标 RA=07:07:02.60 Dec=+07:11:33.8（106.760833°, +7.192722° J2000，距 XRT 终位 1.936″、距 prompt XRT 位 2.134″，GCN 39842）；Pan-STARRS1 偶然重合概率 ~2%（GCN 39863，NOT 第一历元测得 r=22.04±0.12 AB）；VLT-UT4/HAWKI 测得 J=18.9±0.2 Vega（GCN 39844）；VLT-UT1/FORS2 R 波段无显著光变（GCN 39845）；Gemini-S/GMOS 测得 r=21.7±0.1 AB、i=21.1±0.1 AB（较 PS1 亮 0.3–0.6 mag，作者明确称不足以宣称余辉，GCN 39846）；VLA 10 GHz 未探测到宿主（GCN 40036）。【测光审核与检索留证（2027-01-02）】仓内快照（全 19 个 external/ 目录逐一核查）：命中 4 目录——swift_bat（止 2025-06-05，1668 行，命中 L14）、swiftgrbba（止 2026-02-08，2036 行，命中 L1912）、swift_xrt_live（1727 行，最新 GRB 260127A，命中 L78）、mpe_greiner（止 2026-05-27，2948 行，命中 L241；同日 L240 为异源 GRB 250322B）；其余 15 目录 0 命中：fermi_gbm（止 2026-07-18，4345 行）、agile_mcal（止 2020-11-04，503 行）、batse（止 2000-05-26，2702 行）、fermi_lat（止 2022-05-27，231 行）、grbsn_webtool（SourceData 62 源子目录 + README 共 63 项，0 命中）、guidorzi2025（止 2024-02-18，216 行）、heasarc_grbcat（止 2005-03-09，5831 行）、konus_wind（止 2018-11-10，317 行）、liang2023（止 2022-05-27，153 行）、minaev2020（止 2019，320 行）、rssgrbag（normalized 304 行止 2011-04-28 / lightcurve 140 行止 2010-09-06，0 命中）、saxgrbmgrb（止 2002-04-26，1082 行）、swift_grb（止 2012-12-29，872 行）、uvot_grb（止 2010-12-25，626 行）、wang2022（221 行，0 命中）。仓内 gcn/archive（46,198 篇，止 GCN 46319 / 2026-11-18）检索 250322|1297832|SB250322|bn250322|EP250322 命中 24 篇（19 篇 GRB 250322A + 5 篇异源 GRB 250322B），其中 12 篇含光学/NIR/射电/UVOT 上限报告（地面光学/NIR/射电 10 篇〔含宽视场 MASTER 1 篇〕+ Swift/UVOT 2 篇）。在线检索（2027-01-02）：① GCN 官网（gcn.nasa.gov/circulars，已覆盖至最新 GCN 46651；Remix JSON 端点返回 HTTP 403，改取官方 SSR 页）：query=250322A 命中 18 篇、query=GRB250322A 命中 2 篇（39838/39847），并集恰 19 篇（与本地 archive 完全一致，GCN 39847 远端 JSON 逐字比对一致，46319 之后无新增）；query=1297832 命中 2 篇；query=01297832 命中 1 篇；② SciX API（元数据+全文+引用链）：full:\"250322A\" OR title:\"250322A\" OR abs:\"250322A\" 命中 19 篇（18 篇 GCN + 1 篇 arXiv:2607.18698 Li+2026）；full:\"GRB 250322A\" OR full:\"GRB250322A\" 命中 19 篇（19 篇 GCN，含 GCN 39847，不含 Li+2026）；并集 full:\"250322A\" OR full:\"GRB 250322A\" OR full:\"GRB250322A\" 命中 20 篇；引用链 full:\"GCN 39852\" OR full:\"GCN 39859\" OR full:\"GCN 39846\" OR full:\"GCN 39873\" 命中 5 篇（4 篇 GCN + 1 篇 arXiv:2612.11665 Burns2026）；full:\"1297832\" AND full:\"GRB\" 命中 3 篇 GCN；full:\"250322\" AND (full:\"SVOM\" OR full:\"EP250322\" OR full:\"Einstein Probe\") 命中 0 篇；③ arXiv API：all:250322A 等 4 式 0 命中；两篇 SciX 命中预印本（Li+2026 arXiv:2607.18698v1 表 1 收录本源 XRT 平台拟合参数；Burns2026 arXiv:2612.11665v1 §III.3 引用 GCN 39873）均已下载 HTML+PDF 核验，Crossref 0 命中（尚无正式 VoR），均无新光学/NIR/射电测光表；④ Swift UKSSDC（xrt_positions/xrt_products/xrt_spectra/xrt_curves/burst_analyser 01297832）与 GSFC batgrbcat（GRB250322A）均 HTTP 200 核验（BA tar.gz 确认 T0=MET 764352408.128 且 UVOT 自动产品 404 无额外行）；⑤ TNS：无 API key（POST api/get/search 返回 HTTP 403；匿名 format=tsv 连对照源 SN2024ggi 亦返回空表头，HTML 含 reCAPTCHA），已按契约登记 audit/unverified.tsv（source_id=*, pr=2833, status=search-limited）；⑥ SIMBAD/VizieR：2027-01-02 实测 simbad.cds.unistra.fr、simbad.u-strasbg.fr、vizier.cds.unistra.fr 返回 CDS 404 维护页（Page unavailable — CDS），tapvizier 超时，cdsarc.cds.unistra.fr HTTP 200，故不计作 0 命中。测光变更结论：原 lc 12 行（0 行 X 射线 keV 行）→ 终版 21 行（活跃 20 行 + 弃用溯源 1 行）：删 3 行确证 bot 误导入宿主星系星等行（原 L3 GCN 39863 宿主 r=22.04±0.12 且错锚 14258 s；原 L7/L9 GCN 39846 宿主 i=21.1±0.1、r=21.7±0.1）；原 L2 GCN 39835 uvot-white 76 s >18.0 置 discard=y（被 GCN 39861 取代）；其余 8 行重算时间锚/补 time_err/统一 7 位 mjd 与 Gext_corr=n；新增 12 行（GCN 39861 Swift/UVOT 9 行 + GCN 39901 TNOT r 1 行 + GCN 39844 VLT-UT4/HAWKI J 1 行 + GCN 39845 VLT-UT1/FORS2 R 1 行）；另按 2026-12-20 裁定（rule 7b）撤回宽视场误差盒限量不入 lc：GCN 39838 MASTER-SAAO 42 条表行（35 条单帧 + 7 条 Coadd）＋正文 18.5 mag 极限（指向 BAT 星上误差盒中心 07h06m56s+07d11'56s，距 XRT 终位 99.15″，发报早于 GCN 39841 XRT 精化位且为 2°×2° 视场全局极限，非源位置测光，不入 lc）。",
   "sub_tag": [
     "sgrb"
   ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-02"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Li+2026",
+      "url": "https://arxiv.org/abs/2607.18698",
+      "title": "Universal scaling between magnetar field and initial spin period for short gamma ray bursts",
+      "bibtex": "@ARTICLE{2026arXiv260718698L,\n  author = {{Li}, Qin-Mei and {Sun}, Qi-Bin and {Qian}, Sheng-Bang and {Zhu}, Li-Yin and {Li}, Fu-Xing and {Zhu}, Si-Yuan and {Lian}, Ming and {Li}, Jing},\n  title = {{Universal scaling between magnetar field and initial spin period for short gamma ray bursts}},\n  journal = {arXiv e-prints},\n  year = 2026,\n  month = jul,\n  eid = {arXiv:2607.18698},\n  pages = {arXiv:2607.18698},\n  doi = {10.48550/arXiv.2607.18698},\n  eprint = {2607.18698},\n  archivePrefix = {arXiv},\n  primaryClass = {astro-ph.HE}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Burns2026",
+      "url": "https://arxiv.org/abs/2612.11665",
+      "title": "Intrinsic Rates of Gamma-Ray Bursts",
+      "bibtex": "@ARTICLE{2026arXiv261211665B,\n  author = {{Burns}, Eric},\n  title = {{Intrinsic Rates of Gamma-Ray Bursts}},\n  journal = {arXiv e-prints},\n  year = 2026,\n  month = dec,\n  eid = {arXiv:2612.11665},\n  pages = {arXiv:2612.11665},\n  doi = {10.48550/arXiv.2612.11665},\n  eprint = {2612.11665},\n  archivePrefix = {arXiv},\n  primaryClass = {astro-ph.HE}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
