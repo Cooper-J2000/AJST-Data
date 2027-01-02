@@ -3,24 +3,30 @@
   "alias": [],
   "ra": 8.217416667,
   "dec": -50.46105556,
-  "T0": "2025-09-08T23:49:53Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "WXT",
+  "T0": "2025-09-08T23:50:54Z",
+  "T0_ref": "GCN 41754（EP 团队触发通告）原文「The transient triggered EP-WXT (ID: 01709240659) at 2025-09-08T23:50:54 (UTC)」；通告只给整秒、external/ 无 EP 目录快照，按①级通告原值照录整秒；互证（逐对实算）：GCN 41756 MASTER「pointed to the EP250908c errorbox 385 sec after trigger time at 2025-09-08 23:57:19 UT」→23:57:19−385 s=23:50:54 恰合；GCN 41761 SVOM/VT「began observing the field at 2025-09-09T00:29:02 UTC, 0.636 hours after the trigger」→00:29:02−2288 s=23:50:54 恰合（0.6356 h；对事件起点 23:49:53 为 0.6525 h 不符）；GCN 41816「mid time 2025 Sep 9.134 UT, or 3.37 hr after the EP trigger」→3.3677 h→3.37 舍入自洽（对 23:49:53 为 3.3846 h 不符）",
+  "T0_offset": -61,
+  "T0_offset_ref": "GCN 41763（EP 团队精化分析）原文「Refined analysis of the WXT data shows that the event started at T0=2025-09-08 23:49:53 (UTC) and lasted for about 62 s before the interruption of the autonomous follow-up」——事件起点（WXT 光变起点），i.e. 61 s before the GCN 41754 trigger（23:50:54−23:49:53 实算恰 61 s）；非对触发时刻的更正而是另一物理量，标准 T0 保触发通告值（EP 源 T0 锚裁定，先例 EP260601a(-41)/EP260623a(-98)/EP260812a(-58)/EP251122a(-8)；bot 旧 T0=2025-09-08T23:49:53Z 即该起点整秒直译，按裁定移回触发时刻）",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": 2.87,
   "tag": [
     "fxt"
   ],
   "pos_error": 0.5,
-  "pos_ref": "GCN 41760",
-  "redshift_type": "value",
+  "pos_ref": "GCN 41760（Malesani et al.）VLT/FORS2 光学对应体天测位 RA=00:32:52.18, Dec=-50:27:39.8 (J2000)（＝ra/dec 逐位换算一致；原文未声明定位误差，pos_error=0.5″ 沿库内亚角秒 WCS 光学位惯例——先例 EP250416a GCN 40160、EP250508a GCN 40402——置信水平原文未声明→留空）",
+  "redshift_type": "spec",
   "redshift_ref": "GCN 41816",
-  "comment": null,
+  "comment": "2027-01-01 审核（Rusty-Harpoon@Zcode(A)，PR #2773，batch99）。\n\n【T0 改锚（§3.2/EP 源 T0 锚裁定）】原 bot T0=2025-09-08T23:49:53Z 系 GCN 41763 精化通告「the event started at T0=2025-09-08 23:49:53 (UTC)」的事件起点整秒直译——该句是事件起点（早于星上触发的另一物理量）、非触发时刻更正；按 B89-90 裁定改锚 GCN 41754 WXT 触发时刻 2025-09-08T23:50:54Z（原文「The transient triggered EP-WXT (ID: 01709240659) at 2025-09-08T23:50:54 (UTC)」；通告只给整秒、external/ 无 EP 目录快照→不自行补亚秒），事件起点落 T0_offset=-61 s（offset_ref 引 GCN 41763 精化句）。互证（逐对实算）：GCN 41756 MASTER 385 sec after trigger→23:57:19−385 s=23:50:54 恰合；GCN 41761 SVOM/VT 0.636 h after trigger→00:29:02−2288 s=23:50:54 恰合（0.6356 h；对 23:49:53 为 0.6525 h 不符）；GCN 41816 3.37 hr after the EP trigger→3.3677 h 舍入自洽（对 23:49:53 为 3.3846 h 不符）。lc 全表 8 行同步改锚：触发历元行（SVOM/VT mid 0.987 h、VLT i mid 2.76 h）time 不变、mjd 重算；绝对锚行（GCN 41816 Sep 9.134、GCN 41773 07:24 UT）保绝对时刻、time 平移 −61 s；全表 |mjd−(T0+time)|≤0.004 s 逐行实算断言通过（build_lc.py 内置）；本源无 band 含 keV 行（0 行），check_t0_timebase 未触发 X 射线分支。\n\n【定位（§3.1）】ra/dec=8.217416667/-50.46105556＝GCN 41760 VLT/FORS2 光学对应体 RA=00:32:52.18, Dec=-50:27:39.8 (J2000) 逐位换算一致（bot 原值未改）；亚角秒光学位属 §3.1① 类（pos_error<1″）。GCN 41760 未声明定位误差→pos_error=0.5″ 沿库内亚角秒 WCS 光学位惯例（先例 EP250416a GCN 40160、EP250508a GCN 40402）、pos_error_confidence 留空（未声明）。并列备查（角距逐对实算）：EP/FXT 初报位 8.2170/-50.4633（20″ 90% C.L.，GCN 41754，距光学位 8.14″）、EP/FXT 精化位 8.2167/-50.4612（10″ 90% C.L.，GCN 41763，距光学位 1.72″）、EP/WXT 通告位 8.226/-50.447（3′=180″ 90% C.L.，GCN 41754，距光学位 54.29″）——光学位均落入各误差圆。MASTER 指向中心（GCN 41756，00:32:33.78/-50:34:25）距光学位实算 441.6″，其 C 波段上限表（24 行 Tmid-T0=426–1618 s、18.8–19.4 mag）为误差盒/视场中心限量，按 2026-12-20 维护者裁定（1f6f7da7+94e83ea0）不入 lc、不入 unverified.tsv，在此留证撤回口径与行数。\n\n【红移（§3.9）】z=2.87（GCN 41816：VLT/FORS2 光谱 grism 300V 无滤序片 3×600 s、3800-8600 Å；Lyα 截止 ~4790 Å→z~2.9，C II 1334/Si IV 1393,1402/Si II 1526/C IV 1548,1550 吸收线共同 z=2.87；低 S/N 原文自注 tentative）→redshift_type 由 value 改 spec（余辉吸收线光谱红移）；GCN 41816 另注 Legacy Survey 延展天体为候选宿主（r=23.1、M(UV)=-22.4 AB@z=2.87、无发射线红移）→候选宿主不建 host_galaxy（§3.5）。\n\n【身份/alias】EP-WXT 触发 ID 01709240659（GCN 41754 原文）。同名异源排查：EP250908a（触发 01709240652、15:43:42 UT）已被 GCN 41757 官方否证（not a real source）、触发号/时刻均与本源不同（时差实算 8.12 h）；EP250908b（01709240653、18:26:19 UT、FXT 位 297.4784/-57.4938）为同日他源——对本源光学位角距实算 40.25°（144903″）、时差 5.41 h，均不建 alias。多仪器触发排查（external 快照实测 2027-01-02）：fermi_gbm/swift_bat/swift_grb/konus_wind/fermi_lat/batse 中 2025-09-08 无与 23:50:54±100 s 重合的触发（fermi_gbm 最近同日条目 2025-09-09T02:33:28.883Z RA=78.84 Dec=+39.52，距本源 2.7 h、角距 ~110°，为他源）——无 GRB 成协证据、不建 GRB alias（EP/GRB 双写法检索见下、0 命中）。Trigger_Instrument 由裸「WXT」规范化为 Einstein Probe/WXT（通告实证 WXT 触发；库内 212 EP 源主流形态 120 源同型）。\n\n【检索留证（rule 6/20 全通道；2027-01-01/02 实测）】① 仓内 gcn/archive 46,198 篇全量正则扫描（式：EP250908、250908c、250908C、GRB 250908，大小写不敏感，python 直读不经过 ugrep）→命中 13 文件：本源 7 篇（41754/41756/41760/41761/41763/41773/41816）全部逐行核对；另 6 篇为同日他源 a/b（41751/41752/41757/41758/41759/41766）。② external/rssgrbag/lightcurve.jsonl：式 EP250908c/GRB250908/250908 → 0 命中。③ external/grbsn_webtool/SourceData：无 EP250908* 条目 → 0。④ GCN 官方站 gcn.nasa.gov circulars 检索「EP250908c」→ 7 results（与①一致、无 >46319 新通告）；「\"GRB 250908C\"」精确短语 → 0 results。⑤ SciX（api.scixplorer.org）：元数据「EP250908c」→ 7 篇全为上述 GCN；全文 body:「EP250908c」「EP250908」「EP 250908」「01709240659」→ 各 0 篇（对照组 body:「EP250416a」→ 5 篇，全文索引功能正常）；元数据「GRB 250908C」「EP 250908」「250908c」→ 各 0。⑥ arXiv API（export.arxiv.org）search_query=all:\"EP250908c\" OR \"EP250908C\" OR \"GRB 250908C\" → 0 entries。⑦ 引用链 citations(2025GCN.41754....1Z)/citations(2025GCN.41816....1M)/citations(2025GCN.41773....1R) → 各 0 篇。⑧ TNS：API www.wis-tns.org/api/get/search 无 api_key 实测 401（通道级登记 audit/unverified.tsv source_id=* pr=2773）；网页匿名 GET /search?name=EP250908c 返回「No results found」但 GET 参数是否被检索引擎采纳不可验证（Angular 动态渲染）——不作「无 AT 名」结论依据，alias 保持空。结论：截至 2027-01-02 无已发表研究文献（元数据+全文+引用链三路 0 命中、双写法 0 命中），全部测光来自 7 篇 GCN 通告；lc 已含全部有明确时间锚点的测光（SVOM/VT 2 测量＋VLT/FORS2 i/V 2 测量＋GROND r/i 2 测量＝6 活跃行＋2 bot 副本留证行），无新增行。\n\n【lc 行级处置（逐行回通告原文核对）】8 行全部核对：SVOM/VT 两行＝GCN 41761 原表恰有的 2 行测量（mid 0.987 h=3553.2 s 触发历元不变、time_err=375/400 s=半曝光、AB 照录、原文「Our photometry was not corrected for Galactic extinction」→Gext_corr=n）；bot 副本行 2 行（time=3612.0 s 无原文依据、与 mid-time 行同测量同值、telescope 合写 SVOM/VT）→discard=y 留证（先例 EP250304a 同款处置）；VLT i 行＝GCN 41760（mid-time 2.76 h 触发历元不变、time_err=75 s=半曝光、i=20.4±0.1 AB SkyMapper 定标）；VLT V 行＝GCN 41816 acquisition image（保原文日分数锚 Sep 9.134=03:12:57.600→time 12185→12123.6、bot 旧 mjd 锚 03:12:58.0 系旧历元+整秒截断；acquisition 曝光未给→time_err 空；mag_system 空——原文只写 calibrated using archival zeropoints 未声明 AB/Vega；telescope/instrument 拆分）；GROND r/i 两行＝GCN 41773（保原文绝对 07:24 UT、time 平移 −61 s、time_err 由 bot 伪值 0.0 清空——曝光未给；band r/i＝库内 GROND g'r'i'z'→g/r/i/z 惯例 2000+ 行同型）。全部修改行派生消光列清空（引擎缓存由后端重算）、source=Rusty-Harpoon@Zcode(A)；全表 Gext_corr=n 逐行留证（SVOM 行原文明示未改正；GCN 41760/41773/41816 全文检索确认无银消改正声明——三通告均只写 SkyMapper 定标/archival zeropoints）。reference 原值 GCN41760/GCN41761/GCN41773/GCN41816 无空格形态与库内 GCN 引用惯例一致，未改。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
