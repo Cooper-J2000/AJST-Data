@@ -1,26 +1,34 @@
 {
   "transient_id": "EP251130a",
-  "alias": [],
+  "alias": [
+    "SWIFT J064404.8+272302"
+  ],
   "ra": 101.0205,
   "dec": 27.384,
-  "T0": "2025-11-30T11:04:00Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "WXT",
+  "T0": "2025-11-30T11:07:49Z",
+  "T0_ref": "GCN 42903（EP 初始通告触发句原文：The transient triggered EP-WXT (ID: 01709249022) at 2025-11-30T11:07:49 (UTC)）",
+  "T0_offset": -229,
+  "T0_offset_ref": "GCN 42915（EP refined analysis）事件起点句原文：the event started at T0=2025-11-30T11:04:00 (UTC) and lasted for ~230 s——对 GCN 42903 触发 11:07:49 实算偏移 −229 s（另一物理量 event start，非对触发时刻的勘误：~230 s 时长恰与起点→触发间隔 229 s 相容，事件进行中星上触发；同批先例 EP260601a=-41、EP260623a=-98、EP260812a=-58、EP251122a=-8）",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": 4.035,
   "tag": [
     "fxt"
   ],
   "pos_error": 0.5,
   "pos_ref": "GCN 42904",
-  "redshift_type": "value",
+  "redshift_type": "spec",
   "redshift_ref": "GCN 42918",
-  "comment": null,
+  "comment": "重审（2027-01-01，Rusty-Harpoon@Zcode(A)）。T0 改锚：旧值 2025-11-30T11:04:00Z 系 bot 误取 GCN 42915（EP refined analysis）事件起点句（the event started at T0=2025-11-30T11:04:00 (UTC) and lasted for ~230 s）为触发时刻——该句是另一物理量（event start，早于星上触发），标准 T0 改回 GCN 42903 触发 2025-11-30T11:07:49Z，δ=+229 s；事件起点落 T0_offset=−229 s（B89-90 裁定，先例 EP260601a/-EP260623a/-EP260812a/-EP251122a）；实算实锤：bot 全部 30 行 mjd 对旧 T0 残差恰为 0（整表锚事件起点），lc 处置=18 行按原文重算中点+12 行 bot 重复导入弃用（discard=y，其中 5 行星等带 bot 系统性 +0.19 mag 偏移：GCN 42922/42916/42919/42969/43061）+3 行新增 KAIT（GCN 42917）。Trigger_Instrument 裸 WXT→规范形 Einstein Probe/WXT（GCN 42903 触发句实证：triggered EP-WXT，通告只说 WXT 触发）。定位保留 COLIBRI 光学对应体 101.0205,+27.3840（GCN 42904，0.5″，属 §3.1 ①类；来源未标置信水平→pos_error_confidence 留空；备查：EP-FXT refined 101.0210,27.3840 10″ 90% C.L.（GCN 42915，与 COLIBRI 位差实算 1.60″）、Swift-XRT 101.0203,+27.3839 3.9″ 90%（GCN 42908，位差实算 0.73″）、WXT 地面位 101.041,27.394 3′（GCN 42903，位差实算 74.8″）。alias 收 Swift-XRT 对应体裸名 SWIFT J064404.8+272302（证据串本条，四证）：①角距逐对实算（haversine）XRT↔COLIBRI=0.73″<3.9″ 90%；②时差同一晚（XRT T0+5.8-11 ks，GCN 42908 原文）；③台址/仪器几何（XRT 75″ from the EP/WXT position，随 EP 触发指向，本源 b=11° 无光行时间歧义）；④引用链（GCN 42908 明示 follow-up of the Einstein Probe/WXT-detected source EP251130a 并互引 GCN 42903/42904）。同名异源否证：Fermi GBM GRB 251130A（GCN 42901，trigger 786156192.430142）触发 2025-11-30T00:43:07 UT、地面位 RA 176.6,Dec −60.4——与本源角距实算 106.9°（远超 GBM 5.1° 统计误差）、触发时差实算 10.41 h、通告链无任何互引（GCN 42903-43061 从未引用 GCN 42901）→非同一事件，alias 不收 GRB 251130A，tag 不加 grb（无已接受成协高能触发）。红移 z=4.035 改判 redshift_type value→spec：GTC/OSIRIS+ R1000R 光谱 DLA 谷（6120 Å）+ Si II/Si II*/O I/C II/Si IV/C IV/Fe II/Al II 金属吸收线共谱系（GCN 42918）。检索留证（2027-01-02，四要素可复算）：①仓内 gcn/archive 46198 篇全文正则 (EP\\s?251130a|GRB\\s?251130A|251130\\.46) 命中 19 篇（GCN 42901/42903/42904/42906/42908/42914/42915/42916/42917/42918/42919/42921/42922/42940/42951/42963/42969/42990/43061），全读并逐行回通告对账；②SciX api.scixplorer.org 元数据：q=EP251130a 命中 18 条、q=GRB 251130A 命中 1 条、引用链 q=GCN 42903 命中 15 条/q=GCN 42918 命中 8 条——全部为上述 GCN 通告，无研究论文（截至 2027-01-02 未见 VoR）；③arXiv API：all:EP251130a 0 条、all:251130a 1 条（2610.41452 恒星 CME，无关）；④两篇 EP-FXT 光学跟进汇编全文核验 0 命中：Aryan+2025 ApJS 281,20（arXiv 2504.21096v2 HTML，样本止于 2025-03 共 75 源）、Aryan+2026（arXiv 2612.16274v1 HTML，11 源清单）——均不含 EP251130a，不登记 articles；⑤TNS 整站 403 无凭据不可达（API 与网页均试，2027-01-02）→audit/unverified.tsv 通道级登记（source_id=*，pr=2783，search-limited）。MASTER（GCN 42906）误差盒 60s 扫描上限 13.6/15.3 mag（C 带，指向坐标 06h42m49.31s+27d04m35.5s 与 06h42m50.47s+27d27m17.4s，均非源位）：按 2026-12-20 裁定宽场误差盒扫描上限不入 lc、不入 unverified.tsv，撤回口径=2 条上限未入库，特此留证。sub_tag 留空待决：无已发表 T90 测量与成协认定（GCN 42915 仅给 WXT 事件时长 ~230 s 量级描述）；tag 保留 fxt（GCN 42915 原文 fast X-ray transient）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
