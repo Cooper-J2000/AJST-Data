@@ -1,29 +1,61 @@
 {
   "transient_id": "EP240331a",
-  "alias": [],
-  "ra": 169.3869,
-  "dec": -20.1076,
+  "alias": [
+    "EP240331A",
+    "EP20240331a"
+  ],
+  "ra": 169.414,
+  "dec": -20.042,
   "T0": "2024-03-31T22:07:17Z",
-  "T0_ref": null,
+  "T0_ref": "ATel #16564（EP 团队触发通告，2024-04-01 16:14 UT 发布）：\"We report on the detection of a fast X-ray transient EP240331a at 2024-03-31T22:07:17 (UTC) by the Wide-field X-ray Telescope (WXT) on board the Einstein Probe (EP) mission during a calibration observation\"。三路互证：GCN 36009（MASTER，引 ATel）原文 \"trigger 2024-03-31 22:07:17UT\"；GCN 36010（GRANDMA）原文 \"detected by Einstein Probe (EP) WXT on T0 = 2024-03-31T22:07:17 (Pan et al.,2024, ATel #16564)\"；Aryan+2025（ApJS 281,20）Table 2 T0(UTC)=2024-03-31T22:07:17。通告与全部转引只给整秒，external/ 无 EP 目录快照（EP 源数据通道契约），无亚秒可录。",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Einstein Probe",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "fxt"
+  ],
+  "pos_error": 1200,
+  "pos_ref": "ATel #16564 原文 \"The source position is R.A. = 169.414 deg, DEC = -20.042 deg (J2000) with an uncertainty of 20 arcmin (radius, 90% C.L. statistical and systematic; the large positioning uncertainty is due to the so far incomplete calibration of the CMOS detector which detected the source)\"；Aryan+2025（ApJS 281,20）Table 2 同值（169.414/−20.042，error circle radius 20′，表注 \"The error circle radius is 90% C.L. statistical and systematic\"）。",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "2027-01-01 审核 Rusty-Harpoon@Zcode(A)。【T0】保持 2024-03-31T22:07:17Z 不变（依据见 T0_ref）：ATel #16564 为 WXT 触发/探测时刻本体，无「event started at T0=」型起点句、无精化通告，T0_offset 保持空。【定位沿革·改坐标】bot ra/dec=169.3869/−20.1076 实为 GCN 36011（Kinder/Lulin）差分成像候选天体位置（原文 RA=11:17:32.8593, Dec=−20:06:28.335，换算 169.3869137/−20.1078708，与 bot 值差 0.98″：RA 分量 0.047″ 可由截断解释，Dec 分量 0.975″ 超出截断〔bot 疑为秒值数位笔误 28.335→27.335〕，偏差量级不影响候选证认与改锚结论）——原文自证非对应体：LS DR10 档案像清晰检出 r=20.75 恒星（\"clearly detected in the Legacy Survey DR10 image, marked as a star with r = 20.75 mag\"）、PS1 测得 r=21.00±0.15，\"The variation indicates a possible variable star, but we cannot rule out AGN either\"；其 VoR（Aryan+2025 §A.2.1）最终结论 \"We find no evidence of a new source in any of the four pointings for each band\"，候选未获确认；距 WXT 中心实算 4.24′。按 §3.1 定位优先级改取第③级触发仪器地面位：ra/dec=169.414/−20.042（WXT 触发位，ATel #16564），pos_error=20′=1200″；pos_error_confidence=90 系 ATel 原文 \"(radius, 90% C.L. statistical and systematic)\"，非沿用旧定位口径；Aryan+2025 Table 2 同值同置信独立互证。已发表光学对应体（§3.1 第①类）缺位——全部后随均非探测。旧值 169.3869/−20.1076 及其机制留本段备查。【alias 证据串】「EP240331A」←GCN 36009/36010 通告标题原文用名（MASTER/GRANDMA 写 EP240331A）；「EP20240331a」←GCN 36007 通告标题原文用名（MeerLICHT 写 EP20240331a）。【同名异源否证·GRB 240331A】四证（2027-01-01 实算）：①角距——Fermi/GBM 定位 RA=31.4,Dec=+0.9（GCN 35998，统计误差 5.8°）距 WXT 位实算 134.72°；②时差——GBM 触发 2024-03-31T23:55:19UT（trigger 733622124.6772）− WXT 触发 22:07:17 = 6482 s；③台址几何——Ravasio+2026（A&A 715,A402）Table A.3 标记本源 \"Visible by GBM?\"=×（该方向 GBM 不可见）且无 γ 对应体；GRB 240331A 系独立长 GRB（AstroSat/CZTI T90=20(+2/−6) s，GCN 36000；GRBAlpha T90=9.5 s，GCN 36035）；④引用链——EP 侧通告（GCN 36007/36009/36010/36011、ATel #16564/#16567）与 GRB 240331A 侧通告（GCN 35998/36000/36035）全文零互引。四证全不符，不入 alias，勿按日期巧合归并。【分类】tag=fxt：ATel #16564 标题 \"A fast X-ray transient EP240331a detected by Einstein Probe\"、GCN 36010 称 \"X-ray flare\"；WXT 校准观测中发现（\"during a calibration observation\"）。无光学对应体、无光谱、无红移证据，sub_tag 留空；Ravasio+2026 Table A.3 未将其归入 GRB 成协样本（×）。【非测光 X 射线量（积分/峰值通量非 Fν 密度，不入 lc）】WXT 光变对称、持续 ~100 s；吸收幂律 Γ=0.74(−0.30/+0.31)、NH 固定银值 3.44e20 cm⁻²、平均未吸收 0.5–4 keV 通量 1.8(−0.3/+0.3)e-9 erg/s/cm²（ATel #16564 原文）；Ravasio+2026 Table A.3 平均 2.91(+0.99/−0.36)e-9、峰值 1.97±1.21e-8 erg/cm²/s（其自 EP 数据衍推，备查）。【2026-12-20 裁定撤回：误差盒/指向/区域平均限量不入 lc（1f6f7da7+94e83ea0）】①GCN 36007 MeerLICHT（观测始于 2024-04-01 18:16UT=T0+20.15 h，u/q/i 循环 60 s）：\"No transient is detected in the full 20'-radius error box region\"、\"Image-averaged 5-sigma point-source limiting magnitudes for transients were 20.4 (q-band), 18.7 (u-band) and 19.1 (i-band)\"＝区域平均极限，bot 未曾入库、不新增；②GCN 36009 MASTER 三站指向极限（SAAO 2024-04-01 20:43:31UT=T0+81374 s 起 11 个逐指向历元 C 18.8–18.9、Tavrida 16.1、Kislovodsk 19.7，逐指向坐标列于通告表）＝误差盒/视场中心限量，bot 未曾入库、不新增；③GCN 36010 GRANDMA：FRAM-CTA-N（25′ 误差盒，2024-04-01 23:59:15.000=T0+93118 s，1.07 d post T0）\"Our image limiting magnitudes are Rc = 19 and V = 19 (Vega)\"、KNC-T72（20′ 误差盒，2024-04-02 02:01:20.00=T0+100443 s，1.16 d post T0）\"Our image limiting magnitude is Rc = 20.5 (Vega)\"＝帧级限量——bot 原有 3 行（CSV 第 5/6/7 行）按裁定撤回；④GCN 36011 Kinder 初步上限 g>21.2、r>21.9（2.5σ、AB，四指向覆盖 20′ 误差盒，原文 \"we do not detect any other significant optical counterpart candidates. In 2.5 sigma level, we obtained the following preliminary upper limits\"）＝宽视场误差盒扫描限量——bot 原有 2 行（CSV 第 3/4 行）按裁定撤回；其 VoR（Aryan+2025 Table A1）精化值 LOT r>22.3、SLT g>21.3（Tstart−T0=17.62/17.67 h、Tmid−T0=18.30/18.24 h、MJDstart 60401.656/60401.658、Pan-STARRS1 定标；星注 \"Deepest limiting magnitude among the four pointings\"）仍系四指向口径限量，一并不入库；⑤GCN 36011 候选变星行（CSV 第 2 行，LOT r=20.61±0.08，time=64063 s 锚定于 2024-04-01 15:55UT 观测起点、无 time_err）删除：该行测量对象即上述场内变星（原文自证非对应体，见定位沿革段），且 VoR §A.2.1 最终版无任何探测声明；该行 mag_system 在 main 版 CSV 中为空（GCN 36011 的 AB 声明只系于上限句；该候选测量按 Pan-STARRS1 定标口径应为 AB，bot 未落盘）、Gext_corr=n（原文 \"is not corrected for the expected Galactic foreground extinction corresponding to a reddening of E_(B-V) = 0.04 mag\"）。ATel #16567 与 GCN 36010 系 GRANDMA 同一报告两投（正文基本相同；KNC-T72 误差盒半径一处不一致——ATel 写 10′、GCN 36010 写 20′，两者均未入库作行）。【测光检索留证（2027-01-01，零测光源 §3.3）】仓内 gcn/archive 46,198 篇：Python 全字段（subject+body+eventId）扫描 '240331' 命中 7 篇（35998/36000/36007/36009/36010/36011/36035），其中 EP 侧 4 篇（36007/36009/36010/36011）全读并逐行回通告核对，GRB 240331A 侧 3 篇（35998/36000/36035）用于四证否证；naive `grep -rl 240331` 得 8 篇，多出的 18319.json 系 createdOn=1442403317000 毫秒时间戳误命中。GCN 官方站（gcn.nasa.gov/circulars?query=…，2027-01-01 实取）：query=EP240331a 命中 3 篇（36009/36010/36011）、query=EP20240331a 命中 2 篇（36007/36010）、query=240331a 命中 3 篇（35998/36000/36035）——EP 侧并集 4 篇与库一致，全语料无 GCN 46319 后新增命中。external/rssgrbag lightcurve.jsonl 对 '240331' 0 命中、external/grbsn_webtool SourceData 无该源目录；external/ 无 EP 目录快照（契约既定）。SciX（api.scixplorer.org/v1，2027-01-01）：元数据域 '\"EP240331a\"' 5 条、'\"EP 240331a\"' 0 条、'\"EP20240331a\"' 3 条、'\"EP240331A\"' 5 条、'\"240331a\"' 3 条（GRB 240331A 三通告，无 EP 互引）；全文域 full:EP240331a 5 条、full:\"EP 240331a\" 1 条（Aryan+2025）、full:EP20240331a 3 条；引用链 citations(2024ATel16564....1P) 2 条（Aryan+2025 ApJS 281,20 与 Biswas+2025 A&A 700,A161）、citations(2024GCN.36007....1G/2024GCN.36009....1L/2024GCN.36010....1F/2024GCN.36011....1C/2024ATel16567....1F) 各 0 条——Biswas+2025 arXiv 全文 0 处提及本源（不登记 articles）；Guo+2025（ApJL 995,L53，arXiv 2510.13533v2，doi:10.3847/2041-8213/ae2745）全文 0 处提及本源（不登记）。arXiv API（export.arxiv.org，全字段）：'EP240331a'/'EP 240331a'/'EP20240331a' 均 0 条。TNS（www.wis-tns.org name 检索 'EP 240331a'）：No results found。研究文献逐篇实读：Aryan+2025（arXiv 2504.21096v2 全文 + IOP VoR 页 doi:10.3847/1538-4365/adfc69，Table A1 两行与星注逐字一致）、Ravasio+2026（arXiv 2610.28734v1，Table A.3 本行）、Wu+2025（Galaxies 13,62，MDPI VoR doi:10.3390/galaxies13030062，覆盖表列光学后随＝BOOTES-6/7、MASTER、GRANDMA、Kinder——BOOTES 部分无 GCN、无数值发表；FXT 汇总表复述 ATel 值同NH=3.44e20 cm⁻²、F_unabs=1.8e-9 erg/s/cm²）。【结论】lc 6 行→0 行（撤回 5 限量行＋删除 1 变星行，lc 文件删除；先例 IceCube-250416A/190504A/250203A 零测光条目），零测光按零条目处理、T0/定位/alias 照常；本 PR 新增 0 行测光。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "t0 为 meta trigger-time（真实触发时刻）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Aryan+2025",
+      "url": "https://doi.org/10.3847/1538-4365/adfc69",
+      "title": "Search for the Optical Counterpart of Einstein Probe-discovered Fast X-Ray Transients from the Lulin Observatory",
+      "bibtex": "@ARTICLE{2025ApJS..281...20A,\n       author = {{Aryan}, Amar and {Chen}, Ting-Wan and {Yang}, Sheng and {Gillanders}, James H. and {Kong}, Albert K. H. and {Smartt}, S. J. and {Stevance}, Heloise F. and {Yang}, Yi-Jung and others},\n        title = \"{Search for the Optical Counterpart of Einstein Probe-discovered Fast X-Ray Transients from the Lulin Observatory}\",\n      journal = {The Astrophysical Journal Supplement Series},\n         year = 2025,\n       volume = {281},\n        pages = {20},\n          doi = {10.3847/1538-4365/adfc69},\narchivePrefix = {arXiv},\n       eprint = {2504.21096}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Ravasio+2026",
+      "url": "https://doi.org/10.1051/0004-6361/202662045",
+      "title": "The (missing) gamma-ray counterparts to Einstein Probe events: I. Search for keV-GeV counterparts of Einstein Probe fast X-ray transients",
+      "bibtex": "@ARTICLE{2026A&A...715A.402R,\n       author = {{Ravasio}, M. E. and {Chopra}, A. and {Jonker}, P. G. and {Wu}, Q. and {Burns}, E. and {Banerjee}, B. and {Oganesyan}, G. and {Ascenzi}, S. and others},\n        title = \"{The (missing) gamma-ray counterparts to Einstein Probe events: I. Search for keV-GeV counterparts of Einstein Probe fast X-ray transients}\",\n      journal = {Astronomy \\& Astrophysics},\n         year = 2026,\n       volume = {715},\n        pages = {A402},\n          doi = {10.1051/0004-6361/202662045},\narchivePrefix = {arXiv},\n       eprint = {2610.28734}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Wu+2025",
+      "url": "https://doi.org/10.3390/galaxies13030062",
+      "title": "Early Optical Follow-Up Observations of Einstein Probe X-Ray Transients During the First Year",
+      "bibtex": "@ARTICLE{2025Galax..13...62W,\n       author = {{Wu}, Siyu and {P{\\'e}rez-Garc{\\'i}a}, Ignacio and {Castro-Tirado}, Alberto J. and {Hu}, Youdong and {Gritsevich}, Maria and {Caballero-Garc{\\'i}a}, Mar{\\'i}a D. and others},\n        title = \"{Early Optical Follow-Up Observations of Einstein Probe X-Ray Transients During the First Year}\",\n      journal = {Galaxies},\n         year = 2025,\n       volume = {13},\n        pages = {62},\n          doi = {10.3390/galaxies13030062}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
