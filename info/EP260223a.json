@@ -3,26 +3,33 @@
   "alias": [],
   "ra": 92.774,
   "dec": 56.577,
-  "T0": "2026-02-24T04:45:40Z",
-  "T0_ref": null,
+  "T0": "2026-02-23T11:20:27Z",
+  "T0_ref": "GCN 43817（2026GCN.43817....1L，EP 团队触发通告）：\"The preliminary analysis of the WXT data shows that the event started at T0=2026-02-23T11:20:27 (UTC)\"；同通告 \"The transient did not trigger the WXT onboard unit\"——无星上触发，该 WXT 地面分析事件起点即通告唯一 T0；整秒照录，无亚秒来源（通告只给整秒、external/ 无 EP 目录快照）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Einstein Probe",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "fxt"
+  ],
+  "pos_error": 162,
+  "pos_ref": "GCN 43817（2026GCN.43817....1L）：\"R.A. = 92.774 deg, DEC = 56.577 deg (J2000) with an uncertainty of 2.7 arcmin in radius (90% C.L. statistical and systematic)\"；2.7′=162″",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "[身份] Einstein Probe/WXT 地面分析探测的快 X 射线暂现源（GCN 43817：主题 \"EP260223a: Einstein Probe detection of an X-ray transient\"，正文首句 \"We report on the detection of a fast X-ray transient by the Wide-field X-ray Telescope (WXT) on board the Einstein Probe (EP) mission\"）；tag=fxt 依通告正文 \"fast X-ray transient\"；无伽马成协触发（fermi_gbm 快照 2026-02-23/24/25 三日共 3 条触发=bn260223174〔02-23，即 GRB 260223A 异源〕+bn260225635/bn260225789〔均 02-25、距 >2 天〕，见[别名]；本源 ±120 s 窗 0 条，R2 复核修正），不标 grb。[T0] 旧 T0=2026-02-24T04:45:40Z 为 GCN 43822 EP-FXT 后随观测起点（原文 \"The observation started at 2026-02-24 04:45:40 (UTC), about 17.42 hours after the WXT detection\"；62713 s=17.420 h 与通告吻合），bot 误锚「后续望远镜观测起点当触发」（Issue #84 族）。新 T0=2026-02-23T11:20:27Z：GCN 43817（触发通告）唯一时刻 \"The preliminary analysis of the WXT data shows that the event started at T0=2026-02-23T11:20:27 (UTC), and lasted for approximately 130 seconds\"；同通告 \"The transient did not trigger the WXT onboard unit due to the limited number of counts\"——无星上触发时刻，故不属「精化通告 the event started at 另立 T0_offset」双时刻场景（EP260601a=-41/EP260623a=-98/EP260812a=-58/EP251122a=-8 均为有星上触发的双时刻情形，本源非），该 WXT 地面分析事件起点即通告所载 T0，整秒照录（通告只给整秒；external/ 无 EP 目录快照，无亚秒可补，2026-12-06 亚秒裁定不适用）。三路独立互证（逐位实算）：① GCN 43822 FXT 起点 2026-02-24T04:45:40Z − T0 = 62713 s = 17.420 h ≈ 原文 \"about 17.42 hours\"；② GCN 43831 LT 起点 2026-02-24T21:07:44Z − T0 = 121637 s = 33.788 h ≈ 原文 \"approximately 33.8 hours after the X-ray detection\"；③ GCN 43818 COLIBRÍ 窗口 2026-02-24 04:07–05:22 UTC − 原文 \"from 16.79 to 18.03 hours after the trigger\" → 反算触发 = 2026-02-23T11:19:36 / 11:20:12，与 T0=11:20:27 差 −51 s/−15 s（在其小时数舍入 0.01 h=36 s 粒度级——两端点互差已达该粒度、≈1 分钟量级，互证仍成立；R2 复核修正）。双证逐位核：仓内 gcn/archive/43817.json 与 gcn.nasa.gov/circulars/43817 网页版关键句（T0/坐标/2.7 arcmin/90% C.L./无星上触发/130 s）逐位一致（2027-01-02 实取）。rule-11 家族机制排查：external/ 17 目录 normalized.jsonl 全量扫描（20,348 条可解析 trigger_time 记录全扫；另 5 个统计样本类目录 wang2022/minaev2020/mpe_greiner/guidorzi2025/rssgrbag 的 trigger_time 全空无可扫、名称检索同 0 命中），两历元（新 T0 与旧值）±120 s 窗口内 trigger_time 均 0 条，无目录错锚机制；fermi_gbm 快照（记录实止 2026-07-18T21:48:45.712Z）2026-02-23/24/25 共 3 条触发 = bn260223174（2026-02-23T04:11:09.811Z，GRB 260223A，距本源 T0 +25757 s）。本源 lc 原表 0 条 X 射线（keV）行，T0 改动不涉及行级时间轴（CI check_t0_timebase 平凡通过，另以工作区逐行断言 |mjd−(T0+time)| 补证：撤回后数据行 0 行，断言空真成立）；bot 原行 mjd=61095.880370370374=旧 T0+time=2026-02-24T21:07:44Z 恰为 LT 曝光起点（见[宽场限量撤回]）。[Trigger_Instrument] Einstein Probe/WXT（规范形，库内 212 EP 源主流形态）：GCN 43817 探测仪器为 WXT（地面分析，无星上触发）；EP-FXT 仅为后随观测且无探测（GCN 43822），不改记 Einstein Probe/FXT。[定位] ra/dec=92.774/56.577（J2000，WXT 地面分析位，维持不变）；pos_error=162 arcsec（=2.7 arcmin）、置信 90：GCN 43817 原文 \"with an uncertainty of 2.7 arcmin in radius (90% C.L. statistical and systematic)\"，2.7×60=162。无 FXT 精化位（FXT 无探测）亦无已发表光学/NIR 对应体（见[测光检索]），不触发 §3.1 定位升级。上游矛盾照录：GCN 43826 称 \"within the 20 arcsec EP/FXT error circle (GCN Circular 43817)\"，但所引 GCN 43817 只有 WXT 2.7 arcmin 误差圆、无任何 FXT 位或 20 arcsec 圆（GCN 43822 FXT 无探测无定位），系上游误引；该矛盾不影响定位采用（无更优位可取）。GCN 43826 自述时刻亦自相矛盾（N-band 中点 2026-02-24 10:56:45 UT 记 \"4 hrs after the EP trigger\"、实为 +23.605 h；clear-band 中点 2026-02-21T19:09:10 早于触发、记 \"8 hrs after\"），如实记录、不入库。[别名] 同日 GRB 260223A（库内独立源：Fermi/GBM trigger 793512674/260223174，T0=2026-02-23T04:11:09.811Z，DDOTI 光学对应体 111.0883/−29.4179）四证同一性检验不通过，不建 alias：①角距 87.39 deg（92.774/56.577 vs 111.0883/−29.4179 逐对实算；对 GBM 地面位 110.5/−29.4 为 87.28 deg〔87.2847°，R2 复核修正〕、对 BALROG 109.5/−28.9 为 86.65 deg），远超 WXT 2.7 arcmin 误差圆；②时差 +25757.189 s=7.155 h（11:20:27 减 04:11:09.811），而本源事件仅持续约 130 s；③几何：本源 T0 ±120 s 内全目录 0 触发（见[T0]），EP 事件与该 GBM 触发无物理关联；④引用链零互引：5 篇 EP 通告（43817/43818/43822/43826/43831）与 13 篇 GRB 260223A 通告正文互不引用（仓内全文检索；ADS citations(2026GCN.43817....1L) 等五条各 0 篇）。库内 GRB260223A.json 独立条目（2026-11-03 wa1kmoon@zcode 已审）即此 GRB，两源并存不合并。TNS 检索 name=EP260223a 无条目（见[测光检索]），无 AT 名。[X射线参数照录不入lc] GCN 43817：事件持续 approximately 130 seconds；平均非吸收 0.5-4 keV 流量 4.1(+1.7/−1.3)×10^-10 erg/s/cm²（幂律 Γ=2.6(+1.1/−0.9)，Nh 固定 1.7×10^21 cm^-2，90% C.L.）；GCN 43822：FXT 无探测，0.5-10 keV 流量上限约 6×10^-14 erg/s/cm²（90% C.L.；观测起点 2026-02-24 04:45:40 UT ≈ WXT 探测后 +17.42 h，曝光约 5.2 ks）。均为能段积分能量流量（erg/cm²/s）；lc band 两条车道仅收单值能量串（如 10keV=单色 Fν）与 per-Hz 流量单位（cgs=erg/cm²/s/Hz），积分流量无车道可表达，且 X 射线行禁止新增（§3.3），故不入 lc、不入 unverified.tsv，照录本段备查；按「不自行换算」约束不折算单色 Fν。[宽场限量撤回（2026-12-20 裁定口径）] 以下光学限量均系对 EP/WXT 误差区域（2.7′ 半径）整体叠加图的误差框扫描/区域上限、非任何源位置测量，按 2026-12-20 维护者裁定不入 lc（原 bot 2 行撤回，行数 -2）：① GCN 43831 Liverpool Telescope/IO:O：8×200 s SDSS r′ + 9×200 s SDSS z′，起点 2026-02-24 21:07:44 UT，图像减法（Pan-STARRS 参考），\"Within the EP/WXT localisation ... we detect no new sources\"，3σ r′>22.9、z′>22.6（通告未声明星等系统，bot 行填 AB 无原文依据）；bot 原行 2 行（CSV 行 2-3）：time=58924.0 s、mjd=61095.880370370374（=21:07:44Z 曝光起点、未加半曝）、band=r/z、flux=22.9/22.6 magnitude AB、upperlimit=y、telescope 列空且复合名 Liverpool Telescope/IO:O 误置 instrument 列——撤回后 lc 0 行，删 CSV（纯信息源无 CSV，库内 142 个 reviewed 源同形、0 个表头-only 先例）。② GCN 43818 COLIBRÍ/DDRAGO：2026-02-24 04:07–05:22 UTC，57 min r+z 同测，5σ r>23.7、z>22.9（原文声明 AB、未做银消改正），\"in the WXT uncertainty region\"，未入过 lc。③ GCN 43826 兴隆 2.16 m：3×300 s N-band，中点 2026-02-24 10:56:45 UT，3σ N~19.11（Pan-STARRS 定标），\"within the 20 arcsec EP/FXT error circle\"（该圆上游误引，见[定位]），未入过 lc。以上均不入 unverified.tsv（维护者已定论），本段即留证；撤回口径与行数：-2 行（GCN 43831 r/z）。[测光检索] 2027-01-02：（a）仓内 gcn/archive 46,198 篇（止 GCN 46319）全文：grep -l \"EP260223a\" 5 篇、带空格 \"EP 260223\" 仓内 0 篇（5 篇均用无空格形；R2 复核修正）、忽略大小写同 5 篇（43817/43818/43822/43826/43831，其中含测光的 4 篇全部为上限/非探测）；\"GRB 260223|GRB260223\" 13 篇（全部属 GRB 260223A 异源）；引用链 \"43817\" 命中 11 篇，剔除坐标/触发号数字巧合后与本源相关者即上述 5 篇 + 43827（其 \"EP-WXT trigger 01709258631\" 属 EP 260225.148 耀星事件、所引 \"GCN Circ. 4382517\" 为 7 位错号，均非本源通告）；坐标检索 \"92.774|56.577\" 命中 1 篇（43817）。（b）external 快照：17 目录 normalized.jsonl 名称 \"EP260223a\" 0 命中（external/ 全树 grep 名称亦 0 命中，含无 normalized.jsonl 的 swift_xrt_live 与 grbsn_webtool）；rssgrbag lightcurve.jsonl 0；grbsn_webtool/SourceData 无条目；rule-11 ±120 s 机制排查 0 命中（见[T0]）。（c）GCN 官方站 gcn.nasa.gov/circulars?query=EP260223a 恰 5 篇（2027-01-02 实取；官方枚举确认 46319 之后无新增通告），circulars/43817 网页版与仓内逐位一致。（d）ADS/SciX：api.scixplorer.org AWS WAF 拦截（HTTP 405 Human Verification；token 与 token-back 双凭据、curl 与 WebFetch 双通道均不可过，2027-01-02 实测，已登记 audit/unverified.tsv），改用同服务官方 legacy 端点 api.adsabs.harvard.edu/v1（SciX/ADS 官方 API，token 实跑 HTTP 200）：q=\"EP260223a\" 5 篇、q=EP260223a 5 篇、q=abs:\"EP260223a\" 5 篇、q=full:\"EP260223a\" 5 篇（均为上述 5 通告，doctype=newsletter，无研究论文）；q=\"GRB 260223A\" 13 篇（全 GCN）；citations(2026GCN.43817....1L)/(...43818)/(...43822)/(...43826)/(...43831) 各 0 篇（引用链检索）。（e）arXiv API：all:\"EP260223a\" 0 条、all:EP260223a 0 条、all:\"GRB 260223A\" 0 条（2027-01-02 实取）。（f）TNS：www.wis-tns.org/search?name=EP260223a → No results found（2027-01-02 实取）。结论：截至 2027-01-02 无研究文献测光表、无任何源位置测光或探测可入库；唯一定量跟随为[宽场限量撤回]段所列误差框上限与[X射线参数照录不入lc]段能段积分限量；lc 维持 0 行（撤回 2 行、删 CSV、纯信息源），未补行；articles[] 维持空（无研究文章可登记，检索留证见上）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gcn_43817_wxt_trigger",
+    "t0_note": "旧 T0=2026-02-24T04:45:40Z（bot 记 meta trigger-time）实为 GCN 43822 EP-FXT 后随观测起点（「The observation started at 2026-02-24 04:45:40 (UTC), about 17.42 hours after the WXT detection」，δ=T0旧−T0新=+62713 s），bot 误锚（Issue #84 族）；2027-01-02 审核改锚 GCN 43817 WXT 事件起点 2026-02-23T11:20:27 (UTC)（通告无星上触发，此为唯一触发级时刻）；原 t0_basis=meta_trigger 已改写为 gcn_43817_wxt_trigger",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-02"
+    }
   },
   "articles": [],
   "host_galaxy": null
