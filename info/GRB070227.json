@@ -1,10 +1,13 @@
 {
   "transient_id": "GRB070227",
-  "alias": [],
-  "ra": 120.578,
-  "dec": -46.302,
-  "T0": "2007-02-27T22:21:59Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 070227",
+    "BAT 262347"
+  ],
+  "ra": 120.58071,
+  "dec": -46.31405,
+  "T0": "2007-02-27T22:21:58.208Z",
+  "T0_ref": "external/swift_bat 快照 trigger_time=2007-02-27T22:21:58.208Z（The Swift/BAT GRB Catalog，Lien+2016 在线版，取数 2026-07-21）；GCN 6156/6158 通告只给整秒 2007-02-27T22:21:59Z（Swift/BAT trigger 262347，ground analysis）；按维护者 2026-12-06 亚秒裁定（先例 PR #1499 GRB210905A）直接取触发仪器目录亚秒值，不写 T0_offset",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +15,52 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 4.0,
-  "pos_ref": "GCN 6167",
+  "pos_error": 2.5,
+  "pos_ref": "UKSSDC Swift-XRT GRB Catalogue（Evans+2009 方法）：RA=120.58071, Dec=-46.31405，Err90=2.5″（external/swift_xrt_live 快照 2026-07-21，live 目录重下会变）；GCN 6167 XRT refined 位 RA,Dec=120.5805,-46.3135（4″，90% containment）同址备查",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "comment": "审核 2027-01-02，Rusty-Harpoon@Zcode(A)，PR #2834。定位：原 ra=120.578, dec=-46.302 系 Burst Analyser 产品的 BAT 系坐标（external/swiftgrbba 快照 ra/dec 同值），与原 pos_error=4.0″/pos_ref=GCN 6167（XRT refined 口径）原不一致；GCN 6167 XRT refined 位 RA,Dec=120.5805,-46.3135（4″，90% containment）；按 §3.1 优先级②取最终 XRT 位：UKSSDC Swift-XRT GRB Catalogue RA=120.58071, Dec=-46.31405，Err90=2.5″（pos_error_confidence=90；external/swift_xrt_live 快照 2026-07-21，live 目录重下会变）。角距实算：GCN 6167 位 2.05″、uvot_grb（MAST HLSP，Roming+2017，POS_REF=Goad）位 120.5805435,-46.3141937 ±1.9″ 与采纳值 0.66″、GCN 6158 BAT refined 位 120.566,-46.305（2.5′）48.99″、旧值距采纳值 43.90″。T0：原 2007-02-27T22:21:59Z 为 GCN 6156/6158 通告整秒值（Swift/BAT trigger 262347，ground analysis，无星上触发）；按维护者 2026-12-06 亚秒裁定（先例 PR #1499 GRB210905A）改取触发仪器自家目录亚秒 external/swift_bat trigger_time=2007-02-27T22:21:58.208Z；行级全表 time 不动、mjd:=T0+time 重算（7 位小数），δ=−0.792 s；备查：heasarc swift_grb 22:21:58.869180Z、MAST uvot_grb TRIG_UT=2007-058-22:21:58（TRIGTIME MET 194307718）、TAROT GCN 6159 报 t0=2007-02-27T22:21:58.752Z、external/swiftgrbba 22:21:59.000Z；T0_offset 无 >1 s 证据（GCN 6158：主峰 T+1 s、次峰 T+6 s 为暴内结构）。sub_tag=lgrb：GCN 6158（①级 BAT 团队）T90=7±2 s（15-350 keV，estimated error including systematics）；目录互证 swift_bat t90=3.2±1.6 s（15-350 keV）、swift_grb 3.0 s（15-150 keV）、uvot_grb 7.0 s（15-350 keV）、Huja+2009 样本表 7.0 s（目录细化值 3.2±1.6 s 名义值仍 >2 s）。alias：GRB 070227（GCN 6156/6158/6159/6160/6167 原文用名）；BAT 262347（external/swift_bat name_alt）。redshift 无任何测量（全通道无 OT/宿主证认），保持 null。检索留证（2027-01-02）：仓内 gcn/archive 46,198 篇全文检索「070227」命中 10 篇＝本源通告 8 篇（6156/6157/6158/6159/6160/6161/6163/6167）＋非本源顺带命中 2 篇（7019 系 GRB 071028B 通告列举同类 ground-analysis 案例；40179 系 GRB 250419A MASTER-OT 通告天体名 MASTER OT J132937.28+070227.8 内嵌数字子串巧合）；gcn.nasa.gov 精确短语「GRB 070227」命中 9 篇（与归档同集，归档截档 GCN 46319/2026-11-18 之后无新通告）；SciX 元数据 (\"GRB 070227\" OR \"GRB070227\") 命中 9 篇＝8 GCN＋GCN Report 37；SciX 全文 full:(\"GRB 070227\" OR \"GRB070227\" OR \"Swift 070227\") 命中 13 篇＝8 篇 GCN＋GCN Report 37＋4 条非通告记录（均逐篇实开：Landi+2010〔MNRAS 403,945：借本源 XRT 场区监测无关 IBIS 源 XMMSL1 J080117.3−462328，与本源测光无关〕、Clemens+2011〔A&A 529,A110：正文仅 1 句列举 ground-detected 案例，无本源数据〕、ANTARES+2013〔arXiv:1302.6750 与 JCAP 03,006 两版本各计 1 条：中微子-GRB 关联样本名单含 GRB070227，无测光〕）；citations(2007GCN..6156....1P)=2、citations(2007GCN..6158....1B)=6、citations(2007GCN..6167....1P)=0，命中逐篇核查无一含本源测光（LIGO arXiv:1006.3393 22-GRB 样本表实查不含本源）；期刊限定 bibstem:(ApJ/ApJS/MNRAS/A&A/ApJL) AND year:[2007 TO 2027] 全文检索命中 4 篇（新增 Huja+2009〔A&A 504,67：388 暴时标统计样本表列本源 T90=7.0 s，fluence/1s 峰值两列与 GCN 6158 数值一致，无新测光〕，亦已逐篇实开；2025ApJ...981..139Y 为太阳日珥论文数字巧合，排除）；TNS 不适用（2007 年 Swift GRB，全通告无 AT/SN 命名）；external/rssgrbag 0 命中、grbsn_webtool 无本源、MAST uvotgrb noc-db FITS 13,597 行实查 OBJECT 无 070227。结论：无新增可入库测光；GCN 6161/6163（Mt John 0.6 m）仅「无新源」文字、无数值极限不可入库；本 PR 新增 0 行，18 行（1 TAROT＋6 UVOT＋11 XRT 10keV）全表重锚（T0 亚秒＋7 光学行起点→中点）。GCN Report 37.1（external/swiftgrbba ref_other 所引）为 GCN 系列汇总、非研究文章，gcn.nasa.gov/reports/37 页 404 未取到，不登记 articles[]。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-02"
+    }
+  },
+  "articles": [
+    {
+      "name": "Evans+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20077530",
+      "title": "An online repository of Swift/XRT light curves of gamma-ray bursts",
+      "bibtex": "@ARTICLE{2007A&A...469..379E,\n       author = {{Evans}, P.~A. and {Beardmore}, A.~P. and {Page}, K.~L. and {Tyler}, L.~G. and {Osborne}, J.~P. and {Goad}, M.~R. and {O'Brien}, P.~T. and {Vetere}, L. and {Racusin}, J. and {Morris}, D. and {Burrows}, D.~N. and {Capalbi}, M. and {Perri}, M. and {Gehrels}, N. and {Romano}, P.},\n        title = \"{An online repository of Swift/XRT light curves of {\\ensuremath{\\gamma}}-ray bursts}\",\n      journal = {\\aap},\n     keywords = {gamma rays: bursts, gamma rays: observations, methods: data analysis, catalogs, Astrophysics},\n         year = 2007,\n        month = jul,\n       volume = {469},\n       number = {1},\n        pages = {379-385},\n          doi = {10.1051/0004-6361:20077530},\narchivePrefix = {arXiv},\n       eprint = {0704.0128},\n primaryClass = {astro-ph},\n       adsurl = {https://scixplorer.org/abs/2007A&A...469..379E},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}\n",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of gamma-ray bursts",
+      "bibtex": "@ARTICLE{2009MNRAS.397.1177E,\n       author = {{Evans}, P.~A. and {Beardmore}, A.~P. and {Page}, K.~L. and {Osborne}, J.~P. and {O'Brien}, P.~T. and {Willingale}, R. and {Starling}, R.~L.~C. and {Burrows}, D.~N. and {Godet}, O. and {Vetere}, L. and {Racusin}, J. and {Goad}, M.~R. and {Wiersema}, K. and {Angelini}, L. and {Capalbi}, M. and {Chincarini}, G. and {Gehrels}, N. and {Kennea}, J.~A. and {Margutti}, R. and {Morris}, D.~C. and {Mountford}, C.~J. and {Pagani}, C. and {Perri}, M. and {Romano}, P. and {Tanvir}, N.},\n        title = \"{Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs}\",\n      journal = {\\mnras},\n     keywords = {methods: data analysis, catalogues, gamma-rays: bursts, Astrophysics},\n         year = 2009,\n        month = aug,\n       volume = {397},\n       number = {3},\n        pages = {1177-1201},\n          doi = {10.1111/j.1365-2966.2009.14913.x},\narchivePrefix = {arXiv},\n       eprint = {0812.3662},\n primaryClass = {astro-ph},\n       adsurl = {https://scixplorer.org/abs/2009MNRAS.397.1177E},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}\n",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "bibtex": "@ARTICLE{2017ApJS..228...13R,\n       author = {{Roming}, Peter W.~A. and {Koch}, T. Scott and {Oates}, Samantha R. and {Porterfield}, Blair L. and {Bayless}, Amanda J. and {Breeveld}, Alice A. and {Gronwall}, Caryl and {Kuin}, N.~P.~M. and {Page}, Mat J. and {de Pasquale}, Massimiliano and {Siegel}, Michael H. and {Swenson}, Craig A. and {Tobler}, Jennifer M.},\n        title = \"{A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution}\",\n      journal = {\\apjs},\n     keywords = {catalogs, gamma-ray burst: general, Astrophysics - High Energy Astrophysical Phenomena},\n         year = 2017,\n        month = feb,\n       volume = {228},\n       number = {2},\n          eid = {13},\n        pages = {13},\n          doi = {10.3847/1538-4365/228/2/13},\narchivePrefix = {arXiv},\n       eprint = {1701.03713},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2017ApJS..228...13R},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}\n",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Huja+2009",
+      "url": "https://doi.org/10.1051/0004-6361/200809802",
+      "title": "A comparison of the gamma-ray bursts detected by BATSE and Swift",
+      "bibtex": "@ARTICLE{2009A&A...504...67H,\n       author = {{Huja}, D. and {M{\\'e}sz{\\'a}ros}, A. and {{\\v{R}}{\\'\\i}pa}, J.},\n        title = \"{A comparison of the gamma-ray bursts detected by BATSE and Swift}\",\n      journal = {\\aap},\n     keywords = {gamma rays: bursts, Astrophysics - High Energy Astrophysical Phenomena, Astrophysics - Cosmology and Nongalactic Astrophysics},\n         year = 2009,\n        month = sep,\n       volume = {504},\n       number = {1},\n        pages = {67-71},\n          doi = {10.1051/0004-6361/200809802},\narchivePrefix = {arXiv},\n       eprint = {0905.4821},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2009A&A...504...67H},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}\n",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
