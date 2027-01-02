@@ -4,23 +4,29 @@
   "ra": 219.156,
   "dec": -25.5039,
   "T0": "2026-04-03T10:29:10Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "WXT",
+  "T0_ref": "GCN 44204（EP 团队触发通告）原文「The transient triggered EP-WXT (ID: 01709259505) at 2026-04-03T10:29:10 (UTC)」；通告仅整秒精度，external/ 无 EP 目录快照可补亚秒，按①级通告原值照录整秒；多通告相对时标互证：GCN 44206 COLIBRÍ 起点 11:06:21 UT 标 37.20 min（实算 37.18 min）、GCN 44207 LCO 起点 11:28:01 UT 标 ~58.8 min（实算 58.85 min）、GCN 44209 LCO 起点 12:19:37.245 UT 标 ~1.84 hr（实算 1.841 hr）、GCN 44231 Mephisto 起点 17:53:31 UT 标 ~7.4 hr（实算 7.406 hr）",
+  "T0_offset": -85,
+  "T0_offset_ref": "GCN 44214（EP 团队精化分析）原文「The burst beginning at T0 = 2026-04-03 10:27:45 (UTC)」——事件起点早于 GCN 44204 星上触发时刻 85 s（10:27:45−10:29:10 实算 = −85 s，i.e. 85 s before the GCN 44204 trigger）；事件起点属另一物理量而非触发时刻更正，标准 T0 保持触发通告锚，事件起点落 T0_offset（B89-90 EP 锚定裁定，先例 EP260601a/EP260623a/EP260812a/EP251122a）",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
   "tag": [
     "fxt"
   ],
-  "pos_error": 0.5,
-  "pos_ref": "GCN 44206",
+  "pos_error": null,
+  "pos_ref": "GCN 44206（COLIBRÍ/DDRAGO PanSTARRS DR1 定标光学对应体天体测量位 RA=14:36:37.44=219.1560 deg、Dec=-25:30:14.2=-25.5039 deg J2000，原文未声明定位误差与置信水平；获 LCO GCN 44207/44209、Mephisto GCN 44231 与 EP-FXT 精化位 GCN 44214 互证，与 EP-FXT 精化位相距 2.521″）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "审核（2027-01-02，Rusty-Harpoon@Zcode(A)，PR #2812，batch 101）。【身份与同名异源四证排查】EP260403a＝Einstein Probe/WXT 星上触发（ID: 01709259505）的快速 X 射线暂现源（GCN 44204，2026-04-03T10:29:10 UTC），EP-FXT 自主跟随（GCN 44204/44214），光学对应体由 COLIBRÍ/DDRAGO 首报（GCN 44206）并获 LCO（GCN 44207/44209）与 Mephisto（GCN 44231）确认衰减。同名异源否证（GRB 260403A ≠ EP260403a，不建 alias）：①角距——Fermi/GBM GRB 260403A（bn260403105，GCN 44195 / external/fermi_gbm L1079：RA=236.25°, Dec=-31.01°, stat err 4.95°/5.0°）对本源 COLIBRÍ 光学位 (219.1560°, -25.5039°) 球面角距实算 57636.40″＝960.61′＝16.0101°（为 GBM 4.95° 统计误差的 3.23 倍 / 5.0° 的 3.20 倍）；②时差——EP-WXT 触发 (10:29:10Z) 晚于 GBM 触发 (02:31:27.704Z) +28662.296 s（+7.9617 h），即使对 EP 爆发起点 (10:27:45Z) 仍晚 +28577.296 s（+7.9381 h），而 GRB 260403A 为 T90=24.06±1.81 s（GBM 50–300 keV）/ 34(+4,-14) s（AstroSat CZTI 20–200 keV，GCN 44202）/ 24.5(+3.0,-4.0) s（GECAM-B 70–6000 keV，GCN 44217）的典型长暴；③物理与仪器——GRB 260403A 为硬 γ 射线亮长暴（10–1000 keV fluence=2.87e-6 erg/cm^2），本源为软 X 射线 FXT（WXT 0.5–4 keV 单峰 ~50 s，FXT 0.5–10 keV 衰减源），无成协 γ 射线触发；④引用链——{GCN 44195, 44202, 44217} 与本源 {GCN 44204, 44206, 44207, 44209, 44214, 44231} 零互引。另注：external/mpe_greiner/normalized.jsonl L27（grbgen.html L430 grb260403A.html）以「GRB 260403A」收录本 EP 源位（14h36m36s -25°30′，219.15/-25.5，误差 3′，Instrument=EP，XA=y，OT=y），系 Greiner 总表忽略同日更早 Fermi/GBM bn260403105 所致命名冲突，非本源正式 GRB 别名，为免与 Fermi GRB 260403A 混淆不入 alias。同日另 1 条 Fermi/GBM 触发 796931884/260403749（17:57:59.85 UT，晚于本源 +26929.85 s）已被 GCN 44211 正式否证为带电粒子事件（not a GRB）。Trigger_Instrument 由裸「WXT」规范化为「Einstein Probe/WXT」（GCN 44204 原文 triggered EP-WXT，FXT 为自主跟随非触发仪器）。【T0 与 T0_offset】标准 T0 保持 GCN 44204 WXT 触发时刻 2026-04-03T10:29:10Z（整秒照录，external/ 无 EP 目录快照可补亚秒）；GCN 44214 精化分析「The burst beginning at T0 = 2026-04-03 10:27:45 (UTC)」为事件起点（早于触发 85 s），按 EP 锚定裁定落 T0_offset=-85 s（纯元数据，不平移光变时间轴）。【定位链（§3.1）】现坐标 ra=219.156, dec=-25.5039＝GCN 44206 COLIBRÍ/DDRAGO PanSTARRS DR1 定标光学对应体天体测量位（14:36:37.44 = 219.1560 deg, -25:30:14.2 = -25.5039 deg J2000），属 §3.1 ①类光学对应体位置；因 GCN 44206 正文未声明定位误差，bot 原填 pos_error=0.5″ 无原文依据，按 §3.9（同款先例 EP260507a）置 null，pos_error_confidence 留空（不沿用 FXT 90% 口径）。逐对球面角距实算备查：对 EP-FXT 精化位 (219.1556, -25.5045, 10″ radius 90% C.L., GCN 44214) 2.521″；对 EP-FXT 初报位 (219.1572, -25.5069, 20″ radius 90% C.L., GCN 44204) 11.482″；对 EP-WXT 地面位 (219.150, -25.502, 3′=180″ radius 90% C.L., GCN 44204) 20.660″；对 mpe_greiner 位 (219.15, -25.5) 24.025″。【物理量与分类（§3.9）】WXT 平均未消光流量=1.6±0.3e-9 erg s^-1 cm^-2（0.5–4 keV，固定银河系 NH=5.6e20 cm^-2，光子指数 Γ=0.3±0.3，单峰持续 ~50 s 后因自主跟随中断，GCN 44214）；FXT 平均未消光流量=6.4±0.1e-11 erg s^-1 cm^-2（0.5–10 keV，自主观测起 10:33:22 UTC=T0_trig+252 s=T0_burst+337 s，曝光 3.6 ks，固定银河系 NH=5.6e20 cm^-2，Γ=1.94±0.02，GCN 44214）；按 §3.3 能量串 X 射线行不新增入 lc。tag=['fxt']（GCN 44204/44209/44214 明确 fast X-ray transient）；sub_tag=[]（WXT ~50 s 系自主跟随中断而非完整 T90，无分类依据）。【测光与去重】lc 保持 12 行（8 活跃 discard=n + 4 bot 重复留证 discard=y，0 新增、0 删除、0 条 X 射线 keV 行）：①GCN 44206（COLIBRÍ/DDRAGO r/z 2 活跃行）：上游笔误把观测日期写成 2026-04-04 并将结束相对时长写成 76.87 min（实为 2026-04-03 11:06:21–11:45:02 UT，由本通告 createdOn=2026-04-03T12:26:56.945Z 及起测 37.18 min≈37.20 min 双证；11:45:02−10:29:10=75.87 min）；取真实窗口中点 3391.5 s（半窗宽 1160.5 s，29 min 同时曝光之真实曝光中点不可恢复），纠 bot 旧行 3476.5 s（误用 10:27:45 历元致 +85 s 偏差）并清空派生消光列；②GCN 44207（LCO-SSO/Sinistro r 1 活跃行+1 弃用行）：180 s 单曝起 11:28:01 UT（+3531.0 s）→中点 3621.0 s、半曝 90.0 s，纠 bot L5 3706.0 s（+85 s 偏差）；L4 起点双导入行 3531.0 s 置 discard=y；③GCN 44209（LCO-SSO/SINISTRO r 1 活跃行+1 弃用行）：6×60 s=360 s 起曝 12:19:37.245 UT（+6627.245 s）→起点+半曝 6807.245 s、半曝 180.0 s（读出开销未给，真实 wall 中点不可恢复），纠 bot L7 6892.2 s（+85 s 偏差）；L6 起点双导入行 6627.0 s 置 discard=y；④GCN 44231（Mephisto 1.6m u/i/v/z 4 活跃上限行）：各 45.0×2=90 s 叠加，由 Start_Time 改为中点（+45 s，半曝 45.0 s：26706/26708/26852/26855 s；另 GCN 44231 正文误将 Quirola-Vasquez 引作 GCN 44207，实为 GCN 44209）；⑤GCN 44206 bot 误采 2026-04-04 笔误日期生成的 +24 h 双导入行 L12/L13（89791.0 s）置 discard=y 留证。8 活跃行全为 AB、PanSTARRS 定标、原文均明示未做银河系消光改正（Gext_corr=n）；全表 12 行 mjd 统一按 T0+time 重算至恰 7 位小数（|mjd−(T0+time)|≤0.005 s）。【检索留证（2027-01-02，全通道可复算）】①仓内 gcn/archive（46,198 篇，覆盖至 GCN 46319）正则 `260403` 命中 10 篇＝本源 6 篇（44204/44206/44207/44209/44214/44231）＋同名异源 GRB 260403A 3 篇（44195/44202/44217）＋Fermi 否证 1 篇（44211）；②external/：rssgrbag/lightcurve.jsonl（140 行）0 命中；grbsn_webtool/SourceData 0 命中；fermi_gbm/normalized.jsonl（4,345 行，实测快照止 2026-07-18）日期命中 1 条 bn260403105（异源）；mpe_greiner/normalized.jsonl（2,948 行，止 2026-05-27）命中 1 条命名冲突项 GRB 260403A（EP 源位）；③GCN 官方站 gcn.nasa.gov/circulars?query=EP260403a 命中 6 篇（与仓内一致；6 篇 JSON 正文逐字节核对一致）；④SciX（api.scixplorer.org，2027-01-02）：元数据与全文域 `\"EP260403a\" OR \"EP 260403a\"` 各 6 篇（全为上述 GCN）、`\"GRB 260403A\" OR \"GRB260403A\" OR \"bn260403105\"` 各 3 篇（全为异源 GCN）、`collection:astronomy (\"EP260403*\" OR \"EP 260403*\" OR \"260403a\" OR \"260403A\")` 共 9 篇（0 篇研究论文）、`full:\"01709259505\"` 1 篇（GCN 44204）、引用链 `citations(2026GCN.44204/44206/44207/44209/44214/44231)` 各 0 篇；⑤arXiv API（export.arxiv.org）：all:EP260403a / \"EP 260403a\" / 260403a / 260403A 均 0 篇；⑥TNS（www.wis-tns.org/search?...&format=tsv，已用已知源 2026gzf 阳性对照验证接口有效）：name=EP260403a 0 条、坐标锥 (219.1560, -25.5039) r=60″ 0 条。结论：无已发表研究论文（articles=[]），无可用新测光表，本 PR 补录 0 行，全部 12 行已逐行复核。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-02"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
