@@ -6,10 +6,10 @@
   "ra": 156.3312083,
   "dec": -27.69843611,
   "T0": "2025-02-15T02:32:03Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "WXT",
+  "T0_ref": "GCN 39329（EP 团队触发通告，①级）：\"The transient triggered EP-WXT at 2025-02-15T02:32:03 (UTC)\"（trigger ID 01709131576）；通告只给整秒、external/ 无 EP 目录快照（EP 源数据通道契约）、无亚秒可录",
+  "T0_offset": -8.059,
+  "T0_offset_ref": "GCN 39342（Fermi GBM 官方通告）：\"At 02:31:54.94 UT on 15 February 2025, the Fermi GBM ... triggered\"（trigger 761279519/250215105）＝EP 触发前 8.06 s（external/fermi_gbm 目录 trigger_time=2025-02-15T02:31:54.941Z、t90_start≈0.003 s→发射窗起点即触发时刻）；Konus-Wind GCN 39375 独立佐证：光变起点 ~T0−14 s（其 T0=02:32:10.387）→≈02:31:56（−6.6 s）；纯元数据、不改写光变时间轴",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": 4.61,
   "tag": [
     "fxt",
@@ -17,9 +17,9 @@
   ],
   "pos_error": 0.5,
   "pos_ref": "GCN 39330",
-  "redshift_type": "value",
+  "redshift_type": "spec",
   "redshift_ref": "GCN 39343",
-  "comment": null,
+  "comment": "2027-01-01 审核 Rusty-Harpoon@Zcode(A)。T0：保持 2025-02-15T02:32:03Z 不变——GCN 39329（EP 团队触发通告，①级）原文 'The transient triggered EP-WXT at 2025-02-15T02:32:03 (UTC)'（trigger ID 01709131576）；通告只给整秒、external/ 无 EP 目录快照（EP 源数据通道契约），无亚秒可录。T0_offset 新增 −8.059 s：Fermi GBM 于 02:31:54.94 UT 触发（GCN 39342/39327，①级；external/fermi_gbm 目录 trigger_time=2025-02-15T02:31:54.941Z、t90_start≈0.003 s→该触发即 50–300 keV 发射窗起点）＝EP 触发前 8.059 s；Konus-Wind（GCN 39375，①级）独立佐证 'light curve ... starts at ~T0-14 s'（其 T0=09130.387 s UT=02:32:10.387）→发射起点 ≈02:31:56（距 EP 触发 −6.6 s）；GBM/Konus 两值系不同仪器标记的同一先行发射相（相差 ~1.5 s），字段取仪器触发时刻（最精确定义点）；纯元数据、不改写光变时间轴（SCHEMA §2）。Trigger_Instrument：裸 'WXT'→'Einstein Probe/WXT'（GCN 39329 原文 WXT 触发；库内规范形，维护者规则强制）。定位：ra/dec 不动——NOT/ALFOSC OT 位（GCN 39330：10:25:19.49 −27:41:54.37、uncertainty ~0.5 arcsec）为已发表光学对应体天测位（§3.1 ①类优先）；pos_error=0.5 保持；pos_error_confidence 空（原文未声明置信水平）；EP/FXT 位 156.3301 −27.6997（20″ 90% C.L.，GCN 39329）距本位实算 5.76″；Swift-XRT enhanced 位 156.33119 −27.69834（3.6″ 90%，GCN 39336）距本位实算 0.35″（GCN 39336 原文 0.35 arcsec 一致）；EP/WXT 地面位 156.3430 −27.7040（2.9′ 90% C.L.，GCN 39329）距本位实算 42.59″。红移：z=4.61 为 GTC/OSIRIS 光谱红移（GCN 39343：Lyα 吸收 ~6820 Å+SiII/CII/SiIV/CIV；Wu+2025 Fig.1 GTC/OSIRIS 2D 谱同证 ~7100 Å 谱折）→redshift_type 由 value 改 spec。alias 证据串：「GRB250215A」←GCN 39327/39330/39342 等原文用名 'GRB 250215A'。GRB 250215A 成协四证（2027-01-01 实算，脚本 four_evidence.py）：①角距——OT 位距 GBM 目录位（external/fermi_gbm 156.331 −27.6983）实算 0.83″、距 Swift-XRT enhanced 位 0.35″、距 EP/FXT 位 5.76″、距 EP/WXT 位 42.59″（均在各自误差内）；②时差——GBM 触发 −8.059 s、SVOM/GRM 触发 +0.300 s（GCN 39335 02:32:03.300 UTC）、Konus-Wind 触发 +7.387 s（GCN 39375 02:32:10.387）、INTEGRAL SPI-ACS 信号与 GBM 'temporally coincident'（GCN 39331），均在 WXT 活动窗内；③台址几何——EP（软 X 射线）与 Fermi/INTEGRAL/AstroSat/SVOM/Konus（γ 射线）多空间平台同时各自触发、方向相容（GBM 目录位与 OT 位实算差 0.83″）；④引用链——GCN 39329 原文 'generally consistent with the likely long GRB 250215A (GCN #39327)'、GCN 39330 原文 'EP250215a is basically consistent with GRB 250215A ... they seem to be an identical event'、GCN 39336 'the Einstein Probe/WXT-detected burst GRB 250215A'、库内 22 篇通告中 13 篇同时使用 EP250215a 与 GRB 250215A 双名（另 4 篇以 EP-WXT/Einstein Probe 指称 EP 方，合计 17 篇双指认）。sub_tag=lgrb：external/fermi_gbm 目录 t90=13.3736±0.461526 s（50–300 keV、grb_type II，params.t90_obs 同源）；GCN 39342 'duration (T90) of about 13.4 s'；SVOM/GRM T90=29.8+7.8/−8.0 s（GCN 39335）；AstroSat CZTI T90=15(+9/−7) s（GCN 39334）；Konus-Wind 'long-duration'（GCN 39375）；rest-frame 2.3 s（GCN 39366）——多源一致 >2 s。测光检索留证（2027-01-01）：仓内 gcn/archive 全文检索——'EP250215|EP 250215' 22 篇、'GRB 250215A|GRB250215A' 并入同集、触发号 '01709131576' 1 篇/'761279519' 2 篇/'250215105' 2 篇——并集 22 篇（GCN 39327/39328/39329/39330/39331/39332/39333/39334/39335/39336/39339/39340/39341/39342/39343/39344/39345/39348/39353/39366/39375/39469）全部打开并逐行回通告原文核对（数值/历元锚/上限符号/星等系统）；SciX（api.scixplorer.org/v1，2027-01-01）多写法检索：q=EP250215a→16 命中（15 GCN+Wu+2025）、full:\"EP250215a\"→19、full:\"EP250215A\"→19、full:\"GRB 250215A\"→22、full:\"GRB250215A\"→2、full:\"250215a\"→24、body:\"EP250215a\"→4、body:\"GRB 250215A\"→3——研究论文共 7 篇且均实际打开：Wu+2025（Galaxies 13 62：Table 3 分类+Table A1 观测台志+Fig.1 GTC/OSIRIS 谱；无逐点测光表）、LiHL+2026（RAA 26：表复录 VT_R 19.30±0.10@1.070 h）、Qiu+2026（RAA 26：§7.2 z>4 名单）、LiQM+2026（ApJL 997：Table 1 样本、本源因无时均 X 射线流量被剔除出最终样本）、Meduri+2026（arXiv 2610.30722：样本表）、WangCW+2026（ApJ 997 BREAKFAST：正文提及）、Ravasio+2026（A&A 715：γ 样本表）——均无超出 GCN 的新光学测光；样本核对阴性：Aryan+2025（ApJS 281；arXiv 2504.21096 全文含附录 0 命中）、Chopra+2026（arXiv 2607.16420 0 命中）、Choza+2026（MNRAS 551；arXiv 2607.27439 0 命中）、LiangRD+2026（ApJ 999；arXiv 2602.06321 0 命中）；arXiv API all:\"250215A\"/all:\"EP250215a\" 元数据域 0 命中（无专文）；TNS 通道受限（API 401、name/pos CSV 检索仅表头 0 行、已知对象 SN 2025kg 同通道验证亦空→通道无效非真空）已登记 audit/unverified.tsv；各 GCN 未见 AT 号；IceCube-Cascade 250215A（GCN 39356）系同日独立中微子级联警报（警报时刻 10:57:22.720 UTC、距爆发 8.4 h、正文无 GRB 250215A 交叉引用）非本事件、其灵敏度上限不入 lc；MASTER 两篇（GCN 39328/39332）为误差盒扫描上限（指向中心距 OT 实算 6.84°/23.06′）按 2026-12-20 维护者裁定不入 lc 不入 unverified.tsv。lc 14 行→15 行：12 行修订（NOT z/Gemini/LCO×2/Mephisto×4/SYSU J/NOT i/OPD/COLIBRI 按通告起止窗口取中点锚或原文中点、补 time_err、mag_system 逐行核对、Gext_corr 逐行留证、bot 幻影值清除）、2 行删除（原 CSV 第 4 行 Gemini-South i=20.05@22635.5 s、第 13 行 NOT i=21.32±0.06@83871.6 s——均于所引 GCN 原文无出处且系相邻行同测量重复）、3 行新增（SVOM/VT VT-R/VT-B：GCN 39333；Swift/UVOT u：GCN 39345）；全表 mjd 为 T0+time 恰 7 位小数换算值、|mjd−(T0+time)|≤1 s 全表断言通过；派生消光列全空；本源无 X 射线行。articles[] 新增 6 篇（LiHL+2026/Qiu+2026/LiQM+2026/Meduri+2026/WangCW+2026/Ravasio+2026；Wu+2025 为 bot 既有）。",
   "sub_tag": [
     "lgrb"
   ],
@@ -42,7 +42,12 @@
         "v": 2.383885918003565
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
   "articles": [
     {
@@ -51,6 +56,42 @@
       "source": "bot",
       "title": "Early Optical Follow-Up Observations of Einstein Probe X-Ray Transients During the First Year",
       "url": "https://ui.adsabs.harvard.edu/abs/2025Galax..13...62W"
+    },
+    {
+      "name": "LiHL+2026",
+      "url": "https://doi.org/10.1088/1674-4527/ae75cd",
+      "title": "SVOM/VT: Overview of Data Processing and GRB Identifications with X-band Data",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Qiu+2026",
+      "url": "https://doi.org/10.1088/1674-4527/ae75d1",
+      "title": "SVOM/VT: Instrument Overview, Science Objectives, and First-Year Performance",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "LiQM+2026",
+      "url": "https://doi.org/10.3847/2041-8213/ae2012",
+      "title": "New Evidence for Extragalactic Einstein Probe Transients Associated with Long Gamma-Ray Bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Meduri+2026",
+      "url": "https://arxiv.org/abs/2610.30722",
+      "title": "Search for high-energy neutrinos from Einstein Probe detected Fast X-ray Transients using 14 years of IceCube muon track data",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "WangCW+2026",
+      "url": "https://doi.org/10.3847/1538-4357/ae2eae",
+      "title": "BREAKFAST: A Framework for General Joint Burst Advocate Duty and Follow-up Guidance of Multiple Gamma-Ray Monitors",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Ravasio+2026",
+      "url": "https://doi.org/10.1051/0004-6361/202662045",
+      "title": "The (missing) gamma-ray counterparts to Einstein Probe events: I. Search for keV-GeV counterparts of Einstein Probe fast X-ray transients",
+      "source": "Rusty-Harpoon@Zcode(A)"
     }
   ],
   "host_galaxy": null
