@@ -1,28 +1,32 @@
 {
   "transient_id": "EP260417a",
-  "alias": [
-    "GRB260417A"
-  ],
+  "alias": [],
   "ra": 245.3228,
   "dec": -22.024,
   "T0": "2026-04-17T00:23:02Z",
-  "T0_ref": null,
+  "T0_ref": "GCN 44325（Wang et al.）原文 'The source was detected at 2026-04-17 00:23:02 (UTC)'；通告整秒、无亚秒，external/ 无 EP 目录快照无目录亚秒可补；GCN 44337 精化通告同值互证",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "WXT",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
   "tag": [
     "fxt"
   ],
-  "pos_error": 0.5,
+  "pos_error": 1.0,
   "pos_ref": "GCN 44326",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "2027-01-02 审核（Rusty-Harpoon@Zcode(A)，PR #2808，batch101）。【身份/触发】EP260417a＝GCN 44325 EP 团队通告的 Einstein Probe/WXT X 射线暂现源（原文 'detection of an X-ray transient by the Wide-field X-ray Telescope (WXT) … designated EP260417a'、'The source was detected at 2026-04-17 00:23:02 (UTC)'）；通告只给整秒、无亚秒可录，external/ 无 EP 目录快照（EP 源数据通道契约），T0 未改；GCN 44337 精化通告同值互证（'was detected … at 2026-04-17 00:23:02 (UTC)'），无 'the event started at' 句式、无 >1 s 真偏移证据，T0_offset 不设。【同名异源排查 GRB 260417A：四证不全通过，撤除 bot 无据 alias】Fermi/GBM GRB 260417A（trigger 798077410.198084/260417007，GCN 44317）触发 2026-04-17T00:10:05.198084 UT、RA=252.0 Dec=-19.8（stat 3.4 deg）：①角距实算（haversine）——本源 FXT 精化位(245.3232,-22.0249)（GCN 44337）vs GBM 位＝6.6210 deg（=1.95 倍 GBM 3.4 deg 统计误差）、WXT 位(245.324,-22.023)＝6.6197 deg、TRT 光学位(245.3228,-22.0240)＝6.6211 deg；②时差实算——WXT 探测晚于 GBM 触发 776.802 s；③台址/仪器几何——GBM 侧无独立定位精化（无 Swift 观测、无光学对应体，MASTER 44333 GRB 误差盒扫描无探测），6.6 deg 超出已公布统计误差而系统误差未量化，位置不能证实一致；④引用链——GCN 44337 原文 'it is possible that GRB 260417A is the Gamma-ray counterpart of EP260417a'、GCN 44349 原文 'possibly by EP'（双向均仅 possible、无确认句），MASTER 对两族误差盒分开独立观测（44333 vs 44338）。四证不成立→按同名异源四证标准（2026-12-30 维护者三案同口径）不保 GRB alias（bot 原值无证据串）；亦无否证证据，列待决①。【定位】ra/dec＝GCN 44326 TRT 0.7m（TRT-CTO）WXT 误差圆内光学候选体 'R.A. (J2000) = 16:21:17.47 (245.3228), Dec. (J2000) = -22:01:26.31 (-22.0240)'，未改；pos_error 0.5（bot）→1.0（GCN 44326 原文 'with an uncertainty of ~ 1.0 arcsec'，旧值备查）；来源未声明置信水平→pos_error_confidence 留空；GCN 44337 FXT 精化位(245.3232,-22.0249、10 arcsec radius 90% C.L.)与 TRT 位差 3.504″（实算，在其 10″ 内互证），X 射线位精度差于光学对应体位故不采用。【lc 处置】原 2 行：删 1、留 1、增 1。删除原 CSV 数据行 1（time=153879.0 s、mjd=61148.797002314815、r 19.3 AB UL、GIT 0.7m、GCN44342）——GCN 44342 原文明为 EP260417b 观测（'We observed the field of EP260417b detected by Einstein Probe (Ni et al., GCN 44323)'），EP260417b WXT 位(151.114,51.964)与本源角距 109.7109 deg（实算），且其表列 tmid-t0=41.78 h 与 EP260417b 触发(01:21:04)差 41.7881 h 精确吻合、与本源触发差 42.7553 h 不符（实算），确证 bot 误挂；EP260417b 不在库不迁行（待决②）。GCN 44344 GIT 行保留原样（time=161482 s↔mjd 61148.885 与 T0 自洽；原文 'Upper limit (AB)'、'not corrected for Galactic extinction'）；新增 GCN 44326 TRT r=20.30±0.03 探测行（~7.92 hr 近似中点、曝光时长未给→time_err 留空；PS1 DR2 定标→mag_system=AB 推定；Gext_corr=n）。【MASTER GCN 44338】38 行（31 常规+7 Coadd、36 个独立指向中心；R2 复核更正原写 18 行）C 滤光片误差盒扫描限量（指向中心距源位最近 418.7″、实算），按 2026-12-20 裁定（宽视场误差框扫描限量不入 lc、不入 unverified.tsv）不入库，本句即留证。【检索留证（2027-01-02，检索式与命中数可复算）】①仓内 gcn/archive 46,198 篇（止于 GCN 46319=2026-11-18）：正则 'EP\\s?-?260417|EP260417' 7 命中（44323/44325/44326/44337/44338/44342/44344，其中 44323/44342 属 EP260417b）、正则 'GRB\\s?-?\\s?260417|260417A' 7 文件命中〔其中 44331/44343 系 GRB 260417B 撞名〕/正文出现 12 次（R2 复核更正原写 11 命中）；引用链扫描 \\b44325\\b、\\b44326\\b、\\b44337\\b、\\b44338\\b、\\b44344\\b 命中 8 文件（另 33895 命中为 2023 年 MASTER 通告 Tmid−T0 曝光时长列假阳性）；external/rssgrbag/lightcurve.jsonl '260417' 0 命中；external/grbsn_webtool/SourceData/ 无 260417 条目。②gcn.nasa.gov 官方站：query=EP260417a 恰 5 篇（44325/44326/44337/44338/44344）、query=260417A 恰 5 篇（44317/44330/44333/44337/44349），并集 9 篇＝仓内两族集合，无 >46319 晚期通告。③SciX api.scixplorer.org：元数据域 q=EP260417a 5 命中、q=\"GRB 260417A\" 5 命中；全文域 t=full 5+5——全部为 GCN 通告、研究论文 0 篇。④arXiv API：all:\"EP260417a\" 0 命中、all:\"GRB 260417A\" 0 命中。⑤TNS 通道受限（API 需凭据：POST /api/get/search 无凭据 HTTP 401；web 检索页 JS 渲染不可机读），见 unverified.tsv search-limited。⑥结论：无研究文献、无 TNS 名，测光入库仅 GCN 44326 一行。【分类】tag 保持 fxt；GRB 260417A 的 CZTI T90=29(+3,−15) s（GCN 44330）/SVOM GRM T90=38(+15,−10) s（GCN 44349）属 GRB 260417A，关联未证不用于本源 sub_tag，sub_tag 留空待决。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-02"
+    }
+  },
   "articles": [],
   "host_galaxy": null
 }
