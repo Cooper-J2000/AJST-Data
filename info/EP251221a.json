@@ -3,8 +3,8 @@
   "alias": [],
   "ra": 104.531,
   "dec": 23.374,
-  "T0": "2025-12-22T03:00:12Z",
-  "T0_ref": null,
+  "T0": "2025-12-21T21:39:06Z",
+  "T0_ref": "GCN 43178（EP 团队通告）：EP-WXT alert 01709250307 触发时刻 2025-12-21T21:39:06 (UTC)，整秒照录（通告无亚秒；external/ 无 EP 目录快照）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Einstein Probe/WXT",
@@ -12,19 +12,24 @@
   "tag": [
     "fxt"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 180,
+  "pos_ref": "GCN 43178：R.A. = 104.531 deg, DEC = 23.374 deg (J2000)，uncertainty 3 arcmin in radius (90% C.L. statistical and systematic)；3'＝180\"",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "2027-01-01 审核（Rusty-Harpoon@Zcode(A)，PR #2787，batch100）。【身份/触发】EP251221a＝GCN 43178 EP 团队通告的 Einstein Probe/WXT 快 X 射线暂现源（原文 'We report on the detection of a fast X-ray transient by the Wide-field X-ray Telescope (WXT) on board the Einstein Probe (EP) mission, designated EP251221a'）；星上触发号 01709250307（原文 'triggered EP-WXT (ID: 01709250307) at 2025-12-21T21:39:06 (UTC)'）；WXT 观测 'the event lasted for ~100 s'。external/ 无 EP 目录快照（EP 源数据通道契约），T0/定位/触发时刻只能回 EP 团队 GCN 通告原文，通告只给整秒、无亚秒可录。【同名异源排查①GRB 251221A：四证全否，不设 GRB alias】同日 Swift/Fermi 事件 GRB 251221A（GBM trigger 787987473.613216/251221225，GCN 43164，2025-12-21T05:24:28 UT；Swift/BAT trigger 1426088，GCN 43166，05:24:31 UT）与本源：①角距实算（haversine）——WXT 位(104.531,+23.374) vs Swift-XRT enhanced 位(101.42801,+0.73241，GCN 43166)＝22.8410 deg（＝456.8 倍 WXT 3' 误差圆半径）、vs BAT 星上位(101.408,+0.729)＝22.8470 deg、vs COLIBRI 光学对应体(101.42804,+0.73189，GCN 43168)＝22.8416 deg；②时差实算——本源触发 21:39:06 与 BAT 触发差 58475 s（16.243 h）、与 GBM 触发差 58478 s，非同发；③台址/仪器几何——GRB 251221A 有 Swift-XRT fading 源（BAT 圆内 73\"）与 COLIBRI 光学对应体（0.5\" 位，r>24.2/z=22.26±0.18）在其自定位处成协，均在 Dec≈+0.7°，与本源 Dec=+23.37° 相距 22.8°，无成协可能；④引用链——仓内 46,198 篇精确模式 'GCN 43178' 实查恰 4 篇引用者（43196/43198/43217/43220，即 EP 族全部跟随通告），GRB 族 12 篇（43164/43165/43166/43168/43174/43175/43177/43179/43180/43183/43206/43234）引 GBM 43164/Swift 43166（GCN 43206 原文 'Fermi/GBM GCN 43164; Swift GCN 43166'），两族零互引→判为同名异源（EP251221a 与 GRB 251221A 无关；2026-12-30 维护者同名异源三案同口径；GRB 251221A 为库内独立源 info/GRB251221A.json，无跨源迁移）。【同名异源排查②ATEL 17589：OT 2025alij 明确无关】COLIBRI 在本源跟随期间发现 OT 2025alij（RA=06:57:45.53, Dec=+23:22:18.2 J2000（~0.2\"），r=21.38±0.01；ATEL 17589，2026-01-10），原文 'This source was discovered during the follow-up of the Einstein Probe alert EP251221a, but is located well outside the WXT error box, so we consider them unrelated'——实算距 WXT 位 5.030'（301.8\"，1.68 倍误差圆半径），发现者自判无关：不入本源 alias/lc，该通告亦未给 EP 位处限量。【T0】原 bot 值 2025-12-22T03:00:12Z（extra_data.t0_basis=meta_trigger）恰＝GCN 43196 NOT 观测起点（原文 'Observations were obtained in the r and z band, starting on 2025-12-22 at 03:00:12 UTC (5.35 hr after the WXT trigger)'），属 Issue #84 族把后续望远镜观测起点误作触发；按 EP 触发通告改锚 2025-12-21T21:39:06Z（GCN 43178 原文整秒照录，通告无亚秒、external/ 无 EP 目录可补）。独立互证：GCN 43196 原文 5.35 hr 反算 03:00:12−5.35 h＝21:39:06 逐秒吻合；GCN 43198 MASTER-Tunka '48513 sec after trigger time at 2025-12-22 11:07:39 UT' 反算＝21:39:06 逐秒吻合。全 5 通告（43178/43196/43198/43217/43220，官方事件页与仓内档案同集合，截至 2027-01-02）无精化分析通告、无 'the event started at' 句式，无 >1 s 真偏移证据，T0_offset 不写。δ＝T0_old−T0_new＝+19266 s；lc 全表 5 行（无 X 射线 keV 行）行数行序不变，time 取 GCN 原表 t_mid−T0（WXT 触发历元）原值、mjd:=T0+time 重算（恰 7 位小数），见各行 comment。【定位】ra/dec=104.531/+23.374＝GCN 43178 WXT 位（J2000，坐标未动）；补 pos_error=3'＝180\"（pos_error_unit 保持 arcsec）、pos_error_confidence=90（原文 '3 arcmin in radius (90% C.L. statistical and systematic)'）、pos_ref=GCN 43178。优先级裁定：无 FXT 精化通告、无已发表光学对应体（NOT/LT/PRIME 全非探测，ATEL 17589 的 2025alij 明确无关）→维持触发仪器 WXT 位（§3.1③）。【分类】tag=[fxt]：GCN 43178 通告自称 fast X-ray transient（tags.json 受控词 fxt，原库一致保留）；性质未确证备查：无 GRB 成协（排查①）、无光谱/多波段证认、无红移（全部通告无 z）→sub_tag 留空、redshift=null；Trigger_Instrument=Einstein Probe/WXT（规范形，通告实证 WXT 触发，原库一致）。【测光检索留证（2027-01-02，检索式+命中数可复算）】①仓内 gcn/archive 46,198 篇全文检索：子串 'ep251221'（不分大小写）命中 5 篇＝43178/43196/43198/43217/43220；'251221a' 命中 17 篇（本源 5＋GRB 251221A 12）；触发号 '01709250307' 命中 1（43178）；引用链精确模式 'GCN 43178' 命中恰 4 篇＝43196/43198/43217/43220（另有 5 篇含数字串 43178 系 NOMAD1 星号 0243178 等巧合，逐篇实查排除）；②GCN 官方站 gcn.nasa.gov/circulars?query=EP251221a＝'5 results found'（2027-01-02 实取，与仓内同集合）；③SciX api.scixplorer.org/v1/search/query（Bearer 实测 200）：q='EP251221a' numFound=6（5 GCN＋ATEL 17589）、q='EP 251221a'=0、q='251221a'=10（全 GRB 251221A 族通告）、abstract:'EP251221a'=6、body:'EP251221a'=0、body:'01709250307'=0；引用链 citations(2025GCN.43178....1D)/(2025GCN.43196....1H)/(2025GCN.43198....1L)/(2025GCN.43217....1B)/(2025GCN.43220....1P) 均 numFound=0；④ATEL 官方站 astronomerstelegram.org/?read=17589（2027-01-02 实取）＝排查②无关 OT 通告、无 EP 位限量；⑤arXiv export.arxiv.org API：all:'EP251221a' totalResults=0、all:'251221a'=0；⑥TNS www.wis-tns.org/search?name=EP251221a＝'No results found'（2027-01-02）；⑦external/rssgrbag/lightcurve.jsonl 全 140 行 0 命中；⑧external/grbsn_webtool/SourceData 无 251221 条目。结论：零研究论文、零样本论文，articles=[]；全部可用测光信息即 5 篇 GCN 通告的非探测上限，均属误差圆/指向深度限量（见下段），无源位测光可入库。【2026-12-20 裁定处置（宽视场/误差圆深度限量不入 lc）】本源无精化位（仅 WXT 3' 圆）、无光学对应体，全部已发表上限均非源位置测量。lc 原有 5 行（bot 导入）全部按裁定撤回置 discard=y 留证（非删除，行注详证）：GCN 43196 NOT/ALFOSC r>23.5/r>23.8/z>22.3（原文 'No new optical source is detected within the EP/WXT error circle' 下的叠图 5-sigma 深度表；同型先例 EP260316a Xinglong 2.16m g~22.00）＋GCN 43217 Liverpool Telescope/IO:O r>22.6/i>22.5（原文 'do not detect any new objects within the EP/WXT error region' 的 3-sigma 叠图深度）。未入库限量备查（不入 lc、不入 unverified.tsv）：GCN 43198 MASTER 指向中心限量 6 条（Tunka C 60 s 14.1/13.3@11:07:39 UT、MASTER- C 180 s 18.9/18.4@12:08:30 UT、Kislovodsk C 180 s 18.2/18.3@2025-12-23 01:35:42 UT——六个指向中心距 WXT 位实算 14.34'–78.91'，全在 3' 误差圆外，误差盒扫描/指向中心限量）＋GCN 43220 PRIME J>21 AB（3-sigma，J/H，'~24h after the trigger'，原文 'do not detect any uncatalogued source down to J>21 AB (3-sigma) not corrected for galactic extinction in the WXT error region'——误差区域扫描限量）。本源按仅有宽场跟随的零测光条目结案：lc 保留 5 行 discard=y 留证，有效测光行 0。【元数据备注】bot 时代键 bot_created/src 保留（建库溯源），t0_basis/t0_note 更写为新锚依据（旧 t0_note 't0 为 meta trigger-time（真实触发时刻）' 与本次触发锚更正矛盾，Issue #68 同判）；alias 留空：id 即通告用名（5 篇 subject 全形 'EP251221a: ...'，GCN eventId 同），无 GCN/目录别名、无 TNS 名。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "EP 触发通告：GCN 43178 WXT trigger time 2025-12-21T21:39:06 UTC（整秒照录）",
+    "t0_note": "T0=EP-WXT alert 01709250307 触发时刻；原 bot 值 2025-12-22T03:00:12Z 系 GCN 43196 NOT 观测起点误锚（观测起点误锚家族，Issue #84 同型），δ=T0_old−T0_new=+19266 s，lc 全表 time/mjd 已随新 T0 重算",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
   "articles": [],
   "host_galaxy": null
