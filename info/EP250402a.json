@@ -3,28 +3,33 @@
   "alias": [],
   "ra": 172.1798,
   "dec": -47.2954,
-  "T0": "2025-04-03T07:06:41Z",
-  "T0_ref": null,
+  "T0": "2025-04-02T12:29:06.850Z",
+  "T0_ref": "GCN 40017（EP 初始通告触发句原文：We report on the detection of a fast X-ray transient EP250402a (trigger ID: 01709133860) at 2025-04-02T12:29:06.850 (UTC) by the Wide-field X-ray Telescope (WXT) on board the Einstein Probe (EP) mission）",
   "T0_offset": null,
   "T0_offset_ref": null,
-  "Trigger_Instrument": "Einstein Probe",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
   "tag": [
     "fxt"
   ],
-  "pos_error": null,
-  "pos_ref": null,
+  "pos_error": 10,
+  "pos_ref": "GCN 40038（EP-FXT 精化位原文：an uncatalogued X-ray source at the coordinates (J2000): R.A., Dec. = 172.1798, -47.2954 deg, with an uncertainty of about 10 arcsec (radius, 90% confidence level, including both statistical and systematic errors)）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "重审（2027-01-01，Rusty-Harpoon@Zcode(A)）。【T0 改正】旧 t0=2025-04-03T07:06:41Z 与 GCN 40081 PD 1.3m 观测起点逐字吻合（beginning at 2025-04-03 07:06:41 UT）——bot 误把后续望远镜观测起点当触发时刻（Issue #84 族；旧 t0_basis=meta_trigger/t0_note 不可信）；标准 T0 改为 EP 触发通告 GCN 40017 的 WXT 触发时刻 2025-04-02T12:29:06.850 UTC（trigger ID 01709133860；亚秒照录，2026-12-06 d8da5ea6 裁定）；δ=T0_new−T0_old=−67054.15 s，lc 两行已随新 T0 重算 mjd=T0+time（恰 7 位小数、行数行序不变）；EP-FXT 精化通告 GCN 40038 两个跟随历元（2025-04-03T07:25:06 与 17:11:45）原文自称 about 18.93/28.71 hours after the trigger、实算 18.933/28.711 hr——通告取整精度内自洽回指 GCN 40017 触发；无 refined 通告另给 event start 量→T0_offset 不适用（留空）。【Trigger_Instrument 规范化】Einstein Probe→Einstein Probe/WXT：GCN 40017 触发句明写 by the Wide-field X-ray Telescope (WXT)（rule 20 规范形）。【定位】保留 bot 已取的 FXT 精化位 ra/dec=172.1798/-47.2954（GCN 40038，10″=90% C.L. 含统计+系统差）→补 pos_error=10、pos_ref、pos_error_confidence=90；WXT 初始位 172.168/-47.290、2.5′=150″（90% C.L.，GCN 40017）备查；本源无已发表光学对应体（GCN 40046/40081 双上限均未探测）。【身份/别名四证：同名异源陷阱实证排除，EP250402a ≠ GRB 250402A】①角距逐对实算（haversine）：本源 FXT 位 172.1798/-47.2954 ↔ GRB 250402A SVOM/VT 光学位 213.40915/-5.93013（GCN 40015）=54.3194°=195550″，远超 WXT 2.5′=150″ 与 ECLAIRs 90% 3.42′=205.2″ 误差圆；②时差逐对实算：EP WXT 触发 12:29:06.850 vs SVOM/ECLAIRs Tb 23:07:56（GCN 40014）=+10.647 h，EP 事件持续约 80 s（GCN 40017）与 ECLAIRs T90≈35 s（GCN 40014）不重叠；③几何：两触发来自不同卫星各自独立视场、54.32° 角距下光行时间/可观测性无任何关联；④引用链：EP250402a 通告（40017/40038/40046/40081）与 GRB 250402A 通告（40014/40015/40019/40020/40021/40022/40023/40027/40030/40033/40047/40049/40062/40082）互不以对方为同一事件引用，GCN 40040 证明 EP-FXT 对 GRB 250402A 系另行定点跟随（213.4094/-5.9295）——四证全否→不建 alias（保持 []）。另 GRB 250402B（AstroSat CZTI，GCN 40016，峰 09:13:57.65 UTC、T90=0.93 s）与 EP 触发差 3.25 h、短暴性质不符→亦非同事件。【测光检索留证（2027-01-02 实测）】①仓内 gcn/archive 46,198 篇全库 python 扫描（模式 'EP 250402a'/'EP250402a'/大小写不敏感 '250402a'）：命中 19 篇（40014/40015/40017/40019/40020/40021/40022/40023/40027/40030/40033/40038/40040/40046/40047/40049/40062/40081/40082），其中 eventId=EP250402a 仅 4 篇（40017/40038/40046/40081）、其余 15 篇属同名异源 GRB 250402A/B；'-47.29' 另中 21116（LIGO 星表列）/44301（'t0 -47.29h' 字符串）均与本源无关；②external/rssgrbag 与 external/grbsn_webtool grep 'EP250402a'/'01709133860'/'172.1798' 均 0 命中；③SciX（api.scixplorer.org，Bearer token）：元数据域 \"EP250402a\" numFound=4（即上述 4 篇 GCN 题录）、全文域 full:\"EP250402a\" numFound=4（同前）、full:\"EP 250402a\" numFound=0、full:\"01709133860\" numFound=1（GCN 40017）、full:\"172.1798\" numFound=12（仅 GCN 40038 属本源、余 11 条为数字撞车的核物理/生物分类等非暂现文献）、citations() 于 4 篇 GCN bibcode（2025GCN.40017....1L/40038/40046/40081）均 numFound=0；④arXiv API all:\"EP250402a\" 与 all:\"250402a\" 均 0 条；⑤样本文献实下载全文检索（pdftotext 双模式）：Aryan 2026（arXiv 2612.16274，Lulin 42 FXT 样本）与 Ravasio 2026（arXiv 2610.28734=A&A 715 A402，首年 72 FXT γ 对应体搜索）正文均无 '250402' 子串（样本止于 2025-02（至 EP250226a，论文自述 February 2024 to February 2025），不含本源）；⑥TNS www.wis-tns.org HTTP 403（无 API 凭据，unverified.tsv 通道级登记）；⑦GCN 官方站 gcn.nasa.gov/circulars/40017 实取 200、事件聚合页 /events/ep250402a 本会话 404——完备性以仓内 archive 全库扫描为据（覆盖至 GCN 46319＞40082；2025-04-02–04-05 时间窗逐篇扫描无其他任务于 12:29 UTC 报告本事件）。结论：无研究文献级测光；本源测光仅 GCN 40046/40081 两条光学上限（均已入库并按原文重锚），本 PR 新增 0 行。【tag】fxt 保留（GCN 40017 通告原文 fast X-ray transient）；无 γ 射线成协证据（SVOM/Fermi 4 月 2 日触发均为另两事件）不加 grb；sub_tag 留空：通告只给 event lasted for about 80 seconds、无目录 t90 与光谱分类。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "gcn_trigger_notice",
+    "t0_note": "审核改正（2027-01-01）：旧 t0 2025-04-03T07:06:41Z 为 GCN 40081 PD 1.3m 观测起点（Issue #84 族误锚）、非触发时刻；现取 GCN 40017 EP WXT 触发 2025-04-02T12:29:06.850 UTC（δ=−67054.15 s）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
   "articles": [],
   "host_galaxy": null
