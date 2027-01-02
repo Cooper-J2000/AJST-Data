@@ -1,31 +1,87 @@
 {
   "transient_id": "EP241217b",
   "alias": [
-    "GRB241217A"
+    "GRB 241217A"
   ],
-  "ra": 84.1513626,
-  "dec": -25.2970374,
-  "T0": "2024-12-17T16:58:04Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "WXT",
+  "ra": 84.1513375,
+  "dec": -25.2970528,
+  "T0": "2024-12-17T16:58:04.349Z",
+  "T0_ref": "GCN 38606（EP Team）：「EP241217b triggered the on-board processing unit of the Wide-field X-ray Telescope (WXT) at 2024-12-17T16:58:04.349 (UTC)」——EP 触发通告亚秒照录（2026-12-06 d8da5ea6 裁定）；SVOM/ECLAIRs Tb=2024-12-17T16:57:13 UTC（GCN 38594，整秒，external/swiftgrbba 快照 trigger_time=2024-12-17T16:57:13.000Z 互证）；external/fermi_gbm 无 onboard 触发（GCN 38625 实证；38595 为同日他源 EP241217a 之 GBM 通告，勿混）；EP 无 external/ 目录快照，T0 锚即①级 EP 触发通告",
+  "T0_offset": -51.349,
+  "T0_offset_ref": "GCN 38594（「triggered and located the long duration GRB 241217A (sb24121704) starting at 2024-12-17T16:57:13 UTC (Tb)」）＋GCN 38606（「About 10 seconds after the trigger of GRB 241217A ..., EP began to observe the scheduled field which happened to cover GRB 241217A」）——真实爆发起点（ECLAIRs Tb）早于 EP/WXT 星上触发 51.349 s；EP 自 Tb+10 s 起才覆盖本源（53-134 s slewing 缺窗），T0_offset 仅元数据、不改写光变时间轴",
+  "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": 1.879,
   "tag": [
     "fxt",
     "grb"
   ],
-  "pos_error": 0.5,
-  "pos_ref": "GCN 38600",
-  "redshift_type": "value",
-  "redshift_ref": "GCN 38637",
-  "comment": null,
+  "pos_error": 0.057,
+  "pos_ref": "GCN 38966（VLA 射电对应体：「RA: 05:36:36.321 +- 0.003 / Dec: -25:17:49.39 +- 0.04」→84.1513375/−25.2970528；误差 sqrt((0.003 s×15″/s×cosδ)^2+0.04″^2)=0.057″ 实算）",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 38637（VLT/X-shooter，「tentative VLT spectroscopic redshift z=1.879」，[O III] λ5007）",
+  "comment": "审核 2027-01-01 Rusty-Harpoon@Zcode(A)，claim PR #2738。【T0】旧值 2024-12-17T16:58:04Z（bot 整秒）→2024-12-17T16:58:04.349Z：GCN 38606 原文「EP241217b triggered the on-board processing unit of the Wide-field X-ray Telescope (WXT) at 2024-12-17T16:58:04.349 (UTC)」，亚秒照录（2026-12-06 commit d8da5ea6 裁定）；δ=+0.349 s，全表 mjd:=T0+time 重算恰 7 位小数（本源 lc 无 band 含 keV 的行，X 射线时间轴问题不存在）。SVOM/ECLAIRs 触发 Tb=2024-12-17T16:57:13 UTC（GCN 38594，整秒；external/swiftgrbba 快照 trigger_time=2024-12-17T16:57:13.000Z、trigger_obs=SVOM 互证；external/fermi_gbm/fermi_lat/konus_wind/swift_bat 均无本源触发条目——GBM 仅为 sub-threshold，GCN 38625 实证；38595 为同日他源 EP241217a 之 GBM 通告，勿混）；EP 无 external/ 目录快照，T0 锚即①级 EP 触发通告。【T0_offset=−51.349 s】真实爆发起点＝ECLAIRs Tb（GCN 38594「triggered and located the long duration GRB 241217A (sb24121704) starting at 2024-12-17T16:57:13 UTC (Tb)」），早于 EP 星上触发；GCN 38606「About 10 seconds after the trigger of GRB 241217A (GCN 38594), the Einstein Probe (EP) began to observe the scheduled field which happened to cover GRB 241217A」——EP 仅自 Tb+10 s 起覆盖本源（WXT 光变首脉冲 10-620 s、53-134 s slewing 缺窗），星上触发迟至 Tb+51.3 s；T0_offset 仅元数据、不改写光变时间轴。【Trigger_Instrument】裸「WXT」→规范形「Einstein Probe/WXT」（rule 20；GCN 38606 WXT 触发实证）。【定位】旧值 ra=84.1513626 dec=−25.2970374 pos_error=0.5″＝SVOM/VT 光学对应体（GCN 38600「RA, Dec = 84.1513626, -25.2970374 ... with an uncertainty of 0.5 arcsec」，VT_B/VT_R 堆栈 vs DESI Dr10；置信水平未声明→pos_error_confidence 留空）→新值 VLA 射电对应体天体测量位（GCN 38966「RA: 05:36:36.321 +- 0.003 / Dec: -25:17:49.39 +- 0.04」＝84.1513375/−25.2970528；误差合成 sqrt((0.003×15×cosδ)^2+0.04^2)=0.057″ 脚本实算；置信未声明→留空）；§3.1 优先级①类取最终精化值，与 VT 位差 0.099″（实算）；并列备查：Swift-XRT enhanced（GCN 38599，84.15110/−25.29680，2.5″/90%，与 VT 差 1.209″）、SVOM/MXT（GCN 38594 25″/90%，GCN 38622 精化一致，差 7.62″）、EP/FXT（GCN 38606，84.1499/−25.3003，20″/90%，差 12.67″）、EP/WXT（84.167/−25.281，2.8′/90%，差 76.97″）；GCN 38966 自述「consistent with the X-ray (GCN 38599), optical (GCN 38600; 38642), and radio (GCN 38750) position of the transient」。【alias 四证】EP241217b↔GRB 241217A：①角距上列逐对实算；②时差＝EP WXT 触发−SVOM Tb＝51.349 s（GCN 38606 自述「about 53 seconds after the trigger of GRB 241217A」）；③几何：GCN 38606「the scheduled field which happened to cover GRB 241217A」＋「The FXT position is consistent with the X-ray/optical afterglow positions of GRB 241217A (GCN 38594, 38599, 38600)」；④引用链：GCN 38606 标题「EP241217b/GRB 241217A」，38619/38621/38623/38628/38635/38637/38642/38649/38676/38750/38966 标题双名并记，GCN 38622 引「Zhou et al. GCN 38606」——四证成立，GRB 241217A（GCN 原文用名、含空格；bot 旧形 GRB241217A 备查）以裸名入 alias。同名异源警示：同日 EP241217a↔GRB 241217B（z=4.59，GCN 38593；external/mpe_greiner 快照两行并载：GRB 241217B/EP 仪器/4.59 与 GRB 241217A/SVOM/1.879），A/B 字母序在 EP 与 GRB 命名间反转，勿混淆。【分类】grb（SVOM/ECLAIRs 触发，GCN 38594「the long duration GRB 241217A」）；sub_tag=lgrb：GCN 38622「the duration of the GRB would be about 550 s (assuming the trigger time of 16:57:13 UTC, GCN 38594)」，Daigne+2026/Godet+2026 称「a very long GRB」，GCN 38622 另提出 ultra-long GRB（若长持续 X 射线属瞬发）或 jetted TDE 替代解释——保留讨论、不据此改标签；tag 维持 bot 既有 fxt（EP WXT 快变 X 射线暂现通道）＋grb。【红移】z=1.879：VLT/X-shooter 单发射线 14410 Å 判 [O III] λ5007（GCN 38637「tentative VLT spectroscopic redshift」；备选解释 Hα z=1.196；宿主 Legacy Survey photo-z 1.20±0.48 不能区分——z=1.879 为原文更可能方案）；redshift_type value→spec；O'Connor+2025 汇编同值并注明 tentative。【host_galaxy】不建立：GCN 38637「The target contained thus a mix of both afterglow and host galaxy light」＋photo-z(1.20±0.48) 与 spec-z(1.879) 不一致；候选宿主（DESI LS 扩展源，GCN 38600「This source overlaps a faint extended source visible in archival DESI images」）仅记 comment。【测光检索留证 2027-01-01】①仓内 gcn/archive 全文检索「241217」命中 45 篇，本源相关 22 篇（38594/38597/38598/38599/38600/38602/38606/38609/38616/38619/38621/38622/38623/38625/38628/38635/38637/38642/38649/38676/38750/38966），其余 23 篇属同日他源 EP241217a↔GRB 241217B；GCN 官方站（gcn.nasa.gov/circulars?query=）四写法并查（241217A/EP241217b/241217B/EP241217a）并集同为 45 篇、无库外新增通告；②external/rssgrbag、external/grbsn_webtool 无本源记录；③SciX（api.scixplorer.org）：元数据域 q=「EP241217b」14 篇、q=「GRB 241217A」OR「GRB241217A」22 篇（21 GCN＋Daigne+2026）；全文域 body:「EP241217b」2 篇（O'Connor+2025、Meduri+2026）、full:「GRB 241217A」去 GCN 后 4 篇、full:「EP 241217b」1 篇（Aryan+2025）；arXiv API all:241217A 0 条；④候选研究论文 8 篇逐一开文（arXiv 全文）grep「241217」：Aryan+2025（ApJS 281,20）24 处全为 EP241217a（本源仅表脚注文献链引 GCN 38597，无本源测光）；O'Connor+2025（ApJL 993,L37）8 处（红移汇编 z=1.879、EP241217b/GRB 241217A 双名实证）；Daigne+2026（RAA 26,104035）6 处（SVOM 首批 GRB 样本表载 z=1.879/VLT/GCN 38637；光变图系 Brunet et al. in prep. 改编、无值表）；Ravasio+2026（A&A 715,A402）2 处（EP 事件伽马对应体样本，本源对应体成立）；Meduri+2026（arXiv 2610.30722）3 处（IceCube 14 年中微子检索样本，TS=2.90 未探测）；Robinet+2026（RAA 26,104016）2 处、Godet+2026（RAA 26,104007）1 处（SVOM 仪器性能论文以本暴为个例）；Choza+2026（MNRAS 551）0 处（射电跟随样本不含本源）——各文均无新增入库测光（图改编/转引 GCN 值）；⑤TNS：API 匿名 POST HTTP 401、网页检索页 JS+reCAPTCHA 不可读→audit/unverified.tsv search-limited 登记。结论：新增 2 行（GCN 38649 ATCA 5.5/9 GHz 上限，其中 5.5 GHz 行因 GCN 38750 复分析探测置 discard=y）；删 2 行（bot 双重导入：X-shooter main CSV 行 21-22 保一、SOAR 行 23-24 保一）；行数 27→27；MASTER GCN 38609（38603 属 EP241217a）为误差盒/视场中心限量（38609 中心 05h36m52.07s/−25d04m22.7s 距源位约 13.9′、C 60 s 限量 19.7 mag），按 2026-12-20 维护者裁定不入 lc、不入 unverified.tsv，留证于此；SVOM/MXT 与 Swift/XRT 通量（GCN 38599 计数率 36±6 ct/s、GCN 38622 平均 0.5-10 keV 流量 8.5e-10 erg/cm2/s）非 10keV 单色 Fν 口径、无对应 lc 行，不入。",
   "sub_tag": [
     "lgrb"
   ],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
+  },
+  "articles": [
+    {
+      "name": "O'Connor+2025",
+      "url": "https://doi.org/10.3847/2041-8213/ae146b",
+      "title": "The Redshift Distribution of Einstein Probe Transients Supports Their Relation to Gamma-Ray Bursts",
+      "bibtex": "@ARTICLE{2025ApJ...993L..37O,\n       author = {{O'Connor}, Brendan and {Beniamini}, Paz and {Troja}, Eleonora and {Busmann}, Malte and {Dichiara}, Simone and {Gill}, Ramandeep and others},\n        title = \"{The Redshift Distribution of Einstein Probe Transients Supports Their Relation to Gamma-Ray Bursts}\",\n      journal = {\\apjl},\n         year = 2025,\n       volume = {993},\n        pages = {L37},\n          doi = {10.3847/2041-8213/ae146b},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2025ApJ...993L..37O},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Aryan+2025",
+      "url": "https://doi.org/10.3847/1538-4365/adfc69",
+      "title": "Search for the Optical Counterpart of Einstein Probe-discovered Fast X-Ray Transients from the Lulin Observatory",
+      "bibtex": "@ARTICLE{2025ApJS..281...20A,\n       author = {{Aryan}, Amar and {Chen}, Ting-Wan and {Yang}, Sheng and {Gillanders}, James H. and {Kong}, Albert K. H. and {Smartt}, S. J. and others},\n        title = \"{Search for the Optical Counterpart of Einstein Probe-discovered Fast X-Ray Transients from the Lulin Observatory}\",\n      journal = {\\apjs},\n         year = 2025,\n       volume = {281},\n        pages = {20},\n          doi = {10.3847/1538-4365/adfc69},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2025ApJS..281...20A},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Daigne+2026",
+      "url": "https://doi.org/10.1088/1674-4527/ae91ca",
+      "title": "First Gamma-Ray Burst Observations with SVOM",
+      "bibtex": "@ARTICLE{2026RAA....26j4035D,\n       author = {{Daigne}, Fr{\\'e}d{\\'e}ric and {Turpin}, Damien and {Atteia}, Jean-Luc and {Palmerio}, Jesse T. and {Xin}, Li-Ping and {Vergani}, Susanna D. and others},\n        title = \"{First Gamma-Ray Burst Observations with SVOM}\",\n      journal = {Research in Astronomy and Astrophysics},\n         year = 2026,\n       volume = {26},\n        pages = {104035},\n          doi = {10.1088/1674-4527/ae91ca},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2026RAA....26j4035D},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Ravasio+2026",
+      "url": "https://doi.org/10.1051/0004-6361/202662045",
+      "title": "The (missing) gamma-ray counterparts to Einstein Probe events: I. Search for keV-GeV counterparts of Einstein Probe fast X-ray transients",
+      "bibtex": "@ARTICLE{2026A&A...715A.402R,\n       author = {{Ravasio}, M. E. and {Chopra}, A. and {Jonker}, P. G. and {Wu}, Q. and {Burns}, E. and {Banerjee}, B. and others},\n        title = \"{The (missing) gamma-ray counterparts to Einstein Probe events: I. Search for keV-GeV counterparts of Einstein Probe fast X-ray transients}\",\n      journal = {\\aanda},\n         year = 2026,\n       volume = {715},\n        pages = {A402},\n          doi = {10.1051/0004-6361/202662045},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2026A&A...715A.402R},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Robinet+2026",
+      "url": "https://doi.org/10.1088/1674-4527/ae75bb",
+      "title": "Scientific Performance of On-board Analyses for the SVOM X-Ray Telescope MXT",
+      "bibtex": "@ARTICLE{2026RAA....26j4016R,\n       author = {{Robinet}, F. and {Van Hove}, C. and {Moita}, M. and {Crepaldi}, S. and {Feldman}, C. and {Fort}, A. and others},\n        title = \"{Scientific Performance of On-board Analyses for the SVOM X-Ray Telescope MXT}\",\n      journal = {Research in Astronomy and Astrophysics},\n         year = 2026,\n       volume = {26},\n        pages = {104016},\n          doi = {10.1088/1674-4527/ae75bb},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2026RAA....26j4016R},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Godet+2026",
+      "url": "https://doi.org/10.1088/1674-4527/ae75c4",
+      "title": "ECLAIRs: The SVOM High-energy Transient Trigger Camera",
+      "bibtex": "@ARTICLE{2026RAA....26j4007G,\n       author = {{Godet}, O. and {Atteia}, J.-L. and {Schanne}, S. and {Lachaud}, C. and {Goldwurm}, A. and {Piron}, F. and others},\n        title = \"{ECLAIRs: The SVOM High-energy Transient Trigger Camera}\",\n      journal = {Research in Astronomy and Astrophysics},\n         year = 2026,\n       volume = {26},\n        pages = {104007},\n          doi = {10.1088/1674-4527/ae75c4},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2026RAA....26j4007G},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Meduri+2026",
+      "url": "https://arxiv.org/abs/2610.30722",
+      "title": "Search for high-energy neutrinos from Einstein Probe detected Fast X-ray Transients using 14 years of IceCube muon track data",
+      "bibtex": "@ARTICLE{2026arXiv261030722D,\n       author = {{Devaki Meduri}, Sri and {Desai}, Shantanu},\n        title = \"{Search for high-energy neutrinos from Einstein Probe detected Fast X-ray Transients using 14 years of IceCube muon track data}\",\n      journal = {arXiv e-prints},\n         year = 2026,\n       volume = {arXiv:2610.30722},\n          doi = {10.48550/arXiv.2610.30722},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2026arXiv261030722D},\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
