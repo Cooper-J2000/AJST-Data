@@ -4,17 +4,19 @@
   "ra": 240.862173,
   "dec": 50.563348,
   "T0": "2026-06-02T08:11:20Z",
-  "T0_ref": "GCN 44770",
+  "T0_ref": "GCN 44770 原文 'The transient triggered EP-WXT (ID: 01709266359) at 2026-06-02T08:11:20 (UTC)'；通告只给整秒，仓内 external/ 无 EP 触发目录快照，无亚秒可用，照录整秒",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "fxt"
+  ],
+  "pos_error": 0.5,
+  "pos_ref": "GCN 44781（SVOM/VT 光学对应体天体测量位）：R.A., Dec. = 240.862173, 50.563348 deg （=16:03:26.92 +50:33:48.05，J2000），原文 'with an uncertainty of 0.5 arcsec'",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "2026-06-02 建源（bot，gcn_llm_extract）；2027-01-02 审核（Rusty-Harpoon@Zcode(A)，claim PR #2804）。\n\n【身份/同日事件四证排查（2027-01-02 逐对实算）】同日 EP/GRB 全集=EP260602a/b/c/d+GRB 260602A/B，与每一事件四证核对（角距球面实算、时差实算）：①EP260602b（WXT 触发 2026-06-02T17:54:02Z、WXT 位 273.487/+7.595，GCN 44786）：时差 +34962 s（+9.71 h）、角距 50.763 deg=3045.8′，为双方 3′ 误差的 1015 倍；②EP260602c（事件起点 09:06:44Z、WXT 位 134.673/−75.673，GCN 44792）：时差 +3324 s（+0.92 h）、角距 142.391 deg=8543.5′（误差 2.3′ 的 3715 倍）；③EP260602d（事件起点 21:13:25Z、WXT 位 267.958/+18.173，GCN 44796）：时差 +46925 s（+13.03 h）、角距 38.895 deg=2333.7′（误差 2.3′ 的 1015 倍）；④GRB 260602A（Fermi/GBM 触发 18:29:53 UT、MET 802117798.896848，位 26.3/+48.7±2.0 deg，GCN 44774）：时差 +37113 s（+10.31 h）、角距 76.405 deg（=38.2 倍 GBM 2.0 deg 统计误差；MET 直译 18:29:58.90 恰差闰秒 +5 s，扣 5 s 后 18:29:53.90 与通告 UT 相洽）；⑤GRB 260602B（GBM 触发 22:41:31.26 UT、位 187.55/−16.61±4.88 deg，GCN 44779）：时差 +52211 s（+14.50 h）、角距 81.795 deg（=16.8 倍 4.88 deg）。四事件时差 0.92–14.50 h、角距 38.9–142.4 deg，均远超误差框；引用链：本源 9 篇 GCN 与 b/c/d/A/B 的 17 篇通告零互引，各事件 GCN 集合零交叉归属。四证（角距/时差/台址几何/引用链）全部否定同一性→不设 GRB alias，alias 保持空。\n\n【T0】保 GCN 44770 WXT 触发 2026-06-02T08:11:20Z（原 bot 值即触发值，未改）。通告只给整秒；仓内 external/ 无 EP 触发目录快照（EP 源专章口径），无亚秒可用，照录整秒；GCN 44816（FXT 跟随）复核同一触发时刻。本源通告无 'event started at' 精化句，T0_offset 保持空。\n\n【定位】采用 GCN 44781 SVOM/VT 光学对应体天体测量位 240.862173/+50.563348（§3.1 第①类，pos_error<1″），原文 'with an uncertainty of 0.5 arcsec'→pos_error=0.5；置信水平未标注→pos_error_confidence 留空。原 bot ra/dec 即该位（未改坐标），本次补 pos_error/pos_ref。链条与实算：WXT 240.886/+50.563（3′ 90%，GCN 44770）与 VT 位角距实算 54.5″（3′ 内）；EP-FXT（GCN 44816，+29.86 h 6 ks）印出位 240.8343/+50.4636±10″ 与 VT 位角距实算 364.7″（36.5σ）、与 WXT 位 376.9″=6.28′（3′ 90% 半径外 2.1 倍），同通告文字却称 'approximately consistent with the position of the optical counterpart'——该印出坐标与几何矛盾（疑上游数字笔误），不采用、留此备查，不影响本库定位。\n\n【分类】tag=fxt：GCN 44770 标题 'Einstein Probe detection of a fast X-ray transient'、WXT 触发（ID 01709266359）；无成协伽马触发（同日 GRB 260602A/B 已四证排除）→不标 grb；sub_tag 留空（无 t90/谱学分类证据）。红移无测量。COLIBRÍ（GCN 44790）称颜色 'moderately red and do not suggest a high-redshift counterpart'、并明言对与 VT 色差的解释 'We currently do not have an explanation for this difference'——宿主/对应体性质存疑，不入 host_galaxy，只此备查。\n\n【lc 处置】9 行→15 行（本源无 band 含 keV 行；T0 未改，无时间轴平移）：①SVOM 两行按 GCN 44794 更正值改（VT_B 23.2±0.3→22.7±0.2、VT_R 21.17±0.15→21.5±0.1，light blooming 更正），reference 改指 GCN44794、行注留原值；②补 6 行：SLT r>20.0（GCN 44772）、NOT J=21.47±0.18（Vega，GCN 44798）、LT r=22.62±0.29、GTC r=23.20±0.10、GTC z=22.70±0.10、LT z>22.15（GCN 44807）；③SVOM 两行 time 按 mid×3600 直接换算（9.49/9.51 h→34164/34236 s；原 bot 34153/34225 为起点+Δh 反推，δ=+11 s）、COLIBRI 四行补 time_err=半窗宽 2970 s、LT 上限三行按 GCN 44810 的 MJD(mid) 列重锚并补 time_err（其 g 行 t−T0 列 14.34 h 与 MJD 列差 47.2 s，取 MJD 列）；④全表换算 mjd 统一恰 7 位小数（GCN 44810 三行 mjd 保原文 5 位精度）；⑤新增/修改行 Gext_corr 全部=n（各行通告均明示未银消改正，原文引文见行注）。\n\n【检索留证（2027-01-02）】①仓内 gcn/archive 46,198 篇全文检索：模式 'EP260602|EP 260602' 命中 21 篇、'GRB 260602|GRB260602' 命中 5 篇、'260602' 命中 26 篇、触发号 '01709266359' 命中 1 篇；其中本源 9 篇=GCN 44770/44772/44781/44790/44794/44798/44807/44810/44816，其余 17 篇归属 EP260602b(6)/c(2)/d(4)/GRB 260602A(1)/GRB 260602B(4)，零交叉；②GCN 官网 gcn.nasa.gov/circulars?query=EP260602a：9 篇，与仓内集合一致，无更晚通告；③SciX：q=EP260602a 命中 9（全 newsletter）、q='EP 260602a' 0、q='GRB 260602A' 1（newsletter）、q=GRB260602A 0、q='GRB 260602B' 4（newsletter）；引用链 citations() 对本源 9 个 GCN bibcode 各=0；④arXiv API：all:EP260602a=0、all:'260602A'=0、abs:'EP 260602a'=0、all:'EP260602'=0；⑤TNS（wis-tns.org）：名 EP260602a 无条目；位 240.862173/+50.563348 半径 180″ 无条目；⑥external/rssgrbag/lightcurve.jsonl 检索 'EP260602|260602|01709266359' 0 命中；external/grbsn_webtool 无本源目录。结论：截至 2027-01-02 无本源研究论文/样本论文（articles 留空），GCN 通告集=全部可用测光来源；已全量入库 15 行（探测 10、上限 5），无宽视场/典型深度限量（MASTER 两篇属 GRB 260602B 误差盒，与本源无关）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
   "pos_error_confidence": null,
@@ -22,7 +24,12 @@
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "gcn_trigger_time",
-    "t0_note": "T0 取 GCN 通告所报触发时刻（见 T0_ref）"
+    "t0_note": "T0 取 GCN 通告所报触发时刻（见 T0_ref）",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-02"
+    }
   },
   "articles": [],
   "host_galaxy": null
