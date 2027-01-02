@@ -1,22 +1,25 @@
 {
   "transient_id": "GRB120815A",
-  "alias": [],
-  "ra": 273.916667,
-  "dec": -52.133333,
-  "T0": "2012-08-15T02:13:58Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 120815A",
+    "BAT 531003"
+  ],
+  "ra": 273.957625,
+  "dec": -52.13125,
+  "T0": "2012-08-15T02:13:58.781640Z",
+  "T0_ref": "GCN 13645（Swift/BAT trigger 531003：At 02:13:58 UT triggered and located GRB 120815A）；亚秒值取触发仪器官方目录 external/swift_bat（trigger_time=2012-08-15T02:13:58.781640Z，name_alt BAT 531003）；external/konus_wind 目录 trigger_time=2012-08-15T02:13:58.782Z 互证；GCN 13647（XRT began observing 02:58:45.5 UT = trigger+2686.8 s，反推触发 02:13:58.7，0.1 s 精度内相容、差 81.6 ms）佐证；旧值 2012-08-15T02:13:58Z 为 bot 整秒锚（Swift 目录整秒、其余列与 mjd 全由它派生），按 §3.2「只差亚秒直接改进 T0」取目录亚秒值 δ=+0.781640 s，不写 T0_offset（2026-12-06 收尾 commit d8da5ea6 裁定）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
-  "redshift": 2.36,
+  "redshift": 2.358,
   "tag": [
     "grb"
   ],
-  "pos_error": 1.6,
-  "pos_ref": "GCN 13650",
-  "redshift_type": null,
-  "redshift_ref": "GCN 13649",
-  "comment": null,
+  "pos_error": 0.3,
+  "pos_ref": "Krühler+2013 (A&A 557, A18) astrometric afterglow position（USNO-B1 场星天测，R.A.(J2000)=18:15:49.83, Dec.(J2000)=-52:07:52.5，absolute accuracy 0.3″/each coordinate）",
+  "redshift_type": "spec",
+  "redshift_ref": "GCN 13649（VLT/X-shooter 吸收线 z=2.358，DLA+金属线+精细结构确证 GRB 起源）；Krühler+2013 (A&A 557, A18)",
+  "comment": "审核 2027-01-02，Rusty-Harpoon@Zcode(A)，PR #2824。\n定位：原值 ra=273.916667, dec=-52.133333, pos_error=1.6, pos_ref=GCN 13650 系不自洽拼接（坐标实为 MPE/Greiner 目录圆整 X 射线位 18h15m40s -52°08′，Error 3″；1.6″/90% 则是 GCN 13650 XRT enhanced 位 RA,Dec=273.95807,-52.13142 的口径）。现按 §3.1 优先级①升级为已发表文献光学对应体天体测量位：Krühler+2013 (A&A 557, A18) \"Using USNO field stars as astrometric reference, we derive a position for GRB 120815A of R.A. (J2000) = 18:15:49.83, Dec. (J2000) = -52:07:52.5 with an absolute accuracy of 0.3\" in each coordinate\" → ra=273.957625, dec=-52.13125，pos_error=0.3（口径=each coordinate，原文未标注置信水平，pos_error_confidence 留空）。同一对应体精化链备查：GCN 13648 GROND 18:15:49.82/-52:07:52.1（0.3″）→ GCN 13666 UVOT 273.95783/-52.13114（0.6″, radius, 90% confidence, statistical+systematic）→ XRT enhanced GCN 13650 273.95807/-52.13142（1.6″, radius, 90%）。\nT0：旧值 2012-08-15T02:13:58Z（bot 整秒）→ 2012-08-15T02:13:58.781640Z，δ=+0.781640 s，依据见 T0_ref；GCN 通告只给整秒、触发仪器目录（external/swift_bat）有亚秒 → 按维护者 2026-12-06 裁定（d8da5ea6）直接改进 T0，不写 T0_offset。lc 全表 mjd=T0+time 重算（恰 7 位小数）；X 射线 10keV 42 行 time 本以 BAT 触发为纪元（UKSSDC Burst Analyser），保 time 只动 mjd，source 恒空。\n红移：旧值 2.36（bot，redshift_ref=GCN 13649 但该通告原文为 z=2.358）→ 2.358（redshift_type=spec，VLT/X-shooter 吸收线谱，DLA+金属线+Ni II/Fe II 精细结构确证 GRB 起源）；备查：external/swift_bat redshift 2.3586、Heintz+2018b 经 Kann+2024 §B.3.41 引 z=2.35820。\nalias：\"GRB 120815A\"=GCN 13645 原文用名=external/swift_bat/swift_grb/konus_wind name；\"BAT 531003\"=external/swift_bat name_alt（trigger 号）；external/swift_grb 另有 name_alt \"Swift 531003\"（同 trigger，未另立别名）。\nsub_tag=lgrb 依据目录 t90：external/swift_bat t90=7.232±2.517 s（15-350 keV）；GCN 13652 同波段报 9.7±2.5 s（地面分析），两值均 >2 s → 长暴；静止系 t90≈2.15 s 备查（z=2.358），Konus-Wind T100=7.872 s（external/konus_wind），Tsvetkova+2021 收录。\n检索留证（2027-01-02，rule 6）：①仓内 gcn/archive 全文检索 \"120815A\" 11 篇命中（13645/13646/13647/13648/13649/13650/13652/13653/13666/13677/13678），\"531003\" 5 篇（均含于前集）；gcn.nasa.gov 官方站 query=120815A 实取 11 篇与仓内一致（13678 subject 实为 GRB 120816A，正文首句误书 120815A，坐标 18:48:34.5/-06:56:16.4 属 120816A，不计入本源）；②external 全 19 个子目录普查：swift_bat/swift_grb/konus_wind/swiftgrbba/swift_xrt_live/mpe_greiner 各 1 条命中，其余 13 个目录（batse/fermi_gbm/fermi_lat/uvot_grb/rssgrbag/grbsn_webtool/heasarc_grbcat/liang2023/wang2022/guidorzi2025/minaev2020/agile_mcal/saxgrbmgrb）均 0 命中（grbsn_webtool 无该源子目录，heasarc_grbcat 覆盖不含此源）；③SciX abs:\"GRB 120815A\" OR abs:\"GRB120815A\" 16 篇、body:\"120815A\" 39 篇、full:\"GRB 120815A\" OR full:\"GRB120815A\" 48 篇、full:\"120815A\" 51 篇；arXiv API all:\"120815A\" 5 篇（多为宿主/ISM 文章）；④TNS api/get/search POST 无 API key 返回 HTTP 401 未查（本源为经典 GRB 非 TNS 对象）。研究文献级对账：Krühler+2013 表 2/3（213 条目）与 lc GROND 块 1:1 逐值核对（补正 time/err 语义，见行注）；UKSSDC Burst Analyser 官方产品 27 行 UVOT + 42 行 XRT 逐值核对（UVOT 修正 AB/Vega 误标；XRT xrt_flux_pc_DENSITY_incbad.qdp 实为去吸收 10 keV 流量密度，与 band=10keV 一致）；Kann+2024 (A&A 686, A56; bibcode 2024A&A...686A..56K) §B.3.41 本源数据取自 Krühler+2013+自家 UVOT 分析+X-shooter 寻星图，其机读表 B.1（CDS J/A+A/686/A56）当日 CDS Strasbourg 全线 404/超时未能取得（unverified.tsv 已登记），无超出上述来源的新历元；Dainotti+2024 目录转引经 Krühler+2013 原表逐值回核。补录行数：+2 行 TAROT 窗口上限（GCN 13646）；未补入：TAROT 108-1605 s 共加像 3 个边缘候选（T1-T3 非源位置确证探测）、GCN 13677 MASTER-ICATE 误差盒限量约 12.0/13.0 mag（2026-12-20 裁定 7b：宽视场误差盒扫描限量不入 lc、不入 unverified.tsv，留证于此）。\nGext_corr 留证：GROND 行 n（Krühler+2013 表 2/3 脚注(b) \"All magnitudes ... uncorrected for Galactic foreground extinction\"，E(B-V)=0.10 mag Schlafly & Finkbeiner 2011）；UVOT/XRT/X-shooter/TAROT 行 n（UKSSDC BA 与 GCN 13646/13649 均无改正声明；GCN 13666 原文 \"have not been corrected for the Galactic extinction ... E_B-V = 0.10 mag\" 同值佐证）。",
   "sub_tag": [
     "lgrb"
   ],
@@ -79,7 +82,12 @@
         "v": 2.1523809523809523
       }
     },
-    "params_computed": "2026-11-04"
+    "params_computed": "2026-11-04",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-02"
+    }
   },
   "articles": [
     {
@@ -123,6 +131,13 @@
       "source": "bot",
       "title": "The Konus-Wind catalog of gamma-ray bursts with known redshifts. II. Waiting mode bursts simultaneously detected by Swift/BAT",
       "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908...83T/abstract"
+    },
+    {
+      "bibtex": "@ARTICLE{2024A&A...686A..56K,\n       author = {{Kann}, D.~A. and {White}, N.~E. and {Ghirlanda}, G. and {Oates}, S.~R. and {Melandri}, A. and {Jel{\\'\\i}nek}, M. and {de Ugarte Postigo}, A. and {Levan}, A.~J. and {Martin-Carrillo}, A. and {Paek}, G.~S.-H. and {Izzo}, L. and {Blazek}, M. and {Th{\\\"o}ne}, C.~C. and {Ag{\\\"u}{\\'\\i} Fern{\\'a}ndez}, J.~F. and {Salvaterra}, R. and {Tanvir}, N.~R. and {Chang}, T.-C. and {O'Brien}, P. and {Rossi}, A. and {Perley}, D.~A. and {Im}, M. and {Malesani}, D.~B. and {Antonelli}, A. and {Covino}, S. and {Choi}, C. and {D'Avanzo}, P. and {D'Elia}, V. and {Dichiara}, S. and {Fausey}, H.~M. and {Fugazza}, D. and {Gomboc}, A. and {Gorski}, K.~M. and {Granot}, J. and {Guidorzi}, C. and {Hanlon}, L. and {Hartmann}, D.~H. and {Hudec}, R. and {Jun}, H.~D. and {Kim}, J. and {Kim}, Y. and {Klose}, S. and {Klu{\\'z}niak}, W. and {Kobayashi}, S. and {Kouveliotou}, C. and {Lidz}, A. and {Marongiu}, M. and {Martone}, R. and {Meintjes}, P. and {Mundell}, C.~G. and {Murphy}, D. and {Nalewajko}, K. and {Park}, W.-K. and {Sz{\\'e}csi}, D. and {Smith}, R.~J. and {Stecklum}, B. and {Steele}, I.~A. and {{\\v{S}}trobl}, J. and {Sung}, H.-I.- and {Updike}, A. and {Urata}, Y. and {van der Horst}, A.~J.},\n        title = \"{Fires in the deep: The luminosity distribution of early-time gamma-ray-burst afterglows in light of the Gamow Explorer sensitivity requirements}\",\n      journal = {\\aap},\n     keywords = {methods: observational, space vehicles, space vehicles: instruments, techniques: photometric, gamma-ray burst: general, dark ages, reionization, first stars, Astrophysics - High Energy Astrophysical Phenomena, Astrophysics - Instrumentation and Methods for Astrophysics},\n         year = 2024,\n        month = jun,\n       volume = {686},\n          eid = {A56},\n        pages = {A56},\n          doi = {10.1051/0004-6361/202348159},\narchivePrefix = {arXiv},\n       eprint = {2403.00101},\n primaryClass = {astro-ph.HE},\n       adsurl = {https://scixplorer.org/abs/2024A&A...686A..56K},\n      adsnote = {Provided by the SAO/NASA Astrophysics Data System}\n}",
+      "name": "Kann+2024",
+      "source": "Rusty-Harpoon@Zcode(A)",
+      "title": "Fires in the deep: The luminosity distribution of early-time gamma-ray-burst afterglows in light of the Gamow Explorer sensitivity requirements",
+      "url": "https://ui.adsabs.harvard.edu/abs/2024A&A...686A..56K/abstract"
     }
   ],
   "host_galaxy": {
