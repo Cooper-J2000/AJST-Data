@@ -3,27 +3,63 @@
   "alias": [],
   "ra": 48.561,
   "dec": 37.677,
-  "T0": "2024-11-24T12:11:31Z",
-  "T0_ref": null,
+  "T0": "2024-11-25T00:06:06Z",
+  "T0_ref": "GCN 38318（EP 团队触发通告，2024GCN.38318....1W）原文：\"first detected with WXT at 2024-11-25 00:06:06 (UTC)\"——通告整秒精度，照录整秒（2026-12-06 d8da5ea6 裁定：无目录亚秒时不自行补亚秒；external/ 无 EP 目录快照，无亚秒来源可照录）。Aryan+2025 Table 1/B1、Chopra+2026 Table 1、Wang+2026 Table 1 三处独立发表照录同值。",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Einstein Probe/WXT",
   "redshift": null,
-  "tag": [],
-  "pos_error": null,
-  "pos_ref": null,
+  "tag": [
+    "fxt"
+  ],
+  "pos_error": 159,
+  "pos_ref": "GCN 38318：WXT position R.A.=48.561 deg, DEC.=37.677 deg (J2000)，uncertainty of 2.65 arcmin (radius, 90% C.L. statistical and systematic)；2.65′=159″（坐标为 bot 既有值，与通告一致未改；误差与置信水平为首填）。Aryan+2025 Table 1 同值 (2.65′/−)；无 FXT 精化位（Swift/XRT ToO 误差圈内无 S/N>3 探测，GCN 38318）。",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
+  "comment": "T0 修正（机制）：bot 原值 2024-11-24T12:11:31Z 系 GCN 38319（Kinder/LOT 上限通告）表列 MJD(start)=60638.508 的直译——该 MJD 为上游笔误，正确值 60639.508（＝2024-11-25T12:11:31.2Z）：同文正文『The first LOT epoch of observations started at 12:11 UTC on 25th November 2024』与 t−t0=12.09 hr 列均指向 11-25；Aryan+2025 VoR Table B1 同历元印 MJDstart=60639.508 互证。bot 将其误作 meta trigger（t0_basis=meta_trigger）。真触发＝GCN 38318 WXT 2024-11-25T00:06:06Z，δ=T0_new−T0_old=+42875 s。lc 行只动 time/mjd（本源无 keV 行，Swift/XRT ToO 无 S/N>3 探测）。定位：沿用触发通告 WXT 位（2.65′＝159″，90% C.L.），无增强位、无光学对应体（pos_error <1″ 的 §3.1①类来源不存在）。身份与分类：EP WXT fast X-ray transient（持续 >150 s，0.5-4 keV 峰流量 ~8×10⁻¹⁰ erg/s/cm²，GCN 38318）；Aryan+2025 首年 72 个 EP-FXT 样本收录本源（42 个 Lulin 跟随目标之一、仅上限未探测，归入 dark-FXT 类）→ tag=fxt（tags.json 既有键，未新造 EP 键）；sub_tag 留空（无 GRB 成协证据：全站 GCN 仅 2 篇＝38318 触发、38319 LOT 上限，2027-01-01 gcn.nasa.gov 站内检索 query=EP241125a 得 2 results、query=\"GCN 38318\" 仅 38319 一篇引用；Wu+2025 记 No multi-band association；LVK GW 候选 S241125fj 与本源仅时间巧合、无显著成协，Chopra+2026）。文献检索留证（2027-01-01，检索式+命中数可复算）：仓内 gcn/archive（46,198 篇）find+xargs grep -i \"ep241125\"＝2 篇；GCN 站 2 results；SciX body:\"EP241125a\"＝2 篇、full:\"EP241125a\"＝4 篇（含 2 篇 GCN 自身）、body/full:\"EP 241125a\"＝1 篇（Aryan+2025）、all:\"EP241125a\"＝0；arXiv 站内元数据检索＝0；触发号 11900017164 全文仅 GCN 38318 自身；样本论文逐一开文 grep 对账：Aryan+2025 8 处（Table B1 >23.0 入库）、Wu+2025（Galaxies 13,62）4 处（样本表+BOOTES-1b/4/5/7、Kinder 跟随清单，无数值）、Chopra+2026（arXiv:2607.16420）8 处（GW 样本表）、Wang+2026（PASP 138, j4103）4 处（GW 样本表；SciX 全文索引未收，直接开文 grep 抓到）、Choza+2026（MNRAS ATA 射电）0 处、Liang+2026（ApJ 999,239 档案光学搜索）0 处、Meduri+2026（Meduri & Desai, arXiv:2610.30722，IceCube 14 年 μ 子径迹对 27 个 EP-FXT 的中微子搜索；经 arXiv 作者检索定位后开文）0 处（本源不在其 27 源样本）；TNS（wis-tns.org，2027-01-01）名称检索与坐标 0.1 deg 半径检索均 No results found。articles[] 登记 4 篇研究论文（0 条 GCN）。",
   "sub_tag": [],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
     "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_note": "bot 曾把 t0 当作 meta trigger-time；2027-01-01 审核查明该值系 GCN 38319 表列 MJD(start)=60638.508（上游笔误，应为 60639.508）的直译，并非触发时刻；T0 已改为 GCN 38318 WXT 触发时刻 2024-11-25T00:06:06Z（δ=+42875 s），机制详见 comment。",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-01"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Aryan+2025",
+      "url": "https://doi.org/10.3847/1538-4365/adfc69",
+      "title": "Search for the Optical Counterpart of Einstein Probe-discovered Fast X-Ray Transients from the Lulin Observatory",
+      "bibtex": "@ARTICLE{2025ApJS..281...20A,\n       author = {{Aryan}, Amar and {Chen}, Ting-Wan and {Yang}, Sheng and {Gillanders}, James H. and {Kong}, Albert K.~H. and {Smartt}, S.~J. and {Stevance}, Heloise F. and {Yang}, Yi-Jung and others},\n        title = \"{Search for the Optical Counterpart of Einstein Probe-Discovered Fast X-Ray Transients from the Lulin Observatory}\",\n      journal = {ApJS},\n         year = 2025,\n       volume = {281},\n        pages = {20},\n          doi = {10.3847/1538-4365/adfc69}}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Wu+2025",
+      "url": "https://doi.org/10.3390/galaxies13030062",
+      "title": "Early Optical Follow-Up Observations of Einstein Probe X-Ray Transients During the First Year",
+      "bibtex": "",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Chopra+2026",
+      "url": "https://arxiv.org/abs/2607.16420",
+      "title": "Detectability of Gravitational-wave counterparts of EP-FXTs observed during the O4b LIGO-Virgo-KAGRA Observing Run",
+      "bibtex": "",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Wang+2026",
+      "url": "https://doi.org/10.1088/1538-3873/aeb071",
+      "title": "In Search of the Gravitational Wave of Fast X-Ray Transient in the Second Part of the LIGO-Virgo-KAGRA Fourth Observing Run",
+      "bibtex": "",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
