@@ -1,29 +1,63 @@
 {
   "transient_id": "GRB181103A",
-  "alias": [],
-  "ra": 197.1161,
-  "dec": 52.2254,
-  "T0": "2018-11-03T15:02:42Z",
-  "T0_ref": null,
-  "T0_offset": null,
-  "T0_offset_ref": null,
-  "Trigger_Instrument": "Swift",
+  "alias": [
+    "GRB 181103A",
+    "BAT 870201"
+  ],
+  "ra": 197.11573,
+  "dec": 52.22572,
+  "T0": "2018-11-03T04:22:30.430260Z",
+  "T0_ref": "external/swift_bat trigger_time=2018-11-03T04:22:30.430260Z（BAT trigger=870201, MET=562911772.288 s；batgrbproduct 官方页 https://gcn.gsfc.nasa.gov/notices_s/870201/BA/ 同值 2018-11-03T04:22:30.430260Z，GCN Swift Notice https://gcn.gsfc.nasa.gov/other/870201.swift 04:22:30.43 UT，GCN 23402 整秒 04:22:30 UT 与 external/swiftgrbba 2018-11-03T04:22:30.000Z 互证）",
+  "T0_offset": -1.224,
+  "T0_offset_ref": "external/swift_bat summary_general_info/summary_burst_durations.txt（L415，T100_start=-1.224000 s、T100=11.184 s，|T0_offset|>1 s；GCN 23405/batgrbproduct 粗估 'from T0-1 sec' / T100_start=-0.888 s 同向佐证；纯元数据，不改写光变时间轴）",
+  "Trigger_Instrument": "Swift/BAT",
   "redshift": null,
-  "tag": [],
-  "pos_error": 1.6,
-  "pos_ref": "GCN 23403",
+  "tag": [
+    "grb"
+  ],
+  "pos_error": 2.1,
+  "pos_ref": "UKSSDC Swift-XRT enhanced position 终版（https://www.swift.ac.uk/xrt_positions/00870201/，2025-07-26 更新、2027-01-02 实取；external/swift_xrt_live 快照 L510 同值；90% 误差半径 2.1″）",
   "redshift_type": null,
   "redshift_ref": null,
-  "comment": null,
-  "sub_tag": [],
+  "comment": "审核 Rusty-Harpoon@Zcode(A) 2027-01-02（PR #2823）。(1) 身份与别名：Swift/BAT 触发长暴 GRB 181103A（trigger=870201，GCN 23402 标题「GRB 181103A: Swift detection of a burst」）；裸别名 2 项：GRB 181103A（GCN 23402–23408、23410 原文用名，external/swift_bat、swiftgrbba、swift_xrt_live、mpe_greiner 与 Rhodes+2026 目录同形）、BAT 870201（external/swift_bat normalized.jsonl L399 name_alt；GCN 23402/23405 trigger=870201）。同日 Fermi/GBM 触发 bn181103046（2018-11-03T01:06:45.608Z，RA=295.48° Dec=−73.76°）距本源 Δt=−3.26 h、角距 141.61°，确证非同一事件；无 Fermi-LAT、Konus-Wind、AGILE-MCAL 或 IPN 关联。(2) T0 与时间轴：原 bot T0=2018-11-03T15:02:42Z（t0_basis=meta_trigger）系误采 GCN 23410 AbAO 观测起始时刻 UT start=15:02:42（较真实 BAT 触发晚 +38411.569740 s / +10h40m11.57s = +0.44457835 d，属 Issue #68 时标家族）；按 §3.2/§3.8 及 2026-12-06 亚秒裁定改采 Swift/BAT 触发目录亚秒值 2018-11-03T04:22:30.430260Z（MJD 58425.1822966；external/swift_bat summary_general.txt L422 Trig_time_met=562911772.288、batgrbproduct 页同值，GCN Swift Notice 870201.swift 04:22:30.43 UT 差 +0.26 ms，GCN 23402 整秒 04:22:30 UT 与 external/swiftgrbba 04:22:30.000Z 互证）。T0_offset=-1.224 s 取 external/swift_bat T100_start 快照（summary_burst_durations.txt L415，T100=[-1.224, +9.960] s；batgrbproduct/GCN 23405 粗估 T100_start=-0.888 s / 'from T0-1 sec'），纯元数据不改写光变时间轴。lc 原 5 行无 X 射线行，已全量重锚至新 T0。(3) 定位：无亚角秒级光学/NIR/射电对应体位（Swift/UVOT GCN 23407 报告与 XRT 位一致的衰减源但未给坐标/误差；Nanshan/MITSuME/AbAO/AMI-LA 均未检出），按 §3.1 优先级 2 与 §4（晚于 GCN 的官方更新页且仓内快照同值）改采 UKSSDC Swift-XRT 增强定位终版（https://www.swift.ac.uk/xrt_positions/00870201/，2025-07-26 更新、2027-01-02 实取，HEASOFT 6.35.2，10 overlaps/5576 s、0 bad corrections；external/swift_xrt_live L510 同值）：RA=197.11573° Dec=+52.22572°（13h08m27.78s +52°13'32.6\"），90% 误差半径 2.1″（pos_error_confidence=90）。原 info 坐标 197.1161/+52.2254 实为 GCN 23402 prompt XRT 位（2.2″/90%），原 bot 错配 GCN 23403 误差 1.6″ 且缺置信度（旧 info 距终位 1.412″）；其余历史定位备查：GCN 23403 初版 enhanced XRT 197.11587/+52.22587（1.6″/90%，997 s+2 UVOT，距终位 0.622″）、swiftgrbba/Swift GRB Table 197.11575/+52.22569（1.6″/90%，距终位 0.117″）、GCN 23402 BAT 星上位 197.109/+52.230（3′/90%，距终位 21.392″）、GCN 23405 BAT 地面位 197.093/+52.220（2.0′/90%，距终位 54.192″）、external/swift_bat 精化 BAT 位 197.0903/+52.22204（1.93′/90%，距终位 57.624″）。(4) 红移、分类与物理量：无实测红移（redshift=null）；Zhou+2026（ApJL 1004, L11，IOP VoR HTML+MRT 表 1 实取）列 181103A* 的 z*=0.96 为 Amati 关系伪红移，不写入 redshift 字段。tag=grb、sub_tag=lgrb 依据：GCN 23405/batgrbproduct T90=8.38±2.41 s（精确 8.384±2.410 s，15–350 keV）、external/swift_bat T90=9.168±2.873 s（15–350 keV，summary_general.txt L422）、external/swiftgrbba T90=8.38 s（均 >2 s），且 Rhodes+2026 §1（Introduction 默认将非 4 例 short GRB 样本归为长暴；R2 复核更正原写 §2.1）与 Zhou+2026 均归为长暴。其余非 SCHEMA 物理量（§3.9）：BAT 15–150 keV fluence=(2.8±0.5)×10^-7 erg/cm^2、1-s peak flux=0.8±0.2 ph/cm^2/s、PL index=1.90±0.27（90%，GCN 23405；external/swift_bat 目录 fluence=2.85(+0.51,-0.49)×10^-7 erg/cm^2、PL index=1.93(+0.28,-0.26)）；XRT PC 谱 photon index=2.14(+0.21,-0.20)、excess NH=(6.0+1.3/-1.1)×10^21 cm^-2、Galactic NH=1.3×10^20 cm^-2（GCN 23404；GCN 23402 prompt excess NH=5.5(+3.93/-3.31)×10^21 cm^-2、Galactic NH=1.31×10^20 cm^-2；external/swift_xrt_live Γ=2.3(+0.22,-0.21)、NH_PC=(0.70+0.14/-0.13)×10^22 cm^-2、11h/24h Flux_11/Flux_24=1.15e-12/4.59e-13 erg/cm^2/s（phase1/phase2 谱平均 Obs Flux=4.65e-12/3.67e-13 erg/cm^2/s；R2 复核更正读列））；UVOT 视线银河消光 E(B-V)=0.03（Schlegel+1998，GCN 23407；GCN 23402 初报 0.01）；Zhou+2026 IOP VoR 表 1/MRT 磁星平台 MCMC 参数：F0=(0.62±0.10)×10^-11 erg/cm^2/s、tb=(31.56±7.56)×10^3 s、P0=5.97±0.20 ms、Bp=(2.17±0.20)×10^15 G（该文 XRT 光变仅图无表，不从图读数）。(5) 检索留证（2027-01-02）：仓内 gcn/archive（46,198 篇）命中本源 8 篇（GCN 23402–23408、23410，其中 4 篇 23406/23407/23408/23410 含源位测光；GCN 23402 典型深度上限 white 150 s ~19.6 mag 与 8'×8' ~18 mag 按 2026-12-20 维护者裁定 rule 7b 不入 lc，0 行）；external/rssgrbag（lightcurve.jsonl 140 行）0 命中；external/grbsn_webtool/SourceData 0 命中；external/swift_bat（止 2025-06-05）、swiftgrbba（止 2026-02-08）、swift_xrt_live、mpe_greiner 各 1 命中（仅元数据互证）；fermi_gbm（止 2026-07-18）、fermi_lat（止 2022-05-27）、konus_wind（止 2018-11-10）、uvot_grb（止 2010-12-25）、swift_grb（止 2012-12-29）均 0 命中本源；既有文献级线索卡 audit/leads/papers/zhou2026.md、rhodes2026.md、volnova2021.md 已逐一核验（无源级卡）。外部检索：GCN 官方站 Remix JSON 端点 query=181103A 与 query=\"GRB 181103A\" 均 8 篇（与仓内逐篇一致）、query=870201 2 篇（23402/23405）；SciX API（api.scixplorer.org 与 api.adsabs.harvard.edu HTTP 200）：\"GRB 181103A\" OR \"GRB181103A\" 8 篇（全 GCN）、full:\"181103A\" 9 篇（8 GCN + Zhou+2026）、full:\"181103A\" -bibstem:GCN 1 篇（Zhou+2026）、full:\"870201\" AND full:\"GRB\" 0 篇、引文链 citations(2018GCN.23402/23403/23407) 与 full:\"GCN 23402..23410\" 均 0 篇；arXiv API all:\"181103A\"/\"GRB 181103A\"/\"GRB181103A\" 0 篇；专项样本排除核查：Curtin+2023（IOP VoR+arXiv）、Ror+2025（arXiv:2509.07560）、Becerra+2023（arXiv:2308.07882）、Jayaraman+2024（MRT）、Yang+2026（arXiv:2609.20787）均 0 命中本源；Volnova+2021（SciELO VoR 表 II：181103A 0.47 d >20.5(A) 23410）确证纯转引 GCN 23410（0 新增行，登记 articles[]）；Rhodes+2026（arXiv:2608.13697v3 PDF+官方在线目录 CSV 919 数据行第 559 行）补录 AMI-LA 15.5 GHz 3σ 上限 1 行（登记 articles[] 与 unverified.tsv）；TNS（HTTP 403）与 CDS/VizieR（Page unavailable/超时）受限已登记 audit/unverified.tsv（pr=2823）。结论：lc 由原 5 行增至 14 行（重锚原 5 行 + 补录 GCN 23407 Swift/UVOT 8 行 + 补录 Rhodes+2026 AMI-LA 15.5 GHz 1 行；X 射线行 0 行）。",
+  "sub_tag": [
+    "lgrb"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
+  "pos_error_confidence": "90",
   "extra_data": {
     "bot_created": true,
     "src": "gcn_llm_extract",
-    "t0_basis": "meta_trigger",
-    "t0_note": "t0 为 meta trigger-time（真实触发时刻）"
+    "t0_basis": "swift_bat_trigger",
+    "t0_note": "T0 取 Swift/BAT 触发 870201 官方目录亚秒值 2018-11-03T04:22:30.430260Z（external/swift_bat 与 batgrbproduct 页同值；GCN 23402 整秒 04:22:30 UT、GCN Swift Notice 04:22:30.43 UT 互证）。原 bot 值 t0_basis=meta_trigger、T0=2018-11-03T15:02:42Z 实为 GCN 23410 AbAO 观测起始时刻（晚于 BAT 触发 +38411.569740 s / +10h40m11.57s，Issue #68 家族），已改锚并在 comment 留证。",
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-02"
+    }
   },
-  "articles": [],
+  "articles": [
+    {
+      "name": "Zhou+2026",
+      "url": "https://doi.org/10.3847/2041-8213/ae7329",
+      "title": "Magnetar-powered Long Gamma-Ray Bursts and Connection to Superluminous Supernovae and Fast Radio Bursts",
+      "bibtex": "@ARTICLE{2026ApJ..1004L..11Z,\n       author = {{Zhou}, Yu-Qi and {Yi}, Shuang-Xi and {Yang}, Yu-Peng and {Qu}, Yan-Kun and {Gai}, Ning and {Tang}, Yanke and {Wang}, Fa-Yin},\n        title = {{Magnetar-powered Long Gamma-Ray Bursts and Connection to Superluminous Supernovae and Fast Radio Bursts}},\n      journal = {\\apjl},\n         year = 2026,\n        month = jun,\n       volume = {1004},\n       number = {1},\n          eid = {L11},\n        pages = {L11},\n          doi = {10.3847/2041-8213/ae7329},\n       adsurl = {https://ui.adsabs.harvard.edu/abs/2026ApJ..1004L..11Z}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Rhodes+2026",
+      "url": "https://arxiv.org/abs/2608.13697",
+      "title": "The second Arcminute Microkelvin Imager - Large Array Gamma-ray burst radio afterglow catalog",
+      "bibtex": "@ARTICLE{2026arXiv260813697R,\n       author = {{Rhodes}, L. and {Ibrahim}, D. and {Sqalli}, N. and {Anderson}, G. E. and {Fender}, R. and {van der Horst}, A. J. and {Bright}, J. S. and {Hughes}, A. K. and {Williams-Baldwin}, D. R. A. and {Green}, D. A. and {Haggard}, D. and {Horesh}, A. and {Mooley}, K. P. and {Perrott}, Y. and {Scott}, P. and {Staley}, T. and {Titterington}, D. J.},\n        title = {{The second Arcminute Microkelvin Imager - Large Array Gamma-ray burst radio afterglow catalog}},\n      journal = {arXiv e-prints},\n         year = 2026,\n        month = dec,\n       eprint = {2608.13697},\n primaryClass = {astro-ph.HE},\n          doi = {10.48550/arXiv.2608.13697}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Volnova+2021",
+      "url": "https://doi.org/10.1590/0001-3765202120200883",
+      "title": "IKI GRB-FuN: observations of GRBs with small-aperture telescopes",
+      "bibtex": "@ARTICLE{2021AnABC..93e0883V,\n       author = {{Volnova}, Alina and {Pozanenko}, Alexei and {Mazaeva}, Elena and {Belkin}, Sergei and {Molotov}, Igor and {Elenin}, Leonid and {Tungalag}, Namkhai and {Buckley}, David},\n        title = {{IKI GRB-FuN: observations of GRBs with small-aperture telescopes}},\n      journal = {Anais da Academia Brasileira de Ci{\\^e}ncias},\n         year = 2021,\n       volume = {93},\n          eid = {e20200883},\n        pages = {e20200883},\n          doi = {10.1590/0001-3765202120200883}\n}",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
