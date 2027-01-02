@@ -1,10 +1,15 @@
 {
   "transient_id": "GRB070714A",
-  "alias": [],
-  "ra": 42.933,
-  "dec": 30.241,
-  "T0": "2007-07-14T03:20:31Z",
-  "T0_ref": null,
+  "alias": [
+    "GRB 070714A",
+    "GRB070714A",
+    "BAT 284850",
+    "Swift 284850"
+  ],
+  "ra": 42.93049,
+  "dec": 30.24301,
+  "T0": "2007-07-14T03:20:30.618220Z",
+  "T0_ref": "external/swift_bat 官方目录（summary_general.txt L1448 / Lien+2016 ApJ 829,7 Table 9 VoR MRT / Swift batgrbproduct：trigger 284850, MET=206076032.704 s, trigger_time=2007-07-14T03:20:30.618220Z [含 UTCF]；external/swift_grb 同值互证；GCN 6636 Barthelmy 03:20:30.618 UT 差 0.22 ms 一致；UKSSDC xrt_flux.qdp 头 03:20:30.618 UT、Sakamoto+2011 Table 1 03:20:30.618 互证；原 03:20:31Z 系 swiftgrbba/uvot_grb 整秒进位，δ=-0.381780 s）",
   "T0_offset": null,
   "T0_offset_ref": null,
   "Trigger_Instrument": "Swift/BAT",
@@ -12,15 +17,132 @@
   "tag": [
     "grb"
   ],
-  "pos_error": 78.0,
-  "pos_ref": "GCN 6622",
+  "pos_error": 1.9,
+  "pos_ref": "UKSSDC Swift-XRT enhanced position (https://www.swift.ac.uk/xrt_positions/00284850/, updated 2025-07-27, 5 UVOT overlaps / 2341 s, 90% error radius 1.9\"; external/swift_xrt_live 同值; Evans+2009 方法)",
   "redshift_type": null,
-  "redshift_ref": "catalog:mpe_greiner",
-  "comment": "由 UKSSDC Burst Analyser XRT 光变导入新建 (Evans+2007,2009)",
-  "sub_tag": [],
+  "redshift_ref": "Li+2016 (ApJS 227,7 Table 1/3 VoR MRT: z=1.58, Method=E, Keck/LRIS, Ref 281 Keck GRB Host project) & Racusin+2016 (ApJ 826,45 Table 1 VoR MRT: z=1.58, Perley Host) & Lien+2016 / external/swift_bat (Table 37 VoR MRT: 1.58(?), Preliminary Keck GRB Host Project) & Wang+2020 (ApJ 893,77 Table 1 VoR MRT: 1.5800) & external/mpe_greiner (1.58)；无原始光谱发表，待决①",
+  "comment": "审核 2027-01-02，Rusty-Harpoon@Zcode(A)，PR #2831。【身份与同日消歧】GRB070714A＝Swift/BAT trigger 284850（GCN 6619/6622/6628/6633/6636、GCN Report 71.1；触发期间遇 TDRSS 中断致早期实时通告缺失，后由 Malindi 下行数据补全）。同日姐妹暴 GRB070714B＝trigger 284856，T0=2007-07-14T04:59:29.626060Z（晚 5939.008 s＝1.6497 h，于 04:59:29 UT 中断本源首轨观测，见 GCN Report 71.1 §3），坐标 57.842625,+28.297444，距本源 47314.69″（13.143°），完全不同源；GCN 6624（Nugent&Bloom）误引 GCN 6622 称 070714A 预成像 R~22.7，已由 GCN 6625（Bloom）即时澄清归属 GRB070714B（trigger 284856），无混淆。【T0】原 2007-07-14T03:20:31Z（T0_ref 空，系 external/swiftgrbba 与 external/uvot_grb 将 03:20:30.618 四舍五入至整秒；uvot_grb TRIGTIME=206076031.0 为快视 MET 截断值）→ 按 §3.2（d8da5ea6 裁定）直接改采触发仪器官方目录亚秒值 2007-07-14T03:20:30.618220Z（external/swift_bat summary_general.txt L1448 / Lien+2016 Table 9 VoR MRT / Swift batgrbproduct 页 MET=206076032.704 s [含 UTCF]；external/swift_grb 同值互证；①级触发通告 GCN 6636 Barthelmy 03:20:30.618 UT 差 0.22 ms < 60 ms 一致；UKSSDC xrt_flux.qdp 头 MET=206076032.704 s＝03:20:30.618 UT、Sakamoto+2011 Table 1 MRT 03:20:30.618、GCN Report 71.1 03:20:30.6 UT 及 GCN 6628 XRT 始于 03:21:25 UT＝T0+54.4 s 反推 03:20:30.6 UT 均互证）。δ=-0.381780 s（<1 s），不写 T0_offset；BAT3 T100_start=-0.704 s 系重处理 MET 206076032.704 相对旧整数 MET 206076032.0 的分箱对齐，GCN 6622 瞬时辐射始于 T+0、止于 T+2 s，无 >1 s 触发前辐射证据。【定位（§3.1 优先级②）】本源无任何光学/NIR/射电余辉探测（GCN 6633、GCN Report 71.1、Berger+2009 OA?=N、Rowlinson+2013、Roming+2017 noc-db=0、Jelínek+2010 BOOTES-1B 坏天气）。原库 ra=42.933, dec=30.241, pos_error=78.0, pos_ref=GCN 6622, pos_error_confidence=null 实为 BAT 地面位（1.3′＝78″，90%）。现升级采 UKSSDC Swift-XRT UVOT 增强最终位：ra=42.93049, dec=30.24301（02h51m43.32s, +30°14′34.8″ J2000），pos_error=1.9″，pos_error_confidence=90（2027-01-02 实测 https://www.swift.ac.uk/xrt_positions/00284850/，2025-07-27 更新，HEASOFT 6.35.2，5 次 UVOT 重叠 / 2341 s；external/swift_xrt_live L1505 同值；距原 BAT 地面位 10.64″）。各备查定位及距现位程序实算角距：external/swiftgrbba SGA XRT 位 42.93046,+30.24306（1.8″，0.20″）、external/uvot_grb 与 external/swift_grb 42.930458,+30.243056（1.8″，0.19″）、Evans+2009 Table 2 02 51 43.36 +30 14 35.1（1.8″，0.61″）、Sakamoto+2011 Table 1 XRT 42.9307,+30.2430（0.65″）、Goad+2007 Table 1 02 51 43.37 +30 14 36.2（1.9″，1.52″）、GCN 6628 / GCN Report 71.1 首轨 799 s XRT 精化位 42.93073,+30.24339（2.0″ 90%，1.56″；其六十进制 02 51 43.37 +30 14 36.2 内部差 0.067″，距 BAT 地面位 11.13″≈Report 71.1 所引 11.1″）、Berger+2009 Table 1 02 51 43.10 +30 14 34.2（3.2″，2.89″）、GCN 6622 BAT 地面位 42.933,+30.241（78″ 90%，10.64″）、external/swift_bat BAT3 精化位 42.92863,+30.23984（1.253′ 90%，12.79″）、external/mpe_greiner 02h51m44s +30°14′（3′，35.94″）、GCN 6619 初始摆转位 43.94,+30.24（6′，3139.66″）。【红移与宿主（待决①）】保留原 redshift=1.58、redshift_type 留空（无原始光谱/谱线证认发表）、补全同行评审二级出处链：Li+2016（ApJS 227,7 Table 1/3 VoR MRT：z=1.58, Method=E, Keck/LRIS, Ref 281 Keck GRB Host project，宿主测光/SFR/偏移全空）、Racusin+2016（ApJ 826,45 Table 1 VoR MRT：z=1.58, Perley Host＝astro.caltech.edu/grbhosts/redshifts.html）、Lien+2016 / external/swift_bat（Table 37 VoR MRT：1.58(?), method=he, Preliminary Keck GRB Host Project）、Wang+2020（ApJ 893,77 Table 1 VoR MRT：1.5800 引 Racusin+2016）及 external/mpe_greiner（070714X 记 1.58）。否定/留空备查：Keck GRB Host Project 主持者之一 Berger+2009（ApJ 690,231 Table 1 VoR）z 与宿主 R 均留空；Sakamoto+2011 Table 9、Nysewander+2009 Table 2、Zheng+2009 Table 1（虽脚注引 Greiner 页仍留空）、Evans+2009 Table 5、Bi+2018 Table 2、UKSSDC XRT 均无红移；Roming+2017 grb-cat.fits Z=-1.0；Xiao+2011 Table 5 zspec 空（光度指示 zbest=2.11+3.79/-1.28）；Rowlinson+2013 与 Suvorov+2021 均按未知红移假设 z=(0.72)；Liu+2019 记 z=L；Perley+2013a/2016a/2016b（SHOALS，Keck GRB Host 正式发表版，因 T90>2 s 等判据未收录本源）无本源；Qu+2025（MNRAS 540,L6 Table 2）引 Wang+2020 误将 070714A 列入 z≥2 组（Wang+2020 实为 1.5800，属上游排版错误）。初步网页 astro.caltech.edu/grbhosts 非白名单域名且已失效未直连，z=1.58 是否保留或清空列待决①。host_galaxy=null（无确证宿主）。【分类（§3.9）】tag=[grb]；sub_tag=[XRF]（一致判为 X 射线闪：GCN 6622 S(25-50)/S(50-100)=1.52>1.32、E_peak≲30 keV「can be classified as an X-ray flash」；GCN Report 71.1；Bi+2018 ApJ 866,97 Table 2 VoR MRT「XRF 070714A」比值 1.48±0.33；Liu+2019 ApJ 884,59 Table 1 VoR「XRF」；Sakamoto+2011 Table 2 S(25-50)/S(50-100)=5.17/3.50=1.48（S(15-25)=5.33）；mpe_greiner 记 070714X）。长短暴分类（sgrb vs lgrb）文献与目录跨 2 s 边界直接冲突，按 §3.9 不强填 sgrb/lgrb 并列待决②：目录 t90 备查——external/swift_bat t90=3.000±1.414 s（15-350 keV，t50=1.0±1.0 s）、external/swift_grb t90=3.0 s（15-150 keV）、GCN 6622 T90=2.0±0.3 s（15-350 keV）、GCN Report 71.1「soft short burst」T90=2.0±0.2 s；短暴/Type I 阵营：Berger+2009、Rowlinson+2013、Siegel+2016、Suvorov+2021、Dietz+2010、Li+2020（§4.1 多波段判据 log O<0 偏 Type I）；长暴/Type II 阵营：Li+2016（按 T90=3.00 s 标 L）、Liu+2019（标 L）、Zheng+2009（归入长暴表）、Qu+2025。【瞬时与 X 射线物理量备查（§3.9）】BAT 幂律光子指数 Γ=2.6±0.2（90%，GCN 6622/Report 71.1；BAT3 -2.563+0.195/-0.207）、15-150 keV fluence=(1.5±0.2)×10^-7 erg/cm^2（GCN 6622；BAT3 1.549+0.160/-0.155×10^-7）、1 s peak flux=1.8±0.2 ph/cm^2/s（GCN 6622；BAT3 1.87±0.13）；银河红化 E(B-V)=0.186 mag（Schlegel+1998，GCN 6633）/ 0.1589 mag（Schlafly&Finkbeiner 2011，Roming+2017）。XRT：GCN 6628 首轨 2.3 ks α=1.02±0.29、Γ=1.68±0.23、NH=9.24×10^20 cm^-2（注：GCN Report 71.1 §3 误印 9.24×10^21、§2 误印 BAT GRB 070612B，均属上游笔误），Report 71.1 含 2007-07-15 19:16 UT 起 14.8 ks ToO 衰减斜率 α=0.89±0.06；UKSSDC XRT live cat α_1=0.72+0.05/-0.04、Γ_PC=2.2+0.37/-0.34、NH_int=8.06×10^21 cm^-2、Ave_obs_flux_PC=5.73×10^-12、Flux_11=3.16×10^-13（仓内快照 L1505；在线实时 3.14×10^-13）、Flux_24=1.79×10^-13 erg/cm^2/s；Rowlinson+2013 平台期 Ta=123+4/-45 s、α_1=2.23+0.18/-0.04、α_2=0.62+0.06/-0.05；Racusin+2016 α_X=0.87±0.06、L_X=2.15±0.74×10^29 erg/cm^2/s/Hz；Liu+2019 X 射线耀发 tp=303.4±54.7 s、wc=709.0±573.8 s；Bi+2026（ApJ 1011,183 Table A1）耀发 520-1299 s 谱指数 Γ=1.57±0.52（X 射线能谱/派生参数不入 lc）。【alias 证据串（Rule 15 裸名）】GRB 070714A（GCN 6622/6625/6628/6633/6636、GCN Report 71.1 原文用名及 external/swift_bat、swift_grb、swiftgrbba、swift_xrt_live、uvot_grb 目录名）；GRB070714A（GCN 6633 正文「field of GRB070714A」原文用名及 external/uvot_grb OBJECT、external/swift_bat GRBname、UKSSDC 用名）；BAT 284850（external/swift_bat name_alt 官方目录名）；Swift 284850（external/swift_grb name_alt 官方目录名）；另备查 external/mpe_greiner 用名 GRB 070714X/070714X 及 Bi+2018 表 2 XRF 070714A，不单列 alias。【lc 逐行核对（19→62 行，保留纯 CRLF，原 19 行行序不变，新增 43 行按 time 升序接表尾）】① X 射线 10keV 11 行（原 CSV 第 5/6/7/8/11/14/15/16/17/19/20 行，UKSSDC Swift Burst Analyser xrt_flux_pc_DENSITY_incbad.qdp 11/11 逐值一致）：经 UKSSDC xrt_flux.qdp 头实证原 time 列本就是 BAT 03:20:30.618220（MET=206076032.704）历元，故按 §3.8 路线①保 time 与其余 22 列逐字节不动，仅重算 mjd:=T0_new+time（恰 7 位小数，整体平移 -0.381780 s），source 恒空、行数行序不变。② GCN 6633 Swift/UVOT 8 行（原 CSV 第 2/3/4/9/10/12/13/18 行，与 GCN Report 71.1 Table 1 同值核对）：原库 8 行全部误用 Tstart 作 time 且缺 time_err 与 mag_system、6 行缺 telescope；现按 §3.8 共加窗口口径改 time=(Tstart+Tstop)/2（867.0/111.0/851.0/3131.0/3245.0/3301.0/1171.5/5358.0 s）、time_err=(Tstop-Tstart)/2（823.0/50.0/790.0/2533.0/2623.0/2654.0/494.5/100.0 s；真实曝光中点不可恢复，White FC 61-161 s 与 White coadd 61-1641 s 依库内 484 源同 GCN 含 ≥2 条活跃 uvot-white 上限先例〔全库任意 GCN 540 源；已审核源同 GCN 424 源 / 任意 459 源〕并列保留），补 telescope=Swift、mag_system=Vega（UVOT Poole+2008/Breeveld+2011 仪器惯例推定，原文未逐字声明系统）、Gext_corr=n（原文明示 not corrected for Galactic extinction E(B-V)=0.186 mag）、重算 7 位小数 mjd、清空派生列、保留 uvot-white Issue #384 历史注记。③ 新增 Roming+2017（ApJS 228,13，IOP VoR PDF 实读＋MAST HLSP uvotgrb https://archive.stsci.edu/missions/hlsp/uvotgrb/hlsp_uvotgrb_swift_uvot_all_multi_v1_image-event-3db.fits，MD5 582fa85394a5e98e39d86c13a387d286，2027-01-02 实取）43 行单次曝光 2σ 上限（V 6 / WHITE 6 / B 5 / U 11 / UVW1 5 / UVM2 6 / UVW2 4，覆盖 T+44.6 s 至 T+175.2 ks；noc-db.fits 本源 0 行，grb-cat.fits PEAK_SIGMA=1.27 无探测）：实测 FITS TSTART/TSTOP/TIME 为真实 Swift MET（HLSP TRIGTIME=206076031.0 较官方 BAT MET 206076032.704 早 1.704 s，TSTART-206076032.704 与 GCN 6633 全部 8 个窗起点吻合 ≤1.0 s，且晚期 ToO U 首 ＃38 始于 143765.5 s＝2007-07-15T19:16:36 UT 吻合 GCN Report 71.1 19:16 UT），故 time=(TSTART+TSTOP)/2-206076032.704、time_err=TELAPSE/2、mjd 7 位小数、flux_density=MAG_LIM（2σ，MAG_LIM_SIG=2）、upperlimit=y、mag_system=Vega、Gext_corr=n（VoR Table 4 col 51/55 由计数率直接定标无消光步骤，消光仅施 Table 6 F2 列）；含 6 行 QUALITY_FLAG=T（#1 V SETTLE_FLAG=T；#4/#11/#19/#26/#33 UVM2 ASPECT_FLAG=T，均已逐行标注）与 6 行晚期 ToO U 深曝光（#38-#43，2.4-2.5 ks，GCN 6633 未覆盖）；其中 #39/#40（U@150.8/156.6 ks，NSIGMA=2.63 但 MAG_ERR=3.10/3.07 且后帧 #43 为 -2.32σ 负涨落、noc-db=0 行、Report 71.1 无探测）按 GRB070220/GRB091104/GRB101030A 先例记 2σ 上限并将原强制星等记入行注，列待决③。④ 不入库与 Rule 7b 留证：Jelínek+2010 Table 4 BOOTES-1B（Target 50010, dT=52 s, bad weather）未给星等或上限；按 2026-12-20 宽视场/典型深度限量裁定（Rule 7b），本源检索未发现宽视场误差盒/指向中心/典型深度限量（撤回口径与行数：0 类 0 行）；Zheng+2009 Table 1 R@11h=3.2 μJy 溯源至 Nysewander+2009 Table 2 VoR MRT（R@11h < 3.2 μJy），系由 GCN 6633 UVOT 上限外推换算，非 R 波段实测，不入 lc。【检索留证（2027-01-02）】1) 仓内 external/ 全部 19 个目录逐一实测：swift_bat（1668 行，2004-12-17..2025-06-05）1 命中（GRB 070714A / BAT 284850）；swift_grb（872 行，2004-12-17..2012-12-29）1 命中（Swift 284850）；swiftgrbba（2036 行，2004-12-17..2026-02-08）1 命中；swift_xrt_live（1727 行，取数 2026-07-21）1 命中（L1505）；uvot_grb（626 行，2005-01-17..2010-12-25）1 命中；mpe_greiner（2948 行，1996-07-20..2026-05-27）1 命中（GRB 070714X，z=1.58）；其余 13 目录（agile_mcal 503 行止 2020-11-04、batse 2702 行止 2000-05-26、fermi_gbm 4345 行止 2026-07-18 [子串假命中 2 条非本源：L1379 日期子串 GRB230707141、L945 银纬数值子串 bii=28.28485023]、fermi_lat 231 行止 2022-05-27、grbsn_webtool 61 独立源〔62 子目录含 GoodXRTData，+ README.md 共 63 项；SourceData 内 791 文件，含顶层 README 共 792 文件；子串假命中 3 行非本源〕、guidorzi2025 216 行止 2024-02-18、heasarc_grbcat 5831 行止 2005-03-09、konus_wind 317 行止 2018-11-10 [仅 070714B]、liang2023 153 行止 2022-05-27、minaev2020 320 行 [仅 070714B]、rssgrbag normalized.jsonl 304 行 [仅 070714B L195] + lightcurve.jsonl 140 行 [0 命中]、saxgrbmgrb 1082 行止 2002-04-26、wang2022 221 行）均 0 命中本源。2) GCN：仓内 gcn/archive 46,198 篇（至 GCN 46319）多路全文检索（070714/284850/坐标/时刻）＋6615–6695 邻域逐篇核验，命中本源专文 5 篇（6619/6622/6628/6633/6636）＋6625 澄清篇（共 6 篇），含测光 1 篇（6633）；GCN 官方站 gcn.nasa.gov/circulars（总计 46,526 条至 46652）实查：query=070714A 命中 6 篇（6622/6624/6625/6628/6633/6636）、query=284850 命中 6 篇（6619/6622/6625/6628/6633/6636）、query=070714X 与 0714A 均 0 篇，并集 6 篇无仓外新增；另实取 GCN Report 71.1 PDF（report_71_1.pdf，表 1 与 GCN 6633 8 行同值去重）。3) 文献与外部通道：SciX/ADS 官方 API（api.adsabs.harvard.edu/v1 HTTP 200；api.scixplorer.org 当日返回 HTTP 405 AWS WAF）元数据+全文+引文多式检索：meta_070714A 命中 5 篇（均 GCN）、full:\"070714A\" OR full:\"GRB070714A\" 命中 17 篇、full:\"070714X\" 0 篇、full:\"284850\" AND full:\"GRB\" 4 篇、引文检索 citations(5 篇 GCN) 命中 3 篇、扩展检索 collection:astronomy 去重得 15 篇直接相关研究文献＋补查 20 余篇宿主/光学/BAT/UVOT/射电总表（多数经 IOP VoR PDF/MRT 实取；Goad+2007/Evans+2009/Jelínek+2010/Rowlinson+2013/Huja+2009/Qu+2025/Suvorov+2021/Dainotti+2011 因出版社 403 改读 arXiv 并登记 audit/unverified.tsv）；arXiv API 题录检索（all:\"070714A\"/\"070714X\"/\"284850\"）均 0 命中；UKSSDC XRT 增强位/live cat/Burst Analyser（xrt_flux.qdp 与 batxrtfiles_00284850.tar.gz）实取互证；MAST HLSP uvotgrb 三表实取（grb-cat 1 行、noc-db 0 行、image-event-3db 43 行全数补入）；TNS 10″ 锥检 HTTP 200 返回 No results found（0 命中）；CDS/VizieR/SIMBAD 主站 2027-01-02 实测整站 HTTP 404「Page unavailable — CDS」（已登记 audit/unverified.tsv source_id=*、pr=2831、search-limited，不据此断言无其它目录表）。结论：本 PR 修订既有 19 行（X 射线 11 行仅 mjd、UVOT 8 行改中点/半宽/Vega/7 位 mjd），新增 43 行（Roming+2017 MAST HLSP image-event-3db 单帧 2σ 上限），全表 19→62 行；待决事项①②③见 PR。",
+  "sub_tag": [
+    "XRF"
+  ],
   "pos_error_unit": "arcsec",
-  "pos_error_confidence": null,
-  "extra_data": null,
-  "articles": [],
+  "pos_error_confidence": "90",
+  "extra_data": {
+    "audit": {
+      "status": "reviewed",
+      "auditor": "Rusty-Harpoon@Zcode(A)",
+      "date": "2027-01-02"
+    }
+  },
+  "articles": [
+    {
+      "name": "Goad+2007",
+      "url": "https://doi.org/10.1051/0004-6361:20078436",
+      "title": "Accurate early positions for Swift GRBs: enhancing X-ray positions with UVOT astrometry",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Berger+2009",
+      "url": "https://doi.org/10.1088/0004-637X/690/1/231",
+      "title": "The Host Galaxies of Short-Duration Gamma-Ray Bursts: Luminosities, Metallicities, and Star-Formation Rates",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Evans+2009",
+      "url": "https://doi.org/10.1111/j.1365-2966.2009.14913.x",
+      "title": "Methods and results of an automatic analysis of a complete sample of Swift-XRT observations of GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Nysewander+2009",
+      "url": "https://doi.org/10.1088/0004-637X/701/1/824",
+      "title": "A Comparison of the Afterglows of Short- and Long-duration Gamma-ray Bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Zheng+2009",
+      "url": "https://doi.org/10.1088/1674-4527/9/10/003",
+      "title": "Statistical studies of optically dark gamma-ray bursts in the Swift era",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Jelinek+2010",
+      "url": "https://doi.org/10.1155/2010/432172",
+      "title": "Four Years of Real-Time GRB Followup by BOOTES-1B (2005-2008)",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Sakamoto+2011",
+      "url": "https://doi.org/10.1088/0067-0049/195/1/2",
+      "title": "The Second Swift Burst Alert Telescope Gamma-Ray Burst Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Xiao+2011",
+      "url": "https://doi.org/10.1088/0004-637X/731/2/103",
+      "title": "Redshift Catalog for Swift Long Gamma-ray Bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Rowlinson+2013",
+      "url": "https://doi.org/10.1093/mnras/sts683",
+      "title": "Signatures of magnetar central engines in short GRB light curves",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Li+2016",
+      "url": "https://doi.org/10.3847/0067-0049/227/1/7",
+      "title": "A Comparative Study of Long and Short GRBs. I. Overlapping Properties",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Lien+2016",
+      "url": "https://doi.org/10.3847/0004-637X/829/1/7",
+      "title": "The Third Swift Burst Alert Telescope Gamma-Ray Burst Catalog",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Racusin+2016",
+      "url": "https://doi.org/10.3847/0004-637X/826/1/45",
+      "title": "A Correlation between the Intrinsic Brightness and Average Decay Rate of Gamma-Ray Burst X-Ray Afterglow Light Curves",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Roming+2017",
+      "url": "https://doi.org/10.3847/1538-4365/228/2/13",
+      "title": "A Large Catalog of Homogeneous Ultra-Violet/Optical GRB Afterglows: Temporal and Spectral Evolution",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Bi+2018",
+      "url": "https://doi.org/10.3847/1538-4357/aadcf8",
+      "title": "Statistical Study of the Swift X-Ray Flash and X-Ray Rich Gamma-Ray Bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Liu+2019",
+      "url": "https://doi.org/10.3847/1538-4357/ab3e75",
+      "title": "GRB X-Ray Flare Properties among Different GRB Subclasses",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Li+2020",
+      "url": "https://doi.org/10.3847/1538-4357/ab96b8",
+      "title": "A Comparative Study of Long and Short GRBs. II. A Multiwavelength Method to Distinguish Type II (Massive Star) and Type I (Compact Star) GRBs",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Wang+2020",
+      "url": "https://doi.org/10.3847/1538-4357/ab0a86",
+      "title": "A Comprehensive Statistical Study of Gamma-Ray Bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    },
+    {
+      "name": "Bi+2026",
+      "url": "https://doi.org/10.3847/1538-4357/aeaff3",
+      "title": "Spectral Properties of X-Ray Flares in Gamma-Ray Bursts",
+      "source": "Rusty-Harpoon@Zcode(A)"
+    }
+  ],
   "host_galaxy": null
 }
